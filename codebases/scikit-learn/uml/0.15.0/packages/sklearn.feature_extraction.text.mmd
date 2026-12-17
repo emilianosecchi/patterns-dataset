@@ -1,0 +1,95 @@
+classDiagram
+  class python_sklearn_feature_extraction_text_CountVectorizer["CountVectorizer"] {
+    +analyzer : str
+    +binary : bool
+    +decode_error : str
+    +dtype
+    +encoding : str
+    +fixed_vocabulary : bool
+    +input : str
+    +lowercase : bool
+    +max_df : float, int
+    +max_features : NoneType
+    +min_df : float, int
+    +ngram_range : tuple
+    +preprocessor : NoneType
+    +set_params : str
+    +stop_words : NoneType
+    +stop_words_ : set
+    +strip_accents : NoneType
+    +token_pattern : str
+    +tokenizer : NoneType
+    +vocabulary_ : defaultdict
+    +CountVectorizer(input, encoding, charset, decode_error, charset_error, strip_accents, lowercase, preprocessor, tokenizer, stop_words, token_pattern, ngram_range, analyzer, max_df, min_df, max_features, vocabulary, binary, dtype)
+    #_count_vocab(raw_documents, fixed_vocab)
+    #_limit_features(X, vocabulary, high, low, limit)
+    #_sort_features(X, vocabulary)
+    +fit(raw_documents, y)
+    +fit_transform(raw_documents, y)
+    +get_feature_names()
+    +inverse_transform(X)
+    +transform(raw_documents)
+  }
+  class python_sklearn_feature_extraction_text_HashingVectorizer["HashingVectorizer"] {
+    +analyzer : str
+    +binary : bool
+    +decode_error : str
+    +dtype
+    +encoding : str
+    +fit_transform
+    +input : str
+    +lowercase : bool
+    +n_features : int
+    +ngram_range : tuple
+    +non_negative : bool
+    +norm : str
+    +preprocessor : NoneType
+    +stop_words : NoneType
+    +strip_accents : NoneType
+    +token_pattern : str
+    +tokenizer : NoneType
+    +HashingVectorizer(input, charset, encoding, decode_error, charset_error, strip_accents, lowercase, preprocessor, tokenizer, stop_words, token_pattern, ngram_range, analyzer, n_features, binary, norm, non_negative, dtype)
+    #_get_hasher()
+    +fit(X, y)
+    +partial_fit(X, y)
+    +transform(X, y)
+  }
+  class python_sklearn_feature_extraction_text_TfidfTransformer["TfidfTransformer"] {
+    #_idf_diag
+    +idf_
+    +norm : str
+    +smooth_idf : bool
+    +sublinear_tf : bool
+    +use_idf : bool
+    +TfidfTransformer(norm, use_idf, smooth_idf, sublinear_tf)
+    +fit(X, y)
+    +transform(X, copy)
+  }
+  class python_sklearn_feature_extraction_text_TfidfVectorizer["TfidfVectorizer"] {
+    #_tfidf
+    +idf_
+    +max_df : float, int
+    +norm
+    +smooth_idf
+    +sublinear_tf
+    +use_idf
+    +TfidfVectorizer(input, encoding, charset, decode_error, charset_error, strip_accents, lowercase, preprocessor, tokenizer, analyzer, stop_words, token_pattern, ngram_range, max_df, min_df, max_features, vocabulary, binary, dtype, norm, use_idf, smooth_idf, sublinear_tf)
+    +fit(raw_documents, y)
+    +fit_transform(raw_documents, y)
+    +transform(raw_documents, copy)
+  }
+  class python_sklearn_feature_extraction_text_VectorizerMixin["VectorizerMixin"] {
+    #_white_spaces
+    #_char_ngrams(text_document)
+    #_char_wb_ngrams(text_document)
+    #_word_ngrams(tokens, stop_words)
+    +build_analyzer()
+    +build_preprocessor()
+    +build_tokenizer()
+    +decode(doc)
+    +get_stop_words()
+  }
+  python_sklearn_feature_extraction_text_CountVectorizer --|> python_sklearn_feature_extraction_text_VectorizerMixin
+  python_sklearn_feature_extraction_text_HashingVectorizer --|> python_sklearn_feature_extraction_text_VectorizerMixin
+  python_sklearn_feature_extraction_text_TfidfVectorizer --* python_sklearn_feature_extraction_text_TfidfTransformer : _tfidf
+  python_sklearn_feature_extraction_text_TfidfVectorizer --|> python_sklearn_feature_extraction_text_CountVectorizer

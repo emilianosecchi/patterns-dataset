@@ -1,0 +1,50 @@
+classDiagram
+  class python_sklearn_externals_joblib_pool_ArrayMemmapReducer["ArrayMemmapReducer"] {
+    #_context_id : NoneType
+    #_max_nbytes
+    #_mmap_mode
+    #_prewarm : bool
+    #_temp_folder
+    +verbose : int
+    +ArrayMemmapReducer(max_nbytes, temp_folder, mmap_mode, verbose, context_id, prewarm)
+    +\_\_call\_\_(a)
+  }
+  class python_sklearn_externals_joblib_pool_CustomizablePickler["CustomizablePickler"] {
+    +dispatch : dict
+    +CustomizablePickler(writer, reducers, protocol)
+    +register(type, reduce_func)
+  }
+  class python_sklearn_externals_joblib_pool_CustomizablePicklingQueue["CustomizablePicklingQueue"] {
+    #_reader
+    #_recv
+    #_reducers : NoneType
+    #_rlock
+    #_send
+    #_wlock : NoneType
+    #_writer
+    +get
+    +put
+    +CustomizablePicklingQueue(context, reducers)
+    +\_\_getstate\_\_()
+    +\_\_setstate\_\_(state)
+    #_make_methods()
+    +empty()
+  }
+  class python_sklearn_externals_joblib_pool_MemmapingPool["MemmapingPool"] {
+    #_temp_folder
+    +MemmapingPool(processes, temp_folder, max_nbytes, mmap_mode, forward_reducers, backward_reducers, verbose, context_id, prewarm, kwargs)
+    +terminate()
+  }
+  class python_sklearn_externals_joblib_pool_PicklingPool["PicklingPool"] {
+    #_backward_reducers : NoneType, dict
+    #_forward_reducers : NoneType, dict
+    #_inqueue
+    #_outqueue
+    #_quick_get
+    #_quick_put
+    +PicklingPool(processes, forward_reducers, backward_reducers, kwargs)
+    #_setup_queues()
+  }
+  python_sklearn_externals_joblib_pool_MemmapingPool --|> python_sklearn_externals_joblib_pool_PicklingPool
+  python_sklearn_externals_joblib_pool_PicklingPool --* python_sklearn_externals_joblib_pool_CustomizablePicklingQueue : _inqueue
+  python_sklearn_externals_joblib_pool_PicklingPool --* python_sklearn_externals_joblib_pool_CustomizablePicklingQueue : _outqueue
