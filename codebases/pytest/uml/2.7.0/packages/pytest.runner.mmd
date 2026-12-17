@@ -1,0 +1,90 @@
+classDiagram
+  class python__pytest_runner_BaseReport["BaseReport"] {
+    +failed
+    +fspath
+    +passed
+    +skipped
+    +BaseReport(kw)
+    +get_sections(prefix)
+    +toterminal(out)
+  }
+  class python__pytest_runner_CallInfo["CallInfo"] {
+    +excinfo : NoneType
+    +result
+    +start
+    +stop
+    +when
+    +CallInfo(func, when)
+    +\_\_repr\_\_()
+  }
+  class python__pytest_runner_CollectErrorRepr["CollectErrorRepr"] {
+    +longrepr
+    +CollectErrorRepr(msg)
+    +toterminal(out)
+  }
+  class python__pytest_runner_CollectReport["CollectReport"] {
+    +call
+    +location
+    +longrepr
+    +nodeid
+    +outcome
+    +result
+    +sections : list
+    +CollectReport(nodeid, outcome, longrepr, result, sections, extra)
+    +\_\_repr\_\_()
+  }
+  class python__pytest_runner_Exit["Exit"] {
+    +msg : str
+    +Exit(msg)
+  }
+  class python__pytest_runner_Failed["Failed"]
+  class python__pytest_runner_NodeInfo["NodeInfo"] {
+    +location
+    +NodeInfo(location)
+  }
+  class python__pytest_runner_OutcomeException["OutcomeException"] {
+    +\_\_str\_\_
+    +msg : NoneType
+    +pytrace : bool
+    +OutcomeException(msg, pytrace)
+    +\_\_repr\_\_()
+  }
+  class python__pytest_runner_SetupState["SetupState"] {
+    #_finalizers : dict
+    +stack : list
+    +SetupState()
+    #_callfinalizers(colitem)
+    #_pop_and_teardown()
+    #_teardown_towards(needed_collectors)
+    #_teardown_with_finalization(colitem)
+    +addfinalizer(finalizer, colitem)
+    +prepare(colitem)
+    +teardown_all()
+    +teardown_exact(item, nextitem)
+  }
+  class python__pytest_runner_Skipped["Skipped"]
+  class python__pytest_runner_TeardownErrorReport["TeardownErrorReport"] {
+    +longrepr
+    +outcome : str
+    +sections : list
+    +when : str
+    +TeardownErrorReport(longrepr, extra)
+  }
+  class python__pytest_runner_TestReport["TestReport"] {
+    +duration : int
+    +keywords
+    +location
+    +longrepr
+    +nodeid
+    +outcome
+    +sections : list
+    +when
+    +TestReport(nodeid, location, keywords, outcome, longrepr, when, sections, duration, extra)
+    +\_\_repr\_\_()
+  }
+  python__pytest_runner_CollectReport --o python__pytest_runner_CallInfo : call
+  python__pytest_runner_CollectReport --|> python__pytest_runner_BaseReport
+  python__pytest_runner_Failed --|> python__pytest_runner_OutcomeException
+  python__pytest_runner_Skipped --|> python__pytest_runner_OutcomeException
+  python__pytest_runner_TeardownErrorReport --|> python__pytest_runner_BaseReport
+  python__pytest_runner_TestReport --|> python__pytest_runner_BaseReport

@@ -1,0 +1,99 @@
+classDiagram
+  class python__pytest_core_CallOutcome["CallOutcome"] {
+    +excinfo : NoneType
+    +result
+    +CallOutcome(func)
+    +force_result(result)
+    +get_result()
+  }
+  class python__pytest_core_HookCaller["HookCaller"] {
+    +argnames : list
+    +firstresult
+    +hookrelay
+    +methods : tuple
+    +name
+    +HookCaller(hookrelay, name, firstresult, argnames, methods)
+    +\_\_call\_\_(kwargs)
+    +\_\_repr\_\_()
+    #_docall(methods, kwargs)
+    +callextra(methods, kwargs)
+    +new_cached_caller(methods)
+    +scan_methods()
+  }
+  class python__pytest_core_HookRelay["HookRelay"] {
+    #_pm
+    +prefix : str
+    +trace
+    +HookRelay(hookspecs, pm, prefix)
+    #_addhooks(hookspec, prefix)
+    #_getcaller(name, plugins)
+    #_scan_plugin(plugin)
+  }
+  class python__pytest_core_MultiCall["MultiCall"] {
+    +firstresult : bool
+    +kwargs
+    +methods : list
+    +results : list
+    +MultiCall(methods, kwargs, firstresult)
+    +\_\_repr\_\_()
+    +execute()
+  }
+  class python__pytest_core_PluginManager["PluginManager"] {
+    #_conftestplugins : list
+    #_name2plugin : dict
+    #_plugin2hookcallers : dict
+    #_plugin_distinfo : list
+    #_plugins : list
+    #_registercallback
+    #_shutdown : list
+    #_warnings : list
+    #_wrapping : bool
+    +hook
+    +trace
+    +PluginManager(hookspecs, prefix)
+    #_envlist(varname)
+    +add_shutdown(func)
+    +addhooks(spec, prefix)
+    +call_plugin(plugin, methname, kwargs)
+    +consider_conftest(conftestmodule)
+    +consider_env()
+    +consider_module(mod)
+    +consider_pluginarg(arg)
+    +consider_preparse(args)
+    +consider_setuptools_entrypoints()
+    +do_configure(config)
+    +ensure_shutdown()
+    +getplugin(name)
+    +getplugins()
+    +hasplugin(name)
+    +import_plugin(modname)
+    +isregistered(plugin, name)
+    +listattr(attrname, plugins)
+    +register(plugin, name, prepend, conftest)
+    +set_register_callback(callback)
+    +set_tracing(writer)
+    +skipifmissing(name)
+    +unregister(plugin)
+  }
+  class python__pytest_core_PluginValidationError["PluginValidationError"]
+  class python__pytest_core_TagTracer["TagTracer"] {
+    #_tag2proc : dict
+    +indent : int
+    +writer : NoneType
+    +TagTracer()
+    +format_message(tags, args)
+    +get(name)
+    +processmessage(tags, args)
+    +setprocessor(tags, processor)
+    +setwriter(writer)
+  }
+  class python__pytest_core_TagTracerSub["TagTracerSub"] {
+    +root
+    +tags
+    +TagTracerSub(root, tags)
+    +\_\_call\_\_(args)
+    +get(name)
+    +setmyprocessor(processor)
+  }
+  python__pytest_core_PluginManager --* python__pytest_core_HookRelay : hook
+  python__pytest_core_PluginManager --* python__pytest_core_TagTracerSub : trace

@@ -1,0 +1,121 @@
+classDiagram
+  class python__pytest_main_Collector["Collector"] {
+    <<abstract>>
+    #_memocollect()
+    #_prunetraceback(excinfo)
+    +collect()
+    +repr_failure(excinfo)
+  }
+  class python__pytest_main_Collector_CollectError["Collector.CollectError"]
+  class python__pytest_main_FSCollector["FSCollector"] {
+    +fspath
+    +FSCollector(fspath, parent, config, session)
+    #_makeid()
+  }
+  class python__pytest_main_FSHookProxy["FSHookProxy"] {
+    +config
+    +fspath
+    +FSHookProxy(fspath, config)
+    +\_\_getattr\_\_(name)
+  }
+  class python__pytest_main_File["File"]
+  class python__pytest_main_Item["Item"] {
+    #_location : tuple
+    #_report_sections : list
+    +location
+    +nextitem : NoneType
+    +Item(name, parent, config, session)
+    +add_report_section(when, key, content)
+    +reportinfo()
+  }
+  class python__pytest_main_NoMatch["NoMatch"]
+  class python__pytest_main_Node["Node"] {
+    +Class
+    +File
+    +Function
+    +Instance
+    +Item
+    +Module
+    #_name2pseudofixturedef : dict
+    #_nodeid
+    +config
+    +extra_keyword_matches : set
+    +fspath : NoneType
+    +ihook
+    +keywords
+    +name
+    +nodeid
+    +parent : NoneType
+    +repr_failure
+    +session
+    +Node(name, parent, config, session)
+    +\_\_hash\_\_()
+    +\_\_repr\_\_()
+    #_getcustomclass(name)
+    #_makeid()
+    #_memoizedcall(attrname, function)
+    #_prunetraceback(excinfo)
+    #_repr_failure_py(excinfo, style)
+    +add_marker(marker)
+    +addfinalizer(fin)
+    +get_marker(name)
+    +getparent(cls)
+    +getplugins()
+    +listchain()
+    +listextrakeywords()
+    +listnames()
+    +setup()
+    +teardown()
+    +warn(code, message)
+  }
+  class python__pytest_main_NodeKeywords["NodeKeywords"] {
+    #_markers : dict
+    +node
+    +parent
+    +NodeKeywords(node)
+    +\_\_delitem\_\_(key)
+    +\_\_getitem\_\_(key)
+    +\_\_iter\_\_()
+    +\_\_len\_\_()
+    +\_\_repr\_\_()
+    +\_\_setitem\_\_(key, value)
+    +keys()
+  }
+  class python__pytest_main_Session["Session"] {
+    #_fs2hookproxy : dict
+    #_initialparts : list
+    #_initialpaths : set
+    #_norecursepatterns
+    #_notfound : list
+    #_testsfailed : int
+    +exitstatus : int
+    +items : list
+    +pytest_collectreport
+    +shouldstop : bool, str
+    +startdir
+    +trace
+    +Session(config)
+    #_collect(arg)
+    #_collectfile(path)
+    #_makeid()
+    #_matchnodes(matching, names)
+    #_parsearg(arg)
+    #_perform_collect(args, genitems)
+    #_recurse(path)
+    #_tryconvertpyarg(x)
+    +collect()
+    +genitems(node)
+    +gethookproxy(fspath)
+    +isinitpath(path)
+    +matchnodes(matching, names)
+    +perform_collect(args, genitems)
+    +pytest_collectstart()
+    +pytest_runtest_logreport(report)
+  }
+  class python__pytest_main_Session_Interrupted["Session.Interrupted"]
+  python__pytest_main_Collector --|> python__pytest_main_Node
+  python__pytest_main_FSCollector --|> python__pytest_main_Collector
+  python__pytest_main_File --|> python__pytest_main_FSCollector
+  python__pytest_main_Item --|> python__pytest_main_Node
+  python__pytest_main_Node --* python__pytest_main_NodeKeywords : keywords
+  python__pytest_main_Session --|> python__pytest_main_FSCollector

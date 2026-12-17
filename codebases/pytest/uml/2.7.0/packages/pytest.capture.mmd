@@ -1,0 +1,105 @@
+classDiagram
+  class python__pytest_capture_CaptureFixture["CaptureFixture"] {
+    #_capture
+    #_outerr
+    +captureclass
+    +CaptureFixture(captureclass)
+    #_start()
+    +close()
+    +readouterr()
+  }
+  class python__pytest_capture_CaptureManager["CaptureManager"] {
+    #_capfuncarg
+    #_capturing
+    #_method
+    +CaptureManager(method)
+    #_getcapture(method)
+    +activate_funcargs(pyfuncitem)
+    +deactivate_funcargs()
+    +init_capturings()
+    +pytest_internalerror(excinfo)
+    +pytest_keyboard_interrupt(excinfo)
+    +pytest_make_collect_report(collector)
+    +pytest_runtest_call(item)
+    +pytest_runtest_setup(item)
+    +pytest_runtest_teardown(item)
+    +reset_capturings()
+    +resumecapture()
+    +suspendcapture(in_)
+    +suspendcapture_item(item, when)
+  }
+  class python__pytest_capture_DontReadFromInput["DontReadFromInput"] {
+    +\_\_iter\_\_
+    +encoding : NoneType
+    +readline
+    +readlines
+    +close()
+    +fileno()
+    +isatty()
+    +read(args)
+  }
+  class python__pytest_capture_EncodedFile["EncodedFile"] {
+    +buffer
+    +encoding
+    +errors : str
+    +EncodedFile(buffer, encoding)
+    +\_\_getattr\_\_(name)
+    +write(obj)
+    +writelines(linelist)
+  }
+  class python__pytest_capture_FDCapture["FDCapture"] {
+    +done
+    +start
+    +syscapture
+    +targetfd
+    +targetfd_save
+    +tmpfile : NoneType, _TemporaryFileWrapper
+    +tmpfile_fd
+    +FDCapture(targetfd, tmpfile)
+    +\_\_repr\_\_()
+    +done()
+    +resume()
+    +snap()
+    +start()
+    +suspend()
+    +writeorg(data)
+  }
+  class python__pytest_capture_MultiCapture["MultiCapture"] {
+    #_in_suspended : bool
+    #_reset : bool
+    +err : NoneType
+    +in_ : NoneType
+    +out : NoneType
+    +MultiCapture(out, err, in_, Capture)
+    +pop_outerr_to_orig()
+    +readouterr()
+    +resume_capturing()
+    +start_capturing()
+    +stop_capturing()
+    +suspend_capturing(in_)
+  }
+  class python__pytest_capture_NoCapture["NoCapture"] {
+    +\_\_init\_\_
+    +done
+    +resume
+    +start
+    +suspend
+  }
+  class python__pytest_capture_SysCapture["SysCapture"] {
+    #_old
+    +name
+    +tmpfile : NoneType
+    +SysCapture(fd, tmpfile)
+    +done()
+    +resume()
+    +snap()
+    +start()
+    +suspend()
+    +writeorg(data)
+  }
+  python__pytest_capture_CaptureFixture --* python__pytest_capture_MultiCapture : _capture
+  python__pytest_capture_CaptureManager --* python__pytest_capture_MultiCapture : _capturing
+  python__pytest_capture_FDCapture --o python__pytest_capture_EncodedFile : tmpfile
+  python__pytest_capture_FDCapture --* python__pytest_capture_NoCapture : syscapture
+  python__pytest_capture_FDCapture --* python__pytest_capture_SysCapture : syscapture
+  python__pytest_capture_SysCapture --o python__pytest_capture_DontReadFromInput : tmpfile
