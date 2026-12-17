@@ -1,0 +1,40 @@
+classDiagram
+  class python_lib_rucio_rse_protocols_globus_GlobusRSEProtocol["GlobusRSEProtocol"] {
+    <<abstract>>
+    +attributes
+    +globus_endpoint_id
+    +overwrite : bool
+    +renaming : bool
+    +rse
+    +translator : NoneType
+    +GlobusRSEProtocol(protocol_attr, rse_settings)
+    -\_\_lfns2pfns_client(lfns)
+    #_get_path(scope, name)
+    #_get_path_nondeterministic_server(scope, name)
+    +close()
+    +connect()
+    +delete(path)
+    +exists(path)
+    +get(path, dest, transfer_timeout)
+    +get_space_usage()
+    +lfns2pfns(lfns)
+    +parse_pfns(pfns)
+    +put(source, target, source_dir, transfer_timeout)
+    +rename(path, new_path)
+    +stat(path)
+  }
+  class python_lib_rucio_rse_protocols_globus_RSEDeterministicTranslation["RSEDeterministicTranslation"] {
+    #_DEFAULT_LFN2PFN : str
+    #_LFN2PFN_ALGORITHMS : dict
+    +protocol_attributes : dict
+    +rse : NoneType
+    +rse_attributes : dict
+    +RSEDeterministicTranslation(rse, rse_attributes, protocol_attributes)
+    -\_\_hash(scope, name, rse, rse_attrs, protocol_attrs)
+    -\_\_identity(scope, name, rse, rse_attrs, protocol_attrs)
+    #_module_init_()
+    +path(scope, name)
+    +register(lfn2pfn_callable, name)
+    +supports(name)
+  }
+  python_lib_rucio_rse_protocols_globus_GlobusRSEProtocol --* python_lib_rucio_rse_protocols_globus_RSEDeterministicTranslation : translator
