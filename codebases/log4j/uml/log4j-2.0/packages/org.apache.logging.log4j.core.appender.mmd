@@ -1,0 +1,620 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_AbstractAppender["AbstractAppender"] {
+    <<abstract>>
+    -handler : ErrorHandler
+    -ignoreExceptions : boolean
+    -layout : Layout<? extends Serializable>
+    -name : String
+    #AbstractAppender(name: String, filter: Filter, layout: Layout<? extends Serializable>)
+    #AbstractAppender(name: String, filter: Filter, layout: Layout<? extends Serializable>, ignoreExceptions: boolean)
+    +error(msg: String)
+    +error(msg: String, event: LogEvent, t: Throwable)
+    +error(msg: String, t: Throwable)
+    +getHandler() ErrorHandler
+    +getLayout() Layout<? extends Serializable>
+    +getName() String
+    +ignoreExceptions() boolean
+    +parseInt(s: String, defaultValue: int) int
+    +setHandler(handler: ErrorHandler)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_AbstractManager["AbstractManager"] {
+    <<abstract>>
+    -LOCK : Lock
+    #LOGGER : Logger
+    -MAP : Map<String, AbstractManager>
+    #count : int
+    -name : String
+    #AbstractManager(name: String)
+    +getContentFormat() Map<String, String>
+    #getCount() int
+    +getManager(name: String, factory: ManagerFactory<M, T>, data: T) M
+    +getName() String
+    +hasManager(name: String) boolean
+    +release()
+    #releaseSub()
+  }
+  class java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender["AbstractOutputStreamAppender"] {
+    <<abstract>>
+    #immediateFlush : boolean
+    -manager : M
+    -readLock : Lock
+    -rwLock : ReadWriteLock
+    #AbstractOutputStreamAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, ignoreExceptions: boolean, immediateFlush: boolean, manager: M)
+    +append(event: LogEvent)
+    +getManager() M
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_AppenderLoggingException["AppenderLoggingException"] {
+    -serialVersionUID : long
+    +AppenderLoggingException(cause: Throwable)
+    +AppenderLoggingException(message: String)
+    +AppenderLoggingException(message: String, cause: Throwable)
+  }
+  class java_org_apache_logging_log4j_core_appender_AsyncAppender["AsyncAppender"] {
+    -DEFAULT_QUEUE_SIZE : int
+    -SHUTDOWN : String
+    -appenderRefs : AppenderRef[]
+    -blocking : boolean
+    -config : Configuration
+    -errorAppender : AppenderControl
+    -errorRef : String
+    -includeLocation : boolean
+    -isAppenderThread : ThreadLocal<Boolean>
+    -queue : BlockingQueue<Serializable>
+    -queueSize : int
+    -thread : AsyncThread
+    -threadSequence : AtomicLong
+    -AsyncAppender(name: String, filter: Filter, appenderRefs: AppenderRef[], errorRef: String, queueSize: int, blocking: boolean, ignoreExceptions: boolean, config: Configuration, includeLocation: boolean)
+    +append(logEvent: LogEvent)
+    +createAppender(appenderRefs: AppenderRef[], errorRef: String, blocking: boolean, size: int, name: String, includeLocation: boolean, filter: Filter, config: Configuration, ignoreExceptions: boolean) AsyncAppender
+    +getAppenderRefStrings() String[]
+    +getErrorRef() String
+    +getQueueCapacity() int
+    +getQueueRemainingCapacity() int
+    +isBlocking() boolean
+    +isIncludeLocation() boolean
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_AsyncAppender_AsyncThread["AsyncAppender.AsyncThread"] {
+    -appenders : List<AppenderControl>
+    -queue : BlockingQueue<Serializable>
+    -shutdown : boolean
+    +AsyncThread(appenders: List<AppenderControl>, queue: BlockingQueue<Serializable>)
+    ~callAppenders(event: Log4jLogEvent) boolean
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_appender_AsyncAppenderNoLocationTest["AsyncAppenderNoLocationTest"] {
+    -app : ListAppender
+    +init : InitialLoggerContext
+    +after()
+    +setUp()
+    +testNoLocation()
+  }
+  class java_org_apache_logging_log4j_core_appender_AsyncAppenderTest["AsyncAppenderTest"] {
+    -CONFIG : String
+    -config : Configuration
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +after()
+    +cleanupClass()
+    +rewriteTest()
+    +setupClass()
+    +testException()
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender["ConsoleAppender"] {
+    -JANSI_CLASS : String
+    -factory : ConsoleManagerFactory
+    -ConsoleAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: OutputStreamManager, ignoreExceptions: boolean)
+    +createAppender(layout: Layout<? extends Serializable>, filter: Filter, targetStr: String, name: String, follow: String, ignore: String) ConsoleAppender
+    -getManager(follow: boolean, target: Target, layout: Layout<? extends Serializable>) OutputStreamManager
+    -getOutputStream(follow: boolean, target: Target) OutputStream
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender_ConsoleManagerFactory["ConsoleAppender.ConsoleManagerFactory"] {
+    +createManager(name: String, data: FactoryData) OutputStreamManager
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender_FactoryData["ConsoleAppender.FactoryData"] {
+    -layout : Layout<? extends Serializable>
+    -os : OutputStream
+    -type : String
+    +FactoryData(os: OutputStream, type: String, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender_SystemErrStream["ConsoleAppender.SystemErrStream"] {
+    +SystemErrStream()
+    +close()
+    +flush()
+    +write(b: byte[])
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender_SystemOutStream["ConsoleAppender.SystemOutStream"] {
+    +SystemOutStream()
+    +close()
+    +flush()
+    +write(b: byte[])
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppender_Target["ConsoleAppender.Target"]
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiMessagesMain["ConsoleAppenderAnsiMessagesMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiStyleJira180Main["ConsoleAppenderAnsiStyleJira180Main"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiStyleJira272Main["ConsoleAppenderAnsiStyleJira272Main"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiStyleJira319Main["ConsoleAppenderAnsiStyleJira319Main"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiStyleLayoutMain["ConsoleAppenderAnsiStyleLayoutMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderAnsiStyleNameLayoutMain["ConsoleAppenderAnsiStyleNameLayoutMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderHighlightLayoutDefaultMain["ConsoleAppenderHighlightLayoutDefaultMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderHighlightLayoutLogbackMain["ConsoleAppenderHighlightLayoutLogbackMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderHighlightLayoutMain["ConsoleAppenderHighlightLayoutMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderNoAnsiStyleLayoutMain["ConsoleAppenderNoAnsiStyleLayoutMain"] {
+    -LOG : Logger
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_ConsoleAppenderTest["ConsoleAppenderTest"] {
+    -baos : ByteArrayOutputStream
+    +after()
+    +before()
+    +testFollow()
+  }
+  class java_org_apache_logging_log4j_core_appender_DefaultErrorHandler["DefaultErrorHandler"] {
+    -EXCEPTION_INTERVAL : int
+    -LOGGER : Logger
+    -MAX_EXCEPTIONS : int
+    -appender : Appender
+    -exceptionCount : int
+    -lastException : long
+    +DefaultErrorHandler(appender: Appender)
+    +error(msg: String)
+    +error(msg: String, event: LogEvent, t: Throwable)
+    +error(msg: String, t: Throwable)
+  }
+  class java_org_apache_logging_log4j_core_appender_FailoverAppender["FailoverAppender"] {
+    -DEFAULT_INTERVAL_SECONDS : int
+    -config : Configuration
+    -failoverAppenders : List<AppenderControl>
+    -failovers : String[]
+    -intervalMillis : long
+    -nextCheckMillis : long
+    -primary : AppenderControl
+    -primaryRef : String
+    -FailoverAppender(name: String, filter: Filter, primary: String, failovers: String[], intervalMillis: int, config: Configuration, ignoreExceptions: boolean)
+    +append(event: LogEvent)
+    -callAppender(event: LogEvent)
+    +createAppender(name: String, primary: String, failovers: String[], retryIntervalString: String, config: Configuration, filter: Filter, ignore: String) FailoverAppender
+    -failover(event: LogEvent, ex: Exception)
+    +start()
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_FailoverAppenderTest["FailoverAppenderTest"] {
+    -app : ListAppender
+    -foApp : FailOnceAppender
+    +init : InitialLoggerContext
+    -logger : Logger
+    -onceLogger : Logger
+    +setUp()
+    +tearDown()
+    +testFailover()
+    +testRecovery()
+  }
+  class java_org_apache_logging_log4j_core_appender_FailoversPlugin["FailoversPlugin"] {
+    -LOGGER : Logger
+    -FailoversPlugin()
+    +createFailovers() String[]
+  }
+  class java_org_apache_logging_log4j_core_appender_FileAppender["FileAppender"] {
+    -DEFAULT_BUFFER_SIZE : int
+    -advertisement : Object
+    -advertiser : Advertiser
+    -fileName : String
+    -FileAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: FileManager, filename: String, ignoreExceptions: boolean, immediateFlush: boolean, advertiser: Advertiser)
+    +createAppender(fileName: String, append: String, locking: String, name: String, immediateFlush: String, ignore: String, bufferedIo: String, bufferSizeStr: String, layout: Layout<? extends Serializable>, filter: Filter, advertise: String, advertiseUri: String, config: Configuration) FileAppender
+    +getFileName() String
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_FileAppenderTest["FileAppenderTest"] {
+    -FILENAME : String
+    -THREADS : int
+    +files : CleanFiles
+    +cleanupClass()
+    +testAppender()
+    +testLockingAppender()
+    +testMultipleAppenders()
+    +testMultipleLockedAppenders()
+    +testMultipleVMs()
+    +testSmallestBufferSize()
+    -verifyFile(count: int)
+    -writer(lock: boolean, count: int, name: String)
+  }
+  class java_org_apache_logging_log4j_core_appender_FileAppenderTest_FileWriterRunnable["FileAppenderTest.FileWriterRunnable"] {
+    -count : int
+    -lock : boolean
+    +FileWriterRunnable(lock: boolean, count: int)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_appender_FileAppenderTest_ProcessTest["FileAppenderTest.ProcessTest"] {
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_appender_FileManager["FileManager"] {
+    -FACTORY : FileManagerFactory
+    -advertiseURI : String
+    -bufferSize : int
+    -isAppend : boolean
+    -isLocking : boolean
+    #FileManager(fileName: String, os: OutputStream, append: boolean, locking: boolean, advertiseURI: String, layout: Layout<? extends Serializable>, bufferSize: int)
+    +getBufferSize() int
+    +getContentFormat() Map<String, String>
+    +getFileManager(fileName: String, append: boolean, locking: boolean, bufferedIo: boolean, advertiseUri: String, layout: Layout<? extends Serializable>, bufferSize: int) FileManager
+    +getFileName() String
+    +isAppend() boolean
+    +isLocking() boolean
+    #write(bytes: byte[], offset: int, length: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_FileManager_FactoryData["FileManager.FactoryData"] {
+    -advertiseURI : String
+    -append : boolean
+    -bufferSize : int
+    -bufferedIO : boolean
+    -layout : Layout<? extends Serializable>
+    -locking : boolean
+    +FactoryData(append: boolean, locking: boolean, bufferedIO: boolean, bufferSize: int, advertiseURI: String, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_appender_FileManager_FileManagerFactory["FileManager.FileManagerFactory"] {
+    +createManager(name: String, data: FactoryData) FileManager
+  }
+  class java_org_apache_logging_log4j_core_appender_JsonCompleteFileAppenderTest["JsonCompleteFileAppenderTest"] {
+    +chain : RuleChain
+    -files : CleanFiles
+    -init : InitialLoggerContext
+    -logFile : File
+    +testFlushAtEndOfBatch()
+  }
+  class java_org_apache_logging_log4j_core_appender_ManagerFactory["ManagerFactory"] {
+    <<interface>>
+    ~createManager(name: String, data: T) M
+  }
+  class java_org_apache_logging_log4j_core_appender_OutputStreamAppenderTest["OutputStreamAppenderTest"] {
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_OutputStreamManager["OutputStreamManager"] {
+    #layout : Layout<?>
+    -os : OutputStream
+    #OutputStreamManager(os: OutputStream, streamName: String, layout: Layout<?>)
+    #close()
+    +flush()
+    +getManager(name: String, data: T, factory: ManagerFactory<? extends OutputStreamManager, T>) OutputStreamManager
+    #getOutputStream() OutputStream
+    +isOpen() boolean
+    +releaseSub()
+    #setOutputStream(os: OutputStream)
+    #write(bytes: byte[])
+    #write(bytes: byte[], offset: int, length: int)
+    #writeFooter()
+  }
+  class java_org_apache_logging_log4j_core_appender_ProgressConsoleTest["ProgressConsoleTest"] {
+    -LOG : Logger
+    +main(args: String[])
+    -updateProgress(progressPercentage: double)
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileAppender["RandomAccessFileAppender"] {
+    -advertisement : Object
+    -advertiser : Advertiser
+    -fileName : String
+    -RandomAccessFileAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: RandomAccessFileManager, filename: String, ignoreExceptions: boolean, immediateFlush: boolean, advertiser: Advertiser)
+    +append(event: LogEvent)
+    +createAppender(fileName: String, append: String, name: String, immediateFlush: String, bufferSizeStr: String, ignore: String, layout: Layout<? extends Serializable>, filter: Filter, advertise: String, advertiseURI: String, config: Configuration) RandomAccessFileAppender
+    +getBufferSize() int
+    +getFileName() String
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileAppenderTests["RandomAccessFileAppenderTests"] {
+    +chain : RuleChain
+    -files : CleanFiles
+    -init : InitialLoggerContext
+    -locationEnabled : boolean
+    -logFile : File
+    +RandomAccessFileAppenderTests(testName: String, locationEnabled: boolean)
+    +data() Collection<Object[]>
+    +testRandomAccessConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileManager["RandomAccessFileManager"] {
+    ~DEFAULT_BUFFER_SIZE : int
+    -FACTORY : RandomAccessFileManagerFactory
+    -advertiseURI : String
+    -buffer : ByteBuffer
+    -isEndOfBatch : ThreadLocal<Boolean>
+    -isImmediateFlush : boolean
+    -randomAccessFile : RandomAccessFile
+    #RandomAccessFileManager(file: RandomAccessFile, fileName: String, os: OutputStream, immediateFlush: boolean, bufferSize: int, advertiseURI: String, layout: Layout<? extends Serializable>)
+    +close()
+    +flush()
+    +getBufferSize() int
+    +getContentFormat() Map<String, String>
+    +getFileManager(fileName: String, append: boolean, isFlush: boolean, bufferSize: int, advertiseURI: String, layout: Layout<? extends Serializable>) RandomAccessFileManager
+    +getFileName() String
+    +isEndOfBatch() Boolean
+    +setEndOfBatch(isEndOfBatch: boolean)
+    #write(bytes: byte[], offset: int, length: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileManager_DummyOutputStream["RandomAccessFileManager.DummyOutputStream"] {
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileManager_FactoryData["RandomAccessFileManager.FactoryData"] {
+    -advertiseURI : String
+    -append : boolean
+    -bufferSize : int
+    -immediateFlush : boolean
+    -layout : Layout<? extends Serializable>
+    +FactoryData(append: boolean, immediateFlush: boolean, bufferSize: int, advertiseURI: String, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileManager_RandomAccessFileManagerFactory["RandomAccessFileManager.RandomAccessFileManagerFactory"] {
+    +createManager(name: String, data: FactoryData) RandomAccessFileManager
+  }
+  class java_org_apache_logging_log4j_core_appender_RandomAccessFileManagerTest["RandomAccessFileManagerTest"] {
+    +testAppendDoesNotOverwriteExistingFile()
+    +testConfigurableBufferSize()
+    +testWrite_dataExceedingBufferSize()
+    +testWrite_dataExceedingMinBufferSize()
+    +testWrite_multiplesOfBufferSize()
+  }
+  class java_org_apache_logging_log4j_core_appender_RollingFileAppender["RollingFileAppender"] {
+    -DEFAULT_BUFFER_SIZE : int
+    -advertisement : Object
+    -advertiser : Advertiser
+    -fileName : String
+    -filePattern : String
+    -RollingFileAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: RollingFileManager, fileName: String, filePattern: String, ignoreExceptions: boolean, immediateFlush: boolean, advertiser: Advertiser)
+    +append(event: LogEvent)
+    +createAppender(fileName: String, filePattern: String, append: String, name: String, bufferedIO: String, bufferSizeStr: String, immediateFlush: String, policy: TriggeringPolicy, strategy: RolloverStrategy, layout: Layout<? extends Serializable>, filter: Filter, ignore: String, advertise: String, advertiseURI: String, config: Configuration) RollingFileAppender
+    +getFileName() String
+    +getFilePattern() String
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_RollingRandomAccessFileAppender["RollingRandomAccessFileAppender"] {
+    -advertisement : Object
+    -advertiser : Advertiser
+    -fileName : String
+    -filePattern : String
+    -RollingRandomAccessFileAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: RollingFileManager, fileName: String, filePattern: String, ignoreExceptions: boolean, immediateFlush: boolean, bufferSize: int, advertiser: Advertiser)
+    +append(event: LogEvent)
+    +createAppender(fileName: String, filePattern: String, append: String, name: String, immediateFlush: String, bufferSizeStr: String, policy: TriggeringPolicy, strategy: RolloverStrategy, layout: Layout<? extends Serializable>, filter: Filter, ignore: String, advertise: String, advertiseURI: String, config: Configuration) RollingRandomAccessFileAppender
+    +getBufferSize() int
+    +getFileName() String
+    +getFilePattern() String
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_RollingRandomAccessFileAppenderRolloverTest["RollingRandomAccessFileAppenderRolloverTest"] {
+    +beforeClass()
+    +testRollover()
+  }
+  class java_org_apache_logging_log4j_core_appender_SmtpAppender["SmtpAppender"] {
+    -DEFAULT_BUFFER_SIZE : int
+    -manager : SmtpManager
+    -SmtpAppender(name: String, filter: Filter, layout: Layout<? extends Serializable>, manager: SmtpManager, ignoreExceptions: boolean)
+    +append(event: LogEvent)
+    +createAppender(name: String, to: String, cc: String, bcc: String, from: String, replyTo: String, subject: String, smtpProtocol: String, smtpHost: String, smtpPortStr: String, smtpUsername: String, smtpPassword: String, smtpDebug: String, bufferSizeStr: String, layout: Layout<? extends Serializable>, filter: Filter, ignore: String) SmtpAppender
+    +isFiltered(event: LogEvent) boolean
+  }
+  class java_org_apache_logging_log4j_core_appender_SmtpAppenderTest["SmtpAppenderTest"] {
+    -HOST : String
+    -PORT : String
+    -PORTNUM : int
+    +testCyclicBuffer()
+    +testDelivery()
+    +testMessageFactorySetFrom()
+    +testMessageFactorySetRecipients()
+    +testMessageFactorySetReplyTo()
+    +testMessageFactorySetSubject()
+  }
+  class java_org_apache_logging_log4j_core_appender_SocketAppender["SocketAppender"] {
+    -advertisement : Object
+    -advertiser : Advertiser
+    #SocketAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, manager: AbstractSocketManager, ignoreExceptions: boolean, immediateFlush: boolean, advertiser: Advertiser)
+    +createAppender(host: String, portNum: String, protocolStr: String, sslConfig: SslConfiguration, delay: String, immediateFail: String, name: String, immediateFlush: String, ignore: String, layout: Layout<? extends Serializable>, filter: Filter, advertise: String, config: Configuration) SocketAppender
+    #createSocketManager(name: String, protocol: Protocol, host: String, port: int, sslConfig: SslConfiguration, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>) AbstractSocketManager
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_SocketAppenderTest["SocketAppenderTest"] {
+    -DYN_PORT : String
+    -ERROR_PORT : String
+    -PORT : String
+    -PORTNUM1 : int
+    -PORTNUM2 : int
+    ~context : LoggerContext
+    -list : BlockingQueue<LogEvent>
+    ~root : Logger
+    -tcpCount : int
+    -tcpServer : TCPSocketServer
+    -udpCount : int
+    -udpServer : UDPSocketServer
+    +cleanupClass()
+    +setupClass()
+    +teardown()
+    +testDefaultProtocol()
+    +testTcpAppender()
+    +testTcpAppenderDeadlock()
+    +testTcpAppenderNoWait()
+    +testUdpAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_SocketAppenderTest_TCPSocketServer["SocketAppenderTest.TCPSocketServer"] {
+    -shutdown : boolean
+    -sock : ServerSocket
+    +TCPSocketServer(port: int)
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_appender_SocketAppenderTest_UDPSocketServer["SocketAppenderTest.UDPSocketServer"] {
+    -shutdown : boolean
+    -sock : DatagramSocket
+    -thread : Thread
+    +UDPSocketServer()
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_appender_SyslogAppender["SyslogAppender"] {
+    #RFC5424 : String
+    #SyslogAppender(name: String, layout: Layout<? extends Serializable>, filter: Filter, ignoreExceptions: boolean, immediateFlush: boolean, manager: AbstractSocketManager, advertiser: Advertiser)
+    +createAppender(host: String, port: int, protocolStr: String, sslConfig: SslConfiguration, reconnectionDelay: int, immediateFail: boolean, name: String, immediateFlush: boolean, ignoreExceptions: boolean, facility: Facility, id: String, enterpriseNumber: int, includeMdc: boolean, mdcId: String, mdcPrefix: String, eventPrefix: String, newLine: boolean, escapeNL: String, appName: String, msgId: String, excludes: String, includes: String, required: String, format: String, filter: Filter, config: Configuration, charsetName: Charset, exceptionPattern: String, loggerFields: LoggerFields[], advertise: boolean) SyslogAppender
+  }
+  class java_org_apache_logging_log4j_core_appender_SyslogAppenderTest["SyslogAppenderTest"] {
+    +SyslogAppenderTest()
+    -createAppender(protocol: String, format: String) SyslogAppender
+    #initAppender(transportFormat: String, messageFormat: String)
+    #initTCPTestEnvironment(messageFormat: String)
+    #initUDPTestEnvironment(messageFormat: String)
+    +setUp()
+    +teardown()
+    +testDefaultAppender()
+    +testTCPAppender()
+    +testTCPStructuredAppender()
+    +testUDPAppender()
+    +testUDPStructuredAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_SyslogAppenderTestBase["SyslogAppenderTestBase"] {
+    #DEFAULT_TIMEOUT_IN_MS : int
+    #PORTNUM : int
+    #appender : SyslogAppender
+    #ctx : LoggerContext
+    #includeNewLine : boolean
+    #line1 : String
+    #root : Logger
+    #sentMessages : List<String>
+    #syslogServer : MockSyslogServer
+    #checkTheEqualityOfSentAndReceivedMessages()
+    #checkTheNumberOfSentAndReceivedMessages()
+    #getReceivedMessages(timeOutInMs: int) List<String>
+    #initRootLogger(appender: Appender)
+    #removeAppenders()
+    #sendAndCheckLegacyBSDMessage(message: String)
+    #sendAndCheckLegacyBSDMessages(messagesToSend: List<String>)
+    #sendAndCheckStructuredMessage()
+    #sendAndCheckStructuredMessages(numberOfMessages: int)
+    #sendLegacyBSDMessage(message: String)
+    #sendStructuredMessage()
+    +setupClass()
+  }
+  class java_org_apache_logging_log4j_core_appender_TlsSyslogAppenderTest["TlsSyslogAppenderTest"] {
+    -messageFormat : TlsSyslogMessageFormat
+    -serverSocketFactory : SSLServerSocketFactory
+    -sslConfig : SslConfiguration
+    +TlsSyslogAppenderTest()
+    -createAppender() SyslogAppender
+    #initAppender()
+    -initServerSocketFactory()
+    -initTlsTestEnvironment(numberOfMessages: int, messageFormat: TlsSyslogMessageFormat)
+    +sendLargeLegacyBsdMessageOverTls()
+    +sendLegacyBsdMessagesOverTls()
+    +sendStructuredMessageOverTls()
+    +sendStructuredMessagesOverTls()
+  }
+  class java_org_apache_logging_log4j_core_appender_TlsSyslogFrame["TlsSyslogFrame"] {
+    +SPACE : char
+    -message : String
+    -messageLengthInBytes : int
+    +TlsSyslogFrame(message: String)
+    +equals(frame: Object) boolean
+    +equals(frame: TlsSyslogFrame) boolean
+    +getBytes() byte[]
+    +getMessage() String
+    -isLengthEquals(frame: TlsSyslogFrame) boolean
+    -isMessageEquals(frame: TlsSyslogFrame) boolean
+    -setLengthInBytes()
+    +setMessage(message: String)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_TlsSyslogFrameTest["TlsSyslogFrameTest"] {
+    -TESTMESSAGE : String
+    +checkGetBytes()
+    +equals()
+    -getByteRepresentation(message: String) byte[]
+    +messageSetByConstructor()
+    +messageSetBySetter()
+    +notEquals()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlCompactFileAppenderTest["XmlCompactFileAppenderTest"] {
+    +beforeClass()
+    +testFlushAtEndOfBatch()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlCompactFileAppenderValidationTest["XmlCompactFileAppenderValidationTest"] {
+    -loggerContext : LoggerContext
+    +after()
+    +before()
+    +validateXmlNoEvents()
+    +validateXmlSchema()
+    -validateXmlSchema(file: File)
+    +validateXmlSchemaThrowable()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlCompactFileAsyncAppenderValidationTest["XmlCompactFileAsyncAppenderValidationTest"] {
+    +beforeClass()
+    -validateXmlSchema(file: File)
+    +validateXmlSchemaNoEvents()
+    +validateXmlSchemaSimple()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlCompleteFileAppenderTest["XmlCompleteFileAppenderTest"] {
+    +beforeClass()
+    +testFlushAtEndOfBatch()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlFileAppenderTest["XmlFileAppenderTest"] {
+    +beforeClass()
+    +testFlushAtEndOfBatch()
+  }
+  class java_org_apache_logging_log4j_core_appender_XmlRandomAccessFileAppenderTest["XmlRandomAccessFileAppenderTest"] {
+    +beforeClass()
+    +testFlushAtEndOfBatch()
+  }
+  java_org_apache_logging_log4j_core_appender_AbstractManager --* java_org_apache_logging_log4j_core_appender_AbstractManager : MAP
+  java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender --|> java_org_apache_logging_log4j_core_appender_AbstractAppender
+  java_org_apache_logging_log4j_core_appender_AsyncAppender --> java_org_apache_logging_log4j_core_appender_AsyncAppender_AsyncThread : thread
+  java_org_apache_logging_log4j_core_appender_AsyncAppender --|> java_org_apache_logging_log4j_core_appender_AbstractAppender
+  java_org_apache_logging_log4j_core_appender_ConsoleAppender --* java_org_apache_logging_log4j_core_appender_ConsoleAppender_ConsoleManagerFactory : factory
+  java_org_apache_logging_log4j_core_appender_ConsoleAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_ConsoleAppender_ConsoleManagerFactory ..|> java_org_apache_logging_log4j_core_appender_ManagerFactory
+  java_org_apache_logging_log4j_core_appender_FailoverAppender --|> java_org_apache_logging_log4j_core_appender_AbstractAppender
+  java_org_apache_logging_log4j_core_appender_FileAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_FileManager --* java_org_apache_logging_log4j_core_appender_FileManager_FileManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_appender_FileManager --|> java_org_apache_logging_log4j_core_appender_OutputStreamManager
+  java_org_apache_logging_log4j_core_appender_FileManager_FileManagerFactory ..|> java_org_apache_logging_log4j_core_appender_ManagerFactory
+  java_org_apache_logging_log4j_core_appender_OutputStreamManager --|> java_org_apache_logging_log4j_core_appender_AbstractManager
+  java_org_apache_logging_log4j_core_appender_RandomAccessFileAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_RandomAccessFileManager --* java_org_apache_logging_log4j_core_appender_RandomAccessFileManager_RandomAccessFileManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_appender_RandomAccessFileManager --|> java_org_apache_logging_log4j_core_appender_OutputStreamManager
+  java_org_apache_logging_log4j_core_appender_RandomAccessFileManager_RandomAccessFileManagerFactory ..|> java_org_apache_logging_log4j_core_appender_ManagerFactory
+  java_org_apache_logging_log4j_core_appender_RollingFileAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_RollingRandomAccessFileAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_SmtpAppender --|> java_org_apache_logging_log4j_core_appender_AbstractAppender
+  java_org_apache_logging_log4j_core_appender_SocketAppender --|> java_org_apache_logging_log4j_core_appender_AbstractOutputStreamAppender
+  java_org_apache_logging_log4j_core_appender_SocketAppenderTest --> java_org_apache_logging_log4j_core_appender_SocketAppenderTest_TCPSocketServer : tcpServer
+  java_org_apache_logging_log4j_core_appender_SocketAppenderTest --> java_org_apache_logging_log4j_core_appender_SocketAppenderTest_UDPSocketServer : udpServer
+  java_org_apache_logging_log4j_core_appender_SyslogAppender --|> java_org_apache_logging_log4j_core_appender_SocketAppender
+  java_org_apache_logging_log4j_core_appender_SyslogAppenderTest --|> java_org_apache_logging_log4j_core_appender_SyslogAppenderTestBase
+  java_org_apache_logging_log4j_core_appender_SyslogAppenderTestBase --> java_org_apache_logging_log4j_core_appender_SyslogAppender : appender
+  java_org_apache_logging_log4j_core_appender_TlsSyslogAppenderTest --|> java_org_apache_logging_log4j_core_appender_SyslogAppenderTest

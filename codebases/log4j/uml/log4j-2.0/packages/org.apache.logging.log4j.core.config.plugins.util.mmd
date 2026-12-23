@@ -1,0 +1,228 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_config_plugins_util_PluginBuilder["PluginBuilder"] {
+    -LOGGER : Logger
+    -clazz : Class<T>
+    -configuration : Configuration
+    -event : LogEvent
+    -node : Node
+    -pluginType : PluginType<T>
+    +PluginBuilder(pluginType: PluginType<T>)
+    +build() T
+    -checkForRemainingAttributes()
+    -createBuilder(clazz: Class<T>) Builder<T>
+    -extractPluginAliases() String[]
+    -findFactoryMethod(clazz: Class<T>) Method
+    +forLogEvent(event: LogEvent) PluginBuilder<T>
+    -generateParameters(factory: Method) Object[]
+    -injectFields(builder: Builder<T>)
+    -verify()
+    -verifyNodeChildrenUsed()
+    +withConfiguration(configuration: Configuration) PluginBuilder<T>
+    +withConfigurationNode(node: Node) PluginBuilder<T>
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_PluginManager["PluginManager"] {
+    -LOGGER : Logger
+    -REGISTRY : PluginRegistry<PluginType<?>>
+    -category : String
+    -plugins : Map<String, PluginType<?>>
+    +PluginManager(category: String)
+    +addPackage(p: String)
+    +collectPlugins()
+    +collectPlugins(preLoad: boolean)
+    -decode(loader: ResourceLoader) PluginRegistry<PluginType<?>>
+    +getPluginType(name: String) PluginType<?>
+    +getPlugins() Map<String, PluginType<?>>
+    +loadPlugins(loader: ResourceLoader)
+    +main(args: String[])
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_PluginRegistry["PluginRegistry"] {
+    -categories : ConcurrentMap<String, ConcurrentMap<String, T>>
+    +clear()
+    +getCategories() Set<Map.Entry<String, ConcurrentMap<String, T>>>
+    +getCategory(category: String) ConcurrentMap<String, T>
+    +getCategoryCount() int
+    +hasCategory(category: String) boolean
+    +isEmpty() boolean
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_PluginType["PluginType"] {
+    -deferChildren : boolean
+    -elementName : String
+    -pluginClass : Class<T>
+    -printObject : boolean
+    -serialVersionUID : long
+    +PluginType(clazz: Class<T>, name: String, printObj: boolean, deferChildren: boolean)
+    +getElementName() String
+    +getPluginClass() Class<T>
+    +isDeferChildren() boolean
+    +isObjectPrintable() boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_ResolverUtil["ResolverUtil"] {
+    -BUNDLE_RESOURCE : String
+    -LOGGER : Logger
+    -VFSZIP : String
+    -classMatches : Set<Class<?>>
+    -classloader : ClassLoader
+    -resourceMatches : Set<URI>
+    #addIfMatching(test: Test, fqn: String)
+    -close(jarStream: JarInputStream, source: Object)
+    ~extractPath(url: URL) String
+    +find(test: Test)
+    +findInPackage(test: Test, packageName: String)
+    +getClassLoader() ClassLoader
+    +getClasses() Set<Class<?>>
+    +getResources() Set<URI>
+    -isTestApplicable(test: Test, path: String) boolean
+    -loadImplementationsInBundle(test: Test, packageName: String)
+    -loadImplementationsInDirectory(test: Test, parent: String, location: File)
+    -loadImplementationsInJar(test: Test, parent: String, jarFile: File)
+    -loadImplementationsInJar(test: Test, parent: String, path: String, stream: JarInputStream)
+    +setClassLoader(classloader: ClassLoader)
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_ResolverUtil_Test["ResolverUtil.Test"] {
+    <<interface>>
+    ~doesMatchClass() boolean
+    ~doesMatchResource() boolean
+    ~matches(resource: URI) boolean
+    ~matches(type: Class<?>) boolean
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_ResolverUtilTest["ResolverUtilTest"] {
+    +testExtractPathFromFileUrl()
+    +testExtractPathFromFileUrlDecodedIfFileDoesNotExist()
+    +testExtractPathFromFileUrlNotDecodedIfFileExists()
+    +testExtractPathFromFtpUrl()
+    +testExtractPathFromFtpUrlWithPlusCharacters()
+    +testExtractPathFromHttpUrl()
+    +testExtractPathFromHttpUrlWithPlusCharacters()
+    +testExtractPathFromHttpsComplexUrl()
+    +testExtractPathFromJarUrl()
+    +testExtractPathFromJarUrlDecodedIfFileDoesNotExist()
+    +testExtractPathFromJarUrlNotDecodedIfFileExists()
+    +testExtractPathFromResourceBundleUrl()
+    +testExtractPathFromResourceBundleUrlWithPlusCharacters()
+    +testExtractPathFromVfszipUrl()
+    +testExtractPathFromVfszipUrlWithPlusCharacters()
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter["TypeConverter"] {
+    <<interface>>
+    ~convert(s: String) T
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters["TypeConverters"] {
+    -LOGGER : Logger
+    -registry : Map<Class<?>, TypeConverter<?>>
+    -TypeConverters()
+    +convert(s: String, clazz: Class<?>, defaultValue: Object) Object
+    +findTypeConverter(clazz: Class<?>) TypeConverter<?>
+    -parseDefaultValue(converter: TypeConverter<?>, defaultValue: Object) Object
+    +registerTypeConverter(clazz: Class<?>, converter: TypeConverter<?>)
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BigDecimalConverter["TypeConverters.BigDecimalConverter"] {
+    +convert(s: String) BigDecimal
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BigIntegerConverter["TypeConverters.BigIntegerConverter"] {
+    +convert(s: String) BigInteger
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BooleanConverter["TypeConverters.BooleanConverter"] {
+    +convert(s: String) Boolean
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ByteArrayConverter["TypeConverters.ByteArrayConverter"] {
+    -PREFIX_0x : String
+    -PREFIX_BASE64 : String
+    +convert(value: String) byte[]
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ByteConverter["TypeConverters.ByteConverter"] {
+    +convert(s: String) Byte
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharArrayConverter["TypeConverters.CharArrayConverter"] {
+    +convert(s: String) char[]
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharacterConverter["TypeConverters.CharacterConverter"] {
+    +convert(s: String) Character
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharsetConverter["TypeConverters.CharsetConverter"] {
+    +convert(s: String) Charset
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ClassConverter["TypeConverters.ClassConverter"] {
+    +convert(s: String) Class<?>
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_DoubleConverter["TypeConverters.DoubleConverter"] {
+    +convert(s: String) Double
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_EnumConverter["TypeConverters.EnumConverter"] {
+    -clazz : Class<E>
+    -EnumConverter(clazz: Class<E>)
+    +convert(s: String) E
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_FileConverter["TypeConverters.FileConverter"] {
+    +convert(s: String) File
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_FloatConverter["TypeConverters.FloatConverter"] {
+    +convert(s: String) Float
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_Holder["TypeConverters.Holder"] {
+    -INSTANCE : TypeConverters
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_IntegerConverter["TypeConverters.IntegerConverter"] {
+    +convert(s: String) Integer
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_LevelConverter["TypeConverters.LevelConverter"] {
+    +convert(s: String) Level
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_LongConverter["TypeConverters.LongConverter"] {
+    +convert(s: String) Long
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_PatternConverter["TypeConverters.PatternConverter"] {
+    +convert(s: String) Pattern
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_SecurityProviderConverter["TypeConverters.SecurityProviderConverter"] {
+    +convert(s: String) Provider
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ShortConverter["TypeConverters.ShortConverter"] {
+    +convert(s: String) Short
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_StringConverter["TypeConverters.StringConverter"] {
+    +convert(s: String) String
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_UriConverter["TypeConverters.UriConverter"] {
+    +convert(s: String) URI
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_UrlConverter["TypeConverters.UrlConverter"] {
+    +convert(s: String) URL
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_util_TypeConvertersTest["TypeConvertersTest"] {
+    -clazz : Class<?>
+    -defaultValue : String
+    -expected : Object
+    -value : String
+    +TypeConvertersTest(value: String, expected: Object, defaultValue: String, clazz: Class<?>)
+    +data() Collection<Object[]>
+    +testConvert()
+  }
+  java_org_apache_logging_log4j_core_config_plugins_util_PluginBuilder --> java_org_apache_logging_log4j_core_config_plugins_util_PluginType : pluginType
+  java_org_apache_logging_log4j_core_config_plugins_util_PluginManager --* java_org_apache_logging_log4j_core_config_plugins_util_PluginRegistry : REGISTRY
+  java_org_apache_logging_log4j_core_config_plugins_util_PluginManager --* java_org_apache_logging_log4j_core_config_plugins_util_PluginType : REGISTRY
+  java_org_apache_logging_log4j_core_config_plugins_util_PluginManager --* java_org_apache_logging_log4j_core_config_plugins_util_PluginType : plugins
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters --* java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter : registry
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BigDecimalConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BigIntegerConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_BooleanConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ByteArrayConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ByteConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharArrayConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharacterConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_CharsetConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ClassConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_DoubleConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_EnumConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_FileConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_FloatConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_Holder --* java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters : INSTANCE
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_IntegerConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_LevelConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_LongConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_PatternConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_SecurityProviderConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_ShortConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_StringConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_UriConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter
+  java_org_apache_logging_log4j_core_config_plugins_util_TypeConverters_UrlConverter ..|> java_org_apache_logging_log4j_core_config_plugins_util_TypeConverter

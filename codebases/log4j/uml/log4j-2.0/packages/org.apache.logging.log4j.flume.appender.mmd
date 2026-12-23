@@ -1,0 +1,386 @@
+classDiagram
+  class java_org_apache_logging_log4j_flume_appender_AbstractFlumeManager["AbstractFlumeManager"] {
+    <<abstract>>
+    +AbstractFlumeManager(name: String)
+    +send(event: Event)
+  }
+  class java_org_apache_logging_log4j_flume_appender_Agent["Agent"] {
+    -DEFAULT_HOST : String
+    -DEFAULT_PORT : int
+    -LOGGER : Logger
+    -host : String
+    -port : int
+    -Agent(host: String, port: int)
+    +createAgent(host: String, port: String) Agent
+    +getHost() String
+    +getPort() int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_flume_appender_BatchEvent["BatchEvent"] {
+    -events : List<Event>
+    +addEvent(event: Event)
+    +getEvents() List<Event>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAppender["FlumeAppender"] {
+    -DEFAULT_LOCK_TIMEOUT_RETRY_COUNT : int
+    -DEFAULT_MAX_DELAY : int
+    -EXCLUDED_PACKAGES : String[]
+    -compressBody : boolean
+    -eventPrefix : String
+    -factory : FlumeEventFactory
+    -manager : AbstractFlumeManager
+    -mdcExcludes : String
+    -mdcIncludes : String
+    -mdcPrefix : String
+    -mdcRequired : String
+    -FlumeAppender(name: String, filter: Filter, layout: Layout<? extends Serializable>, ignoreExceptions: boolean, includes: String, excludes: String, required: String, mdcPrefix: String, eventPrefix: String, compress: boolean, factory: FlumeEventFactory, manager: AbstractFlumeManager)
+    +append(event: LogEvent)
+    +createAppender(agents: Agent[], properties: Property[], embedded: String, type: String, dataDir: String, connectionTimeout: String, requestTimeout: String, agentRetries: String, maxDelay: String, name: String, ignore: String, excludes: String, includes: String, required: String, mdcPrefix: String, eventPrefix: String, compressBody: String, batchSize: String, lockTimeoutRetries: String, factory: FlumeEventFactory, layout: Layout<? extends Serializable>, filter: Filter) FlumeAppender
+    +createEvent(event: LogEvent, includes: String, excludes: String, required: String, mdcPrefix: String, eventPrefix: String, compress: boolean) FlumeEvent
+    +stop()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAppender_ManagerType["FlumeAppender.ManagerType"] {
+    +getType(type: String) ManagerType
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAppenderTest["FlumeAppenderTest"] {
+    -avroLogger : Logger
+    -channel : Channel
+    -eventSource : AvroSource
+    -testPort : String
+    -getBody(event: Event) String
+    -removeAppenders(logger: Logger)
+    +setUp()
+    +setupClass()
+    +teardown()
+    +testBatch()
+    +testConnectionRefused()
+    +testLog4jAvroAppender()
+    +testMultiple()
+    +testNotConnected()
+    +testReconnect()
+    +testStructured()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAvroManager["FlumeAvroManager"] {
+    -MAX_RECONNECTS : int
+    -MINIMUM_TIMEOUT : int
+    -agents : Agent[]
+    -batchSize : int
+    -connectTimeout : int
+    -current : int
+    -factory : AvroManagerFactory
+    -requestTimeout : int
+    -retries : int
+    -rpcClient : RpcClient
+    #FlumeAvroManager(name: String, shortName: String, agents: Agent[], batchSize: int, retries: int, connectTimeout: int, requestTimeout: int)
+    -connect(agents: Agent[], retries: int, connectTimeout: int, requestTimeout: int) RpcClient
+    +getAgents() Agent[]
+    +getBatchSize() int
+    +getConnectTimeout() int
+    +getCurrent() int
+    +getManager(name: String, agents: Agent[], batchSize: int, retries: int, connectTimeout: int, requestTimeout: int) FlumeAvroManager
+    +getRequestTimeout() int
+    +getRetries() int
+    #releaseSub()
+    +send(event: Event)
+    +send(events: BatchEvent)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAvroManager_AvroManagerFactory["FlumeAvroManager.AvroManagerFactory"] {
+    +createManager(name: String, data: FactoryData) FlumeAvroManager
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeAvroManager_FactoryData["FlumeAvroManager.FactoryData"] {
+    -agents : Agent[]
+    -batchSize : int
+    -conntectTimeout : int
+    -name : String
+    -requestTimeout : int
+    -retries : int
+    +FactoryData(name: String, agents: Agent[], batchSize: int, retries: int, connectTimeout: int, requestTimeout: int)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedAgentTest["FlumeEmbeddedAgentTest"] {
+    -CONFIG : String
+    -HOSTNAME : String
+    -alternate : EventCollector
+    -ctx : LoggerContext
+    -primary : EventCollector
+    +cleanupClass()
+    -deleteFiles(file: File) boolean
+    -getBody(event: Event) String
+    +setUp()
+    +setupClass()
+    +teardown()
+    +testFailover()
+    +testLog4Event()
+    +testMultiple()
+    -toStringMap(charSeqMap: Map<CharSequence, CharSequence>) Map<String, String>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedAgentTest_EventCollector["FlumeEmbeddedAgentTest.EventCollector"] {
+    -eventQueue : LinkedBlockingQueue<AvroFlumeEvent>
+    -nettyServer : NettyServer
+    +EventCollector(port: int)
+    +append(event: AvroFlumeEvent) Status
+    +appendBatch(events: List<AvroFlumeEvent>) Status
+    +poll() Event
+    +stop()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedAppenderTest["FlumeEmbeddedAppenderTest"] {
+    -CONFIG : String
+    -HOSTNAME : String
+    -alternate : EventCollector
+    -ctx : LoggerContext
+    -primary : EventCollector
+    +cleanupClass()
+    -deleteFiles(file: File) boolean
+    -getBody(event: Event) String
+    +setUp()
+    +setupClass()
+    +teardown()
+    +testFailover()
+    +testHeaderAddedByInterceptor()
+    +testLog4Event()
+    +testMultiple()
+    +testPerformance()
+    -toStringMap(charSeqMap: Map<CharSequence, CharSequence>) Map<String, String>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedAppenderTest_EventCollector["FlumeEmbeddedAppenderTest.EventCollector"] {
+    -eventQueue : LinkedBlockingQueue<AvroFlumeEvent>
+    -nettyServer : NettyServer
+    +EventCollector(port: int)
+    +append(event: AvroFlumeEvent) Status
+    +appendBatch(events: List<AvroFlumeEvent>) Status
+    +poll() Event
+    +stop()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager["FlumeEmbeddedManager"] {
+    -FILE_SEP : String
+    -IN_MEMORY : String
+    -agent : EmbeddedAgent
+    -factory : FlumeManagerFactory
+    -shortName : String
+    #FlumeEmbeddedManager(name: String, shortName: String, agent: EmbeddedAgent)
+    +getManager(name: String, agents: Agent[], properties: Property[], batchSize: int, dataDir: String) FlumeEmbeddedManager
+    #releaseSub()
+    +send(event: Event)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager_FactoryData["FlumeEmbeddedManager.FactoryData"] {
+    -agents : Agent[]
+    -batchSize : int
+    -dataDir : String
+    -name : String
+    -properties : Property[]
+    +FactoryData(name: String, agents: Agent[], properties: Property[], batchSize: int, dataDir: String)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager_FlumeManagerFactory["FlumeEmbeddedManager.FlumeManagerFactory"] {
+    +createManager(name: String, data: FactoryData) FlumeEmbeddedManager
+    -createProperties(name: String, agents: Agent[], properties: Property[], batchSize: int, dataDir: String) Map<String, String>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEvent["FlumeEvent"] {
+    -DEFAULT_EVENT_PREFIX : String
+    -DEFAULT_MDC_PREFIX : String
+    -EVENT_ID : String
+    -EVENT_TYPE : String
+    ~GUID : String
+    -TIMESTAMP : String
+    -compress : boolean
+    -contextMap : Map<String, String>
+    -event : LogEvent
+    -serialVersionUID : long
+    +FlumeEvent(event: LogEvent, includes: String, excludes: String, required: String, mdcPrefix: String, eventPrefix: String, compress: boolean)
+    #addContextData(prefix: String, fields: Map<String, String>, context: Map<String, String>)
+    #addMapData(prefix: String, fields: Map<String, String>, msg: MapMessage)
+    #addStructuredData(prefix: String, fields: Map<String, String>, msg: StructuredDataMessage)
+    +getContextMap() Map<String, String>
+    +getContextStack() ThreadContext.ContextStack
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+    +isEndOfBatch() boolean
+    +isIncludeLocation() boolean
+    +setBody(body: byte[])
+    +setEndOfBatch(endOfBatch: boolean)
+    +setIncludeLocation(includeLocation: boolean)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumeEventFactory["FlumeEventFactory"] {
+    <<interface>>
+    ~createEvent(event: LogEvent, includes: String, excludes: String, required: String, mdcPrefix: String, eventPrefix: String, compress: boolean) FlumeEvent
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentAppenderTest["FlumePersistentAppenderTest"] {
+    -CONFIG : String
+    -HOSTNAME : String
+    -alternate : EventCollector
+    -ctx : LoggerContext
+    -primary : EventCollector
+    +cleanupClass()
+    -deleteFiles(file: File) boolean
+    -getBody(event: Event) String
+    +setUp()
+    +setupClass()
+    +teardown()
+    +testFailover()
+    +testLog4Event()
+    +testMultiple()
+    +testMultipleConcurrent()
+    +testRFC5424Layout()
+    +testSingle()
+    -toStringMap(charSeqMap: Map<CharSequence, CharSequence>) Map<String, String>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentAppenderTest_EventCollector["FlumePersistentAppenderTest.EventCollector"] {
+    -eventQueue : LinkedBlockingQueue<AvroFlumeEvent>
+    -nettyServer : NettyServer
+    +EventCollector(port: int)
+    +append(event: AvroFlumeEvent) Status
+    +appendBatch(events: List<AvroFlumeEvent>) Status
+    +poll() Event
+    +stop()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentAppenderTest_ReaderThread["FlumePersistentAppenderTest.ReaderThread"] {
+    -fields : boolean[]
+    -start : int
+    -stop : int
+    -ReaderThread(start: int, stop: int, fields: boolean[])
+    +run()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentAppenderTest_WriterThread["FlumePersistentAppenderTest.WriterThread"] {
+    -start : int
+    -stop : int
+    +WriterThread(start: int, stop: int)
+    +run()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager["FlumePersistentManager"] {
+    -DEFAULT_DATA_DIR : String
+    +KEY_PROVIDER : String
+    -LOCK_TIMEOUT_SLEEP_MILLIS : int
+    -MILLIS_PER_SECOND : int
+    -SHUTDOWN_WAIT : int
+    -UTF8 : Charset
+    -database : Database
+    -dbCount : AtomicLong
+    -delay : int
+    -environment : Environment
+    -factory : BDBManagerFactory
+    -gate : Gate
+    -lockTimeoutRetryCount : int
+    -secretKey : SecretKey
+    -threadPool : ExecutorService
+    -worker : WriterThread
+    #FlumePersistentManager(name: String, shortName: String, agents: Agent[], batchSize: int, retries: int, connectionTimeout: int, requestTimeout: int, delay: int, database: Database, environment: Environment, secretKey: SecretKey, lockTimeoutRetryCount: int)
+    -doSend(event: SimpleEvent)
+    +getManager(name: String, agents: Agent[], properties: Property[], batchSize: int, retries: int, connectionTimeout: int, requestTimeout: int, delay: int, lockTimeoutRetryCount: int, dataDir: String) FlumePersistentManager
+    #releaseSub()
+    +send(event: Event)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_BDBManagerFactory["FlumePersistentManager.BDBManagerFactory"] {
+    +createManager(name: String, data: FactoryData) FlumePersistentManager
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_BDBWriter["FlumePersistentManager.BDBWriter"] {
+    -batchSize : long
+    -database : Database
+    -dbCount : AtomicLong
+    -environment : Environment
+    -eventData : byte[]
+    -gate : Gate
+    -keyData : byte[]
+    -lockTimeoutRetryCount : int
+    +BDBWriter(keyData: byte[], eventData: byte[], environment: Environment, database: Database, gate: Gate, dbCount: AtomicLong, batchSize: long, lockTimeoutRetryCount: int)
+    +call() Integer
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_DaemonThreadFactory["FlumePersistentManager.DaemonThreadFactory"] {
+    -POOL_NUMBER : AtomicInteger
+    -group : ThreadGroup
+    -namePrefix : String
+    -threadNumber : AtomicInteger
+    +DaemonThreadFactory()
+    +newThread(r: Runnable) Thread
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_FactoryData["FlumePersistentManager.FactoryData"] {
+    -agents : Agent[]
+    -batchSize : int
+    -connectionTimeout : int
+    -dataDir : String
+    -delay : int
+    -lockTimeoutRetryCount : int
+    -name : String
+    -properties : Property[]
+    -requestTimeout : int
+    -retries : int
+    +FactoryData(name: String, agents: Agent[], batchSize: int, retries: int, connectionTimeout: int, requestTimeout: int, delay: int, lockTimeoutRetryCount: int, dataDir: String, properties: Property[])
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_Gate["FlumePersistentManager.Gate"] {
+    -isOpen : boolean
+    +close()
+    +isOpen() boolean
+    +open()
+    +waitForOpen(timeout: long)
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_WriterThread["FlumePersistentManager.WriterThread"] {
+    -batchSize : int
+    -database : Database
+    -dbCounter : AtomicLong
+    -environment : Environment
+    -gate : Gate
+    -lockTimeoutRetryCount : int
+    -manager : FlumePersistentManager
+    -secretKey : SecretKey
+    -shutdown : boolean
+    +WriterThread(database: Database, environment: Environment, manager: FlumePersistentManager, gate: Gate, batchsize: int, secretKey: SecretKey, dbCount: AtomicLong, lockTimeoutRetryCount: int)
+    -createEvent(data: DatabaseEntry) SimpleEvent
+    +isShutdown() boolean
+    +run()
+    -sendBatch(key: DatabaseEntry, data: DatabaseEntry) boolean
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentPerf["FlumePersistentPerf"] {
+    -CONFIG : String
+    -HOSTNAME : String
+    -alternate : EventCollector
+    -ctx : LoggerContext
+    -primary : EventCollector
+    +cleanupClass()
+    -deleteFiles(file: File) boolean
+    -getBody(event: Event) String
+    +setUp()
+    +setupClass()
+    +teardown()
+    +testPerformance()
+    -toStringMap(charSeqMap: Map<CharSequence, CharSequence>) Map<String, String>
+  }
+  class java_org_apache_logging_log4j_flume_appender_FlumePersistentPerf_EventCollector["FlumePersistentPerf.EventCollector"] {
+    -eventQueue : LinkedBlockingQueue<AvroFlumeEvent>
+    -nettyServer : NettyServer
+    +EventCollector(port: int)
+    +append(event: AvroFlumeEvent) Status
+    +appendBatch(events: List<AvroFlumeEvent>) Status
+    +poll() Event
+    +stop()
+  }
+  class java_org_apache_logging_log4j_flume_appender_Log4jEventSource["Log4jEventSource"] {
+    -LOGGER : Logger
+    -sourceCounter : SourceCounter
+    +Log4jEventSource()
+    +send(event: Event)
+    +start()
+    +stop()
+  }
+  java_org_apache_logging_log4j_flume_appender_FlumeAppender --> java_org_apache_logging_log4j_flume_appender_AbstractFlumeManager : manager
+  java_org_apache_logging_log4j_flume_appender_FlumeAppender --> java_org_apache_logging_log4j_flume_appender_FlumeEventFactory : factory
+  java_org_apache_logging_log4j_flume_appender_FlumeAppender ..|> java_org_apache_logging_log4j_flume_appender_FlumeEventFactory
+  java_org_apache_logging_log4j_flume_appender_FlumeAvroManager --> java_org_apache_logging_log4j_flume_appender_Agent : agents
+  java_org_apache_logging_log4j_flume_appender_FlumeAvroManager --* java_org_apache_logging_log4j_flume_appender_FlumeAvroManager_AvroManagerFactory : factory
+  java_org_apache_logging_log4j_flume_appender_FlumeAvroManager --|> java_org_apache_logging_log4j_flume_appender_AbstractFlumeManager
+  java_org_apache_logging_log4j_flume_appender_FlumeAvroManager_FactoryData --> java_org_apache_logging_log4j_flume_appender_Agent : agents
+  java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager --* java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager_FlumeManagerFactory : factory
+  java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager --|> java_org_apache_logging_log4j_flume_appender_AbstractFlumeManager
+  java_org_apache_logging_log4j_flume_appender_FlumeEmbeddedManager_FactoryData --> java_org_apache_logging_log4j_flume_appender_Agent : agents
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager --* java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_BDBManagerFactory : factory
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager --* java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_Gate : gate
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager --|> java_org_apache_logging_log4j_flume_appender_FlumeAvroManager
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_BDBWriter --> java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_Gate : gate
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_FactoryData --> java_org_apache_logging_log4j_flume_appender_Agent : agents
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_WriterThread --> java_org_apache_logging_log4j_flume_appender_FlumePersistentManager : manager
+  java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_WriterThread --> java_org_apache_logging_log4j_flume_appender_FlumePersistentManager_Gate : gate

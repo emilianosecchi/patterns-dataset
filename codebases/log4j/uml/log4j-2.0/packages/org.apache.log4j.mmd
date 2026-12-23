@@ -1,0 +1,402 @@
+classDiagram
+  class java_org_apache_log4j_Appender["Appender"] {
+    <<interface>>
+    ~addFilter(newFilter: Filter)
+    ~clearFilters()
+    ~close()
+    ~doAppend(event: LoggingEvent)
+    ~getErrorHandler() ErrorHandler
+    ~getFilter() Filter
+    ~getLayout() Layout
+    ~getName() String
+    ~requiresLayout() boolean
+    ~setErrorHandler(errorHandler: ErrorHandler)
+    ~setLayout(layout: Layout)
+    ~setName(name: String)
+  }
+  class java_org_apache_log4j_BasicConfigurationFactory["BasicConfigurationFactory"] {
+    +getConfiguration(name: String, configLocation: URI) Configuration
+    +getConfiguration(source: ConfigurationSource) Configuration
+    +getSupportedTypes() String[]
+  }
+  class java_org_apache_log4j_BasicConfigurationFactory_BasicConfiguration["BasicConfigurationFactory.BasicConfiguration"] {
+    -DEFAULT_LEVEL : String
+    +BasicConfiguration()
+    #doConfigure()
+  }
+  class java_org_apache_log4j_BasicConfigurator["BasicConfigurator"] {
+    #BasicConfigurator()
+    +configure()
+    +configure(appender: Appender)
+    +resetConfiguration()
+  }
+  class java_org_apache_log4j_Category["Category"] {
+    -CONTEXT_MAP : Map<LoggerContext, ConcurrentMap<String, Logger>>
+    -FQCN : String
+    #bundle : ResourceBundle
+    -logger : org.apache.logging.log4j.core.Logger
+    -loggerFactory : LoggerFactory
+    #Category(context: LoggerContext, name: String)
+    -Category(logger: org.apache.logging.log4j.core.Logger)
+    #Category(name: String)
+    +addAppender(appender: Appender)
+    +assertLog(assertion: boolean, msg: String)
+    +callAppenders(event: LoggingEvent)
+    +debug(message: Object)
+    +debug(message: Object, t: Throwable)
+    +error(message: Object)
+    +error(message: Object, t: Throwable)
+    +exists(name: String) boolean
+    +fatal(message: Object)
+    +fatal(message: Object, t: Throwable)
+    +forcedLog(fqcn: String, level: Priority, message: Object, t: Throwable)
+    +getAdditivity() boolean
+    +getAllAppenders() Enumeration
+    +getAppender(name: String) Appender
+    +getChainedPriority() Priority
+    +getCurrentCategories() Enumeration
+    +getEffectiveLevel() Level
+    +getInstance(clazz: Class) Category
+    ~getInstance(context: LoggerContext, clazz: Class) Category
+    ~getInstance(context: LoggerContext, name: String) Category
+    ~getInstance(context: LoggerContext, name: String, factory: LoggerFactory) Category
+    +getInstance(name: String) Category
+    +getLevel() Level
+    ~getLogger() org.apache.logging.log4j.core.Logger
+    -getLoggersMap(context: LoggerContext) ConcurrentMap<String, Logger>
+    +getName() String
+    +getParent() Category
+    +getPriority() Level
+    +getResourceBundle() ResourceBundle
+    +getRoot() Category
+    ~getRoot(context: LoggerContext) Category
+    +info(message: Object)
+    +info(message: Object, t: Throwable)
+    +isAttached(appender: Appender) boolean
+    +isDebugEnabled() boolean
+    +isEnabledFor(level: Priority) boolean
+    -isEnabledFor(level: org.apache.logging.log4j.Level) boolean
+    +isErrorEnabled() boolean
+    +isFatalEnabled() boolean
+    +isInfoEnabled() boolean
+    +isTraceEnabled() boolean
+    +isWarnEnabled() boolean
+    +l7dlog(priority: Priority, key: String, params: Object[], t: Throwable)
+    +l7dlog(priority: Priority, key: String, t: Throwable)
+    +log(fqcn: String, priority: Priority, message: Object, t: Throwable)
+    +log(priority: Priority, message: Object)
+    +log(priority: Priority, message: Object, t: Throwable)
+    -maybeLog(fqcn: String, level: org.apache.logging.log4j.Level, message: Object, throwable: Throwable)
+    +removeAllAppenders()
+    +removeAppender(appender: Appender)
+    +removeAppender(name: String)
+    +setAdditivity(additivity: boolean)
+    +setLevel(level: Level)
+    +setPriority(priority: Priority)
+    +setResourceBundle(bundle: ResourceBundle)
+    +shutdown()
+    +trace(message: Object)
+    +trace(message: Object, t: Throwable)
+    +warn(message: Object)
+    +warn(message: Object, t: Throwable)
+  }
+  class java_org_apache_log4j_Category_PrivateFactory["Category.PrivateFactory"] {
+    +makeNewLoggerInstance(context: LoggerContext, name: String) Logger
+  }
+  class java_org_apache_log4j_Category_PrivateManager["Category.PrivateManager"] {
+    -FQCN : String
+    +getContext() org.apache.logging.log4j.spi.LoggerContext
+    +getLogger(name: String) org.apache.logging.log4j.Logger
+  }
+  class java_org_apache_log4j_CategoryTest["CategoryTest"] {
+    -appender : ListAppender
+    ~cf : ConfigurationFactory
+    +cleanupClass()
+    +setupClass()
+    +testClassName()
+    +testExistingLog4j2Logger()
+    +testForcedLog()
+    +testGetChainedPriorityReturnType()
+    +testL7dlog()
+    +testL7dlog4Param()
+    +testSetPriority()
+  }
+  class java_org_apache_log4j_CategoryTest_MockCategory["CategoryTest.MockCategory"] {
+    +MockCategory(name: String)
+    +info(msg: String)
+  }
+  class java_org_apache_log4j_Layout["Layout"] {
+    <<abstract>>
+    +LINE_SEP_LEN : int
+    +format(event: LoggingEvent) String
+    +getContentType() String
+    +getFooter() String
+    +getHeader() String
+    +ignoresThrowable() boolean
+  }
+  class java_org_apache_log4j_Level["Level"] {
+    +ALL : Level
+    +DEBUG : Level
+    +ERROR : Level
+    +FATAL : Level
+    +INFO : Level
+    +OFF : Level
+    +TRACE : Level
+    +TRACE_INT : int
+    +WARN : Level
+    -serialVersionUID : long
+    #Level(level: int, levelStr: String, syslogEquivalent: int)
+    -readObject(s: ObjectInputStream)
+    #readResolve() Object
+    +toLevel(sArg: String) Level
+    +toLevel(sArg: String, defaultLevel: Level) Level
+    +toLevel(val: int) Level
+    +toLevel(val: int, defaultLevel: Level) Level
+    -writeObject(s: ObjectOutputStream)
+  }
+  class java_org_apache_log4j_LevelTest["LevelTest"] {
+    +testALL()
+    +testCustomLevelSerialization()
+    +testDEBUG()
+    +testDeserializeINFO()
+    +testDotlessLowerI()
+    +testDottedLowerI()
+    +testERROR()
+    +testFATAL()
+    +testINFO()
+    +testIntToAll()
+    +testIntToFatal()
+    +testIntToOff()
+    +testIntToTrace()
+    +testLevelExtendsPriority()
+    +testOFF()
+    +testSerializeINFO()
+    +testStringToTrace()
+    +testTRACE()
+    +testToLevelNull()
+    +testToLevelUnrecognizedInt()
+    +testTrace()
+    +testTraceInt()
+    +testWARN()
+  }
+  class java_org_apache_log4j_LevelTest_CustomLevel["LevelTest.CustomLevel"] {
+    -serialVersionUID : long
+    +CustomLevel()
+  }
+  class java_org_apache_log4j_LogManager["LogManager"] {
+    +CONFIGURATOR_CLASS_KEY : String
+    +DEFAULT_CONFIGURATION_FILE : String
+    +DEFAULT_CONFIGURATION_KEY : String
+    +DEFAULT_INIT_OVERRIDE_KEY : String
+    ~DEFAULT_XML_CONFIGURATION_FILE : String
+    -REPOSITORY : LoggerRepository
+    -LogManager()
+    +exists(name: String) Logger
+    +getCurrentLoggers() Enumeration
+    +getLogger(clazz: Class) Logger
+    +getLogger(name: String) Logger
+    +getLogger(name: String, factory: LoggerFactory) Logger
+    +getLoggerRepository() LoggerRepository
+    +getRootLogger() Logger
+    ~reconfigure()
+    +resetConfiguration()
+    +setRepositorySelector(selector: RepositorySelector, guard: Object)
+    +shutdown()
+  }
+  class java_org_apache_log4j_LogManager_PrivateManager["LogManager.PrivateManager"] {
+    -FQCN : String
+    +getContext() org.apache.logging.log4j.spi.LoggerContext
+    +getLogger(name: String) org.apache.logging.log4j.Logger
+  }
+  class java_org_apache_log4j_LogManager_Repository["LogManager.Repository"] {
+    +addHierarchyEventListener(listener: HierarchyEventListener)
+    +emitNoAppenderWarning(cat: Category)
+    +exists(name: String) Logger
+    +fireAddAppenderEvent(logger: Category, appender: Appender)
+    +getCurrentCategories() Enumeration
+    +getCurrentLoggers() Enumeration
+    +getLogger(name: String) Logger
+    +getLogger(name: String, factory: LoggerFactory) Logger
+    +getRootLogger() Logger
+    +getThreshold() Level
+    +isDisabled(level: int) boolean
+    +resetConfiguration()
+    +setThreshold(level: Level)
+    +setThreshold(val: String)
+    +shutdown()
+  }
+  class java_org_apache_log4j_Logger["Logger"] {
+    ~Logger(context: LoggerContext, name: String)
+    #Logger(name: String)
+    +getLogger(clazz: Class<?>) Logger
+    +getLogger(name: String) Logger
+    +getLogger(name: String, factory: LoggerFactory) Logger
+    +getRootLogger() Logger
+  }
+  class java_org_apache_log4j_Logger_PrivateManager["Logger.PrivateManager"] {
+    -FQCN : String
+    +getContext() org.apache.logging.log4j.spi.LoggerContext
+    +getLogger(name: String) org.apache.logging.log4j.Logger
+  }
+  class java_org_apache_log4j_LoggerTest["LoggerTest"] {
+    ~MSG : String
+    ~a1 : Appender
+    ~a2 : Appender
+    ~cf : ConfigurationFactory
+    ~rbCH : ResourceBundle
+    ~rbFR : ResourceBundle
+    ~rbUS : ResourceBundle
+    +setUpClass()
+    +tearDown()
+    +tearDownClass()
+    +testAdditivity1()
+    +testAdditivity2()
+    +testAdditivity3()
+    +testExists()
+    +testIsTraceEnabled()
+    +testLog()
+    +testRB1()
+    +testRB2()
+    +testRB3()
+    +testTrace()
+    +testTraceWithException()
+  }
+  class java_org_apache_log4j_LoggerTest_CountingAppender["LoggerTest.CountingAppender"] {
+    ~counter : int
+    ~CountingAppender()
+    +append(event: LogEvent)
+    +requiresLayout() boolean
+  }
+  class java_org_apache_log4j_LoggerTest_MyLogger["LoggerTest.MyLogger"] {
+    -logger : Logger
+    +MyLogger(logger: Logger)
+    +logInfo(msg: String, t: Throwable)
+  }
+  class java_org_apache_log4j_LoggingTest["LoggingTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    -config : Configuration
+    -ctx : LoggerContext
+    +before()
+    +cleanupClass()
+    +setupClass()
+    +testParent()
+  }
+  class java_org_apache_log4j_MDC["MDC"] {
+    -localMap : ThreadLocal<Map<String, Object>>
+    -MDC()
+    +clear()
+    +get(key: String) Object
+    +getContext() Hashtable<String, Object>
+    +put(key: String, value: Object)
+    +put(key: String, value: String)
+    +remove(key: String)
+  }
+  class java_org_apache_log4j_NDC["NDC"] {
+    -NDC()
+    +clear()
+    +cloneStack() Stack
+    +get() String
+    +getDepth() int
+    +inherit(stack: Stack<String>)
+    +peek() String
+    +pop() String
+    +push(message: String)
+    +remove()
+    +setMaxDepth(maxDepth: int)
+  }
+  class java_org_apache_log4j_PatternLayout["PatternLayout"] {
+    +PatternLayout(pattern: String)
+    +format(event: LoggingEvent) String
+    +ignoresThrowable() boolean
+  }
+  class java_org_apache_log4j_Priority["Priority"] {
+    +ALL_INT : int
+    +DEBUG : Priority
+    +DEBUG_INT : int
+    +ERROR : Priority
+    +ERROR_INT : int
+    +FATAL : Priority
+    +FATAL_INT : int
+    +INFO : Priority
+    +INFO_INT : int
+    +OFF_INT : int
+    +WARN : Priority
+    +WARN_INT : int
+    ~level : int
+    ~levelStr : String
+    ~syslogEquivalent : int
+    #Priority()
+    #Priority(level: int, levelStr: String, syslogEquivalent: int)
+    +equals(o: Object) boolean
+    +getAllPossiblePriorities() Priority[]
+    +getSyslogEquivalent() int
+    +hashCode() int
+    +isGreaterOrEqual(r: Priority) boolean
+    +toInt() int
+    +toPriority(sArg: String) Priority
+    +toPriority(sArg: String, defaultPriority: Priority) Priority
+    +toPriority(val: int) Priority
+    +toPriority(val: int, defaultPriority: Priority) Priority
+    +toString() String
+  }
+  class java_org_apache_log4j_PriorityTest["PriorityTest"] {
+    +testAllInt()
+    +testDEBUG()
+    +testDebugInt()
+    +testDotlessLowerI()
+    +testDottedLowerI()
+    +testERROR()
+    +testEqualsLevel()
+    +testEqualsNull()
+    +testErrorInt()
+    +testFatal()
+    +testFatalInt()
+    +testGetAllPossiblePriorities()
+    +testINFO()
+    +testInfoInt()
+    +testOffInt()
+    +testToPriorityInt()
+    +testToPriorityIntPriority()
+    +testToPriorityString()
+    +testToPriorityStringPriority()
+    +testWARN()
+    +testWarnInt()
+  }
+  class java_org_apache_log4j_PropertyConfigurator["PropertyConfigurator"] {
+    +configure(configFileName: String)
+    +configure(configURL: URL)
+    +configure(inputStream: InputStream)
+    +configure(properties: Properties)
+    +configureAndWatch(configFilename: String)
+    +configureAndWatch(configFilename: String, delay: long)
+    +doConfigure(configFileName: String, hierarchy: LoggerRepository)
+    +doConfigure(configURL: URL, hierarchy: LoggerRepository)
+    +doConfigure(inputStream: InputStream, hierarchy: LoggerRepository)
+    +doConfigure(properties: Properties, hierarchy: LoggerRepository)
+  }
+  class java_org_apache_log4j_VelocityTest["VelocityTest"] {
+    +testVelocity()
+  }
+  java_org_apache_log4j_Category --* java_org_apache_log4j_Logger : CONTEXT_MAP
+  java_org_apache_log4j_CategoryTest_MockCategory --|> java_org_apache_log4j_Logger
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : ALL
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : DEBUG
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : ERROR
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : FATAL
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : INFO
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : OFF
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : TRACE
+  java_org_apache_log4j_Level --* java_org_apache_log4j_Level : WARN
+  java_org_apache_log4j_Level --|> java_org_apache_log4j_Priority
+  java_org_apache_log4j_LevelTest_CustomLevel --|> java_org_apache_log4j_Level
+  java_org_apache_log4j_Logger --|> java_org_apache_log4j_Category
+  java_org_apache_log4j_LoggerTest --> java_org_apache_log4j_Appender : a1
+  java_org_apache_log4j_LoggerTest --> java_org_apache_log4j_Appender : a2
+  java_org_apache_log4j_LoggerTest_MyLogger --> java_org_apache_log4j_Logger : logger
+  java_org_apache_log4j_PatternLayout --|> java_org_apache_log4j_Layout
+  java_org_apache_log4j_Priority --> java_org_apache_log4j_Priority : DEBUG
+  java_org_apache_log4j_Priority --> java_org_apache_log4j_Priority : ERROR
+  java_org_apache_log4j_Priority --> java_org_apache_log4j_Priority : FATAL
+  java_org_apache_log4j_Priority --> java_org_apache_log4j_Priority : INFO
+  java_org_apache_log4j_Priority --> java_org_apache_log4j_Priority : WARN

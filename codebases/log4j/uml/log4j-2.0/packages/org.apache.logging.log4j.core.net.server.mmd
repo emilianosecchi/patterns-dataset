@@ -1,0 +1,204 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_net_server_AbstractLogEventBridge["AbstractLogEventBridge"] {
+    <<abstract>>
+    #END : int
+    #logger : Logger
+    +wrapStream(inputStream: InputStream) T
+  }
+  class java_org_apache_logging_log4j_core_net_server_AbstractSocketServer["AbstractSocketServer"] {
+    <<abstract>>
+    #MAX_PORT : int
+    -active : boolean
+    #logEventInput : LogEventBridge<T>
+    #logger : Logger
+    +AbstractSocketServer(port: int, logEventInput: LogEventBridge<T>)
+    #isActive() boolean
+    #setActive(isActive: boolean)
+    +startNewThread() Thread
+  }
+  class java_org_apache_logging_log4j_core_net_server_AbstractSocketServer_ServerConfigurationFactory["AbstractSocketServer.ServerConfigurationFactory"] {
+    -path : String
+    +ServerConfigurationFactory(path: String)
+    +getConfiguration(name: String, configLocation: URI) Configuration
+  }
+  class java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest["AbstractSocketServerTest"] {
+    <<abstract>>
+    -MESSAGE : String
+    -MESSAGE_2 : String
+    ~PORT : String
+    ~PORT_NUM : int
+    -ctx : LoggerContext
+    -expectLengthException : boolean
+    #port : String
+    #protocol : String
+    -rootLogger : Logger
+    #thread : Thread
+    #AbstractSocketServerTest(protocol: String, port: String, expectLengthException: boolean)
+    #createJsonLayout() Layout<String>
+    #createLayout() Layout<? extends Serializable>
+    #createSerializedLayout() Layout<? extends Serializable>
+    #createSocketAppender(socketFilter: Filter, socketLayout: Layout<? extends Serializable>) SocketAppender
+    #createXmlLayout() Layout<String>
+    +tearDown()
+    +test1000ShortMessages()
+    +test100ShortMessages()
+    +test10ShortMessages()
+    +test1ShortMessages()
+    +test2ShortMessages()
+    +test64KBMessages()
+    #testServer()
+    -testServer(size: int)
+  }
+  class java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest_ThreadFilter["AbstractSocketServerTest.ThreadFilter"] {
+    +ThreadFilter(onMatch: Result, onMismatch: Result)
+    +filter(event: LogEvent) Filter.Result
+  }
+  class java_org_apache_logging_log4j_core_net_server_InputStreamLogEventBridge["InputStreamLogEventBridge"] {
+    <<abstract>>
+    -bufferSize : int
+    -charset : Charset
+    -eventEndMarker : String
+    -objectReader : ObjectReader
+    +InputStreamLogEventBridge(mapper: ObjectMapper, bufferSize: int, charset: Charset, eventEndMarker: String)
+    #getEventIndices(text: String, beginIndex: int) int[]
+    +logEvents(inputStream: InputStream, logEventListener: LogEventListener)
+    #unmarshal(jsonEvent: String) Log4jLogEvent
+  }
+  class java_org_apache_logging_log4j_core_net_server_JsonInputStreamLogEventBridge["JsonInputStreamLogEventBridge"] {
+    -END_PAIR : int[]
+    -EVENT_END_MARKER : char
+    -EVENT_START_MARKER : char
+    -JSON_ESC : char
+    -JSON_STR_DELIM : char
+    +JsonInputStreamLogEventBridge()
+    +JsonInputStreamLogEventBridge(bufferSize: int, charset: Charset)
+    #getEventIndices(text: String, beginIndex: int) int[]
+  }
+  class java_org_apache_logging_log4j_core_net_server_LogEventBridge["LogEventBridge"] {
+    <<interface>>
+    ~logEvents(inputStream: T, logEventListener: LogEventListener)
+    ~wrapStream(inputStream: InputStream) T
+  }
+  class java_org_apache_logging_log4j_core_net_server_ObjectInputStreamLogEventBridge["ObjectInputStreamLogEventBridge"] {
+    +logEvents(inputStream: ObjectInputStream, logEventListener: LogEventListener)
+    +wrapStream(inputStream: InputStream) ObjectInputStream
+  }
+  class java_org_apache_logging_log4j_core_net_server_SecureTcpSocketServer["SecureTcpSocketServer"] {
+    +SecureTcpSocketServer(port: int, logEventInput: LogEventBridge<T>, sslConfig: SslConfiguration)
+  }
+  class java_org_apache_logging_log4j_core_net_server_SslXmlSocketServerTest["SslXmlSocketServerTest"] {
+    -server : TcpSocketServer<InputStream>
+    -sslConfig : SslConfiguration
+    +SslXmlSocketServerTest()
+    #createLayout() Layout<String>
+    #createSocketAppender(socketFilter: Filter, socketLayout: Layout<? extends Serializable>) SocketAppender
+    -initServerSocketFactory()
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_TcpJsonSocketServerTest["TcpJsonSocketServerTest"] {
+    -server : TcpSocketServer<InputStream>
+    +TcpJsonSocketServerTest()
+    #createLayout() Layout<String>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_TcpSerializedSocketServerTest["TcpSerializedSocketServerTest"] {
+    -server : TcpSocketServer<ObjectInputStream>
+    +TcpSerializedSocketServerTest()
+    #createLayout() Layout<? extends Serializable>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_TcpSocketServer["TcpSocketServer"] {
+    -handlers : ConcurrentMap<Long, SocketHandler>
+    -serverSocket : ServerSocket
+    +TcpSocketServer(port: int, logEventInput: LogEventBridge<T>)
+    +TcpSocketServer(port: int, logEventInput: LogEventBridge<T>, serverSocket: ServerSocket)
+    +createJsonSocketServer(port: int) TcpSocketServer<InputStream>
+    +createSerializedSocketServer(port: int) TcpSocketServer<ObjectInputStream>
+    +createXmlSocketServer(port: int) TcpSocketServer<InputStream>
+    +main(args: String[])
+    -printUsage()
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_server_TcpSocketServer_SocketHandler["TcpSocketServer.SocketHandler"] {
+    -inputStream : T
+    -shutdown : boolean
+    +SocketHandler(socket: Socket)
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_server_TcpXmlSocketServerTest["TcpXmlSocketServerTest"] {
+    -server : TcpSocketServer<InputStream>
+    +TcpXmlSocketServerTest()
+    #createLayout() Layout<String>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_UdpJsonSocketServerTest["UdpJsonSocketServerTest"] {
+    -server : UdpSocketServer<InputStream>
+    +UdpJsonSocketServerTest()
+    #createLayout() Layout<? extends Serializable>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_UdpSerializedSocketServerTest["UdpSerializedSocketServerTest"] {
+    -server : UdpSocketServer<ObjectInputStream>
+    +UdpSerializedSocketServerTest()
+    #createLayout() Layout<? extends Serializable>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_UdpSocketServer["UdpSocketServer"] {
+    -datagramSocket : DatagramSocket
+    -maxBufferSize : int
+    +UdpSocketServer(port: int, logEventInput: LogEventBridge<T>)
+    +createJsonSocketServer(port: int) UdpSocketServer<InputStream>
+    +createSerializedSocketServer(port: int) UdpSocketServer<ObjectInputStream>
+    +createXmlSocketServer(port: int) UdpSocketServer<InputStream>
+    +main(args: String[])
+    -printUsage()
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_server_UdpXmlSocketServerTest["UdpXmlSocketServerTest"] {
+    -server : UdpSocketServer<InputStream>
+    +UdpXmlSocketServerTest()
+    #createLayout() Layout<? extends Serializable>
+    +setupClass()
+    +tearDownClass()
+  }
+  class java_org_apache_logging_log4j_core_net_server_XmlInputStreamLogEventBridge["XmlInputStreamLogEventBridge"] {
+    -EVENT_END : String
+    -EVENT_START_NS_N : String
+    -EVENT_START_NS_Y : String
+    +XmlInputStreamLogEventBridge()
+    +XmlInputStreamLogEventBridge(bufferSize: int, charset: Charset)
+    #getEventIndices(text: String, beginIndex: int) int[]
+  }
+  java_org_apache_logging_log4j_core_net_server_AbstractLogEventBridge ..|> java_org_apache_logging_log4j_core_net_server_LogEventBridge
+  java_org_apache_logging_log4j_core_net_server_AbstractSocketServer --> java_org_apache_logging_log4j_core_net_server_LogEventBridge : logEventInput
+  java_org_apache_logging_log4j_core_net_server_InputStreamLogEventBridge --|> java_org_apache_logging_log4j_core_net_server_AbstractLogEventBridge
+  java_org_apache_logging_log4j_core_net_server_JsonInputStreamLogEventBridge --|> java_org_apache_logging_log4j_core_net_server_InputStreamLogEventBridge
+  java_org_apache_logging_log4j_core_net_server_ObjectInputStreamLogEventBridge --|> java_org_apache_logging_log4j_core_net_server_AbstractLogEventBridge
+  java_org_apache_logging_log4j_core_net_server_SecureTcpSocketServer --|> java_org_apache_logging_log4j_core_net_server_TcpSocketServer
+  java_org_apache_logging_log4j_core_net_server_SslXmlSocketServerTest --> java_org_apache_logging_log4j_core_net_server_TcpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_SslXmlSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_TcpJsonSocketServerTest --> java_org_apache_logging_log4j_core_net_server_TcpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_TcpJsonSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_TcpSerializedSocketServerTest --> java_org_apache_logging_log4j_core_net_server_TcpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_TcpSerializedSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_TcpSocketServer --* java_org_apache_logging_log4j_core_net_server_TcpSocketServer_SocketHandler : handlers
+  java_org_apache_logging_log4j_core_net_server_TcpSocketServer --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServer
+  java_org_apache_logging_log4j_core_net_server_TcpXmlSocketServerTest --> java_org_apache_logging_log4j_core_net_server_TcpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_TcpXmlSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_UdpJsonSocketServerTest --> java_org_apache_logging_log4j_core_net_server_UdpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_UdpJsonSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_UdpSerializedSocketServerTest --> java_org_apache_logging_log4j_core_net_server_UdpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_UdpSerializedSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_UdpSocketServer --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServer
+  java_org_apache_logging_log4j_core_net_server_UdpXmlSocketServerTest --> java_org_apache_logging_log4j_core_net_server_UdpSocketServer : server
+  java_org_apache_logging_log4j_core_net_server_UdpXmlSocketServerTest --|> java_org_apache_logging_log4j_core_net_server_AbstractSocketServerTest
+  java_org_apache_logging_log4j_core_net_server_XmlInputStreamLogEventBridge --|> java_org_apache_logging_log4j_core_net_server_InputStreamLogEventBridge

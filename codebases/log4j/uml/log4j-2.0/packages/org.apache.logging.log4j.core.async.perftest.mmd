@@ -1,0 +1,113 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_async_perftest_IPerfTestRunner["IPerfTestRunner"] {
+    <<interface>>
+    ~LATENCY_MSG : String
+    ~LINE100 : String
+    ~THROUGHPUT_MSG : String
+    ~log(finalMessage: String)
+    ~runLatencyTest(samples: int, histogram: Histogram, nanoTimeCost: long, threadCount: int)
+    ~runThroughputTest(lines: int, histogram: Histogram)
+    ~shutdown()
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_MtPerfTest["MtPerfTest"] {
+    +main(args: String[])
+    -multiThreadedTestRun(runner: IPerfTestRunner, name: String, threadCount: int, resultFile: String)
+    +runTestAndPrintResult(runner: IPerfTestRunner, name: String, threadCount: int, resultFile: String)
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTest["PerfTest"] {
+    -LINE100 : String
+    +LINE500 : String
+    ~throughput : boolean
+    ~verbose : boolean
+    ~calcNanoTimeCost() long
+    ~createHistogram() Histogram
+    ~createSamplingReport(name: String, histogram: Histogram) String
+    +doMain(args: String[])
+    +main(args: String[])
+    ~printf(msg: String)
+    ~println(msg: String)
+    ~reportResult(file: String, name: String, histogram: Histogram)
+    -runSingleThreadedTest(runner: IPerfTestRunner, name: String, resultFile: String) int
+    +runTest(runner: IPerfTestRunner, lines: int, finalMessage: String, histogram: Histogram, threadCount: int)
+    +runTestAndPrintResult(runner: IPerfTestRunner, name: String, threadCount: int, resultFile: String)
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver["PerfTestDriver"] {
+    -m(config: String, runner: String, name: String, threadCount: int) Setup
+    +main(args: String[])
+    -printProcessOutput(process: Process, stop: boolean[]) Thread
+    -printRanking(tests: Setup[])
+    -runPerfTest(repeat: int, setupIndex: int, config: Setup, pb: ProcessBuilder)
+    -s(config: String, runner: String, name: String) Setup
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver_Setup["PerfTestDriver.Setup"] {
+    -klass : Class<?>
+    -log4jConfig : String
+    -name : String
+    -runner : String
+    +stats : Stats
+    -systemProperties : String[]
+    -temp : File
+    -threadCount : int
+    -wait : WaitStrategy
+    +Setup(klass: Class<?>, runner: String, name: String, log4jConfig: String, threadCount: int, wait: WaitStrategy)
+    +compareTo(other: Setup) int
+    +description() String
+    -getUserSpecifiedRingBufferSize() int
+    ~latencyTest(java: String) ProcessBuilder
+    ~processArguments(java: String) List<String>
+    ~throughputTest(java: String) ProcessBuilder
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver_Stats["PerfTestDriver.Stats"] {
+    ~average : long
+    -averageOpsPerSec : long
+    ~count : int
+    ~latencyRowCount : double
+    ~pct99 : long
+    ~pct99_99 : long
+    ~throughputRowCount : int
+    +Stats(raw: String)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver_WaitStrategy["PerfTestDriver.WaitStrategy"]
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestResultFormatter["PerfTestResultFormatter"] {
+    ~LF : String
+    ~NUM : NumberFormat
+    -results : Map<String, Map<String, Stats>>
+    +PerfTestResultFormatter()
+    +format(text: String) String
+    -latencyTable() String
+    +main(args: String[])
+    -process(line: String)
+    -sort() Comparator<String>
+    -throughputTable() String
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_PerfTestResultFormatter_Stats["PerfTestResultFormatter.Stats"] {
+    ~avgLatency : double
+    ~latency99Pct : double
+    ~latency99_99Pct : double
+    ~throughput : long
+    ~Stats(throughput: String, avg: String, lat99: String, lat99_99: String)
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_RunLog4j1["RunLog4j1"] {
+    +log(finalMessage: String)
+    +runLatencyTest(samples: int, histogram: Histogram, nanoTimeCost: long, threadCount: int)
+    +runThroughputTest(lines: int, histogram: Histogram)
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_RunLog4j2["RunLog4j2"] {
+    +log(finalMessage: String)
+    +runLatencyTest(samples: int, histogram: Histogram, nanoTimeCost: long, threadCount: int)
+    +runThroughputTest(lines: int, histogram: Histogram)
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_async_perftest_RunLogback["RunLogback"] {
+    +log(msg: String)
+    +runLatencyTest(samples: int, histogram: Histogram, nanoTimeCost: long, threadCount: int)
+    +runThroughputTest(lines: int, histogram: Histogram)
+    +shutdown()
+  }
+  java_org_apache_logging_log4j_core_async_perftest_MtPerfTest --|> java_org_apache_logging_log4j_core_async_perftest_PerfTest
+  java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver_Setup --> java_org_apache_logging_log4j_core_async_perftest_PerfTestDriver_WaitStrategy : wait
+  java_org_apache_logging_log4j_core_async_perftest_RunLog4j1 ..|> java_org_apache_logging_log4j_core_async_perftest_IPerfTestRunner
+  java_org_apache_logging_log4j_core_async_perftest_RunLog4j2 ..|> java_org_apache_logging_log4j_core_async_perftest_IPerfTestRunner
+  java_org_apache_logging_log4j_core_async_perftest_RunLogback ..|> java_org_apache_logging_log4j_core_async_perftest_IPerfTestRunner

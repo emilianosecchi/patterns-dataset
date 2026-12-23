@@ -1,0 +1,471 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_AbstractLifeCycle["AbstractLifeCycle"] {
+    #LOGGER : org.apache.logging.log4j.Logger
+    -state : LifeCycle.State
+    +getState() LifeCycle.State
+    +isInitialized() boolean
+    +isStarted() boolean
+    +isStarting() boolean
+    +isStopped() boolean
+    +isStopping() boolean
+    #setStarted()
+    #setStarting()
+    #setState(newState: LifeCycle.State)
+    #setStopped()
+    #setStopping()
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_AbstractLogEvent["AbstractLogEvent"] {
+    <<abstract>>
+    -serialVersionUID : long
+    +getContextMap() Map<String, String>
+    +getContextStack() ContextStack
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+    +isEndOfBatch() boolean
+    +isIncludeLocation() boolean
+    +setEndOfBatch(endOfBatch: boolean)
+    +setIncludeLocation(locationRequired: boolean)
+  }
+  class java_org_apache_logging_log4j_core_Appender["Appender"] {
+    <<interface>>
+    ~append(event: LogEvent)
+    ~getHandler() ErrorHandler
+    ~getLayout() Layout<? extends Serializable>
+    ~getName() String
+    ~ignoreExceptions() boolean
+    ~setHandler(handler: ErrorHandler)
+  }
+  class java_org_apache_logging_log4j_core_AppenderRefLevelJsonTest["AppenderRefLevelJsonTest"] {
+    -CONFIG : String
+    -app1 : ListAppender
+    -app2 : ListAppender
+    +context : InitialLoggerContext
+    ~logger1 : org.apache.logging.log4j.Logger
+    ~logger2 : org.apache.logging.log4j.Logger
+    ~logger3 : org.apache.logging.log4j.Logger
+    ~testMarker : Marker
+    +before()
+    +logger1()
+    +logger2()
+    +logger3()
+  }
+  class java_org_apache_logging_log4j_core_AppenderRefLevelTest["AppenderRefLevelTest"] {
+    -CONFIG : String
+    -app1 : ListAppender
+    -app2 : ListAppender
+    +context : InitialLoggerContext
+    ~logger1 : org.apache.logging.log4j.Logger
+    ~logger2 : org.apache.logging.log4j.Logger
+    ~logger3 : org.apache.logging.log4j.Logger
+    ~testMarker : Marker
+    +before()
+    +logger1()
+    +logger2()
+    +logger3()
+  }
+  class java_org_apache_logging_log4j_core_BasicConfigurationFactory["BasicConfigurationFactory"] {
+    +getConfiguration(name: String, configLocation: URI) Configuration
+    +getConfiguration(source: ConfigurationSource) Configuration
+    +getSupportedTypes() String[]
+  }
+  class java_org_apache_logging_log4j_core_BasicConfigurationFactory_BasicConfiguration["BasicConfigurationFactory.BasicConfiguration"] {
+    -DEFAULT_LEVEL : String
+    +BasicConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_BasicLoggingTest["BasicLoggingTest"] {
+    +test1()
+  }
+  class java_org_apache_logging_log4j_core_CollectionLoggingTest["CollectionLoggingTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    +before()
+    +testAvailableCharsets()
+    +testNetworkInterfaces()
+    +testSimpleMap()
+    +testSystemProperties()
+  }
+  class java_org_apache_logging_log4j_core_ErrorHandler["ErrorHandler"] {
+    <<interface>>
+    ~error(msg: String)
+    ~error(msg: String, event: LogEvent, t: Throwable)
+    ~error(msg: String, t: Throwable)
+  }
+  class java_org_apache_logging_log4j_core_ExtendedLevelTest["ExtendedLevelTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    -list1 : ListAppender
+    -list2 : ListAppender
+    +before()
+    +testLevelLogging()
+  }
+  class java_org_apache_logging_log4j_core_FileConfigTest["FileConfigTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    -logger : org.apache.logging.log4j.Logger
+    +before()
+    +testReconfiguration()
+  }
+  class java_org_apache_logging_log4j_core_Filter["Filter"] {
+    <<interface>>
+    ~filter(event: LogEvent) Result
+    ~filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    ~filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    ~filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    ~getOnMatch() Result
+    ~getOnMismatch() Result
+  }
+  class java_org_apache_logging_log4j_core_Filter_Result["Filter.Result"] {
+    +toResult(name: String) Result
+    +toResult(name: String, defaultResult: Result) Result
+  }
+  class java_org_apache_logging_log4j_core_HostNameTest["HostNameTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    -host : ListAppender
+    -hostFile : RollingFileAppender
+    +before()
+    +testHostname()
+  }
+  class java_org_apache_logging_log4j_core_LateConfigTest["LateConfigTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    -config : Configuration
+    -ctx : LoggerContext
+    -logger : org.apache.logging.log4j.Logger
+    +setupClass()
+    +testReconfiguration()
+  }
+  class java_org_apache_logging_log4j_core_Layout["Layout"] {
+    <<interface>>
+    ~getContentFormat() Map<String, String>
+    ~getContentType() String
+    ~getFooter() byte[]
+    ~getHeader() byte[]
+    ~toByteArray(event: LogEvent) byte[]
+    ~toSerializable(event: LogEvent) T
+  }
+  class java_org_apache_logging_log4j_core_LevelTest["LevelTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    -listAll : ListAppender
+    -listDebug : ListAppender
+    -listError : ListAppender
+    -listFatal : ListAppender
+    -listInfo : ListAppender
+    -listTrace : ListAppender
+    -listWarn : ListAppender
+    +before()
+    +testLevelLogging()
+  }
+  class java_org_apache_logging_log4j_core_LevelTest_Expected["LevelTest.Expected"] {
+    ~appender : ListAppender
+    ~description : String
+    ~expectedEventCount : int
+    ~expectedInitialEventLevel : String
+    ~Expected(appender: ListAppender, expectedCount: int, level: String, description: String)
+  }
+  class java_org_apache_logging_log4j_core_LifeCycle["LifeCycle"] {
+    <<interface>>
+    ~isStarted() boolean
+    ~isStopped() boolean
+    ~start()
+    ~stop()
+  }
+  class java_org_apache_logging_log4j_core_LifeCycle_State["LifeCycle.State"]
+  class java_org_apache_logging_log4j_core_LifeCycleState["LifeCycleState"]
+  class java_org_apache_logging_log4j_core_LogEvent["LogEvent"] {
+    <<interface>>
+    ~getContextMap() Map<String, String>
+    ~getContextStack() ThreadContext.ContextStack
+    ~getLevel() Level
+    ~getLoggerFqcn() String
+    ~getLoggerName() String
+    ~getMarker() Marker
+    ~getMessage() Message
+    ~getSource() StackTraceElement
+    ~getThreadName() String
+    ~getThrown() Throwable
+    ~getThrownProxy() ThrowableProxy
+    ~getTimeMillis() long
+    ~isEndOfBatch() boolean
+    ~isIncludeLocation() boolean
+    ~setEndOfBatch(endOfBatch: boolean)
+    ~setIncludeLocation(locationRequired: boolean)
+  }
+  class java_org_apache_logging_log4j_core_LogEventFactoryTest["LogEventFactoryTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +chain : RuleChain
+    -context : InitialLoggerContext
+    +before()
+    +testEvent()
+  }
+  class java_org_apache_logging_log4j_core_LogEventFactoryTest_TestLogEventFactory["LogEventFactoryTest.TestLogEventFactory"] {
+    +createEvent(loggerName: String, marker: Marker, fqcn: String, level: Level, data: Message, properties: List<Property>, t: Throwable) LogEvent
+  }
+  class java_org_apache_logging_log4j_core_LogEventListener["LogEventListener"] {
+    -context : LoggerContext
+    #LogEventListener()
+    +log(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_LogEventTest["LogEventTest"] {
+    +testEquals()
+    +testSerialization()
+  }
+  class java_org_apache_logging_log4j_core_Logger["Logger"] {
+    #config : PrivateConfig
+    -context : LoggerContext
+    -serialVersionUID : long
+    #Logger(context: LoggerContext, name: String, messageFactory: MessageFactory)
+    +addAppender(appender: Appender)
+    +addFilter(filter: Filter)
+    +filterCount() int
+    +getAppenders() Map<String, Appender>
+    +getContext() LoggerContext
+    +getFilters() Iterator<Filter>
+    +getLevel() Level
+    +getParent() Logger
+    +isAdditive() boolean
+    +isEnabled(level: Level, marker: Marker, message: Message, t: Throwable) boolean
+    +isEnabled(level: Level, marker: Marker, message: Object, t: Throwable) boolean
+    +isEnabled(level: Level, marker: Marker, message: String) boolean
+    +isEnabled(level: Level, marker: Marker, message: String, t: Throwable) boolean
+    +logMessage(fqcn: String, level: Level, marker: Marker, message: Message, t: Throwable)
+    +removeAppender(appender: Appender)
+    +setAdditive(additive: boolean)
+    +setLevel(level: Level)
+    +toString() String
+    ~updateConfiguration(config: Configuration)
+  }
+  class java_org_apache_logging_log4j_core_Logger_PrivateConfig["Logger.PrivateConfig"] {
+    +config : Configuration
+    -intLevel : int
+    -level : Level
+    -logger : Logger
+    +loggerConfig : LoggerConfig
+    +PrivateConfig(config: Configuration, logger: Logger)
+    +PrivateConfig(pc: PrivateConfig, lc: LoggerConfig)
+    +PrivateConfig(pc: PrivateConfig, level: Level)
+    ~filter(level: Level, marker: Marker, msg: Message, t: Throwable) boolean
+    ~filter(level: Level, marker: Marker, msg: Object, t: Throwable) boolean
+    ~filter(level: Level, marker: Marker, msg: String) boolean
+    ~filter(level: Level, marker: Marker, msg: String, t: Throwable) boolean
+    +logEvent(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_LoggerContext["LoggerContext"] {
+    -NULL_CONFIGURATION : Configuration
+    +PROPERTY_CONFIG : String
+    -SHUTDOWN_HOOK : Marker
+    -SHUTDOWN_HOOK_ENABLED : boolean
+    -config : Configuration
+    -configLocation : URI
+    -configLock : Lock
+    -externalContext : Object
+    -loggers : ConcurrentMap<String, Logger>
+    -name : String
+    -propertyChangeListeners : CopyOnWriteArrayList<PropertyChangeListener>
+    -shutdownThread : Reference<Thread>
+    +LoggerContext(name: String)
+    +LoggerContext(name: String, externalContext: Object)
+    +LoggerContext(name: String, externalContext: Object, configLocn: String)
+    +LoggerContext(name: String, externalContext: Object, configLocn: URI)
+    +addFilter(filter: Filter)
+    +addPropertyChangeListener(listener: PropertyChangeListener)
+    -addShutdownHook()
+    -firePropertyChangeEvent(event: PropertyChangeEvent)
+    +getConfigLocation() URI
+    +getConfiguration() Configuration
+    +getExternalContext() Object
+    +getLogger(name: String) Logger
+    +getLogger(name: String, messageFactory: MessageFactory) Logger
+    +getLoggers() Collection<Logger>
+    +getName() String
+    -getShutdownThread() Thread
+    +hasLogger(name: String) boolean
+    #newInstance(ctx: LoggerContext, name: String, messageFactory: MessageFactory) Logger
+    +onChange(reconfigurable: Reconfigurable)
+    +reconfigure()
+    +removeFilter(filter: Filter)
+    +removePropertyChangeListener(listener: PropertyChangeListener)
+    +setConfigLocation(configLocation: URI)
+    -setConfiguration(config: Configuration) Configuration
+    +setExternalContext(context: Object)
+    -setUpShutdownHook()
+    +start()
+    +start(config: Configuration)
+    +stop()
+    -tearDownShutdownHook()
+    +updateLoggers()
+    +updateLoggers(config: Configuration)
+  }
+  class java_org_apache_logging_log4j_core_LoggerContext_ShutdownThread["LoggerContext.ShutdownThread"] {
+    -context : LoggerContext
+    +ShutdownThread(context: LoggerContext)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_LoggerDateTest["LoggerDateTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    -fileApp : FileAppender
+    +before()
+    +testFileName()
+  }
+  class java_org_apache_logging_log4j_core_LoggerTest["LoggerTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    -host : ListAppender
+    ~logger : org.apache.logging.log4j.Logger
+    -noThrown : ListAppender
+    +basicFlow()
+    +before()
+    +catching()
+    +debug()
+    +debugObject()
+    +debugWithParms()
+    +getLogger_String_MessageFactoryMismatch()
+    +getLogger_String_MessageFactoryMismatchNull()
+    +mdc()
+    +simpleFlow()
+    +structuredData()
+    +testAdditivity()
+    +testImpliedThrowable()
+    +testLevelInheritence()
+    -testMessageFactoryMismatch(name: String, messageFactory1: MessageFactory, messageFactory2: MessageFactory) Logger
+    +testReconfiguration()
+    +testSuppressedThrowable()
+    +throwing()
+  }
+  class java_org_apache_logging_log4j_core_LoggerUpdateTest["LoggerUpdateTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    +before()
+    +resetLevel()
+  }
+  class java_org_apache_logging_log4j_core_LookupTest["LookupTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    +testHostname()
+  }
+  class java_org_apache_logging_log4j_core_ShutdownDisabledTest["ShutdownDisabledTest"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    +testShutdownFlag()
+  }
+  class java_org_apache_logging_log4j_core_SimplePerfTest["SimplePerfTest"] {
+    -LOOP_CNT : int
+    -RAND_SIZE : int
+    -WARMUP : int
+    -logger : org.apache.logging.log4j.Logger
+    -lvl : Level
+    -maxTime : long
+    -rand : Random
+    -values : int[]
+    -bubbleSort(array: int)
+    +debugDisabled()
+    +debugDisabledByLevel()
+    +debugLogger()
+    -overhead()
+    +setupClass()
+  }
+  class java_org_apache_logging_log4j_core_SimplePerfTest_SimpleRandom["SimplePerfTest.SimpleRandom"] {
+    -high : int
+    -low : int
+    -serialVersionUID : long
+    +nextInt() int
+  }
+  class java_org_apache_logging_log4j_core_StrictXmlConfigTest["StrictXmlConfigTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    ~logger : org.apache.logging.log4j.Logger
+    +basicFlow()
+    +catching()
+    +debug()
+    +debugObject()
+    +debugWithParms()
+    +mdc()
+    +setUp()
+    +simpleFlow()
+    +structuredData()
+    +throwing()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedPerfTest["ThreadedPerfTest"] {
+    -LOOP_CNT : int
+    -THREADS : int
+    -logger : org.apache.logging.log4j.Logger
+    -lvl : Level
+    +debugDisabled()
+    +debugLogger()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedPerfTest_DebugDisabledRunnable["ThreadedPerfTest.DebugDisabledRunnable"] {
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedPerfTest_DebugLoggerRunnable["ThreadedPerfTest.DebugLoggerRunnable"] {
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedTest["ThreadedTest"] {
+    -CONFIG : String
+    -DIR : String
+    -LOOP_CNT : int
+    -THREADS : int
+    +chain : RuleChain
+    -context : InitialLoggerContext
+    -counter : AtomicInteger
+    -logger : Logger
+    -lvl : Level
+    -deleteDir()
+    +testDeadlock()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedTest_LoggingRunnable["ThreadedTest.LoggingRunnable"] {
+    -state : State
+    +LoggingRunnable(state: State)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_ThreadedTest_State["ThreadedTest.State"] {
+    ~getState() Object
+    ~setState()
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_ThreadedTest_StateSettingRunnable["ThreadedTest.StateSettingRunnable"] {
+    -state : State
+    +StateSettingRunnable(state: State)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_XmlEvents["XmlEvents"] {
+    -CONFIG : String
+    +context : InitialLoggerContext
+    +testEvents()
+  }
+  class java_org_apache_logging_log4j_core_XmlEvents_TransferMessage["XmlEvents.TransferMessage"] {
+    -serialVersionUID : long
+    +TransferMessage()
+    +setCompletionStatus(msg: String)
+  }
+  java_org_apache_logging_log4j_core_AbstractLifeCycle --> java_org_apache_logging_log4j_core_LifeCycle_State : state
+  java_org_apache_logging_log4j_core_AbstractLifeCycle ..|> java_org_apache_logging_log4j_core_LifeCycle
+  java_org_apache_logging_log4j_core_AbstractLogEvent ..|> java_org_apache_logging_log4j_core_LogEvent
+  java_org_apache_logging_log4j_core_Appender --|> java_org_apache_logging_log4j_core_LifeCycle
+  java_org_apache_logging_log4j_core_Filter --|> java_org_apache_logging_log4j_core_LifeCycle
+  java_org_apache_logging_log4j_core_LateConfigTest --> java_org_apache_logging_log4j_core_LoggerContext : ctx
+  java_org_apache_logging_log4j_core_LogEventListener --> java_org_apache_logging_log4j_core_LoggerContext : context
+  java_org_apache_logging_log4j_core_Logger --> java_org_apache_logging_log4j_core_Logger_PrivateConfig : config
+  java_org_apache_logging_log4j_core_Logger --> java_org_apache_logging_log4j_core_LoggerContext : context
+  java_org_apache_logging_log4j_core_Logger_PrivateConfig --> java_org_apache_logging_log4j_core_Logger : logger
+  java_org_apache_logging_log4j_core_LoggerContext --* java_org_apache_logging_log4j_core_Logger : loggers
+  java_org_apache_logging_log4j_core_LoggerContext --|> java_org_apache_logging_log4j_core_AbstractLifeCycle
+  java_org_apache_logging_log4j_core_LoggerContext_ShutdownThread --> java_org_apache_logging_log4j_core_LoggerContext : context
+  java_org_apache_logging_log4j_core_ThreadedTest --> java_org_apache_logging_log4j_core_Logger : logger

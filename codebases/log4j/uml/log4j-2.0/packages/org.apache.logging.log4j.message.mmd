@@ -1,0 +1,491 @@
+classDiagram
+  class java_org_apache_logging_log4j_message_AbstractMessageFactory["AbstractMessageFactory"] {
+    <<abstract>>
+    -serialVersionUID : long
+    +newMessage(message: Object) Message
+    +newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_BasicThreadInformation["BasicThreadInformation"] {
+    -HASH_MULTIPLIER : int
+    -HASH_SHIFT : int
+    -id : long
+    -isAlive : boolean
+    -isDaemon : boolean
+    -longName : String
+    -name : String
+    -priority : int
+    -state : Thread.State
+    -threadGroupName : String
+    +BasicThreadInformation(thread: Thread)
+    +equals(o: Object) boolean
+    +hashCode() int
+    +printStack(sb: StringBuilder, trace: StackTraceElement[])
+    +printThreadInfo(sb: StringBuilder)
+  }
+  class java_org_apache_logging_log4j_message_ExtendedThreadInformation["ExtendedThreadInformation"] {
+    -info : ThreadInfo
+    +ExtendedThreadInformation(thread: ThreadInfo)
+    -formatLock(sb: StringBuilder, lock: LockInfo)
+    -formatState(sb: StringBuilder, info: ThreadInfo)
+    +printStack(sb: StringBuilder, stack: StackTraceElement[])
+    +printThreadInfo(sb: StringBuilder)
+  }
+  class java_org_apache_logging_log4j_message_FormattedMessage["FormattedMessage"] {
+    -FORMAT_SPECIFIER : String
+    -HASHVAL : int
+    -MSG_PATTERN : Pattern
+    -argArray : Object[]
+    -formattedMessage : String
+    -message : Message
+    -messagePattern : String
+    -serialVersionUID : long
+    -stringArgs : String[]
+    -throwable : Throwable
+    +FormattedMessage(messagePattern: String, arg1: Object, arg2: Object)
+    +FormattedMessage(messagePattern: String, arg: Object)
+    +FormattedMessage(messagePattern: String, arguments: Object[])
+    +FormattedMessage(messagePattern: String, arguments: Object[], throwable: Throwable)
+    +equals(o: Object) boolean
+    +getFormat() String
+    +getFormattedMessage() String
+    #getMessage(msgPattern: String, args: Object[], throwable: Throwable) Message
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    -readObject(in: ObjectInputStream)
+    +toString() String
+    -writeObject(out: ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_message_FormattedMessageFactory["FormattedMessageFactory"] {
+    -serialVersionUID : long
+    +newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_FormattedMessageTest["FormattedMessageTest"] {
+    -LOOP_CNT : int
+    ~array : String[]
+    +tesStringOneArg()
+    +testNoArgs()
+    +testOneArg()
+    +testParamNoArgs()
+    +testStringNoArgs()
+  }
+  class java_org_apache_logging_log4j_message_LocalizedMessage["LocalizedMessage"] {
+    -argArray : Object[]
+    -baseName : String
+    -formattedMessage : String
+    -key : String
+    -locale : Locale
+    -logger : StatusLogger
+    -loggerName : String
+    -resourceBundle : ResourceBundle
+    -serialVersionUID : long
+    -stringArgs : String[]
+    -throwable : Throwable
+    +LocalizedMessage(baseName: String, key: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(baseName: String, key: String, arg: Object)
+    +LocalizedMessage(baseName: String, key: String, arguments: Object[])
+    +LocalizedMessage(baseName: String, locale: Locale, key: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(baseName: String, locale: Locale, key: String, arg: Object)
+    +LocalizedMessage(baseName: String, locale: Locale, key: String, arguments: Object[])
+    +LocalizedMessage(bundle: ResourceBundle, key: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(bundle: ResourceBundle, key: String, arg: Object)
+    +LocalizedMessage(bundle: ResourceBundle, key: String, arguments: Object[])
+    +LocalizedMessage(bundle: ResourceBundle, locale: Locale, key: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(bundle: ResourceBundle, locale: Locale, key: String, arg: Object)
+    +LocalizedMessage(bundle: ResourceBundle, locale: Locale, key: String, arguments: Object[])
+    +LocalizedMessage(locale: Locale, key: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(locale: Locale, key: String, arg: Object)
+    +LocalizedMessage(locale: Locale, key: String, arguments: Object[])
+    +LocalizedMessage(messagePattern: String, arg1: Object, arg2: Object)
+    +LocalizedMessage(messagePattern: String, arg: Object)
+    +LocalizedMessage(messagePattern: String, arguments: Object[])
+    +getFormat() String
+    +getFormattedMessage() String
+    +getLoggerName() String
+    +getParameters() Object[]
+    #getResourceBundle(rbBaseName: String, resourceBundleLocale: Locale, loop: boolean) ResourceBundle
+    +getThrowable() Throwable
+    -readObject(in: ObjectInputStream)
+    +setLoggerName(name: String)
+    -writeObject(out: ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_message_LocalizedMessageFactory["LocalizedMessageFactory"] {
+    -baseName : String
+    -resourceBundle : ResourceBundle
+    -serialVersionUID : long
+    +LocalizedMessageFactory(baseName: String)
+    +LocalizedMessageFactory(resourceBundle: ResourceBundle)
+    +getBaseName() String
+    +getResourceBundle() ResourceBundle
+    +newMessage(key: String) Message
+  }
+  class java_org_apache_logging_log4j_message_LocalizedMessageTest["LocalizedMessageTest"] {
+    -roundtrip(msg: T) T
+    +testMessageFormat()
+    +testSerializationMessageFormat()
+    +testSerializationStringFormat()
+    +testStringFormat()
+  }
+  class java_org_apache_logging_log4j_message_LoggerNameAwareMessage["LoggerNameAwareMessage"] {
+    <<interface>>
+    ~getLoggerName() String
+    ~setLoggerName(name: String)
+  }
+  class java_org_apache_logging_log4j_message_MapMessage["MapMessage"] {
+    -data : SortedMap<String, String>
+    -serialVersionUID : long
+    +MapMessage()
+    +MapMessage(map: Map<String, String>)
+    #appendMap(sb: StringBuilder)
+    #asJava(sb: StringBuilder)
+    #asJson(sb: StringBuilder)
+    +asString() String
+    -asString(format: MapFormat) String
+    +asString(format: String) String
+    +asXml(sb: StringBuilder)
+    +clear()
+    +equals(o: Object) boolean
+    +get(key: String) String
+    +getData() Map<String, String>
+    +getFormat() String
+    +getFormats() String[]
+    +getFormattedMessage() String
+    +getFormattedMessage(formats: String[]) String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    +newInstance(map: Map<String, String>) MapMessage
+    +put(key: String, value: String)
+    +putAll(map: Map<String, String>)
+    +remove(key: String) String
+    +toString() String
+    #validate(key: String, value: String)
+  }
+  class java_org_apache_logging_log4j_message_MapMessage_MapFormat["MapMessage.MapFormat"]
+  class java_org_apache_logging_log4j_message_MapMessageTest["MapMessageTest"] {
+    +testJSON()
+    +testJava()
+    +testMap()
+    +testXML()
+  }
+  class java_org_apache_logging_log4j_message_Message["Message"] {
+    <<interface>>
+    ~getFormat() String
+    ~getFormattedMessage() String
+    ~getParameters() Object[]
+    ~getThrowable() Throwable
+  }
+  class java_org_apache_logging_log4j_message_MessageFactory["MessageFactory"] {
+    <<interface>>
+    ~newMessage(message: Object) Message
+    ~newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_MessageFormatMessage["MessageFormatMessage"] {
+    -HASHVAL : int
+    -LOGGER : Logger
+    -argArray : Object[]
+    -formattedMessage : String
+    -messagePattern : String
+    -serialVersionUID : long
+    -stringArgs : String[]
+    -throwable : Throwable
+    +MessageFormatMessage(messagePattern: String)
+    +equals(o: Object) boolean
+    #formatMessage(msgPattern: String) String
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    -readObject(in: ObjectInputStream)
+    +toString() String
+    -writeObject(out: ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_message_MessageFormatMessageFactory["MessageFormatMessageFactory"] {
+    -serialVersionUID : long
+    +newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_MessageFormatMessageTest["MessageFormatMessageTest"] {
+    -LOOP_CNT : int
+    ~array : String[]
+    +testException()
+    +testNoArgs()
+    +testOneArg()
+  }
+  class java_org_apache_logging_log4j_message_MessageFormatsPerfTest["MessageFormatsPerfTest"] {
+    -LOOP_CNT : int
+    ~array : String[]
+    -formattedTime : long
+    -msgFormatTime : long
+    -paramTime : long
+    -stringTime : long
+    +after()
+    +testFormattedParameterizedPerf()
+    +testMessageFormatPerf()
+    +testParameterizedPerf()
+    +testStringPerf()
+  }
+  class java_org_apache_logging_log4j_message_MultiformatMessage["MultiformatMessage"] {
+    <<interface>>
+    ~getFormats() String[]
+    ~getFormattedMessage(formats: String[]) String
+  }
+  class java_org_apache_logging_log4j_message_ObjectMessage["ObjectMessage"] {
+    -obj : Object
+    -serialVersionUID : long
+    +ObjectMessage(obj: Object)
+    +equals(o: Object) boolean
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    -readObject(in: ObjectInputStream)
+    +toString() String
+    -writeObject(out: ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_message_ObjectMessageTest["ObjectMessageTest"] {
+    +testNotNull()
+    +testNull()
+  }
+  class java_org_apache_logging_log4j_message_ParameterizedMessage["ParameterizedMessage"] {
+    -DELIM_START : char
+    -DELIM_STOP : char
+    +ERROR_MSG_SEPARATOR : String
+    +ERROR_PREFIX : String
+    +ERROR_SEPARATOR : String
+    +ERROR_SUFFIX : String
+    -ESCAPE_CHAR : char
+    -HASHVAL : int
+    +RECURSION_PREFIX : String
+    +RECURSION_SUFFIX : String
+    -argArray : Object[]
+    -formattedMessage : String
+    -messagePattern : String
+    -serialVersionUID : long
+    -stringArgs : String[]
+    -throwable : Throwable
+    +ParameterizedMessage(messagePattern: String, arg1: Object, arg2: Object)
+    +ParameterizedMessage(messagePattern: String, arg: Object)
+    +ParameterizedMessage(messagePattern: String, arguments: Object[])
+    +ParameterizedMessage(messagePattern: String, objectArgs: Object[], throwable: Throwable)
+    +ParameterizedMessage(messagePattern: String, stringArgs: String[], throwable: Throwable)
+    +countArgumentPlaceholders(messagePattern: String) int
+    +deepToString(o: Object) String
+    +equals(o: Object) boolean
+    +format(messagePattern: String, arguments: Object[]) String
+    #formatMessage(msgPattern: String, sArgs: String[]) String
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    +identityToString(obj: Object) String
+    -parseArguments(arguments: Object[]) String[]
+    -recursiveDeepToString(o: Object, str: StringBuilder, dejaVu: Set<String>)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_message_ParameterizedMessageFactory["ParameterizedMessageFactory"] {
+    +INSTANCE : ParameterizedMessageFactory
+    -serialVersionUID : long
+    +newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_ParameterizedMessageTest["ParameterizedMessageTest"] {
+    +testNoArgs()
+  }
+  class java_org_apache_logging_log4j_message_SimpleMessage["SimpleMessage"] {
+    -message : String
+    -serialVersionUID : long
+    +SimpleMessage()
+    +SimpleMessage(message: String)
+    +equals(o: Object) boolean
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_message_StringFormattedMessage["StringFormattedMessage"] {
+    -HASHVAL : int
+    -LOGGER : Logger
+    -argArray : Object[]
+    -formattedMessage : String
+    -messagePattern : String
+    -serialVersionUID : long
+    -stringArgs : String[]
+    -throwable : Throwable
+    +StringFormattedMessage(messagePattern: String)
+    +equals(o: Object) boolean
+    #formatMessage(msgPattern: String) String
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +hashCode() int
+    -readObject(in: ObjectInputStream)
+    +toString() String
+    -writeObject(out: ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_message_StringFormattedMessageTest["StringFormattedMessageTest"] {
+    -LOOP_CNT : int
+    ~array : String[]
+    +testException()
+    +testNoArgs()
+    +testOneArg()
+  }
+  class java_org_apache_logging_log4j_message_StringFormatterMessageFactory["StringFormatterMessageFactory"] {
+    +INSTANCE : StringFormatterMessageFactory
+    -serialVersionUID : long
+    +newMessage(message: String) Message
+  }
+  class java_org_apache_logging_log4j_message_StructuredDataId["StructuredDataId"] {
+    -AT : String
+    -MAX_LENGTH : int
+    +META : StructuredDataId
+    +ORIGIN : StructuredDataId
+    +RESERVED : int
+    +TIME_QUALITY : StructuredDataId
+    -enterpriseNumber : int
+    -name : String
+    -optional : String[]
+    -required : String[]
+    -serialVersionUID : long
+    +StructuredDataId(name: String, enterpriseNumber: int, required: String[], optional: String[])
+    #StructuredDataId(name: String, required: String[], optional: String[])
+    +getEnterpriseNumber() int
+    +getName() String
+    +getOptional() String[]
+    +getRequired() String[]
+    +isReserved() boolean
+    +makeId(defaultId: String, enterpriseNumber: int) StructuredDataId
+    +makeId(id: StructuredDataId) StructuredDataId
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_message_StructuredDataMessage["StructuredDataMessage"] {
+    -HASHVAL : int
+    -MAX_LENGTH : int
+    -id : StructuredDataId
+    -message : String
+    -serialVersionUID : long
+    -type : String
+    #StructuredDataMessage()
+    +StructuredDataMessage(id: String, msg: String, type: String)
+    +StructuredDataMessage(id: String, msg: String, type: String, data: Map<String, String>)
+    +StructuredDataMessage(id: StructuredDataId, msg: String, type: String)
+    +StructuredDataMessage(id: StructuredDataId, msg: String, type: String, data: Map<String, String>)
+    -StructuredDataMessage(msg: StructuredDataMessage, map: Map<String, String>)
+    +asString() String
+    +asString(format: Format, structuredDataId: StructuredDataId) String
+    +asString(format: String) String
+    -asXML() String
+    +equals(o: Object) boolean
+    +getFormat() String
+    +getFormats() String[]
+    +getFormattedMessage() String
+    +getFormattedMessage(formats: String[]) String
+    +getId() StructuredDataId
+    +getType() String
+    +hashCode() int
+    +newInstance(map: Map<String, String>) MapMessage
+    #setId(id: String)
+    #setId(id: StructuredDataId)
+    #setMessageFormat(msg: String)
+    #setType(type: String)
+    +toString() String
+    #validate(key: String, value: String)
+    -validateKey(key: String)
+  }
+  class java_org_apache_logging_log4j_message_StructuredDataMessage_Format["StructuredDataMessage.Format"]
+  class java_org_apache_logging_log4j_message_StructuredDataMessageTest["StructuredDataMessageTest"] {
+    +testMsg()
+    +testMsgWithKeyTooLong()
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessage["ThreadDumpMessage"] {
+    -FACTORY : ThreadInfoFactory
+    -formattedMessage : String
+    -serialVersionUID : long
+    -threads : Map<ThreadInformation, StackTraceElement[]>
+    -title : String
+    -ThreadDumpMessage(formattedMsg: String, title: String)
+    +ThreadDumpMessage(title: String)
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    -readObject(stream: ObjectInputStream)
+    +toString() String
+    #writeReplace() Object
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessage_BasicThreadInfoFactory["ThreadDumpMessage.BasicThreadInfoFactory"] {
+    +createThreadInfo() Map<ThreadInformation, StackTraceElement[]>
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessage_ExtendedThreadInfoFactory["ThreadDumpMessage.ExtendedThreadInfoFactory"] {
+    +createThreadInfo() Map<ThreadInformation, StackTraceElement[]>
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessage_ThreadDumpMessageProxy["ThreadDumpMessage.ThreadDumpMessageProxy"] {
+    -formattedMsg : String
+    -serialVersionUID : long
+    -title : String
+    +ThreadDumpMessageProxy(msg: ThreadDumpMessage)
+    #readResolve() Object
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessage_ThreadInfoFactory["ThreadDumpMessage.ThreadInfoFactory"] {
+    <<interface>>
+    ~createThreadInfo() Map<ThreadInformation, StackTraceElement[]>
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessageTest["ThreadDumpMessageTest"] {
+    +testMessage()
+    +testMessageWithLocks()
+    +testToString()
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessageTest_Thread1["ThreadDumpMessageTest.Thread1"] {
+    -lock : ReentrantLock
+    +Thread1(lock: ReentrantLock)
+    +run()
+  }
+  class java_org_apache_logging_log4j_message_ThreadDumpMessageTest_Thread2["ThreadDumpMessageTest.Thread2"] {
+    -obj : Object
+    +Thread2(obj: Object)
+    +run()
+  }
+  class java_org_apache_logging_log4j_message_ThreadInformation["ThreadInformation"] {
+    <<interface>>
+    ~printStack(sb: StringBuilder, trace: StackTraceElement[])
+    ~printThreadInfo(sb: StringBuilder)
+  }
+  class java_org_apache_logging_log4j_message_TimestampMessage["TimestampMessage"] {
+    <<interface>>
+    ~getTimestamp() long
+  }
+  java_org_apache_logging_log4j_message_AbstractMessageFactory ..|> java_org_apache_logging_log4j_message_MessageFactory
+  java_org_apache_logging_log4j_message_BasicThreadInformation ..|> java_org_apache_logging_log4j_message_ThreadInformation
+  java_org_apache_logging_log4j_message_ExtendedThreadInformation ..|> java_org_apache_logging_log4j_message_ThreadInformation
+  java_org_apache_logging_log4j_message_FormattedMessage --> java_org_apache_logging_log4j_message_Message : message
+  java_org_apache_logging_log4j_message_FormattedMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_FormattedMessageFactory --|> java_org_apache_logging_log4j_message_AbstractMessageFactory
+  java_org_apache_logging_log4j_message_LocalizedMessage ..|> java_org_apache_logging_log4j_message_LoggerNameAwareMessage
+  java_org_apache_logging_log4j_message_LocalizedMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_LocalizedMessageFactory --|> java_org_apache_logging_log4j_message_AbstractMessageFactory
+  java_org_apache_logging_log4j_message_MapMessage ..|> java_org_apache_logging_log4j_message_MultiformatMessage
+  java_org_apache_logging_log4j_message_MessageFormatMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_MessageFormatMessageFactory --|> java_org_apache_logging_log4j_message_AbstractMessageFactory
+  java_org_apache_logging_log4j_message_MultiformatMessage --|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_ObjectMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_ParameterizedMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_ParameterizedMessageFactory --* java_org_apache_logging_log4j_message_ParameterizedMessageFactory : INSTANCE
+  java_org_apache_logging_log4j_message_ParameterizedMessageFactory --|> java_org_apache_logging_log4j_message_AbstractMessageFactory
+  java_org_apache_logging_log4j_message_SimpleMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_StringFormattedMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_StringFormatterMessageFactory --* java_org_apache_logging_log4j_message_StringFormatterMessageFactory : INSTANCE
+  java_org_apache_logging_log4j_message_StringFormatterMessageFactory --|> java_org_apache_logging_log4j_message_AbstractMessageFactory
+  java_org_apache_logging_log4j_message_StructuredDataId --* java_org_apache_logging_log4j_message_StructuredDataId : META
+  java_org_apache_logging_log4j_message_StructuredDataId --* java_org_apache_logging_log4j_message_StructuredDataId : ORIGIN
+  java_org_apache_logging_log4j_message_StructuredDataId --* java_org_apache_logging_log4j_message_StructuredDataId : TIME_QUALITY
+  java_org_apache_logging_log4j_message_StructuredDataMessage --> java_org_apache_logging_log4j_message_StructuredDataId : id
+  java_org_apache_logging_log4j_message_StructuredDataMessage --|> java_org_apache_logging_log4j_message_MapMessage
+  java_org_apache_logging_log4j_message_ThreadDumpMessage --> java_org_apache_logging_log4j_message_ThreadDumpMessage_ThreadInfoFactory : FACTORY
+  java_org_apache_logging_log4j_message_ThreadDumpMessage --> java_org_apache_logging_log4j_message_ThreadInformation : threads
+  java_org_apache_logging_log4j_message_ThreadDumpMessage ..|> java_org_apache_logging_log4j_message_Message
+  java_org_apache_logging_log4j_message_ThreadDumpMessage_BasicThreadInfoFactory ..|> java_org_apache_logging_log4j_message_ThreadDumpMessage_ThreadInfoFactory
+  java_org_apache_logging_log4j_message_ThreadDumpMessage_ExtendedThreadInfoFactory ..|> java_org_apache_logging_log4j_message_ThreadDumpMessage_ThreadInfoFactory

@@ -1,0 +1,52 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_net_mock_MockSyslogServer["MockSyslogServer"] {
+    #messageList : List<String>
+    -numberOfMessagesToReceive : int
+    #port : int
+    +MockSyslogServer(numberOfMessagesToReceive: int, port: int)
+    +getMessageList() List<String>
+    +getNumberOfReceivedMessages() int
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_mock_MockSyslogServerFactory["MockSyslogServerFactory"] {
+    +createTCPSyslogServer(numberOfMessagesToReceive: int, port: int) MockSyslogServer
+    +createTLSSyslogServer(numberOfMessagesToReceive: int, format: TlsSyslogMessageFormat, serverSocket: SSLServerSocket) MockSyslogServer
+    +createUDPSyslogServer(numberOfMessagesToReceive: int, port: int) MockSyslogServer
+  }
+  class java_org_apache_logging_log4j_core_net_mock_MockTcpSyslogServer["MockTcpSyslogServer"] {
+    -shutdown : boolean
+    -sock : ServerSocket
+    -thread : Thread
+    +MockTcpSyslogServer(numberOfMessagesToReceive: int, port: int)
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_mock_MockTlsSyslogServer["MockTlsSyslogServer"] {
+    -clientSocket : SSLSocket
+    -loopLen : int
+    -messageFormat : TlsSyslogMessageFormat
+    -messageList : List<String>
+    -serverSocket : SSLServerSocket
+    -syslogReader : TlsSyslogInputStreamReaderBase
+    +MockTlsSyslogServer(loopLen: int, format: TlsSyslogMessageFormat, serverSocket: SSLServerSocket)
+    -closeSockets()
+    -createTLSSyslogReader(inputStream: InputStream) TlsSyslogInputStreamReaderBase
+    +getMessageList() List<String>
+    -isEndOfMessages(count: int) boolean
+    -processFrames()
+    +run()
+    +shutdown()
+    -waitForConnection()
+  }
+  class java_org_apache_logging_log4j_core_net_mock_MockUdpSyslogServer["MockUdpSyslogServer"] {
+    -shutdown : boolean
+    -socket : DatagramSocket
+    -thread : Thread
+    +MockUdpSyslogServer(numberOfMessagesToReceive: int, port: int)
+    +run()
+    +shutdown()
+  }
+  java_org_apache_logging_log4j_core_net_mock_MockTcpSyslogServer --|> java_org_apache_logging_log4j_core_net_mock_MockSyslogServer
+  java_org_apache_logging_log4j_core_net_mock_MockTlsSyslogServer --|> java_org_apache_logging_log4j_core_net_mock_MockSyslogServer
+  java_org_apache_logging_log4j_core_net_mock_MockUdpSyslogServer --|> java_org_apache_logging_log4j_core_net_mock_MockSyslogServer

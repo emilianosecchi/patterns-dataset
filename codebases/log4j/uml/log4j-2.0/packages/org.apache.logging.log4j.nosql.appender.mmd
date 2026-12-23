@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_apache_logging_log4j_nosql_appender_DefaultNoSqlObject["DefaultNoSqlObject"] {
+    -map : Map<String, Object>
+    +DefaultNoSqlObject()
+    +set(field: String, value: NoSqlObject<Map<String, Object>>)
+    +set(field: String, value: Object)
+    +set(field: String, values: NoSqlObject<Map<String, Object>>[])
+    +set(field: String, values: Object[])
+    +unwrap() Map<String, Object>
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlAppender["NoSqlAppender"] {
+    -description : String
+    -NoSqlAppender(name: String, filter: Filter, ignoreExceptions: boolean, manager: NoSqlDatabaseManager<?>)
+    +createAppender(name: String, ignore: String, filter: Filter, bufferSize: String, provider: NoSqlProvider<?>) NoSqlAppender
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlAppenderTest["NoSqlAppenderTest"] {
+    +testNoProvider()
+    +testProvider()
+    +testProviderBuffer()
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlConnection["NoSqlConnection"] {
+    <<interface>>
+    ~close()
+    ~createList(length: int) T[]
+    ~createObject() T
+    ~insertObject(object: NoSqlObject<W>)
+    ~isClosed() boolean
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager["NoSqlDatabaseManager"] {
+    -FACTORY : NoSQLDatabaseManagerFactory
+    -connection : NoSqlConnection<W, ? extends NoSqlObject<W>>
+    -provider : NoSqlProvider<NoSqlConnection<W, ? extends NoSqlObject<W>>>
+    -NoSqlDatabaseManager(name: String, bufferSize: int, provider: NoSqlProvider<NoSqlConnection<W, ? extends NoSqlObject<W>>>)
+    -buildMarkerEntity(marker: Marker) NoSqlObject<W>
+    #commitAndClose()
+    #connectAndStart()
+    -convertStackTrace(stackTrace: StackTraceElement[]) NoSqlObject<W>[]
+    -convertStackTraceElement(element: StackTraceElement) NoSqlObject<W>
+    +getNoSqlDatabaseManager(name: String, bufferSize: int, provider: NoSqlProvider<?>) NoSqlDatabaseManager<?>
+    #shutdownInternal()
+    #startupInternal()
+    #writeInternal(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager_FactoryData["NoSqlDatabaseManager.FactoryData"] {
+    -provider : NoSqlProvider<?>
+    #FactoryData(bufferSize: int, provider: NoSqlProvider<?>)
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager_NoSQLDatabaseManagerFactory["NoSqlDatabaseManager.NoSQLDatabaseManagerFactory"] {
+    +createManager(name: String, data: FactoryData) NoSqlDatabaseManager<?>
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest["NoSqlDatabaseManagerTest"] {
+    -connection : NoSqlConnection<Map<String, Object>, DefaultNoSqlObject>
+    -provider : NoSqlProvider<NoSqlConnection<Map<String, Object>, DefaultNoSqlObject>>
+    +setUp()
+    +tearDown()
+    +testConnection()
+    +testWriteInternal01()
+    +testWriteInternal02()
+    +testWriteInternal03()
+    +testWriteInternalNotConnected01()
+    +testWriteInternalNotConnected02()
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlObject["NoSqlObject"] {
+    <<interface>>
+    ~set(field: String, value: NoSqlObject<W>)
+    ~set(field: String, value: Object)
+    ~set(field: String, values: NoSqlObject<W>[])
+    ~set(field: String, values: Object[])
+    ~unwrap() W
+  }
+  class java_org_apache_logging_log4j_nosql_appender_NoSqlProvider["NoSqlProvider"] {
+    <<interface>>
+    ~getConnection() C
+    ~toString() String
+  }
+  java_org_apache_logging_log4j_nosql_appender_DefaultNoSqlObject ..|> java_org_apache_logging_log4j_nosql_appender_NoSqlObject
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --> java_org_apache_logging_log4j_nosql_appender_NoSqlConnection : connection
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --> java_org_apache_logging_log4j_nosql_appender_NoSqlConnection : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --> java_org_apache_logging_log4j_nosql_appender_NoSqlObject : connection
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --> java_org_apache_logging_log4j_nosql_appender_NoSqlObject : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --> java_org_apache_logging_log4j_nosql_appender_NoSqlProvider : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager --* java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager_NoSQLDatabaseManagerFactory : FACTORY
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManager_FactoryData --> java_org_apache_logging_log4j_nosql_appender_NoSqlProvider : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest --> java_org_apache_logging_log4j_nosql_appender_DefaultNoSqlObject : connection
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest --> java_org_apache_logging_log4j_nosql_appender_DefaultNoSqlObject : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest --> java_org_apache_logging_log4j_nosql_appender_NoSqlConnection : connection
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest --> java_org_apache_logging_log4j_nosql_appender_NoSqlConnection : provider
+  java_org_apache_logging_log4j_nosql_appender_NoSqlDatabaseManagerTest --> java_org_apache_logging_log4j_nosql_appender_NoSqlProvider : provider

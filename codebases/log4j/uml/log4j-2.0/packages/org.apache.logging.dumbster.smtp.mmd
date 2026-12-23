@@ -1,0 +1,127 @@
+classDiagram
+  class java_org_apache_logging_dumbster_smtp_SimpleSmtpServer["SimpleSmtpServer"] {
+    +DEFAULT_SMTP_PORT : int
+    -TIMEOUT : int
+    -port : int
+    -receivedMail : List<SmtpMessage>
+    -serverSocket : ServerSocket
+    -stopped : boolean
+    +SimpleSmtpServer(port: int)
+    +getReceivedEmail() Iterator<SmtpMessage>
+    +getReceivedEmailSize() int
+    -handleTransaction(out: PrintWriter, input: BufferedReader) List<SmtpMessage>
+    +isStopped() boolean
+    +run()
+    -sendResponse(out: PrintWriter, smtpResponse: SmtpResponse)
+    +start() SimpleSmtpServer
+    +start(port: int) SimpleSmtpServer
+    +stop()
+  }
+  class java_org_apache_logging_dumbster_smtp_SmtpActionType["SmtpActionType"] {
+    +BLANK_LINE : SmtpActionType
+    -BLANK_LINE_BYTE : byte
+    +CONNECT : SmtpActionType
+    -CONNECT_BYTE : byte
+    +DATA : SmtpActionType
+    -DATA_BYTE : byte
+    +DATA_END : SmtpActionType
+    -DATA_END_BYTE : byte
+    +EHLO : SmtpActionType
+    -EHLO_BYTE : byte
+    +EXPN : SmtpActionType
+    -EXPN_BYTE : byte
+    +HELP : SmtpActionType
+    -HELP_BYTE : byte
+    +MAIL : SmtpActionType
+    -MAIL_BYTE : byte
+    +NOOP : SmtpActionType
+    -NOOP_BYTE : byte
+    +QUIT : SmtpActionType
+    -QUIT_BYTE : byte
+    +RCPT : SmtpActionType
+    -RCPT_BYTE : byte
+    +RSET : SmtpActionType
+    -RSET_BYTE : byte
+    +UNRECOG : SmtpActionType
+    -UNREC_BYTE : byte
+    +VRFY : SmtpActionType
+    -VRFY_BYTE : byte
+    -value : byte
+    -SmtpActionType(value: byte)
+    +isStateless() boolean
+    +toString() String
+  }
+  class java_org_apache_logging_dumbster_smtp_SmtpMessage["SmtpMessage"] {
+    -body : StringBuffer
+    -headers : Map<String, List<String>>
+    +SmtpMessage()
+    -addHeader(name: String, value: String)
+    +getBody() String
+    +getHeaderNames() Iterator<String>
+    +getHeaderValue(name: String) String
+    +getHeaderValues(name: String) String[]
+    +store(response: SmtpResponse, params: String)
+    +toString() String
+  }
+  class java_org_apache_logging_dumbster_smtp_SmtpRequest["SmtpRequest"] {
+    -action : SmtpActionType
+    -params : String
+    -state : SmtpState
+    +SmtpRequest(actionType: SmtpActionType, params: String, state: SmtpState)
+    +createRequest(s: String, state: SmtpState) SmtpRequest
+    +execute() SmtpResponse
+    +getParams() String
+  }
+  class java_org_apache_logging_dumbster_smtp_SmtpResponse["SmtpResponse"] {
+    -code : int
+    -message : String
+    -nextState : SmtpState
+    +SmtpResponse(code: int, message: String, next: SmtpState)
+    +getCode() int
+    +getMessage() String
+    +getNextState() SmtpState
+  }
+  class java_org_apache_logging_dumbster_smtp_SmtpState["SmtpState"] {
+    +CONNECT : SmtpState
+    -CONNECT_BYTE : byte
+    +DATA_BODY : SmtpState
+    -DATA_BODY_BYTE : byte
+    +DATA_HDR : SmtpState
+    -DATA_HEADER_BYTE : byte
+    +GREET : SmtpState
+    -GREET_BYTE : byte
+    +MAIL : SmtpState
+    -MAIL_BYTE : byte
+    +QUIT : SmtpState
+    -QUIT_BYTE : byte
+    +RCPT : SmtpState
+    -RCPT_BYTE : byte
+    -value : byte
+    -SmtpState(value: byte)
+    +toString() String
+  }
+  java_org_apache_logging_dumbster_smtp_SimpleSmtpServer --> java_org_apache_logging_dumbster_smtp_SmtpMessage : receivedMail
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : BLANK_LINE
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : CONNECT
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : DATA
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : DATA_END
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : EHLO
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : EXPN
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : HELP
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : MAIL
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : NOOP
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : QUIT
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : RCPT
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : RSET
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : UNRECOG
+  java_org_apache_logging_dumbster_smtp_SmtpActionType --* java_org_apache_logging_dumbster_smtp_SmtpActionType : VRFY
+  java_org_apache_logging_dumbster_smtp_SmtpRequest --> java_org_apache_logging_dumbster_smtp_SmtpActionType : action
+  java_org_apache_logging_dumbster_smtp_SmtpRequest --> java_org_apache_logging_dumbster_smtp_SmtpState : state
+  java_org_apache_logging_dumbster_smtp_SmtpResponse --> java_org_apache_logging_dumbster_smtp_SmtpState : nextState
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : CONNECT
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : DATA_BODY
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : DATA_HDR
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : GREET
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : MAIL
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : QUIT
+  java_org_apache_logging_dumbster_smtp_SmtpState --* java_org_apache_logging_dumbster_smtp_SmtpState : RCPT

@@ -1,0 +1,63 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_config_plugins_processor_FakePlugin["FakePlugin"]
+  class java_org_apache_logging_log4j_core_config_plugins_processor_FakePlugin_Nested["FakePlugin.Nested"]
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginCache["PluginCache"] {
+    -pluginCategories : PluginRegistry<PluginEntry>
+    +getCategory(category: String) ConcurrentMap<String, PluginEntry>
+    +loadCacheFiles(resources: Enumeration<URL>)
+    +size() int
+    +writeCache(os: OutputStream)
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginEntry["PluginEntry"] {
+    -category : String
+    -className : String
+    -defer : boolean
+    -key : String
+    -name : String
+    -printable : boolean
+    +serialVersionUID : long
+    +getCategory() String
+    +getClassName() String
+    +getKey() String
+    +getName() String
+    +isDefer() boolean
+    +isPrintable() boolean
+    +setCategory(category: String)
+    +setClassName(className: String)
+    +setDefer(defer: boolean)
+    +setKey(key: String)
+    +setName(name: String)
+    +setPrintable(printable: boolean)
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessor["PluginProcessor"] {
+    +PLUGIN_CACHE_FILE : String
+    -pluginCache : PluginCache
+    -collectPlugins(elements: Iterable<? extends Element>)
+    -error(message: CharSequence)
+    +getSupportedSourceVersion() SourceVersion
+    +process(annotations: Set<? extends TypeElement>, roundEnv: RoundEnvironment) boolean
+    -writeCacheFile()
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessor_PluginAliasesElementVisitor["PluginProcessor.PluginAliasesElementVisitor"] {
+    -elements : Elements
+    -PluginAliasesElementVisitor(elements: Elements)
+    +visitType(e: TypeElement, plugin: Plugin) Collection<PluginEntry>
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessor_PluginElementVisitor["PluginProcessor.PluginElementVisitor"] {
+    -elements : Elements
+    -PluginElementVisitor(elements: Elements)
+    +visitType(e: TypeElement, plugin: Plugin) PluginEntry
+  }
+  class java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessorTest["PluginProcessorTest"] {
+    -p : Plugin
+    -pluginCache : PluginCache
+    +setUpClass()
+    +testFakePluginAliasesContainSameInformation()
+    +testFakePluginFoundWithCorrectInformation()
+    +testNestedPlugin()
+    +testTestCategoryFound()
+    -verifyFakePluginEntry(name: String, fake: PluginEntry)
+  }
+  java_org_apache_logging_log4j_core_config_plugins_processor_PluginCache --* java_org_apache_logging_log4j_core_config_plugins_processor_PluginEntry : pluginCategories
+  java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessor --* java_org_apache_logging_log4j_core_config_plugins_processor_PluginCache : pluginCache
+  java_org_apache_logging_log4j_core_config_plugins_processor_PluginProcessorTest --* java_org_apache_logging_log4j_core_config_plugins_processor_PluginCache : pluginCache

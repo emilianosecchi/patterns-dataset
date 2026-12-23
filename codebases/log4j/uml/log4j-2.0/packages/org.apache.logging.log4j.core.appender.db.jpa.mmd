@@ -1,0 +1,157 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_db_jpa_AbstractJpaAppenderTest["AbstractJpaAppenderTest"] {
+    <<abstract>>
+    -connection : Connection
+    -databaseType : String
+    +AbstractJpaAppenderTest(databaseType: String)
+    +setUp(configFileName: String)
+    #setUpConnection() Connection
+    +tearDown()
+    +testBaseJpaEntityAppender()
+    +testBasicJpaEntityAppender()
+    +testPerformanceOfAppenderWith10000EventsUsingBasicEntity()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity["AbstractLogEventWrapperEntity"] {
+    <<abstract>>
+    -serialVersionUID : long
+    -wrappedEvent : LogEvent
+    #AbstractLogEventWrapperEntity()
+    #AbstractLogEventWrapperEntity(wrappedEvent: LogEvent)
+    #getWrappedEvent() LogEvent
+    +isEndOfBatch() boolean
+    +isIncludeLocation() boolean
+    +setContextMap(contextMap: Map<String, String>)
+    +setContextStack(contextStack: ThreadContext.ContextStack)
+    +setEndOfBatch(endOfBatch: boolean)
+    +setIncludeLocation(locationRequired: boolean)
+    +setLevel(level: Level)
+    +setLoggerFqcn(fqcn: String)
+    +setLoggerName(loggerName: String)
+    +setMarker(marker: Marker)
+    +setMessage(message: Message)
+    +setSource(source: StackTraceElement)
+    +setThreadName(threadName: String)
+    +setThrown(throwable: Throwable)
+    +setTimeMillis(millis: long)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity_NullLogEvent["AbstractLogEventWrapperEntity.NullLogEvent"] {
+    -serialVersionUID : long
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_BasicLogEventEntity["BasicLogEventEntity"] {
+    <<abstract>>
+    -serialVersionUID : long
+    +BasicLogEventEntity()
+    +BasicLogEventEntity(wrappedEvent: LogEvent)
+    +getContextMap() Map<String, String>
+    +getContextStack() ThreadContext.ContextStack
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaAppender["JpaAppender"] {
+    -description : String
+    -JpaAppender(name: String, filter: Filter, ignoreExceptions: boolean, manager: JpaDatabaseManager)
+    +createAppender(name: String, ignore: String, filter: Filter, bufferSize: String, entityClassName: String, persistenceUnitName: String) JpaAppender
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager["JpaDatabaseManager"] {
+    -FACTORY : JPADatabaseManagerFactory
+    -entityClassName : String
+    -entityConstructor : Constructor<? extends AbstractLogEventWrapperEntity>
+    -entityManager : EntityManager
+    -entityManagerFactory : EntityManagerFactory
+    -persistenceUnitName : String
+    -transaction : EntityTransaction
+    -JpaDatabaseManager(name: String, bufferSize: int, entityClass: Class<? extends AbstractLogEventWrapperEntity>, entityConstructor: Constructor<? extends AbstractLogEventWrapperEntity>, persistenceUnitName: String)
+    #commitAndClose()
+    #connectAndStart()
+    +getJPADatabaseManager(name: String, bufferSize: int, entityClass: Class<? extends AbstractLogEventWrapperEntity>, entityConstructor: Constructor<? extends AbstractLogEventWrapperEntity>, persistenceUnitName: String) JpaDatabaseManager
+    #shutdownInternal()
+    #startupInternal()
+    #writeInternal(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager_FactoryData["JpaDatabaseManager.FactoryData"] {
+    -entityClass : Class<? extends AbstractLogEventWrapperEntity>
+    -entityConstructor : Constructor<? extends AbstractLogEventWrapperEntity>
+    -persistenceUnitName : String
+    #FactoryData(bufferSize: int, entityClass: Class<? extends AbstractLogEventWrapperEntity>, entityConstructor: Constructor<? extends AbstractLogEventWrapperEntity>, persistenceUnitName: String)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager_JPADatabaseManagerFactory["JpaDatabaseManager.JPADatabaseManagerFactory"] {
+    +createManager(name: String, data: FactoryData) JpaDatabaseManager
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaH2AppenderTest["JpaH2AppenderTest"] {
+    -PASSWORD : String
+    -USER_ID : String
+    +JpaH2AppenderTest()
+    #setUpConnection() Connection
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest["JpaHyperSqlAppenderTest"] {
+    -PASSWORD : String
+    -USER_ID : String
+    +JpaHyperSqlAppenderTest()
+    #setUpConnection() Connection
+    +testBadConstructorEntity01()
+    +testBadConstructorEntity02()
+    +testBadEntityClassName()
+    +testNoEntityClassName()
+    +testNoPersistenceUnitName()
+    +testNonLogEventEntity()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest_BadConstructorEntity1["JpaHyperSqlAppenderTest.BadConstructorEntity1"] {
+    -serialVersionUID : long
+    +BadConstructorEntity1(wrappedEvent: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest_BadConstructorEntity2["JpaHyperSqlAppenderTest.BadConstructorEntity2"] {
+    -serialVersionUID : long
+    +BadConstructorEntity2()
+    +BadConstructorEntity2(wrappedEvent: LogEvent, badParameter: String)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_TestBaseEntity["TestBaseEntity"] {
+    -id : long
+    -serialVersionUID : long
+    +TestBaseEntity()
+    +TestBaseEntity(wrappedEvent: LogEvent)
+    +getContextMap() Map<String, String>
+    +getContextStack() ThreadContext.ContextStack
+    +getEventDate() Date
+    +getId() long
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+    +setEventDate(date: Date)
+    +setId(id: long)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jpa_TestBasicEntity["TestBasicEntity"] {
+    -id : long
+    -serialVersionUID : long
+    +TestBasicEntity()
+    +TestBasicEntity(wrapped: LogEvent)
+    +getContextMap() Map<String, String>
+    +getId() long
+    +setId(id: long)
+  }
+  java_org_apache_logging_log4j_core_appender_db_jpa_BasicLogEventEntity --|> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager --> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity : entityConstructor
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager --* java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager_JPADatabaseManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager_FactoryData --> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity : entityClass
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaDatabaseManager_FactoryData --> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity : entityConstructor
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaH2AppenderTest --|> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractJpaAppenderTest
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest --|> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractJpaAppenderTest
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest_BadConstructorEntity1 --|> java_org_apache_logging_log4j_core_appender_db_jpa_TestBaseEntity
+  java_org_apache_logging_log4j_core_appender_db_jpa_JpaHyperSqlAppenderTest_BadConstructorEntity2 --|> java_org_apache_logging_log4j_core_appender_db_jpa_TestBaseEntity
+  java_org_apache_logging_log4j_core_appender_db_jpa_TestBaseEntity --|> java_org_apache_logging_log4j_core_appender_db_jpa_AbstractLogEventWrapperEntity
+  java_org_apache_logging_log4j_core_appender_db_jpa_TestBasicEntity --|> java_org_apache_logging_log4j_core_appender_db_jpa_BasicLogEventEntity

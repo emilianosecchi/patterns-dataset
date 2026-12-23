@@ -1,0 +1,235 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_filter_AbstractFilter["AbstractFilter"] {
+    <<abstract>>
+    #onMatch : Result
+    #onMismatch : Result
+    #AbstractFilter()
+    #AbstractFilter(onMatch: Result, onMismatch: Result)
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    +getOnMatch() Result
+    +getOnMismatch() Result
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_AbstractFilterable["AbstractFilterable"] {
+    <<abstract>>
+    -filter : Filter
+    #AbstractFilterable()
+    #AbstractFilterable(filter: Filter)
+    +addFilter(filter: Filter)
+    +getFilter() Filter
+    +hasFilter() boolean
+    +isFiltered(event: LogEvent) boolean
+    +removeFilter(filter: Filter)
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_filter_BurstFilter["BurstFilter"] {
+    -DEFAULT_RATE : int
+    -DEFAULT_RATE_MULTIPLE : int
+    -HASH_SHIFT : int
+    -NANOS_IN_SECONDS : long
+    -available : Queue<LogDelay>
+    -burstInterval : long
+    -history : DelayQueue<LogDelay>
+    -level : Level
+    -BurstFilter(level: Level, rate: float, maxBurst: long, onMatch: Result, onMismatch: Result)
+    +clear()
+    +createFilter(level: Level, rate: Float, maxBurst: Long, match: Result, mismatch: Result) BurstFilter
+    +filter(event: LogEvent) Result
+    -filter(level: Level) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    +getAvailable() int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_BurstFilter_LogDelay["BurstFilter.LogDelay"] {
+    -expireTime : long
+    +LogDelay()
+    +compareTo(delayed: Delayed) int
+    +equals(o: Object) boolean
+    +getDelay(timeUnit: TimeUnit) long
+    +hashCode() int
+    +setDelay(delay: long)
+  }
+  class java_org_apache_logging_log4j_core_filter_BurstFilterTest["BurstFilterTest"] {
+    -CONFIG : String
+    -app : ListAppender
+    +context : InitialLoggerContext
+    -filter : BurstFilter
+    -logger : Logger
+    +setUp()
+    +test()
+  }
+  class java_org_apache_logging_log4j_core_filter_CompositeFilter["CompositeFilter"] {
+    -filters : List<Filter>
+    -CompositeFilter()
+    -CompositeFilter(filters: List<Filter>)
+    +addFilter(filter: Filter) CompositeFilter
+    +createFilters(filters: Filter[]) CompositeFilter
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    +getFilters() List<Filter>
+    +getOnMatch() Result
+    +getOnMismatch() Result
+    +isEmpty() boolean
+    +iterator() Iterator<Filter>
+    +removeFilter(filter: Filter) CompositeFilter
+    +size() int
+    +start()
+    +stop()
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_DynamicThresholdFilter["DynamicThresholdFilter"] {
+    -defaultThreshold : Level
+    -key : String
+    -levelMap : Map<String, Level>
+    -DynamicThresholdFilter(key: String, pairs: Map<String, Level>, defaultLevel: Level, onMatch: Result, onMismatch: Result)
+    +createFilter(key: String, pairs: KeyValuePair[], defaultThreshold: Level, onMatch: Result, onMismatch: Result) DynamicThresholdFilter
+    +filter(event: LogEvent) Result
+    -filter(level: Level) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    +getKey() String
+    +getLevelMap() Map<String, Level>
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_DynamicThresholdFilterTest["DynamicThresholdFilterTest"] {
+    +cleanup()
+    +testConfig()
+    +testFilter()
+  }
+  class java_org_apache_logging_log4j_core_filter_Filterable["Filterable"] {
+    <<interface>>
+    ~addFilter(filter: Filter)
+    ~getFilter() Filter
+    ~hasFilter() boolean
+    ~isFiltered(event: LogEvent) boolean
+    ~removeFilter(filter: Filter)
+  }
+  class java_org_apache_logging_log4j_core_filter_MapFilter["MapFilter"] {
+    -isAnd : boolean
+    -map : Map<String, List<String>>
+    #MapFilter(map: Map<String, List<String>>, oper: boolean, onMatch: Result, onMismatch: Result)
+    +createFilter(pairs: KeyValuePair[], oper: String, match: Result, mismatch: Result) MapFilter
+    #filter(data: Map<String, String>) boolean
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    #getMap() Map<String, List<String>>
+    #isAnd() boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_MapFilterTest["MapFilterTest"] {
+    +cleanup()
+    +testConfig()
+    +testFilter()
+  }
+  class java_org_apache_logging_log4j_core_filter_MarkerFilter["MarkerFilter"] {
+    -name : String
+    -MarkerFilter(name: String, onMatch: Result, onMismatch: Result)
+    +createFilter(marker: String, match: Result, mismatch: Result) MarkerFilter
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    -filter(marker: Marker) Result
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_MarkerFilterTest["MarkerFilterTest"] {
+    +testMarkers()
+  }
+  class java_org_apache_logging_log4j_core_filter_RegexFilter["RegexFilter"] {
+    -DEFAULT_PATTERN_FLAGS : int
+    -pattern : Pattern
+    -useRawMessage : boolean
+    -RegexFilter(raw: boolean, pattern: Pattern, onMatch: Result, onMismatch: Result)
+    +createFilter(regex: String, patternFlags: String[], useRawMsg: Boolean, match: Result, mismatch: Result) RegexFilter
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    -filter(msg: String) Result
+    -toPatternFlags(patternFlags: String[]) int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_RegexFilterTest["RegexFilterTest"] {
+    +before()
+    +testDotAllPattern()
+    +testNoMsg()
+    +testThresholds()
+  }
+  class java_org_apache_logging_log4j_core_filter_StructuredDataFilter["StructuredDataFilter"] {
+    -StructuredDataFilter(map: Map<String, List<String>>, oper: boolean, onMatch: Result, onMismatch: Result)
+    +createFilter(pairs: KeyValuePair[], oper: String, match: Result, mismatch: Result) StructuredDataFilter
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    #filter(message: StructuredDataMessage) Result
+    -getValue(data: StructuredDataMessage, key: String) String
+  }
+  class java_org_apache_logging_log4j_core_filter_StructuredDataFilterTest["StructuredDataFilterTest"] {
+    +testConfig()
+    +testFilter()
+  }
+  class java_org_apache_logging_log4j_core_filter_ThreadContextMapFilter["ThreadContextMapFilter"] {
+    -key : String
+    -useMap : boolean
+    -value : String
+    +ThreadContextMapFilter(pairs: Map<String, List<String>>, oper: boolean, onMatch: Result, onMismatch: Result)
+    +createFilter(pairs: KeyValuePair[], oper: String, match: Result, mismatch: Result) ThreadContextMapFilter
+    -filter() Result
+    +filter(event: LogEvent) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+  }
+  class java_org_apache_logging_log4j_core_filter_ThreadContextMapFilterTest["ThreadContextMapFilterTest"] {
+    +testFilter()
+  }
+  class java_org_apache_logging_log4j_core_filter_ThresholdFilter["ThresholdFilter"] {
+    -level : Level
+    -ThresholdFilter(level: Level, onMatch: Result, onMismatch: Result)
+    +createFilter(level: Level, match: Result, mismatch: Result) ThresholdFilter
+    +filter(event: LogEvent) Result
+    -filter(level: Level) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Message, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: Object, t: Throwable) Result
+    +filter(logger: Logger, level: Level, marker: Marker, msg: String) Result
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_ThresholdFilterTest["ThresholdFilterTest"] {
+    +testThresholds()
+  }
+  class java_org_apache_logging_log4j_core_filter_TimeFilter["TimeFilter"] {
+    -HOUR_MS : long
+    -MINUTE_MS : long
+    -SECOND_MS : long
+    -end : long
+    -start : long
+    -timezone : TimeZone
+    -TimeFilter(start: long, end: long, tz: TimeZone, onMatch: Result, onMismatch: Result)
+    +createFilter(start: String, end: String, tz: String, match: Result, mismatch: Result) TimeFilter
+    +filter(event: LogEvent) Result
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_filter_TimeFilterTest["TimeFilterTest"] {
+    +testTime()
+  }
+  java_org_apache_logging_log4j_core_filter_AbstractFilterable ..|> java_org_apache_logging_log4j_core_filter_Filterable
+  java_org_apache_logging_log4j_core_filter_BurstFilter --* java_org_apache_logging_log4j_core_filter_BurstFilter_LogDelay : available
+  java_org_apache_logging_log4j_core_filter_BurstFilter --* java_org_apache_logging_log4j_core_filter_BurstFilter_LogDelay : history
+  java_org_apache_logging_log4j_core_filter_BurstFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_BurstFilterTest --> java_org_apache_logging_log4j_core_filter_BurstFilter : filter
+  java_org_apache_logging_log4j_core_filter_DynamicThresholdFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_MapFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_MarkerFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_RegexFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_StructuredDataFilter --|> java_org_apache_logging_log4j_core_filter_MapFilter
+  java_org_apache_logging_log4j_core_filter_ThreadContextMapFilter --|> java_org_apache_logging_log4j_core_filter_MapFilter
+  java_org_apache_logging_log4j_core_filter_ThresholdFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter
+  java_org_apache_logging_log4j_core_filter_TimeFilter --|> java_org_apache_logging_log4j_core_filter_AbstractFilter

@@ -1,0 +1,299 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_impl_ContextAnchor["ContextAnchor"] {
+    +THREAD_CONTEXT : ThreadLocal<LoggerContext>
+    -ContextAnchor()
+  }
+  class java_org_apache_logging_log4j_core_impl_DefaultLogEventFactory["DefaultLogEventFactory"] {
+    +createEvent(loggerName: String, marker: Marker, fqcn: String, level: Level, data: Message, properties: List<Property>, t: Throwable) LogEvent
+  }
+  class java_org_apache_logging_log4j_core_impl_ExtendedClassInfo["ExtendedClassInfo"] {
+    -exact : boolean
+    -location : String
+    -serialVersionUID : long
+    -version : String
+    +ExtendedClassInfo(exact: boolean, location: String, version: String)
+    +equals(obj: Object) boolean
+    +getExact() boolean
+    +getLocation() String
+    +getVersion() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_impl_ExtendedStackTraceElement["ExtendedStackTraceElement"] {
+    -extraClassInfo : ExtendedClassInfo
+    -serialVersionUID : long
+    -stackTraceElement : StackTraceElement
+    +ExtendedStackTraceElement(declaringClass: String, methodName: String, fileName: String, lineNumber: int, exact: boolean, location: String, version: String)
+    +ExtendedStackTraceElement(stackTraceElement: StackTraceElement, extraClassInfo: ExtendedClassInfo)
+    +equals(obj: Object) boolean
+    +getClassName() String
+    +getExact() boolean
+    +getExtraClassInfo() ExtendedClassInfo
+    +getFileName() String
+    +getLineNumber() int
+    +getLocation() String
+    +getMethodName() String
+    +getStackTraceElement() StackTraceElement
+    +getVersion() String
+    +hashCode() int
+    +isNativeMethod() boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_impl_Log4jContextFactory["Log4jContextFactory"] {
+    -LOGGER : StatusLogger
+    -selector : ContextSelector
+    +Log4jContextFactory()
+    +getContext(fqcn: String, loader: ClassLoader, externalContext: Object, currentContext: boolean) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, externalContext: Object, currentContext: boolean, configLocation: URI, name: String) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, externalContext: Object, currentContext: boolean, source: ConfigurationSource) LoggerContext
+    +getSelector() ContextSelector
+    +removeContext(context: org.apache.logging.log4j.spi.LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_impl_Log4jLogEvent["Log4jLogEvent"] {
+    -clock : Clock
+    -contextMap : Map<String, String>
+    -contextStack : ThreadContext.ContextStack
+    -endOfBatch : boolean
+    -includeLocation : boolean
+    -level : Level
+    -loggerFqcn : String
+    -loggerName : String
+    -marker : Marker
+    -message : Message
+    -serialVersionUID : long
+    -source : StackTraceElement
+    -threadName : String
+    -thrown : Throwable
+    -thrownProxy : ThrowableProxy
+    -timeMillis : long
+    +Log4jLogEvent()
+    +Log4jLogEvent(loggerName: String, marker: Marker, loggerFQCN: String, level: Level, message: Message, properties: List<Property>, t: Throwable)
+    +Log4jLogEvent(loggerName: String, marker: Marker, loggerFQCN: String, level: Level, message: Message, t: Throwable)
+    +Log4jLogEvent(loggerName: String, marker: Marker, loggerFQCN: String, level: Level, message: Message, t: Throwable, mdc: Map<String, String>, ndc: ThreadContext.ContextStack, threadName: String, location: StackTraceElement, timestamp: long)
+    -Log4jLogEvent(loggerName: String, marker: Marker, loggerFQCN: String, level: Level, message: Message, thrown: Throwable, thrownProxy: ThrowableProxy, contextMap: Map<String, String>, contextStack: ThreadContext.ContextStack, threadName: String, source: StackTraceElement, timestamp: long)
+    +Log4jLogEvent(timestamp: long)
+    +calcLocation(fqcnOfLogger: String) StackTraceElement
+    +canDeserialize(event: Serializable) boolean
+    +createEvent(loggerName: String, marker: Marker, loggerFQCN: String, level: Level, message: Message, thrown: Throwable, thrownProxy: ThrowableProxy, mdc: Map<String, String>, ndc: ThreadContext.ContextStack, threadName: String, location: StackTraceElement, timestamp: long) Log4jLogEvent
+    -createMap(properties: List<Property>) Map<String, String>
+    +deserialize(event: Serializable) Log4jLogEvent
+    +equals(o: Object) boolean
+    +getContextMap() Map<String, String>
+    +getContextStack() ThreadContext.ContextStack
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+    +hashCode() int
+    +isEndOfBatch() boolean
+    +isIncludeLocation() boolean
+    -readObject(stream: ObjectInputStream)
+    +serialize(event: Log4jLogEvent, includeLocation: boolean) Serializable
+    +setEndOfBatch(endOfBatch: boolean)
+    +setIncludeLocation(includeLocation: boolean)
+    +toString() String
+    #writeReplace() Object
+  }
+  class java_org_apache_logging_log4j_core_impl_Log4jLogEvent_LogEventProxy["Log4jLogEvent.LogEventProxy"] {
+    -contextMap : Map<String, String>
+    -contextStack : ThreadContext.ContextStack
+    -isEndOfBatch : boolean
+    -isLocationRequired : boolean
+    -level : Level
+    -loggerFQCN : String
+    -loggerName : String
+    -marker : Marker
+    -message : Message
+    -serialVersionUID : long
+    -source : StackTraceElement
+    -threadName : String
+    -thrown : Throwable
+    -thrownProxy : ThrowableProxy
+    -timeMillis : long
+    +LogEventProxy(event: Log4jLogEvent, includeLocation: boolean)
+    #readResolve() Object
+  }
+  class java_org_apache_logging_log4j_core_impl_Log4jLogEventTest["Log4jLogEventTest"] {
+    +afterClass()
+    +beforeClass()
+    -deserialize(binary: byte[]) Log4jLogEvent
+    -serialize(event: Log4jLogEvent) byte[]
+    +testJavaIoSerializable()
+    +testJavaIoSerializableWithThrown()
+    +testJavaIoSerializableWithUnknownThrowable()
+    +testNullLevelReplacedWithOFF()
+    +testTimestampGeneratedByClock()
+  }
+  class java_org_apache_logging_log4j_core_impl_Log4jLogEventTest_FixedTimeClock["Log4jLogEventTest.FixedTimeClock"] {
+    +FIXED_TIME : long
+    +currentTimeMillis() long
+  }
+  class java_org_apache_logging_log4j_core_impl_LogEventFactory["LogEventFactory"] {
+    <<interface>>
+    ~createEvent(loggerName: String, marker: Marker, fqcn: String, level: Level, data: Message, properties: List<Property>, t: Throwable) LogEvent
+  }
+  class java_org_apache_logging_log4j_core_impl_ReflectionComparison["ReflectionComparison"] {
+    -COUNT : int
+    -createMessage(clazz: Class<? extends Message>, msg: String) Message
+    +testBothMethodsReturnTheSame()
+    +testCreateObjects()
+    +testDirectly()
+    +testReflection()
+  }
+  class java_org_apache_logging_log4j_core_impl_ReflectiveCallerClassUtility["ReflectiveCallerClassUtility"] {
+    -GET_CALLER_CLASS_METHOD : Method
+    -GET_CALLER_CLASS_SUPPORTED : boolean
+    ~JAVA_7U25_COMPENSATION_OFFSET : int
+    -LOGGER : Logger
+    -ReflectiveCallerClassUtility()
+    +getCaller(depth: int) Class<?>
+    +isSupported() boolean
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableFormatOptions["ThrowableFormatOptions"] {
+    +CLASS_NAME : String
+    #DEFAULT : ThrowableFormatOptions
+    -DEFAULT_LINES : int
+    +FILE_NAME : String
+    -FULL : String
+    +LINE_NUMBER : String
+    +LOCALIZED_MESSAGE : String
+    +MESSAGE : String
+    +METHOD_NAME : String
+    -NONE : String
+    -SHORT : String
+    -lines : int
+    -packages : List<String>
+    -separator : String
+    #ThrowableFormatOptions()
+    #ThrowableFormatOptions(lines: int, separator: String, packages: List<String>)
+    #ThrowableFormatOptions(packages: List<String>)
+    +allLines() boolean
+    +anyLines() boolean
+    +getLines() int
+    +getPackages() List<String>
+    +getSeparator() String
+    +hasPackages() boolean
+    +minLines(maxLines: int) int
+    +newInstance(options: String[]) ThrowableFormatOptions
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableFormatOptionsTest["ThrowableFormatOptionsTest"] {
+    -test(options: String[], expectedLines: int, expectedSeparator: String, expectedPackages: List<String>)
+    +testDepth()
+    +testDepthAndFilters()
+    +testDepthAndSeparator()
+    +testDepthAndSeparatorAndFilters()
+    +testEmpty()
+    +testFilters()
+    +testFiltersAsEmpty()
+    +testFiltersAsMultiplePackages()
+    +testFull()
+    +testFullAndFilters()
+    +testFullAndSeparator()
+    +testFullAndSeparatorAndFilters()
+    +testNone()
+    +testNoneAndFilters()
+    +testNoneAndSeparator()
+    +testNoneAndSeparatorAndFilters()
+    +testNull()
+    +testOneEmptyElement()
+    +testOneNullElement()
+    +testSeparator()
+    +testSeparatorAsDefaultLineSeparator()
+    +testSeparatorAsEmpty()
+    +testSeparatorAsMultipleCharacters()
+    +testShort()
+    +testShortAndFilters()
+    +testShortAndSeparator()
+    +testShortAndSeparatorAndFilters()
+    +testSingleOptionDepthAndFilters()
+    +testSingleOptionDepthAndMultipleFilters()
+    +testSingleOptionFullAndFilters()
+    +testSingleOptionFullAndMultipleFilters()
+    +testSingleOptionNoneAndFilters()
+    +testSingleOptionNoneAndMultipleFilters()
+    +testSingleOptionShortAndFilters()
+    +testSingleOptionShortAndMultipleFilters()
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableProxy["ThrowableProxy"] {
+    -EMPTY_THROWABLE_PROXY_ARRAY : ThrowableProxy[]
+    -EOL : char
+    -LOGGER : Logger
+    -SECURITY_MANAGER : PrivateSecurityManager
+    -causeProxy : ThrowableProxy
+    -commonElementCount : int
+    -extendedStackTrace : ExtendedStackTraceElement[]
+    -localizedMessage : String
+    -message : String
+    -name : String
+    -serialVersionUID : long
+    -suppressedProxies : ThrowableProxy[]
+    -throwable : Throwable
+    -ThrowableProxy()
+    -ThrowableProxy(parent: Throwable, stack: Stack<Class<?>>, map: Map<String, CacheEntry>, cause: Throwable)
+    +ThrowableProxy(throwable: Throwable)
+    +equals(obj: Object) boolean
+    -formatCause(sb: StringBuilder, cause: ThrowableProxy, ignorePackages: List<String>)
+    -formatElements(sb: StringBuilder, commonCount: int, causedTrace: StackTraceElement[], extStackTrace: ExtendedStackTraceElement[], ignorePackages: List<String>)
+    -formatEntry(element: StackTraceElement, extStackTraceElement: ExtendedStackTraceElement, sb: StringBuilder)
+    +formatWrapper(sb: StringBuilder, cause: ThrowableProxy)
+    +formatWrapper(sb: StringBuilder, cause: ThrowableProxy, packages: List<String>)
+    +getCauseProxy() ThrowableProxy
+    +getCauseStackTraceAsString() String
+    +getCauseStackTraceAsString(packages: List<String>) String
+    +getCommonElementCount() int
+    -getCurrentStack() Stack<Class<?>>
+    +getExtendedStackTrace() ExtendedStackTraceElement[]
+    +getExtendedStackTraceAsString() String
+    +getExtendedStackTraceAsString(ignorePackages: List<String>) String
+    +getLocalizedMessage() String
+    +getMessage() String
+    +getName() String
+    +getStackTrace() StackTraceElement[]
+    +getSuppressedProxies() ThrowableProxy[]
+    +getSuppressedStackTrace() String
+    +getThrowable() Throwable
+    +hashCode() int
+    -ignoreElement(element: StackTraceElement, ignorePackages: List<String>) boolean
+    -loadClass(lastLoader: ClassLoader, className: String) Class<?>
+    -toCacheEntry(stackTraceElement: StackTraceElement, callerClass: Class<?>, exact: boolean) CacheEntry
+    ~toExtendedStackTrace(stack: Stack<Class<?>>, map: Map<String, CacheEntry>, rootTrace: StackTraceElement[], stackTrace: StackTraceElement[]) ExtendedStackTraceElement[]
+    +toString() String
+    -toSuppressedProxies(thrown: Throwable) ThrowableProxy[]
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableProxy_CacheEntry["ThrowableProxy.CacheEntry"] {
+    -element : ExtendedClassInfo
+    -loader : ClassLoader
+    +CacheEntry(element: ExtendedClassInfo, loader: ClassLoader)
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableProxy_PrivateSecurityManager["ThrowableProxy.PrivateSecurityManager"] {
+    +getClasses() Class<?>[]
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableProxyTest["ThrowableProxyTest"] {
+    -deserialize(binary: byte[]) ThrowableProxy
+    -serialize(proxy: ThrowableProxy) byte[]
+    +testJsonIoContainer()
+    +testSerialization()
+    +testSerializationWithUnknownThrowable()
+    +testStack()
+  }
+  class java_org_apache_logging_log4j_core_impl_ThrowableProxyTest_Fixture["ThrowableProxyTest.Fixture"] {
+    ~proxy : ThrowableProxy
+  }
+  java_org_apache_logging_log4j_core_impl_DefaultLogEventFactory ..|> java_org_apache_logging_log4j_core_impl_LogEventFactory
+  java_org_apache_logging_log4j_core_impl_ExtendedStackTraceElement --> java_org_apache_logging_log4j_core_impl_ExtendedClassInfo : extraClassInfo
+  java_org_apache_logging_log4j_core_impl_Log4jLogEvent --> java_org_apache_logging_log4j_core_impl_ThrowableProxy : thrownProxy
+  java_org_apache_logging_log4j_core_impl_Log4jLogEvent_LogEventProxy --> java_org_apache_logging_log4j_core_impl_ThrowableProxy : thrownProxy
+  java_org_apache_logging_log4j_core_impl_ThrowableFormatOptions --* java_org_apache_logging_log4j_core_impl_ThrowableFormatOptions : DEFAULT
+  java_org_apache_logging_log4j_core_impl_ThrowableProxy --> java_org_apache_logging_log4j_core_impl_ExtendedStackTraceElement : extendedStackTrace
+  java_org_apache_logging_log4j_core_impl_ThrowableProxy --> java_org_apache_logging_log4j_core_impl_ThrowableProxy : EMPTY_THROWABLE_PROXY_ARRAY
+  java_org_apache_logging_log4j_core_impl_ThrowableProxy --> java_org_apache_logging_log4j_core_impl_ThrowableProxy : causeProxy
+  java_org_apache_logging_log4j_core_impl_ThrowableProxy --> java_org_apache_logging_log4j_core_impl_ThrowableProxy : suppressedProxies
+  java_org_apache_logging_log4j_core_impl_ThrowableProxy_CacheEntry --> java_org_apache_logging_log4j_core_impl_ExtendedClassInfo : element
+  java_org_apache_logging_log4j_core_impl_ThrowableProxyTest_Fixture --* java_org_apache_logging_log4j_core_impl_ThrowableProxy : proxy

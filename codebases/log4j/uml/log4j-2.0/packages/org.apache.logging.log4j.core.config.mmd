@@ -1,0 +1,471 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_config_AbstractConfiguration["AbstractConfiguration"] {
+    <<abstract>>
+    -BUF_SIZE : int
+    -advertisement : Object
+    -advertiser : Advertiser
+    -advertiserNode : Node
+    -appenders : ConcurrentMap<String, Appender>
+    -componentMap : ConcurrentMap<String, Object>
+    -configurationSource : ConfigurationSource
+    #isShutdownHookEnabled : boolean
+    #listeners : List<ConfigurationListener>
+    -loggers : ConcurrentMap<String, LoggerConfig>
+    #monitor : ConfigurationMonitor
+    -name : String
+    #pluginManager : PluginManager
+    -properties : ConcurrentMap<String, String>
+    -root : LoggerConfig
+    #rootNode : Node
+    -subst : StrSubstitutor
+    -tempLookup : StrLookup
+    #AbstractConfiguration(configurationSource: ConfigurationSource)
+    +addAppender(appender: Appender)
+    +addComponent(name: String, obj: Object)
+    +addListener(listener: ConfigurationListener)
+    +addLogger(name: String, loggerConfig: LoggerConfig)
+    +addLoggerAppender(logger: org.apache.logging.log4j.core.Logger, appender: Appender)
+    +addLoggerFilter(logger: org.apache.logging.log4j.core.Logger, filter: Filter)
+    #createAdvertiser(advertiserString: String, configSource: ConfigurationSource, buffer: byte[], contentType: String)
+    +createConfiguration(node: Node, event: LogEvent)
+    -createPluginCollection(node: Node, clazz: Class<T>) Object
+    -createPluginMap(node: Node, clazz: Class<T>) Object
+    -createPluginObject(type: PluginType<T>, node: Node, event: LogEvent) Object
+    #doConfigure()
+    +getAdvertiser() Advertiser
+    +getAppender(name: String) Appender
+    +getAppenders() Map<String, Appender>
+    +getComponent(name: String) T
+    +getConfigurationMonitor() ConfigurationMonitor
+    +getConfigurationSource() ConfigurationSource
+    #getDefaultStatus() Level
+    +getLogger(name: String) LoggerConfig
+    +getLoggerConfig(name: String) LoggerConfig
+    +getLoggers() Map<String, LoggerConfig>
+    +getName() String
+    +getProperties() Map<String, String>
+    +getRootLogger() LoggerConfig
+    +getStrSubstitutor() StrSubstitutor
+    +isShutdownHookEnabled() boolean
+    +removeAppender(name: String)
+    +removeListener(listener: ConfigurationListener)
+    +removeLogger(name: String)
+    +setAdvertiser(advertiser: Advertiser)
+    +setConfigurationMonitor(monitor: ConfigurationMonitor)
+    +setLoggerAdditive(logger: org.apache.logging.log4j.core.Logger, additive: boolean)
+    +setName(name: String)
+    -setParents()
+    -setToDefault()
+    #setup()
+    -setupAdvertisement()
+    +start()
+    +stop()
+    #toByteArray(is: InputStream) byte[]
+  }
+  class java_org_apache_logging_log4j_core_config_AdvertiserTest["AdvertiserTest"] {
+    -CONFIG : String
+    -STATUS_LOG : String
+    +cleanupClass()
+    +setupClass()
+    +testAdvertisementsAddedOnReconfigAfterStop()
+    +testAdvertisementsFound()
+    +testAdvertisementsRemovedOnConfigStop()
+    -verifyExpectedEntriesAdvertised(entries: Map<Object, Map<String, String>>)
+  }
+  class java_org_apache_logging_log4j_core_config_AppenderControl["AppenderControl"] {
+    -appender : Appender
+    -intLevel : int
+    -level : Level
+    -recursive : ThreadLocal<AppenderControl>
+    +AppenderControl(appender: Appender, level: Level, filter: Filter)
+    +callAppender(event: LogEvent)
+    +getAppender() Appender
+  }
+  class java_org_apache_logging_log4j_core_config_AppenderRef["AppenderRef"] {
+    -LOGGER : Logger
+    -filter : Filter
+    -level : Level
+    -ref : String
+    -AppenderRef(ref: String, level: Level, filter: Filter)
+    +createAppenderRef(ref: String, level: Level, filter: Filter) AppenderRef
+    +getFilter() Filter
+    +getLevel() Level
+    +getRef() String
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_config_AppendersPlugin["AppendersPlugin"] {
+    -AppendersPlugin()
+    +createAppenders(appenders: Appender[]) ConcurrentMap<String, Appender>
+  }
+  class java_org_apache_logging_log4j_core_config_Configuration["Configuration"] {
+    <<interface>>
+    ~CONTEXT_PROPERTIES : String
+    ~addAppender(appender: Appender)
+    ~addComponent(name: String, object: Object)
+    ~addListener(listener: ConfigurationListener)
+    ~addLogger(name: String, loggerConfig: LoggerConfig)
+    ~addLoggerAppender(logger: Logger, appender: Appender)
+    ~addLoggerFilter(logger: Logger, filter: Filter)
+    ~createConfiguration(node: Node, event: LogEvent)
+    ~getAdvertiser() Advertiser
+    ~getAppender(name: String) Appender
+    ~getAppenders() Map<String, Appender>
+    ~getComponent(name: String) T
+    ~getConfigurationMonitor() ConfigurationMonitor
+    ~getConfigurationSource() ConfigurationSource
+    ~getLoggerConfig(name: String) LoggerConfig
+    ~getLoggers() Map<String, LoggerConfig>
+    ~getName() String
+    ~getProperties() Map<String, String>
+    ~getStrSubstitutor() StrSubstitutor
+    ~isShutdownHookEnabled() boolean
+    ~removeListener(listener: ConfigurationListener)
+    ~removeLogger(name: String)
+    ~setAdvertiser(advertiser: Advertiser)
+    ~setConfigurationMonitor(monitor: ConfigurationMonitor)
+    ~setLoggerAdditive(logger: Logger, additive: boolean)
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationException["ConfigurationException"] {
+    -serialVersionUID : long
+    +ConfigurationException(message: String)
+    +ConfigurationException(message: String, cause: Throwable)
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationFactory["ConfigurationFactory"] {
+    <<abstract>>
+    -CLASS_LOADER_SCHEME : String
+    -CLASS_PATH_SCHEME : String
+    +CONFIGURATION_FACTORY_PROPERTY : String
+    +CONFIGURATION_FILE_PROPERTY : String
+    #DEFAULT_PREFIX : String
+    -LOCK : Lock
+    #LOGGER : Logger
+    #TEST_PREFIX : String
+    -configFactory : ConfigurationFactory
+    -factories : List<ConfigurationFactory>
+    #substitutor : StrSubstitutor
+    -addFactory(list: Collection<ConfigurationFactory>, factoryClass: Class<ConfigurationFactory>)
+    -addFactory(list: Collection<ConfigurationFactory>, factoryClass: String)
+    +getConfiguration(name: String, configLocation: URI) Configuration
+    +getConfiguration(source: ConfigurationSource) Configuration
+    #getInputFromResource(resource: String, loader: ClassLoader) ConfigurationSource
+    #getInputFromString(config: String, loader: ClassLoader) ConfigurationSource
+    #getInputFromUri(configLocation: URI) ConfigurationSource
+    +getInstance() ConfigurationFactory
+    #getSupportedTypes() String[]
+    #isActive() boolean
+    +removeConfigurationFactory(factory: ConfigurationFactory)
+    +resetConfigurationFactory()
+    +setConfigurationFactory(factory: ConfigurationFactory)
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationFactory_Factory["ConfigurationFactory.Factory"] {
+    -getConfiguration(isTest: boolean, name: String) Configuration
+    +getConfiguration(name: String, configLocation: URI) Configuration
+    +getConfiguration(source: ConfigurationSource) Configuration
+    +getSupportedTypes() String[]
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationFactory_WeightedFactory["ConfigurationFactory.WeightedFactory"] {
+    -factoryClass : Class<ConfigurationFactory>
+    -weight : int
+    +WeightedFactory(weight: int, clazz: Class<ConfigurationFactory>)
+    +compareTo(wf: WeightedFactory) int
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationListener["ConfigurationListener"] {
+    <<interface>>
+    ~onChange(reconfigurable: Reconfigurable)
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationMonitor["ConfigurationMonitor"] {
+    <<interface>>
+    ~checkConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationSource["ConfigurationSource"] {
+    +NULL_SOURCE : ConfigurationSource
+    -data : byte[]
+    -file : File
+    -location : String
+    -stream : InputStream
+    -url : URL
+    -ConfigurationSource(data: byte[])
+    +ConfigurationSource(stream: InputStream)
+    +ConfigurationSource(stream: InputStream, file: File)
+    +ConfigurationSource(stream: InputStream, url: URL)
+    +getFile() File
+    +getInputStream() InputStream
+    +getLocation() String
+    +getURL() URL
+    +resetInputStream() ConfigurationSource
+    -toByteArray(inputStream: InputStream) byte[]
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_config_ConfigurationTest["ConfigurationTest"] {
+    -APPENDER_NAME : String
+    -FILE_LOGGER_NAME : String
+    -LOGGER_NAME : String
+    -ctx : LoggerContext
+    -init : InitialLoggerContext
+    -logFileName : String
+    -random : SecureRandom
+    +rules : TestRule
+    +ConfigurationTest(configFileName: String, logFileName: String)
+    +data() Collection<Object[]>
+    +setUp()
+    +testConfiguredAppenders()
+    +testLogToFile()
+    +testLogger()
+  }
+  class java_org_apache_logging_log4j_core_config_Configurator["Configurator"] {
+    -FQCN : String
+    -LOGGER : Logger
+    -Configurator()
+    -getFactory() Log4jContextFactory
+    +initialize(loader: ClassLoader, source: ConfigurationSource) LoggerContext
+    +initialize(loader: ClassLoader, source: ConfigurationSource, externalContext: Object) LoggerContext
+    +initialize(name: String, configLocation: String) LoggerContext
+    +initialize(name: String, loader: ClassLoader, configLocation: String) LoggerContext
+    +initialize(name: String, loader: ClassLoader, configLocation: String, externalContext: Object) LoggerContext
+    +initialize(name: String, loader: ClassLoader, configLocation: URI) LoggerContext
+    +initialize(name: String, loader: ClassLoader, configLocation: URI, externalContext: Object) LoggerContext
+    +shutdown(ctx: LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_config_CustomConfigurationTest["CustomConfigurationTest"] {
+    +LOG_FILE : String
+    +init : InitialLoggerContext
+    +before()
+    +setUp()
+    +testConfig()
+  }
+  class java_org_apache_logging_log4j_core_config_DefaultAdvertiser["DefaultAdvertiser"] {
+    +advertise(properties: Map<String, String>) Object
+    +unadvertise(advertisedObject: Object)
+  }
+  class java_org_apache_logging_log4j_core_config_DefaultConfiguration["DefaultConfiguration"] {
+    +DEFAULT_LEVEL : String
+    +DEFAULT_NAME : String
+    +DEFAULT_PATTERN : String
+    +DefaultConfiguration()
+    #doConfigure()
+  }
+  class java_org_apache_logging_log4j_core_config_DefaultConfigurationMonitor["DefaultConfigurationMonitor"] {
+    +checkConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_config_FileConfigurationMonitor["FileConfigurationMonitor"] {
+    -LOCK : Lock
+    -MASK : int
+    -MILLIS_PER_SECOND : int
+    -MIN_INTERVAL : int
+    -counter : AtomicInteger
+    -file : File
+    -interval : int
+    -lastModified : long
+    -listeners : List<ConfigurationListener>
+    -nextCheck : long
+    -reconfigurable : Reconfigurable
+    +FileConfigurationMonitor(reconfigurable: Reconfigurable, file: File, listeners: List<ConfigurationListener>, interval: int)
+    +checkConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_config_FileConfigurationMonitor_ReconfigurationWorker["FileConfigurationMonitor.ReconfigurationWorker"] {
+    -listener : ConfigurationListener
+    -reconfigurable : Reconfigurable
+    +ReconfigurationWorker(listener: ConfigurationListener, reconfigurable: Reconfigurable)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_config_FileOutputTest["FileOutputTest"] {
+    -CONFIG : String
+    -STATUS_LOG : String
+    +rules : RuleChain
+    +testConfig()
+  }
+  class java_org_apache_logging_log4j_core_config_InMemoryAdvertiser["InMemoryAdvertiser"] {
+    -properties : Map<Object, Map<String, String>>
+    +advertise(newEntry: Map<String, String>) Object
+    +getAdvertisedEntries() Map<Object, Map<String, String>>
+    +unadvertise(advertisedObject: Object)
+  }
+  class java_org_apache_logging_log4j_core_config_LoggerConfig["LoggerConfig"] {
+    -LOG_EVENT_FACTORY : LogEventFactory
+    -MAX_RETRIES : int
+    -additive : boolean
+    -appenderRefs : List<AppenderRef>
+    -appenders : Map<String, AppenderControl>
+    -config : Configuration
+    -counter : AtomicInteger
+    -includeLocation : boolean
+    -level : Level
+    -logEventFactory : LogEventFactory
+    -name : String
+    -noLogEvents : Condition
+    -parent : LoggerConfig
+    -properties : Map<Property, Boolean>
+    -shutdown : AtomicBoolean
+    -shutdownLock : Lock
+    +LoggerConfig()
+    #LoggerConfig(name: String, appenders: List<AppenderRef>, filter: Filter, level: Level, additive: boolean, properties: Property[], config: Configuration, includeLocation: boolean)
+    +LoggerConfig(name: String, level: Level, additive: boolean)
+    +addAppender(appender: Appender, level: Level, filter: Filter)
+    #callAppenders(event: LogEvent)
+    -cleanupFilter(ctl: AppenderControl)
+    #clearAppenders()
+    +createLogger(additivity: String, level: Level, loggerName: String, includeLocation: String, refs: AppenderRef[], properties: Property[], config: Configuration, filter: Filter) LoggerConfig
+    +getAppenderRefs() List<AppenderRef>
+    +getAppenders() Map<String, Appender>
+    +getFilter() Filter
+    +getLevel() Level
+    +getLogEventFactory() LogEventFactory
+    +getName() String
+    +getParent() LoggerConfig
+    +getProperties() Map<Property, Boolean>
+    #includeLocation(includeLocationConfigValue: String) boolean
+    +isAdditive() boolean
+    +isIncludeLocation() boolean
+    +log(event: LogEvent)
+    +log(loggerName: String, fqcn: String, marker: Marker, level: Level, data: Message, t: Throwable)
+    +removeAppender(name: String)
+    +setAdditive(additive: boolean)
+    +setLevel(level: Level)
+    +setLogEventFactory(logEventFactory: LogEventFactory)
+    +setParent(parent: LoggerConfig)
+    +toString() String
+    -waitForCompletion()
+  }
+  class java_org_apache_logging_log4j_core_config_LoggerConfig_RootLogger["LoggerConfig.RootLogger"] {
+    +createLogger(additivity: String, level: Level, includeLocation: String, refs: AppenderRef[], properties: Property[], config: Configuration, filter: Filter) LoggerConfig
+  }
+  class java_org_apache_logging_log4j_core_config_Loggers["Loggers"] {
+    -map : ConcurrentMap<String, LoggerConfig>
+    -root : LoggerConfig
+    +Loggers(map: ConcurrentMap<String, LoggerConfig>, root: LoggerConfig)
+    +getMap() ConcurrentMap<String, LoggerConfig>
+    +getRoot() LoggerConfig
+  }
+  class java_org_apache_logging_log4j_core_config_LoggersPlugin["LoggersPlugin"] {
+    -LoggersPlugin()
+    +createLoggers(loggers: LoggerConfig[]) Loggers
+  }
+  class java_org_apache_logging_log4j_core_config_MissingRootLoggerTest["MissingRootLoggerTest"] {
+    +context : InitialLoggerContext
+    +testMissingRootLogger()
+  }
+  class java_org_apache_logging_log4j_core_config_Node["Node"] {
+    -attributes : Map<String, String>
+    -children : List<Node>
+    -name : String
+    -object : Object
+    -parent : Node
+    -type : PluginType<?>
+    -value : String
+    +Node()
+    +Node(node: Node)
+    +Node(parent: Node, name: String, type: PluginType<?>)
+    +getAttributes() Map<String, String>
+    +getChildren() List<Node>
+    +getName() String
+    +getObject() Object
+    +getParent() Node
+    +getType() PluginType<?>
+    +getValue() String
+    +hasChildren() boolean
+    +isRoot() boolean
+    +setObject(obj: Object)
+    +setValue(value: String)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_config_NullConfiguration["NullConfiguration"] {
+    +NULL_NAME : String
+    +NullConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_config_PropertiesPlugin["PropertiesPlugin"] {
+    -PropertiesPlugin()
+    +configureSubstitutor(properties: Property[], config: Configuration) StrLookup
+  }
+  class java_org_apache_logging_log4j_core_config_Property["Property"] {
+    -LOGGER : Logger
+    -name : String
+    -value : String
+    -Property(name: String, value: String)
+    +createProperty(key: String, value: String) Property
+    +getName() String
+    +getValue() String
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_config_Reconfigurable["Reconfigurable"] {
+    <<interface>>
+    ~reconfigure() Configuration
+  }
+  class java_org_apache_logging_log4j_core_config_ReconfigurationDeadlockTest["ReconfigurationDeadlockTest"] {
+    -THREAD_COUNT : int
+    -finished : boolean[]
+    +init : InitialLoggerContext
+    -threads : LoggerThread[]
+    +testReconfig()
+  }
+  class java_org_apache_logging_log4j_core_config_ReconfigurationDeadlockTest_LoggerThread["ReconfigurationDeadlockTest.LoggerThread"] {
+    -index : int
+    -logger : Logger
+    +LoggerThread(i: int)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_config_ReconfigurationDeadlockTest_Updater["ReconfigurationDeadlockTest.Updater"] {
+    +shutdown : boolean
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_config_TestConfigurator["TestConfigurator"] {
+    -CHARS : String[]
+    -CONFIG_NAME : String
+    -FILESEP : String
+    -ctx : LoggerContext
+    +cleanup()
+    +testBadFileName()
+    +testBadFilterParam()
+    +testBadLayout()
+    +testBadStatus()
+    +testByName()
+    +testEnvironment()
+    +testFromClassPath()
+    +testFromClassPathProperty()
+    +testFromClassPathWithClassLoaderPrefix()
+    +testFromClassPathWithClassPathPrefix()
+    +testFromFile()
+    +testFromStream()
+    +testFromStreamNoId()
+    +testNoFilters()
+    +testNoLoggers()
+    +testReconfiguration()
+  }
+  class java_org_apache_logging_log4j_core_config_TestConfiguratorError["TestConfiguratorError"] {
+    -FACTORY_PROPERTY_NAME : String
+    +beforeClass()
+    +testErrorNoClassLoader()
+    +testErrorNullClassLoader()
+  }
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --> java_org_apache_logging_log4j_core_config_ConfigurationMonitor : monitor
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --> java_org_apache_logging_log4j_core_config_ConfigurationSource : configurationSource
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --> java_org_apache_logging_log4j_core_config_Node : advertiserNode
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --> java_org_apache_logging_log4j_core_config_Node : rootNode
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --* java_org_apache_logging_log4j_core_config_ConfigurationListener : listeners
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --* java_org_apache_logging_log4j_core_config_LoggerConfig : loggers
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration --* java_org_apache_logging_log4j_core_config_LoggerConfig : root
+  java_org_apache_logging_log4j_core_config_AbstractConfiguration ..|> java_org_apache_logging_log4j_core_config_Configuration
+  java_org_apache_logging_log4j_core_config_AppenderControl --* java_org_apache_logging_log4j_core_config_AppenderControl : recursive
+  java_org_apache_logging_log4j_core_config_ConfigurationFactory --> java_org_apache_logging_log4j_core_config_ConfigurationFactory : configFactory
+  java_org_apache_logging_log4j_core_config_ConfigurationFactory --> java_org_apache_logging_log4j_core_config_ConfigurationFactory : factories
+  java_org_apache_logging_log4j_core_config_ConfigurationFactory_Factory --|> java_org_apache_logging_log4j_core_config_ConfigurationFactory
+  java_org_apache_logging_log4j_core_config_ConfigurationFactory_WeightedFactory --> java_org_apache_logging_log4j_core_config_ConfigurationFactory : factoryClass
+  java_org_apache_logging_log4j_core_config_ConfigurationSource --* java_org_apache_logging_log4j_core_config_ConfigurationSource : NULL_SOURCE
+  java_org_apache_logging_log4j_core_config_DefaultConfiguration --|> java_org_apache_logging_log4j_core_config_AbstractConfiguration
+  java_org_apache_logging_log4j_core_config_DefaultConfigurationMonitor ..|> java_org_apache_logging_log4j_core_config_ConfigurationMonitor
+  java_org_apache_logging_log4j_core_config_FileConfigurationMonitor --> java_org_apache_logging_log4j_core_config_ConfigurationListener : listeners
+  java_org_apache_logging_log4j_core_config_FileConfigurationMonitor --> java_org_apache_logging_log4j_core_config_Reconfigurable : reconfigurable
+  java_org_apache_logging_log4j_core_config_FileConfigurationMonitor ..|> java_org_apache_logging_log4j_core_config_ConfigurationMonitor
+  java_org_apache_logging_log4j_core_config_FileConfigurationMonitor_ReconfigurationWorker --> java_org_apache_logging_log4j_core_config_ConfigurationListener : listener
+  java_org_apache_logging_log4j_core_config_FileConfigurationMonitor_ReconfigurationWorker --> java_org_apache_logging_log4j_core_config_Reconfigurable : reconfigurable
+  java_org_apache_logging_log4j_core_config_LoggerConfig --> java_org_apache_logging_log4j_core_config_Configuration : config
+  java_org_apache_logging_log4j_core_config_LoggerConfig --> java_org_apache_logging_log4j_core_config_LoggerConfig : parent
+  java_org_apache_logging_log4j_core_config_LoggerConfig --> java_org_apache_logging_log4j_core_config_Property : properties
+  java_org_apache_logging_log4j_core_config_LoggerConfig --* java_org_apache_logging_log4j_core_config_AppenderControl : appenders
+  java_org_apache_logging_log4j_core_config_LoggerConfig --* java_org_apache_logging_log4j_core_config_AppenderRef : appenderRefs
+  java_org_apache_logging_log4j_core_config_LoggerConfig_RootLogger --|> java_org_apache_logging_log4j_core_config_LoggerConfig
+  java_org_apache_logging_log4j_core_config_Loggers --> java_org_apache_logging_log4j_core_config_LoggerConfig : map
+  java_org_apache_logging_log4j_core_config_Loggers --> java_org_apache_logging_log4j_core_config_LoggerConfig : root
+  java_org_apache_logging_log4j_core_config_Node --> java_org_apache_logging_log4j_core_config_Node : parent
+  java_org_apache_logging_log4j_core_config_Node --* java_org_apache_logging_log4j_core_config_Node : children
+  java_org_apache_logging_log4j_core_config_NullConfiguration --|> java_org_apache_logging_log4j_core_config_AbstractConfiguration
+  java_org_apache_logging_log4j_core_config_ReconfigurationDeadlockTest --> java_org_apache_logging_log4j_core_config_ReconfigurationDeadlockTest_LoggerThread : threads

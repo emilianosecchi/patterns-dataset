@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_apache_logging_log4j_jmx_gui_Client["Client"] {
+    -connection : MBeanServerConnection
+    -connector : JMXConnector
+    +Client(connector: JMXConnector)
+    +Client(mBeanServerConnection: MBeanServerConnection)
+    +close()
+    -find(pattern: String) Set<ObjectName>
+    +getConnection() MBeanServerConnection
+    +getLoggerContextAdmin(name: ObjectName) LoggerContextAdminMBean
+    +getLoggerContextAdmins() List<LoggerContextAdminMBean>
+    +getStatusLoggerAdmin(contextName: String) StatusLoggerAdminMBean
+    +getStatusLoggerObjectName(loggerContextObjName: ObjectName) ObjectName
+    -init()
+    +isLoggerContext(mbeanName: ObjectName) boolean
+  }
+  class java_org_apache_logging_log4j_jmx_gui_ClientEditConfigPanel["ClientEditConfigPanel"] {
+    -BUFFER_SIZE : int
+    -CONFIG_TEXT_COLS : int
+    -CONFIG_TEXT_ROWS : int
+    -ERR_MSG_INITIAL_BUFFER_SIZE : int
+    -HORIZONTAL_GAP : int
+    -LOCATION_TEXT_COLS : int
+    -actionReconfigureFromLocation : AbstractAction
+    -actionReconfigureFromText : AbstractAction
+    -buttonSendConfigText : JButton
+    -buttonSendLocation : JButton
+    -configTextArea : JTextArea
+    -contextAdmin : LoggerContextAdminMBean
+    -locationLabel : JLabel
+    -locationTextField : JTextField
+    -serialVersionUID : long
+    +ClientEditConfigPanel(contextAdmin: LoggerContextAdminMBean)
+    -createWidgets()
+    -handle(msg: String, ex: Exception)
+    -populateWidgets()
+    -showConfirmation()
+  }
+  class java_org_apache_logging_log4j_jmx_gui_ClientGui["ClientGui"] {
+    -INITIAL_STRING_WRITER_SIZE : int
+    -client : Client
+    -contextObjNameToTabbedPaneMap : Map<ObjectName, Component>
+    -serialVersionUID : long
+    -statusLogTextAreaMap : Map<ObjectName, JTextArea>
+    -tabbedPaneContexts : JTabbedPane
+    +ClientGui(client: Client)
+    -addWidgetForLoggerContext(ctx: LoggerContextAdminMBean)
+    -createTextArea() JTextArea
+    -createWidgets()
+    -handle(msg: String, ex: Exception)
+    +handleNotification(notif: Notification, paramObject: Object)
+    -handleNotificationInAwtEventThread(notif: Notification, paramObject: Object)
+    -installLookAndFeel()
+    +main(args: String[])
+    -onMBeanRegistered(mbeanName: ObjectName)
+    -onMBeanUnregistered(mbeanName: ObjectName)
+    -populateWidgets()
+    -registerListeners(status: StatusLoggerAdminMBean)
+    -removeWidgetForLoggerContext(loggerContextObjName: ObjectName)
+    -scroll(text: JTextArea) JScrollPane
+    -usage()
+  }
+  class java_org_apache_logging_log4j_jmx_gui_ClientGuiJConsolePlugin["ClientGuiJConsolePlugin"] {
+    +getTabs() Map<String, JPanel>
+    +newSwingWorker() SwingWorker<?, ?>
+  }
+  java_org_apache_logging_log4j_jmx_gui_ClientGui --> java_org_apache_logging_log4j_jmx_gui_Client : client

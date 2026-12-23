@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_routing_JsonRoutingAppender2Test["JsonRoutingAppender2Test"] {
+    -CONFIG : String
+    -config : Configuration
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +cleanupClass()
+    +routingTest()
+    +setupClass()
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_JsonRoutingAppenderTest["JsonRoutingAppenderTest"] {
+    -CONFIG : String
+    -config : Configuration
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +cleanupClass()
+    +routingTest()
+    +setupClass()
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_Route["Route"] {
+    -LOGGER : Logger
+    -appenderRef : String
+    -key : String
+    -node : Node
+    -Route(node: Node, appenderRef: String, key: String)
+    +createRoute(appenderRef: String, key: String, node: Node) Route
+    +getAppenderRef() String
+    +getKey() String
+    +getNode() Node
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_Routes["Routes"] {
+    -LOGGER : Logger
+    -pattern : String
+    -routes : Route[]
+    -Routes(pattern: String)
+    +createRoutes(pattern: String) Routes
+    +getPattern() String
+    +getRoutes() Route[]
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_RoutingAppender["RoutingAppender"] {
+    -DEFAULT_KEY : String
+    -appenders : ConcurrentMap<String, AppenderControl>
+    -config : Configuration
+    -defaultRoute : Route
+    -rewritePolicy : RewritePolicy
+    -routes : Routes
+    -RoutingAppender(name: String, filter: Filter, ignoreExceptions: boolean, routes: Routes, rewritePolicy: RewritePolicy, config: Configuration)
+    +append(event: LogEvent)
+    +createAppender(name: String, ignore: String, routes: Routes, config: Configuration, rewritePolicy: RewritePolicy, filter: Filter) RoutingAppender
+    -createAppender(route: Route, event: LogEvent) Appender
+    -getControl(key: String, event: LogEvent) AppenderControl
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_RoutingAppenderTest["RoutingAppenderTest"] {
+    -ACTIVITY_LOG_FILE : String
+    -ALERT_LOG_FILE : String
+    -CONFIG : String
+    -UNKNOWN_LOG_FILE : String
+    -app : ListAppender
+    +files : CleanFiles
+    +init : InitialLoggerContext
+    +routingTest()
+    +setUp()
+    +tearDown()
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_RoutingAppenderWithJndiTest["RoutingAppenderWithJndiTest"] {
+    +JNDI_CONTEXT_NAME : String
+    +init : InitialLoggerContext
+    -listAppender1 : ListAppender
+    -listAppender2 : ListAppender
+    +after()
+    +before()
+    +routingTest()
+  }
+  class java_org_apache_logging_log4j_core_appender_routing_RoutingDefaultAppenderTest["RoutingDefaultAppenderTest"] {
+    -LOG_FILE : String
+    -app : ListAppender
+    +files : CleanFiles
+    +init : InitialLoggerContext
+    +routingTest()
+    +setUp()
+    +tearDown()
+  }
+  java_org_apache_logging_log4j_core_appender_routing_Routes --> java_org_apache_logging_log4j_core_appender_routing_Route : routes
+  java_org_apache_logging_log4j_core_appender_routing_RoutingAppender --> java_org_apache_logging_log4j_core_appender_routing_Route : defaultRoute
+  java_org_apache_logging_log4j_core_appender_routing_RoutingAppender --> java_org_apache_logging_log4j_core_appender_routing_Routes : routes

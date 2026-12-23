@@ -1,0 +1,69 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicy["MapRewritePolicy"] {
+    #LOGGER : Logger
+    -map : Map<String, String>
+    -mode : Mode
+    -MapRewritePolicy(map: Map<String, String>, mode: Mode)
+    +createPolicy(mode: String, pairs: KeyValuePair[]) MapRewritePolicy
+    +rewrite(source: LogEvent) LogEvent
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicy_Mode["MapRewritePolicy.Mode"]
+  class java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicyTest["MapRewritePolicyTest"] {
+    -logEvent0 : LogEvent
+    -logEvent1 : LogEvent
+    -logEvent2 : LogEvent
+    -logEvent3 : LogEvent
+    -map : Map<String, String>
+    -rewrite : KeyValuePair[]
+    +addTest()
+    -checkAdded(addedMap: Map<String, String>)
+    -checkUpdated(updatedMap: Map<String, String>)
+    -compareLogEvents(orig: LogEvent, changed: LogEvent)
+    +defaultIsAdd()
+    +setupClass()
+    +updateTest()
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_PropertiesRewritePolicy["PropertiesRewritePolicy"] {
+    #LOGGER : Logger
+    -config : Configuration
+    -properties : Map<Property, Boolean>
+    -PropertiesRewritePolicy(config: Configuration, props: List<Property>)
+    +createPolicy(config: Configuration, props: Property[]) PropertiesRewritePolicy
+    +rewrite(source: LogEvent) LogEvent
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_RewriteAppender["RewriteAppender"] {
+    -appenderRefs : AppenderRef[]
+    -appenders : ConcurrentMap<String, AppenderControl>
+    -config : Configuration
+    -rewritePolicy : RewritePolicy
+    -RewriteAppender(name: String, filter: Filter, ignoreExceptions: boolean, appenderRefs: AppenderRef[], rewritePolicy: RewritePolicy, config: Configuration)
+    +append(event: LogEvent)
+    +createAppender(name: String, ignore: String, appenderRefs: AppenderRef[], config: Configuration, rewritePolicy: RewritePolicy, filter: Filter) RewriteAppender
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_RewriteAppenderTest["RewriteAppenderTest"] {
+    -app : ListAppender
+    -app2 : ListAppender
+    +init : InitialLoggerContext
+    +rewriteTest()
+    +setUp()
+    +tearDown()
+    +testFilter()
+    +testProperties()
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_RewritePolicy["RewritePolicy"] {
+    <<interface>>
+    ~rewrite(source: LogEvent) LogEvent
+  }
+  class java_org_apache_logging_log4j_core_appender_rewrite_TestRewritePolicy["TestRewritePolicy"] {
+    +createPolicy() TestRewritePolicy
+    +rewrite(source: LogEvent) LogEvent
+  }
+  java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicy --> java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicy_Mode : mode
+  java_org_apache_logging_log4j_core_appender_rewrite_MapRewritePolicy ..|> java_org_apache_logging_log4j_core_appender_rewrite_RewritePolicy
+  java_org_apache_logging_log4j_core_appender_rewrite_PropertiesRewritePolicy ..|> java_org_apache_logging_log4j_core_appender_rewrite_RewritePolicy
+  java_org_apache_logging_log4j_core_appender_rewrite_RewriteAppender --> java_org_apache_logging_log4j_core_appender_rewrite_RewritePolicy : rewritePolicy
+  java_org_apache_logging_log4j_core_appender_rewrite_TestRewritePolicy ..|> java_org_apache_logging_log4j_core_appender_rewrite_RewritePolicy

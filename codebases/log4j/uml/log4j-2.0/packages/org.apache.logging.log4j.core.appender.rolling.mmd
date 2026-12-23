@@ -1,0 +1,317 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_rolling_AbstractRolloverStrategy["AbstractRolloverStrategy"] {
+    <<abstract>>
+    #LOGGER : Logger
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_CompositeTriggeringPolicy["CompositeTriggeringPolicy"] {
+    -policies : TriggeringPolicy[]
+    -CompositeTriggeringPolicy()
+    +createPolicy() CompositeTriggeringPolicy
+    +initialize(manager: RollingFileManager)
+    +isTriggeringEvent(event: LogEvent) boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_DefaultRolloverStrategy["DefaultRolloverStrategy"] {
+    -DEFAULT_WINDOW_SIZE : int
+    -EXT_GZIP : String
+    -EXT_ZIP : String
+    #LOGGER : Logger
+    -MIN_WINDOW_SIZE : int
+    -compressionLevel : int
+    -maxIndex : int
+    -minIndex : int
+    -subst : StrSubstitutor
+    -useMax : boolean
+    #DefaultRolloverStrategy(minIndex: int, maxIndex: int, useMax: boolean, compressionLevel: int, subst: StrSubstitutor)
+    +createStrategy(max: String, min: String, fileIndex: String, compressionLevelStr: String, config: Configuration) DefaultRolloverStrategy
+    +getCompressionLevel() int
+    +getMaxIndex() int
+    +getMinIndex() int
+    -purge(lowIndex: int, highIndex: int, manager: RollingFileManager) int
+    -purgeAscending(lowIndex: int, highIndex: int, manager: RollingFileManager) int
+    -purgeDescending(lowIndex: int, highIndex: int, manager: RollingFileManager) int
+    +rollover(manager: RollingFileManager) RolloverDescription
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicy["OnStartupTriggeringPolicy"] {
+    -JVM_START_TIME : long
+    -evaluated : boolean
+    -manager : RollingFileManager
+    +createPolicy() OnStartupTriggeringPolicy
+    -initStartTime() long
+    +initialize(manager: RollingFileManager)
+    +isTriggeringEvent(event: LogEvent) boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicyTest["OnStartupTriggeringPolicyTest"] {
+    +testPolicy()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicyTest_MyRollingManager["OnStartupTriggeringPolicyTest.MyRollingManager"] {
+    -timestamp : long
+    +MyRollingManager(policy: TriggeringPolicy, strategy: RolloverStrategy)
+    +getFileTime() long
+    +setFileTime(timestamp: long)
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_PatternProcessor["PatternProcessor"] {
+    -DAY_CHARS : char[]
+    -HOUR_CHARS : char[]
+    -KEY : String
+    #LOGGER : Logger
+    -MILLIS_CHAR : char
+    -MINUTE_CHAR : char
+    -MONTH_CHAR : char
+    -SECOND_CHAR : char
+    -WEEK_CHARS : char[]
+    -YEAR_CHAR : char
+    -frequency : RolloverFrequency
+    -nextFileTime : long
+    -patternConverters : ArrayPatternConverter[]
+    -patternFields : FormattingInfo[]
+    -prevFileTime : long
+    +PatternProcessor(pattern: String)
+    -calculateFrequency(pattern: String) RolloverFrequency
+    -createPatternParser() PatternParser
+    -debugGetNextTime(nextTime: long) long
+    -format(time: long) String
+    #formatFileName(buf: StringBuilder)
+    +formatFileName(buf: StringBuilder, obj: Object)
+    +formatFileName(subst: StrSubstitutor, buf: StringBuilder, obj: Object)
+    +getNextTime(current: long, increment: int, modulus: boolean) long
+    -increment(cal: Calendar, type: int, increment: int, modulate: boolean)
+    -patternContains(pattern: String) boolean
+    -patternContains(pattern: String, character: char) boolean
+    +updateTime()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_PatternProcessorTest["PatternProcessorTest"] {
+    -format(time: long) String
+    +testGetNextTimeHourlyReturnsFirstMinuteOfNextHour()
+    +testGetNextTimeHourlyReturnsFirstMinuteOfNextHour2()
+    +testGetNextTimeMillisecondlyReturnsNextMillisec()
+    +testGetNextTimeMinutelyReturnsFirstSecondOfNextMinute()
+    +testGetNextTimeMonthlyReturnsFirstDayOfNextMonth()
+    +testGetNextTimeMonthlyReturnsFirstDayOfNextMonth2()
+    +testGetNextTimeMonthlyReturnsFirstDayOfNextMonth3()
+    +testGetNextTimeSecondlyReturnsFirstMillisecOfNextSecond()
+    +testGetNextTimeWeeklyReturnsFirstDayOfNextWeek_FRANCE()
+    +testGetNextTimeWeeklyReturnsFirstDayOfNextWeek_US()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingAppenderSizeTest["RollingAppenderSizeTest"] {
+    -DIR : String
+    -fileExtension : String
+    +init : InitialLoggerContext
+    -logger : Logger
+    +RollingAppenderSizeTest(configFile: String, fileExtension: String)
+    +data() Collection<Object[]>
+    -deleteDir()
+    +setUp()
+    +tearDown()
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingAppenderTimeAndSizeTest["RollingAppenderTimeAndSizeTest"] {
+    -DIR : String
+    +init : InitialLoggerContext
+    -logger : Logger
+    -deleteDir()
+    +setUp()
+    +tearDown()
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingAppenderTimeTest["RollingAppenderTimeTest"] {
+    -CONFIG : String
+    -DIR : String
+    +chain : RuleChain
+    -ctx : InitialLoggerContext
+    -deleteDir()
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingAppenderUncompressedTest["RollingAppenderUncompressedTest"] {
+    -CONFIG : String
+    -DIR : String
+    ~logger : org.apache.logging.log4j.Logger
+    +cleanupClass()
+    -deleteDir()
+    +setupClass()
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingFileAppenderAccessTest["RollingFileAppenderAccessTest"] {
+    +testAccessManager()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager["RollingFileManager"] {
+    -factory : RollingFileManagerFactory
+    -initialTime : long
+    -patternProcessor : PatternProcessor
+    -rolloverStrategy : RolloverStrategy
+    -semaphore : Semaphore
+    -size : long
+    -triggeringPolicy : TriggeringPolicy
+    #RollingFileManager(fileName: String, pattern: String, os: OutputStream, append: boolean, size: long, time: long, triggeringPolicy: TriggeringPolicy, rolloverStrategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>, bufferSize: int)
+    +checkRollover(event: LogEvent)
+    #createFileAfterRollover()
+    +getFileManager(fileName: String, pattern: String, append: boolean, bufferedIO: boolean, policy: TriggeringPolicy, strategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>, bufferSize: int) RollingFileManager
+    +getFileSize() long
+    +getFileTime() long
+    +getPatternProcessor() PatternProcessor
+    +getRolloverStrategy() RolloverStrategy
+    +getTriggeringPolicy() TriggeringPolicy
+    -rollover(strategy: RolloverStrategy) boolean
+    #write(bytes: byte[], offset: int, length: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_AsyncAction["RollingFileManager.AsyncAction"] {
+    -action : Action
+    -manager : RollingFileManager
+    +AsyncAction(act: Action, manager: RollingFileManager)
+    +close()
+    +execute() boolean
+    +isComplete() boolean
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_FactoryData["RollingFileManager.FactoryData"] {
+    -advertiseURI : String
+    -append : boolean
+    -bufferSize : int
+    -bufferedIO : boolean
+    -layout : Layout<? extends Serializable>
+    -pattern : String
+    -policy : TriggeringPolicy
+    -strategy : RolloverStrategy
+    +FactoryData(pattern: String, append: boolean, bufferedIO: boolean, policy: TriggeringPolicy, strategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>, bufferSize: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_RollingFileManagerFactory["RollingFileManager.RollingFileManagerFactory"] {
+    +createManager(name: String, data: FactoryData) RollingFileManager
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager["RollingRandomAccessFileManager"] {
+    +DEFAULT_BUFFER_SIZE : int
+    -FACTORY : RollingRandomAccessFileManagerFactory
+    -buffer : ByteBuffer
+    -isEndOfBatch : ThreadLocal<Boolean>
+    -isImmediateFlush : boolean
+    -randomAccessFile : RandomAccessFile
+    +RollingRandomAccessFileManager(raf: RandomAccessFile, fileName: String, pattern: String, os: OutputStream, append: boolean, immediateFlush: boolean, bufferSize: int, size: long, time: long, policy: TriggeringPolicy, strategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>)
+    +close()
+    #createFileAfterRollover()
+    +flush()
+    +getBufferSize() int
+    +getRollingRandomAccessFileManager(fileName: String, filePattern: String, isAppend: boolean, immediateFlush: boolean, bufferSize: int, policy: TriggeringPolicy, strategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>) RollingRandomAccessFileManager
+    +isEndOfBatch() Boolean
+    +setEndOfBatch(isEndOfBatch: boolean)
+    #write(bytes: byte[], offset: int, length: int)
+    -writeHeader()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_DummyOutputStream["RollingRandomAccessFileManager.DummyOutputStream"] {
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_FactoryData["RollingRandomAccessFileManager.FactoryData"] {
+    -advertiseURI : String
+    -append : boolean
+    -bufferSize : int
+    -immediateFlush : boolean
+    -layout : Layout<? extends Serializable>
+    -pattern : String
+    -policy : TriggeringPolicy
+    -strategy : RolloverStrategy
+    +FactoryData(pattern: String, append: boolean, immediateFlush: boolean, bufferSize: int, policy: TriggeringPolicy, strategy: RolloverStrategy, advertiseURI: String, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_RollingRandomAccessFileManagerFactory["RollingRandomAccessFileManager.RollingRandomAccessFileManagerFactory"] {
+    +createManager(name: String, data: FactoryData) RollingRandomAccessFileManager
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManagerHeaderFooterTest["RollingRandomAccessFileManagerHeaderFooterTest"] {
+    -DIR : String
+    -LOGFILE : String
+    +init : InitialLoggerContext
+    -logger : Logger
+    -assertFooter(file: File)
+    -assertHeader(file: File)
+    -deleteDir()
+    +setUp()
+    -slurp(file: File) byte[]
+    +tearDown()
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManagerTest["RollingRandomAccessFileManagerTest"] {
+    +testAppendDoesNotOverwriteExistingFile()
+    +testConfigurableBufferSize()
+    +testFileTimeBasedOnFileModifiedTimeWhenAppendIsTrue()
+    +testFileTimeBasedOnSystemClockWhenAppendIsFalse()
+    +testWrite_dataExceedingBufferSize()
+    +testWrite_multiplesOfBufferSize()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RolloverDescription["RolloverDescription"] {
+    <<interface>>
+    ~getActiveFileName() String
+    ~getAppend() boolean
+    ~getAsynchronous() Action
+    ~getSynchronous() Action
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RolloverDescriptionImpl["RolloverDescriptionImpl"] {
+    -activeFileName : String
+    -append : boolean
+    -asynchronous : Action
+    -synchronous : Action
+    +RolloverDescriptionImpl(activeFileName: String, append: boolean, synchronous: Action, asynchronous: Action)
+    +getActiveFileName() String
+    +getAppend() boolean
+    +getAsynchronous() Action
+    +getSynchronous() Action
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_RolloverFrequency["RolloverFrequency"]
+  class java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy["RolloverStrategy"] {
+    <<interface>>
+    ~rollover(manager: RollingFileManager) RolloverDescription
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_SizeBasedTriggeringPolicy["SizeBasedTriggeringPolicy"] {
+    -GB : long
+    -KB : long
+    #LOGGER : Logger
+    -MAX_FILE_SIZE : long
+    -MB : long
+    -VALUE_PATTERN : Pattern
+    -manager : RollingFileManager
+    -maxFileSize : long
+    #SizeBasedTriggeringPolicy()
+    #SizeBasedTriggeringPolicy(maxFileSize: long)
+    +createPolicy(size: String) SizeBasedTriggeringPolicy
+    +initialize(manager: RollingFileManager)
+    +isTriggeringEvent(event: LogEvent) boolean
+    +toString() String
+    -valueOf(string: String) long
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_TimeBasedTriggeringPolicy["TimeBasedTriggeringPolicy"] {
+    -interval : int
+    -manager : RollingFileManager
+    -modulate : boolean
+    -nextRollover : long
+    -TimeBasedTriggeringPolicy(interval: int, modulate: boolean)
+    +createPolicy(interval: String, modulate: String) TimeBasedTriggeringPolicy
+    +initialize(manager: RollingFileManager)
+    +isTriggeringEvent(event: LogEvent) boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy["TriggeringPolicy"] {
+    <<interface>>
+    ~initialize(manager: RollingFileManager)
+    ~isTriggeringEvent(event: LogEvent) boolean
+  }
+  java_org_apache_logging_log4j_core_appender_rolling_AbstractRolloverStrategy ..|> java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy
+  java_org_apache_logging_log4j_core_appender_rolling_CompositeTriggeringPolicy --> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy : policies
+  java_org_apache_logging_log4j_core_appender_rolling_CompositeTriggeringPolicy ..|> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy
+  java_org_apache_logging_log4j_core_appender_rolling_DefaultRolloverStrategy ..|> java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy
+  java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicy --> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager : manager
+  java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicy ..|> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy
+  java_org_apache_logging_log4j_core_appender_rolling_OnStartupTriggeringPolicyTest_MyRollingManager --|> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager
+  java_org_apache_logging_log4j_core_appender_rolling_PatternProcessor --> java_org_apache_logging_log4j_core_appender_rolling_RolloverFrequency : frequency
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager --> java_org_apache_logging_log4j_core_appender_rolling_PatternProcessor : patternProcessor
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager --> java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy : rolloverStrategy
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager --> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy : triggeringPolicy
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager --* java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_RollingFileManagerFactory : factory
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_AsyncAction --> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager : manager
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_FactoryData --> java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy : strategy
+  java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager_FactoryData --> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy : policy
+  java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager --* java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_RollingRandomAccessFileManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager --|> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager
+  java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_FactoryData --> java_org_apache_logging_log4j_core_appender_rolling_RolloverStrategy : strategy
+  java_org_apache_logging_log4j_core_appender_rolling_RollingRandomAccessFileManager_FactoryData --> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy : policy
+  java_org_apache_logging_log4j_core_appender_rolling_RolloverDescriptionImpl ..|> java_org_apache_logging_log4j_core_appender_rolling_RolloverDescription
+  java_org_apache_logging_log4j_core_appender_rolling_SizeBasedTriggeringPolicy --> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager : manager
+  java_org_apache_logging_log4j_core_appender_rolling_SizeBasedTriggeringPolicy ..|> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy
+  java_org_apache_logging_log4j_core_appender_rolling_TimeBasedTriggeringPolicy --> java_org_apache_logging_log4j_core_appender_rolling_RollingFileManager : manager
+  java_org_apache_logging_log4j_core_appender_rolling_TimeBasedTriggeringPolicy ..|> java_org_apache_logging_log4j_core_appender_rolling_TriggeringPolicy

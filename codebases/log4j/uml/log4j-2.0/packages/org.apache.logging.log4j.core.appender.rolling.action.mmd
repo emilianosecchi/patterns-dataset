@@ -1,0 +1,77 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction["AbstractAction"] {
+    <<abstract>>
+    #LOGGER : Logger
+    -complete : boolean
+    -interrupted : boolean
+    #AbstractAction()
+    +close()
+    +execute() boolean
+    +isComplete() boolean
+    #reportException(ex: Exception)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_Action["Action"] {
+    <<interface>>
+    ~close()
+    ~execute() boolean
+    ~isComplete() boolean
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_CompositeAction["CompositeAction"] {
+    -actions : Action[]
+    -stopOnError : boolean
+    +CompositeAction(actions: List<Action>, stopOnError: boolean)
+    +execute() boolean
+    +run()
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_FileRenameAction["FileRenameAction"] {
+    -destination : File
+    -renameEmptyFiles : boolean
+    -source : File
+    +FileRenameAction(src: File, dst: File, renameEmptyFiles: boolean)
+    -copyFile(source: File, destination: File)
+    +execute() boolean
+    +execute(source: File, destination: File, renameEmptyFiles: boolean) boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_FileRenameActionTest["FileRenameActionTest"] {
+    -DIR : String
+    +after()
+    +afterClass()
+    +beforeClass()
+    -deleteDir()
+    -deleteFiles()
+    +testEmpty()
+    +testNoParent()
+    +testRename1()
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_GzCompressAction["GzCompressAction"] {
+    -BUF_SIZE : int
+    -deleteSource : boolean
+    -destination : File
+    -source : File
+    +GzCompressAction(source: File, destination: File, deleteSource: boolean)
+    +execute() boolean
+    +execute(source: File, destination: File, deleteSource: boolean) boolean
+    #reportException(ex: Exception)
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_rolling_action_ZipCompressAction["ZipCompressAction"] {
+    -BUF_SIZE : int
+    -deleteSource : boolean
+    -destination : File
+    -level : int
+    -source : File
+    +ZipCompressAction(source: File, destination: File, deleteSource: boolean, level: int)
+    +execute() boolean
+    +execute(source: File, destination: File, deleteSource: boolean, level: int) boolean
+    #reportException(ex: Exception)
+    +toString() String
+  }
+  java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction ..|> java_org_apache_logging_log4j_core_appender_rolling_action_Action
+  java_org_apache_logging_log4j_core_appender_rolling_action_CompositeAction --> java_org_apache_logging_log4j_core_appender_rolling_action_Action : actions
+  java_org_apache_logging_log4j_core_appender_rolling_action_CompositeAction --|> java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction
+  java_org_apache_logging_log4j_core_appender_rolling_action_FileRenameAction --|> java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction
+  java_org_apache_logging_log4j_core_appender_rolling_action_GzCompressAction --|> java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction
+  java_org_apache_logging_log4j_core_appender_rolling_action_ZipCompressAction --|> java_org_apache_logging_log4j_core_appender_rolling_action_AbstractAction

@@ -1,0 +1,52 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_selector_BasicContextSelector["BasicContextSelector"] {
+    -CONTEXT : LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean, configLocation: URI) LoggerContext
+    +getLoggerContexts() List<LoggerContext>
+    +locateContext(name: String, configLocation: String) LoggerContext
+    +removeContext(context: LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_selector_ClassLoaderContextSelector["ClassLoaderContextSelector"] {
+    -CONTEXT : AtomicReference<LoggerContext>
+    -CONTEXT_MAP : ConcurrentMap<String, AtomicReference<WeakReference<LoggerContext>>>
+    -LOGGER : StatusLogger
+    -SECURITY_MANAGER : PrivateSecurityManager
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean, configLocation: URI) LoggerContext
+    -getDefault() LoggerContext
+    +getLoggerContexts() List<LoggerContext>
+    -locateContext(loaderOrNull: ClassLoader, configLocation: URI) LoggerContext
+    +removeContext(context: LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_selector_ClassLoaderContextSelector_PrivateSecurityManager["ClassLoaderContextSelector.PrivateSecurityManager"] {
+    +getCaller(fqcn: String) Class<?>
+  }
+  class java_org_apache_logging_log4j_core_selector_ContextSelector["ContextSelector"] {
+    <<interface>>
+    ~getContext(fqcn: String, loader: ClassLoader, currentContext: boolean) LoggerContext
+    ~getContext(fqcn: String, loader: ClassLoader, currentContext: boolean, configLocation: URI) LoggerContext
+    ~getLoggerContexts() List<LoggerContext>
+    ~removeContext(context: LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_selector_JndiContextSelector["JndiContextSelector"] {
+    -CONTEXT : LoggerContext
+    -CONTEXT_MAP : ConcurrentMap<String, LoggerContext>
+    -LOGGER : StatusLogger
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean, configLocation: URI) LoggerContext
+    +getLoggerContexts() List<LoggerContext>
+    +locateContext(name: String, externalContext: Object, configLocation: URI) LoggerContext
+    #lookup(ctx: Context, name: String) Object
+    +removeContext(context: LoggerContext)
+    +removeContext(name: String) LoggerContext
+  }
+  class java_org_apache_logging_log4j_core_selector_NamedContextSelector["NamedContextSelector"] {
+    <<interface>>
+    ~locateContext(name: String, externalContext: Object, configLocation: URI) LoggerContext
+    ~removeContext(name: String) LoggerContext
+  }
+  java_org_apache_logging_log4j_core_selector_BasicContextSelector ..|> java_org_apache_logging_log4j_core_selector_ContextSelector
+  java_org_apache_logging_log4j_core_selector_ClassLoaderContextSelector ..|> java_org_apache_logging_log4j_core_selector_ContextSelector
+  java_org_apache_logging_log4j_core_selector_JndiContextSelector ..|> java_org_apache_logging_log4j_core_selector_NamedContextSelector
+  java_org_apache_logging_log4j_core_selector_NamedContextSelector --|> java_org_apache_logging_log4j_core_selector_ContextSelector

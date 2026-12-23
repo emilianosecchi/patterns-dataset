@@ -1,0 +1,290 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_async_AsyncLogger["AsyncLogger"] {
+    -LOGGER : StatusLogger
+    -MAX_DRAIN_ATTEMPTS_BEFORE_SHUTDOWN : int
+    -RINGBUFFER_DEFAULT_SIZE : int
+    -RINGBUFFER_MIN_SIZE : int
+    -SLEEP_MILLIS_BETWEEN_DRAIN_ATTEMPTS : int
+    -THREAD_NAME_STRATEGY : ThreadNameStrategy
+    -clock : Clock
+    -disruptor : Disruptor<RingBufferLogEvent>
+    -executor : ExecutorService
+    -serialVersionUID : long
+    -threadlocalInfo : ThreadLocal<Info>
+    +AsyncLogger(context: LoggerContext, name: String, messageFactory: MessageFactory)
+    +actualAsyncLog(event: RingBufferLogEvent)
+    -calculateRingBufferSize() int
+    +createRingBufferAdmin(contextName: String) RingBufferAdmin
+    -createWaitStrategy() WaitStrategy
+    -getExceptionHandler() ExceptionHandler
+    -hasBacklog(disruptor: Disruptor<?>) boolean
+    -initInfoForExecutorThread()
+    -location(fqcnOfLogger: String) StackTraceElement
+    +logMessage(fqcn: String, level: Level, marker: Marker, message: Message, thrown: Throwable)
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLogger_Info["AsyncLogger.Info"] {
+    -cachedThreadName : String
+    -isAppenderThread : boolean
+    -translator : RingBufferLogEventTranslator
+    +Info(translator: RingBufferLogEventTranslator, threadName: String, appenderThread: boolean)
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLogger_ThreadNameStrategy["AsyncLogger.ThreadNameStrategy"] {
+    ~create() ThreadNameStrategy
+    ~getThreadName(info: Info) String
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfig["AsyncLoggerConfig"] {
+    -helper : AsyncLoggerConfigHelper
+    +AsyncLoggerConfig()
+    #AsyncLoggerConfig(name: String, appenders: List<AppenderRef>, filter: Filter, level: Level, additive: boolean, properties: Property[], config: Configuration, includeLocation: boolean)
+    +AsyncLoggerConfig(name: String, level: Level, additive: boolean)
+    ~asyncCallAppenders(event: LogEvent)
+    #callAppenders(event: LogEvent)
+    +createLogger(additivity: String, levelName: String, loggerName: String, includeLocation: String, refs: AppenderRef[], properties: Property[], config: Configuration, filter: Filter) LoggerConfig
+    +createRingBufferAdmin(contextName: String) RingBufferAdmin
+    #includeLocation(includeLocationConfigValue: String) boolean
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfig_RootLogger["AsyncLoggerConfig.RootLogger"] {
+    +createLogger(additivity: String, levelName: String, includeLocation: String, refs: AppenderRef[], properties: Property[], config: Configuration, filter: Filter) LoggerConfig
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigAutoFlushTest["AsyncLoggerConfigAutoFlushTest"] {
+    +beforeClass()
+    +testFlushAtEndOfBatch()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper["AsyncLoggerConfigHelper"] {
+    -FACTORY : EventFactory<Log4jEventWrapper>
+    -LOGGER : Logger
+    -MAX_DRAIN_ATTEMPTS_BEFORE_SHUTDOWN : int
+    -RINGBUFFER_DEFAULT_SIZE : int
+    -RINGBUFFER_MIN_SIZE : int
+    -SLEEP_MILLIS_BETWEEN_DRAIN_ATTEMPTS : int
+    -asyncLoggerConfig : AsyncLoggerConfig
+    -count : int
+    -disruptor : Disruptor<Log4jEventWrapper>
+    -executor : ExecutorService
+    -isAppenderThread : ThreadLocal<Boolean>
+    -threadFactory : ThreadFactory
+    -translator : EventTranslatorTwoArg<Log4jEventWrapper, LogEvent, AsyncLoggerConfig>
+    +AsyncLoggerConfigHelper(asyncLoggerConfig: AsyncLoggerConfig)
+    -calculateRingBufferSize() int
+    +callAppendersFromAnotherThread(event: LogEvent) boolean
+    ~claim()
+    +createRingBufferAdmin(contextName: String, loggerConfigName: String) RingBufferAdmin
+    -createWaitStrategy() WaitStrategy
+    -getExceptionHandler() ExceptionHandler
+    -hasBacklog(disruptor: Disruptor<?>) boolean
+    -initDisruptor()
+    -initThreadLocalForExecutorThread()
+    ~release()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapper["AsyncLoggerConfigHelper.Log4jEventWrapper"] {
+    -event : LogEvent
+    -loggerConfig : AsyncLoggerConfig
+    +clear()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapperHandler["AsyncLoggerConfigHelper.Log4jEventWrapperHandler"] {
+    -NOTIFY_PROGRESS_THRESHOLD : int
+    -counter : int
+    -sequenceCallback : Sequence
+    +onEvent(event: Log4jEventWrapper, sequence: long, endOfBatch: boolean)
+    +setSequenceCallback(sequenceCallback: Sequence)
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigTest["AsyncLoggerConfigTest"] {
+    +beforeClass()
+    +testAdditivity()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigTest2["AsyncLoggerConfigTest2"] {
+    +beforeClass()
+    +testConsecutiveReconfigure()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerConfigUseAfterShutdownTest["AsyncLoggerConfigUseAfterShutdownTest"] {
+    +beforeClass()
+    +testNoErrorIfLogAfterShutdown()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerContext["AsyncLoggerContext"] {
+    +AsyncLoggerContext(name: String)
+    +AsyncLoggerContext(name: String, externalContext: Object)
+    +AsyncLoggerContext(name: String, externalContext: Object, configLocn: String)
+    +AsyncLoggerContext(name: String, externalContext: Object, configLocn: URI)
+    #newInstance(ctx: LoggerContext, name: String, messageFactory: MessageFactory) Logger
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerContextSelector["AsyncLoggerContextSelector"] {
+    -CONTEXT : AsyncLoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean) LoggerContext
+    +getContext(fqcn: String, loader: ClassLoader, currentContext: boolean, configLocation: URI) LoggerContext
+    +getLoggerContexts() List<LoggerContext>
+    +removeContext(context: LoggerContext)
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerContextSelectorTest["AsyncLoggerContextSelectorTest"] {
+    +testContext2ReturnsAsyncLoggerContext()
+    +testContextNameIsAsyncLoggerContextWithClassHashCode()
+    +testContextReturnsAsyncLoggerContext()
+    +testLoggerContextsReturnsAsyncLoggerContext()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerContextTest["AsyncLoggerContextTest"] {
+    +testNewInstanceReturnsAsyncLogger()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerLocationTest["AsyncLoggerLocationTest"] {
+    +afterClass()
+    +beforeClass()
+    +testAsyncLogWritesToLog()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerTest["AsyncLoggerTest"] {
+    +afterClass()
+    +beforeClass()
+    +testAsyncLogWritesToLog()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerTestCachedThreadName["AsyncLoggerTestCachedThreadName"] {
+    +afterClass()
+    +beforeClass()
+    +testAsyncLogUsesCachedThreadName()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerTestUncachedThreadName["AsyncLoggerTestUncachedThreadName"] {
+    +afterClass()
+    +beforeClass()
+    +testAsyncLogUsesCurrentThreadName()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerThreadContextTest["AsyncLoggerThreadContextTest"] {
+    +afterClass()
+    +beforeClass()
+    +testAsyncLogWritesToLog()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerThreadNameStrategyTest["AsyncLoggerThreadNameStrategyTest"] {
+    +testCachedThreadNameStrategyReturnsCachedThreadName()
+    +testDefaultThreadNameIsCached()
+    +testUncachedThreadNameStrategyReturnsCurrentThreadName()
+    +testUseCachedThreadNameIfInvalidConfig()
+    +testUseUncachedThreadNameIfConfigured()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggerUseAfterShutdownTest["AsyncLoggerUseAfterShutdownTest"] {
+    +afterClass()
+    +beforeClass()
+    +testNoErrorIfLogAfterShutdown()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggersWithAsyncAppenderTest["AsyncLoggersWithAsyncAppenderTest"] {
+    -config : Configuration
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +beforeClass()
+    +cleanupClass()
+    +testLoggingWorks()
+  }
+  class java_org_apache_logging_log4j_core_async_AsyncLoggersWithAsyncLoggerConfigTest["AsyncLoggersWithAsyncLoggerConfigTest"] {
+    -config : Configuration
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +beforeClass()
+    +cleanupClass()
+    +testLoggingWorks()
+  }
+  class java_org_apache_logging_log4j_core_async_DaemonThreadFactory["DaemonThreadFactory"] {
+    ~group : ThreadGroup
+    ~threadNamePrefix : String
+    ~threadNumber : AtomicInteger
+    +DaemonThreadFactory(threadNamePrefix: String)
+    +newThread(runnable: Runnable) Thread
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEvent["RingBufferLogEvent"] {
+    +FACTORY : Factory
+    -asyncLogger : AsyncLogger
+    -contextMap : Map<String, String>
+    -contextStack : ContextStack
+    -currentTimeMillis : long
+    -endOfBatch : boolean
+    -fqcn : String
+    -includeLocation : boolean
+    -level : Level
+    -location : StackTraceElement
+    -loggerName : String
+    -marker : Marker
+    -message : Message
+    -serialVersionUID : long
+    -threadName : String
+    -thrown : Throwable
+    -thrownProxy : ThrowableProxy
+    +clear()
+    +createMemento() LogEvent
+    +execute(endOfBatch: boolean)
+    +getContextMap() Map<String, String>
+    +getContextStack() ContextStack
+    +getLevel() Level
+    +getLoggerFqcn() String
+    +getLoggerName() String
+    +getMarker() Marker
+    +getMessage() Message
+    +getSource() StackTraceElement
+    +getThreadName() String
+    +getThrown() Throwable
+    +getThrownProxy() ThrowableProxy
+    +getTimeMillis() long
+    +isEndOfBatch() boolean
+    +isIncludeLocation() boolean
+    +mergePropertiesIntoContextMap(properties: Map<Property, Boolean>, strSubstitutor: StrSubstitutor)
+    +setEndOfBatch(endOfBatch: boolean)
+    +setIncludeLocation(includeLocation: boolean)
+    +setValues(asyncLogger: AsyncLogger, loggerName: String, marker: Marker, fqcn: String, level: Level, data: Message, throwable: Throwable, map: Map<String, String>, contextStack: ContextStack, threadName: String, location: StackTraceElement, currentTimeMillis: long)
+    -writeObject(out: java.io.ObjectOutputStream)
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEvent_Factory["RingBufferLogEvent.Factory"] {
+    +newInstance() RingBufferLogEvent
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEventHandler["RingBufferLogEventHandler"] {
+    -NOTIFY_PROGRESS_THRESHOLD : int
+    -counter : int
+    -sequenceCallback : Sequence
+    +onEvent(event: RingBufferLogEvent, sequence: long, endOfBatch: boolean)
+    +setSequenceCallback(sequenceCallback: Sequence)
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEventTest["RingBufferLogEventTest"] {
+    +testCreateMementoReturnsCopy()
+    +testGetLevelReturnsOffIfNullLevelSet()
+    +testGetMessageReturnsNonNullMessage()
+    +testGetMillisReturnsConstructorMillisForNormalMessage()
+    +testGetMillisReturnsMsgTimestampForTimestampMessage()
+    +testSerializationDeserialization()
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEventTest_TimeMsg["RingBufferLogEventTest.TimeMsg"] {
+    -msg : String
+    -serialVersionUID : long
+    -timestamp : long
+    +TimeMsg(msg: String, timestamp: long)
+    +getFormat() String
+    +getFormattedMessage() String
+    +getParameters() Object[]
+    +getThrowable() Throwable
+    +getTimestamp() long
+  }
+  class java_org_apache_logging_log4j_core_async_RingBufferLogEventTranslator["RingBufferLogEventTranslator"] {
+    -asyncLogger : AsyncLogger
+    -contextMap : Map<String, String>
+    -contextStack : ContextStack
+    -currentTimeMillis : long
+    -fqcn : String
+    -level : Level
+    -location : StackTraceElement
+    -loggerName : String
+    -marker : Marker
+    -message : Message
+    -threadName : String
+    -thrown : Throwable
+    -clear()
+    +setValues(asyncLogger: AsyncLogger, loggerName: String, marker: Marker, fqcn: String, level: Level, message: Message, thrown: Throwable, contextMap: Map<String, String>, contextStack: ContextStack, threadName: String, location: StackTraceElement, currentTimeMillis: long)
+    +translateTo(event: RingBufferLogEvent, sequence: long)
+  }
+  java_org_apache_logging_log4j_core_async_AsyncLogger --> java_org_apache_logging_log4j_core_async_AsyncLogger_ThreadNameStrategy : THREAD_NAME_STRATEGY
+  java_org_apache_logging_log4j_core_async_AsyncLogger --> java_org_apache_logging_log4j_core_async_RingBufferLogEvent : disruptor
+  java_org_apache_logging_log4j_core_async_AsyncLogger --* java_org_apache_logging_log4j_core_async_AsyncLogger_Info : threadlocalInfo
+  java_org_apache_logging_log4j_core_async_AsyncLogger_Info --> java_org_apache_logging_log4j_core_async_RingBufferLogEventTranslator : translator
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfig --> java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper : helper
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper --> java_org_apache_logging_log4j_core_async_AsyncLoggerConfig : asyncLoggerConfig
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper --> java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapper : disruptor
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper --* java_org_apache_logging_log4j_core_async_AsyncLoggerConfig : translator
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper --* java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapper : FACTORY
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper --* java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapper : translator
+  java_org_apache_logging_log4j_core_async_AsyncLoggerConfigHelper_Log4jEventWrapper --> java_org_apache_logging_log4j_core_async_AsyncLoggerConfig : loggerConfig
+  java_org_apache_logging_log4j_core_async_AsyncLoggerContextSelector --* java_org_apache_logging_log4j_core_async_AsyncLoggerContext : CONTEXT
+  java_org_apache_logging_log4j_core_async_RingBufferLogEvent --> java_org_apache_logging_log4j_core_async_AsyncLogger : asyncLogger
+  java_org_apache_logging_log4j_core_async_RingBufferLogEventTranslator --> java_org_apache_logging_log4j_core_async_AsyncLogger : asyncLogger

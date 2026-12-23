@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_apache_logging_log4j_nosql_appender_mongodb_MongoDbConnection["MongoDbConnection"] {
+    -LOGGER : Logger
+    -collection : DBCollection
+    -mongo : Mongo
+    -writeConcern : WriteConcern
+    +MongoDbConnection(database: DB, writeConcern: WriteConcern, collectionName: String)
+    ~authenticate(database: DB, username: String, password: String)
+    +close()
+    +createList(length: int) MongoDbObject[]
+    +createObject() MongoDbObject
+    +insertObject(object: NoSqlObject<BasicDBObject>)
+    +isClosed() boolean
+  }
+  class java_org_apache_logging_log4j_nosql_appender_mongodb_MongoDbObject["MongoDbObject"] {
+    -mongoObject : BasicDBObject
+    +MongoDbObject()
+    +set(field: String, value: NoSqlObject<BasicDBObject>)
+    +set(field: String, value: Object)
+    +set(field: String, values: NoSqlObject<BasicDBObject>[])
+    +set(field: String, values: Object[])
+    +unwrap() BasicDBObject
+  }
+  class java_org_apache_logging_log4j_nosql_appender_mongodb_MongoDbProvider["MongoDbProvider"] {
+    -LOGGER : Logger
+    -collectionName : String
+    -database : DB
+    -description : String
+    -writeConcern : WriteConcern
+    -MongoDbProvider(database: DB, writeConcern: WriteConcern, collectionName: String, description: String)
+    +createNoSqlProvider(collectionName: String, writeConcernConstant: String, writeConcernConstantClassName: String, databaseName: String, server: String, port: String, username: String, password: String, factoryClassName: String, factoryMethodName: String) MongoDbProvider
+    +getConnection() MongoDbConnection
+    +toString() String
+  }

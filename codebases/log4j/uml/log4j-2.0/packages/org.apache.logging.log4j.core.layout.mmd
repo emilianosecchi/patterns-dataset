@@ -1,0 +1,446 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_layout_AbstractJacksonLayout["AbstractJacksonLayout"] {
+    <<abstract>>
+    #COMPACT_EOL : String
+    #DEFAULT_EOL : String
+    #compact : boolean
+    #complete : boolean
+    #eol : String
+    #objectWriter : ObjectWriter
+    #AbstractJacksonLayout(objectWriter: ObjectWriter, charset: Charset, compact: boolean, complete: boolean)
+    +toSerializable(event: LogEvent) String
+  }
+  class java_org_apache_logging_log4j_core_layout_AbstractLayout["AbstractLayout"] {
+    <<abstract>>
+    #LOGGER : Logger
+    #footer : byte[]
+    #header : byte[]
+    +AbstractLayout(header: byte[], footer: byte[])
+    +getFooter() byte[]
+    +getHeader() byte[]
+  }
+  class java_org_apache_logging_log4j_core_layout_AbstractStringLayout["AbstractStringLayout"] {
+    <<abstract>>
+    -charset : Charset
+    #AbstractStringLayout(charset: Charset)
+    #AbstractStringLayout(charset: Charset, header: byte[], footer: byte[])
+    #getCharset() Charset
+    +getContentType() String
+    +toByteArray(event: LogEvent) byte[]
+  }
+  class java_org_apache_logging_log4j_core_layout_HtmlLayout["HtmlLayout"] {
+    -BUF_SIZE : int
+    -DEFAULT_CONTENT_TYPE : String
+    +DEFAULT_FONT_FAMILY : String
+    -DEFAULT_TITLE : String
+    -REGEXP : String
+    -TRACE_PREFIX : String
+    -contentType : String
+    -font : String
+    -fontSize : String
+    -headerSize : String
+    -jvmStartTime : long
+    -locationInfo : boolean
+    -title : String
+    -HtmlLayout(locationInfo: boolean, title: String, contentType: String, charset: Charset, font: String, fontSize: String, headerSize: String)
+    -addCharsetToContentType(contentType: String) String
+    -appendThrowableAsHtml(throwable: Throwable, sbuf: StringBuilder)
+    +createDefaultLayout() HtmlLayout
+    +createLayout(locationInfo: boolean, title: String, contentType: String, charset: Charset, fontSize: String, font: String) HtmlLayout
+    +getContentFormat() Map<String, String>
+    +getContentType() String
+    +getFooter() byte[]
+    +getHeader() byte[]
+    +newBuilder() Builder
+    +toSerializable(event: LogEvent) String
+  }
+  class java_org_apache_logging_log4j_core_layout_HtmlLayout_Builder["HtmlLayout.Builder"] {
+    -charset : Charset
+    -contentType : String
+    -fontName : String
+    -fontSize : FontSize
+    -locationInfo : boolean
+    -title : String
+    -Builder()
+    +build() HtmlLayout
+    +withCharset(charset: Charset) Builder
+    +withContentType(contentType: String) Builder
+    +withFontName(fontName: String) Builder
+    +withFontSize(fontSize: FontSize) Builder
+    +withLocationInfo(locationInfo: boolean) Builder
+    +withTitle(title: String) Builder
+  }
+  class java_org_apache_logging_log4j_core_layout_HtmlLayout_FontSize["HtmlLayout.FontSize"] {
+    -size : String
+    -FontSize(size: String)
+    +getFontSize() String
+    +getFontSize(size: String) FontSize
+    +larger() FontSize
+  }
+  class java_org_apache_logging_log4j_core_layout_HtmlLayoutTest["HtmlLayoutTest"] {
+    -body : String
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    -multiLine : String
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +testContentType()
+    +testDefaultCharset()
+    +testDefaultContentType()
+    -testLayout(includeLocation: boolean)
+    +testLayoutIncludeLocationNo()
+    +testLayoutIncludeLocationYes()
+  }
+  class java_org_apache_logging_log4j_core_layout_JacksonFactory["JacksonFactory"] {
+    <<abstract>>
+    #getPropertNameForContextMap() String
+    #getPropertNameForSource() String
+    #newCompactPrinter() PrettyPrinter
+    #newObjectMapper() ObjectMapper
+    #newPrettyPrinter() PrettyPrinter
+    ~newWriter(locationInfo: boolean, properties: boolean, compact: boolean) ObjectWriter
+  }
+  class java_org_apache_logging_log4j_core_layout_JacksonFactory_JSON["JacksonFactory.JSON"] {
+    #getPropertNameForContextMap() String
+    #getPropertNameForSource() String
+    #newCompactPrinter() PrettyPrinter
+    #newObjectMapper() ObjectMapper
+    #newPrettyPrinter() PrettyPrinter
+  }
+  class java_org_apache_logging_log4j_core_layout_JacksonFactory_XML["JacksonFactory.XML"] {
+    #getPropertNameForContextMap() String
+    #getPropertNameForSource() String
+    #newCompactPrinter() PrettyPrinter
+    #newObjectMapper() ObjectMapper
+    #newPrettyPrinter() PrettyPrinter
+  }
+  class java_org_apache_logging_log4j_core_layout_JsonLayout["JsonLayout"] {
+    #JsonLayout(locationInfo: boolean, properties: boolean, complete: boolean, compact: boolean, charset: Charset)
+    +createDefaultLayout() AbstractJacksonLayout
+    +createLayout(locationInfo: boolean, properties: boolean, complete: boolean, compact: boolean, charset: Charset) AbstractJacksonLayout
+    +getContentFormat() Map<String, String>
+    +getContentType() String
+    +getFooter() byte[]
+    +getHeader() byte[]
+  }
+  class java_org_apache_logging_log4j_core_layout_JsonLayoutTest["JsonLayoutTest"] {
+    -DQUOTE : String
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    ~rootLogger : Logger
+    -checkAt(expected: String, lineIndex: int, list: List<String>)
+    -checkContains(expected: String, list: List<String>)
+    -checkMapEntry(key: String, value: String, compact: boolean, str: String)
+    -checkProperty(key: String, value: String, compact: boolean, str: String)
+    -checkPropertyName(name: String, compact: boolean, str: String)
+    +cleanupClass()
+    +setupClass()
+    -testAllFeatures(includeSource: boolean, compact: boolean, includeContext: boolean)
+    +testContentType()
+    +testDefaultCharset()
+    +testEscapeLayout()
+    +testLayout()
+    +testLayoutLoggerName()
+    +testLocationOffCompactOffMdcOff()
+    +testLocationOnCompactOnMdcOn()
+    -toPropertySeparator(compact: boolean) String
+  }
+  class java_org_apache_logging_log4j_core_layout_LogEventFixtures["LogEventFixtures"] {
+    ~assertEqualLogEvents(expected: LogEvent, actual: LogEvent, includeSource: boolean, includeContext: boolean)
+    ~createLogEvent() Log4jLogEvent
+  }
+  class java_org_apache_logging_log4j_core_layout_LoggerFields["LoggerFields"] {
+    -discardIfAllFieldsAreEmpty : boolean
+    -enterpriseId : String
+    -map : Map<String, String>
+    -sdId : String
+    -LoggerFields(map: Map<String, String>, sdId: String, enterpriseId: String, discardIfAllFieldsAreEmpty: boolean)
+    +createLoggerFields(keyValuePairs: KeyValuePair[], sdId: String, enterpriseId: String, discardIfAllFieldsAreEmpty: boolean) LoggerFields
+    +getDiscardIfAllFieldsAreEmpty() boolean
+    +getMap() Map<String, String>
+    +getSdId() StructuredDataId
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_layout_PatternLayout["PatternLayout"] {
+    +DEFAULT_CONVERSION_PATTERN : String
+    +KEY : String
+    +SIMPLE_CONVERSION_PATTERN : String
+    +TTCC_CONVERSION_PATTERN : String
+    -alwaysWriteExceptions : boolean
+    -config : Configuration
+    -conversionPattern : String
+    -formatters : List<PatternFormatter>
+    -noConsoleNoAnsi : boolean
+    -replace : RegexReplacement
+    -PatternLayout(config: Configuration, replace: RegexReplacement, pattern: String, charset: Charset, alwaysWriteExceptions: boolean, noConsoleNoAnsi: boolean, header: String, footer: String)
+    +createDefaultLayout() PatternLayout
+    +createLayout(pattern: String, config: Configuration, replace: RegexReplacement, charset: Charset, alwaysWriteExceptions: boolean, noConsoleNoAnsi: boolean, header: String, footer: String) PatternLayout
+    +createPatternParser(config: Configuration) PatternParser
+    +getContentFormat() Map<String, String>
+    +getConversionPattern() String
+    +getFooter() byte[]
+    +getHeader() byte[]
+    +newBuilder() Builder
+    -strSubstitutorReplace() byte[]
+    -toBytes(str: String, charset: Charset) byte[]
+    +toSerializable(event: LogEvent) String
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_layout_PatternLayout_Builder["PatternLayout.Builder"] {
+    -alwaysWriteExceptions : boolean
+    -charset : Charset
+    -configuration : Configuration
+    -footer : String
+    -header : String
+    -noConsoleNoAnsi : boolean
+    -pattern : String
+    -regexReplacement : RegexReplacement
+    -Builder()
+    +build() PatternLayout
+    +withAlwaysWriteExceptions(alwaysWriteExceptions: boolean) Builder
+    +withCharset(charset: Charset) Builder
+    +withConfiguration(configuration: Configuration) Builder
+    +withFooter(footer: String) Builder
+    +withHeader(header: String) Builder
+    +withNoConsoleNoAnsi(noConsoleNoAnsi: boolean) Builder
+    +withPattern(pattern: String) Builder
+    +withRegexReplacement(regexReplacement: RegexReplacement) Builder
+  }
+  class java_org_apache_logging_log4j_core_layout_PatternLayoutTest["PatternLayoutTest"] {
+    ~OUTPUT_FILE : String
+    ~WITNESS_FILE : String
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    ~msgPattern : String
+    ~regexPattern : String
+    ~root : Logger
+    +after()
+    +cleanupClass()
+    +setupClass()
+    +testHeaderFooter()
+    -testMdcPattern(patternStr: String, expectedStr: String, useThreadContext: boolean)
+    +testMdcPattern1()
+    +testMdcPattern2()
+    +testMdcPattern3()
+    +testMdcPattern4()
+    +testMdcPattern5()
+    +testRegex()
+    +testSpecialChars()
+    +testUnixTime()
+    -testUnixTime(pattern: String)
+    +testUnixTimeMillis()
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout["Rfc5424Layout"] {
+    -COMPONENT_KEY : String
+    +DEFAULT_ENTERPRISE_NUMBER : int
+    +DEFAULT_ID : String
+    +DEFAULT_MDCID : String
+    -LF : String
+    -MILLIS_PER_MINUTE : int
+    -MINUTES_PER_HOUR : int
+    +NEWLINE_PATTERN : Pattern
+    +PARAM_VALUE_ESCAPE_PATTERN : Pattern
+    -THREE_DIGITS : int
+    -TWO_DIGITS : int
+    -appName : String
+    -checker : ListChecker
+    -configName : String
+    -defaultId : String
+    -enterpriseNumber : int
+    -escapeNewLine : String
+    -eventPrefix : String
+    -exceptionFormatters : List<PatternFormatter>
+    -facility : Facility
+    -fieldFormatters : Map<String,  FieldFormatter>
+    -includeMdc : boolean
+    -includeNewLine : boolean
+    -lastTimestamp : long
+    -localHostName : String
+    -mdcExcludes : List<String>
+    -mdcId : String
+    -mdcIncludes : List<String>
+    -mdcPrefix : String
+    -mdcRequired : List<String>
+    -mdcSdId : StructuredDataId
+    -messageId : String
+    -noopChecker : ListChecker
+    -timestamppStr : String
+    -useTlsMessageFormat : boolean
+    -Rfc5424Layout(config: Configuration, facility: Facility, id: String, ein: int, includeMDC: boolean, includeNL: boolean, escapeNL: String, mdcId: String, mdcPrefix: String, eventPrefix: String, appName: String, messageId: String, excludes: String, includes: String, required: String, charset: Charset, exceptionPattern: String, useTLSMessageFormat: boolean, loggerFields: LoggerFields[])
+    -appendAppName(buffer: StringBuilder)
+    -appendHostName(buffer: StringBuilder)
+    -appendMap(prefix: String, map: Map<String, String>, sb: StringBuilder, checker: ListChecker)
+    -appendMessage(buffer: StringBuilder, event: LogEvent)
+    -appendMessageId(buffer: StringBuilder, message: Message)
+    -appendPriority(buffer: StringBuilder, logLevel: Level)
+    -appendProcessId(buffer: StringBuilder)
+    -appendSpace(buffer: StringBuilder)
+    -appendStructuredElements(buffer: StringBuilder, event: LogEvent)
+    -appendTimestamp(buffer: StringBuilder, milliseconds: long)
+    -checkRequired(map: Map<String, String>)
+    -computeTimeStampString(now: long) String
+    -createFieldFormatters(loggerFields: LoggerFields[], config: Configuration) Map<String, FieldFormatter>
+    +createLayout(facility: Facility, id: String, enterpriseNumber: int, includeMDC: boolean, mdcId: String, mdcPrefix: String, eventPrefix: String, newLine: boolean, escapeNL: String, appName: String, msgId: String, excludes: String, includes: String, required: String, exceptionPattern: String, useTlsMessageFormat: boolean, loggerFields: LoggerFields[], config: Configuration) Rfc5424Layout
+    -createPatternParser(config: Configuration, filterClass: Class<? extends PatternConverter>) PatternParser
+    -escapeNewlines(text: String, escapeNewLine: String) String
+    -escapeSDParams(value: String) String
+    -formatStructuredElement(id: String, prefix: String, data: StructuredDataElement, sb: StringBuilder, checker: ListChecker)
+    +getContentFormat() Map<String, String>
+    -getId(id: StructuredDataId) String
+    #getMdcExcludes() List<String>
+    #getMdcIncludes() List<String>
+    #getProcId() String
+    -pad(val: int, max: int, buf: StringBuilder)
+    +toSerializable(event: LogEvent) String
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ExcludeChecker["Rfc5424Layout.ExcludeChecker"] {
+    +check(key: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_FieldFormatter["Rfc5424Layout.FieldFormatter"] {
+    -delegateMap : Map<String, List<PatternFormatter>>
+    -discardIfEmpty : boolean
+    +FieldFormatter(fieldMap: Map<String, List<PatternFormatter>>, discardIfEmpty: boolean)
+    +format(event: LogEvent) StructuredDataElement
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_IncludeChecker["Rfc5424Layout.IncludeChecker"] {
+    +check(key: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker["Rfc5424Layout.ListChecker"] {
+    <<interface>>
+    ~check(key: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_NoopChecker["Rfc5424Layout.NoopChecker"] {
+    +check(key: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424Layout_StructuredDataElement["Rfc5424Layout.StructuredDataElement"] {
+    -discardIfEmpty : boolean
+    -fields : Map<String, String>
+    +StructuredDataElement(fields: Map<String, String>, discardIfEmpty: boolean)
+    ~discard() boolean
+    ~getFields() Map<String, String>
+    ~union(fields: Map<String, String>)
+  }
+  class java_org_apache_logging_log4j_core_layout_Rfc5424LayoutTest["Rfc5424LayoutTest"] {
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    -line1 : String
+    -line2 : String
+    -line3 : String
+    -line4 : String
+    -lineEscaped3 : String
+    -lineEscaped4 : String
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +testDiscardEmptyLoggerFields()
+    +testEscape()
+    +testException()
+    +testLayout()
+    +testLoggerFields()
+    +testMDCLoggerFields()
+    +testParameterizedMessage()
+    +testSubstituteStructuredData()
+  }
+  class java_org_apache_logging_log4j_core_layout_SerializedLayout["SerializedLayout"] {
+    -serializedHeader : byte[]
+    -SerializedLayout()
+    +createLayout() SerializedLayout
+    +getContentFormat() Map<String, String>
+    +getContentType() String
+    +getHeader() byte[]
+    +toByteArray(event: LogEvent) byte[]
+    +toSerializable(event: LogEvent) LogEvent
+  }
+  class java_org_apache_logging_log4j_core_layout_SerializedLayout_PrivateObjectOutputStream["SerializedLayout.PrivateObjectOutputStream"] {
+    +PrivateObjectOutputStream(os: OutputStream)
+    #writeStreamHeader()
+  }
+  class java_org_apache_logging_log4j_core_layout_SerializedLayoutTest["SerializedLayoutTest"] {
+    -DAT_PATH : String
+    -body : String
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    -expected : String[]
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +testDeserialization()
+    +testLayout()
+    +testSerialization()
+  }
+  class java_org_apache_logging_log4j_core_layout_SyslogLayout["SyslogLayout"] {
+    +NEWLINE_PATTERN : Pattern
+    -dateFormat : SimpleDateFormat
+    -escapeNewLine : String
+    -facility : Facility
+    -includeNewLine : boolean
+    -localHostname : String
+    #SyslogLayout(facility: Facility, includeNL: boolean, escapeNL: String, charset: Charset)
+    -addDate(timestamp: long, buf: StringBuilder)
+    +createLayout(facility: Facility, includeNewLine: boolean, escapeNL: String, charset: Charset) SyslogLayout
+    +getContentFormat() Map<String, String>
+    +toSerializable(event: LogEvent) String
+  }
+  class java_org_apache_logging_log4j_core_layout_SyslogLayoutTest["SyslogLayoutTest"] {
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    -line1 : String
+    -line2 : String
+    -line3 : String
+    -line4 : String
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +testLayout()
+  }
+  class java_org_apache_logging_log4j_core_layout_XmlLayout["XmlLayout"] {
+    -ROOT_TAG : String
+    #XmlLayout(locationInfo: boolean, properties: boolean, complete: boolean, compact: boolean, charset: Charset)
+    +createDefaultLayout() XmlLayout
+    +createLayout(locationInfo: boolean, properties: boolean, complete: boolean, compact: boolean, charset: Charset) XmlLayout
+    +getContentFormat() Map<String, String>
+    +getContentType() String
+    +getFooter() byte[]
+    +getHeader() byte[]
+  }
+  class java_org_apache_logging_log4j_core_layout_XmlLayoutTest["XmlLayoutTest"] {
+    -body : String
+    ~cf : ConfigurationFactory
+    ~ctx : LoggerContext
+    -markerTag : String
+    ~rootLogger : Logger
+    -checkAttribute(name: String, value: String, compact: boolean, str: String)
+    -checkAttributeName(name: String, compact: boolean, str: String)
+    -checkContains(expected: String, list: List<String>)
+    -checkElement(key: String, value: String, compact: boolean, str: String)
+    -checkElementName(name: String, compact: boolean, str: String, withAttributes: boolean, withChildren: boolean)
+    +cleanupClass()
+    +setupClass()
+    -testAllFeatures(includeSource: boolean, compact: boolean, includeContext: boolean)
+    +testContentType()
+    +testDefaultCharset()
+    +testLayout()
+    +testLayoutLoggerName()
+    +testLocationOffCompactOffMdcOff()
+    +testLocationOnCompactOnMdcOn()
+  }
+  java_org_apache_logging_log4j_core_layout_AbstractJacksonLayout --|> java_org_apache_logging_log4j_core_layout_AbstractStringLayout
+  java_org_apache_logging_log4j_core_layout_AbstractStringLayout --|> java_org_apache_logging_log4j_core_layout_AbstractLayout
+  java_org_apache_logging_log4j_core_layout_HtmlLayout --|> java_org_apache_logging_log4j_core_layout_AbstractStringLayout
+  java_org_apache_logging_log4j_core_layout_HtmlLayout_Builder --> java_org_apache_logging_log4j_core_layout_HtmlLayout_FontSize : fontSize
+  java_org_apache_logging_log4j_core_layout_JacksonFactory_JSON --|> java_org_apache_logging_log4j_core_layout_JacksonFactory
+  java_org_apache_logging_log4j_core_layout_JacksonFactory_XML --|> java_org_apache_logging_log4j_core_layout_JacksonFactory
+  java_org_apache_logging_log4j_core_layout_JsonLayout --|> java_org_apache_logging_log4j_core_layout_AbstractJacksonLayout
+  java_org_apache_logging_log4j_core_layout_PatternLayout --|> java_org_apache_logging_log4j_core_layout_AbstractStringLayout
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout --> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_FieldFormatter : fieldFormatters
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout --> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker : checker
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout --> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker : noopChecker
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout --|> java_org_apache_logging_log4j_core_layout_AbstractStringLayout
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ExcludeChecker ..|> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout_IncludeChecker ..|> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker
+  java_org_apache_logging_log4j_core_layout_Rfc5424Layout_NoopChecker ..|> java_org_apache_logging_log4j_core_layout_Rfc5424Layout_ListChecker
+  java_org_apache_logging_log4j_core_layout_SerializedLayout --|> java_org_apache_logging_log4j_core_layout_AbstractLayout
+  java_org_apache_logging_log4j_core_layout_SyslogLayout --|> java_org_apache_logging_log4j_core_layout_AbstractStringLayout
+  java_org_apache_logging_log4j_core_layout_XmlLayout --|> java_org_apache_logging_log4j_core_layout_AbstractJacksonLayout

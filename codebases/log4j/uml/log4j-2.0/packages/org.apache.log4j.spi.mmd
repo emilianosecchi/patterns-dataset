@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_apache_log4j_spi_ErrorHandler["ErrorHandler"] {
+    <<interface>>
+    ~error(message: String)
+    ~error(message: String, e: Exception, errorCode: int)
+    ~error(message: String, e: Exception, errorCode: int, event: LoggingEvent)
+    ~setAppender(appender: Appender)
+    ~setBackupAppender(appender: Appender)
+    ~setLogger(logger: Logger)
+  }
+  class java_org_apache_log4j_spi_Filter["Filter"] {
+    <<abstract>>
+    +ACCEPT : int
+    +DENY : int
+    +NEUTRAL : int
+    +next : Filter
+    +activateOptions()
+    +decide(event: LoggingEvent) int
+    +getNext() Filter
+    +setNext(next: Filter)
+  }
+  class java_org_apache_log4j_spi_HierarchyEventListener["HierarchyEventListener"] {
+    <<interface>>
+    ~addAppenderEvent(cat: Category, appender: Appender)
+    ~removeAppenderEvent(cat: Category, appender: Appender)
+  }
+  class java_org_apache_log4j_spi_LoggerFactory["LoggerFactory"] {
+    <<interface>>
+    ~makeNewLoggerInstance(context: org.apache.logging.log4j.core.LoggerContext, name: String) Logger
+  }
+  class java_org_apache_log4j_spi_LoggerRepository["LoggerRepository"] {
+    <<interface>>
+    ~addHierarchyEventListener(listener: HierarchyEventListener)
+    ~emitNoAppenderWarning(cat: Category)
+    ~exists(name: String) Logger
+    ~fireAddAppenderEvent(logger: Category, appender: Appender)
+    ~getCurrentCategories() Enumeration
+    ~getCurrentLoggers() Enumeration
+    ~getLogger(name: String) Logger
+    ~getLogger(name: String, factory: LoggerFactory) Logger
+    ~getRootLogger() Logger
+    ~getThreshold() Level
+    ~isDisabled(level: int) boolean
+    ~resetConfiguration()
+    ~setThreshold(level: Level)
+    ~setThreshold(val: String)
+    ~shutdown()
+  }
+  class java_org_apache_log4j_spi_LoggingEvent["LoggingEvent"]
+  class java_org_apache_log4j_spi_RepositorySelector["RepositorySelector"] {
+    <<interface>>
+    ~getLoggerRepository() LoggerRepository
+  }
+  java_org_apache_log4j_spi_Filter --> java_org_apache_log4j_spi_Filter : next

@@ -1,0 +1,173 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_AbstractJdbcAppenderTest["AbstractJdbcAppenderTest"] {
+    <<abstract>>
+    -connection : Connection
+    -databaseType : String
+    +AbstractJdbcAppenderTest(databaseType: String)
+    #newConnection() Connection
+    #setUp(tableName: String, configFileName: String)
+    +tearDown()
+    +testDataSourceConfig()
+    +testFactoryMethodConfig()
+    +testPerformanceOfAppenderWith1000Events()
+    #toCreateTableSqlString(tableName: String) String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_ColumnConfig["ColumnConfig"] {
+    -LOGGER : Logger
+    -clob : boolean
+    -columnName : String
+    -eventTimestamp : boolean
+    -layout : PatternLayout
+    -literalValue : String
+    -unicode : boolean
+    -ColumnConfig(columnName: String, layout: PatternLayout, literalValue: String, eventDate: boolean, unicode: boolean, clob: boolean)
+    +createColumnConfig(config: Configuration, name: String, pattern: String, literalValue: String, eventTimestamp: String, unicode: String, clob: String) ColumnConfig
+    +getColumnName() String
+    +getLayout() PatternLayout
+    +getLiteralValue() String
+    +isClob() boolean
+    +isEventTimestamp() boolean
+    +isUnicode() boolean
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_ColumnConfigTest["ColumnConfigTest"] {
+    +setUp()
+    +tearDown()
+    +testDateColumn01()
+    +testDateColumn02()
+    +testLiteralAndDateNoConfig()
+    +testLiteralColumn01()
+    +testLiteralColumn02()
+    +testNoSettingNoConfig01()
+    +testNoSettingNoConfig02()
+    +testNoSettingNoConfig03()
+    +testNullNameNoConfig()
+    +testPatternAndDateNoConfig()
+    +testPatternAndLiteralNoConfig()
+    +testPatternColumn01()
+    +testPatternColumn02()
+    +testPatternColumn03()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_ConnectionSource["ConnectionSource"] {
+    <<interface>>
+    ~getConnection() Connection
+    ~toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_DataSourceConnectionSource["DataSourceConnectionSource"] {
+    -LOGGER : Logger
+    -dataSource : DataSource
+    -description : String
+    -DataSourceConnectionSource(dataSourceName: String, dataSource: DataSource)
+    +createConnectionSource(jndiName: String) DataSourceConnectionSource
+    +getConnection() Connection
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_DataSourceConnectionSourceTest["DataSourceConnectionSourceTest"] {
+    -CONFIG : String
+    -context : InitialContext
+    -jndiURL : String
+    +DataSourceConnectionSourceTest(jndiURL: String)
+    +beforeClass()
+    +data() Collection<Object[]>
+    +setUp()
+    +tearDown()
+    +testDataSource()
+    +testEmptyJndiName()
+    +testNoDataSource()
+    +testNullJndiName()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSource["FactoryMethodConnectionSource"] {
+    -LOGGER : Logger
+    -dataSource : DataSource
+    -description : String
+    -FactoryMethodConnectionSource(dataSource: DataSource, className: String, methodName: String, returnType: String)
+    +createConnectionSource(className: String, methodName: String) FactoryMethodConnectionSource
+    +getConnection() Connection
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSourceTest["FactoryMethodConnectionSourceTest"] {
+    -CONFIG : String
+    -holder : ThreadLocal<Object>
+    +beforeClass()
+    +setUp()
+    +tearDown()
+    +tearDownClass()
+    +testBadClassName()
+    +testBadMethodName()
+    +testBadReturnType()
+    +testConnectionReturnType()
+    +testDataSourceReturnType()
+    +testNoClassName()
+    +testNoMethodName()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSourceTest_BadReturnTypeFactory["FactoryMethodConnectionSourceTest.BadReturnTypeFactory"] {
+    +factoryMethod01() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSourceTest_ConnectionFactory["FactoryMethodConnectionSourceTest.ConnectionFactory"] {
+    +anotherMethod03() Connection
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSourceTest_DataSourceFactory["FactoryMethodConnectionSourceTest.DataSourceFactory"] {
+    +factoryMethod02() DataSource
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcAppender["JdbcAppender"] {
+    -description : String
+    -JdbcAppender(name: String, filter: Filter, ignoreExceptions: boolean, manager: JdbcDatabaseManager)
+    +createAppender(name: String, ignore: String, filter: Filter, connectionSource: ConnectionSource, bufferSize: String, tableName: String, columnConfigs: ColumnConfig[]) JdbcAppender
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager["JdbcDatabaseManager"] {
+    -FACTORY : JDBCDatabaseManagerFactory
+    -columns : List<Column>
+    -connection : Connection
+    -connectionSource : ConnectionSource
+    -sqlStatement : String
+    -statement : PreparedStatement
+    -JdbcDatabaseManager(name: String, bufferSize: int, connectionSource: ConnectionSource, sqlStatement: String, columns: List<Column>)
+    #commitAndClose()
+    #connectAndStart()
+    +getJDBCDatabaseManager(name: String, bufferSize: int, connectionSource: ConnectionSource, tableName: String, columnConfigs: ColumnConfig[]) JdbcDatabaseManager
+    #shutdownInternal()
+    #startupInternal()
+    #writeInternal(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_Column["JdbcDatabaseManager.Column"] {
+    -isClob : boolean
+    -isEventTimestamp : boolean
+    -isUnicode : boolean
+    -layout : PatternLayout
+    -Column(layout: PatternLayout, isEventDate: boolean, isUnicode: boolean, isClob: boolean)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_FactoryData["JdbcDatabaseManager.FactoryData"] {
+    -columnConfigs : ColumnConfig[]
+    -connectionSource : ConnectionSource
+    -tableName : String
+    #FactoryData(bufferSize: int, connectionSource: ConnectionSource, tableName: String, columnConfigs: ColumnConfig[])
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_JDBCDatabaseManagerFactory["JdbcDatabaseManager.JDBCDatabaseManagerFactory"] {
+    +createManager(name: String, data: FactoryData) JdbcDatabaseManager
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcH2AppenderTest["JdbcH2AppenderTest"] {
+    -PASSWORD : String
+    -USER_ID : String
+    +JdbcH2AppenderTest()
+    +getConfigConnection() Connection
+    #newConnection() Connection
+    #toCreateTableSqlString(tableName: String) String
+  }
+  class java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcHyperSqlAppenderTest["JdbcHyperSqlAppenderTest"] {
+    -PASSWORD : String
+    -USER_ID : String
+    +JdbcHyperSqlAppenderTest()
+    +getConfigConnection() Connection
+    #newConnection() Connection
+    #toCreateTableSqlString(tableName: String) String
+  }
+  java_org_apache_logging_log4j_core_appender_db_jdbc_DataSourceConnectionSource ..|> java_org_apache_logging_log4j_core_appender_db_jdbc_ConnectionSource
+  java_org_apache_logging_log4j_core_appender_db_jdbc_FactoryMethodConnectionSource ..|> java_org_apache_logging_log4j_core_appender_db_jdbc_ConnectionSource
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager --> java_org_apache_logging_log4j_core_appender_db_jdbc_ConnectionSource : connectionSource
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager --> java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_Column : columns
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager --* java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_JDBCDatabaseManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_FactoryData --> java_org_apache_logging_log4j_core_appender_db_jdbc_ColumnConfig : columnConfigs
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcDatabaseManager_FactoryData --> java_org_apache_logging_log4j_core_appender_db_jdbc_ConnectionSource : connectionSource
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcH2AppenderTest --|> java_org_apache_logging_log4j_core_appender_db_jdbc_AbstractJdbcAppenderTest
+  java_org_apache_logging_log4j_core_appender_db_jdbc_JdbcHyperSqlAppenderTest --|> java_org_apache_logging_log4j_core_appender_db_jdbc_AbstractJdbcAppenderTest

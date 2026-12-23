@@ -1,0 +1,138 @@
+classDiagram
+  class java_org_apache_logging_log4j_web_Log4jServletContainerInitializer["Log4jServletContainerInitializer"] {
+    +onStartup(classes: Set<Class<?>>, servletContext: ServletContext)
+  }
+  class java_org_apache_logging_log4j_web_Log4jServletContainerInitializerTest["Log4jServletContainerInitializerTest"] {
+    -containerInitializer : Log4jServletContainerInitializer
+    -initializer : Log4jWebLifeCycle
+    -servletContext : ServletContext
+    +setUp()
+    +tearDown()
+    +testOnStartupCanceledDueToPreExistingFilter()
+    +testOnStartupFailedDueToInitializerFailure()
+    +testOnStartupWithServletVersion2_x()
+    +testOnStartupWithServletVersion3_xEffectiveVersion2_x()
+    +testOnStartupWithServletVersion3_xEffectiveVersion3_x()
+    +testOnStartupWithServletVersion3_xEffectiveVersion3_xDisabledTRUE()
+    +testOnStartupWithServletVersion3_xEffectiveVersion3_xDisabledTrue()
+  }
+  class java_org_apache_logging_log4j_web_Log4jServletContextListener["Log4jServletContextListener"] {
+    -initializer : Log4jWebLifeCycle
+    -servletContext : ServletContext
+    +contextDestroyed(event: ServletContextEvent)
+    +contextInitialized(event: ServletContextEvent)
+  }
+  class java_org_apache_logging_log4j_web_Log4jServletContextListenerTest["Log4jServletContextListenerTest"] {
+    -event : ServletContextEvent
+    -initializer : Log4jWebLifeCycle
+    -listener : Log4jServletContextListener
+    -servletContext : ServletContext
+    +setUp()
+    +tearDown()
+    +testDestroy()
+    +testInitAndDestroy()
+    +testInitFailure()
+  }
+  class java_org_apache_logging_log4j_web_Log4jServletFilter["Log4jServletFilter"] {
+    ~ALREADY_FILTERED_ATTRIBUTE : String
+    -initializer : Log4jWebLifeCycle
+    -servletContext : ServletContext
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_apache_logging_log4j_web_Log4jServletFilterTest["Log4jServletFilterTest"] {
+    -filter : Log4jServletFilter
+    -filterConfig : FilterConfig
+    -initializer : Log4jWebLifeCycle
+    -servletContext : ServletContext
+    +setUp()
+    +tearDown()
+    +testDestroy()
+    +testDoFilterFirstTime()
+    +testDoFilterSecondTime()
+    +testInitAndDestroy()
+  }
+  class java_org_apache_logging_log4j_web_Log4jWebInitializerImpl["Log4jWebInitializerImpl"] {
+    -MUTEX : Object
+    -loggerContext : LoggerContext
+    -map : Map<String, String>
+    -name : String
+    -namedContextSelector : NamedContextSelector
+    -servletContext : ServletContext
+    -substitutor : StrSubstitutor
+    -Log4jWebInitializerImpl(servletContext: ServletContext)
+    +clearLoggerContext()
+    -getClassLoader() ClassLoader
+    -getConfigURI(location: String) URI
+    ~getLog4jWebInitializer(servletContext: ServletContext) Log4jWebLifeCycle
+    -initializeJndi(location: String)
+    -initializeNonJndi(location: String)
+    +setLoggerContext()
+    +start()
+    +stop()
+    +wrapExecution(runnable: Runnable)
+  }
+  class java_org_apache_logging_log4j_web_Log4jWebInitializerImplTest["Log4jWebInitializerImplTest"] {
+    -initializer : Log4jWebInitializerImpl
+    -servletContext : ServletContext
+    +setUp()
+    +tearDown()
+    +testClearLoggerContextBeforeInitialize()
+    +testDeinitializeBeforeInitialize()
+    +testDeinitializeIsIdempotent()
+    +testInitializeFailsAfterDeinitialize()
+    +testInitializeIsIdempotent()
+    +testInitializeUsingJndiSelector()
+    +testInitializeUsingJndiSelectorFails()
+    +testInitializeWithClassLoaderNoParametersThenSetLoggerContextThenDeinitialize()
+    +testInitializeWithNoParametersThenSetLoggerContextThenDeinitialize()
+    +testSetLoggerContextBeforeInitialize()
+    +testWrapExecutionWithNoParameters()
+  }
+  class java_org_apache_logging_log4j_web_Log4jWebLifeCycle["Log4jWebLifeCycle"] {
+    <<interface>>
+    ~start()
+    ~stop()
+  }
+  class java_org_apache_logging_log4j_web_Log4jWebSupport["Log4jWebSupport"] {
+    <<interface>>
+    ~CONTEXT_ATTRIBUTE : String
+    ~IS_LOG4J_AUTO_INITIALIZATION_DISABLED : String
+    ~IS_LOG4J_CONTEXT_SELECTOR_NAMED : String
+    ~LOG4J_CONFIG_LOCATION : String
+    ~LOG4J_CONTEXT_NAME : String
+    ~SUPPORT_ATTRIBUTE : String
+    ~clearLoggerContext()
+    ~setLoggerContext()
+    ~wrapExecution(runnable: Runnable)
+  }
+  class java_org_apache_logging_log4j_web_ServletAppenderTest["ServletAppenderTest"] {
+    -CONFIG : String
+    +testAppender()
+  }
+  class java_org_apache_logging_log4j_web_ShutdownPropertyTest["ShutdownPropertyTest"] {
+    +testWebProperty()
+  }
+  class java_org_apache_logging_log4j_web_WebLookup["WebLookup"] {
+    -ATTR_PREFIX : String
+    -INIT_PARAM_PREFIX : String
+    #getServletContext() ServletContext
+    +lookup(event: LogEvent, key: String) String
+    +lookup(key: String) String
+  }
+  class java_org_apache_logging_log4j_web_WebLookupTest["WebLookupTest"] {
+    +testLookup()
+    +testLookup2()
+  }
+  java_org_apache_logging_log4j_web_Log4jServletContainerInitializerTest --> java_org_apache_logging_log4j_web_Log4jServletContainerInitializer : containerInitializer
+  java_org_apache_logging_log4j_web_Log4jServletContainerInitializerTest --> java_org_apache_logging_log4j_web_Log4jWebLifeCycle : initializer
+  java_org_apache_logging_log4j_web_Log4jServletContextListener --> java_org_apache_logging_log4j_web_Log4jWebLifeCycle : initializer
+  java_org_apache_logging_log4j_web_Log4jServletContextListenerTest --> java_org_apache_logging_log4j_web_Log4jServletContextListener : listener
+  java_org_apache_logging_log4j_web_Log4jServletContextListenerTest --> java_org_apache_logging_log4j_web_Log4jWebLifeCycle : initializer
+  java_org_apache_logging_log4j_web_Log4jServletFilter --> java_org_apache_logging_log4j_web_Log4jWebLifeCycle : initializer
+  java_org_apache_logging_log4j_web_Log4jServletFilterTest --> java_org_apache_logging_log4j_web_Log4jServletFilter : filter
+  java_org_apache_logging_log4j_web_Log4jServletFilterTest --> java_org_apache_logging_log4j_web_Log4jWebLifeCycle : initializer
+  java_org_apache_logging_log4j_web_Log4jWebInitializerImpl ..|> java_org_apache_logging_log4j_web_Log4jWebLifeCycle
+  java_org_apache_logging_log4j_web_Log4jWebInitializerImplTest --> java_org_apache_logging_log4j_web_Log4jWebInitializerImpl : initializer
+  java_org_apache_logging_log4j_web_Log4jWebLifeCycle --|> java_org_apache_logging_log4j_web_Log4jWebSupport

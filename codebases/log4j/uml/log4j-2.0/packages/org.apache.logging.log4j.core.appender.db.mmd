@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppender["AbstractDatabaseAppender"] {
+    <<abstract>>
+    -lock : ReadWriteLock
+    -manager : T
+    -readLock : Lock
+    -writeLock : Lock
+    #AbstractDatabaseAppender(name: String, filter: Filter, ignoreExceptions: boolean, manager: T)
+    +append(event: LogEvent)
+    +getLayout() Layout<LogEvent>
+    +getManager() T
+    #replaceManager(manager: T)
+    +start()
+    +stop()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest["AbstractDatabaseAppenderTest"] {
+    -appender : LocalAbstractDatabaseAppender
+    -manager : LocalAbstractDatabaseManager
+    +setUp(name: String)
+    +tearDown()
+    +testAppend()
+    +testNameAndGetLayout01()
+    +testNameAndGetLayout02()
+    +testReplaceManager()
+    +testStartAndStop()
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseAppender["AbstractDatabaseAppenderTest.LocalAbstractDatabaseAppender"] {
+    <<abstract>>
+    +LocalAbstractDatabaseAppender(name: String, filter: Filter, exceptionSuppressed: boolean, manager: LocalAbstractDatabaseManager)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseManager["AbstractDatabaseAppenderTest.LocalAbstractDatabaseManager"] {
+    <<abstract>>
+    +LocalAbstractDatabaseManager(name: String, bufferSize: int)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManager["AbstractDatabaseManager"] {
+    <<abstract>>
+    -buffer : ArrayList<LogEvent>
+    -bufferSize : int
+    -running : boolean
+    #AbstractDatabaseManager(name: String, bufferSize: int)
+    #commitAndClose()
+    #connectAndStart()
+    +flush()
+    #getManager(name: String, data: T, factory: ManagerFactory<M, T>) M
+    +isRunning() boolean
+    +releaseSub()
+    +shutdown()
+    #shutdownInternal()
+    +startup()
+    #startupInternal()
+    +toString() String
+    +write(event: LogEvent)
+    #writeInternal(event: LogEvent)
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManager_AbstractFactoryData["AbstractDatabaseManager.AbstractFactoryData"] {
+    <<abstract>>
+    -bufferSize : int
+    #AbstractFactoryData(bufferSize: int)
+    +getBufferSize() int
+  }
+  class java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManagerTest["AbstractDatabaseManagerTest"] {
+    -manager : AbstractDatabaseManager
+    +setUp(name: String, buffer: int)
+    +tearDown()
+    +testBuffering01()
+    +testBuffering02()
+    +testBuffering03()
+    +testBuffering04()
+    +testStartupShutdown01()
+    +testStartupShutdown02()
+    +testToString01()
+    +testToString02()
+  }
+  java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest --> java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseAppender : appender
+  java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest --> java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseManager : manager
+  java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseAppender --|> java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppender
+  java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseAppenderTest_LocalAbstractDatabaseManager --|> java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManager
+  java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManagerTest --> java_org_apache_logging_log4j_core_appender_db_AbstractDatabaseManager : manager

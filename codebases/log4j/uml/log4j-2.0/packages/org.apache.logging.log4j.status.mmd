@@ -1,0 +1,77 @@
+classDiagram
+  class java_org_apache_logging_log4j_status_StatusConsoleListener["StatusConsoleListener"] {
+    -filters : String[]
+    -level : Level
+    -stream : PrintStream
+    +StatusConsoleListener(level: Level)
+    +StatusConsoleListener(level: Level, stream: PrintStream)
+    +close()
+    -filtered(data: StatusData) boolean
+    +getStatusLevel() Level
+    +log(data: StatusData)
+    +setFilters()
+    +setLevel(level: Level)
+  }
+  class java_org_apache_logging_log4j_status_StatusData["StatusData"] {
+    -caller : StackTraceElement
+    -level : Level
+    -msg : Message
+    -serialVersionUID : long
+    -throwable : Throwable
+    -timestamp : long
+    +StatusData(caller: StackTraceElement, level: Level, msg: Message, t: Throwable)
+    +getFormattedStatus() String
+    +getLevel() Level
+    +getMessage() Message
+    +getStackTraceElement() StackTraceElement
+    +getThrowable() Throwable
+    +getTimestamp() long
+  }
+  class java_org_apache_logging_log4j_status_StatusListener["StatusListener"] {
+    <<interface>>
+    ~getStatusLevel() Level
+    ~log(data: StatusData)
+  }
+  class java_org_apache_logging_log4j_status_StatusLogger["StatusLogger"] {
+    -DEFAULT_STATUS_LEVEL : String
+    -MAX_ENTRIES : int
+    +MAX_STATUS_ENTRIES : String
+    -NOT_AVAIL : String
+    -PROPS : PropertiesUtil
+    -STATUS_LOGGER : StatusLogger
+    -listeners : Collection<StatusListener>
+    -listenersLevel : int
+    -listenersLock : ReadWriteLock
+    -logger : SimpleLogger
+    -messages : Queue<StatusData>
+    -msgLock : Lock
+    -serialVersionUID : long
+    -StatusLogger()
+    +clear()
+    -closeSilently(resource: Closeable)
+    +getLevel() Level
+    +getListeners() Iterable<StatusListener>
+    +getLogger() StatusLogger
+    -getStackTraceElement(fqcn: String, stackTrace: StackTraceElement[]) StackTraceElement
+    +getStatusData() List<StatusData>
+    +isEnabled(level: Level, marker: Marker) boolean
+    +isEnabled(level: Level, marker: Marker, message: Message, t: Throwable) boolean
+    +isEnabled(level: Level, marker: Marker, message: Object, t: Throwable) boolean
+    +isEnabled(level: Level, marker: Marker, message: String) boolean
+    +isEnabled(level: Level, marker: Marker, message: String, t: Throwable) boolean
+    +logMessage(fqcn: String, level: Level, marker: Marker, msg: Message, t: Throwable)
+    +registerListener(listener: StatusListener)
+    +removeListener(listener: StatusListener)
+    +reset()
+    +setLevel(level: Level)
+  }
+  class java_org_apache_logging_log4j_status_StatusLogger_BoundedQueue["StatusLogger.BoundedQueue"] {
+    -serialVersionUID : long
+    -size : int
+    +BoundedQueue(size: int)
+    +add(object: E) boolean
+  }
+  java_org_apache_logging_log4j_status_StatusConsoleListener ..|> java_org_apache_logging_log4j_status_StatusListener
+  java_org_apache_logging_log4j_status_StatusLogger --* java_org_apache_logging_log4j_status_StatusData : messages
+  java_org_apache_logging_log4j_status_StatusLogger --* java_org_apache_logging_log4j_status_StatusListener : listeners
+  java_org_apache_logging_log4j_status_StatusLogger --* java_org_apache_logging_log4j_status_StatusLogger : STATUS_LOGGER

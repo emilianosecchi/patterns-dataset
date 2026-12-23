@@ -1,0 +1,185 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_net_jms_AbstractJmsManager["AbstractJmsManager"] {
+    <<abstract>>
+    +AbstractJmsManager(name: String)
+    #createContext(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String) Context
+    #getEnvironment(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String) Properties
+    #lookup(ctx: Context, name: String) Object
+    +send(object: Serializable)
+    +send(object: Serializable, session: Session, producer: MessageProducer)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver["AbstractJmsReceiver"] {
+    <<abstract>>
+    #logger : Logger
+    #lookup(ctx: Context, name: String) Object
+    +onMessage(message: javax.jms.Message)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueAppenderTest["JmsQueueAppenderTest"] {
+    -CONFIG : String
+    -FACTORY_NAME : String
+    -QUEUE_NAME : String
+    -context : Context
+    ~ctx : LoggerContext
+    -receiver : AbstractJmsReceiver
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +testConfiguration()
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueFailoverTest["JmsQueueFailoverTest"] {
+    -CONFIG : String
+    -FACTORY_NAME : String
+    -QUEUE_NAME : String
+    -config : Configuration
+    -context : Context
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    -receiver : AbstractJmsReceiver
+    +before()
+    +cleanupClass()
+    +setupClass()
+    -setupQueue()
+    +testFailover()
+    +testReconnect()
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueManager["JmsQueueManager"] {
+    -FACTORY : JMSQueueManagerFactory
+    -context : Context
+    -factoryBindingName : String
+    -info : QueueInfo
+    -password : String
+    -queueBindingName : String
+    -userName : String
+    #JmsQueueManager(name: String, context: Context, factoryBindingName: String, queueBindingName: String, userName: String, password: String, info: QueueInfo)
+    -cleanup(quiet: boolean)
+    -connect(context: Context, factoryBindingName: String, queueBindingName: String, userName: String, password: String, suppress: boolean) QueueInfo
+    +getJmsQueueManager(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String, factoryBindingName: String, queueBindingName: String, userName: String, password: String) JmsQueueManager
+    +releaseSub()
+    +send(object: Serializable)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueManager_FactoryData["JmsQueueManager.FactoryData"] {
+    -factoryBindingName : String
+    -factoryName : String
+    -password : String
+    -providerURL : String
+    -queueBindingName : String
+    -securityCredentials : String
+    -securityPrincipalName : String
+    -urlPkgPrefixes : String
+    -userName : String
+    +FactoryData(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String, factoryBindingName: String, queueBindingName: String, userName: String, password: String)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueManager_JMSQueueManagerFactory["JmsQueueManager.JMSQueueManagerFactory"] {
+    +createManager(name: String, data: FactoryData) JmsQueueManager
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueManager_QueueInfo["JmsQueueManager.QueueInfo"] {
+    -conn : QueueConnection
+    -sender : QueueSender
+    -session : QueueSession
+    +QueueInfo(conn: QueueConnection, session: QueueSession, sender: QueueSender)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueReceiver["JmsQueueReceiver"] {
+    +JmsQueueReceiver(qcfBindingName: String, queueBindingName: String, username: String, password: String)
+    +main(args: String[])
+    -usage(msg: String)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueTest["JmsQueueTest"] {
+    -FACTORY_NAME : String
+    -QUEUE_NAME : String
+    -context : Context
+    ~ctx : LoggerContext
+    -receiver : AbstractJmsReceiver
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +teardown()
+    +testServer()
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsQueueTest_MessageFilter["JmsQueueTest.MessageFilter"] {
+    +MessageFilter(onMatch: Result, onMismatch: Result)
+    +filter(event: LogEvent) Result
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicFailoverTest["JmsTopicFailoverTest"] {
+    -CONFIG : String
+    -FACTORY_NAME : String
+    -TOPIC_NAME : String
+    -config : Configuration
+    -context : Context
+    -ctx : LoggerContext
+    -listAppender : ListAppender
+    +before()
+    +cleanupClass()
+    +setupClass()
+    -setupQueue()
+    +testFailover()
+    +testReconnect()
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicManager["JmsTopicManager"] {
+    -FACTORY : JMSTopicManagerFactory
+    -context : Context
+    -factoryBindingName : String
+    -info : TopicInfo
+    -password : String
+    -topicBindingName : String
+    -userName : String
+    #JmsTopicManager(name: String, context: Context, factoryBindingName: String, topicBindingName: String, userName: String, password: String, info: TopicInfo)
+    -cleanup(quiet: boolean)
+    -connect(context: Context, factoryBindingName: String, queueBindingName: String, userName: String, password: String, suppress: boolean) TopicInfo
+    +getJmsTopicManager(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String, factoryBindingName: String, topicBindingName: String, userName: String, password: String) JmsTopicManager
+    +releaseSub()
+    +send(object: Serializable)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicManager_FactoryData["JmsTopicManager.FactoryData"] {
+    -factoryBindingName : String
+    -factoryName : String
+    -password : String
+    -providerURL : String
+    -securityCredentials : String
+    -securityPrincipalName : String
+    -topicBindingName : String
+    -urlPkgPrefixes : String
+    -userName : String
+    +FactoryData(factoryName: String, providerURL: String, urlPkgPrefixes: String, securityPrincipalName: String, securityCredentials: String, factoryBindingName: String, topicBindingName: String, userName: String, password: String)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicManager_JMSTopicManagerFactory["JmsTopicManager.JMSTopicManagerFactory"] {
+    +createManager(name: String, data: FactoryData) JmsTopicManager
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicManager_TopicInfo["JmsTopicManager.TopicInfo"] {
+    -conn : TopicConnection
+    -publisher : TopicPublisher
+    -session : TopicSession
+    +TopicInfo(conn: TopicConnection, session: TopicSession, publisher: TopicPublisher)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicReceiver["JmsTopicReceiver"] {
+    +JmsTopicReceiver(tcfBindingName: String, topicBindingName: String, username: String, password: String)
+    +main(args: String[])
+    -usage(msg: String)
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicTest["JmsTopicTest"] {
+    -FACTORY_NAME : String
+    -TOPIC_NAME : String
+    -context : Context
+    ~ctx : LoggerContext
+    -receiver : AbstractJmsReceiver
+    ~root : Logger
+    +cleanupClass()
+    +setupClass()
+    +teardown()
+    +testServer()
+  }
+  class java_org_apache_logging_log4j_core_net_jms_JmsTopicTest_MessageFilter["JmsTopicTest.MessageFilter"] {
+    +MessageFilter(onMatch: Result, onMismatch: Result)
+    +filter(event: LogEvent) Result
+  }
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueAppenderTest --> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver : receiver
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueFailoverTest --> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver : receiver
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueManager --> java_org_apache_logging_log4j_core_net_jms_JmsQueueManager_QueueInfo : info
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueManager --* java_org_apache_logging_log4j_core_net_jms_JmsQueueManager_JMSQueueManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueManager --|> java_org_apache_logging_log4j_core_net_jms_AbstractJmsManager
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueReceiver --|> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver
+  java_org_apache_logging_log4j_core_net_jms_JmsQueueTest --> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver : receiver
+  java_org_apache_logging_log4j_core_net_jms_JmsTopicManager --> java_org_apache_logging_log4j_core_net_jms_JmsTopicManager_TopicInfo : info
+  java_org_apache_logging_log4j_core_net_jms_JmsTopicManager --* java_org_apache_logging_log4j_core_net_jms_JmsTopicManager_JMSTopicManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_jms_JmsTopicManager --|> java_org_apache_logging_log4j_core_net_jms_AbstractJmsManager
+  java_org_apache_logging_log4j_core_net_jms_JmsTopicReceiver --|> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver
+  java_org_apache_logging_log4j_core_net_jms_JmsTopicTest --> java_org_apache_logging_log4j_core_net_jms_AbstractJmsReceiver : receiver

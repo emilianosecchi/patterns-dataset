@@ -1,0 +1,166 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_net_ssl_AbstractKeyStoreConfiguration["AbstractKeyStoreConfiguration"] {
+    -keyStore : KeyStore
+    -keyStoreType : String
+    +AbstractKeyStoreConfiguration(location: String, password: String, keyStoreType: String)
+    +getKeyStore() KeyStore
+    #load() KeyStore
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfiguration["KeyStoreConfiguration"] {
+    -keyManagerFactoryAlgorithm : String
+    +KeyStoreConfiguration(location: String, password: String, keyStoreType: String, keyManagerFactoryAlgorithm: String)
+    +createKeyStoreConfiguration(location: String, password: String, keyStoreType: String, keyManagerFactoryAlgorithm: String) KeyStoreConfiguration
+    +initKeyManagerFactory() KeyManagerFactory
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfigurationException["KeyStoreConfigurationException"] {
+    -serialVersionUID : long
+    +KeyStoreConfigurationException(e: Exception)
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfigurationTest["KeyStoreConfigurationTest"] {
+    +loadEmptyConfiguration()
+    +loadNotEmptyConfiguration()
+    +returnTheSameKeyStoreAfterMultipleLoads()
+    +wrongPassword()
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_LegacyBsdTlsSyslogInputStreamReader["LegacyBsdTlsSyslogInputStreamReader"] {
+    -buffer : ByteArrayOutputStream
+    +LegacyBsdTlsSyslogInputStreamReader(inputStream: InputStream)
+    +read() String
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_SslConfiguration["SslConfiguration"] {
+    -LOGGER : StatusLogger
+    -keyStoreConfig : KeyStoreConfiguration
+    -protocol : String
+    -sslContext : SSLContext
+    -trustStoreConfig : TrustStoreConfiguration
+    -SslConfiguration(protocol: String, keyStoreConfig: KeyStoreConfiguration, trustStoreConfig: TrustStoreConfiguration)
+    -createDefaultSslContext() SSLContext
+    +createSSLConfiguration(protocol: String, keyStoreConfig: KeyStoreConfiguration, trustStoreConfig: TrustStoreConfiguration) SslConfiguration
+    -createSslContext() SSLContext
+    -createSslContext(loadDefaultKeyManagerFactory: boolean, loadDefaultTrustManagerFactory: boolean) SSLContext
+    -createSslContextBasedOnConfiguration() SSLContext
+    -createSslContextWithDefaultKeyManagerFactory() SSLContext
+    -createSslContextWithDefaultTrustManagerFactory() SSLContext
+    -createSslContextWithKeyStoreFailure() SSLContext
+    -createSslContextWithTrustStoreFailure() SSLContext
+    +equals(config: SslConfiguration) boolean
+    +getSslServerSocketFactory() SSLServerSocketFactory
+    +getSslSocketFactory() SSLSocketFactory
+    -loadKeyManagerFactory() KeyManagerFactory
+    -loadTrustManagerFactory() TrustManagerFactory
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_SslConfigurationDefaults["SslConfigurationDefaults"] {
+    +KEYSTORE_TYPE : String
+    +PROTOCOL : String
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_SslConfigurationException["SslConfigurationException"] {
+    -serialVersionUID : long
+    +SslConfigurationException(e: Exception)
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_SslConfigurationTest["SslConfigurationTest"] {
+    -TLS_TEST_HOST : String
+    -TLS_TEST_PORT : int
+    +connectionFailsWithoutValidServerCertificate()
+    +emptyConfigurationDoesntCauseNullSSLSocketFactory()
+    +emptyConfigurationHasDefaultTrustStore()
+    +loadKeyStoreWithoutPassword()
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_StoreConfiguration["StoreConfiguration"] {
+    #LOGGER : StatusLogger
+    -location : String
+    -password : String
+    +StoreConfiguration(location: String, password: String)
+    +equals(obj: Object) boolean
+    +getLocation() String
+    +getPassword() String
+    +getPasswordAsCharArray() char[]
+    +hashCode() int
+    #load() T
+    +setLocation(location: String)
+    +setPassword(password: String)
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_StoreConfigurationException["StoreConfigurationException"] {
+    -serialVersionUID : long
+    +StoreConfigurationException(e: Exception)
+    +StoreConfigurationException(message: String)
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_StoreConfigurationTest["StoreConfigurationTest"] {
+    +equalsWithNotNullValues()
+    +equalsWithNullAndNotNullValues()
+    +equalsWithNullValues()
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TestConstants["TestConstants"] {
+    +KEYSTORE_FILE : String
+    +KEYSTORE_PATH : String
+    +KEYSTORE_PWD : String
+    +KEYSTORE_TYPE : String
+    +PATH : String
+    +TRUSTSTORE_FILE : String
+    +TRUSTSTORE_PATH : String
+    +TRUSTSTORE_PWD : String
+    +TRUSTSTORE_TYPE : String
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReader["TlsSyslogInputStreamReader"] {
+    -SPACE : char
+    -lengthBuffer : byte[]
+    -lengthBufferSize : int
+    -messageBuffer : ByteArrayOutputStream
+    -messagePartBuffer : byte[]
+    -messagePartBufferSize : int
+    -nextMessageLength : int
+    -position : int
+    +TlsSyslogInputStreamReader(inputStream: InputStream)
+    -buildMessage() String
+    -calculateNextMessageLength()
+    +read() String
+    -readBytesUntilNextSpace()
+    -readMessage()
+    -readMessageLength()
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReaderBase["TlsSyslogInputStreamReaderBase"] {
+    <<abstract>>
+    #inputStream : InputStream
+    #messageFormat : TlsSyslogMessageFormat
+    #TlsSyslogInputStreamReaderBase(inputStream: InputStream, messageFormat: TlsSyslogMessageFormat)
+    +read() String
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TlsSyslogMessageFormat["TlsSyslogMessageFormat"]
+  class java_org_apache_logging_log4j_core_net_ssl_TlsSyslogTestUtil["TlsSyslogTestUtil"] {
+    +ABC : String
+    +CHARSET : String
+    +LEGACY_BSD_SYSLOG_CHARSET : String
+    +NUMBERS : String
+    +SYSLOG_CHARSET : String
+    +WHITESPACES : String
+    -createRandomMessage(charset: String) String
+    +generateMessages(numberOfMessages: int) ArrayList<String>
+    -generateMessages(numberOfMessages: int, charSet: String) ArrayList<String>
+    +generateMessages(numberOfMessages: int, format: TlsSyslogMessageFormat) ArrayList<String>
+    +getRandomInt(max: int) int
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfiguration["TrustStoreConfiguration"] {
+    -trustManagerFactoryAlgorithm : String
+    +TrustStoreConfiguration(location: String, password: String, keyStoreType: String, trustManagerFactoryAlgorithm: String)
+    +createKeyStoreConfiguration(location: String, password: String, keyStoreType: String, trustManagerFactoryAlgorithm: String) TrustStoreConfiguration
+    +initTrustManagerFactory() TrustManagerFactory
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfigurationException["TrustStoreConfigurationException"] {
+    -serialVersionUID : long
+    +TrustStoreConfigurationException(e: Exception)
+  }
+  class java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfigurationTest["TrustStoreConfigurationTest"] {
+    +loadConfiguration()
+    +loadEmptyConfiguration()
+    +returnTheSameKeyStoreAfterMultipleLoads()
+    +wrongPassword()
+  }
+  java_org_apache_logging_log4j_core_net_ssl_AbstractKeyStoreConfiguration --|> java_org_apache_logging_log4j_core_net_ssl_StoreConfiguration
+  java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfiguration --|> java_org_apache_logging_log4j_core_net_ssl_AbstractKeyStoreConfiguration
+  java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfigurationException --|> java_org_apache_logging_log4j_core_net_ssl_StoreConfigurationException
+  java_org_apache_logging_log4j_core_net_ssl_LegacyBsdTlsSyslogInputStreamReader --|> java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReaderBase
+  java_org_apache_logging_log4j_core_net_ssl_SslConfiguration --> java_org_apache_logging_log4j_core_net_ssl_KeyStoreConfiguration : keyStoreConfig
+  java_org_apache_logging_log4j_core_net_ssl_SslConfiguration --> java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfiguration : trustStoreConfig
+  java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReader --|> java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReaderBase
+  java_org_apache_logging_log4j_core_net_ssl_TlsSyslogInputStreamReaderBase --> java_org_apache_logging_log4j_core_net_ssl_TlsSyslogMessageFormat : messageFormat
+  java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfiguration --|> java_org_apache_logging_log4j_core_net_ssl_AbstractKeyStoreConfiguration
+  java_org_apache_logging_log4j_core_net_ssl_TrustStoreConfigurationException --|> java_org_apache_logging_log4j_core_net_ssl_StoreConfigurationException

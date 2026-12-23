@@ -1,0 +1,268 @@
+classDiagram
+  class java_org_apache_logging_log4j_core_net_AbstractSocketManager["AbstractSocketManager"] {
+    <<abstract>>
+    #host : String
+    #inetAddress : InetAddress
+    #port : int
+    +AbstractSocketManager(name: String, os: OutputStream, inetAddress: InetAddress, host: String, port: int, layout: Layout<? extends Serializable>)
+    +getContentFormat() Map<String, String>
+  }
+  class java_org_apache_logging_log4j_core_net_Advertiser["Advertiser"] {
+    <<interface>>
+    ~advertise(properties: Map<String, String>) Object
+    ~unadvertise(advertisedObject: Object)
+  }
+  class java_org_apache_logging_log4j_core_net_DatagramOutputStream["DatagramOutputStream"] {
+    #LOGGER : Logger
+    -SHIFT_1 : int
+    -SHIFT_2 : int
+    -SHIFT_3 : int
+    -address : InetAddress
+    -data : byte[]
+    -ds : DatagramSocket
+    -footer : byte[]
+    -header : byte[]
+    -port : int
+    +DatagramOutputStream(host: String, port: int, header: byte[], footer: byte[])
+    +close()
+    -copy(bytes: byte[], offset: int, length: int)
+    +flush()
+    +write(bytes: byte[])
+    +write(bytes: byte[], offset: int, length: int)
+    +write(i: int)
+  }
+  class java_org_apache_logging_log4j_core_net_DatagramSocketManager["DatagramSocketManager"] {
+    -FACTORY : DatagramSocketManagerFactory
+    #DatagramSocketManager(name: String, os: OutputStream, inetAddress: InetAddress, host: String, port: int, layout: Layout<? extends Serializable>)
+    +getContentFormat() Map<String, String>
+    +getSocketManager(host: String, port: int, layout: Layout<? extends Serializable>) DatagramSocketManager
+  }
+  class java_org_apache_logging_log4j_core_net_DatagramSocketManager_DatagramSocketManagerFactory["DatagramSocketManager.DatagramSocketManagerFactory"] {
+    +createManager(name: String, data: FactoryData) DatagramSocketManager
+  }
+  class java_org_apache_logging_log4j_core_net_DatagramSocketManager_FactoryData["DatagramSocketManager.FactoryData"] {
+    -host : String
+    -layout : Layout<? extends Serializable>
+    -port : int
+    +FactoryData(host: String, port: int, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_net_Facility["Facility"] {
+    -code : int
+    -Facility(code: int)
+    +getCode() int
+    +isEqual(name: String) boolean
+    +toFacility(name: String) Facility
+    +toFacility(name: String, defaultFacility: Facility) Facility
+  }
+  class java_org_apache_logging_log4j_core_net_MimeMessageBuilder["MimeMessageBuilder"] {
+    -message : MimeMessage
+    +MimeMessageBuilder(session: Session)
+    +getMimeMessage() MimeMessage
+    -parseAddress(address: String) InternetAddress
+    -parseAddresses(addresses: String) InternetAddress[]
+    +setFrom(from: String) MimeMessageBuilder
+    +setRecipients(recipientType: Message.RecipientType, recipients: String) MimeMessageBuilder
+    +setReplyTo(replyTo: String) MimeMessageBuilder
+    +setSubject(subject: String) MimeMessageBuilder
+  }
+  class java_org_apache_logging_log4j_core_net_MulticastDnsAdvertiser["MulticastDnsAdvertiser"] {
+    #LOGGER : Logger
+    -jmDNS : Object
+    -jmDNSClass : Class<?>
+    -serviceInfoClass : Class<?>
+    +MulticastDnsAdvertiser()
+    +advertise(properties: Map<String, String>) Object
+    -buildServiceInfoVersion1(zone: String, port: int, name: String, properties: Map<String, String>) Object
+    -buildServiceInfoVersion3(zone: String, port: int, name: String, properties: Map<String, String>) Object
+    -createJmDnsVersion1() Object
+    -createJmDnsVersion3() Object
+    -initializeJmDns() Object
+    +unadvertise(serviceInfo: Object)
+  }
+  class java_org_apache_logging_log4j_core_net_Priority["Priority"] {
+    -facility : Facility
+    -severity : Severity
+    +Priority(facility: Facility, severity: Severity)
+    +getFacility() Facility
+    +getPriority(facility: Facility, level: Level) int
+    +getSeverity() Severity
+    +getValue() int
+    +toString() String
+  }
+  class java_org_apache_logging_log4j_core_net_PriorityTest["PriorityTest"] {
+    +testP1()
+  }
+  class java_org_apache_logging_log4j_core_net_Protocol["Protocol"] {
+    +isEqual(name: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_net_Severity["Severity"] {
+    -code : int
+    -Severity(code: int)
+    +getCode() int
+    +getSeverity(level: Level) Severity
+    +isEqual(name: String) boolean
+  }
+  class java_org_apache_logging_log4j_core_net_SmtpManager["SmtpManager"] {
+    -FACTORY : SMTPManagerFactory
+    -buffer : CyclicBuffer<LogEvent>
+    -data : FactoryData
+    -message : MimeMessage
+    -session : Session
+    #SmtpManager(name: String, session: Session, message: MimeMessage, data: FactoryData)
+    +add(event: LogEvent)
+    -connect()
+    #encodeContent(bytes: byte[], encoding: String, out: ByteArrayOutputStream)
+    #encodeContentToBytes(rawBytes: byte[], encoding: String) byte[]
+    #formatContentToBytes(priorEvents: LogEvent[], appendEvent: LogEvent, layout: Layout<?>) byte[]
+    #getEncoding(rawBytes: byte[], contentType: String) String
+    #getHeaders(contentType: String, encoding: String) InternetHeaders
+    #getMimeMultipart(encodedBytes: byte[], headers: InternetHeaders) MimeMultipart
+    +getSMTPManager(to: String, cc: String, bcc: String, from: String, replyTo: String, subject: String, protocol: String, host: String, port: int, username: String, password: String, isDebug: boolean, filterName: String, numElements: int) SmtpManager
+    +sendEvents(layout: Layout<?>, appendEvent: LogEvent)
+    #sendMultipartMessage(message: MimeMessage, mp: MimeMultipart)
+    #writeBuffer(priorEvents: LogEvent[], appendEvent: LogEvent, layout: Layout<?>, out: OutputStream)
+    -writeContent(priorEvents: LogEvent[], appendEvent: LogEvent, layout: Layout<?>, out: ByteArrayOutputStream)
+    #writeFooter(layout: Layout<?>, out: OutputStream)
+    #writeHeader(layout: Layout<?>, out: OutputStream)
+  }
+  class java_org_apache_logging_log4j_core_net_SmtpManager_FactoryData["SmtpManager.FactoryData"] {
+    -bcc : String
+    -cc : String
+    -from : String
+    -host : String
+    -isDebug : boolean
+    -numElements : int
+    -password : String
+    -port : int
+    -protocol : String
+    -replyto : String
+    -subject : String
+    -to : String
+    -username : String
+    +FactoryData(to: String, cc: String, bcc: String, from: String, replyTo: String, subject: String, protocol: String, host: String, port: int, username: String, password: String, isDebug: boolean, numElements: int)
+  }
+  class java_org_apache_logging_log4j_core_net_SmtpManager_SMTPManagerFactory["SmtpManager.SMTPManagerFactory"] {
+    -buildAuthenticator(username: String, password: String) Authenticator
+    +createManager(name: String, data: FactoryData) SmtpManager
+  }
+  class java_org_apache_logging_log4j_core_net_SocketMessageLossTest["SocketMessageLossTest"] {
+    -CONFIG : String
+    -SOCKET_PORT : int
+    +context : InitialLoggerContext
+    -closeQuietly(executor: ExecutorService)
+    -closeQuietly(testServer: TestSocketServer)
+    +testSocket()
+  }
+  class java_org_apache_logging_log4j_core_net_SocketMessageLossTest_TestSocketServer["SocketMessageLossTest.TestSocketServer"] {
+    -client : Socket
+    -server : ServerSocket
+    +TestSocketServer()
+    +call() InputStream
+    +close()
+    -closeQuietly(socket: ServerSocket)
+    -closeQuietly(socket: Socket)
+  }
+  class java_org_apache_logging_log4j_core_net_SocketReconnectTest["SocketReconnectTest"] {
+    -CONFIG : String
+    -SHUTDOWN : String
+    -SOCKET_PORT : int
+    +context : InitialLoggerContext
+    +testReconnect()
+  }
+  class java_org_apache_logging_log4j_core_net_SocketReconnectTest_TestSocketServer["SocketReconnectTest.TestSocketServer"] {
+    -client : Socket
+    -list : List<String>
+    -shutdown : boolean
+    +TestSocketServer(list: List<String>)
+    +run()
+  }
+  class java_org_apache_logging_log4j_core_net_SocketTest["SocketTest"] {
+    -CONFIG : String
+    -SOCKET_PORT : int
+    +context : InitialLoggerContext
+    +testConnect()
+  }
+  class java_org_apache_logging_log4j_core_net_SocketTest_TestSocketServer["SocketTest.TestSocketServer"] {
+    -client : Socket
+    -server : ServerSocket
+    +call() InputStream
+    +close()
+    -closeQuietly(socket: ServerSocket)
+    -closeQuietly(socket: Socket)
+  }
+  class java_org_apache_logging_log4j_core_net_SslSocketManager["SslSocketManager"] {
+    +DEFAULT_PORT : int
+    -FACTORY : SslSocketManagerFactory
+    -sslConfig : SslConfiguration
+    +SslSocketManager(name: String, os: OutputStream, sock: Socket, sslConfig: SslConfiguration, inetAddress: InetAddress, host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>)
+    #createSocket(host: String, port: int) Socket
+    -createSslSocketFactory(sslConf: SslConfiguration) SSLSocketFactory
+    +getSocketManager(sslConfig: SslConfiguration, host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>) SslSocketManager
+  }
+  class java_org_apache_logging_log4j_core_net_SslSocketManager_SslFactoryData["SslSocketManager.SslFactoryData"] {
+    -delay : int
+    -host : String
+    -immediateFail : boolean
+    -layout : Layout<? extends Serializable>
+    -port : int
+    #sslConfig : SslConfiguration
+    +SslFactoryData(sslConfig: SslConfiguration, host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_net_SslSocketManager_SslSocketManagerFactory["SslSocketManager.SslSocketManagerFactory"] {
+    -checkDelay(delay: int, os: OutputStream)
+    +createManager(name: String, data: SslFactoryData) SslSocketManager
+    -createManager(name: String, os: OutputStream, socket: Socket, sslConfig: SslConfiguration, inetAddress: InetAddress, host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>) SslSocketManager
+    -createSocket(data: SslFactoryData) Socket
+    -resolveAddress(hostName: String) InetAddress
+  }
+  class java_org_apache_logging_log4j_core_net_SslSocketManager_SslSocketManagerFactory_TlsSocketManagerFactoryException["SslSocketManager.SslSocketManagerFactory.TlsSocketManagerFactoryException"] {
+    -serialVersionUID : long
+  }
+  class java_org_apache_logging_log4j_core_net_TcpSocketManager["TcpSocketManager"] {
+    -DEFAULT_PORT : int
+    +DEFAULT_RECONNECTION_DELAY : int
+    -FACTORY : TcpSocketManagerFactory
+    -connector : Reconnector
+    -immediateFail : boolean
+    -reconnectionDelay : int
+    -retry : boolean
+    -socket : Socket
+    +TcpSocketManager(name: String, os: OutputStream, sock: Socket, inetAddress: InetAddress, host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>)
+    #close()
+    #createSocket(host: InetAddress, port: int) Socket
+    #createSocket(host: String, port: int) Socket
+    +getContentFormat() Map<String, String>
+    +getSocketManager(host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>) TcpSocketManager
+    #write(bytes: byte[], offset: int, length: int)
+  }
+  class java_org_apache_logging_log4j_core_net_TcpSocketManager_FactoryData["TcpSocketManager.FactoryData"] {
+    -delay : int
+    -host : String
+    -immediateFail : boolean
+    -layout : Layout<? extends Serializable>
+    -port : int
+    +FactoryData(host: String, port: int, delay: int, immediateFail: boolean, layout: Layout<? extends Serializable>)
+  }
+  class java_org_apache_logging_log4j_core_net_TcpSocketManager_Reconnector["TcpSocketManager.Reconnector"] {
+    -latch : CountDownLatch
+    -owner : Object
+    -shutdown : boolean
+    +Reconnector(owner: OutputStreamManager)
+    +latch()
+    +run()
+    +shutdown()
+  }
+  class java_org_apache_logging_log4j_core_net_TcpSocketManager_TcpSocketManagerFactory["TcpSocketManager.TcpSocketManagerFactory"] {
+    +createManager(name: String, data: FactoryData) TcpSocketManager
+  }
+  java_org_apache_logging_log4j_core_net_DatagramSocketManager --* java_org_apache_logging_log4j_core_net_DatagramSocketManager_DatagramSocketManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_DatagramSocketManager --|> java_org_apache_logging_log4j_core_net_AbstractSocketManager
+  java_org_apache_logging_log4j_core_net_MulticastDnsAdvertiser ..|> java_org_apache_logging_log4j_core_net_Advertiser
+  java_org_apache_logging_log4j_core_net_Priority --> java_org_apache_logging_log4j_core_net_Facility : facility
+  java_org_apache_logging_log4j_core_net_Priority --> java_org_apache_logging_log4j_core_net_Severity : severity
+  java_org_apache_logging_log4j_core_net_SmtpManager --* java_org_apache_logging_log4j_core_net_SmtpManager_SMTPManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_SslSocketManager --* java_org_apache_logging_log4j_core_net_SslSocketManager_SslSocketManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_SslSocketManager --|> java_org_apache_logging_log4j_core_net_TcpSocketManager
+  java_org_apache_logging_log4j_core_net_TcpSocketManager --> java_org_apache_logging_log4j_core_net_TcpSocketManager_Reconnector : connector
+  java_org_apache_logging_log4j_core_net_TcpSocketManager --* java_org_apache_logging_log4j_core_net_TcpSocketManager_TcpSocketManagerFactory : FACTORY
+  java_org_apache_logging_log4j_core_net_TcpSocketManager --|> java_org_apache_logging_log4j_core_net_AbstractSocketManager
