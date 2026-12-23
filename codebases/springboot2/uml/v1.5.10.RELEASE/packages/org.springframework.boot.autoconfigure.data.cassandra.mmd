@@ -1,0 +1,73 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfiguration["CassandraDataAutoConfiguration"] {
+    -beanFactory : BeanFactory
+    -cluster : Cluster
+    -properties : CassandraProperties
+    -propertyResolver : PropertyResolver
+    +CassandraDataAutoConfiguration(beanFactory: BeanFactory, properties: CassandraProperties, cluster: Cluster, environment: Environment)
+    +cassandraConverter(mapping: CassandraMappingContext) CassandraConverter
+    +cassandraMapping() CassandraMappingContext
+    +cassandraTemplate(session: Session, converter: CassandraConverter) CassandraTemplate
+    +session(converter: CassandraConverter) CassandraSessionFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationIntegrationTests["CassandraDataAutoConfigurationIntegrationTests"] {
+    +cassandra : CassandraTestServer
+    -context : AnnotationConfigApplicationContext
+    +close()
+    -createTestKeyspaceIfNotExists()
+    +hasDefaultSchemaActionSet()
+    +hasRecreateSchemaActionSet()
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationTests["CassandraDataAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +entityScanShouldSetInitialEntitySet()
+    +templateExists()
+    +userTypeResolverShouldBeSet()
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationTests_EntityScanConfig["CassandraDataAutoConfigurationTests.EntityScanConfig"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationTests_TestConfiguration["CassandraDataAutoConfigurationTests.TestConfiguration"] {
+    +getObject() Session
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationTests_TestExcludeConfiguration["CassandraDataAutoConfigurationTests.TestExcludeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfiguration["CassandraRepositoriesAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigurationTests["CassandraRepositoriesAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    -addConfigurations()
+    +close()
+    +doesNotTriggerDefaultRepositoryDetectionIfCustomized()
+    -getInitialEntitySet() Set<Class<?>>
+    +setUp()
+    +testDefaultRepositoryConfiguration()
+    +testNoRepositoryConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigurationTests_CustomizedConfiguration["CassandraRepositoriesAutoConfigurationTests.CustomizedConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigurationTests_EmptyConfiguration["CassandraRepositoriesAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigurationTests_TestConfiguration["CassandraRepositoriesAutoConfigurationTests.TestConfiguration"] {
+    +session() Session
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigurationTests_TestExcludeConfiguration["CassandraRepositoriesAutoConfigurationTests.TestExcludeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigureRegistrar["CassandraRepositoriesAutoConfigureRegistrar"] {
+    #getAnnotation() Class<? extends Annotation>
+    #getConfiguration() Class<?>
+    #getRepositoryConfigurationExtension() RepositoryConfigurationExtension
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraRepositoriesAutoConfigureRegistrar_EnableCassandraRepositoriesConfiguration["CassandraRepositoriesAutoConfigureRegistrar.EnableCassandraRepositoriesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraTestServer["CassandraTestServer"] {
+    -cluster : Cluster
+    -logger : Log
+    +apply(base: Statement, description: Description) Statement
+    +getCluster() Cluster
+    -newCluster() Cluster
+    -testCluster(cluster: Cluster)
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraTestServer_CassandraStatement["CassandraTestServer.CassandraStatement"] {
+    -base : Statement
+    -cluster : Cluster
+    ~CassandraStatement(base: Statement, cluster: Cluster)
+    +evaluate()
+  }
+  class java_org_springframework_boot_autoconfigure_data_cassandra_CassandraTestServer_SkipStatement["CassandraTestServer.SkipStatement"] {
+    +evaluate()
+  }
+  java_org_springframework_boot_autoconfigure_data_cassandra_CassandraDataAutoConfigurationIntegrationTests --* java_org_springframework_boot_autoconfigure_data_cassandra_CassandraTestServer : cassandra

@@ -1,0 +1,236 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_export_AbstractMetricExporter["AbstractMetricExporter"] {
+    <<abstract>>
+    -earliestTimestamp : Date
+    -ignoreTimestamps : boolean
+    -latestTimestamp : Date
+    -logger : Log
+    -prefix : String
+    -processing : AtomicBoolean
+    -sendLatest : boolean
+    +AbstractMetricExporter(prefix: String)
+    -canExportTimestamp(timestamp: Date) boolean
+    +close()
+    +export()
+    -exportGroups()
+    +flush()
+    -flushQuietly()
+    -getPrefixedMetric(metric: Metric<?>) Metric<?>
+    #groups() Iterable<String>
+    #next(group: String) Iterable<Metric<?>>
+    +setEarliestTimestamp(earliestTimestamp: Date)
+    +setIgnoreTimestamps(ignoreTimestamps: boolean)
+    +setSendLatest(sendLatest: boolean)
+    #write(group: String, values: Collection<Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_Exporter["Exporter"] {
+    <<interface>>
+    ~export()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricCopyExporter["MetricCopyExporter"] {
+    -counter : CounterWriter
+    -counts : ConcurrentMap<String, Long>
+    -excludes : String[]
+    -includes : String[]
+    -logger : Log
+    -reader : MetricReader
+    -writer : GaugeWriter
+    +MetricCopyExporter(reader: MetricReader, writer: GaugeWriter)
+    +MetricCopyExporter(reader: MetricReader, writer: GaugeWriter, prefix: String)
+    -calculateDelta(value: Metric<?>) Delta<?>
+    +flush()
+    -flush(writer: GaugeWriter)
+    #next(group: String) Iterable<Metric<?>>
+    +setExcludes()
+    +setIncludes()
+    #write(group: String, values: Collection<Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricCopyExporter_PatternMatchingIterable["MetricCopyExporter.PatternMatchingIterable"] {
+    -reader : MetricReader
+    ~PatternMatchingIterable(reader: MetricReader)
+    +iterator() Iterator<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricCopyExporter_PatternMatchingIterator["MetricCopyExporter.PatternMatchingIterator"] {
+    -buffer : Metric<?>
+    -iterator : Iterator<Metric<?>>
+    ~PatternMatchingIterator(iterator: Iterator<Metric<?>>)
+    -findNext() Metric<?>
+    +hasNext() boolean
+    -isMatch(metric: Metric<?>) boolean
+    +next() Metric<?>
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricCopyExporterTests["MetricCopyExporterTests"] {
+    -exporter : MetricCopyExporter
+    -reader : InMemoryMetricRepository
+    -writer : InMemoryMetricRepository
+    +counter()
+    +counterWithGaugeWriter()
+    +export()
+    +exportExcludesDefaultIncludes()
+    +exportExcludesWithIncludes()
+    +exportIncludes()
+    +ignoreTimestamp()
+    +timestamp()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricCopyExporterTests_SimpleGaugeWriter["MetricCopyExporterTests.SimpleGaugeWriter"] {
+    -value : Metric<?>
+    +getValue() Metric<?>
+    +set(value: Metric<?>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExportProperties["MetricExportProperties"] {
+    -aggregate : Aggregate
+    -redis : Redis
+    -statsd : Statsd
+    -triggers : Map<String, SpecificTriggerProperties>
+    +findTrigger(name: String) TriggerProperties
+    +getAggregate() Aggregate
+    +getRedis() Redis
+    +getStatsd() Statsd
+    +getTriggers() Map<String, SpecificTriggerProperties>
+    +setAggregate(aggregate: Aggregate)
+    +setRedis(redis: Redis)
+    +setStatsd(statsd: Statsd)
+    +setUpDefaults()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExportProperties_Aggregate["MetricExportProperties.Aggregate"] {
+    -keyPattern : String
+    -prefix : String
+    +getKeyPattern() String
+    +getPrefix() String
+    +setKeyPattern(keyPattern: String)
+    +setPrefix(prefix: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExportProperties_Redis["MetricExportProperties.Redis"] {
+    -key : String
+    -prefix : String
+    +getAggregatePrefix() String
+    +getKey() String
+    +getPrefix() String
+    +setKey(key: String)
+    +setPrefix(prefix: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExportProperties_Statsd["MetricExportProperties.Statsd"] {
+    -host : String
+    -port : int
+    -prefix : String
+    +getHost() String
+    +getPort() int
+    +getPrefix() String
+    +setHost(host: String)
+    +setPort(port: int)
+    +setPrefix(prefix: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExporters["MetricExporters"] {
+    -closeables : Set<String>
+    -exporters : Map<String, Exporter>
+    -properties : MetricExportProperties
+    -reader : MetricReader
+    -writers : Map<String, GaugeWriter>
+    +MetricExporters(properties: MetricExportProperties)
+    +close()
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+    -getExporter(writer: GaugeWriter, trigger: TriggerProperties) MetricCopyExporter
+    +getExporters() Map<String, Exporter>
+    +setExporters(exporters: Map<String, Exporter>)
+    +setReader(reader: MetricReader)
+    +setWriters(writers: Map<String, GaugeWriter>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExporters_ExportRunner["MetricExporters.ExportRunner"] {
+    -exporter : Exporter
+    ~ExportRunner(exporter: Exporter)
+    +run()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_MetricExportersTests["MetricExportersTests"] {
+    -export : MetricExportProperties
+    -exporters : MetricExporters
+    -reader : MetricReader
+    -writer : MetricWriter
+    -writers : Map<String, GaugeWriter>
+    +emptyWriters()
+    +exporter()
+    +oneWriter()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_PrefixMetricGroupExporter["PrefixMetricGroupExporter"] {
+    -counts : ConcurrentMap<String, Long>
+    -groups : Set<String>
+    -reader : PrefixMetricReader
+    -writer : PrefixMetricWriter
+    +PrefixMetricGroupExporter(reader: PrefixMetricReader, writer: PrefixMetricWriter)
+    +PrefixMetricGroupExporter(reader: PrefixMetricReader, writer: PrefixMetricWriter, prefix: String)
+    -calculateDelta(value: Metric<?>) Delta<?>
+    #groups() Iterable<String>
+    #next(group: String) Iterable<Metric<?>>
+    +setGroups(groups: Set<String>)
+    #write(group: String, values: Collection<Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_PrefixMetricGroupExporterTests["PrefixMetricGroupExporterTests"] {
+    -exporter : PrefixMetricGroupExporter
+    -reader : InMemoryMultiMetricRepository
+    -writer : InMemoryMultiMetricRepository
+    +countersIncremented()
+    +multiMetricGroupsCopiedAsDefault()
+    +onlyPrefixedMetricsCopied()
+    +prefixedMetricsCopied()
+    +unprefixedMetricsNotCopied()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_RichGaugeExporter["RichGaugeExporter"] {
+    -ALPHA : String
+    -AVG : String
+    -COUNT : String
+    -MAX : String
+    -MIN : String
+    -VALUE : String
+    -reader : RichGaugeReader
+    -writer : PrefixMetricWriter
+    +RichGaugeExporter(reader: RichGaugeReader, writer: PrefixMetricWriter)
+    +RichGaugeExporter(reader: RichGaugeReader, writer: PrefixMetricWriter, prefix: String)
+    #groups() Iterable<String>
+    #next(group: String) Iterable<Metric<?>>
+    #write(group: String, values: Collection<Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_RichGaugeExporterTests["RichGaugeExporterTests"] {
+    -exporter : RichGaugeExporter
+    -reader : InMemoryRichGaugeRepository
+    -writer : InMemoryMultiMetricRepository
+    +prefixedMetricsCopied()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_SpecificTriggerProperties["SpecificTriggerProperties"] {
+    -names : String[]
+    +getNames() String[]
+    +setNames(names: String[])
+  }
+  class java_org_springframework_boot_actuate_metrics_export_TriggerProperties["TriggerProperties"] {
+    <<abstract>>
+    -delayMillis : Long
+    -enabled : boolean
+    -excludes : String[]
+    -includes : String[]
+    -sendLatest : Boolean
+    +getDelayMillis() Long
+    +getExcludes() String[]
+    +getIncludes() String[]
+    +isEnabled() boolean
+    +isSendLatest() Boolean
+    +setDelayMillis(delayMillis: long)
+    +setEnabled(enabled: boolean)
+    +setExcludes(excludes: String[])
+    +setIncludes(includes: String[])
+    +setSendLatest(sendLatest: boolean)
+  }
+  java_org_springframework_boot_actuate_metrics_export_AbstractMetricExporter ..|> java_org_springframework_boot_actuate_metrics_export_Exporter
+  java_org_springframework_boot_actuate_metrics_export_MetricCopyExporter --|> java_org_springframework_boot_actuate_metrics_export_AbstractMetricExporter
+  java_org_springframework_boot_actuate_metrics_export_MetricCopyExporterTests --* java_org_springframework_boot_actuate_metrics_export_MetricCopyExporter : exporter
+  java_org_springframework_boot_actuate_metrics_export_MetricExportProperties --* java_org_springframework_boot_actuate_metrics_export_MetricExportProperties_Aggregate : aggregate
+  java_org_springframework_boot_actuate_metrics_export_MetricExportProperties --* java_org_springframework_boot_actuate_metrics_export_MetricExportProperties_Statsd : statsd
+  java_org_springframework_boot_actuate_metrics_export_MetricExportProperties --* java_org_springframework_boot_actuate_metrics_export_SpecificTriggerProperties : triggers
+  java_org_springframework_boot_actuate_metrics_export_MetricExportProperties --|> java_org_springframework_boot_actuate_metrics_export_TriggerProperties
+  java_org_springframework_boot_actuate_metrics_export_MetricExporters --> java_org_springframework_boot_actuate_metrics_export_MetricExportProperties : properties
+  java_org_springframework_boot_actuate_metrics_export_MetricExporters --* java_org_springframework_boot_actuate_metrics_export_Exporter : exporters
+  java_org_springframework_boot_actuate_metrics_export_MetricExporters_ExportRunner --> java_org_springframework_boot_actuate_metrics_export_Exporter : exporter
+  java_org_springframework_boot_actuate_metrics_export_MetricExportersTests --> java_org_springframework_boot_actuate_metrics_export_MetricExporters : exporters
+  java_org_springframework_boot_actuate_metrics_export_MetricExportersTests --* java_org_springframework_boot_actuate_metrics_export_MetricExportProperties : export
+  java_org_springframework_boot_actuate_metrics_export_PrefixMetricGroupExporter --|> java_org_springframework_boot_actuate_metrics_export_AbstractMetricExporter
+  java_org_springframework_boot_actuate_metrics_export_PrefixMetricGroupExporterTests --* java_org_springframework_boot_actuate_metrics_export_PrefixMetricGroupExporter : exporter
+  java_org_springframework_boot_actuate_metrics_export_RichGaugeExporter --|> java_org_springframework_boot_actuate_metrics_export_AbstractMetricExporter
+  java_org_springframework_boot_actuate_metrics_export_RichGaugeExporterTests --* java_org_springframework_boot_actuate_metrics_export_RichGaugeExporter : exporter
+  java_org_springframework_boot_actuate_metrics_export_SpecificTriggerProperties --|> java_org_springframework_boot_actuate_metrics_export_TriggerProperties

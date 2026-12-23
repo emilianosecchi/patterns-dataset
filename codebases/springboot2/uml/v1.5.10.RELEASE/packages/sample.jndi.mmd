@@ -1,0 +1,33 @@
+classDiagram
+  class java_sample_jndi_Account["Account"] {
+    -id : Long
+    -username : String
+    ~Account()
+    +Account(username: String)
+    +getUsername() String
+  }
+  class java_sample_jndi_AccountRepository["AccountRepository"] {
+    <<interface>>
+  }
+  class java_sample_jndi_AccountService["AccountService"] {
+    -accountRepository : AccountRepository
+    -jmsTemplate : JmsTemplate
+    +AccountService(jmsTemplate: JmsTemplate, accountRepository: AccountRepository)
+    +createAccountAndNotify(username: String)
+  }
+  class java_sample_jndi_Messages["Messages"] {
+    +onMessage(content: String)
+  }
+  class java_sample_jndi_SampleJndiApplication["SampleJndiApplication"]
+  class java_sample_jndi_SampleJndiInitializer["SampleJndiInitializer"] {
+    #configure(application: SpringApplicationBuilder) SpringApplicationBuilder
+  }
+  class java_sample_jndi_WebController["WebController"] {
+    -repository : AccountRepository
+    -service : AccountService
+    +WebController(service: AccountService, repository: AccountRepository)
+    +hello() String
+  }
+  java_sample_jndi_AccountService --> java_sample_jndi_AccountRepository : accountRepository
+  java_sample_jndi_WebController --> java_sample_jndi_AccountRepository : repository
+  java_sample_jndi_WebController --> java_sample_jndi_AccountService : service

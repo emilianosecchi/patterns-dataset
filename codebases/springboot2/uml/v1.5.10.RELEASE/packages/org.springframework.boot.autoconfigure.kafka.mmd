@@ -1,0 +1,187 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurer["ConcurrentKafkaListenerContainerFactoryConfigurer"] {
+    -properties : KafkaProperties
+    +configure(listenerContainerFactory: ConcurrentKafkaListenerContainerFactory<Object, Object>, consumerFactory: ConsumerFactory<Object, Object>)
+    ~setKafkaProperties(properties: KafkaProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration["KafkaAnnotationDrivenConfiguration"] {
+    -properties : KafkaProperties
+    ~KafkaAnnotationDrivenConfiguration(properties: KafkaProperties)
+    +kafkaListenerContainerFactory(configurer: ConcurrentKafkaListenerContainerFactoryConfigurer, kafkaConsumerFactory: ConsumerFactory<Object, Object>) ConcurrentKafkaListenerContainerFactory<?, ?>
+    +kafkaListenerContainerFactoryConfigurer() ConcurrentKafkaListenerContainerFactoryConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration_EnableKafkaConfiguration["KafkaAnnotationDrivenConfiguration.EnableKafkaConfiguration"]
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfiguration["KafkaAutoConfiguration"] {
+    -properties : KafkaProperties
+    +KafkaAutoConfiguration(properties: KafkaProperties)
+    +kafkaConsumerFactory() ConsumerFactory<?, ?>
+    +kafkaProducerFactory() ProducerFactory<?, ?>
+    +kafkaProducerListener() ProducerListener<Object, Object>
+    +kafkaTemplate(kafkaProducerFactory: ProducerFactory<Object, Object>, kafkaProducerListener: ProducerListener<Object, Object>) KafkaTemplate<?, ?>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests["KafkaAutoConfigurationIntegrationTests"] {
+    -TEST_TOPIC : String
+    -context : AnnotationConfigApplicationContext
+    +kafkaEmbedded : KafkaEmbedded
+    +close()
+    -doLoad(configs: Class<?>[]) AnnotationConfigApplicationContext
+    -load(config: Class<?>)
+    +testEndToEnd()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_KafkaConfig["KafkaAutoConfigurationIntegrationTests.KafkaConfig"] {
+    +listener() Listener
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_Listener["KafkaAutoConfigurationIntegrationTests.Listener"] {
+    -key : String
+    -latch : CountDownLatch
+    -received : String
+    +listen(foo: String, key: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests["KafkaAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +closeContext()
+    +consumerProperties()
+    +listenerProperties()
+    -load()
+    +producerProperties()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties["KafkaProperties"] {
+    -bootstrapServers : List<String>
+    -clientId : String
+    -consumer : Consumer
+    -listener : Listener
+    -producer : Producer
+    -properties : Map<String, String>
+    -ssl : Ssl
+    -template : Template
+    -buildCommonProperties() Map<String, Object>
+    +buildConsumerProperties() Map<String, Object>
+    +buildProducerProperties() Map<String, Object>
+    +getBootstrapServers() List<String>
+    +getClientId() String
+    +getConsumer() Consumer
+    +getListener() Listener
+    +getProducer() Producer
+    +getProperties() Map<String, String>
+    +getSsl() Ssl
+    +getTemplate() Template
+    -resourceToPath(resource: Resource) String
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setClientId(clientId: String)
+    +setProperties(properties: Map<String, String>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Consumer["KafkaProperties.Consumer"] {
+    -autoCommitInterval : Integer
+    -autoOffsetReset : String
+    -bootstrapServers : List<String>
+    -clientId : String
+    -enableAutoCommit : Boolean
+    -fetchMaxWait : Integer
+    -fetchMinSize : Integer
+    -groupId : String
+    -heartbeatInterval : Integer
+    -keyDeserializer : Class<?>
+    -maxPollRecords : Integer
+    -ssl : Ssl
+    -valueDeserializer : Class<?>
+    +buildProperties() Map<String, Object>
+    +getAutoCommitInterval() Integer
+    +getAutoOffsetReset() String
+    +getBootstrapServers() List<String>
+    +getClientId() String
+    +getEnableAutoCommit() Boolean
+    +getFetchMaxWait() Integer
+    +getFetchMinSize() Integer
+    +getGroupId() String
+    +getHeartbeatInterval() Integer
+    +getKeyDeserializer() Class<?>
+    +getMaxPollRecords() Integer
+    +getSsl() Ssl
+    +getValueDeserializer() Class<?>
+    +setAutoCommitInterval(autoCommitInterval: Integer)
+    +setAutoOffsetReset(autoOffsetReset: String)
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setClientId(clientId: String)
+    +setEnableAutoCommit(enableAutoCommit: Boolean)
+    +setFetchMaxWait(fetchMaxWait: Integer)
+    +setFetchMinSize(fetchMinSize: Integer)
+    +setGroupId(groupId: String)
+    +setHeartbeatInterval(heartbeatInterval: Integer)
+    +setKeyDeserializer(keyDeserializer: Class<?>)
+    +setMaxPollRecords(maxPollRecords: Integer)
+    +setValueDeserializer(valueDeserializer: Class<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Listener["KafkaProperties.Listener"] {
+    -ackCount : Integer
+    -ackMode : AckMode
+    -ackTime : Long
+    -concurrency : Integer
+    -pollTimeout : Long
+    +getAckCount() Integer
+    +getAckMode() AckMode
+    +getAckTime() Long
+    +getConcurrency() Integer
+    +getPollTimeout() Long
+    +setAckCount(ackCount: Integer)
+    +setAckMode(ackMode: AckMode)
+    +setAckTime(ackTime: Long)
+    +setConcurrency(concurrency: Integer)
+    +setPollTimeout(pollTimeout: Long)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Producer["KafkaProperties.Producer"] {
+    -acks : String
+    -batchSize : Integer
+    -bootstrapServers : List<String>
+    -bufferMemory : Long
+    -clientId : String
+    -compressionType : String
+    -keySerializer : Class<?>
+    -retries : Integer
+    -ssl : Ssl
+    -valueSerializer : Class<?>
+    +buildProperties() Map<String, Object>
+    +getAcks() String
+    +getBatchSize() Integer
+    +getBootstrapServers() List<String>
+    +getBufferMemory() Long
+    +getClientId() String
+    +getCompressionType() String
+    +getKeySerializer() Class<?>
+    +getRetries() Integer
+    +getSsl() Ssl
+    +getValueSerializer() Class<?>
+    +setAcks(acks: String)
+    +setBatchSize(batchSize: Integer)
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setBufferMemory(bufferMemory: Long)
+    +setClientId(clientId: String)
+    +setCompressionType(compressionType: String)
+    +setKeySerializer(keySerializer: Class<?>)
+    +setRetries(retries: Integer)
+    +setValueSerializer(valueSerializer: Class<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Ssl["KafkaProperties.Ssl"] {
+    -keyPassword : String
+    -keystoreLocation : Resource
+    -keystorePassword : String
+    -truststoreLocation : Resource
+    -truststorePassword : String
+    +getKeyPassword() String
+    +getKeystoreLocation() Resource
+    +getKeystorePassword() String
+    +getTruststoreLocation() Resource
+    +getTruststorePassword() String
+    +setKeyPassword(keyPassword: String)
+    +setKeystoreLocation(keystoreLocation: Resource)
+    +setKeystorePassword(keystorePassword: String)
+    +setTruststoreLocation(truststoreLocation: Resource)
+    +setTruststorePassword(truststorePassword: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Template["KafkaProperties.Template"] {
+    -defaultTopic : String
+    +getDefaultTopic() String
+    +setDefaultTopic(defaultTopic: String)
+  }
+  java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurer --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfiguration --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties

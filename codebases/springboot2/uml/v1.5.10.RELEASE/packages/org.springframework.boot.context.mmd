@@ -1,0 +1,114 @@
+classDiagram
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer["ConfigurationWarningsApplicationContextInitializer"] {
+    -logger : Log
+    #getChecks() Check[]
+    +initialize(context: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check["ConfigurationWarningsApplicationContextInitializer.Check"] {
+    <<interface>>
+    ~getWarning(registry: BeanDefinitionRegistry) String
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck["ConfigurationWarningsApplicationContextInitializer.ComponentScanPackageCheck"] {
+    -PROBLEM_PACKAGES : Set<String>
+    -addClasses(packages: Set<String>, values: String[])
+    -addComponentScanningPackages(packages: Set<String>, metadata: AnnotationMetadata)
+    -addPackages(packages: Set<String>, values: String[])
+    #getComponentScanningPackages(registry: BeanDefinitionRegistry) Set<String>
+    -getDisplayName(scannedPackage: String) String
+    -getProblematicPackages(scannedPackages: Set<String>) List<String>
+    +getWarning(registry: BeanDefinitionRegistry) String
+    -isProblematicPackage(scannedPackage: String) boolean
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ConfigurationWarningsPostProcessor["ConfigurationWarningsApplicationContextInitializer.ConfigurationWarningsPostProcessor"] {
+    -checks : Check[]
+    +ConfigurationWarningsPostProcessor(checks: Check[])
+    +getOrder() int
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -warn(message: String)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests["ConfigurationWarningsApplicationContextInitializerTests"] {
+    -DEFAULT_SCAN_WARNING : String
+    -ORGSPRING_SCAN_WARNING : String
+    +output : InternalOutputCapture
+    -load(configClass: Class<?>)
+    +logWarningIfScanningProblemPackages()
+    +logWarningInDefaultPackage()
+    +logWarningInDefaultPackageAndMetaAnnotation()
+    +logWarningInOrgSpringPackage()
+    +noLogIfHasBasePackageClasses()
+    +noLogIfHasBasePackages()
+    +noLogIfHasValue()
+    +noLogIfInRealPackage()
+    +noLogWithoutComponentScanAnnotation()
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestComponentScanPackageCheck["ConfigurationWarningsApplicationContextInitializerTests.TestComponentScanPackageCheck"] {
+    #getComponentScanningPackages(registry: BeanDefinitionRegistry) Set<String>
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestConfigurationWarningsApplicationContextInitializer["ConfigurationWarningsApplicationContextInitializerTests.TestConfigurationWarningsApplicationContextInitializer"] {
+    #getChecks() Check[]
+  }
+  class java_org_springframework_boot_context_ContextIdApplicationContextInitializer["ContextIdApplicationContextInitializer"] {
+    -INDEX_PATTERN : String
+    -NAME_PATTERN : String
+    -name : String
+    -order : int
+    +ContextIdApplicationContextInitializer()
+    +ContextIdApplicationContextInitializer(name: String)
+    -getApplicationId(environment: ConfigurableEnvironment) String
+    +getOrder() int
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_context_ContextIdApplicationContextInitializerTests["ContextIdApplicationContextInitializerTests"] {
+    -initializer : ContextIdApplicationContextInitializer
+    +testCloudFoundry()
+    +testDefaults()
+    +testExplicitNameIsChosenInFavorOfCloudFoundry()
+    +testNameAndPort()
+    +testNameAndProfiles()
+  }
+  class java_org_springframework_boot_context_EnvironmentPostProcessorExample["EnvironmentPostProcessorExample"] {
+    -loader : YamlPropertySourceLoader
+    -loadYaml(path: Resource) PropertySource<?>
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+  }
+  class java_org_springframework_boot_context_EnvironmentPostProcessorExampleTests["EnvironmentPostProcessorExampleTests"] {
+    -environment : StandardEnvironment
+    +applyEnvironmentPostProcessor()
+  }
+  class java_org_springframework_boot_context_FileEncodingApplicationListener["FileEncodingApplicationListener"] {
+    -logger : Log
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_context_FileEncodingApplicationListenerTests["FileEncodingApplicationListenerTests"] {
+    -environment : ConfigurableEnvironment
+    -event : ApplicationEnvironmentPreparedEvent
+    -initializer : FileEncodingApplicationListener
+    +testIllegalState()
+    +testSunnyDayMandated()
+    +testSunnyDayNothingMandated()
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilter["TypeExcludeFilter"] {
+    -beanFactory : BeanFactory
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +match(metadataReader: MetadataReader, metadataReaderFactory: MetadataReaderFactory) boolean
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilterTests["TypeExcludeFilterTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +cleanUp()
+    +loadsTypeExcludeFilters()
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilterTests_Config["TypeExcludeFilterTests.Config"]
+  class java_org_springframework_boot_context_TypeExcludeFilterTests_WithoutMatchOverrideFilter["TypeExcludeFilterTests.WithoutMatchOverrideFilter"]
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck ..|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ConfigurationWarningsPostProcessor --> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check : checks
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestComponentScanPackageCheck --|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestConfigurationWarningsApplicationContextInitializer --|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer
+  java_org_springframework_boot_context_ContextIdApplicationContextInitializerTests --* java_org_springframework_boot_context_ContextIdApplicationContextInitializer : initializer
+  java_org_springframework_boot_context_FileEncodingApplicationListenerTests --* java_org_springframework_boot_context_FileEncodingApplicationListener : initializer
+  java_org_springframework_boot_context_TypeExcludeFilterTests_WithoutMatchOverrideFilter --|> java_org_springframework_boot_context_TypeExcludeFilter

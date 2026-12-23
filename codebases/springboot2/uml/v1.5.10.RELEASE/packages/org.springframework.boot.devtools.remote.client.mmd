@@ -1,0 +1,169 @@
+classDiagram
+  class java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploader["ClassPathChangeUploader"] {
+    -TYPE_MAPPINGS : Map<ChangedFile.Type, ClassLoaderFile.Kind>
+    -logger : Log
+    -requestFactory : ClientHttpRequestFactory
+    -uri : URI
+    +ClassPathChangeUploader(url: String, requestFactory: ClientHttpRequestFactory)
+    -asClassLoaderFile(changedFile: ChangedFile) ClassLoaderFile
+    -getClassLoaderFiles(event: ClassPathChangedEvent) ClassLoaderFiles
+    -logUpload(classLoaderFiles: ClassLoaderFiles)
+    +onApplicationEvent(event: ClassPathChangedEvent)
+    -performUpload(classLoaderFiles: ClassLoaderFiles, bytes: byte[])
+    -serialize(classLoaderFiles: ClassLoaderFiles) byte[]
+  }
+  class java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploaderTests["ClassPathChangeUploaderTests"] {
+    -requestFactory : MockClientHttpRequestFactory
+    +temp : TemporaryFolder
+    +thrown : ExpectedException
+    -uploader : ClassPathChangeUploader
+    -assertClassFile(file: ClassLoaderFile, content: String, kind: Kind)
+    -createClassPathChangedEvent(sourceFolder: File) ClassPathChangedEvent
+    -createFile(sourceFolder: File, name: String) File
+    -deserialize(bytes: byte[]) ClassLoaderFiles
+    +requestFactoryMustNotBeNull()
+    +retriesOnConnectException()
+    +sendsClassLoaderFiles()
+    +setup()
+    +urlMustNotBeEmpty()
+    +urlMustNotBeMalformed()
+    +urlMustNotBeNull()
+    -verifyUploadRequest(sourceFolder: File, request: MockClientHttpRequest)
+  }
+  class java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTrigger["DelayedLiveReloadTrigger"] {
+    -SHUTDOWN_TIME : long
+    -SLEEP_TIME : long
+    -TIMEOUT : long
+    -liveReloadServer : OptionalLiveReloadServer
+    -logger : Log
+    -requestFactory : ClientHttpRequestFactory
+    -shutdownTime : long
+    -sleepTime : long
+    -timeout : long
+    -uri : URI
+    ~DelayedLiveReloadTrigger(liveReloadServer: OptionalLiveReloadServer, requestFactory: ClientHttpRequestFactory, url: String)
+    -createRequest() ClientHttpRequest
+    -isUp() boolean
+    +run()
+    #setTimings(shutdown: long, sleep: long, timeout: long)
+  }
+  class java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTriggerTests["DelayedLiveReloadTriggerTests"] {
+    -URL : String
+    -errorRequest : ClientHttpRequest
+    -errorResponse : ClientHttpResponse
+    -liveReloadServer : OptionalLiveReloadServer
+    -okRequest : ClientHttpRequest
+    -okResponse : ClientHttpResponse
+    -requestFactory : ClientHttpRequestFactory
+    +thrown : ExpectedException
+    -trigger : DelayedLiveReloadTrigger
+    +liveReloadServerMustNotBeNull()
+    +requestFactoryMustNotBeNull()
+    +setup()
+    +timeout()
+    +triggerReloadOnStatus()
+    +urlMustNotBeEmpty()
+    +urlMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptor["HttpHeaderInterceptor"] {
+    -name : String
+    -value : String
+    +HttpHeaderInterceptor(name: String, value: String)
+    +intercept(request: HttpRequest, body: byte[], execution: ClientHttpRequestExecution) ClientHttpResponse
+  }
+  class java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptorTests["HttpHeaderInterceptorTests"] {
+    -body : byte[]
+    -execution : ClientHttpRequestExecution
+    -httpRequest : MockHttpServletRequest
+    -interceptor : HttpHeaderInterceptor
+    -name : String
+    -request : HttpRequest
+    -response : ClientHttpResponse
+    +thrown : ExpectedException
+    -value : String
+    +constructorEmptyHeaderName()
+    +constructorEmptyHeaderValue()
+    +constructorNullHeaderName()
+    +constructorNullHeaderValue()
+    +intercept()
+    +setup()
+  }
+  class java_org_springframework_boot_devtools_remote_client_LocalDebugPortAvailableCondition["LocalDebugPortAvailableCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -isPortAvailable(port: int) boolean
+  }
+  class java_org_springframework_boot_devtools_remote_client_LocalDebugPortAvailableConditionTests["LocalDebugPortAvailableConditionTests"] {
+    -condition : LocalDebugPortAvailableCondition
+    -port : int
+    -getOutcome() ConditionOutcome
+    +portAvailable()
+    +portInUse()
+  }
+  class java_org_springframework_boot_devtools_remote_client_LoggingTunnelClientListener["LoggingTunnelClientListener"] {
+    -logger : Log
+    +onClose(socket: SocketChannel)
+    +onOpen(socket: SocketChannel)
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration["RemoteClientConfiguration"] {
+    -logger : Log
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    +RemoteClientConfiguration(properties: DevToolsProperties)
+    +clientHttpRequestFactory() ClientHttpRequestFactory
+    -getSecurityInterceptor() ClientHttpRequestInterceptor
+    -logWarnings()
+    +propertySourcesPlaceholderConfigurer() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration_LiveReloadConfiguration["RemoteClientConfiguration.LiveReloadConfiguration"] {
+    -clientHttpRequestFactory : ClientHttpRequestFactory
+    -executor : ExecutorService
+    -liveReloadServer : LiveReloadServer
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    ~getExecutor() ExecutorService
+    +liveReloadServer() LiveReloadServer
+    +onClassPathChanged(event: ClassPathChangedEvent)
+    +optionalLiveReloadServer() OptionalLiveReloadServer
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration_RemoteDebugTunnelClientConfiguration["RemoteClientConfiguration.RemoteDebugTunnelClientConfiguration"] {
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    +remoteDebugTunnelClient(requestFactory: ClientHttpRequestFactory) TunnelClient
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration_RemoteRestartClientConfiguration["RemoteClientConfiguration.RemoteRestartClientConfiguration"] {
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    +classPathChangeUploader(requestFactory: ClientHttpRequestFactory) ClassPathChangeUploader
+    +classPathFileSystemWatcher() ClassPathFileSystemWatcher
+    +classPathRestartStrategy() ClassPathRestartStrategy
+    +getFileSystemWatcherFactory() FileSystemWatcherFactory
+    -newFileSystemWatcher() FileSystemWatcher
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfigurationTests["RemoteClientConfigurationTests"] {
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    +output : OutputCapture
+    -remotePort : int
+    +restarter : MockRestarter
+    +thrown : ExpectedException
+    +cleanup()
+    -configure()
+    -configure(remoteUrl: String, setSecret: boolean)
+    +doesntWarnIfUsingHttps()
+    +failIfNoSecret()
+    +liveReloadDisabled()
+    +liveReloadOnClassPathChanged()
+    +remoteDebugDisabled()
+    +remoteRestartDisabled()
+    +warnIfDebugAndRestartDisabled()
+    +warnIfNotHttps()
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfigurationTests_Config["RemoteClientConfigurationTests.Config"] {
+    +dispatcher() Dispatcher
+    +dispatcherFilter() DispatcherFilter
+    +liveReloadServer() LiveReloadServer
+    +tomcat() TomcatEmbeddedServletContainerFactory
+  }
+  java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploaderTests --> java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploader : uploader
+  java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTriggerTests --> java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTrigger : trigger
+  java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptorTests --> java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptor : interceptor
+  java_org_springframework_boot_devtools_remote_client_LocalDebugPortAvailableConditionTests --* java_org_springframework_boot_devtools_remote_client_LocalDebugPortAvailableCondition : condition

@@ -1,0 +1,506 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jdbc_CommonsDbcpDataSourceConfigurationTests["CommonsDbcpDataSourceConfigurationTests"] {
+    -PREFIX : String
+    -context : AnnotationConfigApplicationContext
+    +testDataSourceDefaultsPreserved()
+    +testDataSourceExists()
+    +testDataSourcePropertiesOverridden()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_CommonsDbcpDataSourceConfigurationTests_CommonsDbcpDataSourceConfiguration["CommonsDbcpDataSourceConfigurationTests.CommonsDbcpDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration["DataSourceAutoConfiguration"] {
+    -logger : Log
+    +containsAutoConfiguredDataSource(beanFactory: ConfigurableListableBeanFactory) boolean
+    +dataSourceInitializer(properties: DataSourceProperties, applicationContext: ApplicationContext) DataSourceInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_DataSourceAvailableCondition["DataSourceAutoConfiguration.DataSourceAvailableCondition"] {
+    -embeddedCondition : SpringBootCondition
+    -pooledCondition : SpringBootCondition
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -hasBean(context: ConditionContext, type: Class<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_EmbeddedDatabaseCondition["DataSourceAutoConfiguration.EmbeddedDatabaseCondition"] {
+    -pooledCondition : SpringBootCondition
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_EmbeddedDatabaseConfiguration["DataSourceAutoConfiguration.EmbeddedDatabaseConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_PooledDataSourceAvailableCondition["DataSourceAutoConfiguration.PooledDataSourceAvailableCondition"] {
+    -getDataSourceClassLoader(context: ConditionContext) ClassLoader
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_PooledDataSourceCondition["DataSourceAutoConfiguration.PooledDataSourceCondition"] {
+    ~PooledDataSourceCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_PooledDataSourceCondition_ExplicitType["DataSourceAutoConfiguration.PooledDataSourceCondition.ExplicitType"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_PooledDataSourceCondition_PooledDataSourceAvailable["DataSourceAutoConfiguration.PooledDataSourceCondition.PooledDataSourceAvailable"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_PooledDataSourceConfiguration["DataSourceAutoConfiguration.PooledDataSourceConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfiguration_TomcatDataSourceJmxConfiguration["DataSourceAutoConfiguration.TomcatDataSourceJmxConfiguration"] {
+    +dataSourceMBean(dataSource: DataSource) Object
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfigurationTests["DataSourceAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    -autoConfigureDataSource(expectedType: Class<T>) T
+    +commonsDbcp2IsFallback()
+    +commonsDbcp2ValidatesConnectionByDefault()
+    +commonsDbcpIsFallback()
+    +commonsDbcpValidatesConnectionByDefault()
+    +explicitTypeNoSupportedDataSource()
+    +explicitTypeSupportedDataSource()
+    +hikariIsFallback()
+    +hikariValidatesConnectionByDefault()
+    +init()
+    +restore()
+    +testBadDriverClass()
+    +testBadUrl()
+    +testDataSourceHasEmbeddedDefault()
+    +testDefaultDataSourceCanBeOverridden()
+    +testDefaultDataSourceExists()
+    +testEmbeddedTypeDefaultsUsername()
+    +testExplicitDriverClassClearsUsername()
+    -testExplicitType()
+    +tomcatValidatesConnectionByDefault()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfigurationTests_DatabaseTestDriver["DataSourceAutoConfigurationTests.DatabaseTestDriver"] {
+    +acceptsURL(url: String) boolean
+    +connect(url: String, info: Properties) Connection
+    +getMajorVersion() int
+    +getMinorVersion() int
+    +getParentLogger() Logger
+    +getPropertyInfo(url: String, info: Properties) DriverPropertyInfo[]
+    +jdbcCompliant() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceAutoConfigurationTests_TestDataSourceConfiguration["DataSourceAutoConfigurationTests.TestDataSourceConfiguration"] {
+    -pool : BasicDataSource
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceBeanCreationFailureAnalyzer["DataSourceBeanCreationFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: DataSourceBeanCreationException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceBeanCreationFailureAnalyzerTests["DataSourceBeanCreationFailureAnalyzerTests"] {
+    -createFailure(configuration: Class<?>) BeanCreationException
+    +failureAnalysisIsPerformed()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceBeanCreationFailureAnalyzerTests_TestConfiguration["DataSourceBeanCreationFailureAnalyzerTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceBuilder["DataSourceBuilder"] {
+    -DATA_SOURCE_TYPE_NAMES : String[]
+    -classLoader : ClassLoader
+    -properties : Map<String, String>
+    -type : Class<? extends DataSource>
+    +DataSourceBuilder(classLoader: ClassLoader)
+    -bind(result: DataSource)
+    +build() DataSource
+    +create() DataSourceBuilder
+    +create(classLoader: ClassLoader) DataSourceBuilder
+    +driverClassName(driverClassName: String) DataSourceBuilder
+    +findType() Class<? extends DataSource>
+    -getType() Class<? extends DataSource>
+    -maybeGetDriverClassName()
+    +password(password: String) DataSourceBuilder
+    +type(type: Class<? extends DataSource>) DataSourceBuilder
+    +url(url: String) DataSourceBuilder
+    +username(username: String) DataSourceBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration["DataSourceConfiguration"] {
+    <<abstract>>
+    #createDataSource(properties: DataSourceProperties, type: Class<? extends DataSource>) T
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Dbcp["DataSourceConfiguration.Dbcp"] {
+    +dataSource(properties: DataSourceProperties) org.apache.commons.dbcp.BasicDataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Dbcp2["DataSourceConfiguration.Dbcp2"] {
+    +dataSource(properties: DataSourceProperties) org.apache.commons.dbcp2.BasicDataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Generic["DataSourceConfiguration.Generic"] {
+    +dataSource(properties: DataSourceProperties) DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Hikari["DataSourceConfiguration.Hikari"] {
+    +dataSource(properties: DataSourceProperties) HikariDataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Tomcat["DataSourceConfiguration.Tomcat"] {
+    +dataSource(properties: DataSourceProperties) org.apache.tomcat.jdbc.pool.DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializedEvent["DataSourceInitializedEvent"] {
+    +DataSourceInitializedEvent(source: DataSource)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializer["DataSourceInitializer"] {
+    -applicationContext : ApplicationContext
+    -dataSource : DataSource
+    -initialized : boolean
+    -logger : Log
+    -properties : DataSourceProperties
+    ~DataSourceInitializer(properties: DataSourceProperties, applicationContext: ApplicationContext)
+    -doGetResources(location: String) Resource[]
+    -getResources(propertyName: String, locations: List<String>, validate: boolean) List<Resource>
+    -getScripts(propertyName: String, resources: List<String>, fallback: String) List<Resource>
+    +init()
+    +onApplicationEvent(event: DataSourceInitializedEvent)
+    -runDataScripts()
+    -runSchemaScripts()
+    -runScripts(resources: List<Resource>, username: String, password: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializerPostProcessor["DataSourceInitializerPostProcessor"] {
+    -beanFactory : BeanFactory
+    -order : int
+    +getOrder() int
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializerPostProcessor_Registrar["DataSourceInitializerPostProcessor.Registrar"] {
+    -BEAN_NAME : String
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializerTests["DataSourceInitializerTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +init()
+    +multipleScriptsAppliedInLexicalOrder()
+    +restore()
+    +testDataSourceInitialized()
+    +testDataSourceInitializedWithDataCredentials()
+    +testDataSourceInitializedWithExplicitScript()
+    +testDataSourceInitializedWithExplicitSqlScriptEncoding()
+    +testDataSourceInitializedWithInvalidDataResource()
+    +testDataSourceInitializedWithInvalidSchemaResource()
+    +testDataSourceInitializedWithMultipleScripts()
+    +testDataSourceInitializedWithSchemaCredentials()
+    +testDefaultDataSourceDoesNotExists()
+    +testInitializationDisabled()
+    +testTwoDataSources()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializerTests_ReverseOrderResourceLoader["DataSourceInitializerTests.ReverseOrderResourceLoader"] {
+    -resolver : ResourcePatternResolver
+    ~ReverseOrderResourceLoader(loader: ResourceLoader)
+    +getClassLoader() ClassLoader
+    +getResource(location: String) Resource
+    +getResources(locationPattern: String) Resource[]
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializerTests_TwoDataSources["DataSourceInitializerTests.TwoDataSources"] {
+    +oneDataSource() DataSource
+    +twoDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceJsonSerializationTests["DataSourceJsonSerializationTests"] {
+    +serializerFactory()
+    +serializerWithMixin()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceJsonSerializationTests_DataSourceJson["DataSourceJsonSerializationTests.DataSourceJson"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceJsonSerializationTests_GenericSerializerModifier["DataSourceJsonSerializationTests.GenericSerializerModifier"] {
+    -conversionService : ConversionService
+    +changeProperties(config: SerializationConfig, beanDesc: BeanDescription, beanProperties: List<BeanPropertyWriter>) List<BeanPropertyWriter>
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceJsonSerializationTests_TomcatDataSourceSerializer["DataSourceJsonSerializationTests.TomcatDataSourceSerializer"] {
+    -conversionService : ConversionService
+    +serialize(value: DataSource, jgen: JsonGenerator, provider: SerializerProvider)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties["DataSourceProperties"] {
+    -classLoader : ClassLoader
+    -continueOnError : boolean
+    -data : List<String>
+    -dataPassword : String
+    -dataUsername : String
+    -driverClassName : String
+    -embeddedDatabaseConnection : EmbeddedDatabaseConnection
+    -environment : Environment
+    -generateUniqueName : boolean
+    -initialize : boolean
+    -jndiName : String
+    -name : String
+    -password : String
+    -platform : String
+    -schema : List<String>
+    -schemaPassword : String
+    -schemaUsername : String
+    -separator : String
+    -sqlScriptEncoding : Charset
+    -type : Class<? extends DataSource>
+    -uniqueName : String
+    -url : String
+    -username : String
+    -xa : Xa
+    +afterPropertiesSet()
+    -determineDatabaseName() String
+    +determineDriverClassName() String
+    +determinePassword() String
+    +determineUrl() String
+    +determineUsername() String
+    -driverClassIsLoadable() boolean
+    +getClassLoader() ClassLoader
+    +getData() List<String>
+    +getDataPassword() String
+    +getDataUsername() String
+    +getDriverClassName() String
+    +getJndiName() String
+    +getName() String
+    +getPassword() String
+    +getPlatform() String
+    +getSchema() List<String>
+    +getSchemaPassword() String
+    +getSchemaUsername() String
+    +getSeparator() String
+    +getSqlScriptEncoding() Charset
+    +getType() Class<? extends DataSource>
+    +getUrl() String
+    +getUsername() String
+    +getXa() Xa
+    +initializeDataSourceBuilder() DataSourceBuilder
+    +isContinueOnError() boolean
+    +isGenerateUniqueName() boolean
+    +isInitialize() boolean
+    +setBeanClassLoader(classLoader: ClassLoader)
+    +setContinueOnError(continueOnError: boolean)
+    +setData(data: List<String>)
+    +setDataPassword(dataPassword: String)
+    +setDataUsername(dataUsername: String)
+    +setDriverClassName(driverClassName: String)
+    +setEnvironment(environment: Environment)
+    +setGenerateUniqueName(generateUniqueName: boolean)
+    +setInitialize(initialize: boolean)
+    +setJndiName(jndiName: String)
+    +setName(name: String)
+    +setPassword(password: String)
+    +setPlatform(platform: String)
+    +setSchema(schema: List<String>)
+    +setSchemaPassword(schemaPassword: String)
+    +setSchemaUsername(schemaUsername: String)
+    +setSeparator(separator: String)
+    +setSqlScriptEncoding(sqlScriptEncoding: Charset)
+    +setType(type: Class<? extends DataSource>)
+    +setUrl(url: String)
+    +setUsername(username: String)
+    +setXa(xa: Xa)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties_DataSourceBeanCreationException["DataSourceProperties.DataSourceBeanCreationException"] {
+    ~DataSourceBeanCreationException(connection: EmbeddedDatabaseConnection, environment: Environment, property: String)
+    -getMessage(connection: EmbeddedDatabaseConnection, environment: Environment, property: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties_Xa["DataSourceProperties.Xa"] {
+    -dataSourceClassName : String
+    -properties : Map<String, String>
+    +getDataSourceClassName() String
+    +getProperties() Map<String, String>
+    +setDataSourceClassName(dataSourceClassName: String)
+    +setProperties(properties: Map<String, String>)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourcePropertiesTests["DataSourcePropertiesTests"] {
+    +thrown : ExpectedException
+    +determineCredentialsForDataScripts()
+    +determineCredentialsForSchemaScripts()
+    +determineDriver()
+    +determineDriverWithExplicitConfig()
+    +determinePassword()
+    +determinePasswordWithExplicitConfig()
+    +determineUrl()
+    +determineUrlWithExplicitConfig()
+    +determineUrlWithGenerateUniqueName()
+    +determineUrlWithNoEmbeddedSupport()
+    +determineUsername()
+    +determineUsernameWithExplicitConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceTransactionManagerAutoConfiguration["DataSourceTransactionManagerAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceTransactionManagerAutoConfiguration_DataSourceTransactionManagerConfiguration["DataSourceTransactionManagerAutoConfiguration.DataSourceTransactionManagerConfiguration"] {
+    -dataSource : DataSource
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    ~DataSourceTransactionManagerConfiguration(dataSource: DataSource, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    +transactionManager(properties: DataSourceProperties) DataSourceTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceTransactionManagerAutoConfigurationTests["DataSourceTransactionManagerAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +testCustomizeDataSourceTransactionManagerUsingProperties()
+    +testDataSourceExists()
+    +testExistingTransactionManager()
+    +testManualConfiguration()
+    +testMultiDataSource()
+    +testMultiDataSourceUsingPrimary()
+    +testNoDataSourceExists()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_DataSourceTransactionManagerAutoConfigurationTests_TransactionManagerConfiguration["DataSourceTransactionManagerAutoConfigurationTests.TransactionManagerConfiguration"] {
+    +myTransactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDataSourceConfiguration["EmbeddedDataSourceConfiguration"] {
+    -classLoader : ClassLoader
+    -database : EmbeddedDatabase
+    -properties : DataSourceProperties
+    +EmbeddedDataSourceConfiguration(properties: DataSourceProperties)
+    +close()
+    +dataSource() EmbeddedDatabase
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDataSourceConfigurationTests["EmbeddedDataSourceConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +closeContext()
+    +defaultEmbeddedDatabase()
+    +generateUniqueName()
+    -getDatabaseName(dataSource: DataSource) String
+    -load() AnnotationConfigApplicationContext
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnection["EmbeddedDatabaseConnection"] {
+    -DEFAULT_DATABASE_NAME : String
+    -driverClass : String
+    ~override : EmbeddedDatabaseConnection
+    -type : EmbeddedDatabaseType
+    -url : String
+    ~EmbeddedDatabaseConnection(type: EmbeddedDatabaseType, driverClass: String, url: String)
+    +get(classLoader: ClassLoader) EmbeddedDatabaseConnection
+    +getDriverClassName() String
+    +getType() EmbeddedDatabaseType
+    +getUrl() String
+    +getUrl(databaseName: String) String
+    +isEmbedded(dataSource: DataSource) boolean
+    +isEmbedded(driverClass: String) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnection_IsEmbedded["EmbeddedDatabaseConnection.IsEmbedded"] {
+    +doInConnection(connection: Connection) Boolean
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnectionTests["EmbeddedDatabaseConnectionTests"] {
+    +thrown : ExpectedException
+    +derbyCustomDatabaseName()
+    +getUrlWithNoDatabaseName()
+    +h2CustomDatabaseName()
+    +hsqlCustomDatabaseName()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HidePackagesClassLoader["HidePackagesClassLoader"] {
+    -hiddenPackages : String[]
+    ~HidePackagesClassLoader()
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HikariDataSourceConfigurationTests["HikariDataSourceConfigurationTests"] {
+    -PREFIX : String
+    -context : AnnotationConfigApplicationContext
+    +getField(target: Class<?>, name: String) T
+    +restore()
+    +testDataSourceDefaultsPreserved()
+    +testDataSourceExists()
+    +testDataSourceGenericPropertiesOverridden()
+    +testDataSourcePropertiesOverridden()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HikariDataSourceConfigurationTests_HikariDataSourceConfiguration["HikariDataSourceConfigurationTests.HikariDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HikariDriverConfigurationFailureAnalyzer["HikariDriverConfigurationFailureAnalyzer"] {
+    -EXPECTED_MESSAGE : String
+    #analyze(rootFailure: Throwable, cause: IllegalStateException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HikariDriverConfigurationFailureAnalyzerTests["HikariDriverConfigurationFailureAnalyzerTests"] {
+    -createFailure(configuration: Class<?>) BeanCreationException
+    +failureAnalysisIsPerformed()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    +unrelatedIllegalStateExceptionIsSkipped()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_HikariDriverConfigurationFailureAnalyzerTests_TestConfiguration["HikariDriverConfigurationFailureAnalyzerTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_JdbcTemplateAutoConfiguration["JdbcTemplateAutoConfiguration"] {
+    -dataSource : DataSource
+    +JdbcTemplateAutoConfiguration(dataSource: DataSource)
+    +jdbcTemplate() JdbcTemplate
+    +namedParameterJdbcTemplate() NamedParameterJdbcTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JdbcTemplateAutoConfigurationTests["JdbcTemplateAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +init()
+    +restore()
+    +testExistingCustomJdbcTemplate()
+    +testExistingCustomNamedParameterJdbcTemplate()
+    +testJdbcTemplateExists()
+    +testJdbcTemplateExistsWithCustomDataSource()
+    +testMultiDataSource()
+    +testMultiDataSourceUsingPrimary()
+    +testNamedParameterJdbcTemplateExists()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JdbcTemplateAutoConfigurationTests_CustomConfiguration["JdbcTemplateAutoConfigurationTests.CustomConfiguration"] {
+    +customJdbcOperations(dataSource: DataSource) JdbcOperations
+    +customNamedParameterJdbcOperations(dataSource: DataSource) NamedParameterJdbcOperations
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JdbcTemplateAutoConfigurationTests_TestDataSourceConfiguration["JdbcTemplateAutoConfigurationTests.TestDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JndiDataSourceAutoConfiguration["JndiDataSourceAutoConfiguration"] {
+    -context : ApplicationContext
+    +JndiDataSourceAutoConfiguration(context: ApplicationContext)
+    +dataSource(properties: DataSourceProperties) DataSource
+    -excludeMBeanIfNecessary(candidate: Object, beanName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JndiDataSourceAutoConfigurationTests["JndiDataSourceAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    -initialContextFactory : String
+    -threadContextClassLoader : ClassLoader
+    +close()
+    -configureJndi(name: String, dataSource: DataSource)
+    +dataSourceIsAvailableFromJndi()
+    +mbeanDataSourceIsExcludedFromExport()
+    +mbeanDataSourceIsExcludedFromExportByAllExporters()
+    +setupJndi()
+    +setupThreadContextClassLoader()
+    +standardDataSourceIsNotExcludedFromExport()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JndiDataSourceAutoConfigurationTests_AnotherMBeanExporterConfiguration["JndiDataSourceAutoConfigurationTests.AnotherMBeanExporterConfiguration"] {
+    ~anotherMbeanExporter() MBeanExporter
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_JndiDataSourceAutoConfigurationTests_MBeanExporterConfiguration["JndiDataSourceAutoConfigurationTests.MBeanExporterConfiguration"] {
+    ~mbeanExporter() MBeanExporter
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_MultiDataSourceConfiguration["MultiDataSourceConfiguration"] {
+    +test1DataSource() DataSource
+    +test2DataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_MultiDataSourceUsingPrimaryConfiguration["MultiDataSourceUsingPrimaryConfiguration"] {
+    +test1DataSource() DataSource
+    +test2DataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_TestDataSource["TestDataSource"] {
+    +TestDataSource(name: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_TomcatDataSourceConfigurationTests["TomcatDataSourceConfigurationTests"] {
+    -PREFIX : String
+    -context : AnnotationConfigApplicationContext
+    -assertDataSourceHasInterceptors(ds: DataSourceProxy)
+    +getField(target: Class<?>, name: String) T
+    +init()
+    +restore()
+    +testDataSourceDefaultsPreserved()
+    +testDataSourceExists()
+    +testDataSourcePropertiesOverridden()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_TomcatDataSourceConfigurationTests_TomcatDataSourceConfiguration["TomcatDataSourceConfigurationTests.TomcatDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfiguration["XADataSourceAutoConfiguration"] {
+    -classLoader : ClassLoader
+    -properties : DataSourceProperties
+    -wrapper : XADataSourceWrapper
+    -xaDataSource : XADataSource
+    -bindXaProperties(target: XADataSource, properties: DataSourceProperties)
+    -createXaDataSource() XADataSource
+    -createXaDataSourceInstance(className: String) XADataSource
+    +dataSource() DataSource
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfigurationTests["XADataSourceAutoConfigurationTests"] {
+    -createContext(configuration: Class<?>) ApplicationContext
+    +createFromClass()
+    +createFromUrl()
+    +wrapExistingXaDataSource()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfigurationTests_FromProperties["XADataSourceAutoConfigurationTests.FromProperties"] {
+    +wrapper() MockXADataSourceWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfigurationTests_MockXADataSourceWrapper["XADataSourceAutoConfigurationTests.MockXADataSourceWrapper"] {
+    -dataSource : XADataSource
+    +getXaDataSource() XADataSource
+    +wrapDataSource(dataSource: XADataSource) DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfigurationTests_WrapExisting["XADataSourceAutoConfigurationTests.WrapExisting"] {
+    +wrapper() MockXADataSourceWrapper
+    +xaDataSource() XADataSource
+  }
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Dbcp --|> java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Dbcp2 --|> java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Hikari --|> java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration_Tomcat --|> java_org_springframework_boot_autoconfigure_jdbc_DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceInitializer --> java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties : properties
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties --> java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnection : embeddedDatabaseConnection
+  java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties --* java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties_Xa : xa
+  java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDataSourceConfiguration --> java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties : properties
+  java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnection --> java_org_springframework_boot_autoconfigure_jdbc_EmbeddedDatabaseConnection : override
+  java_org_springframework_boot_autoconfigure_jdbc_XADataSourceAutoConfiguration --> java_org_springframework_boot_autoconfigure_jdbc_DataSourceProperties : properties

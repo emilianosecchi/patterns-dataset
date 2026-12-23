@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_websocket_JettyWebSocketContainerCustomizer["JettyWebSocketContainerCustomizer"] {
+    #doCustomize(container: JettyEmbeddedServletContainerFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_TomcatWebSocketContainerCustomizer["TomcatWebSocketContainerCustomizer"] {
+    -TOMCAT_7_LISTENER_TYPE : String
+    -TOMCAT_8_LISTENER_TYPE : String
+    -WS_LISTENER : String
+    -addListener(context: Context, listenerType: Class<?>)
+    +doCustomize(tomcatContainer: TomcatEmbeddedServletContainerFactory)
+    -findListenerType() Class<?>
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_UndertowWebSocketContainerCustomizer["UndertowWebSocketContainerCustomizer"] {
+    #doCustomize(container: UndertowEmbeddedServletContainerFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_UndertowWebSocketContainerCustomizer_WebsocketDeploymentInfoCustomizer["UndertowWebSocketContainerCustomizer.WebsocketDeploymentInfoCustomizer"] {
+    +customize(deploymentInfo: DeploymentInfo)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfiguration["WebSocketAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfiguration_JettyWebSocketConfiguration["WebSocketAutoConfiguration.JettyWebSocketConfiguration"] {
+    +websocketContainerCustomizer() JettyWebSocketContainerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfiguration_TomcatWebSocketConfiguration["WebSocketAutoConfiguration.TomcatWebSocketConfiguration"] {
+    +websocketContainerCustomizer() TomcatWebSocketContainerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfiguration_UndertowWebSocketConfiguration["WebSocketAutoConfiguration.UndertowWebSocketConfiguration"] {
+    +websocketContainerCustomizer() UndertowWebSocketContainerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests["WebSocketAutoConfigurationTests"] {
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    +close()
+    +createContext()
+    +jettyServerContainerIsAvailableFromTheServletContext()
+    -serverContainerIsAvailableFromTheServletContext()
+    +tomcatServerContainerIsAvailableFromTheServletContext()
+    +uninstallUrlStreamHandlerFactory()
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_CommonConfiguration["WebSocketAutoConfigurationTests.CommonConfiguration"] {
+    +embeddedServletContainerCustomizerBeanPostProcessor() EmbeddedServletContainerCustomizerBeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_JettyConfiguration["WebSocketAutoConfigurationTests.JettyConfiguration"] {
+    +servletContainerFactory() EmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_TomcatConfiguration["WebSocketAutoConfigurationTests.TomcatConfiguration"] {
+    +servletContainerFactory() EmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketContainerCustomizer["WebSocketContainerCustomizer"] {
+    <<abstract>>
+    +customize(container: ConfigurableEmbeddedServletContainer)
+    #doCustomize(container: T)
+    #getContainerType() Class<?>
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfiguration["WebSocketMessagingAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfiguration_WebSocketMessageConverterConfiguration["WebSocketMessagingAutoConfiguration.WebSocketMessageConverterConfiguration"] {
+    -objectMapper : ObjectMapper
+    ~WebSocketMessageConverterConfiguration(objectMapper: ObjectMapper)
+    +configureMessageConverters(messageConverters: List<MessageConverter>) boolean
+    +registerStompEndpoints(registry: StompEndpointRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfigurationTests["WebSocketMessagingAutoConfigurationTests"] {
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    -sockJsClient : SockJsClient
+    +basicMessagingWithJsonResponse()
+    +basicMessagingWithStringResponse()
+    +customizedConverterTypesMatchDefaultConverterTypes()
+    -getCustomizedConverters() List<MessageConverter>
+    -getDefaultConverters() List<MessageConverter>
+    -performStompSubscription(topic: String) Object
+    +setup()
+    +tearDown()
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfigurationTests_Data["WebSocketMessagingAutoConfigurationTests.Data"] {
+    -bar : String
+    -foo : int
+    ~Data(foo: int, bar: String)
+    +getBar() String
+    +getFoo() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfigurationTests_MessagingController["WebSocketMessagingAutoConfigurationTests.MessagingController"] {
+    ~json() Data
+    ~string() String
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_WebSocketMessagingAutoConfigurationTests_WebSocketMessagingConfiguration["WebSocketMessagingAutoConfigurationTests.WebSocketMessagingConfiguration"] {
+    +configureMessageBroker(registry: MessageBrokerRegistry)
+    +messagingController() MessagingController
+    +registerStompEndpoints(registry: StompEndpointRegistry)
+    +tomcat() TomcatEmbeddedServletContainerFactory
+    +tomcatCustomizer() TomcatWebSocketContainerCustomizer
+  }
+  java_org_springframework_boot_autoconfigure_websocket_JettyWebSocketContainerCustomizer --|> java_org_springframework_boot_autoconfigure_websocket_WebSocketContainerCustomizer
+  java_org_springframework_boot_autoconfigure_websocket_TomcatWebSocketContainerCustomizer --|> java_org_springframework_boot_autoconfigure_websocket_WebSocketContainerCustomizer
+  java_org_springframework_boot_autoconfigure_websocket_UndertowWebSocketContainerCustomizer --|> java_org_springframework_boot_autoconfigure_websocket_WebSocketContainerCustomizer
+  java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_JettyConfiguration --|> java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_CommonConfiguration
+  java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_TomcatConfiguration --|> java_org_springframework_boot_autoconfigure_websocket_WebSocketAutoConfigurationTests_CommonConfiguration

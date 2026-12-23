@@ -1,0 +1,85 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mail_JndiSessionConfiguration["JndiSessionConfiguration"] {
+    -properties : MailProperties
+    ~JndiSessionConfiguration(properties: MailProperties)
+    +session() Session
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailProperties["MailProperties"] {
+    -DEFAULT_CHARSET : Charset
+    -defaultEncoding : Charset
+    -host : String
+    -jndiName : String
+    -password : String
+    -port : Integer
+    -properties : Map<String, String>
+    -protocol : String
+    -testConnection : boolean
+    -username : String
+    +getDefaultEncoding() Charset
+    +getHost() String
+    +getJndiName() String
+    +getPassword() String
+    +getPort() Integer
+    +getProperties() Map<String, String>
+    +getProtocol() String
+    +getUsername() String
+    +isTestConnection() boolean
+    +setDefaultEncoding(defaultEncoding: Charset)
+    +setHost(host: String)
+    +setJndiName(jndiName: String)
+    +setPassword(password: String)
+    +setPort(port: Integer)
+    +setProtocol(protocol: String)
+    +setTestConnection(testConnection: boolean)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration["MailSenderAutoConfiguration"] {
+    -properties : MailProperties
+    -session : Session
+    +MailSenderAutoConfiguration(properties: MailProperties, session: ObjectProvider<Session>)
+    -applyProperties(sender: JavaMailSenderImpl)
+    -asProperties(source: Map<String, String>) Properties
+    +mailSender() JavaMailSenderImpl
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition["MailSenderAutoConfiguration.MailSenderCondition"] {
+    ~MailSenderCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition_HostProperty["MailSenderAutoConfiguration.MailSenderCondition.HostProperty"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition_JndiNameProperty["MailSenderAutoConfiguration.MailSenderCondition.JndiNameProperty"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests["MailSenderAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    -initialContextFactory : String
+    -threadContextClassLoader : ClassLoader
+    +thrown : ExpectedException
+    +close()
+    -configureJndiSession(name: String) Session
+    +connectionOnStartup()
+    +connectionOnStartupNotCalled()
+    -doLoad(configs: Class<?>[]) AnnotationConfigApplicationContext
+    +jndiSessionAvailable()
+    +jndiSessionIgnoredIfJndiNameNotSet()
+    +jndiSessionNotAvailableWithJndiName()
+    +jndiSessionNotUsedIfJndiNameNotSet()
+    -load(config: Class<?>)
+    +mailSenderBackOff()
+    +setupJndi()
+    +setupThreadContextClassLoader()
+    +smtpHostNotSet()
+    +smtpHostSet()
+    +smtpHostWithJavaMailProperties()
+    +smtpHostWithSettings()
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests_EmptyConfig["MailSenderAutoConfigurationTests.EmptyConfig"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests_ManualMailConfiguration["MailSenderAutoConfigurationTests.ManualMailConfiguration"] {
+    ~customMailSender() JavaMailSender
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests_MockMailConfiguration["MailSenderAutoConfigurationTests.MockMailConfiguration"] {
+    ~mockMailSender() JavaMailSenderImpl
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderValidatorAutoConfiguration["MailSenderValidatorAutoConfiguration"] {
+    -mailSender : JavaMailSenderImpl
+    +MailSenderValidatorAutoConfiguration(mailSender: JavaMailSenderImpl)
+    +validateConnection()
+  }
+  java_org_springframework_boot_autoconfigure_mail_JndiSessionConfiguration --> java_org_springframework_boot_autoconfigure_mail_MailProperties : properties
+  java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration --> java_org_springframework_boot_autoconfigure_mail_MailProperties : properties

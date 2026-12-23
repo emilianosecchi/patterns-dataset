@@ -1,0 +1,23 @@
+classDiagram
+  class java_sample_hateoas_domain_Customer["Customer"] {
+    -firstName : String
+    -id : Long
+    -lastName : String
+    +Customer(id: Long, firstName: String, lastName: String)
+    +getFirstName() String
+    +getId() Long
+    +getLastName() String
+  }
+  class java_sample_hateoas_domain_CustomerRepository["CustomerRepository"] {
+    <<interface>>
+    ~findAll() List<Customer>
+    ~findOne(id: Long) Customer
+  }
+  class java_sample_hateoas_domain_InMemoryCustomerRepository["InMemoryCustomerRepository"] {
+    -customers : List<Customer>
+    +InMemoryCustomerRepository()
+    +findAll() List<Customer>
+    +findOne(id: Long) Customer
+  }
+  java_sample_hateoas_domain_InMemoryCustomerRepository --* java_sample_hateoas_domain_Customer : customers
+  java_sample_hateoas_domain_InMemoryCustomerRepository ..|> java_sample_hateoas_domain_CustomerRepository

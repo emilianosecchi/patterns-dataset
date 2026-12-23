@@ -1,0 +1,299 @@
+classDiagram
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListener["AnsiOutputApplicationListener"] {
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListenerTests["AnsiOutputApplicationListenerTests"] {
+    -context : ConfigurableApplicationContext
+    +cleanUp()
+    +disabled()
+    +disabledViaApplicationProperties()
+    +enabled()
+    +resetAnsi()
+  }
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListenerTests_Config["AnsiOutputApplicationListenerTests.Config"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener["ConfigFileApplicationListener"] {
+    +ACTIVE_PROFILES_PROPERTY : String
+    +APPLICATION_CONFIGURATION_PROPERTY_SOURCE_NAME : String
+    +CONFIG_LOCATION_PROPERTY : String
+    +CONFIG_NAME_PROPERTY : String
+    -DEFAULT_NAMES : String
+    +DEFAULT_ORDER : int
+    -DEFAULT_PROPERTIES : String
+    -DEFAULT_SEARCH_LOCATIONS : String
+    +INCLUDE_PROFILES_PROPERTY : String
+    -conversionService : ConversionService
+    -logger : DeferredLog
+    -names : String
+    -order : int
+    -searchLocations : String
+    #addPostProcessors(context: ConfigurableApplicationContext)
+    #addPropertySources(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader)
+    #bindToSpringApplication(environment: ConfigurableEnvironment, application: SpringApplication)
+    -configureIgnoreBeanInfo(environment: ConfigurableEnvironment)
+    +getOrder() int
+    ~loadPostProcessors() List<EnvironmentPostProcessor>
+    -onApplicationEnvironmentPreparedEvent(event: ApplicationEnvironmentPreparedEvent)
+    +onApplicationEvent(event: ApplicationEvent)
+    -onApplicationPreparedEvent(event: ApplicationEvent)
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+    +setOrder(order: int)
+    +setSearchLocations(locations: String)
+    +setSearchNames(names: String)
+    +supportsEventType(eventType: Class<? extends ApplicationEvent>) boolean
+    +supportsSourceType(aClass: Class<?>) boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener_ConfigurationPropertySources["ConfigFileApplicationListener.ConfigurationPropertySources"] {
+    -names : String[]
+    -sources : Collection<PropertySource<?>>
+    ~ConfigurationPropertySources(sources: Collection<PropertySource<?>>)
+    +finishAndRelocate(propertySources: MutablePropertySources)
+    +getProperty(name: String) Object
+    +getPropertyNames() String[]
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener_Loader["ConfigFileApplicationListener.Loader"] {
+    -activatedProfiles : boolean
+    -environment : ConfigurableEnvironment
+    -logger : Log
+    -processedProfiles : List<Profile>
+    -profiles : Queue<Profile>
+    -propertiesLoader : PropertySourcesLoader
+    -resourceLoader : ResourceLoader
+    ~Loader(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader)
+    -addConfigurationProperties(configurationSources: ConfigurationPropertySources)
+    -addConfigurationProperties(sources: MutablePropertySources)
+    -addProfiles(profiles: Set<Profile>)
+    -asResolvedSet(value: String, fallback: String) Set<String>
+    -bindSpringProfiles(propertySource: PropertySource<?>) SpringProfiles
+    -bindSpringProfiles(propertySources: PropertySources) SpringProfiles
+    -doLoadIntoGroup(identifier: String, location: String, profile: Profile) PropertySource<?>
+    -environmentHasActiveProfile(profile: String) boolean
+    -getResourceDescription(location: String, resource: Resource) String
+    -getSearchLocations() Set<String>
+    -getSearchNames() Set<String>
+    -getUnprocessedActiveProfiles(initialActiveProfiles: Set<Profile>) List<Profile>
+    -handleProfileProperties(propertySource: PropertySource<?>)
+    -initializeActiveProfiles() Set<Profile>
+    +load()
+    -load(location: String, name: String, profile: Profile)
+    -loadIntoGroup(identifier: String, location: String, profile: Profile) PropertySource<?>
+    -maybeActivateProfiles(profiles: Set<Profile>)
+    -prependProfile(environment: ConfigurableEnvironment, profile: Profile)
+    -removeUnprocessedDefaultProfiles()
+    -resolvePlaceholders(values: List<String>) List<String>
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener_Profile["ConfigFileApplicationListener.Profile"] {
+    -defaultProfile : boolean
+    -name : String
+    ~Profile(name: String)
+    ~Profile(name: String, defaultProfile: boolean)
+    +equals(obj: Object) boolean
+    +getName() String
+    +hashCode() int
+    +isDefaultProfile() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener_PropertySourceOrderingPostProcessor["ConfigFileApplicationListener.PropertySourceOrderingPostProcessor"] {
+    -context : ConfigurableApplicationContext
+    ~PropertySourceOrderingPostProcessor(context: ConfigurableApplicationContext)
+    +getOrder() int
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -reorderSources(environment: ConfigurableEnvironment)
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListener_SpringProfiles["ConfigFileApplicationListener.SpringProfiles"] {
+    -active : List<String>
+    -include : List<String>
+    -asProfileSet(profileNames: List<String>) Set<Profile>
+    +getActive() List<String>
+    ~getActiveProfiles() Set<Profile>
+    +getInclude() List<String>
+    ~getIncludeProfiles() Set<Profile>
+    +setActive(active: List<String>)
+    +setInclude(include: List<String>)
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests["ConfigFileApplicationListenerTests"] {
+    -application : SpringApplication
+    -context : ConfigurableApplicationContext
+    -environment : StandardEnvironment
+    +expected : ExpectedException
+    -initializer : ConfigFileApplicationListener
+    +out : InternalOutputCapture
+    +absoluteResourceDefaultsToFile()
+    +activateProfileFromProfileSpecificProperties()
+    +activeProfilesCanBeConfiguredUsingPlaceholdersResolvedAgainstTheEnvironment()
+    +addBeforeDefaultProperties()
+    +additionalProfilesCanBeIncludedFromAnyPropertySource()
+    +bindsSystemPropertyToSpringApplication()
+    +bindsToSpringApplication()
+    +cleanup()
+    +commandLineWins()
+    -createLogForProfile(profile: String) String
+    +customDefaultProfile()
+    +customDefaultProfileAndActive()
+    +customDefaultProfileAndActiveFromFile()
+    +defaultPropertyAsFallback()
+    +defaultPropertyAsFallbackDuringFileParsing()
+    +disableIgnoreBeanInfoProperty()
+    +loadCustomResource()
+    +loadDefaultPropertiesFile()
+    +loadDefaultYamlDocument()
+    +loadDefaultYamlDocumentNotActivated()
+    +loadProfileEmptySameAsNotSpecified()
+    +loadPropertiesFile()
+    +loadPropertiesThenProfilePropertiesActivatedInFirst()
+    +loadPropertiesThenProfilePropertiesActivatedInSpringApplication()
+    +loadPropertiesThenProfilePropertiesWithOverride()
+    +loadTwoOfThreePropertiesFile()
+    +loadTwoPropertiesFile()
+    +loadTwoPropertiesFiles()
+    +loadTwoPropertiesFilesWithProfiles()
+    +loadTwoPropertiesFilesWithProfilesAndSwitchOneOff()
+    +loadTwoPropertiesFilesWithProfilesAndSwitchOneOffFromSpecificLocation()
+    +loadYamlFile()
+    +localFileTakesPrecedenceOverClasspath()
+    -matchingProfile(profile: String) Condition<ConfigurableEnvironment>
+    -matchingPropertySource(sourceName: String) Condition<ConfigurableEnvironment>
+    +moreSpecificLocationTakesPrecedenceOverRoot()
+    +postProcessorsAreOrderedCorrectly()
+    +profileCanBeIncludedWithoutAnyBeingActive()
+    +profilePropertiesUsedInPlaceholders()
+    +profileSubDocumentInDifferentProfileSpecificFile()
+    +profileSubDocumentInSameProfileSpecificFile()
+    +profilesAddedToEnvironmentAndViaProperty()
+    +profilesAddedToEnvironmentAndViaPropertyDuplicate()
+    +profilesAddedToEnvironmentAndViaPropertyDuplicateEnvironmentWins()
+    +propertySourceAnnotation()
+    +propertySourceAnnotationAndNonActiveProfile()
+    +propertySourceAnnotationInProfile()
+    +propertySourceAnnotationMultipleLocations()
+    +propertySourceAnnotationMultipleLocationsAndName()
+    +propertySourceAnnotationWithName()
+    +propertySourceAnnotationWithPlaceholder()
+    +randomValue()
+    +resetLogging()
+    +setIgnoreBeanInfoPropertyByDefault()
+    +specificNameAndProfileFromExistingSource()
+    +specificResource()
+    +specificResourceAsFile()
+    +specificResourceDefaultsToFile()
+    +systemPropertyWins()
+    +twoProfilesFromProperties()
+    -validateProfilePrecedence()
+    +yamlProfileCanBeChanged()
+    +yamlProfiles()
+    +yamlSetsMultiProfiles()
+    +yamlSetsMultiProfilesWhenListProvided()
+    +yamlSetsMultiProfilesWithWhitespace()
+    +yamlSetsProfiles()
+    +yamlTwoProfiles()
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_Config["ConfigFileApplicationListenerTests.Config"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_LowestPrecedenceEnvironmentPostProcessor["ConfigFileApplicationListenerTests.LowestPrecedenceEnvironmentPostProcessor"] {
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_TestConfigFileApplicationListener["ConfigFileApplicationListenerTests.TestConfigFileApplicationListener"] {
+    ~loadPostProcessors() List<EnvironmentPostProcessor>
+  }
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySource["ConfigFileApplicationListenerTests.WithPropertySource"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourceAndName["ConfigFileApplicationListenerTests.WithPropertySourceAndName"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourceAndProfile["ConfigFileApplicationListenerTests.WithPropertySourceAndProfile"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourceInProfile["ConfigFileApplicationListenerTests.WithPropertySourceInProfile"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourceMultipleLocations["ConfigFileApplicationListenerTests.WithPropertySourceMultipleLocations"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourceMultipleLocationsAndName["ConfigFileApplicationListenerTests.WithPropertySourceMultipleLocationsAndName"]
+  class java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_WithPropertySourcePlaceholders["ConfigFileApplicationListenerTests.WithPropertySourcePlaceholders"]
+  class java_org_springframework_boot_context_config_DelegatingApplicationContextInitializer["DelegatingApplicationContextInitializer"] {
+    -PROPERTY_NAME : String
+    -order : int
+    -applyInitializerClasses(context: ConfigurableApplicationContext, initializerClasses: List<Class<?>>)
+    -applyInitializers(context: ConfigurableApplicationContext, initializers: List<ApplicationContextInitializer<?>>)
+    -getInitializerClass(className: String) Class<?>
+    -getInitializerClasses(env: ConfigurableEnvironment) List<Class<?>>
+    +getOrder() int
+    +initialize(context: ConfigurableApplicationContext)
+    -instantiateInitializer(contextClass: Class<?>, initializerClass: Class<?>) ApplicationContextInitializer<?>
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationContextInitializerTests["DelegatingApplicationContextInitializerTests"] {
+    -initializer : DelegatingApplicationContextInitializer
+    +thrown : ExpectedException
+    +emptyInitializers()
+    +genericNotSuitable()
+    +noInitializers()
+    +noSuchInitializerClass()
+    +notAnInitializerClass()
+    +orderedInitialize()
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationContextInitializerTests_MockInitA["DelegatingApplicationContextInitializerTests.MockInitA"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationContextInitializerTests_MockInitB["DelegatingApplicationContextInitializerTests.MockInitB"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationContextInitializerTests_NotSuitableInit["DelegatingApplicationContextInitializerTests.NotSuitableInit"] {
+    +initialize(applicationContext: ConfigurableWebApplicationContext)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationListener["DelegatingApplicationListener"] {
+    -PROPERTY_NAME : String
+    -multicaster : SimpleApplicationEventMulticaster
+    -order : int
+    -getListeners(environment: ConfigurableEnvironment) List<ApplicationListener<ApplicationEvent>>
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEvent)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationListenerTests["DelegatingApplicationListenerTests"] {
+    -context : StaticApplicationContext
+    -listener : DelegatingApplicationListener
+    +thrown : ExpectedException
+    +close()
+    +emptyInitializers()
+    +noInitializers()
+    +orderedInitialize()
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationListenerTests_MockInitA["DelegatingApplicationListenerTests.MockInitA"] {
+    +onApplicationEvent(event: ContextRefreshedEvent)
+  }
+  class java_org_springframework_boot_context_config_DelegatingApplicationListenerTests_MockInitB["DelegatingApplicationListenerTests.MockInitB"] {
+    +onApplicationEvent(event: ContextRefreshedEvent)
+  }
+  class java_org_springframework_boot_context_config_RandomValuePropertySource["RandomValuePropertySource"] {
+    -PREFIX : String
+    +RANDOM_PROPERTY_SOURCE_NAME : String
+    -logger : Log
+    +RandomValuePropertySource()
+    +RandomValuePropertySource(name: String)
+    +addToEnvironment(environment: ConfigurableEnvironment)
+    -getNextIntInRange(range: String) int
+    -getNextLongInRange(range: String) long
+    +getProperty(name: String) Object
+    -getRandomBytes() Object
+    -getRandomValue(type: String) Object
+    -getRange(type: String, prefix: String) String
+  }
+  class java_org_springframework_boot_context_config_RandomValuePropertySourceTests["RandomValuePropertySourceTests"] {
+    -source : RandomValuePropertySource
+    +intMax()
+    +intRange()
+    +intValue()
+    +longMax()
+    +longOverflow()
+    +longRange()
+    +longValue()
+    +notRandom()
+    +string()
+    +uuidValue()
+  }
+  class java_org_springframework_boot_context_config_ResourceNotFoundException["ResourceNotFoundException"] {
+    -propertyName : String
+    -resource : Resource
+    +ResourceNotFoundException(propertyName: String, resource: Resource)
+    +getPropertyName() String
+    +getResource() Resource
+  }
+  java_org_springframework_boot_context_config_ConfigFileApplicationListener_Loader --> java_org_springframework_boot_context_config_ConfigFileApplicationListener_Profile : processedProfiles
+  java_org_springframework_boot_context_config_ConfigFileApplicationListener_Loader --> java_org_springframework_boot_context_config_ConfigFileApplicationListener_Profile : profiles
+  java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests --* java_org_springframework_boot_context_config_ConfigFileApplicationListener : initializer
+  java_org_springframework_boot_context_config_ConfigFileApplicationListenerTests_TestConfigFileApplicationListener --|> java_org_springframework_boot_context_config_ConfigFileApplicationListener
+  java_org_springframework_boot_context_config_DelegatingApplicationContextInitializerTests --* java_org_springframework_boot_context_config_DelegatingApplicationContextInitializer : initializer
+  java_org_springframework_boot_context_config_DelegatingApplicationListenerTests --* java_org_springframework_boot_context_config_DelegatingApplicationListener : listener
+  java_org_springframework_boot_context_config_RandomValuePropertySourceTests --* java_org_springframework_boot_context_config_RandomValuePropertySource : source

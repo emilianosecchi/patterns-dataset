@@ -1,0 +1,485 @@
+classDiagram
+  class java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBean["AbstractFilterRegistrationBean"] {
+    <<abstract>>
+    -ASYNC_DISPATCHER_TYPES : EnumSet<DispatcherType>
+    -DEFAULT_URL_MAPPINGS : String[]
+    -NON_ASYNC_DISPATCHER_TYPES : EnumSet<DispatcherType>
+    #REQUEST_WRAPPER_FILTER_MAX_ORDER : int
+    -dispatcherTypes : EnumSet<DispatcherType>
+    -logger : Log
+    -matchAfter : boolean
+    -servletNames : Set<String>
+    -servletRegistrationBeans : Set<ServletRegistrationBean>
+    -urlPatterns : Set<String>
+    ~AbstractFilterRegistrationBean()
+    +addServletNames()
+    +addServletRegistrationBeans()
+    +addUrlPatterns()
+    #configure(registration: FilterRegistration.Dynamic)
+    +getFilter() Filter
+    +getServletNames() Collection<String>
+    +getServletRegistrationBeans() Collection<ServletRegistrationBean>
+    +getUrlPatterns() Collection<String>
+    +isMatchAfter() boolean
+    +onStartup(servletContext: ServletContext)
+    +setDispatcherTypes(dispatcherTypes: EnumSet<DispatcherType>)
+    +setDispatcherTypes(first: DispatcherType)
+    +setMatchAfter(matchAfter: boolean)
+    +setServletNames(servletNames: Collection<String>)
+    +setServletRegistrationBeans(servletRegistrationBeans: Collection<? extends ServletRegistrationBean>)
+    +setUrlPatterns(urlPatterns: Collection<String>)
+  }
+  class java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBeanTests["AbstractFilterRegistrationBeanTests"] {
+    <<abstract>>
+    -ASYNC_DISPATCHER_TYPES : EnumSet<DispatcherType>
+    -NON_ASYNC_DISPATCHER_TYPES : EnumSet<DispatcherType>
+    ~registration : FilterRegistration.Dynamic
+    ~servletContext : ServletContext
+    +thrown : ExpectedException
+    +addServletNameMustNotBeNull()
+    +addServletRegistrationBeanMustNotBeNull()
+    +addUrlPatternMustNotBeNull()
+    #createFilterRegistrationBean() AbstractFilterRegistrationBean
+    +deducedName()
+    +disable()
+    #getExpectedFilter() Filter
+    #mockServletRegistration(name: String) ServletRegistrationBean
+    +modifyInitParameters()
+    +setServletNameMustNotBeNull()
+    +setServletRegistrationBeanMustNotBeNull()
+    +setServletRegistrationBeanReplacesValue()
+    +setUrlPatternMustNotBeNull()
+    +setupMocks()
+    +specificName()
+    +startupWithDefaults()
+    +startupWithSpecifiedValues()
+    +withSpecificDispatcherTypes()
+    +withSpecificDispatcherTypesEnumSet()
+  }
+  class java_org_springframework_boot_web_servlet_DelegatingFilterProxyRegistrationBean["DelegatingFilterProxyRegistrationBean"] {
+    -applicationContext : ApplicationContext
+    -targetBeanName : String
+    +DelegatingFilterProxyRegistrationBean(targetBeanName: String)
+    +getFilter() Filter
+    #getTargetBeanName() String
+    -getWebApplicationContext() WebApplicationContext
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_web_servlet_DelegatingFilterProxyRegistrationBeanTests["DelegatingFilterProxyRegistrationBeanTests"] {
+    -applicationContext : GenericWebApplicationContext
+    -mockFilterInitialized : ThreadLocal<Boolean>
+    #createFilterRegistrationBean() AbstractFilterRegistrationBean
+    +createServletRegistrationBeanMustNotBeNull()
+    #getExpectedFilter() Filter
+    +getFilterUsesDelegatingFilterProxy()
+    +initShouldNotCauseEarlyInitialization()
+    +nameDefaultsToTargetBeanName()
+    +targetBeanNameMustNotBeEmpty()
+    +targetBeanNameMustNotBeNull()
+  }
+  class java_org_springframework_boot_web_servlet_DelegatingFilterProxyRegistrationBeanTests_MockFilter["DelegatingFilterProxyRegistrationBeanTests.MockFilter"] {
+    ~MockFilter()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+  }
+  class java_org_springframework_boot_web_servlet_ErrorPage["ErrorPage"] {
+    -exception : Class<? extends Throwable>
+    -path : String
+    -status : HttpStatus
+    +ErrorPage(exception: Class<? extends Throwable>, path: String)
+    +ErrorPage(path: String)
+    +ErrorPage(status: HttpStatus, path: String)
+    +equals(obj: Object) boolean
+    +getException() Class<? extends Throwable>
+    +getExceptionName() String
+    +getPath() String
+    +getStatus() HttpStatus
+    +getStatusCode() int
+    +hashCode() int
+    +isGlobal() boolean
+  }
+  class java_org_springframework_boot_web_servlet_ErrorPageRegistrar["ErrorPageRegistrar"] {
+    <<interface>>
+    ~registerErrorPages(registry: ErrorPageRegistry)
+  }
+  class java_org_springframework_boot_web_servlet_ErrorPageRegistrarBeanPostProcessor["ErrorPageRegistrarBeanPostProcessor"] {
+    -beanFactory : ListableBeanFactory
+    -registrars : List<ErrorPageRegistrar>
+    -getRegistrars() Collection<ErrorPageRegistrar>
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -postProcessBeforeInitialization(registry: ErrorPageRegistry)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_web_servlet_ErrorPageRegistry["ErrorPageRegistry"] {
+    <<interface>>
+    ~addErrorPages()
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationBean["FilterRegistrationBean"] {
+    +REQUEST_WRAPPER_FILTER_MAX_ORDER : int
+    -filter : Filter
+    +FilterRegistrationBean()
+    +FilterRegistrationBean(filter: Filter)
+    +getFilter() Filter
+    +setFilter(filter: Filter)
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationBeanTests["FilterRegistrationBeanTests"] {
+    -filter : MockFilter
+    +constructFilterMustNotBeNull()
+    #createFilterRegistrationBean() AbstractFilterRegistrationBean
+    +createServletRegistrationBeanMustNotBeNull()
+    #getExpectedFilter() Filter
+    +setFilter()
+    +setFilterMustNotBeNull()
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationIntegrationTests["FilterRegistrationIntegrationTests"] {
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    +cleanUp()
+    -load(configuration: Class<?>)
+    +normalFiltersAreRegistered()
+    +scopedTargetFiltersAreNotRegistered()
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationIntegrationTests_ContainerConfiguration["FilterRegistrationIntegrationTests.ContainerConfiguration"] {
+    +servletContainerFactory() TomcatEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationIntegrationTests_FilterConfiguration["FilterRegistrationIntegrationTests.FilterConfiguration"] {
+    +myFilter() Filter
+  }
+  class java_org_springframework_boot_web_servlet_FilterRegistrationIntegrationTests_ScopedTargetFilterConfiguration["FilterRegistrationIntegrationTests.ScopedTargetFilterConfiguration"] {
+    +myFilter() Filter
+  }
+  class java_org_springframework_boot_web_servlet_MultipartConfigFactory["MultipartConfigFactory"] {
+    -fileSizeThreshold : int
+    -location : String
+    -maxFileSize : long
+    -maxRequestSize : long
+    +createMultipartConfig() MultipartConfigElement
+    -parseSize(size: String) long
+    +setFileSizeThreshold(fileSizeThreshold: String)
+    +setFileSizeThreshold(fileSizeThreshold: int)
+    +setLocation(location: String)
+    +setMaxFileSize(maxFileSize: String)
+    +setMaxFileSize(maxFileSize: long)
+    +setMaxRequestSize(maxRequestSize: String)
+    +setMaxRequestSize(maxRequestSize: long)
+  }
+  class java_org_springframework_boot_web_servlet_MultipartConfigFactoryTests["MultipartConfigFactoryTests"] {
+    +create()
+    +createWithStringSizes()
+    +sensibleDefaults()
+  }
+  class java_org_springframework_boot_web_servlet_RegistrationBean["RegistrationBean"] {
+    <<abstract>>
+    -asyncSupported : boolean
+    -enabled : boolean
+    -initParameters : Map<String, String>
+    -name : String
+    -order : int
+    +addInitParameter(name: String, value: String)
+    #configure(registration: Registration.Dynamic)
+    +getInitParameters() Map<String, String>
+    #getOrDeduceName(value: Object) String
+    +getOrder() int
+    +isAsyncSupported() boolean
+    +isEnabled() boolean
+    +setAsyncSupported(asyncSupported: boolean)
+    +setEnabled(enabled: boolean)
+    +setInitParameters(initParameters: Map<String, String>)
+    +setName(name: String)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentHandler["ServletComponentHandler"] {
+    <<abstract>>
+    -annotationType : Class<? extends Annotation>
+    -typeFilter : TypeFilter
+    #ServletComponentHandler(annotationType: Class<? extends Annotation>)
+    #doHandle(attributes: Map<String, Object>, beanDefinition: ScannedGenericBeanDefinition, registry: BeanDefinitionRegistry)
+    #extractInitParameters(attributes: Map<String, Object>) Map<String, String>
+    #extractUrlPatterns(attribute: String, attributes: Map<String, Object>) String[]
+    ~getTypeFilter() TypeFilter
+    ~handle(beanDefinition: ScannedGenericBeanDefinition, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentRegisteringPostProcessor["ServletComponentRegisteringPostProcessor"] {
+    -HANDLERS : List<ServletComponentHandler>
+    -applicationContext : ApplicationContext
+    -packagesToScan : Set<String>
+    ~ServletComponentRegisteringPostProcessor(packagesToScan: Set<String>)
+    -createComponentProvider() ClassPathScanningCandidateComponentProvider
+    ~getPackagesToScan() Set<String>
+    -isRunningInEmbeddedContainer() boolean
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -scanPackage(componentProvider: ClassPathScanningCandidateComponentProvider, packageToScan: String)
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentScanIntegrationTests["ServletComponentScanIntegrationTests"] {
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    +cleanUp()
+    +componentsAreRegistered()
+    +multipartConfigIsHonoured()
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentScanIntegrationTests_TestConfiguration["ServletComponentScanIntegrationTests.TestConfiguration"] {
+    +servletContainerFactory() TomcatEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrar["ServletComponentScanRegistrar"] {
+    -BEAN_NAME : String
+    -addPostProcessor(registry: BeanDefinitionRegistry, packagesToScan: Set<String>)
+    -getPackagesToScan(metadata: AnnotationMetadata) Set<String>
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+    -updatePostProcessor(registry: BeanDefinitionRegistry, packagesToScan: Set<String>)
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests["ServletComponentScanRegistrarTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +after()
+    +packagesConfiguredWithBackPackages()
+    +packagesConfiguredWithBasePackageClasses()
+    +packagesConfiguredWithBothValueAndBasePackages()
+    +packagesConfiguredWithValue()
+    +packagesConfiguredWithValueAsm()
+    +packagesFromMultipleAnnotationsAreMerged()
+  }
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests_AdditionalPackages["ServletComponentScanRegistrarTests.AdditionalPackages"]
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests_BasePackageClasses["ServletComponentScanRegistrarTests.BasePackageClasses"]
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests_BasePackages["ServletComponentScanRegistrarTests.BasePackages"]
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests_ValueAndBasePackages["ServletComponentScanRegistrarTests.ValueAndBasePackages"]
+  class java_org_springframework_boot_web_servlet_ServletComponentScanRegistrarTests_ValuePackages["ServletComponentScanRegistrarTests.ValuePackages"]
+  class java_org_springframework_boot_web_servlet_ServletContextInitializer["ServletContextInitializer"] {
+    <<interface>>
+    ~onStartup(servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeans["ServletContextInitializerBeans"] {
+    -DISPATCHER_SERVLET_NAME : String
+    -initializers : MultiValueMap<Class<?>, ServletContextInitializer>
+    -logger : Log
+    -seen : Set<Object>
+    -sortedList : List<ServletContextInitializer>
+    +ServletContextInitializerBeans(beanFactory: ListableBeanFactory)
+    -addAdaptableBeans(beanFactory: ListableBeanFactory)
+    -addAsRegistrationBean(beanFactory: ListableBeanFactory, type: Class<T>, adapter: RegistrationBeanAdapter<T>)
+    -addAsRegistrationBean(beanFactory: ListableBeanFactory, type: Class<T>, beanType: Class<B>, adapter: RegistrationBeanAdapter<T>)
+    -addServletContextInitializerBean(beanName: String, initializer: ServletContextInitializer, beanFactory: ListableBeanFactory)
+    -addServletContextInitializerBean(type: Class<?>, beanName: String, initializer: ServletContextInitializer, beanFactory: ListableBeanFactory, source: Object)
+    -addServletContextInitializerBeans(beanFactory: ListableBeanFactory)
+    -getMultipartConfig(beanFactory: ListableBeanFactory) MultipartConfigElement
+    -getOrder(value: Object) int
+    -getOrderedBeansOfType(beanFactory: ListableBeanFactory, type: Class<T>) List<Entry<String, T>>
+    -getOrderedBeansOfType(beanFactory: ListableBeanFactory, type: Class<T>, excludes: Set<?>) List<Entry<String, T>>
+    -getResourceDescription(beanName: String, beanFactory: ListableBeanFactory) String
+    +iterator() Iterator<ServletContextInitializer>
+    +size() int
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_FilterRegistrationBeanAdapter["ServletContextInitializerBeans.FilterRegistrationBeanAdapter"] {
+    +createRegistrationBean(name: String, source: Filter, totalNumberOfSourceBeans: int) RegistrationBean
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_RegistrationBeanAdapter["ServletContextInitializerBeans.RegistrationBeanAdapter"] {
+    <<interface>>
+    ~createRegistrationBean(name: String, source: T, totalNumberOfSourceBeans: int) RegistrationBean
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_ServletListenerRegistrationBeanAdapter["ServletContextInitializerBeans.ServletListenerRegistrationBeanAdapter"] {
+    +createRegistrationBean(name: String, source: EventListener, totalNumberOfSourceBeans: int) RegistrationBean
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_ServletRegistrationBeanAdapter["ServletContextInitializerBeans.ServletRegistrationBeanAdapter"] {
+    -multipartConfig : MultipartConfigElement
+    ~ServletRegistrationBeanAdapter(multipartConfig: MultipartConfigElement)
+    +createRegistrationBean(name: String, source: Servlet, totalNumberOfSourceBeans: int) RegistrationBean
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests["ServletContextInitializerBeansTests"] {
+    -context : ConfigurableApplicationContext
+    +filterThatImplementsServletContextInitializerIsOnlyRegisteredOnce()
+    -load(configuration: Class<?>)
+    +servletThatImplementsServletContextInitializerIsOnlyRegisteredOnce()
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_FilterConfiguration["ServletContextInitializerBeansTests.FilterConfiguration"] {
+    +testFilter() TestFilter
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_ServletConfiguration["ServletContextInitializerBeansTests.ServletConfiguration"] {
+    +testServlet() TestServlet
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_TestFilter["ServletContextInitializerBeansTests.TestFilter"] {
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+    +onStartup(servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_TestServlet["ServletContextInitializerBeansTests.TestServlet"] {
+    +onStartup(servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_web_servlet_ServletListenerRegistrationBean["ServletListenerRegistrationBean"] {
+    -SUPPORTED_TYPES : Set<Class<?>>
+    -listener : T
+    -logger : Log
+    +ServletListenerRegistrationBean()
+    +ServletListenerRegistrationBean(listener: T)
+    +addInitParameter(name: String, value: String)
+    +getInitParameters() Map<String, String>
+    +getListener() T
+    +getSupportedTypes() Set<Class<?>>
+    +isAsyncSupported() boolean
+    +isSupportedType(listener: EventListener) boolean
+    +onStartup(servletContext: ServletContext)
+    +setAsyncSupported(asyncSupported: boolean)
+    +setInitParameters(initParameters: Map<String, String>)
+    +setListener(listener: T)
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_web_servlet_ServletListenerRegistrationBeanTests["ServletListenerRegistrationBeanTests"] {
+    -listener : ServletContextListener
+    -servletContext : ServletContext
+    +thrown : ExpectedException
+    +cannotRegisterUnsupportedType()
+    +disable()
+    +setupMocks()
+    +startupWithDefaults()
+  }
+  class java_org_springframework_boot_web_servlet_ServletRegistrationBean["ServletRegistrationBean"] {
+    -DEFAULT_MAPPINGS : String[]
+    -alwaysMapUrl : boolean
+    -loadOnStartup : int
+    -logger : Log
+    -multipartConfig : MultipartConfigElement
+    -servlet : Servlet
+    -urlMappings : Set<String>
+    +ServletRegistrationBean()
+    +ServletRegistrationBean(servlet: Servlet)
+    +ServletRegistrationBean(servlet: Servlet, alwaysMapUrl: boolean)
+    +addUrlMappings()
+    #configure(registration: ServletRegistration.Dynamic)
+    +getMultipartConfig() MultipartConfigElement
+    #getServlet() Servlet
+    +getServletName() String
+    +getUrlMappings() Collection<String>
+    +onStartup(servletContext: ServletContext)
+    +setLoadOnStartup(loadOnStartup: int)
+    +setMultipartConfig(multipartConfig: MultipartConfigElement)
+    +setServlet(servlet: Servlet)
+    +setUrlMappings(urlMappings: Collection<String>)
+  }
+  class java_org_springframework_boot_web_servlet_ServletRegistrationBeanTests["ServletRegistrationBeanTests"] {
+    -filterRegistration : FilterRegistration.Dynamic
+    -registration : ServletRegistration.Dynamic
+    -servlet : MockServlet
+    -servletContext : ServletContext
+    +thrown : ExpectedException
+    +addMappingMustNotBeNull()
+    +createMappingMustNotBeNull()
+    +createServletMustNotBeNull()
+    +deducedName()
+    +disable()
+    +modifyInitParameters()
+    +setMappingMustNotBeNull()
+    +setMappingReplacesValue()
+    +setServletMustNotBeNull()
+    +setupMocks()
+    +specificName()
+    +startupWithDefaults()
+    +startupWithDoubleRegistration()
+    +startupWithSpecifiedValues()
+    +withoutDefaultMappings()
+  }
+  class java_org_springframework_boot_web_servlet_WebFilterHandler["WebFilterHandler"] {
+    ~WebFilterHandler()
+    -determineName(attributes: Map<String, Object>, beanDefinition: BeanDefinition) String
+    +doHandle(attributes: Map<String, Object>, beanDefinition: ScannedGenericBeanDefinition, registry: BeanDefinitionRegistry)
+    -extractDispatcherTypes(attributes: Map<String, Object>) EnumSet<DispatcherType>
+  }
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests["WebFilterHandlerTests"] {
+    -handler : WebFilterHandler
+    -registry : SimpleBeanDefinitionRegistry
+    +thrown : ExpectedException
+    +asyncSupported()
+    +defaultFilterConfiguration()
+    +dispatcherTypes()
+    +filterWithCustomName()
+    ~getBeanDefinition(filterClass: Class<?>) BeanDefinition
+    +initParameters()
+    +servletNames()
+    +urlPatterns()
+    +urlPatternsDeclaredTwice()
+    +urlPatternsFromValue()
+  }
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_AsyncSupportedFilter["WebFilterHandlerTests.AsyncSupportedFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter["WebFilterHandlerTests.BaseFilter"] {
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_CustomNameFilter["WebFilterHandlerTests.CustomNameFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_DefaultConfigurationFilter["WebFilterHandlerTests.DefaultConfigurationFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_DispatcherTypesFilter["WebFilterHandlerTests.DispatcherTypesFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_InitParametersFilter["WebFilterHandlerTests.InitParametersFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_ServletNamesFilter["WebFilterHandlerTests.ServletNamesFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsDeclaredTwiceFilter["WebFilterHandlerTests.UrlPatternsDeclaredTwiceFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsFilter["WebFilterHandlerTests.UrlPatternsFilter"]
+  class java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsFromValueFilter["WebFilterHandlerTests.UrlPatternsFromValueFilter"]
+  class java_org_springframework_boot_web_servlet_WebListenerHandler["WebListenerHandler"] {
+    ~WebListenerHandler()
+    #doHandle(attributes: Map<String, Object>, beanDefinition: ScannedGenericBeanDefinition, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_web_servlet_WebListenerHandlerTests["WebListenerHandlerTests"] {
+    -handler : WebListenerHandler
+    -registry : SimpleBeanDefinitionRegistry
+    +listener()
+  }
+  class java_org_springframework_boot_web_servlet_WebListenerHandlerTests_TestListener["WebListenerHandlerTests.TestListener"] {
+    +attributeAdded(event: ServletContextAttributeEvent)
+    +attributeRemoved(event: ServletContextAttributeEvent)
+    +attributeReplaced(event: ServletContextAttributeEvent)
+  }
+  class java_org_springframework_boot_web_servlet_WebServletHandler["WebServletHandler"] {
+    ~WebServletHandler()
+    -determineMultipartConfig(beanDefinition: ScannedGenericBeanDefinition) MultipartConfigElement
+    -determineName(attributes: Map<String, Object>, beanDefinition: BeanDefinition) String
+    +doHandle(attributes: Map<String, Object>, beanDefinition: ScannedGenericBeanDefinition, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests["WebServletHandlerTests"] {
+    -handler : WebServletHandler
+    -registry : SimpleBeanDefinitionRegistry
+    +thrown : ExpectedException
+    +asyncSupported()
+    +defaultServletConfiguration()
+    ~getBeanDefinition(filterClass: Class<?>) BeanDefinition
+    +initParameters()
+    +servletWithCustomName()
+    +urlMappings()
+    +urlMappingsFromValue()
+    +urlPatternsDeclaredTwice()
+  }
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_AsyncSupportedServlet["WebServletHandlerTests.AsyncSupportedServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_CustomNameServlet["WebServletHandlerTests.CustomNameServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_DefaultConfigurationServlet["WebServletHandlerTests.DefaultConfigurationServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_InitParametersServlet["WebServletHandlerTests.InitParametersServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_UrlPatternsDeclaredTwiceServlet["WebServletHandlerTests.UrlPatternsDeclaredTwiceServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_UrlPatternsFromValueServlet["WebServletHandlerTests.UrlPatternsFromValueServlet"]
+  class java_org_springframework_boot_web_servlet_WebServletHandlerTests_UrlPatternsServlet["WebServletHandlerTests.UrlPatternsServlet"]
+  java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBean --* java_org_springframework_boot_web_servlet_ServletRegistrationBean : servletRegistrationBeans
+  java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBean --|> java_org_springframework_boot_web_servlet_RegistrationBean
+  java_org_springframework_boot_web_servlet_DelegatingFilterProxyRegistrationBean --|> java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBean
+  java_org_springframework_boot_web_servlet_DelegatingFilterProxyRegistrationBeanTests --|> java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBeanTests
+  java_org_springframework_boot_web_servlet_ErrorPageRegistrarBeanPostProcessor --> java_org_springframework_boot_web_servlet_ErrorPageRegistrar : registrars
+  java_org_springframework_boot_web_servlet_FilterRegistrationBean --|> java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBean
+  java_org_springframework_boot_web_servlet_FilterRegistrationBeanTests --|> java_org_springframework_boot_web_servlet_AbstractFilterRegistrationBeanTests
+  java_org_springframework_boot_web_servlet_RegistrationBean ..|> java_org_springframework_boot_web_servlet_ServletContextInitializer
+  java_org_springframework_boot_web_servlet_ServletComponentRegisteringPostProcessor --> java_org_springframework_boot_web_servlet_ServletComponentHandler : HANDLERS
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeans --> java_org_springframework_boot_web_servlet_ServletContextInitializer : initializers
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeans --> java_org_springframework_boot_web_servlet_ServletContextInitializer : sortedList
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_FilterRegistrationBeanAdapter ..|> java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_RegistrationBeanAdapter
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_ServletListenerRegistrationBeanAdapter ..|> java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_RegistrationBeanAdapter
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_ServletRegistrationBeanAdapter ..|> java_org_springframework_boot_web_servlet_ServletContextInitializerBeans_RegistrationBeanAdapter
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_TestFilter ..|> java_org_springframework_boot_web_servlet_ServletContextInitializer
+  java_org_springframework_boot_web_servlet_ServletContextInitializerBeansTests_TestServlet ..|> java_org_springframework_boot_web_servlet_ServletContextInitializer
+  java_org_springframework_boot_web_servlet_ServletListenerRegistrationBean --|> java_org_springframework_boot_web_servlet_RegistrationBean
+  java_org_springframework_boot_web_servlet_ServletRegistrationBean --|> java_org_springframework_boot_web_servlet_RegistrationBean
+  java_org_springframework_boot_web_servlet_WebFilterHandler --|> java_org_springframework_boot_web_servlet_ServletComponentHandler
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests --* java_org_springframework_boot_web_servlet_WebFilterHandler : handler
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_AsyncSupportedFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_CustomNameFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_DefaultConfigurationFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_DispatcherTypesFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_InitParametersFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_ServletNamesFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsDeclaredTwiceFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebFilterHandlerTests_UrlPatternsFromValueFilter --|> java_org_springframework_boot_web_servlet_WebFilterHandlerTests_BaseFilter
+  java_org_springframework_boot_web_servlet_WebListenerHandler --|> java_org_springframework_boot_web_servlet_ServletComponentHandler
+  java_org_springframework_boot_web_servlet_WebListenerHandlerTests --* java_org_springframework_boot_web_servlet_WebListenerHandler : handler
+  java_org_springframework_boot_web_servlet_WebServletHandler --|> java_org_springframework_boot_web_servlet_ServletComponentHandler
+  java_org_springframework_boot_web_servlet_WebServletHandlerTests --* java_org_springframework_boot_web_servlet_WebServletHandler : handler

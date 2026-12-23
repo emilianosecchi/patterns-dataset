@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_run_RunCommand["RunCommand"] {
+    +RunCommand()
+    +getUsageHelp() String
+    +stop()
+  }
+  class java_org_springframework_boot_cli_command_run_RunCommand_RunOptionHandler["RunCommand.RunOptionHandler"] {
+    -monitor : Object
+    -quietOption : OptionSpec<Void>
+    -runner : SpringApplicationRunner
+    -verboseOption : OptionSpec<Void>
+    -watchOption : OptionSpec<Void>
+    #doOptions()
+    #run(options: OptionSet) ExitStatus
+    +stop()
+  }
+  class java_org_springframework_boot_cli_command_run_RunCommand_RunOptionHandler_SpringApplicationRunnerConfigurationAdapter["RunCommand.RunOptionHandler.SpringApplicationRunnerConfigurationAdapter"] {
+    ~SpringApplicationRunnerConfigurationAdapter(options: OptionSet, optionHandler: CompilerOptionHandler, repositoryConfiguration: List<RepositoryConfiguration>)
+    +getLogLevel() Level
+    +getScope() GroovyCompilerScope
+    +isQuiet() boolean
+    +isWatchForFileChanges() boolean
+  }
+  class java_org_springframework_boot_cli_command_run_SpringApplicationRunner["SpringApplicationRunner"] {
+    -args : String[]
+    -compiler : GroovyCompiler
+    -configuration : SpringApplicationRunnerConfiguration
+    -fileWatchThread : FileWatchThread
+    -monitor : Object
+    -runThread : RunThread
+    -runnerCounter : int
+    -sources : String[]
+    -watcherCounter : int
+    ~SpringApplicationRunner(configuration: SpringApplicationRunnerConfiguration, sources: String[])
+    -compile() Object[]
+    +compileAndRun()
+    -monitorForChanges()
+    +stop()
+  }
+  class java_org_springframework_boot_cli_command_run_SpringApplicationRunner_FileWatchThread["SpringApplicationRunner.FileWatchThread"] {
+    -previous : long
+    -sources : List<File>
+    ~FileWatchThread()
+    -getSourceFiles() List<File>
+    +run()
+  }
+  class java_org_springframework_boot_cli_command_run_SpringApplicationRunner_RunThread["SpringApplicationRunner.RunThread"] {
+    -applicationContext : Object
+    -compiledSources : Object[]
+    -monitor : Object
+    ~RunThread()
+    +run()
+    +shutdown()
+  }
+  class java_org_springframework_boot_cli_command_run_SpringApplicationRunnerConfiguration["SpringApplicationRunnerConfiguration"] {
+    <<interface>>
+    ~getLogLevel() Level
+    ~isWatchForFileChanges() boolean
+  }
+  class java_org_springframework_boot_cli_command_run_SpringApplicationRunnerTests["SpringApplicationRunnerTests"] {
+    +thrown : ExpectedException
+    +exceptionMessageWhenSourcesContainsNoClasses()
+  }
+  java_org_springframework_boot_cli_command_run_RunCommand_RunOptionHandler --> java_org_springframework_boot_cli_command_run_SpringApplicationRunner : runner
+  java_org_springframework_boot_cli_command_run_RunCommand_RunOptionHandler_SpringApplicationRunnerConfigurationAdapter ..|> java_org_springframework_boot_cli_command_run_SpringApplicationRunnerConfiguration
+  java_org_springframework_boot_cli_command_run_SpringApplicationRunner --> java_org_springframework_boot_cli_command_run_SpringApplicationRunner_FileWatchThread : fileWatchThread
+  java_org_springframework_boot_cli_command_run_SpringApplicationRunner --> java_org_springframework_boot_cli_command_run_SpringApplicationRunnerConfiguration : configuration

@@ -1,0 +1,103 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_EnableOAuth2SsoCondition["EnableOAuth2SsoCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ProtectedResourceDetailsConfiguration["OAuth2ProtectedResourceDetailsConfiguration"] {
+    +oauth2RemoteResource() AuthorizationCodeResourceDetails
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration["OAuth2RestOperationsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_ClientCredentialsCondition["OAuth2RestOperationsConfiguration.ClientCredentialsCondition"] {
+    ~ClientCredentialsCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_ClientCredentialsCondition_ClientCredentialsConfigured["OAuth2RestOperationsConfiguration.ClientCredentialsCondition.ClientCredentialsConfigured"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_ClientCredentialsCondition_NoWebApplication["OAuth2RestOperationsConfiguration.ClientCredentialsCondition.NoWebApplication"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_NoClientCredentialsCondition["OAuth2RestOperationsConfiguration.NoClientCredentialsCondition"] {
+    ~NoClientCredentialsCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_NoClientCredentialsCondition_ClientCredentialsActivated["OAuth2RestOperationsConfiguration.NoClientCredentialsCondition.ClientCredentialsActivated"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_OAuth2ClientIdCondition["OAuth2RestOperationsConfiguration.OAuth2ClientIdCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_RequestScopedConfiguration["OAuth2RestOperationsConfiguration.RequestScopedConfiguration"] {
+    +oauth2ClientContext() DefaultOAuth2ClientContext
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_SessionScopedConfiguration["OAuth2RestOperationsConfiguration.SessionScopedConfiguration"] {
+    +oauth2ClientFilterRegistration(filter: OAuth2ClientContextFilter, security: SecurityProperties) FilterRegistrationBean
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_SessionScopedConfiguration_ClientContextConfiguration["OAuth2RestOperationsConfiguration.SessionScopedConfiguration.ClientContextConfiguration"] {
+    -accessTokenRequest : AccessTokenRequest
+    +ClientContextConfiguration(accessTokenRequest: ObjectProvider<AccessTokenRequest>)
+    +oauth2ClientContext() DefaultOAuth2ClientContext
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfiguration_SingletonScopedConfiguration["OAuth2RestOperationsConfiguration.SingletonScopedConfiguration"] {
+    +oauth2ClientContext() DefaultOAuth2ClientContext
+    +oauth2RemoteResource() ClientCredentialsResourceDetails
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests["OAuth2RestOperationsConfigurationTests"] {
+    -context : ConfigurableApplicationContext
+    -environment : ConfigurableEnvironment
+    +thrown : ExpectedException
+    +clientCredentialsWithClientId()
+    +clientCredentialsWithNoClientId()
+    -initializeContext(configuration: Class<?>, isClientCredentials: boolean)
+    +requestScopedWithClientId()
+    +requestScopedWithNoClientId()
+    +sessionScopedWithClientId()
+    +sessionScopedWithNoClientId()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_ConfigForRequestScopedConfiguration["OAuth2RestOperationsConfigurationTests.ConfigForRequestScopedConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_ConfigForSessionScopedConfiguration["OAuth2RestOperationsConfigurationTests.ConfigForSessionScopedConfiguration"] {
+    +securityProperties() SecurityProperties
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_WebApplicationConfiguration["OAuth2RestOperationsConfigurationTests.WebApplicationConfiguration"] {
+    +embeddedServletContainerFactory() MockEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoCustomConfiguration["OAuth2SsoCustomConfiguration"] {
+    -applicationContext : ApplicationContext
+    -configType : Class<?>
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setImportMetadata(importMetadata: AnnotationMetadata)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoCustomConfiguration_SsoSecurityAdapter["OAuth2SsoCustomConfiguration.SsoSecurityAdapter"] {
+    -configurer : SsoSecurityConfigurer
+    ~SsoSecurityAdapter(applicationContext: ApplicationContext)
+    +invoke(invocation: MethodInvocation) Object
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoDefaultConfiguration["OAuth2SsoDefaultConfiguration"] {
+    -applicationContext : ApplicationContext
+    -sso : OAuth2SsoProperties
+    +OAuth2SsoDefaultConfiguration(applicationContext: ApplicationContext, sso: OAuth2SsoProperties)
+    #configure(http: HttpSecurity)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoDefaultConfiguration_NeedsWebSecurityCondition["OAuth2SsoDefaultConfiguration.NeedsWebSecurityCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoProperties["OAuth2SsoProperties"] {
+    +DEFAULT_LOGIN_PATH : String
+    -filterOrder : Integer
+    -loginPath : String
+    +getFilterOrder() Integer
+    +getLoginPath() String
+    +setFilterOrder(filterOrder: Integer)
+    +setLoginPath(loginPath: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_SsoSecurityConfigurer["SsoSecurityConfigurer"] {
+    -applicationContext : ApplicationContext
+    ~SsoSecurityConfigurer(applicationContext: ApplicationContext)
+    -addAuthenticationEntryPoint(http: HttpSecurity, sso: OAuth2SsoProperties)
+    +configure(http: HttpSecurity)
+    -oauth2SsoFilter(sso: OAuth2SsoProperties) OAuth2ClientAuthenticationProcessingFilter
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_SsoSecurityConfigurer_OAuth2ClientAuthenticationConfigurer["SsoSecurityConfigurer.OAuth2ClientAuthenticationConfigurer"] {
+    -filter : OAuth2ClientAuthenticationProcessingFilter
+    ~OAuth2ClientAuthenticationConfigurer(filter: OAuth2ClientAuthenticationProcessingFilter)
+    +configure(builder: HttpSecurity)
+  }
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_ConfigForRequestScopedConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_WebApplicationConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_ConfigForSessionScopedConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2RestOperationsConfigurationTests_WebApplicationConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoCustomConfiguration_SsoSecurityAdapter --> java_org_springframework_boot_autoconfigure_security_oauth2_client_SsoSecurityConfigurer : configurer
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoDefaultConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoProperties : sso
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2SsoDefaultConfiguration_NeedsWebSecurityCondition --|> java_org_springframework_boot_autoconfigure_security_oauth2_client_EnableOAuth2SsoCondition

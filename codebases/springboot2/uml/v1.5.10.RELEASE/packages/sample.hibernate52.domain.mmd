@@ -1,0 +1,96 @@
+classDiagram
+  class java_sample_hibernate52_domain_City["City"] {
+    -country : String
+    -id : Long
+    -map : String
+    -name : String
+    -serialVersionUID : long
+    -state : String
+    #City()
+    +City(name: String, country: String)
+    +getCountry() String
+    +getMap() String
+    +getName() String
+    +getState() String
+    +toString() String
+  }
+  class java_sample_hibernate52_domain_Hotel["Hotel"] {
+    -address : String
+    -city : City
+    -id : Long
+    -name : String
+    -reviews : Set<Review>
+    -serialVersionUID : long
+    -zip : String
+    #Hotel()
+    +Hotel(city: City, name: String)
+    +getAddress() String
+    +getCity() City
+    +getName() String
+    +getZip() String
+  }
+  class java_sample_hibernate52_domain_HotelSummary["HotelSummary"] {
+    <<interface>>
+    ~getAverageRating() Double
+    ~getAverageRatingRounded() Integer
+    ~getCity() City
+    ~getName() String
+  }
+  class java_sample_hibernate52_domain_Rating["Rating"]
+  class java_sample_hibernate52_domain_RatingCount["RatingCount"] {
+    <<interface>>
+    ~getCount() long
+    ~getRating() Rating
+  }
+  class java_sample_hibernate52_domain_Review["Review"] {
+    -checkInDate : Date
+    -details : String
+    -hotel : Hotel
+    -id : Long
+    -index : int
+    -rating : Rating
+    -serialVersionUID : long
+    -title : String
+    -tripType : TripType
+    #Review()
+    +Review(hotel: Hotel, index: int, details: ReviewDetails)
+    +getCheckInDate() Date
+    +getDetails() String
+    +getHotel() Hotel
+    +getIndex() int
+    +getRating() Rating
+    +getTitle() String
+    +getTripType() TripType
+    +setCheckInDate(checkInDate: Date)
+    +setDetails(details: String)
+    +setRating(rating: Rating)
+    +setTitle(title: String)
+    +setTripType(tripType: TripType)
+  }
+  class java_sample_hibernate52_domain_ReviewDetails["ReviewDetails"] {
+    -checkInDate : Date
+    -details : String
+    -rating : Rating
+    -serialVersionUID : long
+    -title : String
+    -tripType : TripType
+    +ReviewDetails()
+    +getCheckInDate() Date
+    +getDetails() String
+    +getRating() Rating
+    +getTitle() String
+    +getTripType() TripType
+    +setCheckInDate(checkInDate: Date)
+    +setDetails(details: String)
+    +setRating(rating: Rating)
+    +setTitle(title: String)
+    +setTripType(tripType: TripType)
+  }
+  class java_sample_hibernate52_domain_TripType["TripType"]
+  java_sample_hibernate52_domain_Hotel --> java_sample_hibernate52_domain_City : city
+  java_sample_hibernate52_domain_Hotel --> java_sample_hibernate52_domain_Review : reviews
+  java_sample_hibernate52_domain_Review --> java_sample_hibernate52_domain_Hotel : hotel
+  java_sample_hibernate52_domain_Review --> java_sample_hibernate52_domain_Rating : rating
+  java_sample_hibernate52_domain_Review --> java_sample_hibernate52_domain_TripType : tripType
+  java_sample_hibernate52_domain_ReviewDetails --> java_sample_hibernate52_domain_Rating : rating
+  java_sample_hibernate52_domain_ReviewDetails --> java_sample_hibernate52_domain_TripType : tripType

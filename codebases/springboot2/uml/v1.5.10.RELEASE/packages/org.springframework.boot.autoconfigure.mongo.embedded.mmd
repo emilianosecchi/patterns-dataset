@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfiguration["EmbeddedMongoAutoConfiguration"] {
+    -IP4_LOOPBACK_ADDRESS : byte[]
+    -IP6_LOOPBACK_ADDRESS : byte[]
+    -context : ApplicationContext
+    -embeddedProperties : EmbeddedMongoProperties
+    -properties : MongoProperties
+    -runtimeConfig : IRuntimeConfig
+    +EmbeddedMongoAutoConfiguration(properties: MongoProperties, embeddedProperties: EmbeddedMongoProperties, context: ApplicationContext, runtimeConfig: IRuntimeConfig)
+    +embeddedMongoConfiguration() IMongodConfig
+    +embeddedMongoServer(mongodConfig: IMongodConfig) MongodExecutable
+    -getHost() InetAddress
+    -getMongoPorts(sources: MutablePropertySources) Map<String, Object>
+    -getMongodStarter(runtimeConfig: IRuntimeConfig) MongodStarter
+    -setEmbeddedPort(port: int)
+    -setPortProperty(currentContext: ApplicationContext, port: int)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfiguration_EmbeddedMongoDependencyConfiguration["EmbeddedMongoAutoConfiguration.EmbeddedMongoDependencyConfiguration"] {
+    +EmbeddedMongoDependencyConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfiguration_RuntimeConfigConfiguration["EmbeddedMongoAutoConfiguration.RuntimeConfigConfiguration"] {
+    +embeddedMongoRuntimeConfig() IRuntimeConfig
+    -getArtifactStore(logger: Logger) ArtifactStoreBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfiguration_ToStringFriendlyFeatureAwareVersion["EmbeddedMongoAutoConfiguration.ToStringFriendlyFeatureAwareVersion"] {
+    -features : Set<Feature>
+    -version : String
+    -ToStringFriendlyFeatureAwareVersion(version: String, features: Set<Feature>)
+    +asInDownloadPath() String
+    +enabled(feature: Feature) boolean
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfigurationTests["EmbeddedMongoAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    -assertVersionConfiguration(configuredVersion: String, expectedVersion: String)
+    +close()
+    +customFeatures()
+    +customOpLogSizeIsAppliedToConfiguration()
+    +customReplicaSetNameIsAppliedToConfiguration()
+    +customVersion()
+    +defaultStorageConfiguration()
+    +defaultVersion()
+    -load()
+    -load(config: Class<?>)
+    +mongoWritesToCustomDatabaseDir()
+    +portIsAvailableInParentContext()
+    +randomlyAllocatedPortIsAvailableWhenCreatingMongoClient()
+    +specifyPortToZeroAllocateRandomPort()
+    +useRandomPortByDefault()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfigurationTests_MongoClientConfiguration["EmbeddedMongoAutoConfigurationTests.MongoClientConfiguration"] {
+    +mongoClient(port: int) MongoClient
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoProperties["EmbeddedMongoProperties"] {
+    -features : Set<Feature>
+    -storage : Storage
+    -version : String
+    +getFeatures() Set<Feature>
+    +getStorage() Storage
+    +getVersion() String
+    +setFeatures(features: Set<Feature>)
+    +setVersion(version: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoProperties_Storage["EmbeddedMongoProperties.Storage"] {
+    -databaseDir : String
+    -oplogSize : Integer
+    -replSetName : String
+    +getDatabaseDir() String
+    +getOplogSize() Integer
+    +getReplSetName() String
+    +setDatabaseDir(databaseDir: String)
+    +setOplogSize(oplogSize: Integer)
+    +setReplSetName(replSetName: String)
+  }
+  java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoAutoConfiguration --> java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoProperties : embeddedProperties
+  java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoProperties --* java_org_springframework_boot_autoconfigure_mongo_embedded_EmbeddedMongoProperties_Storage : storage

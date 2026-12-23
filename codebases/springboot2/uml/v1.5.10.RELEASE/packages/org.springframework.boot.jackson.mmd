@@ -1,0 +1,91 @@
+classDiagram
+  class java_org_springframework_boot_jackson_JsonComponentModule["JsonComponentModule"] {
+    -beanFactory : BeanFactory
+    -addDeserializerWithDeducedType(deserializer: JsonDeserializer<T>)
+    -addJsonBean(bean: Object)
+    -addJsonBeans(beanFactory: ListableBeanFactory)
+    -addSerializerWithDeducedType(serializer: JsonSerializer<T>)
+    +registerJsonComponents()
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests["JsonComponentModuleTests"] {
+    -context : AnnotationConfigApplicationContext
+    -assertDeserialize(module: Module)
+    -assertSerialize(module: Module)
+    +closeContext()
+    -load()
+    +moduleShouldAllowInnerAbstractClasses()
+    +moduleShouldRegisterDeserializers()
+    +moduleShouldRegisterInnerClasses()
+    +moduleShouldRegisterSerializers()
+  }
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass["JsonComponentModuleTests.ComponentWithInnerAbstractClass"]
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass_AbstractSerializer["JsonComponentModuleTests.ComponentWithInnerAbstractClass.AbstractSerializer"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass_ConcreteSerializer["JsonComponentModuleTests.ComponentWithInnerAbstractClass.ConcreteSerializer"]
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests_OnlyDeserializer["JsonComponentModuleTests.OnlyDeserializer"]
+  class java_org_springframework_boot_jackson_JsonComponentModuleTests_OnlySerializer["JsonComponentModuleTests.OnlySerializer"]
+  class java_org_springframework_boot_jackson_JsonObjectDeserializer["JsonObjectDeserializer"] {
+    <<abstract>>
+    +deserialize(jp: JsonParser, ctxt: DeserializationContext) T
+    #deserializeObject(jsonParser: JsonParser, context: DeserializationContext, codec: ObjectCodec, tree: JsonNode) T
+    #getRequiredNode(tree: JsonNode, fieldName: String) JsonNode
+    #nullSafeValue(jsonNode: JsonNode, type: Class<D>) D
+  }
+  class java_org_springframework_boot_jackson_JsonObjectDeserializerTests["JsonObjectDeserializerTests"] {
+    -testDeserializer : TestJsonObjectDeserializer<Object>
+    +thrown : ExpectedException
+    +deserializeObjectShouldReadJson()
+    +getRequiredNodeWhenNodeIsFoundShouldReturnNode()
+    +getRequiredNodeWhenNodeIsNullNodeShouldThrowException()
+    +getRequiredNodeWhenNodeIsNullShouldThrowException()
+    +getRequiredNodeWhenTreeIsNullShouldThrowException()
+    +nullSafeValueWhenClassIsBigDecimalShouldReturnBigDecimal()
+    +nullSafeValueWhenClassIsBigIntegerShouldReturnBigInteger()
+    +nullSafeValueWhenClassIsBooleanShouldReturnBoolean()
+    +nullSafeValueWhenClassIsDoubleShouldReturnDouble()
+    +nullSafeValueWhenClassIsFloatShouldReturnFloat()
+    +nullSafeValueWhenClassIsIntegerShouldReturnInteger()
+    +nullSafeValueWhenClassIsLongShouldReturnLong()
+    +nullSafeValueWhenClassIsNullShouldThrowException()
+    +nullSafeValueWhenClassIsShortShouldReturnShort()
+    +nullSafeValueWhenClassIsStringShouldReturnString()
+    +nullSafeValueWhenClassIsUnknownShouldThrowException()
+    +nullSafeValueWhenValueIsNullShouldReturnNull()
+  }
+  class java_org_springframework_boot_jackson_JsonObjectDeserializerTests_TestJsonObjectDeserializer["JsonObjectDeserializerTests.TestJsonObjectDeserializer"] {
+    #deserializeObject(jsonParser: JsonParser, context: DeserializationContext, codec: ObjectCodec, tree: JsonNode) T
+    +testGetRequiredNode(tree: JsonNode, fieldName: String) JsonNode
+    +testNullSafeValue(jsonNode: JsonNode, type: Class<D>) D
+  }
+  class java_org_springframework_boot_jackson_JsonObjectSerializer["JsonObjectSerializer"] {
+    <<abstract>>
+    +serialize(value: T, jgen: JsonGenerator, provider: SerializerProvider)
+    #serializeObject(value: T, jgen: JsonGenerator, provider: SerializerProvider)
+  }
+  class java_org_springframework_boot_jackson_JsonObjectSerializerTests["JsonObjectSerializerTests"] {
+    +serializeObjectShouldWriteJson()
+  }
+  class java_org_springframework_boot_jackson_NameAndAge["NameAndAge"] {
+    -age : int
+    -name : String
+    +NameAndAge(name: String, age: int)
+    +getAge() int
+    +getName() String
+  }
+  class java_org_springframework_boot_jackson_NameAndAgeJsonComponent["NameAndAgeJsonComponent"]
+  class java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Deserializer["NameAndAgeJsonComponent.Deserializer"] {
+    #deserializeObject(jsonParser: JsonParser, context: DeserializationContext, codec: ObjectCodec, tree: JsonNode) NameAndAge
+  }
+  class java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Serializer["NameAndAgeJsonComponent.Serializer"] {
+    #serializeObject(value: NameAndAge, jgen: JsonGenerator, provider: SerializerProvider)
+  }
+  java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass_AbstractSerializer --|> java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Serializer
+  java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass_ConcreteSerializer --|> java_org_springframework_boot_jackson_JsonComponentModuleTests_ComponentWithInnerAbstractClass_AbstractSerializer
+  java_org_springframework_boot_jackson_JsonComponentModuleTests_OnlyDeserializer --|> java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Deserializer
+  java_org_springframework_boot_jackson_JsonComponentModuleTests_OnlySerializer --|> java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Serializer
+  java_org_springframework_boot_jackson_JsonObjectDeserializerTests --* java_org_springframework_boot_jackson_JsonObjectDeserializerTests_TestJsonObjectDeserializer : testDeserializer
+  java_org_springframework_boot_jackson_JsonObjectDeserializerTests_TestJsonObjectDeserializer --|> java_org_springframework_boot_jackson_JsonObjectDeserializer
+  java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Deserializer --|> java_org_springframework_boot_jackson_JsonObjectDeserializer
+  java_org_springframework_boot_jackson_NameAndAgeJsonComponent_Serializer --|> java_org_springframework_boot_jackson_JsonObjectSerializer

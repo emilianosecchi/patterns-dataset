@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_reader_CompositeMetricReader["CompositeMetricReader"] {
+    -readers : List<MetricReader>
+    +CompositeMetricReader()
+    +count() long
+    +findAll() Iterable<Metric<?>>
+    +findOne(metricName: String) Metric<?>
+  }
+  class java_org_springframework_boot_actuate_metrics_reader_MetricReader["MetricReader"] {
+    <<interface>>
+    ~count() long
+    ~findAll() Iterable<Metric<?>>
+    ~findOne(metricName: String) Metric<?>
+  }
+  class java_org_springframework_boot_actuate_metrics_reader_MetricRegistryMetricReader["MetricRegistryMetricReader"] {
+    -logger : Log
+    -monitor : Object
+    -names : Map<String, String>
+    -numberKeys : Map<Class<?>, Set<String>>
+    -registry : MetricRegistry
+    -reverse : MultiValueMap<String, String>
+    +MetricRegistryMetricReader(registry: MetricRegistry)
+    +count() long
+    +findAll() Iterable<Metric<?>>
+    +findOne(metricName: String) Metric<?>
+    -getMetric(metric: Object, metricName: String) Number
+    -getNumberKeys(metric: Object) Set<String>
+    +onCounterAdded(name: String, counter: Counter)
+    +onCounterRemoved(name: String)
+    +onGaugeAdded(name: String, gauge: Gauge<?>)
+    +onGaugeRemoved(name: String)
+    +onHistogramAdded(name: String, histogram: Histogram)
+    +onHistogramRemoved(name: String)
+    +onMeterAdded(name: String, meter: Meter)
+    +onMeterRemoved(name: String)
+    +onTimerAdded(name: String, timer: Timer)
+    +onTimerRemoved(name: String)
+    -remove(name: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_reader_MetricRegistryMetricReaderTests["MetricRegistryMetricReaderTests"] {
+    -metricReader : MetricRegistryMetricReader
+    -metricRegistry : MetricRegistry
+    +nonNumberGaugesAreTolerated()
+    +numberGauge()
+  }
+  class java_org_springframework_boot_actuate_metrics_reader_PrefixMetricReader["PrefixMetricReader"] {
+    <<interface>>
+    ~findAll(prefix: String) Iterable<Metric<?>>
+  }
+  java_org_springframework_boot_actuate_metrics_reader_CompositeMetricReader --* java_org_springframework_boot_actuate_metrics_reader_MetricReader : readers
+  java_org_springframework_boot_actuate_metrics_reader_CompositeMetricReader ..|> java_org_springframework_boot_actuate_metrics_reader_MetricReader
+  java_org_springframework_boot_actuate_metrics_reader_MetricRegistryMetricReader ..|> java_org_springframework_boot_actuate_metrics_reader_MetricReader
+  java_org_springframework_boot_actuate_metrics_reader_MetricRegistryMetricReaderTests --* java_org_springframework_boot_actuate_metrics_reader_MetricRegistryMetricReader : metricReader

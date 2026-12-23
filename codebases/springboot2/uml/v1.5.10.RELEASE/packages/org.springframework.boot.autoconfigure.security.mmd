@@ -1,0 +1,314 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration["AuthenticationManagerConfiguration"] {
+    -logger : Log
+    +authenticationManager(configuration: AuthenticationConfiguration) AuthenticationManager
+    +authenticationManagerConfigurationListener() AuthenticationManagerConfigurationListener
+    +springBootAuthenticationConfigurerAdapter(securityProperties: SecurityProperties, dependencies: List<SecurityPrerequisite>) SpringBootAuthenticationConfigurerAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration_AuthenticationManagerConfigurationListener["AuthenticationManagerConfiguration.AuthenticationManagerConfigurationListener"] {
+    -context : ApplicationContext
+    -eventPublisher : AuthenticationEventPublisher
+    +afterSingletonsInstantiated()
+    -configureAuthenticationManager(manager: AuthenticationManager)
+  }
+  class java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration_DefaultInMemoryUserDetailsManagerConfigurer["AuthenticationManagerConfiguration.DefaultInMemoryUserDetailsManagerConfigurer"] {
+    -securityProperties : SecurityProperties
+    ~DefaultInMemoryUserDetailsManagerConfigurer(securityProperties: SecurityProperties)
+    +configure(auth: AuthenticationManagerBuilder)
+    -setField(target: Object, name: String, value: Object)
+  }
+  class java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration_SpringBootAuthenticationConfigurerAdapter["AuthenticationManagerConfiguration.SpringBootAuthenticationConfigurerAdapter"] {
+    -securityProperties : SecurityProperties
+    ~SpringBootAuthenticationConfigurerAdapter(securityProperties: SecurityProperties)
+    +init(auth: AuthenticationManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_security_BootGlobalAuthenticationConfiguration["BootGlobalAuthenticationConfiguration"] {
+    +bootGlobalAuthenticationConfigurationAdapter(context: ApplicationContext) BootGlobalAuthenticationConfigurationAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_security_BootGlobalAuthenticationConfiguration_BootGlobalAuthenticationConfigurationAdapter["BootGlobalAuthenticationConfiguration.BootGlobalAuthenticationConfigurationAdapter"] {
+    -context : ApplicationContext
+    -logger : Log
+    ~BootGlobalAuthenticationConfigurationAdapter(context: ApplicationContext)
+    +init(auth: AuthenticationManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_security_FallbackWebSecurityAutoConfiguration["FallbackWebSecurityAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_Http401AuthenticationEntryPoint["Http401AuthenticationEntryPoint"] {
+    -headerValue : String
+    +Http401AuthenticationEntryPoint(headerValue: String)
+    +commence(request: HttpServletRequest, response: HttpServletResponse, authException: AuthenticationException)
+  }
+  class java_org_springframework_boot_autoconfigure_security_IgnoredRequestCustomizer["IgnoredRequestCustomizer"] {
+    <<interface>>
+    ~customize(configurer: IgnoredRequestConfigurer)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAuthorizeMode["SecurityAuthorizeMode"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfiguration["SecurityAutoConfiguration"] {
+    +authenticationEventPublisher(publisher: ApplicationEventPublisher) DefaultAuthenticationEventPublisher
+    +securityProperties() SecurityProperties
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests["SecurityAutoConfigurationTests"] {
+    -context : AnnotationConfigWebApplicationContext
+    +close()
+    +customFilterDispatcherTypes()
+    +defaultFilterDispatcherTypes()
+    -pingAuthenticationListener()
+    +testAuthenticationManagerCreated()
+    +testCustomAuthenticationDoesNotAuthenticateWithBootSecurityUser()
+    +testCustomFilterOrder()
+    +testDefaultAuthenticationManagerMakesUserDetailsAvailable()
+    +testDefaultFilterOrder()
+    +testDefaultFilterOrderWithSecurityAdapter()
+    +testDefaultUsernamePassword()
+    +testDisableBasicAuthOnApplicationPaths()
+    +testDisableIgnoredStaticApplicationPaths()
+    +testEventPublisherInjected()
+    +testFilterIsNotRegisteredInNonWeb()
+    +testJpaCoexistsHappily()
+    +testOverrideAuthenticationManager()
+    +testOverrideAuthenticationManagerAndInjectIntoSecurityFilter()
+    +testOverrideAuthenticationManagerWithBuilderAndInjectBuilderIntoSecurityFilter()
+    +testOverrideAuthenticationManagerWithBuilderAndInjectIntoSecurityFilter()
+    +testSecurityEvaluationContextExtensionSupport()
+    +testWebConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_AuthenticationListener["SecurityAutoConfigurationTests.AuthenticationListener"] {
+    -event : ApplicationEvent
+    +onApplicationEvent(event: AbstractAuthenticationEvent)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_AuthenticationManagerCustomizer["SecurityAutoConfigurationTests.AuthenticationManagerCustomizer"] {
+    +init(auth: AuthenticationManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_EntityConfiguration["SecurityAutoConfigurationTests.EntityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_SecurityCustomizer["SecurityAutoConfigurationTests.SecurityCustomizer"] {
+    ~authenticationManager : AuthenticationManager
+    #SecurityCustomizer(authenticationManager: AuthenticationManager)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_TestAuthenticationConfiguration["SecurityAutoConfigurationTests.TestAuthenticationConfiguration"] {
+    -authenticationManager : AuthenticationManager
+    +myAuthenticationManager() AuthenticationManager
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_UserDetailsSecurityCustomizer["SecurityAutoConfigurationTests.UserDetailsSecurityCustomizer"] {
+    -userDetails : UserDetailsService
+    #configure(http: HttpSecurity)
+    +getUserDetails() UserDetailsService
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_WebSecurity["SecurityAutoConfigurationTests.WebSecurity"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityAutoConfigurationTests_WorkaroundSecurityCustomizer["SecurityAutoConfigurationTests.WorkaroundSecurityCustomizer"] {
+    -authenticationManager : AuthenticationManager
+    -builder : AuthenticationManagerBuilder
+    #WorkaroundSecurityCustomizer(builder: AuthenticationManagerBuilder)
+    #configure(http: HttpSecurity)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityDataConfiguration["SecurityDataConfiguration"] {
+    +securityEvaluationContextExtension() SecurityEvaluationContextExtension
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfiguration["SecurityFilterAutoConfiguration"] {
+    -DEFAULT_FILTER_NAME : String
+    -getDispatcherTypes(securityProperties: SecurityProperties) EnumSet<DispatcherType>
+    +securityFilterChainRegistration(securityProperties: SecurityProperties) DelegatingFilterProxyRegistrationBean
+    +securityProperties() SecurityProperties
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests["SecurityFilterAutoConfigurationEarlyInitializationTests"] {
+    +testSecurityFilterDoesNotCauseEarlyInitialization()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_Config["SecurityFilterAutoConfigurationEarlyInitializationTests.Config"] {
+    +containerFactory() TomcatEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_ConverterBean["SecurityFilterAutoConfigurationEarlyInitializationTests.ConverterBean"] {
+    +convert(source: SourceType) DestinationType
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_DeserializerBean["SecurityFilterAutoConfigurationEarlyInitializationTests.DeserializerBean"] {
+    ~conversionService : ConversionService
+    +DeserializerBean()
+    +deserialize(p: JsonParser, ctxt: DeserializationContext) SourceType
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_DestinationType["SecurityFilterAutoConfigurationEarlyInitializationTests.DestinationType"] {
+    +bar : String
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_ExampleController["SecurityFilterAutoConfigurationEarlyInitializationTests.ExampleController"] {
+    -conversionService : ConversionService
+    +convert()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_JacksonModuleBean["SecurityFilterAutoConfigurationEarlyInitializationTests.JacksonModuleBean"] {
+    -serialVersionUID : long
+    +JacksonModuleBean(myDeser: DeserializerBean)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationEarlyInitializationTests_SourceType["SecurityFilterAutoConfigurationEarlyInitializationTests.SourceType"] {
+    +foo : String
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationTests["SecurityFilterAutoConfigurationTests"] {
+    +filterAutoConfigurationWorksWithoutSecurityAutoConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityFilterAutoConfigurationTests_Config["SecurityFilterAutoConfigurationTests.Config"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityPrerequisite["SecurityPrerequisite"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties["SecurityProperties"] {
+    +ACCESS_OVERRIDE_ORDER : int
+    +BASIC_AUTH_ORDER : int
+    +DEFAULT_FILTER_ORDER : int
+    +IGNORED_ORDER : int
+    -basic : Basic
+    -enableCsrf : boolean
+    -filterDispatcherTypes : Set<String>
+    -filterOrder : int
+    -headers : Headers
+    -ignored : List<String>
+    -requireSsl : boolean
+    -sessions : SessionCreationPolicy
+    -user : User
+    +getBasic() Basic
+    +getFilterDispatcherTypes() Set<String>
+    +getFilterOrder() int
+    +getHeaders() Headers
+    +getIgnored() List<String>
+    +getSessions() SessionCreationPolicy
+    +getUser() User
+    +isEnableCsrf() boolean
+    +isRequireSsl() boolean
+    +setBasic(basic: Basic)
+    +setEnableCsrf(enableCsrf: boolean)
+    +setFilterDispatcherTypes(filterDispatcherTypes: Set<String>)
+    +setFilterOrder(filterOrder: int)
+    +setIgnored(ignored: List<String>)
+    +setRequireSsl(requireSsl: boolean)
+    +setSessions(sessions: SessionCreationPolicy)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties_Basic["SecurityProperties.Basic"] {
+    -authorizeMode : SecurityAuthorizeMode
+    -enabled : boolean
+    -path : String[]
+    -realm : String
+    +getAuthorizeMode() SecurityAuthorizeMode
+    +getPath() String[]
+    +getRealm() String
+    +isEnabled() boolean
+    +setAuthorizeMode(authorizeMode: SecurityAuthorizeMode)
+    +setEnabled(enabled: boolean)
+    +setPath()
+    +setRealm(realm: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers["SecurityProperties.Headers"] {
+    -cache : boolean
+    -contentSecurityPolicy : String
+    -contentSecurityPolicyMode : ContentSecurityPolicyMode
+    -contentType : boolean
+    -frame : boolean
+    -hsts : HSTS
+    -xss : boolean
+    +getContentSecurityPolicy() String
+    +getContentSecurityPolicyMode() ContentSecurityPolicyMode
+    +getHsts() HSTS
+    +isCache() boolean
+    +isContentType() boolean
+    +isFrame() boolean
+    +isXss() boolean
+    +setCache(cache: boolean)
+    +setContentSecurityPolicy(contentSecurityPolicy: String)
+    +setContentSecurityPolicyMode(contentSecurityPolicyMode: ContentSecurityPolicyMode)
+    +setContentType(contentType: boolean)
+    +setFrame(frame: boolean)
+    +setHsts(hsts: HSTS)
+    +setXss(xss: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers_ContentSecurityPolicyMode["SecurityProperties.Headers.ContentSecurityPolicyMode"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers_HSTS["SecurityProperties.Headers.HSTS"]
+  class java_org_springframework_boot_autoconfigure_security_SecurityProperties_User["SecurityProperties.User"] {
+    -defaultPassword : boolean
+    -name : String
+    -password : String
+    -role : List<String>
+    +getName() String
+    +getPassword() String
+    +getRole() List<String>
+    +isDefaultPassword() boolean
+    +setName(name: String)
+    +setPassword(password: String)
+    +setRole(role: List<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SecurityPropertiesTests["SecurityPropertiesTests"] {
+    -binder : RelaxedDataBinder
+    -security : SecurityProperties
+    +init()
+    +testBindingIgnoredDisable()
+    +testBindingIgnoredEmpty()
+    +testBindingIgnoredMultiValued()
+    +testBindingIgnoredMultiValuedList()
+    +testBindingIgnoredSingleValued()
+    +testDefaultPasswordAutogeneratedIfEmpty()
+    +testDefaultPasswordAutogeneratedIfUnresolvedPlaceholder()
+    +testRole()
+    +testRoles()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration["SpringBootWebSecurityConfiguration"] {
+    -DEFAULT_IGNORED : List<String>
+    +configureHeaders(configurer: HeadersConfigurer<?>, headers: SecurityProperties.Headers)
+    +defaultIgnoredRequestsCustomizer(server: ServerProperties, security: SecurityProperties, errorController: ObjectProvider<ErrorController>) IgnoredRequestCustomizer
+    +ignoredPathsWebSecurityConfigurerAdapter(customizers: List<IgnoredRequestCustomizer>) IgnoredPathsWebSecurityConfigurerAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_ApplicationNoWebSecurityConfigurerAdapter["SpringBootWebSecurityConfiguration.ApplicationNoWebSecurityConfigurerAdapter"] {
+    #configure(http: HttpSecurity)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_ApplicationWebSecurityConfigurerAdapter["SpringBootWebSecurityConfiguration.ApplicationWebSecurityConfigurerAdapter"] {
+    -security : SecurityProperties
+    #ApplicationWebSecurityConfigurerAdapter(security: SecurityProperties)
+    #configure(http: HttpSecurity)
+    -entryPoint() AuthenticationEntryPoint
+    -getSecureApplicationPaths() String[]
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_DefaultIgnoredRequestCustomizer["SpringBootWebSecurityConfiguration.DefaultIgnoredRequestCustomizer"] {
+    -errorController : ErrorController
+    -security : SecurityProperties
+    -server : ServerProperties
+    ~DefaultIgnoredRequestCustomizer(server: ServerProperties, security: SecurityProperties, errorController: ErrorController)
+    +customize(configurer: IgnoredRequestConfigurer)
+    -getIgnored(security: SecurityProperties) List<String>
+    -normalizePath(errorPath: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_IgnoredPathsWebSecurityConfigurerAdapter["SpringBootWebSecurityConfiguration.IgnoredPathsWebSecurityConfigurerAdapter"] {
+    -customizers : List<IgnoredRequestCustomizer>
+    ~IgnoredPathsWebSecurityConfigurerAdapter(customizers: List<IgnoredRequestCustomizer>)
+    +configure(builder: WebSecurity)
+    +init(builder: WebSecurity)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfigurationTests["SpringBootWebSecurityConfigurationTests"] {
+    -context : ConfigurableApplicationContext
+    +close()
+    +contentSecurityPolicyConfiguration()
+    +contentSecurityPolicyReportOnlyConfiguration()
+    +defaultHeaderConfiguration()
+    +securityHeadersCanBeDisabled()
+    +testHiddenHttpMethodFilterOrderedFirst()
+    +testWebConfigurationFilterChainBadCredentials()
+    +testWebConfigurationFilterChainUnauthenticated()
+    +testWebConfigurationFilterChainUnauthenticatedWithAuthorizeModeAuthenticated()
+    +testWebConfigurationFilterChainUnauthenticatedWithAuthorizeModeNone()
+    +testWebConfigurationInjectGlobalAuthentication()
+    +testWebConfigurationOverrideGlobalAuthentication()
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfigurationTests_DenyPostRequestConfig["SpringBootWebSecurityConfigurationTests.DenyPostRequestConfig"] {
+    #configure(http: HttpSecurity)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfigurationTests_TestInjectWebConfiguration["SpringBootWebSecurityConfigurationTests.TestInjectWebConfiguration"] {
+    -auth : AuthenticationManagerBuilder
+    #TestInjectWebConfiguration(auth: AuthenticationManagerBuilder)
+    +init(web: WebSecurity)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfigurationTests_TestWebConfiguration["SpringBootWebSecurityConfigurationTests.TestWebConfiguration"] {
+    #configure(http: HttpSecurity)
+    +init(auth: AuthenticationManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfigurationTests_VanillaWebConfiguration["SpringBootWebSecurityConfigurationTests.VanillaWebConfiguration"]
+  java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration_DefaultInMemoryUserDetailsManagerConfigurer --> java_org_springframework_boot_autoconfigure_security_SecurityProperties : securityProperties
+  java_org_springframework_boot_autoconfigure_security_AuthenticationManagerConfiguration_SpringBootAuthenticationConfigurerAdapter --> java_org_springframework_boot_autoconfigure_security_SecurityProperties : securityProperties
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties --* java_org_springframework_boot_autoconfigure_security_SecurityProperties_Basic : basic
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties --* java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers : headers
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties ..|> java_org_springframework_boot_autoconfigure_security_SecurityPrerequisite
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties_Basic --> java_org_springframework_boot_autoconfigure_security_SecurityAuthorizeMode : authorizeMode
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers --> java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers_ContentSecurityPolicyMode : contentSecurityPolicyMode
+  java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers --> java_org_springframework_boot_autoconfigure_security_SecurityProperties_Headers_HSTS : hsts
+  java_org_springframework_boot_autoconfigure_security_SecurityPropertiesTests --* java_org_springframework_boot_autoconfigure_security_SecurityProperties : security
+  java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_ApplicationWebSecurityConfigurerAdapter --> java_org_springframework_boot_autoconfigure_security_SecurityProperties : security
+  java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_DefaultIgnoredRequestCustomizer --> java_org_springframework_boot_autoconfigure_security_SecurityProperties : security
+  java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_DefaultIgnoredRequestCustomizer ..|> java_org_springframework_boot_autoconfigure_security_IgnoredRequestCustomizer
+  java_org_springframework_boot_autoconfigure_security_SpringBootWebSecurityConfiguration_IgnoredPathsWebSecurityConfigurerAdapter --> java_org_springframework_boot_autoconfigure_security_IgnoredRequestCustomizer : customizers

@@ -1,0 +1,147 @@
+classDiagram
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile["ClassLoaderFile"] {
+    -contents : byte[]
+    -kind : Kind
+    -lastModified : long
+    -serialVersionUID : long
+    +ClassLoaderFile(kind: Kind, contents: byte[])
+    +ClassLoaderFile(kind: Kind, lastModified: long, contents: byte[])
+    +getContents() byte[]
+    +getKind() Kind
+    +getLastModified() long
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile_Kind["ClassLoaderFile.Kind"]
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileRepository["ClassLoaderFileRepository"] {
+    <<interface>>
+    ~NONE : ClassLoaderFileRepository
+    ~getFile(name: String) ClassLoaderFile
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileTests["ClassLoaderFileTests"] {
+    +BYTES : byte[]
+    +thrown : ExpectedException
+    +added()
+    +addedContentsMustNotBeNull()
+    +deleted()
+    +deletedContentsMustBeNull()
+    +kindMustNotBeNull()
+    +modified()
+    +modifiedContentsMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileURLStreamHandler["ClassLoaderFileURLStreamHandler"] {
+    -file : ClassLoaderFile
+    +ClassLoaderFileURLStreamHandler(file: ClassLoaderFile)
+    #openConnection(url: URL) URLConnection
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileURLStreamHandler_Connection["ClassLoaderFileURLStreamHandler.Connection"] {
+    ~Connection(url: URL)
+    +connect()
+    +getInputStream() InputStream
+    +getLastModified() long
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles["ClassLoaderFiles"] {
+    -serialVersionUID : long
+    -sourceFolders : Map<String, SourceFolder>
+    +ClassLoaderFiles()
+    +ClassLoaderFiles(classLoaderFiles: ClassLoaderFiles)
+    +addAll(files: ClassLoaderFiles)
+    +addFile(name: String, file: ClassLoaderFile)
+    +addFile(sourceFolder: String, name: String, file: ClassLoaderFile)
+    +getFile(name: String) ClassLoaderFile
+    #getOrCreateSourceFolder(name: String) SourceFolder
+    +getSourceFolders() Collection<SourceFolder>
+    -removeAll(name: String)
+    +size() int
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles_SourceFolder["ClassLoaderFiles.SourceFolder"] {
+    -files : Map<String, ClassLoaderFile>
+    -name : String
+    -serialVersionUID : long
+    ~SourceFolder(name: String)
+    #add(name: String, file: ClassLoaderFile)
+    #get(name: String) ClassLoaderFile
+    +getFiles() Collection<ClassLoaderFile>
+    +getFilesEntrySet() Set<Entry<String, ClassLoaderFile>>
+    +getName() String
+    #remove(name: String)
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFilesTests["ClassLoaderFilesTests"] {
+    -files : ClassLoaderFiles
+    +thrown : ExpectedException
+    +addAll()
+    +addAndGet()
+    +addFileFileMustNotBeNull()
+    +addFileNameMustNotBeNull()
+    +addTwice()
+    +addTwiceInDifferentSourceFolders()
+    +classLoaderFilesMustNotBeNull()
+    +constructFromExistingSet()
+    +getFileWithNullName()
+    +getMissing()
+    +getSize()
+    +getSourceFolders()
+    +serialize()
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_RestartClassLoader["RestartClassLoader"] {
+    -logger : Log
+    -updatedFiles : ClassLoaderFileRepository
+    +RestartClassLoader(parent: ClassLoader, urls: URL[])
+    +RestartClassLoader(parent: ClassLoader, urls: URL[], updatedFiles: ClassLoaderFileRepository)
+    +RestartClassLoader(parent: ClassLoader, urls: URL[], updatedFiles: ClassLoaderFileRepository, logger: Log)
+    -createFileUrl(name: String, file: ClassLoaderFile) URL
+    #finalize()
+    #findClass(name: String) Class<?>
+    +findResource(name: String) URL
+    +getResource(name: String) URL
+    +getResources(name: String) Enumeration<URL>
+    +isClassReloadable(classType: Class<?>) boolean
+    +loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_RestartClassLoader_CompoundEnumeration["RestartClassLoader.CompoundEnumeration"] {
+    -enumeration : Enumeration<E>
+    -firstElement : E
+    ~CompoundEnumeration(firstElement: E, enumeration: Enumeration<E>)
+    +hasMoreElements() boolean
+    +nextElement() E
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_RestartClassLoaderTests["RestartClassLoaderTests"] {
+    -PACKAGE : String
+    -PACKAGE_PATH : String
+    -UTF_8 : Charset
+    -parentClassLoader : URLClassLoader
+    -reloadClassLoader : RestartClassLoader
+    -sampleJarFile : File
+    +temp : TemporaryFolder
+    +thrown : ExpectedException
+    -updatedFiles : ClassLoaderFiles
+    -createSampleJarFile() File
+    +getAddedClass()
+    +getDeletedClass()
+    +getDeletedResource()
+    +getDeletedResourceAsStream()
+    +getResourceFromParent()
+    +getResourceFromReloadableUrl()
+    +getResourcesFiltersDuplicates()
+    +getResourcesWithDeleted()
+    +getResourcesWithUpdated()
+    +getUpdatedClass()
+    +getUpdatedResource()
+    +loadClassFromParent()
+    +loadClassFromReloadableUrl()
+    +parentMustNotBeNull()
+    -readString(in: InputStream) String
+    +setup()
+    -toList(enumeration: Enumeration<T>) List<T>
+    +updatedFilesMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_classloader_Sample["Sample"]
+  class java_org_springframework_boot_devtools_restart_classloader_SampleParent["SampleParent"]
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile --> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile_Kind : kind
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileRepository --* java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileRepository : NONE
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileURLStreamHandler --> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile : file
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles --> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles_SourceFolder : sourceFolders
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles ..|> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileRepository
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles_SourceFolder --* java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFile : files
+  java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFilesTests --* java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles : files
+  java_org_springframework_boot_devtools_restart_classloader_RestartClassLoader --> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFileRepository : updatedFiles
+  java_org_springframework_boot_devtools_restart_classloader_RestartClassLoaderTests --> java_org_springframework_boot_devtools_restart_classloader_ClassLoaderFiles : updatedFiles
+  java_org_springframework_boot_devtools_restart_classloader_RestartClassLoaderTests --> java_org_springframework_boot_devtools_restart_classloader_RestartClassLoader : reloadClassLoader

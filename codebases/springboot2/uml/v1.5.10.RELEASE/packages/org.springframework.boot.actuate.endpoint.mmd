@@ -1,0 +1,855 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_AbstractEndpoint["AbstractEndpoint"] {
+    <<abstract>>
+    -ID_PATTERN : Pattern
+    -enabled : Boolean
+    -environment : Environment
+    -id : String
+    -sensitive : Boolean
+    -sensitiveDefault : boolean
+    +AbstractEndpoint(id: String)
+    +AbstractEndpoint(id: String, sensitive: boolean)
+    +AbstractEndpoint(id: String, sensitive: boolean, enabled: boolean)
+    #getEnvironment() Environment
+    +getId() String
+    +isEnabled() boolean
+    +isSensitive() boolean
+    +setEnabled(enabled: Boolean)
+    +setEnvironment(environment: Environment)
+    +setId(id: String)
+    +setSensitive(sensitive: Boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests["AbstractEndpointTests"] {
+    <<abstract>>
+    #configClass : Class<?>
+    #context : AnnotationConfigApplicationContext
+    -id : String
+    -property : String
+    -sensitive : boolean
+    -type : Class<?>
+    +AbstractEndpointTests(configClass: Class<?>, type: Class<?>, id: String, sensitive: boolean, property: String)
+    +close()
+    #getEndpointBean() T
+    +getId()
+    +idOverride()
+    +isAllEndpointsDisabled()
+    +isAllEndpointsNotSensitive()
+    +isAllEndpointsSensitive()
+    +isEnabledByDefault()
+    +isEnabledFallbackToEnvironment()
+    +isExplicitlyEnabled()
+    +isOptIn()
+    +isSensitive()
+    +isSensitiveOverride()
+    +isSensitiveOverrideWithGlobal()
+    +serialize()
+    +setup()
+    -testGlobalEndpointsSensitive(sensitive: boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint["AutoConfigurationReportEndpoint"] {
+    -autoConfigurationReport : ConditionEvaluationReport
+    +AutoConfigurationReportEndpoint()
+    +invoke() Report
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndCondition["AutoConfigurationReportEndpoint.MessageAndCondition"] {
+    -condition : String
+    -message : String
+    +MessageAndCondition(conditionAndOutcome: ConditionAndOutcome)
+    +getCondition() String
+    +getMessage() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndConditions["AutoConfigurationReportEndpoint.MessageAndConditions"] {
+    -matched : List<MessageAndCondition>
+    -notMatched : List<MessageAndCondition>
+    +MessageAndConditions(conditionAndOutcomes: ConditionAndOutcomes)
+    +getMatched() List<MessageAndCondition>
+    +getNotMatched() List<MessageAndCondition>
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_Report["AutoConfigurationReportEndpoint.Report"] {
+    -exclusions : List<String>
+    -negativeMatches : Map<String, MessageAndConditions>
+    -parent : Report
+    -positiveMatches : MultiValueMap<String, MessageAndCondition>
+    +Report(report: ConditionEvaluationReport)
+    -add(map: Map<String, MessageAndConditions>, source: String, conditionAndOutcomes: ConditionAndOutcomes)
+    -add(map: MultiValueMap<String, MessageAndCondition>, source: String, conditionAndOutcomes: ConditionAndOutcomes)
+    +getExclusions() List<String>
+    +getNegativeMatches() Map<String, MessageAndConditions>
+    +getParent() Report
+    +getPositiveMatches() Map<String, List<MessageAndCondition>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpointTests["AutoConfigurationReportEndpointTests"] {
+    +AutoConfigurationReportEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpointTests_Config["AutoConfigurationReportEndpointTests.Config"] {
+    -context : ConfigurableApplicationContext
+    +Config(context: ConfigurableApplicationContext)
+    +endpoint() AutoConfigurationReportEndpoint
+    +setupAutoConfigurationReport()
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpoint["BeansEndpoint"] {
+    -liveBeansView : HierarchyAwareLiveBeansView
+    -parser : JsonParser
+    +BeansEndpoint()
+    +invoke() List<Object>
+    +setApplicationContext(context: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpoint_HierarchyAwareLiveBeansView["BeansEndpoint.HierarchyAwareLiveBeansView"] {
+    -leafContext : ConfigurableApplicationContext
+    -asConfigurableContext(applicationContext: ApplicationContext) ConfigurableApplicationContext
+    -getContextHierarchy() Set<ConfigurableApplicationContext>
+    +getSnapshotAsJson() String
+    -setLeafContext(leafContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointContextHierarchyTests["BeansEndpointContextHierarchyTests"] {
+    -child : AnnotationConfigApplicationContext
+    -parent : AnnotationConfigApplicationContext
+    -beanNamed(beanName: String) ContextHasBeanCondition
+    +beansInChildContextAreNotFound()
+    +beansInParentContextAreFound()
+    +closeContexts()
+    -load(parent: Class<?>, child: Class<?>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointContextHierarchyTests_BeanConfiguration["BeansEndpointContextHierarchyTests.BeanConfiguration"] {
+    +bean() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointContextHierarchyTests_ContextHasBeanCondition["BeansEndpointContextHierarchyTests.ContextHasBeanCondition"] {
+    -beanName : String
+    -ContextHasBeanCondition(beanName: String)
+    +matches(context: Object) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointContextHierarchyTests_EndpointConfiguration["BeansEndpointContextHierarchyTests.EndpointConfiguration"] {
+    +endpoint() BeansEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointTests["BeansEndpointTests"] {
+    +BeansEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_BeansEndpointTests_Config["BeansEndpointTests.Config"] {
+    +endpoint() BeansEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_CachePublicMetrics["CachePublicMetrics"] {
+    -cacheManagers : Map<String, CacheManager>
+    -statisticsProviders : Collection<CacheStatisticsProvider<?>>
+    +CachePublicMetrics()
+    +CachePublicMetrics(cacheManagers: Map<String, CacheManager>, statisticsProviders: Collection<CacheStatisticsProvider<?>>)
+    -addMetrics(metrics: Collection<Metric<?>>, cacheName: String, cacheManagerBeans: List<CacheManagerBean>)
+    -getCacheManagerBeans() MultiValueMap<String, CacheManagerBean>
+    -getCacheStatistics(cache: Cache, cacheManager: CacheManager) CacheStatistics
+    +metrics() Collection<Metric<?>>
+    -unwrapIfNecessary(cache: Cache) Cache
+  }
+  class java_org_springframework_boot_actuate_endpoint_CachePublicMetrics_CacheManagerBean["CachePublicMetrics.CacheManagerBean"] {
+    -beanName : String
+    -cacheManager : CacheManager
+    ~CacheManagerBean(beanName: String, cacheManager: CacheManager)
+    +getBeanName() String
+    +getCacheManager() CacheManager
+  }
+  class java_org_springframework_boot_actuate_endpoint_CachePublicMetrics_TransactionAwareCacheDecoratorHandler["CachePublicMetrics.TransactionAwareCacheDecoratorHandler"] {
+    -unwrapIfNecessary(cache: Cache) Cache
+  }
+  class java_org_springframework_boot_actuate_endpoint_CachePublicMetricsTests["CachePublicMetricsTests"] {
+    -cacheManagers : Map<String, CacheManager>
+    +cacheMetricsWithMatchingProvider()
+    +cacheMetricsWithMultipleCacheManagers()
+    +cacheMetricsWithNoMatchingProvider()
+    +cacheMetricsWithTransactionAwareCacheDecorator()
+    -metrics(cpm: CachePublicMetrics) Map<String, Number>
+    -providers() Collection<CacheStatisticsProvider<?>>
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint["ConfigurationPropertiesReportEndpoint"] {
+    -CONFIGURATION_PROPERTIES_FILTER_ID : String
+    -context : ApplicationContext
+    -sanitizer : Sanitizer
+    +ConfigurationPropertiesReportEndpoint()
+    -applyConfigurationPropertiesFilter(mapper: ObjectMapper)
+    -applySerializationModifier(mapper: ObjectMapper)
+    #configureObjectMapper(mapper: ObjectMapper)
+    #extract(context: ApplicationContext) Map<String, Object>
+    -extract(context: ApplicationContext, mapper: ObjectMapper) Map<String, Object>
+    -extractPrefix(context: ApplicationContext, beanFactoryMetaData: ConfigurationBeanFactoryMetaData, beanName: String, bean: Object) String
+    -getBeanFactoryMetaData(context: ApplicationContext) ConfigurationBeanFactoryMetaData
+    -getConfigurationPropertiesBeans(context: ApplicationContext, beanFactoryMetaData: ConfigurationBeanFactoryMetaData) Map<String, Object>
+    +invoke() Map<String, Object>
+    -safeSerialize(mapper: ObjectMapper, bean: Object, prefix: String) Map<String, Object>
+    -sanitize(prefix: String, list: List<Object>) List<Object>
+    -sanitize(prefix: String, map: Map<String, Object>) Map<String, Object>
+    +setApplicationContext(context: ApplicationContext)
+    +setKeysToSanitize()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesAnnotationIntrospector["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesAnnotationIntrospector"] {
+    +findFilterId(a: Annotated) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesPropertyFilter["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesPropertyFilter"] {
+    -logger : Log
+    -include(name: String) boolean
+    #include(writer: BeanPropertyWriter) boolean
+    #include(writer: PropertyWriter) boolean
+    +serializeAsField(pojo: Object, jgen: JsonGenerator, provider: SerializerProvider, writer: PropertyWriter)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint_GenericSerializerModifier["ConfigurationPropertiesReportEndpoint.GenericSerializerModifier"] {
+    +changeProperties(config: SerializationConfig, beanDesc: BeanDescription, beanProperties: List<BeanPropertyWriter>) List<BeanPropertyWriter>
+    -findSetter(beanDesc: BeanDescription, writer: BeanPropertyWriter) AnnotatedMethod
+    -isReadable(beanDesc: BeanDescription, writer: BeanPropertyWriter) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointMethodAnnotationsTests["ConfigurationPropertiesReportEndpointMethodAnnotationsTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +setup()
+    +testNaming()
+    +testOverride()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Bar["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Config["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Config"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +foo() Foo
+    +other() Foo
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Foo["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Foo"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Other["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Other"] {
+    +bar() Bar
+    +endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests["ConfigurationPropertiesReportEndpointParentTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +testInvoke()
+    +testInvokeWithFactory()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests_Config["ConfigurationPropertiesReportEndpointParentTests.Config"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +someProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests_Factory["ConfigurationPropertiesReportEndpointParentTests.Factory"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +otherProperties() OtherProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests_OtherProperties["ConfigurationPropertiesReportEndpointParentTests.OtherProperties"]
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests_Parent["ConfigurationPropertiesReportEndpointParentTests.Parent"] {
+    +testProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointParentTests_TestProperties["ConfigurationPropertiesReportEndpointParentTests.TestProperties"] {
+    -myTestProperty : String
+    +getMyTestProperty() String
+    +setMyTestProperty(myTestProperty: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests["ConfigurationPropertiesReportEndpointProxyTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +setup()
+    +testWithProxyClass()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor["ConfigurationPropertiesReportEndpointProxyTests.AbstractExecutor"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_Config["ConfigurationPropertiesReportEndpointProxyTests.Config"] {
+    +dataSource() DataSource
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +transactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_Executor["ConfigurationPropertiesReportEndpointProxyTests.Executor"] {
+    <<interface>>
+    ~execute()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_SqlExecutor["ConfigurationPropertiesReportEndpointProxyTests.SqlExecutor"] {
+    +execute()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests["ConfigurationPropertiesReportEndpointSerializationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +hikariDataSourceConfigurationPropertiesBeanCanBeSerialized()
+    +setup()
+    +testCycle()
+    +testEmptyMapIsNotAdded()
+    +testInetAddress()
+    +testInitializedMapAndList()
+    +testList()
+    +testMap()
+    +testNaming()
+    +testNestedNaming()
+    +testSelfReferentialProperty()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Addressed["ConfigurationPropertiesReportEndpointSerializationTests.Addressed"] {
+    -address : InetAddress
+    +getAddress() InetAddress
+    +setAddress(address: InetAddress)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_AddressedConfig["ConfigurationPropertiesReportEndpointSerializationTests.AddressedConfig"] {
+    +foo() Addressed
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Base["ConfigurationPropertiesReportEndpointSerializationTests.Base"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle["ConfigurationPropertiesReportEndpointSerializationTests.Cycle"] {
+    -alpha : Alpha
+    +getAlpha() Alpha
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle_Alpha["ConfigurationPropertiesReportEndpointSerializationTests.Cycle.Alpha"] {
+    -cycle : Cycle
+    ~Alpha(cycle: Cycle)
+    +getCycle() Cycle
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_CycleConfig["ConfigurationPropertiesReportEndpointSerializationTests.CycleConfig"] {
+    +cycle() Cycle
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Foo["ConfigurationPropertiesReportEndpointSerializationTests.Foo"] {
+    -bar : Bar
+    -name : String
+    +getBar() Bar
+    +getName() String
+    +getSummary() String
+    +setBar(bar: Bar)
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Foo_Bar["ConfigurationPropertiesReportEndpointSerializationTests.Foo.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_FooConfig["ConfigurationPropertiesReportEndpointSerializationTests.FooConfig"] {
+    +foo() Foo
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_HikariDataSourceConfig["ConfigurationPropertiesReportEndpointSerializationTests.HikariDataSourceConfig"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +hikariDataSource() HikariDataSource
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_InitializedMapAndListProperties["ConfigurationPropertiesReportEndpointSerializationTests.InitializedMapAndListProperties"] {
+    -list : List<String>
+    -map : Map<String, Boolean>
+    +getList() List<String>
+    +getMap() Map<String, Boolean>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_InitializedMapAndListPropertiesConfig["ConfigurationPropertiesReportEndpointSerializationTests.InitializedMapAndListPropertiesConfig"] {
+    +foo() InitializedMapAndListProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_ListConfig["ConfigurationPropertiesReportEndpointSerializationTests.ListConfig"] {
+    +foo() ListHolder
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_ListHolder["ConfigurationPropertiesReportEndpointSerializationTests.ListHolder"] {
+    -list : List<String>
+    +getList() List<String>
+    +setList(list: List<String>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_MapConfig["ConfigurationPropertiesReportEndpointSerializationTests.MapConfig"] {
+    +foo() MapHolder
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_MapHolder["ConfigurationPropertiesReportEndpointSerializationTests.MapHolder"] {
+    -map : Map<String, Object>
+    +getMap() Map<String, Object>
+    +setMap(map: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_MetadataMapConfig["ConfigurationPropertiesReportEndpointSerializationTests.MetadataMapConfig"] {
+    +foo() MapHolder
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_SelfReferential["ConfigurationPropertiesReportEndpointSerializationTests.SelfReferential"] {
+    -self : Foo
+    +SelfReferential()
+    +getSelf() Foo
+    +setSelf(self: Foo)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_SelfReferentialConfig["ConfigurationPropertiesReportEndpointSerializationTests.SelfReferentialConfig"] {
+    +foo() SelfReferential
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests["ConfigurationPropertiesReportEndpointTests"] {
+    +ConfigurationPropertiesReportEndpointTests()
+    +listsAreSanitized()
+    +listsOfListsAreSanitized()
+    +mixedBoolean()
+    +testDefaultKeySanitization()
+    +testInvoke()
+    +testKeySanitization()
+    +testKeySanitizationWithCustomKeysByEnvironment()
+    +testKeySanitizationWithCustomPattern()
+    +testKeySanitizationWithCustomPatternAndKeyByEnvironment()
+    +testKeySanitizationWithCustomPatternByEnvironment()
+    +testKeySanitizationWithCustomPatternUsingCompositeKeys()
+    +testKeySanitizationWithList()
+    +testNaming()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_Config["ConfigurationPropertiesReportEndpointTests.Config"] {
+    +endpoint() ConfigurationPropertiesReportEndpoint
+    +testProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_Parent["ConfigurationPropertiesReportEndpointTests.Parent"] {
+    +testProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties["ConfigurationPropertiesReportEndpointTests.TestProperties"] {
+    -dbPassword : String
+    -hidden : Hidden
+    -listItems : List<ListItem>
+    -listOfListItems : List<List<ListItem>>
+    -mixedBoolean : Boolean
+    -myTestProperty : String
+    -secrets : Map<String, Object>
+    +TestProperties()
+    +getDbPassword() String
+    +getHidden() Hidden
+    +getListItems() List<ListItem>
+    +getListOfListItems() List<List<ListItem>>
+    +getMyTestProperty() String
+    +getSecrets() Map<String, Object>
+    +isMixedBoolean() boolean
+    +setDbPassword(dbPassword: String)
+    +setHidden(hidden: Hidden)
+    +setListItems(listItems: List<ListItem>)
+    +setListOfListItems(listOfListItems: List<List<ListItem>>)
+    +setMixedBoolean(mixedBoolean: Boolean)
+    +setMyTestProperty(myTestProperty: String)
+    +setSecrets(secrets: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties_Hidden["ConfigurationPropertiesReportEndpointTests.TestProperties.Hidden"] {
+    -mine : String
+    +getMine() String
+    +setMine(mine: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties_ListItem["ConfigurationPropertiesReportEndpointTests.TestProperties.ListItem"] {
+    -somePassword : String
+    +getSomePassword() String
+    +setSomePassword(somePassword: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_DataSourcePublicMetrics["DataSourcePublicMetrics"] {
+    -DATASOURCE_SUFFIX : String
+    -applicationContext : ApplicationContext
+    -metadataByPrefix : Map<String, DataSourcePoolMetadata>
+    -providers : Collection<DataSourcePoolMetadataProvider>
+    -addMetric(metrics: Set<Metric<?>>, name: String, value: T)
+    #createPrefix(name: String, dataSource: DataSource, primary: boolean) String
+    -getPrimaryDataSource() DataSource
+    +initialize()
+    +metrics() Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_DumpEndpoint["DumpEndpoint"] {
+    +DumpEndpoint()
+    +invoke() List<ThreadInfo>
+  }
+  class java_org_springframework_boot_actuate_endpoint_DumpEndpointTests["DumpEndpointTests"] {
+    +DumpEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_DumpEndpointTests_Config["DumpEndpointTests.Config"] {
+    +endpoint() DumpEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_Endpoint["Endpoint"] {
+    <<interface>>
+    ~getId() String
+    ~invoke() T
+    ~isEnabled() boolean
+    ~isSensitive() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointProperties["EndpointProperties"] {
+    -ENDPOINTS_ENABLED_PROPERTY : String
+    -ENDPOINTS_SENSITIVE_PROPERTY : String
+    -enabled : Boolean
+    -sensitive : Boolean
+    +getEnabled() Boolean
+    +getSensitive() Boolean
+    +isEnabled(environment: Environment, enabled: Boolean) boolean
+    +isSensitive(environment: Environment, sensitive: Boolean, sensitiveDefault: boolean) boolean
+    +setEnabled(enabled: Boolean)
+    +setSensitive(sensitive: Boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_EnvironmentEndpoint["EnvironmentEndpoint"] {
+    -sanitizer : Sanitizer
+    +EnvironmentEndpoint()
+    -extract(root: String, map: Map<String, PropertySource<?>>, source: PropertySource<?>)
+    -getPropertySources() MutablePropertySources
+    -getPropertySourcesAsMap() Map<String, PropertySource<?>>
+    +getResolver() PropertyResolver
+    +invoke() Map<String, Object>
+    #postProcessSourceProperties(sourceName: String, properties: Map<String, Object>) Map<String, Object>
+    +sanitize(name: String, object: Object) Object
+    +setKeysToSanitize()
+  }
+  class java_org_springframework_boot_actuate_endpoint_EnvironmentEndpoint_PlaceholderSanitizingPropertyResolver["EnvironmentEndpoint.PlaceholderSanitizingPropertyResolver"] {
+    -sanitizer : Sanitizer
+    ~PlaceholderSanitizingPropertyResolver(propertySources: PropertySources, sanitizer: Sanitizer)
+    #getPropertyAsRawString(key: String) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_EnvironmentEndpointTests["EnvironmentEndpointTests"] {
+    +EnvironmentEndpointTests()
+    -clearSystemProperties()
+    +close()
+    +invoke()
+    +multipleSourcesWithSameProperty()
+    +propertyWithPlaceholderNotResolved()
+    +propertyWithPlaceholderResolved()
+    +propertyWithSensitivePlaceholderNotResolved()
+    +propertyWithSensitivePlaceholderResolved()
+    +propertyWithTypeOtherThanStringShouldNotFail()
+    +testCompositeSource()
+    +testKeySanitization()
+    +testKeySanitizationCredentialsPattern()
+    +testKeySanitizationWithCustomKeys()
+    +testKeySanitizationWithCustomKeysByEnvironment()
+    +testKeySanitizationWithCustomPattern()
+    +testKeySanitizationWithCustomPatternAndKeyByEnvironment()
+    +testKeySanitizationWithCustomPatternByEnvironment()
+  }
+  class java_org_springframework_boot_actuate_endpoint_EnvironmentEndpointTests_Config["EnvironmentEndpointTests.Config"] {
+    +endpoint() EnvironmentEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_FlywayEndpoint["FlywayEndpoint"] {
+    -flyways : Map<String, Flyway>
+    +FlywayEndpoint(flyway: Flyway)
+    +FlywayEndpoint(flyways: Map<String, Flyway>)
+    +invoke() List<FlywayReport>
+  }
+  class java_org_springframework_boot_actuate_endpoint_FlywayEndpoint_FlywayMigration["FlywayEndpoint.FlywayMigration"] {
+    -checksum : Integer
+    -description : String
+    -executionTime : Integer
+    -installedOn : Date
+    -script : String
+    -state : MigrationState
+    -type : MigrationType
+    -version : String
+    +FlywayMigration(info: MigrationInfo)
+    +getChecksum() Integer
+    +getDescription() String
+    +getExecutionTime() Integer
+    +getInstalledOn() Date
+    +getScript() String
+    +getState() MigrationState
+    +getType() MigrationType
+    +getVersion() String
+    -nullSafeToString(obj: Object) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_FlywayEndpoint_FlywayReport["FlywayEndpoint.FlywayReport"] {
+    -migrations : List<FlywayMigration>
+    -name : String
+    +FlywayReport(name: String, migrations: List<FlywayMigration>)
+    +getMigrations() List<FlywayMigration>
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_FlywayEndpointTests["FlywayEndpointTests"] {
+    +FlywayEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_FlywayEndpointTests_Config["FlywayEndpointTests.Config"] {
+    +endpoint(flyway: Flyway) FlywayEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_HealthEndpoint["HealthEndpoint"] {
+    -healthIndicator : HealthIndicator
+    -timeToLive : long
+    +HealthEndpoint(healthAggregator: HealthAggregator, healthIndicators: Map<String, HealthIndicator>)
+    -getKey(name: String) String
+    +getTimeToLive() long
+    +invoke() Health
+    +setTimeToLive(timeToLive: long)
+  }
+  class java_org_springframework_boot_actuate_endpoint_HealthEndpointTests["HealthEndpointTests"] {
+    +HealthEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_HealthEndpointTests_Config["HealthEndpointTests.Config"] {
+    +endpoint(healthAggregator: HealthAggregator, healthIndicators: Map<String, HealthIndicator>) HealthEndpoint
+    +healthAggregator() HealthAggregator
+    +statusHealthIndicator() HealthIndicator
+  }
+  class java_org_springframework_boot_actuate_endpoint_InfoEndpoint["InfoEndpoint"] {
+    -infoContributors : List<InfoContributor>
+    +InfoEndpoint(infoContributors: List<InfoContributor>)
+    +invoke() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_endpoint_InfoEndpointTests["InfoEndpointTests"] {
+    +InfoEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_InfoEndpointTests_Config["InfoEndpointTests.Config"] {
+    +endpoint(infoContributors: List<InfoContributor>) InfoEndpoint
+    +infoContributor() InfoContributor
+  }
+  class java_org_springframework_boot_actuate_endpoint_LiquibaseEndpoint["LiquibaseEndpoint"] {
+    -liquibases : Map<String, SpringLiquibase>
+    +LiquibaseEndpoint(liquibase: SpringLiquibase)
+    +LiquibaseEndpoint(liquibases: Map<String, SpringLiquibase>)
+    +invoke() List<LiquibaseReport>
+  }
+  class java_org_springframework_boot_actuate_endpoint_LiquibaseEndpoint_LiquibaseReport["LiquibaseEndpoint.LiquibaseReport"] {
+    -changeLogs : List<Map<String, ?>>
+    -name : String
+    +LiquibaseReport(name: String, changeLogs: List<Map<String, ?>>)
+    +getChangeLogs() List<Map<String, ?>>
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_LiquibaseEndpointTests["LiquibaseEndpointTests"] {
+    +LiquibaseEndpointTests()
+    +invoke()
+    +invokeWithCustomSchema()
+  }
+  class java_org_springframework_boot_actuate_endpoint_LiquibaseEndpointTests_Config["LiquibaseEndpointTests.Config"] {
+    -liquibase : SpringLiquibase
+    +Config(liquibase: SpringLiquibase)
+    +endpoint() LiquibaseEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_LiquibaseEndpointTests_CustomSchemaConfig["LiquibaseEndpointTests.CustomSchemaConfig"] {
+    -liquibase : SpringLiquibase
+    +CustomSchemaConfig(liquibase: SpringLiquibase)
+    +endpoint() LiquibaseEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_LoggersEndpoint["LoggersEndpoint"] {
+    -loggingSystem : LoggingSystem
+    +LoggersEndpoint(loggingSystem: LoggingSystem)
+    -getLevels() NavigableSet<LogLevel>
+    -getLoggers(configurations: Collection<LoggerConfiguration>) Map<String, LoggerLevels>
+    +invoke() Map<String, Object>
+    +invoke(name: String) LoggerLevels
+    +setLogLevel(name: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_actuate_endpoint_LoggersEndpoint_LoggerLevels["LoggersEndpoint.LoggerLevels"] {
+    -configuredLevel : String
+    -effectiveLevel : String
+    +LoggerLevels(configuration: LoggerConfiguration)
+    +getConfiguredLevel() String
+    +getEffectiveLevel() String
+    -getName(level: LogLevel) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_LoggersEndpointTests["LoggersEndpointTests"] {
+    +LoggersEndpointTests()
+    -getLoggingSystem() LoggingSystem
+    +invokeShouldReturnConfigurations()
+    +invokeWhenNameSpecifiedShouldReturnLevels()
+    +setLogLevelShouldSetLevelOnLoggingSystem()
+  }
+  class java_org_springframework_boot_actuate_endpoint_LoggersEndpointTests_Config["LoggersEndpointTests.Config"] {
+    +endpoint(loggingSystem: LoggingSystem) LoggersEndpoint
+    +loggingSystem() LoggingSystem
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricReaderPublicMetrics["MetricReaderPublicMetrics"] {
+    -metricReader : MetricReader
+    +MetricReaderPublicMetrics(metricReader: MetricReader)
+    +metrics() Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricReaderPublicMetricsTests["MetricReaderPublicMetricsTests"] {
+    +exposesMetrics()
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricsEndpoint["MetricsEndpoint"] {
+    -publicMetrics : List<PublicMetrics>
+    +MetricsEndpoint(publicMetrics: Collection<PublicMetrics>)
+    +MetricsEndpoint(publicMetrics: PublicMetrics)
+    +invoke() Map<String, Object>
+    +registerPublicMetrics(metrics: PublicMetrics)
+    +unregisterPublicMetrics(metrics: PublicMetrics)
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricsEndpointMetricReader["MetricsEndpointMetricReader"] {
+    -endpoint : MetricsEndpoint
+    +MetricsEndpointMetricReader(endpoint: MetricsEndpoint)
+    +count() long
+    +findAll() Iterable<Metric<?>>
+    +findOne(metricName: String) Metric<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricsEndpointTests["MetricsEndpointTests"] {
+    -metric1 : Metric<Number>
+    -metric2 : Metric<Number>
+    -metric3 : Metric<Number>
+    +MetricsEndpointTests()
+    +invoke()
+    +ordered()
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricsEndpointTests_Config["MetricsEndpointTests.Config"] {
+    +endpoint() MetricsEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_MetricsEndpointTests_TestPublicMetrics["MetricsEndpointTests.TestPublicMetrics"] {
+    -metrics : List<Metric<?>>
+    -order : int
+    ~TestPublicMetrics(order: int)
+    +getOrder() int
+    +metrics() Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_PublicMetrics["PublicMetrics"] {
+    <<interface>>
+    ~metrics() Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_RequestMappingEndpoint["RequestMappingEndpoint"] {
+    -applicationContext : ApplicationContext
+    -handlerMappings : List<AbstractUrlHandlerMapping>
+    -methodMappings : List<AbstractHandlerMethodMapping<?>>
+    +RequestMappingEndpoint()
+    #extractHandlerMappings(applicationContext: ApplicationContext, result: Map<String, Object>)
+    #extractHandlerMappings(handlerMappings: Collection<AbstractUrlHandlerMapping>, result: Map<String, Object>)
+    #extractMethodMappings(applicationContext: ApplicationContext, result: Map<String, Object>)
+    #extractMethodMappings(methodMappings: Collection<AbstractHandlerMethodMapping<?>>, result: Map<String, Object>)
+    -getHandlerMap(mapping: AbstractUrlHandlerMapping) Map<String, Object>
+    +invoke() Map<String, Object>
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setHandlerMappings(handlerMappings: List<AbstractUrlHandlerMapping>)
+    +setMethodMappings(methodMappings: List<AbstractHandlerMethodMapping<?>>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_RequestMappingEndpointTests["RequestMappingEndpointTests"] {
+    -endpoint : RequestMappingEndpoint
+    +beanMethodMappings()
+    +beanUrlMappings()
+    +beanUrlMappingsProxy()
+    +concreteMethodMappings()
+    +concreteUrlMappings()
+  }
+  class java_org_springframework_boot_actuate_endpoint_RequestMappingEndpointTests_MappingConfiguration["RequestMappingEndpointTests.MappingConfiguration"] {
+    +mapping() AbstractUrlHandlerMapping
+  }
+  class java_org_springframework_boot_actuate_endpoint_RichGaugeReaderPublicMetrics["RichGaugeReaderPublicMetrics"] {
+    -richGaugeReader : RichGaugeReader
+    +RichGaugeReaderPublicMetrics(richGaugeReader: RichGaugeReader)
+    -convert(gauge: RichGauge) List<Metric<?>>
+    +metrics() Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_RichGaugeReaderPublicMetricsTests["RichGaugeReaderPublicMetricsTests"] {
+    +testMetrics()
+  }
+  class java_org_springframework_boot_actuate_endpoint_Sanitizer["Sanitizer"] {
+    -REGEX_PARTS : String[]
+    -keysToSanitize : Pattern[]
+    ~Sanitizer()
+    -getPattern(value: String) Pattern
+    -isRegex(value: String) boolean
+    +sanitize(key: String, value: Object) Object
+    +setKeysToSanitize()
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizerTests["SanitizerTests"] {
+    +defaults()
+    +regex()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownEndpoint["ShutdownEndpoint"] {
+    -NO_CONTEXT_MESSAGE : Map<String, Object>
+    -SHUTDOWN_MESSAGE : Map<String, Object>
+    -context : ConfigurableApplicationContext
+    +ShutdownEndpoint()
+    +invoke() Map<String, Object>
+    +setApplicationContext(context: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownEndpointTests["ShutdownEndpointTests"] {
+    +ShutdownEndpointTests()
+    +invoke()
+    +isEnabledByDefault()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownEndpointTests_Config["ShutdownEndpointTests.Config"] {
+    -latch : CountDownLatch
+    -threadContextClassLoader : ClassLoader
+    +endpoint() ShutdownEndpoint
+    +listener() ApplicationListener<ContextClosedEvent>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownParentEndpointTests["ShutdownParentEndpointTests"] {
+    -context : ConfigurableApplicationContext
+    +close()
+    -getEndpointBean() ShutdownEndpoint
+    +shutdownChild()
+    +shutdownParent()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownParentEndpointTests_Config["ShutdownParentEndpointTests.Config"] {
+    -latch : CountDownLatch
+    +endpoint() ShutdownEndpoint
+    +listener() ApplicationListener<ContextClosedEvent>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShutdownParentEndpointTests_Empty["ShutdownParentEndpointTests.Empty"]
+  class java_org_springframework_boot_actuate_endpoint_SystemPublicMetrics["SystemPublicMetrics"] {
+    -timestamp : long
+    +SystemPublicMetrics()
+    #addBasicMetrics(result: Collection<Metric<?>>)
+    #addClassLoadingMetrics(result: Collection<Metric<?>>)
+    #addGarbageCollectionMetrics(result: Collection<Metric<?>>)
+    #addHeapMetrics(result: Collection<Metric<?>>)
+    -addManagementMetrics(result: Collection<Metric<?>>)
+    -addNonHeapMetrics(result: Collection<Metric<?>>)
+    #addThreadMetrics(result: Collection<Metric<?>>)
+    -beautifyGcName(name: String) String
+    +getOrder() int
+    -getTotalNonHeapMemoryIfPossible() long
+    +metrics() Collection<Metric<?>>
+    -newMemoryMetric(name: String, bytes: long) Metric<Long>
+  }
+  class java_org_springframework_boot_actuate_endpoint_SystemPublicMetricsTests["SystemPublicMetricsTests"] {
+    +testSystemMetrics()
+  }
+  class java_org_springframework_boot_actuate_endpoint_TomcatPublicMetrics["TomcatPublicMetrics"] {
+    -applicationContext : ApplicationContext
+    -addMetric(metrics: List<Metric<?>>, name: String, value: Integer)
+    -getManager(applicationContext: EmbeddedWebApplicationContext) Manager
+    -getManager(servletContainer: TomcatEmbeddedServletContainer) Manager
+    +metrics() Collection<Metric<?>>
+    -metrics(manager: Manager) Collection<Metric<?>>
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_TomcatPublicMetricsTests["TomcatPublicMetricsTests"] {
+    +tomcatMetrics()
+  }
+  class java_org_springframework_boot_actuate_endpoint_TomcatPublicMetricsTests_Config["TomcatPublicMetricsTests.Config"] {
+    +containerFactory() TomcatEmbeddedServletContainerFactory
+    +metrics() TomcatPublicMetrics
+  }
+  class java_org_springframework_boot_actuate_endpoint_TraceEndpoint["TraceEndpoint"] {
+    -repository : TraceRepository
+    +TraceEndpoint(repository: TraceRepository)
+    +invoke() List<Trace>
+  }
+  class java_org_springframework_boot_actuate_endpoint_TraceEndpointTests["TraceEndpointTests"] {
+    +TraceEndpointTests()
+    +invoke()
+  }
+  class java_org_springframework_boot_actuate_endpoint_TraceEndpointTests_Config["TraceEndpointTests.Config"] {
+    +endpoint() TraceEndpoint
+  }
+  java_org_springframework_boot_actuate_endpoint_AbstractEndpoint ..|> java_org_springframework_boot_actuate_endpoint_Endpoint
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndConditions --* java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndCondition : matched
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndConditions --* java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndCondition : notMatched
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_Report --> java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndCondition : positiveMatches
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_Report --> java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_MessageAndConditions : negativeMatches
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_Report --> java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpoint_Report : parent
+  java_org_springframework_boot_actuate_endpoint_AutoConfigurationReportEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_BeansEndpoint --* java_org_springframework_boot_actuate_endpoint_BeansEndpoint_HierarchyAwareLiveBeansView : liveBeansView
+  java_org_springframework_boot_actuate_endpoint_BeansEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_BeansEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_CachePublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint --* java_org_springframework_boot_actuate_endpoint_Sanitizer : sanitizer
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor ..|> java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_Executor
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_SqlExecutor --|> java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle --* java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle_Alpha : alpha
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle_Alpha --> java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointSerializationTests_Cycle : cycle
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties --* java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties_Hidden : hidden
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties --* java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties_ListItem : listItems
+  java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties --* java_org_springframework_boot_actuate_endpoint_ConfigurationPropertiesReportEndpointTests_TestProperties_ListItem : listOfListItems
+  java_org_springframework_boot_actuate_endpoint_DataSourcePublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_DumpEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_DumpEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_EnvironmentEndpoint --* java_org_springframework_boot_actuate_endpoint_Sanitizer : sanitizer
+  java_org_springframework_boot_actuate_endpoint_EnvironmentEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_EnvironmentEndpoint_PlaceholderSanitizingPropertyResolver --> java_org_springframework_boot_actuate_endpoint_Sanitizer : sanitizer
+  java_org_springframework_boot_actuate_endpoint_EnvironmentEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_FlywayEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_FlywayEndpoint_FlywayReport --> java_org_springframework_boot_actuate_endpoint_FlywayEndpoint_FlywayMigration : migrations
+  java_org_springframework_boot_actuate_endpoint_FlywayEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_HealthEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_HealthEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_InfoEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_InfoEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_LiquibaseEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_LiquibaseEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_LoggersEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_LoggersEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_MetricReaderPublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_MetricsEndpoint --> java_org_springframework_boot_actuate_endpoint_PublicMetrics : publicMetrics
+  java_org_springframework_boot_actuate_endpoint_MetricsEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_MetricsEndpointMetricReader --> java_org_springframework_boot_actuate_endpoint_MetricsEndpoint : endpoint
+  java_org_springframework_boot_actuate_endpoint_MetricsEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_MetricsEndpointTests_TestPublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_RequestMappingEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_RequestMappingEndpointTests --* java_org_springframework_boot_actuate_endpoint_RequestMappingEndpoint : endpoint
+  java_org_springframework_boot_actuate_endpoint_RichGaugeReaderPublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_ShutdownEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_ShutdownEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests
+  java_org_springframework_boot_actuate_endpoint_SystemPublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_TomcatPublicMetrics ..|> java_org_springframework_boot_actuate_endpoint_PublicMetrics
+  java_org_springframework_boot_actuate_endpoint_TraceEndpoint --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpoint
+  java_org_springframework_boot_actuate_endpoint_TraceEndpointTests --|> java_org_springframework_boot_actuate_endpoint_AbstractEndpointTests

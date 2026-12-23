@@ -1,0 +1,249 @@
+classDiagram
+  class java_org_springframework_boot_context_embedded_undertow_CompositeResourceManager["CompositeResourceManager"] {
+    -resourceManagers : List<ResourceManager>
+    ~CompositeResourceManager()
+    +close()
+    +getResource(path: String) Resource
+    +isResourceChangeListenerSupported() boolean
+    +registerResourceChangeListener(listener: ResourceChangeListener)
+    +removeResourceChangeListener(listener: ResourceChangeListener)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_FileSessionPersistence["FileSessionPersistence"] {
+    -dir : File
+    +FileSessionPersistence(dir: File)
+    +clear(deploymentName: String)
+    -getSessionFile(deploymentName: String) File
+    -load(file: File, classLoader: ClassLoader) Map<String, PersistentSession>
+    -load(stream: ObjectInputStream) Map<String, PersistentSession>
+    +loadSessionAttributes(deploymentName: String, classLoader: ClassLoader) Map<String, PersistentSession>
+    +persistSessions(deploymentName: String, sessionData: Map<String, PersistentSession>)
+    -readSession(stream: ObjectInputStream) Map<String, SerializablePersistentSession>
+    -save(sessionData: Map<String, PersistentSession>, file: File)
+    -save(sessionData: Map<String, PersistentSession>, stream: ObjectOutputStream)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_FileSessionPersistence_SerializablePersistentSession["FileSessionPersistence.SerializablePersistentSession"] {
+    -expiration : Date
+    -serialVersionUID : long
+    -sessionData : Map<String, Object>
+    ~SerializablePersistentSession(session: PersistentSession)
+    +getPersistentSession() PersistentSession
+  }
+  class java_org_springframework_boot_context_embedded_undertow_FileSessionPersistenceTests["FileSessionPersistenceTests"] {
+    -classLoader : ClassLoader
+    -dir : File
+    -expiration : Date
+    -persistence : FileSessionPersistence
+    +temp : TemporaryFolder
+    +deleteFileOnClear()
+    +dontRestoreExpired()
+    +loadsNullForMissingFile()
+    +persistAndLoad()
+    +setup()
+  }
+  class java_org_springframework_boot_context_embedded_undertow_JarResourceManager["JarResourceManager"] {
+    -jarPath : String
+    ~JarResourceManager(jarFile: File)
+    ~JarResourceManager(jarPath: String)
+    +close()
+    +getResource(path: String) Resource
+    +isResourceChangeListenerSupported() boolean
+    +registerResourceChangeListener(listener: ResourceChangeListener)
+    +removeResourceChangeListener(listener: ResourceChangeListener)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_JarResourceManagerTests["JarResourceManagerTests"] {
+    -resourceManager : ResourceManager
+    +temp : TemporaryFolder
+    +createJar()
+    +emptyPathIsHandledCorrectly()
+    +resourceIsFoundInJarFile()
+    +resourceIsFoundInJarFileWithoutLeadingSlash()
+    +rootPathIsHandledCorrectly()
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowBuilderCustomizer["UndertowBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: Builder)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowDeploymentInfoCustomizer["UndertowDeploymentInfoCustomizer"] {
+    <<interface>>
+    ~customize(deploymentInfo: DeploymentInfo)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainer["UndertowEmbeddedServletContainer"] {
+    -autoStart : boolean
+    -builder : Builder
+    -compression : Compression
+    -contextPath : String
+    -logger : Log
+    -manager : DeploymentManager
+    -monitor : Object
+    -serverHeader : String
+    -started : boolean
+    -undertow : Undertow
+    -useForwardHeaders : boolean
+    +UndertowEmbeddedServletContainer(builder: Builder, manager: DeploymentManager, contextPath: String, autoStart: boolean, compression: Compression)
+    +UndertowEmbeddedServletContainer(builder: Builder, manager: DeploymentManager, contextPath: String, useForwardHeaders: boolean, autoStart: boolean, compression: Compression)
+    +UndertowEmbeddedServletContainer(builder: Builder, manager: DeploymentManager, contextPath: String, useForwardHeaders: boolean, autoStart: boolean, compression: Compression, serverHeader: String)
+    -configurationCompressionIfNecessary(httpHandler: HttpHandler) HttpHandler
+    -createUndertowServer() Undertow
+    -extractChannels() List<BoundChannel>
+    -extractListeners() List<Object>
+    -findBindException(ex: Exception) BindException
+    -getActualPorts() List<Port>
+    -getCompressionPredicates(compression: Compression) Predicate[]
+    -getConfiguredPorts() List<Port>
+    -getContextHandler(httpHandler: HttpHandler) HttpHandler
+    +getPort() int
+    -getPortFromChannel(channel: BoundChannel) Port
+    -getPortFromListener(listener: Object) Port
+    -getPortsDescription() String
+    +start()
+    +stop()
+    -stopSilently()
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainer_CompressibleMimeTypePredicate["UndertowEmbeddedServletContainer.CompressibleMimeTypePredicate"] {
+    -mimeTypes : List<MimeType>
+    ~CompressibleMimeTypePredicate(mimeTypes: String[])
+    +resolve(value: HttpServerExchange) boolean
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainer_MaxSizePredicate["UndertowEmbeddedServletContainer.MaxSizePredicate"] {
+    -maxContentSize : Predicate
+    ~MaxSizePredicate(size: int)
+    +resolve(value: HttpServerExchange) boolean
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainer_Port["UndertowEmbeddedServletContainer.Port"] {
+    -number : int
+    -protocol : String
+    -Port(number: int, protocol: String)
+    +equals(obj: Object) boolean
+    +getNumber() int
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory["UndertowEmbeddedServletContainerFactory"] {
+    -NO_CLASSES : Set<Class<?>>
+    -accessLogDirectory : File
+    -accessLogEnabled : boolean
+    -accessLogPattern : String
+    -accessLogPrefix : String
+    -accessLogRotate : boolean
+    -accessLogSuffix : String
+    -bufferSize : Integer
+    -builderCustomizers : List<UndertowBuilderCustomizer>
+    -deploymentInfoCustomizers : List<UndertowDeploymentInfoCustomizer>
+    -directBuffers : Boolean
+    -ioThreads : Integer
+    -resourceLoader : ResourceLoader
+    -useForwardHeaders : boolean
+    -workerThreads : Integer
+    +UndertowEmbeddedServletContainerFactory()
+    +UndertowEmbeddedServletContainerFactory(contextPath: String, port: int)
+    +UndertowEmbeddedServletContainerFactory(port: int)
+    +addBuilderCustomizers()
+    +addDeploymentInfoCustomizers()
+    -addLocaleMappings(deployment: DeploymentInfo)
+    -configureAccessLog(deploymentInfo: DeploymentInfo)
+    -configureErrorPages(servletBuilder: DeploymentInfo)
+    -configureMimeMappings(servletBuilder: DeploymentInfo)
+    -configureSsl(ssl: Ssl, port: int, builder: Builder)
+    -createAccessLogDirectoryIfNecessary()
+    -createAccessLogHandler(handler: HttpHandler) AccessLogHandler
+    -createBuilder(port: int) Builder
+    -createDeploymentManager() DeploymentManager
+    -createWorker() XnioWorker
+    +getAccessLogPrefix() String
+    +getBuilderCustomizers() Collection<UndertowBuilderCustomizer>
+    -getCanonicalDocumentRoot() File
+    -getConfigurableAliasKeyManagers(ssl: Ssl, keyManagers: KeyManager[]) KeyManager[]
+    +getDeploymentInfoCustomizers() Collection<UndertowDeploymentInfoCustomizer>
+    -getDocumentRootResourceManager() ResourceManager
+    +getEmbeddedServletContainer() EmbeddedServletContainer
+    -getKeyManagers() KeyManager[]
+    -getKeyStore() KeyStore
+    -getListenAddress() String
+    -getServletClassLoader() ClassLoader
+    -getSslClientAuthMode(ssl: Ssl) SslClientAuthMode
+    -getTrustManagers() TrustManager[]
+    -getTrustStore() KeyStore
+    #getUndertowEmbeddedServletContainer(builder: Builder, manager: DeploymentManager, port: int) UndertowEmbeddedServletContainer
+    -getUndertowErrorPage(errorPage: ErrorPage) io.undertow.servlet.api.ErrorPage
+    +isAccessLogEnabled() boolean
+    #isUseForwardHeaders() boolean
+    -loadKeyStore(type: String, resource: String, password: String) KeyStore
+    -registerServletContainerInitializerToDriveServletContextInitializers(deployment: DeploymentInfo)
+    +setAccessLogDirectory(accessLogDirectory: File)
+    +setAccessLogEnabled(accessLogEnabled: boolean)
+    +setAccessLogPattern(accessLogPattern: String)
+    +setAccessLogPrefix(accessLogPrefix: String)
+    +setAccessLogRotate(accessLogRotate: boolean)
+    +setAccessLogSuffix(accessLogSuffix: String)
+    +setBufferSize(bufferSize: Integer)
+    +setBuffersPerRegion(buffersPerRegion: Integer)
+    +setBuilderCustomizers(customizers: Collection<? extends UndertowBuilderCustomizer>)
+    +setDeploymentInfoCustomizers(customizers: Collection<? extends UndertowDeploymentInfoCustomizer>)
+    +setDirectBuffers(directBuffers: Boolean)
+    +setIoThreads(ioThreads: Integer)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    +setUseForwardHeaders(useForwardHeaders: boolean)
+    +setWorkerThreads(workerThreads: Integer)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory_ConfigurableAliasKeyManager["UndertowEmbeddedServletContainerFactory.ConfigurableAliasKeyManager"] {
+    -alias : String
+    -keyManager : X509ExtendedKeyManager
+    ~ConfigurableAliasKeyManager(keyManager: X509ExtendedKeyManager, alias: String)
+    +chooseClientAlias(keyType: String[], issuers: Principal[], socket: Socket) String
+    +chooseEngineClientAlias(strings: String[], principals: Principal[], sslEngine: SSLEngine) String
+    +chooseEngineServerAlias(s: String, principals: Principal[], sslEngine: SSLEngine) String
+    +chooseServerAlias(keyType: String, issuers: Principal[], socket: Socket) String
+    +getCertificateChain(alias: String) X509Certificate[]
+    +getClientAliases(keyType: String, issuers: Principal[]) String[]
+    +getPrivateKey(alias: String) PrivateKey
+    +getServerAliases(keyType: String, issuers: Principal[]) String[]
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory_Initializer["UndertowEmbeddedServletContainerFactory.Initializer"] {
+    -initializers : ServletContextInitializer[]
+    ~Initializer(initializers: ServletContextInitializer[])
+    +onStartup(classes: Set<Class<?>>, servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory_MetaInfResourcesResourceManager["UndertowEmbeddedServletContainerFactory.MetaInfResourcesResourceManager"] {
+    -metaInfResourceJarUrls : List<URL>
+    -MetaInfResourcesResourceManager(metaInfResourceJarUrls: List<URL>)
+    +close()
+    -getMetaInfResource(resourceJar: URL, path: String) URLResource
+    +getResource(path: String) Resource
+    +isResourceChangeListenerSupported() boolean
+    +registerResourceChangeListener(listener: ResourceChangeListener)
+    +removeResourceChangeListener(listener: ResourceChangeListener)
+  }
+  class java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactoryTests["UndertowEmbeddedServletContainerFactoryTests"] {
+    +accessLogCanBeCustomized()
+    +accessLogCanBeEnabled()
+    #addConnector(port: int, factory: AbstractEmbeddedServletContainerFactory)
+    +addNullAddBuilderCustomizersThrows()
+    +addNullAddDeploymentInfoCustomizersThrows()
+    -awaitFile(file: File)
+    +basicSslClasspathKeyStore()
+    +builderCustomizers()
+    +defaultContextPath()
+    +deploymentInfo()
+    +eachFactoryUsesADiscreteServletContainer()
+    +errorPage404()
+    #getActualMimeMappings() Map<String, String>
+    #getCharset(locale: Locale) Charset
+    #getExpectedMimeMappings() Collection<Mapping>
+    #getFactory() UndertowEmbeddedServletContainerFactory
+    #getJspServlet() JspServlet
+    +getKeyManagersWhenAliasIsNullShouldNotDecorate()
+    -getServletContainerFromNewFactory() ServletContainer
+    #handleExceptionCausedByBlockedPort(ex: RuntimeException, blockedPort: int)
+    +setNullBuilderCustomizersThrows()
+    +setNullDeploymentInfoCustomizersThrows()
+    +sslRestrictedProtocolsECDHESuccess()
+    +sslRestrictedProtocolsECDHETLS1Failure()
+    +sslRestrictedProtocolsEmptyCipherFailure()
+    +sslRestrictedProtocolsRSATLS11Failure()
+    +sslRestrictedProtocolsRSATLS12Success()
+    -testAccessLog(prefix: String, suffix: String, expectedFile: String)
+    +useForwardHeaders()
+  }
+  java_org_springframework_boot_context_embedded_undertow_FileSessionPersistenceTests --> java_org_springframework_boot_context_embedded_undertow_FileSessionPersistence : persistence
+  java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory --* java_org_springframework_boot_context_embedded_undertow_UndertowBuilderCustomizer : builderCustomizers
+  java_org_springframework_boot_context_embedded_undertow_UndertowEmbeddedServletContainerFactory --* java_org_springframework_boot_context_embedded_undertow_UndertowDeploymentInfoCustomizer : deploymentInfoCustomizers

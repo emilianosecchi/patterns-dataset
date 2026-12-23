@@ -1,0 +1,87 @@
+classDiagram
+  class java_sample_hibernate4_service_CityRepository["CityRepository"] {
+    <<interface>>
+    ~findAll(pageable: Pageable) Page<City>
+    ~findByNameAndCountryAllIgnoringCase(name: String, country: String) City
+    ~findByNameContainingAndCountryContainingAllIgnoringCase(name: String, country: String, pageable: Pageable) Page<City>
+  }
+  class java_sample_hibernate4_service_CityRepositoryIntegrationTests["CityRepositoryIntegrationTests"] {
+    ~repository : CityRepository
+    +findsFirstPageOfCities()
+  }
+  class java_sample_hibernate4_service_CitySearchCriteria["CitySearchCriteria"] {
+    -name : String
+    -serialVersionUID : long
+    +CitySearchCriteria()
+    +CitySearchCriteria(name: String)
+    +getName() String
+    +setName(name: String)
+  }
+  class java_sample_hibernate4_service_CityService["CityService"] {
+    <<interface>>
+    ~findCities(criteria: CitySearchCriteria, pageable: Pageable) Page<City>
+    ~getCity(name: String, country: String) City
+    ~getHotels(city: City, pageable: Pageable) Page<HotelSummary>
+  }
+  class java_sample_hibernate4_service_CityServiceImpl["CityServiceImpl"] {
+    -cityRepository : CityRepository
+    -hotelRepository : HotelRepository
+    +CityServiceImpl(cityRepository: CityRepository, hotelRepository: HotelRepository)
+    +findCities(criteria: CitySearchCriteria, pageable: Pageable) Page<City>
+    +getCity(name: String, country: String) City
+    +getHotels(city: City, pageable: Pageable) Page<HotelSummary>
+  }
+  class java_sample_hibernate4_service_HotelRepository["HotelRepository"] {
+    <<interface>>
+    ~findByCity(city: City, pageable: Pageable) Page<HotelSummary>
+    ~findByCityAndName(city: City, name: String) Hotel
+    ~findRatingCounts(hotel: Hotel) List<RatingCount>
+  }
+  class java_sample_hibernate4_service_HotelRepositoryIntegrationTests["HotelRepositoryIntegrationTests"] {
+    ~cityRepository : CityRepository
+    ~repository : HotelRepository
+    +executesQueryMethodsCorrectly()
+  }
+  class java_sample_hibernate4_service_HotelService["HotelService"] {
+    <<interface>>
+    ~addReview(hotel: Hotel, details: ReviewDetails) Review
+    ~getHotel(city: City, name: String) Hotel
+    ~getReview(hotel: Hotel, index: int) Review
+    ~getReviewSummary(hotel: Hotel) ReviewsSummary
+    ~getReviews(hotel: Hotel, pageable: Pageable) Page<Review>
+  }
+  class java_sample_hibernate4_service_HotelServiceImpl["HotelServiceImpl"] {
+    -hotelRepository : HotelRepository
+    -reviewRepository : ReviewRepository
+    +HotelServiceImpl(hotelRepository: HotelRepository, reviewRepository: ReviewRepository)
+    +addReview(hotel: Hotel, details: ReviewDetails) Review
+    +getHotel(city: City, name: String) Hotel
+    +getReview(hotel: Hotel, reviewNumber: int) Review
+    +getReviewSummary(hotel: Hotel) ReviewsSummary
+    +getReviews(hotel: Hotel, pageable: Pageable) Page<Review>
+  }
+  class java_sample_hibernate4_service_HotelServiceImpl_ReviewsSummaryImpl["HotelServiceImpl.ReviewsSummaryImpl"] {
+    -ratingCount : Map<Rating, Long>
+    +ReviewsSummaryImpl(ratingCounts: List<RatingCount>)
+    +getNumberOfReviewsWithRating(rating: Rating) long
+  }
+  class java_sample_hibernate4_service_ReviewRepository["ReviewRepository"] {
+    <<interface>>
+    ~findByHotel(hotel: Hotel, pageable: Pageable) Page<Review>
+    ~findByHotelAndIndex(hotel: Hotel, index: int) Review
+    ~save(review: Review) Review
+  }
+  class java_sample_hibernate4_service_ReviewsSummary["ReviewsSummary"] {
+    <<interface>>
+    ~getNumberOfReviewsWithRating(rating: Rating) long
+  }
+  java_sample_hibernate4_service_CityRepositoryIntegrationTests --> java_sample_hibernate4_service_CityRepository : repository
+  java_sample_hibernate4_service_CityServiceImpl --> java_sample_hibernate4_service_CityRepository : cityRepository
+  java_sample_hibernate4_service_CityServiceImpl --> java_sample_hibernate4_service_HotelRepository : hotelRepository
+  java_sample_hibernate4_service_CityServiceImpl ..|> java_sample_hibernate4_service_CityService
+  java_sample_hibernate4_service_HotelRepositoryIntegrationTests --> java_sample_hibernate4_service_CityRepository : cityRepository
+  java_sample_hibernate4_service_HotelRepositoryIntegrationTests --> java_sample_hibernate4_service_HotelRepository : repository
+  java_sample_hibernate4_service_HotelServiceImpl --> java_sample_hibernate4_service_HotelRepository : hotelRepository
+  java_sample_hibernate4_service_HotelServiceImpl --> java_sample_hibernate4_service_ReviewRepository : reviewRepository
+  java_sample_hibernate4_service_HotelServiceImpl ..|> java_sample_hibernate4_service_HotelService
+  java_sample_hibernate4_service_HotelServiceImpl_ReviewsSummaryImpl ..|> java_sample_hibernate4_service_ReviewsSummary

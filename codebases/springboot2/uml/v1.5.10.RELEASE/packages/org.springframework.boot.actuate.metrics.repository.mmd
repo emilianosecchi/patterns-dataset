@@ -1,0 +1,50 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepository["InMemoryMetricRepository"] {
+    -metrics : SimpleInMemoryRepository<Metric<?>>
+    +count() long
+    +findAll() Iterable<Metric<?>>
+    +findAllWithPrefix(prefix: String) Iterable<Metric<?>>
+    +findOne(metricName: String) Metric<?>
+    +increment(delta: Delta<?>)
+    +reset(metricName: String)
+    +set(value: Metric<?>)
+    +setValues(values: ConcurrentNavigableMap<String, Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepositoryTests["InMemoryMetricRepositoryTests"] {
+    -repository : InMemoryMetricRepository
+    +increment()
+    +set()
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepository["InMemoryMultiMetricRepository"] {
+    -groups : Collection<String>
+    -repository : InMemoryMetricRepository
+    +InMemoryMultiMetricRepository()
+    +InMemoryMultiMetricRepository(repository: InMemoryMetricRepository)
+    +countGroups() long
+    +findAll(metricNamePrefix: String) Iterable<Metric<?>>
+    +groups() Iterable<String>
+    +increment(group: String, delta: Delta<?>)
+    +reset(group: String)
+    +set(group: String, values: Collection<Metric<?>>)
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepositoryTests["InMemoryMultiMetricRepositoryTests"] {
+    -repository : InMemoryMultiMetricRepository
+    +incrementGroup()
+    +onlyRegisteredPrefixCounted()
+    +prefixWithPeriod()
+    +prefixWithWildcard()
+    +registeredPrefixCounted()
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_MetricRepository["MetricRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_MultiMetricRepository["MultiMetricRepository"] {
+    <<interface>>
+    ~countGroups() long
+    ~groups() Iterable<String>
+  }
+  java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepository ..|> java_org_springframework_boot_actuate_metrics_repository_MetricRepository
+  java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepositoryTests --* java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepository : repository
+  java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepository --> java_org_springframework_boot_actuate_metrics_repository_InMemoryMetricRepository : repository
+  java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepository ..|> java_org_springframework_boot_actuate_metrics_repository_MultiMetricRepository
+  java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepositoryTests --* java_org_springframework_boot_actuate_metrics_repository_InMemoryMultiMetricRepository : repository

@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepository["SimpleInMemoryRepository"] {
+    -locks : ConcurrentMap<String, Object>
+    -values : ConcurrentNavigableMap<String, T>
+    +count() long
+    +findAll() Iterable<T>
+    +findAllWithPrefix(prefix: String) Iterable<T>
+    +findOne(name: String) T
+    -getLock(name: String) Object
+    #getValues() NavigableMap<String, T>
+    +remove(name: String)
+    +set(name: String, value: T)
+    +setValues(values: ConcurrentNavigableMap<String, T>)
+    +update(name: String, callback: Callback<T>) T
+  }
+  class java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepository_Callback["SimpleInMemoryRepository.Callback"] {
+    <<interface>>
+    ~modify(current: T) T
+  }
+  class java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepositoryTests["SimpleInMemoryRepositoryTests"] {
+    -repository : SimpleInMemoryRepository<String>
+    +findWithPrefix()
+    +patternsAcceptedForRegisteredPrefix()
+    +setAndGet()
+    +updateConcurrent()
+    +updateExisting()
+    +updateNonexistent()
+  }
+  class java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepositoryTests_RepositoryUpdate["SimpleInMemoryRepositoryTests.RepositoryUpdate"] {
+    -delta : int
+    -repository : SimpleInMemoryRepository<Integer>
+    ~RepositoryUpdate(repository: SimpleInMemoryRepository<Integer>, delta: int)
+    +call() Boolean
+  }
+  java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepositoryTests --* java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepository : repository
+  java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepositoryTests_RepositoryUpdate --> java_org_springframework_boot_actuate_metrics_util_SimpleInMemoryRepository : repository

@@ -1,0 +1,86 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfiguration["MongoAutoConfiguration"] {
+    -environment : Environment
+    -mongo : MongoClient
+    -options : MongoClientOptions
+    -properties : MongoProperties
+    +MongoAutoConfiguration(properties: MongoProperties, options: ObjectProvider<MongoClientOptions>, environment: Environment)
+    +close()
+    +mongo() MongoClient
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests["MongoAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +clientExists()
+    +close()
+    +optionsAdded()
+    +optionsAddedButNoHost()
+    +optionsSslConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_OptionsConfig["MongoAutoConfigurationTests.OptionsConfig"] {
+    +mongoOptions() MongoClientOptions
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_SslOptionsConfig["MongoAutoConfigurationTests.SslOptionsConfig"] {
+    +mongoClientOptions() MongoClientOptions
+    +mySocketFactory() SocketFactory
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoProperties["MongoProperties"] {
+    +DEFAULT_PORT : int
+    +DEFAULT_URI : String
+    -authenticationDatabase : String
+    -database : String
+    -fieldNamingStrategy : Class<?>
+    -gridFsDatabase : String
+    -host : String
+    -password : char[]
+    -port : Integer
+    -uri : String
+    -username : String
+    -builder(options: MongoClientOptions) Builder
+    +clearPassword()
+    -createEmbeddedMongoClient(options: MongoClientOptions, port: int) MongoClient
+    +createMongoClient(options: MongoClientOptions, environment: Environment) MongoClient
+    -createNetworkMongoClient(options: MongoClientOptions) MongoClient
+    +determineUri() String
+    +getAuthenticationDatabase() String
+    +getDatabase() String
+    -getEmbeddedPort(environment: Environment) Integer
+    +getFieldNamingStrategy() Class<?>
+    +getGridFsDatabase() String
+    +getHost() String
+    +getMongoClientDatabase() String
+    +getPassword() char[]
+    +getPort() Integer
+    +getUri() String
+    +getUsername() String
+    -hasCustomAddress() boolean
+    -hasCustomCredentials() boolean
+    +setAuthenticationDatabase(authenticationDatabase: String)
+    +setDatabase(database: String)
+    +setFieldNamingStrategy(fieldNamingStrategy: Class<?>)
+    +setGridFsDatabase(gridFsDatabase: String)
+    +setHost(host: String)
+    +setPassword(password: char[])
+    +setPort(port: Integer)
+    +setUri(uri: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesTests["MongoPropertiesTests"] {
+    -environment : MockEnvironment
+    +thrown : ExpectedException
+    +allMongoClientOptionsCanBeSet()
+    -assertMongoCredential(credentials: MongoCredential, expectedUsername: String, expectedPassword: String, expectedSource: String)
+    -assertServerAddress(serverAddress: ServerAddress, expectedHost: String, expectedPort: int)
+    +authenticationDatabaseCanBeCustomized()
+    +canBindCharArrayPassword()
+    +credentialsCanBeCustomized()
+    +databaseCanBeCustomized()
+    -extractServerAddresses(client: MongoClient) List<ServerAddress>
+    +hostCanBeCustomized()
+    +portCanBeCustomized()
+    +uriCanBeCustomized()
+    +uriCannotBeSetWithCredentials()
+    +uriCannotBeSetWithHostPort()
+    +uriIsIgnoredInEmbeddedMode()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesTests_Config["MongoPropertiesTests.Config"]
+  java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfiguration --> java_org_springframework_boot_autoconfigure_mongo_MongoProperties : properties

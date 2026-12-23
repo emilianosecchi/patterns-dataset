@@ -1,0 +1,369 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests["AbstractHttpClientMockTests"] {
+    <<abstract>>
+    #http : CloseableHttpClient
+    -contentDispositionValue(fileName: String) String
+    -createJsonError(status: int, message: String) String
+    -getForMetadata(serviceCapabilities: boolean) Matcher<HttpGet>
+    -getForNonMetadata() Matcher<HttpGet>
+    #mockHttpEntity(response: CloseableHttpResponse, content: byte[], contentType: String) HttpEntity
+    #mockHttpHeader(response: CloseableHttpResponse, headerName: String, value: String)
+    #mockMetadataGetError(status: int, message: String)
+    #mockProjectGenerationError(status: int, message: String)
+    #mockStatus(response: CloseableHttpResponse, status: int)
+    #mockSuccessfulMetadataGet(contentPath: String, contentType: String, serviceCapabilities: boolean)
+    #mockSuccessfulMetadataGet(serviceCapabilities: boolean)
+    #mockSuccessfulMetadataGetV2(serviceCapabilities: boolean)
+    #mockSuccessfulMetadataTextGet()
+    #mockSuccessfulProjectGeneration(request: MockHttpProjectGenerationRequest)
+    #readClasspathResource(contentPath: String) byte[]
+  }
+  class java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests_HasAcceptHeader["AbstractHttpClientMockTests.HasAcceptHeader"] {
+    -shouldMatch : boolean
+    -value : String
+    ~HasAcceptHeader(value: String, shouldMatch: boolean)
+    +matches(argument: Object) boolean
+  }
+  class java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests_MockHttpProjectGenerationRequest["AbstractHttpClientMockTests.MockHttpProjectGenerationRequest"] {
+    ~content : byte[]
+    ~contentType : String
+    ~fileName : String
+    +MockHttpProjectGenerationRequest(contentType: String, fileName: String)
+    +MockHttpProjectGenerationRequest(contentType: String, fileName: String, content: byte[])
+  }
+  class java_org_springframework_boot_cli_command_init_Dependency["Dependency"] {
+    -description : String
+    -id : String
+    -name : String
+    ~Dependency(id: String, name: String, description: String)
+    +getDescription() String
+    +getId() String
+    +getName() String
+  }
+  class java_org_springframework_boot_cli_command_init_InitCommand["InitCommand"] {
+    +InitCommand()
+    +InitCommand(handler: InitOptionHandler)
+    +getExamples() Collection<HelpExample>
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_init_InitCommand_InitOptionHandler["InitCommand.InitOptionHandler"] {
+    -artifactId : OptionSpec<String>
+    -bootVersion : OptionSpec<String>
+    -build : OptionSpec<String>
+    -dependencies : OptionSpec<String>
+    -description : OptionSpec<String>
+    -extract : OptionSpec<Void>
+    -force : OptionSpec<Void>
+    -format : OptionSpec<String>
+    -groupId : OptionSpec<String>
+    -javaVersion : OptionSpec<String>
+    -language : OptionSpec<String>
+    -listCapabilities : OptionSpec<Void>
+    -name : OptionSpec<String>
+    -packageName : OptionSpec<String>
+    -packaging : OptionSpec<String>
+    -projectGenerator : ProjectGenerator
+    -serviceCapabilitiesReport : ServiceCapabilitiesReportGenerator
+    -target : OptionSpec<String>
+    -type : OptionSpec<String>
+    -version : OptionSpec<String>
+    ~InitOptionHandler(initializrService: InitializrService)
+    #createProjectGenerationRequest(options: OptionSet) ProjectGenerationRequest
+    #generateProject(options: OptionSet)
+    -generateReport(options: OptionSet)
+    #options()
+    -otherOptions()
+    -projectGenerationOptions()
+    #run(options: OptionSet) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_init_InitCommandTests["InitCommandTests"] {
+    -command : InitCommand
+    -handler : TestableInitCommandOptionHandler
+    -requestCaptor : ArgumentCaptor<HttpUriRequest>
+    +temporaryFolder : TemporaryFolder
+    +InitCommandTests()
+    -createFakeZipArchive(fileName: String, content: String) byte[]
+    +fileInArchiveNotOverwrittenByDefault()
+    +fileNotOverwrittenByDefault()
+    +generateProject()
+    +generateProjectAndExtract()
+    +generateProjectAndExtractUnknownContentType()
+    +generateProjectAndExtractUnsupportedArchive()
+    +generateProjectAndExtractWithConvention()
+    +generateProjectArchiveExtractedByDefault()
+    +generateProjectFileSavedAsFileByDefault()
+    +generateProjectNoFileNameAvailable()
+    +listServiceCapabilities()
+    +listServiceCapabilitiesText()
+    +listServiceCapabilitiesV2()
+    +overwriteFile()
+    +overwriteFileInArchive()
+    +parseBuildOnly()
+    +parseFormatOnly()
+    +parseLocation()
+    +parseLocationWithSlash()
+    +parseMoreThanOneArg()
+    +parseProjectOptions()
+    +parseTypeOnly()
+    +setupMocks()
+    +userAgent()
+  }
+  class java_org_springframework_boot_cli_command_init_InitCommandTests_TestableInitCommandOptionHandler["InitCommandTests.TestableInitCommandOptionHandler"] {
+    -disableProjectGeneration : boolean
+    -lastRequest : ProjectGenerationRequest
+    ~TestableInitCommandOptionHandler(initializrService: InitializrService)
+    ~disableProjectGeneration()
+    #generateProject(options: OptionSet)
+  }
+  class java_org_springframework_boot_cli_command_init_InitializrService["InitializrService"] {
+    +ACCEPT_META_DATA : String
+    +ACCEPT_SERVICE_CAPABILITIES : String
+    -FILENAME_HEADER_PREFIX : String
+    -UTF_8 : Charset
+    -http : CloseableHttpClient
+    ~InitializrService()
+    ~InitializrService(http: CloseableHttpClient)
+    -createException(url: String, httpResponse: CloseableHttpResponse) ReportableException
+    -createResponse(httpResponse: CloseableHttpResponse, httpEntity: HttpEntity) ProjectGenerationResponse
+    -execute(request: HttpUriRequest, url: Object, description: String) CloseableHttpResponse
+    -executeInitializrMetadataRetrieval(url: String) CloseableHttpResponse
+    -executeProjectGenerationRequest(url: URI) CloseableHttpResponse
+    -extractFileName(header: Header) String
+    -extractMessage(entity: HttpEntity) String
+    +generate(request: ProjectGenerationRequest) ProjectGenerationResponse
+    -getContent(entity: HttpEntity) String
+    -getContentAsJson(entity: HttpEntity) JSONObject
+    #getHttp() CloseableHttpClient
+    +loadMetadata(serviceUrl: String) InitializrServiceMetadata
+    +loadServiceCapabilities(serviceUrl: String) Object
+    -parseJsonMetadata(httpEntity: HttpEntity) InitializrServiceMetadata
+    -validateResponse(httpResponse: CloseableHttpResponse, serviceUrl: String)
+  }
+  class java_org_springframework_boot_cli_command_init_InitializrServiceMetadata["InitializrServiceMetadata"] {
+    -ACTION_ATTRIBUTE : String
+    -DEFAULT_ATTRIBUTE : String
+    -DEPENDENCIES_EL : String
+    -DESCRIPTION_ATTRIBUTE : String
+    -ID_ATTRIBUTE : String
+    -NAME_ATTRIBUTE : String
+    -TYPE_EL : String
+    -VALUES_EL : String
+    -defaults : Map<String, String>
+    -dependencies : Map<String, Dependency>
+    -projectTypes : MetadataHolder<String, ProjectType>
+    ~InitializrServiceMetadata(defaultProjectType: ProjectType)
+    ~InitializrServiceMetadata(root: JSONObject)
+    +getDefaultType() ProjectType
+    +getDefaults() Map<String, String>
+    +getDependencies() Collection<Dependency>
+    +getDependency(id: String) Dependency
+    +getProjectTypes() Map<String, ProjectType>
+    -getStringValue(object: JSONObject, name: String, defaultValue: String) String
+    -parseDefaults(root: JSONObject) Map<String, String>
+    -parseDependencies(root: JSONObject) Map<String, Dependency>
+    -parseDependency(object: JSONObject) Dependency
+    -parseGroup(group: JSONObject, dependencies: Map<String, Dependency>)
+    -parseProjectTypes(root: JSONObject) MetadataHolder<String, ProjectType>
+    -parseStringItems(json: JSONObject) Map<String, String>
+    -parseType(object: JSONObject, defaultId: String) ProjectType
+  }
+  class java_org_springframework_boot_cli_command_init_InitializrServiceMetadata_MetadataHolder["InitializrServiceMetadata.MetadataHolder"] {
+    -content : Map<K, T>
+    -defaultItem : T
+    -MetadataHolder()
+    +getContent() Map<K, T>
+    +getDefaultItem() T
+    +setDefaultItem(defaultItem: T)
+  }
+  class java_org_springframework_boot_cli_command_init_InitializrServiceMetadataTests["InitializrServiceMetadataTests"] {
+    -createInstance(version: String) InitializrServiceMetadata
+    +parseDefaults()
+    +parseDependencies()
+    +parseTypes()
+    -readJson(version: String) JSONObject
+  }
+  class java_org_springframework_boot_cli_command_init_InitializrServiceTests["InitializrServiceTests"] {
+    -invoker : InitializrService
+    +thrown : ExpectedException
+    -assertProjectEntity(entity: ProjectGenerationResponse, mimeType: String, fileName: String)
+    -generateProject(request: ProjectGenerationRequest, mockRequest: MockHttpProjectGenerationRequest) ProjectGenerationResponse
+    +generateProjectBadRequest()
+    +generateProjectBadRequestNoExtraMessage()
+    +generateProjectCustomTargetFilename()
+    +generateProjectNoContent()
+    +generateProjectNoDefaultFileName()
+    +generateSimpleProject()
+    +loadMetadata()
+    +loadMetadataBadRequest()
+    +loadMetadataInvalidJson()
+    +loadMetadataNoContent()
+  }
+  class java_org_springframework_boot_cli_command_init_ProjectGenerationRequest["ProjectGenerationRequest"] {
+    +DEFAULT_SERVICE_URL : String
+    -artifactId : String
+    -bootVersion : String
+    -build : String
+    -dependencies : List<String>
+    -description : String
+    -detectType : boolean
+    -extract : boolean
+    -format : String
+    -groupId : String
+    -javaVersion : String
+    -language : String
+    -name : String
+    -output : String
+    -packageName : String
+    -packaging : String
+    -serviceUrl : String
+    -type : String
+    -version : String
+    #determineProjectType(metadata: InitializrServiceMetadata) ProjectType
+    -filter(projects: Map<String, ProjectType>, tag: String, tagValue: String)
+    ~generateUrl(metadata: InitializrServiceMetadata) URI
+    +getArtifactId() String
+    +getBootVersion() String
+    +getBuild() String
+    +getDependencies() List<String>
+    +getDescription() String
+    +getFormat() String
+    +getGroupId() String
+    +getJavaVersion() String
+    +getLanguage() String
+    +getName() String
+    +getOutput() String
+    +getPackageName() String
+    +getPackaging() String
+    +getServiceUrl() String
+    +getType() String
+    +getVersion() String
+    +isDetectType() boolean
+    +isExtract() boolean
+    #resolveArtifactId() String
+    +setArtifactId(artifactId: String)
+    +setBootVersion(bootVersion: String)
+    +setBuild(build: String)
+    +setDescription(description: String)
+    +setDetectType(detectType: boolean)
+    +setExtract(extract: boolean)
+    +setFormat(format: String)
+    +setGroupId(groupId: String)
+    +setJavaVersion(javaVersion: String)
+    +setLanguage(language: String)
+    +setName(name: String)
+    +setOutput(output: String)
+    +setPackageName(packageName: String)
+    +setPackaging(packaging: String)
+    +setServiceUrl(serviceUrl: String)
+    +setType(type: String)
+    +setVersion(version: String)
+  }
+  class java_org_springframework_boot_cli_command_init_ProjectGenerationRequestTests["ProjectGenerationRequestTests"] {
+    +EMPTY_TAGS : Map<String, String>
+    -request : ProjectGenerationRequest
+    +thrown : ExpectedException
+    +buildMultipleMatch()
+    +buildNoMatch()
+    +buildOneMatch()
+    -createDefaultMetadata() InitializrServiceMetadata
+    -createDefaultUrl(param: String) URI
+    -createUrl(actionAndParam: String) URI
+    +customBootVersion()
+    +customJavaVersion()
+    +customLanguage()
+    +customPackageName()
+    +customPackaging()
+    +customProjectInfo()
+    +customServer()
+    +customType()
+    +defaultSettings()
+    +invalidType()
+    +multipleDependencies()
+    +noTypeAndNoDefault()
+    +outputArchiveCustomizeArtifactId()
+    +outputArchiveWithDotsCustomizeArtifactId()
+    +outputCustomizeArtifactId()
+    +outputDoesNotOverrideCustomArtifactId()
+    -readMetadata() InitializrServiceMetadata
+    -readMetadata(version: String) InitializrServiceMetadata
+    +setBuildAndFormat(build: String, format: String)
+    +singleDependency()
+    +typeAndBuildAndFormat()
+  }
+  class java_org_springframework_boot_cli_command_init_ProjectGenerationResponse["ProjectGenerationResponse"] {
+    -content : byte[]
+    -contentType : ContentType
+    -fileName : String
+    ~ProjectGenerationResponse(contentType: ContentType)
+    +getContent() byte[]
+    +getContentType() ContentType
+    +getFileName() String
+    +setContent(content: byte[])
+    +setFileName(fileName: String)
+  }
+  class java_org_springframework_boot_cli_command_init_ProjectGenerator["ProjectGenerator"] {
+    -ZIP_MIME_TYPE : String
+    -initializrService : InitializrService
+    ~ProjectGenerator(initializrService: InitializrService)
+    -extractFromStream(zipStream: ZipInputStream, overwrite: boolean, outputFolder: File)
+    -extractProject(entity: ProjectGenerationResponse, output: String, overwrite: boolean)
+    -fixExecutableFlag(dir: File, fileName: String)
+    +generateProject(request: ProjectGenerationRequest, force: boolean)
+    -isZipArchive(entity: ProjectGenerationResponse) boolean
+    -shouldExtract(request: ProjectGenerationRequest, response: ProjectGenerationResponse) boolean
+    -writeProject(entity: ProjectGenerationResponse, output: String, overwrite: boolean)
+  }
+  class java_org_springframework_boot_cli_command_init_ProjectType["ProjectType"] {
+    -action : String
+    -defaultType : boolean
+    -id : String
+    -name : String
+    -tags : Map<String, String>
+    ~ProjectType(id: String, name: String, action: String, defaultType: boolean, tags: Map<String, String>)
+    +getAction() String
+    +getId() String
+    +getName() String
+    +getTags() Map<String, String>
+    +isDefaultType() boolean
+  }
+  class java_org_springframework_boot_cli_command_init_ReportableException["ReportableException"] {
+    +ReportableException(message: String)
+    +ReportableException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGenerator["ServiceCapabilitiesReportGenerator"] {
+    -NEW_LINE : String
+    -initializrService : InitializrService
+    ~ServiceCapabilitiesReportGenerator(initializrService: InitializrService)
+    +generate(url: String) String
+    -generateHelp(url: String, metadata: InitializrServiceMetadata) String
+    -getSortedDependencies(metadata: InitializrServiceMetadata) List<Dependency>
+    -repeat(s: String, count: int) String
+    -reportAvailableDependencies(metadata: InitializrServiceMetadata, report: StringBuilder)
+    -reportAvailableProjectTypes(metadata: InitializrServiceMetadata, report: StringBuilder)
+    -reportDefaults(report: StringBuilder, metadata: InitializrServiceMetadata)
+    -reportTags(report: StringBuilder, type: ProjectType)
+  }
+  class java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGeneratorTests["ServiceCapabilitiesReportGeneratorTests"] {
+    -command : ServiceCapabilitiesReportGenerator
+    -doTestGenerateCapabilitiesFromJson()
+    +listMetadata()
+    +listMetadataFromServer()
+    +listMetadataV2()
+  }
+  java_org_springframework_boot_cli_command_init_InitCommand_InitOptionHandler --> java_org_springframework_boot_cli_command_init_ProjectGenerator : projectGenerator
+  java_org_springframework_boot_cli_command_init_InitCommand_InitOptionHandler --> java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGenerator : serviceCapabilitiesReport
+  java_org_springframework_boot_cli_command_init_InitCommandTests --> java_org_springframework_boot_cli_command_init_InitCommand : command
+  java_org_springframework_boot_cli_command_init_InitCommandTests --> java_org_springframework_boot_cli_command_init_InitCommandTests_TestableInitCommandOptionHandler : handler
+  java_org_springframework_boot_cli_command_init_InitCommandTests --|> java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests
+  java_org_springframework_boot_cli_command_init_InitCommandTests_TestableInitCommandOptionHandler --> java_org_springframework_boot_cli_command_init_ProjectGenerationRequest : lastRequest
+  java_org_springframework_boot_cli_command_init_InitCommandTests_TestableInitCommandOptionHandler --|> java_org_springframework_boot_cli_command_init_InitCommand_InitOptionHandler
+  java_org_springframework_boot_cli_command_init_InitializrServiceMetadata --> java_org_springframework_boot_cli_command_init_Dependency : dependencies
+  java_org_springframework_boot_cli_command_init_InitializrServiceMetadata --> java_org_springframework_boot_cli_command_init_InitializrServiceMetadata_MetadataHolder : projectTypes
+  java_org_springframework_boot_cli_command_init_InitializrServiceMetadata --> java_org_springframework_boot_cli_command_init_ProjectType : projectTypes
+  java_org_springframework_boot_cli_command_init_InitializrServiceTests --* java_org_springframework_boot_cli_command_init_InitializrService : invoker
+  java_org_springframework_boot_cli_command_init_InitializrServiceTests --|> java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests
+  java_org_springframework_boot_cli_command_init_ProjectGenerationRequestTests --* java_org_springframework_boot_cli_command_init_ProjectGenerationRequest : request
+  java_org_springframework_boot_cli_command_init_ProjectGenerator --> java_org_springframework_boot_cli_command_init_InitializrService : initializrService
+  java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGenerator --> java_org_springframework_boot_cli_command_init_InitializrService : initializrService
+  java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGeneratorTests --* java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGenerator : command
+  java_org_springframework_boot_cli_command_init_ServiceCapabilitiesReportGeneratorTests --|> java_org_springframework_boot_cli_command_init_AbstractHttpClientMockTests

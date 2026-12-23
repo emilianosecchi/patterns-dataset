@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfiguration["OAuth2AutoConfiguration"] {
+    -credentials : OAuth2ClientProperties
+    +OAuth2AutoConfiguration(credentials: OAuth2ClientProperties)
+    +resourceServerProperties() ResourceServerProperties
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests["OAuth2AutoConfigurationTests"] {
+    -AUTHORIZATION_SERVER_CONFIG : Class<?>
+    -RESOURCE_SERVER_CONFIG : Class<?>
+    -context : AnnotationConfigEmbeddedWebApplicationContext
+    -assertEndpointUnauthorized(baseUrl: String, rest: TestRestTemplate)
+    -countBeans(context: ApplicationContext, type: Class<?>) int
+    -countBeans(type: Class<?>) int
+    -getBody() MultiValueMap<String, Object>
+    -getHeaders(config: ClientDetails) HttpHeaders
+    +methodSecurityExpressionHandlerIsConfiguredWithPermissionEvaluatorFromTheContext()
+    +methodSecurityExpressionHandlerIsConfiguredWithRoleHierarchyFromTheContext()
+    +resourceServerConditionWhenJwkConfigurationPresentShouldMatch()
+    +testAuthorizationServerOverride()
+    +testCanUseClientCredentials()
+    +testCanUseClientCredentialsWithEnableOAuth2Client()
+    +testClassicSecurityAnnotationOverride()
+    +testClientIsNotAuthCode()
+    +testClientIsNotResourceServer()
+    +testDefaultConfiguration()
+    +testDefaultPrePostSecurityAnnotations()
+    +testDisablingAuthorizationServer()
+    +testDisablingResourceServer()
+    +testEnvironmentalOverrides()
+    +testJsr250SecurityAnnotationOverride()
+    +testMethodSecurityBackingOff()
+    +testResourceServerOverride()
+    -verifyAuthentication(config: ClientDetails)
+    -verifyAuthentication(config: ClientDetails, finalStatus: HttpStatus)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_AuthorizationAndResourceServerConfiguration["OAuth2AutoConfigurationTests.AuthorizationAndResourceServerConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_AuthorizationServerConfiguration["OAuth2AutoConfigurationTests.AuthorizationServerConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_ClientConfiguration["OAuth2AutoConfigurationTests.ClientConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_CustomAuthorizationServer["OAuth2AutoConfigurationTests.CustomAuthorizationServer"] {
+    -authenticationManager : AuthenticationManager
+    #CustomAuthorizationServer(authenticationManager: AuthenticationManager)
+    +approvalStore(tokenStore: TokenStore) ApprovalStore
+    +configure(clients: ClientDetailsServiceConfigurer)
+    +configure(endpoints: AuthorizationServerEndpointsConfigurer)
+    +tokenStore() TokenStore
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_CustomMethodSecurity["OAuth2AutoConfigurationTests.CustomMethodSecurity"] {
+    #createExpressionHandler() MethodSecurityExpressionHandler
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_CustomResourceServer["OAuth2AutoConfigurationTests.CustomResourceServer"] {
+    -config : ResourceServerProperties
+    #CustomResourceServer(config: ResourceServerProperties)
+    +configure(http: HttpSecurity)
+    +configure(resources: ResourceServerSecurityConfigurer)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_Jsr250EnabledConfiguration["OAuth2AutoConfigurationTests.Jsr250EnabledConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_MinimalSecureNonWebApplication["OAuth2AutoConfigurationTests.MinimalSecureNonWebApplication"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_MinimalSecureWebApplication["OAuth2AutoConfigurationTests.MinimalSecureWebApplication"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_PermissionEvaluatorConfiguration["OAuth2AutoConfigurationTests.PermissionEvaluatorConfiguration"] {
+    +permissionEvaluator() PermissionEvaluator
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_ResourceServerConfiguration["OAuth2AutoConfigurationTests.ResourceServerConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_RoleHierarchyConfiguration["OAuth2AutoConfigurationTests.RoleHierarchyConfiguration"] {
+    +roleHierarchy() RoleHierarchy
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_SecuredEnabledConfiguration["OAuth2AutoConfigurationTests.SecuredEnabledConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration["OAuth2AutoConfigurationTests.TestSecurityConfiguration"] {
+    +authenticationManagerBean() AuthenticationManager
+    +configureGlobal(auth: AuthenticationManagerBuilder)
+    ~testWebApp() TestWebApp
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestWebApp["OAuth2AutoConfigurationTests.TestWebApp"] {
+    +secureFind() String
+    +secureSave() String
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_UseFreePortEmbeddedContainerConfiguration["OAuth2AutoConfigurationTests.UseFreePortEmbeddedContainerConfiguration"] {
+    ~containerFactory() TomcatEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2ClientProperties["OAuth2ClientProperties"] {
+    -clientId : String
+    -clientSecret : String
+    -defaultSecret : boolean
+    +getClientId() String
+    +getClientSecret() String
+    +isDefaultSecret() boolean
+    +setClientId(clientId: String)
+    +setClientSecret(clientSecret: String)
+  }
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2ClientProperties : credentials
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_AuthorizationAndResourceServerConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_AuthorizationServerConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_ClientConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_Jsr250EnabledConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_ResourceServerConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_SecuredEnabledConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_OAuth2AutoConfigurationTests_TestSecurityConfiguration

@@ -1,0 +1,254 @@
+classDiagram
+  class java_org_springframework_boot_context_embedded_jetty_JasperInitializer["JasperInitializer"] {
+    -INITIALIZER_CLASSES : String[]
+    -context : WebAppContext
+    -initializer : ServletContainerInitializer
+    ~JasperInitializer(context: WebAppContext)
+    #doStart()
+    -newInitializer() ServletContainerInitializer
+    -setExtendedListenerTypes(extended: boolean)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JasperInitializer_WarURLConnection["JasperInitializer.WarURLConnection"] {
+    -connection : URLConnection
+    #WarURLConnection(url: URL)
+    +connect()
+    +getInputStream() InputStream
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JasperInitializer_WarUrlStreamHandler["JasperInitializer.WarUrlStreamHandler"] {
+    #openConnection(u: URL) URLConnection
+    #parseURL(u: URL, spec: String, start: int, limit: int)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JasperInitializer_WarUrlStreamHandlerFactory["JasperInitializer.WarUrlStreamHandlerFactory"] {
+    +createURLStreamHandler(protocol: String) URLStreamHandler
+  }
+  class java_org_springframework_boot_context_embedded_jetty_Jetty8JettyEmbeddedServletContainerFactoryTests["Jetty8JettyEmbeddedServletContainerFactoryTests"] {
+    +errorHandling()
+  }
+  class java_org_springframework_boot_context_embedded_jetty_Jetty8JettyEmbeddedServletContainerFactoryTests_ErrorPageServlet["Jetty8JettyEmbeddedServletContainerFactoryTests.ErrorPageServlet"] {
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_Jetty8JettyEmbeddedServletContainerFactoryTests_TestServlet["Jetty8JettyEmbeddedServletContainerFactoryTests.TestServlet"] {
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedErrorHandler["JettyEmbeddedErrorHandler"] {
+    -SUPPORTED_METHODS : Set<String>
+    -delegate : ErrorHandler
+    ~JettyEmbeddedErrorHandler(delegate: ErrorHandler)
+    +handle(target: String, baseRequest: Request, request: HttpServletRequest, response: HttpServletResponse)
+    -isSupported(method: String) boolean
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedErrorHandler_ErrorHttpServletRequest["JettyEmbeddedErrorHandler.ErrorHttpServletRequest"] {
+    -simulateGetMethod : boolean
+    ~ErrorHttpServletRequest(request: HttpServletRequest)
+    +getMethod() String
+    +getServletContext() ServletContext
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainer["JettyEmbeddedServletContainer"] {
+    -autoStart : boolean
+    -connectors : Connector[]
+    -logger : Log
+    -monitor : Object
+    -server : Server
+    -started : boolean
+    +JettyEmbeddedServletContainer(server: Server)
+    +JettyEmbeddedServletContainer(server: Server, autoStart: boolean)
+    -getActualPortsDescription() String
+    -getLocalPort(connector: Connector) Integer
+    +getPort() int
+    -getProtocols(connector: Connector) String
+    +getServer() Server
+    -handleDeferredInitialize()
+    -initialize()
+    +start()
+    +stop()
+    -stopSilently()
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory["JettyEmbeddedServletContainerFactory"] {
+    -CONNECTOR_JETTY_8 : String
+    -GZIP_HANDLER_JETTY_8 : String
+    -GZIP_HANDLER_JETTY_9_2 : String
+    -GZIP_HANDLER_JETTY_9_3 : String
+    -SESSION_JETTY_9_3 : String
+    -acceptors : int
+    -configurations : List<Configuration>
+    -jettyServerCustomizers : List<JettyServerCustomizer>
+    -resourceLoader : ResourceLoader
+    -selectors : int
+    -threadPool : ThreadPool
+    -useForwardHeaders : boolean
+    +JettyEmbeddedServletContainerFactory()
+    +JettyEmbeddedServletContainerFactory(contextPath: String, port: int)
+    +JettyEmbeddedServletContainerFactory(port: int)
+    +addConfigurations()
+    #addDefaultServlet(context: WebAppContext)
+    -addHandlerWrappers(handler: Handler) Handler
+    -addJettyErrorPages(errorHandler: ErrorHandler, errorPages: Collection<ErrorPage>)
+    #addJspServlet(context: WebAppContext)
+    -addLocaleMappings(context: WebAppContext)
+    +addServerCustomizers()
+    -applyWrapper(handler: Handler, wrapper: HandlerWrapper) Handler
+    -configureDocumentRoot(handler: WebAppContext)
+    -configureSession(context: WebAppContext)
+    #configureSsl(factory: SslContextFactory, ssl: Ssl)
+    -configureSslClientAuth(factory: SslContextFactory, ssl: Ssl)
+    -configureSslKeyStore(factory: SslContextFactory, ssl: Ssl)
+    -configureSslPasswords(factory: SslContextFactory, ssl: Ssl)
+    -configureSslTrustStore(factory: SslContextFactory, ssl: Ssl)
+    #configureWebAppContext(context: WebAppContext)
+    -createConnector(address: InetSocketAddress, server: Server) AbstractConnector
+    -createGzipHandler() HandlerWrapper
+    -createResource(url: URL) Resource
+    -createServer(address: InetSocketAddress) Server
+    +getConfigurations() Collection<Configuration>
+    +getEmbeddedServletContainer() EmbeddedServletContainer
+    -getErrorPageConfiguration() Configuration
+    #getJettyEmbeddedServletContainer(server: Server) JettyEmbeddedServletContainer
+    -getMimeTypeConfiguration() Configuration
+    +getServerCustomizers() Collection<JettyServerCustomizer>
+    #getServletContextInitializerConfiguration(webAppContext: WebAppContext) Configuration
+    -getSessionConfigurer() SessionConfigurer
+    -getSslServerConnectorFactory() SslServerConnectorFactory
+    -getTempDirectory() File
+    +getThreadPool() ThreadPool
+    #getWebAppContextConfigurations(webAppContext: WebAppContext) Configuration[]
+    #postProcessWebAppContext(webAppContext: WebAppContext)
+    +setAcceptors(acceptors: int)
+    +setConfigurations(configurations: Collection<? extends Configuration>)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    +setSelectors(selectors: int)
+    +setServerCustomizers(customizers: Collection<? extends JettyServerCustomizer>)
+    +setThreadPool(threadPool: ThreadPool)
+    +setUseForwardHeaders(useForwardHeaders: boolean)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ConnectorFactory["JettyEmbeddedServletContainerFactory.ConnectorFactory"] {
+    <<interface>>
+    ~createConnector(server: Server, address: InetSocketAddress, acceptors: int, selectors: int) AbstractConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ForwardHeadersCustomizer["JettyEmbeddedServletContainerFactory.ForwardHeadersCustomizer"] {
+    +customize(server: Server)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_GzipHandlerFactory["JettyEmbeddedServletContainerFactory.GzipHandlerFactory"] {
+    <<interface>>
+    ~createGzipHandler(compression: Compression) HandlerWrapper
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8ConnectorFactory["JettyEmbeddedServletContainerFactory.Jetty8ConnectorFactory"] {
+    +createConnector(server: Server, address: InetSocketAddress, acceptors: int, selectors: int) AbstractConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8GzipHandlerFactory["JettyEmbeddedServletContainerFactory.Jetty8GzipHandlerFactory"] {
+    +createGzipHandler(compression: Compression) HandlerWrapper
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8ServerFactory["JettyEmbeddedServletContainerFactory.Jetty8ServerFactory"] {
+    +createServer(threadPool: ThreadPool) Server
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8SslServerConnectorFactory["JettyEmbeddedServletContainerFactory.Jetty8SslServerConnectorFactory"] {
+    +getConnector(server: Server, sslContextFactory: SslContextFactory, port: int) AbstractConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty92GzipHandlerFactory["JettyEmbeddedServletContainerFactory.Jetty92GzipHandlerFactory"] {
+    +createGzipHandler(compression: Compression) HandlerWrapper
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty93GzipHandlerFactory["JettyEmbeddedServletContainerFactory.Jetty93GzipHandlerFactory"] {
+    +createGzipHandler(compression: Compression) HandlerWrapper
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty93SessionConfigurer["JettyEmbeddedServletContainerFactory.Jetty93SessionConfigurer"] {
+    +configure(context: WebAppContext, timeout: int, persist: boolean, sessionDirectory: SessionDirectory)
+    -configurePersistSession(manager: Object, sessionDirectory: SessionDirectory)
+    -getSessionManager(handler: SessionHandler) Object
+    -setMaxInactiveInterval(manager: Object, interval: int)
+    -setStoreDirectory(manager: Object, file: File)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty94SessionConfigurer["JettyEmbeddedServletContainerFactory.Jetty94SessionConfigurer"] {
+    +configure(context: WebAppContext, timeout: int, persist: boolean, sessionDirectory: SessionDirectory)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9ConnectorFactory["JettyEmbeddedServletContainerFactory.Jetty9ConnectorFactory"] {
+    +createConnector(server: Server, address: InetSocketAddress, acceptors: int, selectors: int) AbstractConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9ServerFactory["JettyEmbeddedServletContainerFactory.Jetty9ServerFactory"] {
+    +createServer(threadPool: ThreadPool) Server
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9SslServerConnectorFactory["JettyEmbeddedServletContainerFactory.Jetty9SslServerConnectorFactory"] {
+    +getConnector(server: Server, sslContextFactory: SslContextFactory, port: int) ServerConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ServerFactory["JettyEmbeddedServletContainerFactory.ServerFactory"] {
+    <<interface>>
+    ~createServer(threadPool: ThreadPool) Server
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ServerHeaderHandler["JettyEmbeddedServletContainerFactory.ServerHeaderHandler"] {
+    -SERVER_HEADER : String
+    -value : String
+    ~ServerHeaderHandler(value: String)
+    +handle(target: String, baseRequest: Request, request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SessionConfigurer["JettyEmbeddedServletContainerFactory.SessionConfigurer"] {
+    <<interface>>
+    ~configure(context: WebAppContext, timeout: int, persist: boolean, sessionDirectory: SessionDirectory)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SessionDirectory["JettyEmbeddedServletContainerFactory.SessionDirectory"] {
+    <<interface>>
+    ~get() File
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SslServerConnectorFactory["JettyEmbeddedServletContainerFactory.SslServerConnectorFactory"] {
+    <<interface>>
+    ~getConnector(server: Server, sslContextFactory: SslContextFactory, port: int) AbstractConnector
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactoryTests["JettyEmbeddedServletContainerFactoryTests"] {
+    #addConnector(port: int, factory: AbstractEmbeddedServletContainerFactory)
+    -assertTimeout(factory: JettyEmbeddedServletContainerFactory, expected: int)
+    +basicSslClasspathKeyStore()
+    +customThreadPool()
+    +defaultThreadPool()
+    +faultyFilterCausesStartFailure()
+    #getActualMimeMappings() Map<String, String>
+    #getCharset(locale: Locale) Charset
+    #getFactory() JettyEmbeddedServletContainerFactory
+    #getJspServlet() JspServlet
+    #handleExceptionCausedByBlockedPort(ex: RuntimeException, blockedPort: int)
+    +jettyConfigurations()
+    +jettyCustomizations()
+    +sessionTimeout()
+    +sessionTimeoutInMins()
+    #setUpFactoryForCompression(contentSize: int, mimeTypes: String[], excludedUserAgents: String[]) String
+    +sslCiphersConfiguration()
+    +sslEnabledMultiProtocolsConfiguration()
+    +sslEnabledProtocolsConfiguration()
+    +startFailsWhenThreadPoolIsTooSmall()
+    +stopCalledWithoutStart()
+    +useForwardHeaders()
+    +wrappedHandlers()
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedWebAppContext["JettyEmbeddedWebAppContext"] {
+    +deferredInitialize()
+    #newServletHandler() ServletHandler
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedWebAppContext_JettyEmbeddedServletHandler["JettyEmbeddedWebAppContext.JettyEmbeddedServletHandler"] {
+    +deferredInitialize()
+    +initialize()
+  }
+  class java_org_springframework_boot_context_embedded_jetty_JettyServerCustomizer["JettyServerCustomizer"] {
+    <<interface>>
+    ~customize(server: Server)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_ServletContextInitializerConfiguration["ServletContextInitializerConfiguration"] {
+    -initializers : ServletContextInitializer[]
+    +ServletContextInitializerConfiguration()
+    +configure(context: WebAppContext)
+  }
+  class java_org_springframework_boot_context_embedded_jetty_ServletContextInitializerConfiguration_Initializer["ServletContextInitializerConfiguration.Initializer"] {
+    -context : WebAppContext
+    ~Initializer(context: WebAppContext)
+    -callInitializers()
+    #doStart()
+    -setExtendedListenerTypes(extended: boolean)
+  }
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory --* java_org_springframework_boot_context_embedded_jetty_JettyServerCustomizer : jettyServerCustomizers
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ForwardHeadersCustomizer ..|> java_org_springframework_boot_context_embedded_jetty_JettyServerCustomizer
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8ConnectorFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ConnectorFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8GzipHandlerFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_GzipHandlerFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8ServerFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ServerFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty8SslServerConnectorFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SslServerConnectorFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty92GzipHandlerFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_GzipHandlerFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty93GzipHandlerFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_GzipHandlerFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty93SessionConfigurer ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SessionConfigurer
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty94SessionConfigurer ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SessionConfigurer
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9ConnectorFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ConnectorFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9ServerFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_ServerFactory
+  java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_Jetty9SslServerConnectorFactory ..|> java_org_springframework_boot_context_embedded_jetty_JettyEmbeddedServletContainerFactory_SslServerConnectorFactory

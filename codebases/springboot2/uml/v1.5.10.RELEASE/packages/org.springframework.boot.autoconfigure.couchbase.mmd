@@ -1,0 +1,171 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_couchbase_AbstractCouchbaseAutoConfigurationTests["AbstractCouchbaseAutoConfigurationTests"] {
+    <<abstract>>
+    #context : AnnotationConfigApplicationContext
+    +close()
+    #load(config: Class<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration["CouchbaseAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition["CouchbaseAutoConfiguration.CouchbaseCondition"] {
+    ~CouchbaseCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition_BootstrapHostsProperty["CouchbaseAutoConfiguration.CouchbaseCondition.BootstrapHostsProperty"]
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition_CouchbaseConfigurerAvailable["CouchbaseAutoConfiguration.CouchbaseCondition.CouchbaseConfigurerAvailable"]
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseConfiguration["CouchbaseAutoConfiguration.CouchbaseConfiguration"] {
+    -properties : CouchbaseProperties
+    +CouchbaseConfiguration(properties: CouchbaseProperties)
+    +couchbaseClient() Bucket
+    +couchbaseCluster() Cluster
+    +couchbaseClusterInfo() ClusterInfo
+    +couchbaseEnvironment() DefaultCouchbaseEnvironment
+    #initializeEnvironmentBuilder(properties: CouchbaseProperties) DefaultCouchbaseEnvironment.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationIntegrationTests["CouchbaseAutoConfigurationIntegrationTests"] {
+    +couchbase : CouchbaseTestServer
+    +customConfiguration()
+    +defaultConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationIntegrationTests_CustomConfiguration["CouchbaseAutoConfigurationIntegrationTests.CustomConfiguration"] {
+    +myCustomCouchbaseClient() Bucket
+    +myCustomCouchbaseCluster() Cluster
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests["CouchbaseAutoConfigurationTests"] {
+    +thrown : ExpectedException
+    -assertNoCouchbaseBeans()
+    +bootstrapHostsIgnoredIfCouchbaseConfigurerIsSet()
+    +bootstrapHostsIsRequired()
+    +bootstrapHostsNotRequiredIfCouchbaseConfigurerIsSet()
+    -customizeEnv() DefaultCouchbaseEnvironment
+    +customizeEnvEndpoints()
+    +customizeEnvTimeouts()
+    +customizeEnvWithCustomCouchbaseConfiguration()
+    +disableSslEvenWithKeyStore()
+    +enableSslNoEnabledFlag()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests_CustomCouchbaseConfiguration["CouchbaseAutoConfigurationTests.CustomCouchbaseConfiguration"] {
+    ~CustomCouchbaseConfiguration(properties: CouchbaseProperties)
+    +couchbaseClient() Bucket
+    +couchbaseCluster() Cluster
+    +couchbaseClusterInfo() ClusterInfo
+    #initializeEnvironmentBuilder(properties: CouchbaseProperties) DefaultCouchbaseEnvironment.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties["CouchbaseProperties"] {
+    -bootstrapHosts : List<String>
+    -bucket : Bucket
+    -env : Env
+    +getBootstrapHosts() List<String>
+    +getBucket() Bucket
+    +getEnv() Env
+    +setBootstrapHosts(bootstrapHosts: List<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Bucket["CouchbaseProperties.Bucket"] {
+    -name : String
+    -password : String
+    +getName() String
+    +getPassword() String
+    +setName(name: String)
+    +setPassword(password: String)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Endpoints["CouchbaseProperties.Endpoints"] {
+    -keyValue : int
+    -query : int
+    -view : int
+    +getKeyValue() int
+    +getQuery() int
+    +getView() int
+    +setKeyValue(keyValue: int)
+    +setQuery(query: int)
+    +setView(view: int)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env["CouchbaseProperties.Env"] {
+    -endpoints : Endpoints
+    -ssl : Ssl
+    -timeouts : Timeouts
+    +getEndpoints() Endpoints
+    +getSsl() Ssl
+    +getTimeouts() Timeouts
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Ssl["CouchbaseProperties.Ssl"] {
+    -enabled : Boolean
+    -keyStore : String
+    -keyStorePassword : String
+    +getEnabled() Boolean
+    +getKeyStore() String
+    +getKeyStorePassword() String
+    +setEnabled(enabled: Boolean)
+    +setKeyStore(keyStore: String)
+    +setKeyStorePassword(keyStorePassword: String)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Timeouts["CouchbaseProperties.Timeouts"] {
+    -connect : long
+    -keyValue : long
+    -query : long
+    -socketConnect : int
+    -view : long
+    +getConnect() long
+    +getKeyValue() long
+    +getQuery() long
+    +getSocketConnect() int
+    +getView() long
+    +setConnect(connect: long)
+    +setKeyValue(keyValue: long)
+    +setQuery(query: long)
+    +setSocketConnect(socketConnect: int)
+    +setView(view: long)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestConfigurer["CouchbaseTestConfigurer"] {
+    +couchbaseClient() Bucket
+    +couchbaseCluster() Cluster
+    +couchbaseClusterInfo() ClusterInfo
+    +couchbaseEnvironment() CouchbaseEnvironment
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestServer["CouchbaseTestServer"] {
+    -cluster : Cluster
+    -environment : CouchbaseEnvironment
+    -logger : Log
+    +apply(base: Statement, description: Description) Statement
+    +getCluster() Cluster
+    +getCouchbaseEnvironment() CouchbaseEnvironment
+    -testConnection(cluster: Cluster)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestServer_CouchbaseStatement["CouchbaseTestServer.CouchbaseStatement"] {
+    -base : Statement
+    -cluster : Cluster
+    -environment : CouchbaseEnvironment
+    ~CouchbaseStatement(base: Statement, environment: CouchbaseEnvironment, cluster: Cluster)
+    +evaluate()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestServer_SkipStatement["CouchbaseTestServer.SkipStatement"] {
+    +evaluate()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_OnBootstrapHostsCondition["OnBootstrapHostsCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_OnBootstrapHostsCondition_PropertyResolver["OnBootstrapHostsCondition.PropertyResolver"] {
+    -content : Map<String, Object>
+    -prefix : String
+    ~PropertyResolver(propertySources: PropertySources, prefix: String)
+    ~resolveProperty(name: String) Map.Entry<String, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_OnBootstrapHostsConditionTests["OnBootstrapHostsConditionTests"] {
+    -context : AnnotationConfigApplicationContext
+    +bootstrapHostsDefinedAsCommaSeparated()
+    +bootstrapHostsDefinedAsCommaSeparatedRelaxed()
+    +bootstrapHostsDefinedAsList()
+    +bootstrapHostsDefinedAsListRelaxed()
+    +bootstrapHostsNotDefined()
+    -load(config: Class<?>)
+    +tearDown()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_OnBootstrapHostsConditionTests_TestConfig["OnBootstrapHostsConditionTests.TestConfig"] {
+    +foo() String
+  }
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseConfiguration --> java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties : properties
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationIntegrationTests --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestServer : couchbase
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationIntegrationTests --|> java_org_springframework_boot_autoconfigure_couchbase_AbstractCouchbaseAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_couchbase_AbstractCouchbaseAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests_CustomCouchbaseConfiguration --|> java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseConfiguration
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Bucket : bucket
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env : env
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Endpoints : endpoints
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Timeouts : timeouts

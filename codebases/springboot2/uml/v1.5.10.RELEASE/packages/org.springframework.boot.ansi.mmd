@@ -1,0 +1,105 @@
+classDiagram
+  class java_org_springframework_boot_ansi_AnsiBackground["AnsiBackground"] {
+    -code : String
+    ~AnsiBackground(code: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiColor["AnsiColor"] {
+    -code : String
+    ~AnsiColor(code: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiColors["AnsiColors"] {
+    -ANSI_COLOR_MAP : Map<AnsiColor, LabColor>
+    -AnsiColors()
+    +getClosest(color: Color) AnsiColor
+    -getClosest(color: LabColor) AnsiColor
+  }
+  class java_org_springframework_boot_ansi_AnsiColors_LabColor["AnsiColors.LabColor"] {
+    -XYZ_COLOR_SPACE : ColorSpace
+    -a : double
+    -b : double
+    -l : double
+    ~LabColor(color: Color)
+    ~LabColor(rgb: Integer)
+    -f(t: double) double
+    -fromXyz(x: float, y: float, z: float) float[]
+    -fromXyz(xyz: float[]) float[]
+    +getDistance(other: LabColor) double
+  }
+  class java_org_springframework_boot_ansi_AnsiColorsTests["AnsiColorsTests"] {
+    -getClosest(rgb: int) AnsiColor
+    +getClosestWhenCloseShouldReturnAnsiColor()
+    +getClosestWhenExactMatchShouldReturnAnsiColor()
+  }
+  class java_org_springframework_boot_ansi_AnsiElement["AnsiElement"] {
+    <<interface>>
+    ~toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiOutput["AnsiOutput"] {
+    <<abstract>>
+    -ENCODE_END : String
+    -ENCODE_JOIN : String
+    -ENCODE_START : String
+    -OPERATING_SYSTEM_NAME : String
+    -RESET : String
+    -ansiCapable : Boolean
+    -consoleAvailable : Boolean
+    -enabled : Enabled
+    -buildDisabled(sb: StringBuilder, elements: Object[])
+    -buildEnabled(sb: StringBuilder, elements: Object[])
+    -detectIfAnsiCapable() boolean
+    +encode(element: AnsiElement) String
+    ~getEnabled() Enabled
+    -isEnabled() boolean
+    +setConsoleAvailable(consoleAvailable: Boolean)
+    +setEnabled(enabled: Enabled)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiOutput_Enabled["AnsiOutput.Enabled"]
+  class java_org_springframework_boot_ansi_AnsiOutputEnabledValue["AnsiOutputEnabledValue"] {
+    -AnsiOutputEnabledValue()
+    +get() Enabled
+  }
+  class java_org_springframework_boot_ansi_AnsiOutputTests["AnsiOutputTests"] {
+    +enable()
+    +encoding()
+    +reset()
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource["AnsiPropertySource"] {
+    -MAPPED_ENUMS : Iterable<MappedEnum<?>>
+    -encode : boolean
+    +AnsiPropertySource(name: String, encode: boolean)
+    +getProperty(name: String) Object
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource_MappedEnum["AnsiPropertySource.MappedEnum"] {
+    -enums : Set<E>
+    -prefix : String
+    ~MappedEnum(prefix: String, enumType: Class<E>)
+    +getEnums() Set<E>
+    +getPrefix() String
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySourceTests["AnsiPropertySourceTests"] {
+    -source : AnsiPropertySource
+    +encodeDisabled()
+    +encodeEnabled()
+    +getAnsi()
+    +getAnsiBackground()
+    +getAnsiColor()
+    +getAnsiStyle()
+    +getMissing()
+    +reset()
+  }
+  class java_org_springframework_boot_ansi_AnsiStyle["AnsiStyle"] {
+    -code : String
+    ~AnsiStyle(code: String)
+    +toString() String
+  }
+  java_org_springframework_boot_ansi_AnsiBackground ..|> java_org_springframework_boot_ansi_AnsiElement
+  java_org_springframework_boot_ansi_AnsiColor ..|> java_org_springframework_boot_ansi_AnsiElement
+  java_org_springframework_boot_ansi_AnsiColors --> java_org_springframework_boot_ansi_AnsiColor : ANSI_COLOR_MAP
+  java_org_springframework_boot_ansi_AnsiColors --> java_org_springframework_boot_ansi_AnsiColors_LabColor : ANSI_COLOR_MAP
+  java_org_springframework_boot_ansi_AnsiOutput --> java_org_springframework_boot_ansi_AnsiOutput_Enabled : enabled
+  java_org_springframework_boot_ansi_AnsiPropertySource --> java_org_springframework_boot_ansi_AnsiPropertySource_MappedEnum : MAPPED_ENUMS
+  java_org_springframework_boot_ansi_AnsiPropertySourceTests --* java_org_springframework_boot_ansi_AnsiPropertySource : source
+  java_org_springframework_boot_ansi_AnsiStyle ..|> java_org_springframework_boot_ansi_AnsiElement

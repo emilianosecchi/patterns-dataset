@@ -1,0 +1,197 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_buffer_Buffer["Buffer"] {
+    <<abstract>>
+    -timestamp : long
+    ~Buffer(timestamp: long)
+    +getTimestamp() long
+    +getValue() T
+    +setTimestamp(timestamp: long)
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferCounterService["BufferCounterService"] {
+    -buffers : CounterBuffers
+    -names : ConcurrentHashMap<String, String>
+    +BufferCounterService(buffers: CounterBuffers)
+    +decrement(metricName: String)
+    +increment(metricName: String)
+    +reset(metricName: String)
+    -wrap(metricName: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferCounterServiceTests["BufferCounterServiceTests"] {
+    -counters : CounterBuffers
+    -reader : BufferMetricReader
+    -service : CounterService
+    +matchCounterDotPrefix()
+    +matchCounterPrefix()
+    +matchExtendedPrefix()
+    +matchMeterDotPrefix()
+    +matchMeterPrefix()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferGaugeService["BufferGaugeService"] {
+    -buffers : GaugeBuffers
+    -names : ConcurrentHashMap<String, String>
+    +BufferGaugeService(buffers: GaugeBuffers)
+    +submit(metricName: String, value: double)
+    -wrap(metricName: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferGaugeServiceSpeedTests["BufferGaugeServiceSpeedTests"] {
+    -count : int
+    -err : PrintWriter
+    -gauges : GaugeBuffers
+    +names : String[]
+    -number : int
+    -reader : BufferMetricReader
+    +sample : String[]
+    -service : GaugeService
+    -threadCount : int
+    +values : String[]
+    -watch : StopWatch
+    -iterate(taskName: String)
+    +prime()
+    +raw(input: String)
+    +reader(input: String)
+    +washup()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader["BufferMetricReader"] {
+    -ALL : Predicate<String>
+    -counterBuffers : CounterBuffers
+    -gaugeBuffers : GaugeBuffers
+    +BufferMetricReader(counterBuffers: CounterBuffers, gaugeBuffers: GaugeBuffers)
+    -asMetric(name: String, buffer: Buffer<T>) Metric<T>
+    -collectMetrics(buffers: Buffers<B>, predicate: Predicate<String>, metrics: List<Metric<?>>)
+    +count() long
+    +findAll() Iterable<Metric<?>>
+    -findAll(predicate: Predicate<String>) Iterable<Metric<?>>
+    +findAll(prefix: String) Iterable<Metric<?>>
+    +findOne(name: String) Metric<?>
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReaderTests["BufferMetricReaderTests"] {
+    -counters : CounterBuffers
+    -gauges : GaugeBuffers
+    -reader : BufferMetricReader
+    +countReflectsNumberOfMetrics()
+    +findCounter()
+    +findGauge()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_Buffers["Buffers"] {
+    <<abstract>>
+    -buffers : ConcurrentHashMap<String, B>
+    +count() int
+    #createBuffer() B
+    #doWith(name: String, consumer: Consumer<B>)
+    +find(name: String) B
+    +forEach(predicate: Predicate<String>, consumer: BiConsumer<String, B>)
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_CounterBuffer["CounterBuffer"] {
+    -adder : LongAdder
+    +CounterBuffer(timestamp: long)
+    +add(delta: long)
+    +getValue() Long
+    +reset()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers["CounterBuffers"] {
+    #createBuffer() CounterBuffer
+    +increment(name: String, delta: long)
+    +reset(name: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_CounterBuffersTests["CounterBuffersTests"] {
+    -buffers : CounterBuffers
+    -value : long
+    +findNonExistent()
+    +getNonExistent()
+    +inAndOut()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_CounterServiceSpeedTests["CounterServiceSpeedTests"] {
+    -count : int
+    -counters : CounterBuffers
+    -err : PrintWriter
+    +names : String[]
+    -number : int
+    -reader : BufferMetricReader
+    +sample : String[]
+    -service : CounterService
+    -threadCount : int
+    +values : String[]
+    -watch : StopWatch
+    -iterate(taskName: String)
+    +prime()
+    +raw(input: String)
+    +reader(input: String)
+    +washup()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_DefaultCounterServiceSpeedTests["DefaultCounterServiceSpeedTests"] {
+    -count : int
+    -counterService : CounterService
+    -err : PrintWriter
+    +names : String[]
+    -number : int
+    -reader : MetricReader
+    -repository : InMemoryMetricRepository
+    +sample : String[]
+    -threadCount : int
+    +values : String[]
+    -watch : StopWatch
+    +counters(input: String)
+    +prime()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_DefaultGaugeServiceSpeedTests["DefaultGaugeServiceSpeedTests"] {
+    -count : int
+    -err : PrintWriter
+    -gaugeService : GaugeService
+    +names : String[]
+    -number : int
+    -reader : MetricReader
+    -repository : InMemoryMetricRepository
+    +sample : String[]
+    -threadCount : int
+    +values : String[]
+    -watch : StopWatch
+    +gauges(input: String)
+    +prime()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_DropwizardCounterServiceSpeedTests["DropwizardCounterServiceSpeedTests"] {
+    -count : int
+    -counterService : CounterService
+    -err : PrintWriter
+    +names : String[]
+    -number : int
+    -reader : MetricReader
+    -registry : MetricRegistry
+    +sample : String[]
+    -threadCount : int
+    +values : String[]
+    -watch : StopWatch
+    +counters(input: String)
+    +prime()
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffer["GaugeBuffer"] {
+    -value : double
+    +GaugeBuffer(timestamp: long)
+    +getValue() Double
+    +setValue(value: double)
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers["GaugeBuffers"] {
+    #createBuffer() GaugeBuffer
+    +set(name: String, value: double)
+  }
+  class java_org_springframework_boot_actuate_metrics_buffer_NullPrintWriter["NullPrintWriter"] {
+    +NullPrintWriter()
+    -isWindows() boolean
+  }
+  java_org_springframework_boot_actuate_metrics_buffer_BufferCounterService --> java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : buffers
+  java_org_springframework_boot_actuate_metrics_buffer_BufferCounterServiceTests --* java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader : reader
+  java_org_springframework_boot_actuate_metrics_buffer_BufferCounterServiceTests --* java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : counters
+  java_org_springframework_boot_actuate_metrics_buffer_BufferGaugeService --> java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers : buffers
+  java_org_springframework_boot_actuate_metrics_buffer_BufferGaugeServiceSpeedTests --* java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader : reader
+  java_org_springframework_boot_actuate_metrics_buffer_BufferGaugeServiceSpeedTests --* java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers : gauges
+  java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader --> java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : counterBuffers
+  java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader --> java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers : gaugeBuffers
+  java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReaderTests --* java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader : reader
+  java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReaderTests --* java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : counters
+  java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReaderTests --* java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers : gauges
+  java_org_springframework_boot_actuate_metrics_buffer_CounterBuffer --|> java_org_springframework_boot_actuate_metrics_buffer_Buffer
+  java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers --|> java_org_springframework_boot_actuate_metrics_buffer_Buffers
+  java_org_springframework_boot_actuate_metrics_buffer_CounterBuffersTests --* java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : buffers
+  java_org_springframework_boot_actuate_metrics_buffer_CounterServiceSpeedTests --* java_org_springframework_boot_actuate_metrics_buffer_BufferMetricReader : reader
+  java_org_springframework_boot_actuate_metrics_buffer_CounterServiceSpeedTests --* java_org_springframework_boot_actuate_metrics_buffer_CounterBuffers : counters
+  java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffer --|> java_org_springframework_boot_actuate_metrics_buffer_Buffer
+  java_org_springframework_boot_actuate_metrics_buffer_GaugeBuffers --|> java_org_springframework_boot_actuate_metrics_buffer_Buffers

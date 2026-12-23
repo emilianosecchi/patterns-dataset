@@ -1,0 +1,257 @@
+classDiagram
+  class java_org_springframework_boot_logging_logback_ColorConverter["ColorConverter"] {
+    -ELEMENTS : Map<String, AnsiElement>
+    -LEVELS : Map<Integer, AnsiElement>
+    #toAnsiString(in: String, element: AnsiElement) String
+    #transform(event: ILoggingEvent, in: String) String
+  }
+  class java_org_springframework_boot_logging_logback_ColorConverterTests["ColorConverterTests"] {
+    -converter : ColorConverter
+    -event : LoggingEvent
+    -in : String
+    +blue()
+    +cyan()
+    +faint()
+    +green()
+    +highlightDebug()
+    +highlightError()
+    +highlightTrace()
+    +highlightWarn()
+    +magenta()
+    +red()
+    +resetAnsi()
+    +setup()
+    +setupAnsi()
+    +yellow()
+  }
+  class java_org_springframework_boot_logging_logback_DefaultLogbackConfiguration["DefaultLogbackConfiguration"] {
+    -CONSOLE_LOG_PATTERN : String
+    -FILE_LOG_PATTERN : String
+    -UTF8 : Charset
+    -logFile : LogFile
+    -patterns : PropertyResolver
+    ~DefaultLogbackConfiguration(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    +apply(config: LogbackConfigurator)
+    -base(config: LogbackConfigurator)
+    -consoleAppender(config: LogbackConfigurator) Appender<ILoggingEvent>
+    -fileAppender(config: LogbackConfigurator, logFile: String) Appender<ILoggingEvent>
+    -getPatternsResolver(environment: Environment) PropertyResolver
+    -setMaxFileSize(appender: RollingFileAppender<ILoggingEvent>, config: LogbackConfigurator)
+    -setRollingPolicy(appender: RollingFileAppender<ILoggingEvent>, config: LogbackConfigurator, logFile: String)
+  }
+  class java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverter["ExtendedWhitespaceThrowableProxyConverter"] {
+    #throwableProxyToString(tp: IThrowableProxy) String
+  }
+  class java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverterTests["ExtendedWhitespaceThrowableProxyConverterTests"] {
+    -LINE_SEPARATOR : String
+    -converter : ExtendedWhitespaceThrowableProxyConverter
+    -event : LoggingEvent
+    +noStackTrace()
+    +withStackTrace()
+  }
+  class java_org_springframework_boot_logging_logback_LevelRemappingAppender["LevelRemappingAppender"] {
+    -DEFAULT_REMAPS : Map<Level, Level>
+    -destinationLogger : String
+    -remapLevels : Map<Level, Level>
+    +LevelRemappingAppender()
+    +LevelRemappingAppender(destinationLogger: String)
+    #append(event: ILoggingEvent)
+    #getLogger(name: String) AppendableLogger
+    +setDestinationLogger(destinationLogger: String)
+    +setRemapLevels(remapLevels: String)
+  }
+  class java_org_springframework_boot_logging_logback_LevelRemappingAppender_AppendableLogger["LevelRemappingAppender.AppendableLogger"] {
+    -logger : Logger
+    +AppendableLogger(logger: Logger)
+    +callAppenders(event: ILoggingEvent)
+  }
+  class java_org_springframework_boot_logging_logback_LevelRemappingAppender_RemappedLoggingEvent["LevelRemappingAppender.RemappedLoggingEvent"] {
+    -event : ILoggingEvent
+    ~RemappedLoggingEvent(event: ILoggingEvent)
+    +getArgumentArray() Object[]
+    +getCallerData() StackTraceElement[]
+    +getFormattedMessage() String
+    +getLevel() Level
+    +getLoggerContextVO() LoggerContextVO
+    +getLoggerName() String
+    +getMDCPropertyMap() Map<String, String>
+    +getMarker() Marker
+    +getMdc() Map<String, String>
+    +getMessage() String
+    +getThreadName() String
+    +getThrowableProxy() IThrowableProxy
+    +getTimeStamp() long
+    +hasCallerData() boolean
+    +prepareForDeferredProcessing()
+  }
+  class java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests["LevelRemappingAppenderTests"] {
+    -appender : TestableLevelRemappingAppender
+    -logCaptor : ArgumentCaptor<ILoggingEvent>
+    -logger : AppendableLogger
+    +customRemaps()
+    +defaultRemapsInfo()
+    -mockLogEvent(level: Level) ILoggingEvent
+    +notRemapped()
+    +setup()
+    +useRootLoggerIfNoDestination()
+    +useSpecificDestination()
+  }
+  class java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests_TestableLevelRemappingAppender["LevelRemappingAppenderTests.TestableLevelRemappingAppender"] {
+    #getLogger(name: String) AppendableLogger
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationTests["LogbackConfigurationTests"] {
+    +consolePatternCanBeOverridden()
+    +filePatternCanBeOverridden()
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurator["LogbackConfigurator"] {
+    -context : LoggerContext
+    ~LogbackConfigurator(context: LoggerContext)
+    +appender(name: String, appender: Appender<?>)
+    +conversionRule(conversionWord: String, converterClass: Class<? extends Converter>)
+    +getConfigurationLock() Object
+    +getContext() PropertyContainer
+    +logger(name: String, level: Level)
+    +logger(name: String, level: Level, additive: boolean)
+    +logger(name: String, level: Level, additive: boolean, appender: Appender<ILoggingEvent>)
+    +root(level: Level)
+    +start(lifeCycle: LifeCycle)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystem["LogbackLoggingSystem"] {
+    -CONFIGURATION_FILE_PROPERTY : String
+    -FILTER : TurboFilter
+    -LEVELS : LogLevels<Level>
+    +LogbackLoggingSystem(classLoader: ClassLoader)
+    -addLevelChangePropagator(loggerContext: LoggerContext)
+    +beforeInitialize()
+    +cleanUp()
+    -configureByResourceUrl(initializationContext: LoggingInitializationContext, loggerContext: LoggerContext, url: URL)
+    -configureJBossLoggingToUseSlf4j()
+    -getLocation(factory: ILoggerFactory) Object
+    -getLogger(name: String) ch.qos.logback.classic.Logger
+    -getLoggerConfiguration(logger: ch.qos.logback.classic.Logger) LoggerConfiguration
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    -getLoggerContext() LoggerContext
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    +getSupportedLogLevels() Set<LogLevel>
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    -isAlreadyInitialized(loggerContext: LoggerContext) boolean
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    -markAsInitialized(loggerContext: LoggerContext)
+    -markAsUninitialized(loggerContext: LoggerContext)
+    #reinitialize(initializationContext: LoggingInitializationContext)
+    +setLogLevel(loggerName: String, level: LogLevel)
+    -stopAndReset(loggerContext: LoggerContext)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystem_ShutdownHandler["LogbackLoggingSystem.ShutdownHandler"] {
+    +run()
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystemTests["LogbackLoggingSystemTests"] {
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Log
+    -loggingSystem : LogbackLoggingSystem
+    +output : InternalOutputCapture
+    -bridgeHandlerInstalled() boolean
+    +bridgeHandlerLifecycle()
+    +clear()
+    +customExceptionConversionWord()
+    +exceptionsIncludeClassPackaging()
+    -getLineWithText(file: File, outputSearch: String) String
+    -getLineWithText(output: String, outputSearch: String) String
+    +getLoggingConfiguration()
+    +getLoggingConfigurationForALL()
+    +getLoggingConfigurations()
+    +getSupportedLevels()
+    +initializationIsOnlyPerformedOnceUntilCleanedUp()
+    +initializeShouldSetSystemProperty()
+    +jbossLoggingIsConfiguredToUseSlf4j()
+    +loggingLevelIsPropagatedToJul()
+    +loggingThatUsesJulIsCaptured()
+    +noFile()
+    +setLevel()
+    +setup()
+    +springConfigLocations()
+    +standardConfigLocations()
+    +systemLevelTraceShouldReturnNativeLevelTraceNotAll()
+    +testBasicConfigLocation()
+    +testConsolePatternProperty()
+    +testFilePatternProperty()
+    +testLevelPatternProperty()
+    +testLogbackSpecificSystemProperty()
+    +testNonDefaultConfigLocation()
+    +testNonexistentConfigLocation()
+    +withFile()
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator["SpringBootJoranConfigurator"] {
+    -initializationContext : LoggingInitializationContext
+    ~SpringBootJoranConfigurator(initializationContext: LoggingInitializationContext)
+    +addInstanceRules(rs: RuleStore)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfiguratorTests["SpringBootJoranConfiguratorTests"] {
+    -configurator : JoranConfigurator
+    -context : LoggerContext
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Logger
+    +out : InternalOutputCapture
+    -doTestNestedProfile(expected: boolean)
+    -initialize(config: String)
+    +multipleNamesFirstProfileActive()
+    +multipleNamesSecondProfileActive()
+    +profileActive()
+    +profileNestedActiveActive()
+    +profileNestedActiveNotActive()
+    +profileNestedNotActiveActive()
+    +profileNestedNotActiveNotActive()
+    +profileNotActive()
+    +relaxedSpringProperty()
+    +relaxedSpringPropertyNoValue()
+    +relaxedSpringPropertyWithDefaultValue()
+    +reset()
+    +setup()
+    +springProperty()
+    +springPropertyNoValue()
+    +springPropertyWithDefaultValue()
+  }
+  class java_org_springframework_boot_logging_logback_SpringProfileAction["SpringProfileAction"] {
+    -acceptsProfile : boolean
+    -depth : int
+    -environment : Environment
+    -events : List<SaxEvent>
+    ~SpringProfileAction(environment: Environment)
+    -acceptsProfiles(ic: InterpretationContext, attributes: Attributes) boolean
+    -addEventsToPlayer(ic: InterpretationContext)
+    +begin(ic: InterpretationContext, name: String, attributes: Attributes)
+    +end(ic: InterpretationContext, name: String)
+    +inPlay(event: SaxEvent)
+    -verifyAndPop(ic: InterpretationContext)
+  }
+  class java_org_springframework_boot_logging_logback_SpringPropertyAction["SpringPropertyAction"] {
+    -DEFAULT_VALUE_ATTRIBUTE : String
+    -SOURCE_ATTRIBUTE : String
+    -environment : Environment
+    ~SpringPropertyAction(environment: Environment)
+    +begin(ic: InterpretationContext, elementName: String, attributes: Attributes)
+    +end(ic: InterpretationContext, name: String)
+    -getValue(source: String, defaultValue: String) String
+  }
+  class java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverter["WhitespaceThrowableProxyConverter"] {
+    #throwableProxyToString(tp: IThrowableProxy) String
+  }
+  class java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverterTests["WhitespaceThrowableProxyConverterTests"] {
+    -LINE_SEPARATOR : String
+    -converter : WhitespaceThrowableProxyConverter
+    -event : LoggingEvent
+    +noStackTrace()
+    +withStackTrace()
+  }
+  java_org_springframework_boot_logging_logback_ColorConverterTests --> java_org_springframework_boot_logging_logback_ColorConverter : converter
+  java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverterTests --* java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverter : converter
+  java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests --> java_org_springframework_boot_logging_logback_LevelRemappingAppender_AppendableLogger : logger
+  java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests --> java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests_TestableLevelRemappingAppender : appender
+  java_org_springframework_boot_logging_logback_LevelRemappingAppenderTests_TestableLevelRemappingAppender --|> java_org_springframework_boot_logging_logback_LevelRemappingAppender
+  java_org_springframework_boot_logging_logback_LogbackLoggingSystemTests --* java_org_springframework_boot_logging_logback_LogbackLoggingSystem : loggingSystem
+  java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverterTests --* java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverter : converter

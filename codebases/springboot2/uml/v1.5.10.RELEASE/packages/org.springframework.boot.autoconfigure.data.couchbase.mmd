@@ -1,0 +1,85 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseConfigurerAdapterConfiguration["CouchbaseConfigurerAdapterConfiguration"] {
+    -configuration : CouchbaseConfiguration
+    ~CouchbaseConfigurerAdapterConfiguration(configuration: CouchbaseConfiguration)
+    +springBootCouchbaseConfigurer() CouchbaseConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfiguration["CouchbaseDataAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfiguration_ValidationConfiguration["CouchbaseDataAutoConfiguration.ValidationConfiguration"] {
+    +validationEventListener(validator: Validator) ValidatingCouchbaseEventListener
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfigurationTests["CouchbaseDataAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +autoIndexIsDisabledByDefault()
+    +changeConsistency()
+    +close()
+    +customConfiguration()
+    +customConversions()
+    +disabledIfCouchbaseIsNotConfigured()
+    +enableAutoIndex()
+    +entityScanShouldSetInitialEntitySet()
+    -load(config: Class<?>)
+    +validatorIsPresent()
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfigurationTests_CustomConversionsConfig["CouchbaseDataAutoConfigurationTests.CustomConversionsConfig"] {
+    +myCustomConversions() CustomConversions
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfigurationTests_CustomCouchbaseConfiguration["CouchbaseDataAutoConfigurationTests.CustomCouchbaseConfiguration"] {
+    #couchbaseConfigurer() CouchbaseConfigurer
+    #getDefaultConsistency() Consistency
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfigurationTests_EntityScanConfig["CouchbaseDataAutoConfigurationTests.EntityScanConfig"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataAutoConfigurationTests_MyConverter["CouchbaseDataAutoConfigurationTests.MyConverter"] {
+    +convert(value: CouchbaseProperties) Boolean
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataProperties["CouchbaseDataProperties"] {
+    -autoIndex : boolean
+    -consistency : Consistency
+    +getConsistency() Consistency
+    +isAutoIndex() boolean
+    +setAutoIndex(autoIndex: boolean)
+    +setConsistency(consistency: Consistency)
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesAutoConfiguration["CouchbaseRepositoriesAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesAutoConfigurationTests["CouchbaseRepositoriesAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +couchbaseNotAvailable()
+    +defaultRepository()
+    +disableRepository()
+    -load(config: Class<?>)
+    +noRepositoryAvailable()
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesAutoConfigurationTests_CouchbaseNotAvailableConfiguration["CouchbaseRepositoriesAutoConfigurationTests.CouchbaseNotAvailableConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesAutoConfigurationTests_DefaultConfiguration["CouchbaseRepositoriesAutoConfigurationTests.DefaultConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesAutoConfigurationTests_NoRepositoryConfiguration["CouchbaseRepositoriesAutoConfigurationTests.NoRepositoryConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesRegistrar["CouchbaseRepositoriesRegistrar"] {
+    #getAnnotation() Class<? extends Annotation>
+    #getConfiguration() Class<?>
+    #getRepositoryConfigurationExtension() RepositoryConfigurationExtension
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseRepositoriesRegistrar_EnableCouchbaseRepositoriesConfiguration["CouchbaseRepositoriesRegistrar.EnableCouchbaseRepositoriesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_couchbase_SpringBootCouchbaseConfigurer["SpringBootCouchbaseConfigurer"] {
+    -bucket : Bucket
+    -cluster : Cluster
+    -clusterInfo : ClusterInfo
+    -env : CouchbaseEnvironment
+    +SpringBootCouchbaseConfigurer(env: CouchbaseEnvironment, cluster: Cluster, clusterInfo: ClusterInfo, bucket: Bucket)
+    +couchbaseClient() Bucket
+    +couchbaseCluster() Cluster
+    +couchbaseClusterInfo() ClusterInfo
+    +couchbaseEnvironment() CouchbaseEnvironment
+  }
+  class java_org_springframework_boot_autoconfigure_data_couchbase_SpringBootCouchbaseDataConfiguration["SpringBootCouchbaseDataConfiguration"] {
+    -applicationContext : ApplicationContext
+    -couchbaseConfigurer : CouchbaseConfigurer
+    -properties : CouchbaseDataProperties
+    ~SpringBootCouchbaseDataConfiguration(applicationContext: ApplicationContext, properties: CouchbaseDataProperties, couchbaseConfigurer: ObjectProvider<CouchbaseConfigurer>)
+    #couchbaseConfigurer() CouchbaseConfigurer
+    +couchbaseTemplate() CouchbaseTemplate
+    +customConversions() CustomConversions
+    #getDefaultConsistency() Consistency
+    #getInitialEntitySet() Set<Class<?>>
+    +indexManager() IndexManager
+  }
+  java_org_springframework_boot_autoconfigure_data_couchbase_SpringBootCouchbaseDataConfiguration --> java_org_springframework_boot_autoconfigure_data_couchbase_CouchbaseDataProperties : properties

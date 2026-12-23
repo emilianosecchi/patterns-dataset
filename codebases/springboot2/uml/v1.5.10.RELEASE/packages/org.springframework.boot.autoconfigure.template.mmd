@@ -1,0 +1,147 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_template_AbstractTemplateViewResolverProperties["AbstractTemplateViewResolverProperties"] {
+    <<abstract>>
+    -allowRequestOverride : boolean
+    -allowSessionOverride : boolean
+    -exposeRequestAttributes : boolean
+    -exposeSessionAttributes : boolean
+    -exposeSpringMacroHelpers : boolean
+    -prefix : String
+    -requestContextAttribute : String
+    -suffix : String
+    #AbstractTemplateViewResolverProperties(defaultPrefix: String, defaultSuffix: String)
+    +applyToViewResolver(viewResolver: Object)
+    +getPrefix() String
+    +getRequestContextAttribute() String
+    +getSuffix() String
+    +isAllowRequestOverride() boolean
+    +isAllowSessionOverride() boolean
+    +isExposeRequestAttributes() boolean
+    +isExposeSessionAttributes() boolean
+    +isExposeSpringMacroHelpers() boolean
+    +setAllowRequestOverride(allowRequestOverride: boolean)
+    +setAllowSessionOverride(allowSessionOverride: boolean)
+    +setExposeRequestAttributes(exposeRequestAttributes: boolean)
+    +setExposeSessionAttributes(exposeSessionAttributes: boolean)
+    +setExposeSpringMacroHelpers(exposeSpringMacroHelpers: boolean)
+    +setPrefix(prefix: String)
+    +setRequestContextAttribute(requestContextAttribute: String)
+    +setSuffix(suffix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_template_AbstractViewResolverProperties["AbstractViewResolverProperties"] {
+    <<abstract>>
+    -DEFAULT_CHARSET : Charset
+    -DEFAULT_CONTENT_TYPE : MimeType
+    -cache : boolean
+    -charset : Charset
+    -checkTemplateLocation : boolean
+    -contentType : MimeType
+    -enabled : boolean
+    -viewNames : String[]
+    +getCharset() Charset
+    +getCharsetName() String
+    +getContentType() MimeType
+    +getViewNames() String[]
+    +isCache() boolean
+    +isCheckTemplateLocation() boolean
+    +isEnabled() boolean
+    +setCache(cache: boolean)
+    +setCharset(charset: Charset)
+    +setCheckTemplateLocation(checkTemplateLocation: boolean)
+    +setContentType(contentType: MimeType)
+    +setEnabled(enabled: boolean)
+    +setViewNames(viewNames: String[])
+  }
+  class java_org_springframework_boot_autoconfigure_template_PathBasedTemplateAvailabilityProvider["PathBasedTemplateAvailabilityProvider"] {
+    <<abstract>>
+    -className : String
+    -propertiesClass : Class<? extends TemplateAvailabilityProperties>
+    -propertyPrefix : String
+    +PathBasedTemplateAvailabilityProvider(className: String, propertiesClass: Class<? extends TemplateAvailabilityProperties>, propertyPrefix: String)
+    +isTemplateAvailable(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) boolean
+    -isTemplateAvailable(view: String, resourceLoader: ResourceLoader, properties: TemplateAvailabilityProperties) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_template_PathBasedTemplateAvailabilityProvider_TemplateAvailabilityProperties["PathBasedTemplateAvailabilityProvider.TemplateAvailabilityProperties"] {
+    <<abstract>>
+    -prefix : String
+    -suffix : String
+    #TemplateAvailabilityProperties(prefix: String, suffix: String)
+    #getLoaderPath() List<String>
+    +getPrefix() String
+    +getSuffix() String
+    +setPrefix(prefix: String)
+    +setSuffix(suffix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider["TemplateAvailabilityProvider"] {
+    <<interface>>
+    ~isTemplateAvailable(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders["TemplateAvailabilityProviders"] {
+    -CACHE_LIMIT : int
+    -NONE : TemplateAvailabilityProvider
+    -cache : Map<String, TemplateAvailabilityProvider>
+    -providers : List<TemplateAvailabilityProvider>
+    -resolved : Map<String, TemplateAvailabilityProvider>
+    +TemplateAvailabilityProviders(applicationContext: ApplicationContext)
+    +TemplateAvailabilityProviders(classLoader: ClassLoader)
+    #TemplateAvailabilityProviders(providers: Collection<? extends TemplateAvailabilityProvider>)
+    -findProvider(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) TemplateAvailabilityProvider
+    +getProvider(view: String, applicationContext: ApplicationContext) TemplateAvailabilityProvider
+    +getProvider(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) TemplateAvailabilityProvider
+    +getProviders() List<TemplateAvailabilityProvider>
+  }
+  class java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders_NoTemplateAvailabilityProvider["TemplateAvailabilityProviders.NoTemplateAvailabilityProvider"] {
+    +isTemplateAvailable(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvidersTests["TemplateAvailabilityProvidersTests"] {
+    -classLoader : ClassLoader
+    -environment : MockEnvironment
+    -provider : TemplateAvailabilityProvider
+    -providers : TemplateAvailabilityProviders
+    -resourceLoader : ResourceLoader
+    +thrown : ExpectedException
+    -view : String
+    +createWhenApplicationContextIsNullShouldThrowException()
+    +createWhenClassLoaderIsNullShouldThrowException()
+    +createWhenProvidersIsNullShouldThrowException()
+    +createWhenUsingApplicationContextShouldLoadProviders()
+    +createWhenUsingClassLoaderShouldLoadProviders()
+    +createWhenUsingProvidersShouldUseProviders()
+    +getProviderShouldCacheMatchResult()
+    +getProviderShouldCacheNoMatchResult()
+    +getProviderWhenApplicationContextIsNullShouldThrowException()
+    +getProviderWhenCacheDisabledShouldNotUseCache()
+    +getProviderWhenClassLoaderIsNullShouldThrowException()
+    +getProviderWhenEnvironmentIsNullShouldThrowException()
+    +getProviderWhenMatchShouldReturnProvider()
+    +getProviderWhenNoneMatchShouldReturnNull()
+    +getProviderWhenResourceLoaderIsNullShouldThrowException()
+    +getProviderWhenViewIsNullShouldThrowException()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_template_TemplateLocation["TemplateLocation"] {
+    -path : String
+    +TemplateLocation(path: String)
+    -anyExists(resolver: ResourcePatternResolver) boolean
+    +exists(resolver: ResourcePatternResolver) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_template_ViewResolverPropertiesTests["ViewResolverPropertiesTests"] {
+    +customContentTypeCustomCharset()
+    +customContentTypeDefaultCharset()
+    +customContentTypeWithPropertyAndCustomCharset()
+    +defaultContentType()
+    +defaultContentTypeCustomCharset()
+  }
+  class java_org_springframework_boot_autoconfigure_template_ViewResolverPropertiesTests_ViewResolverProperties["ViewResolverPropertiesTests.ViewResolverProperties"]
+  java_org_springframework_boot_autoconfigure_template_AbstractTemplateViewResolverProperties --|> java_org_springframework_boot_autoconfigure_template_AbstractViewResolverProperties
+  java_org_springframework_boot_autoconfigure_template_PathBasedTemplateAvailabilityProvider --> java_org_springframework_boot_autoconfigure_template_PathBasedTemplateAvailabilityProvider_TemplateAvailabilityProperties : propertiesClass
+  java_org_springframework_boot_autoconfigure_template_PathBasedTemplateAvailabilityProvider ..|> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders --> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider : NONE
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders --> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider : providers
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders --* java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider : cache
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders --* java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider : resolved
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders_NoTemplateAvailabilityProvider ..|> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvidersTests --> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvider : provider
+  java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProvidersTests --> java_org_springframework_boot_autoconfigure_template_TemplateAvailabilityProviders : providers
+  java_org_springframework_boot_autoconfigure_template_ViewResolverPropertiesTests_ViewResolverProperties --|> java_org_springframework_boot_autoconfigure_template_AbstractViewResolverProperties

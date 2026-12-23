@@ -1,0 +1,60 @@
+classDiagram
+  class java_sample_web_ui_InMemoryMessageRepository["InMemoryMessageRepository"] {
+    -counter : AtomicLong
+    -messages : ConcurrentMap<Long, Message>
+    +deleteMessage(id: Long)
+    +findAll() Iterable<Message>
+    +findMessage(id: Long) Message
+    +save(message: Message) Message
+  }
+  class java_sample_web_ui_Message["Message"] {
+    -created : Calendar
+    -id : Long
+    -summary : String
+    -text : String
+    +getCreated() Calendar
+    +getId() Long
+    +getSummary() String
+    +getText() String
+    +setCreated(created: Calendar)
+    +setId(id: Long)
+    +setSummary(summary: String)
+    +setText(text: String)
+  }
+  class java_sample_web_ui_MessageControllerWebTests["MessageControllerWebTests"] {
+    -mockMvc : MockMvc
+    -wac : WebApplicationContext
+    +setup()
+    +testCreate()
+    +testCreateValidation()
+    +testHome()
+  }
+  class java_sample_web_ui_MessageControllerWebTests_RegexMatcher["MessageControllerWebTests.RegexMatcher"] {
+    -regex : String
+    +RegexMatcher(regex: String)
+    +describeMismatchSafely(item: String, mismatchDescription: Description)
+    +describeTo(description: Description)
+    +matches(regex: String) org.hamcrest.Matcher<java.lang.String>
+    +matchesSafely(item: String) boolean
+  }
+  class java_sample_web_ui_MessageRepository["MessageRepository"] {
+    <<interface>>
+    ~deleteMessage(id: Long)
+    ~findAll() Iterable<Message>
+    ~findMessage(id: Long) Message
+    ~save(message: Message) Message
+  }
+  class java_sample_web_ui_SampleWebUiApplication["SampleWebUiApplication"] {
+    +main(args: String[])
+    +messageConverter() Converter<String, Message>
+    +messageRepository() MessageRepository
+  }
+  class java_sample_web_ui_SampleWebUiApplicationTests["SampleWebUiApplicationTests"] {
+    -port : int
+    -restTemplate : TestRestTemplate
+    +testCreate()
+    +testCss()
+    +testHome()
+  }
+  java_sample_web_ui_InMemoryMessageRepository --* java_sample_web_ui_Message : messages
+  java_sample_web_ui_InMemoryMessageRepository ..|> java_sample_web_ui_MessageRepository

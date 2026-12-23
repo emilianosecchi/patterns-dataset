@@ -1,0 +1,77 @@
+classDiagram
+  class java_org_springframework_boot_devtools_tests_ApplicationLauncher["ApplicationLauncher"] {
+    <<interface>>
+    ~launchApplication(javaLauncher: JvmLauncher) LaunchedApplication
+  }
+  class java_org_springframework_boot_devtools_tests_DevToolsIntegrationTests["DevToolsIntegrationTests"] {
+    -applicationLauncher : ApplicationLauncher
+    +javaLauncher : JvmLauncher
+    -launchedApplication : LaunchedApplication
+    -serverPortFile : File
+    +DevToolsIntegrationTests(applicationLauncher: ApplicationLauncher)
+    +addARequestMappingToAnExistingController()
+    -awaitServerPort() int
+    -controller(name: String) ControllerBuilder
+    +createAController()
+    +deleteAController()
+    +launchApplication()
+    +parameters() Object[]
+    +removeARequestMappingFromAnExistingController()
+    +stopApplication()
+  }
+  class java_org_springframework_boot_devtools_tests_DevToolsIntegrationTests_ControllerBuilder["DevToolsIntegrationTests.ControllerBuilder"] {
+    -classesDirectory : File
+    -mappings : List<String>
+    -name : String
+    -ControllerBuilder(name: String, classesDirectory: File)
+    +build()
+    +withRequestMapping(mapping: String) ControllerBuilder
+  }
+  class java_org_springframework_boot_devtools_tests_ExplodedRemoteApplicationLauncher["ExplodedRemoteApplicationLauncher"] {
+    #createApplicationClassPath() String
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_tests_JarFileRemoteApplicationLauncher["JarFileRemoteApplicationLauncher"] {
+    -addToJar(output: JarOutputStream, root: File, current: File)
+    #createApplicationClassPath() String
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_tests_JvmLauncher["JvmLauncher"] {
+    -outputDirectory : File
+    +apply(base: Statement, description: Description) Statement
+    ~launch(name: String, classpath: String) LaunchedJvm
+  }
+  class java_org_springframework_boot_devtools_tests_JvmLauncher_LaunchedJvm["JvmLauncher.LaunchedJvm"] {
+    -process : Process
+    -standardOut : File
+    ~LaunchedJvm(process: Process, standardOut: File)
+    ~getProcess() Process
+    ~getStandardOut() File
+  }
+  class java_org_springframework_boot_devtools_tests_LaunchedApplication["LaunchedApplication"] {
+    -classesDirectory : File
+    -processes : Process[]
+    -standardOut : File
+    ~LaunchedApplication(classesDirectory: File, standardOut: File)
+    ~getClassesDirectory() File
+    ~getStandardOut() File
+    ~stop()
+  }
+  class java_org_springframework_boot_devtools_tests_LocalApplicationLauncher["LocalApplicationLauncher"] {
+    #createApplicationClassPath() String
+    +launchApplication(jvmLauncher: JvmLauncher) LaunchedApplication
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_tests_RemoteApplicationLauncher["RemoteApplicationLauncher"] {
+    <<abstract>>
+    #createApplicationClassPath() String
+    -createRemoteSpringApplicationClassPath() String
+    +launchApplication(javaLauncher: JvmLauncher) LaunchedApplication
+  }
+  java_org_springframework_boot_devtools_tests_DevToolsIntegrationTests --> java_org_springframework_boot_devtools_tests_ApplicationLauncher : applicationLauncher
+  java_org_springframework_boot_devtools_tests_DevToolsIntegrationTests --> java_org_springframework_boot_devtools_tests_LaunchedApplication : launchedApplication
+  java_org_springframework_boot_devtools_tests_DevToolsIntegrationTests --* java_org_springframework_boot_devtools_tests_JvmLauncher : javaLauncher
+  java_org_springframework_boot_devtools_tests_ExplodedRemoteApplicationLauncher --|> java_org_springframework_boot_devtools_tests_RemoteApplicationLauncher
+  java_org_springframework_boot_devtools_tests_JarFileRemoteApplicationLauncher --|> java_org_springframework_boot_devtools_tests_RemoteApplicationLauncher
+  java_org_springframework_boot_devtools_tests_LocalApplicationLauncher ..|> java_org_springframework_boot_devtools_tests_ApplicationLauncher
+  java_org_springframework_boot_devtools_tests_RemoteApplicationLauncher ..|> java_org_springframework_boot_devtools_tests_ApplicationLauncher

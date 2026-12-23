@@ -1,0 +1,46 @@
+classDiagram
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher["SpringProfileDocumentMatcher"] {
+    -activeProfiles : String[]
+    +SpringProfileDocumentMatcher()
+    +addActiveProfiles()
+    -extractProfiles(profiles: List<String>, type: ProfileType) Set<String>
+    -extractSpringProfiles(properties: Properties) List<String>
+    -getProfilesMatcher() ProfilesMatcher
+    +matches(properties: Properties) MatchStatus
+  }
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ActiveProfilesMatcher["SpringProfileDocumentMatcher.ActiveProfilesMatcher"] {
+    -activeProfiles : Set<String>
+    ~ActiveProfilesMatcher(activeProfiles: Set<String>)
+    #doMatches(profiles: Set<String>) MatchStatus
+  }
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_EmptyProfilesMatcher["SpringProfileDocumentMatcher.EmptyProfilesMatcher"] {
+    +doMatches(springProfiles: Set<String>) MatchStatus
+  }
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ProfileType["SpringProfileDocumentMatcher.ProfileType"]
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ProfilesMatcher["SpringProfileDocumentMatcher.ProfilesMatcher"] {
+    <<abstract>>
+    #doMatches(profiles: Set<String>) MatchStatus
+    +matches(profiles: Set<String>) MatchStatus
+  }
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_SpringProperties["SpringProfileDocumentMatcher.SpringProperties"] {
+    -profiles : List<String>
+    +getProfiles() List<String>
+    +setProfiles(profiles: List<String>)
+  }
+  class java_org_springframework_boot_yaml_SpringProfileDocumentMatcherTests["SpringProfileDocumentMatcherTests"] {
+    +abstainNoConfiguredProfiles()
+    -getProperties(values: String) Properties
+    +inverseMatchSingle()
+    +matchesCommaSeparatedArray()
+    +matchesCommaSeparatedString()
+    +matchesList()
+    +matchesSingleProfile()
+    +negatedTrumpsMatching()
+    +negatedWithMatch()
+    +negatedWithNoMatch()
+    +noActiveProfiles()
+    +noMatchingProfiles()
+    +testInverseMatchMulti()
+  }
+  java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ActiveProfilesMatcher --|> java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ProfilesMatcher
+  java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_EmptyProfilesMatcher --|> java_org_springframework_boot_yaml_SpringProfileDocumentMatcher_ProfilesMatcher

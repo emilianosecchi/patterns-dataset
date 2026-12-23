@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepository["InMemoryRichGaugeRepository"] {
+    -repository : SimpleInMemoryRepository<RichGauge>
+    +count() long
+    +findAll() Iterable<RichGauge>
+    +findOne(metricName: String) RichGauge
+    +increment(delta: Delta<?>)
+    +reset(metricName: String)
+    +set(metric: Metric<?>)
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepositoryTests["InMemoryRichGaugeRepositoryTests"] {
+    -repository : InMemoryRichGaugeRepository
+    +incrementExisting()
+    +incrementNew()
+    +writeAndRead()
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReader["MultiMetricRichGaugeReader"] {
+    -repository : MultiMetricRepository
+    +MultiMetricRichGaugeReader(repository: MultiMetricRepository)
+    +count() long
+    +findAll() Iterable<RichGauge>
+    +findOne(name: String) RichGauge
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReaderTests["MultiMetricRichGaugeReaderTests"] {
+    -data : InMemoryRichGaugeRepository
+    -exporter : RichGaugeExporter
+    -reader : MultiMetricRichGaugeReader
+    -repository : InMemoryMultiMetricRepository
+    +countOne()
+    +countTwo()
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_RichGauge["RichGauge"] {
+    +ALPHA : String
+    +AVG : String
+    +COUNT : String
+    +MAX : String
+    +MIN : String
+    +VAL : String
+    -alpha : double
+    -average : double
+    -count : long
+    -max : double
+    -min : double
+    -name : String
+    -value : double
+    +RichGauge(name: String)
+    +RichGauge(name: String, value: double)
+    +RichGauge(name: String, value: double, alpha: double, mean: double, max: double, min: double, count: long)
+    +equals(o: Object) boolean
+    +getAlpha() double
+    +getAverage() double
+    +getCount() long
+    +getMax() double
+    +getMin() double
+    +getName() String
+    +getValue() double
+    +hashCode() int
+    ~reset() RichGauge
+    ~set(value: double) RichGauge
+    +setAlpha(alpha: double) RichGauge
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_RichGaugeReader["RichGaugeReader"] {
+    <<interface>>
+    ~count() long
+    ~findAll() Iterable<RichGauge>
+    ~findOne(name: String) RichGauge
+  }
+  class java_org_springframework_boot_actuate_metrics_rich_RichGaugeRepository["RichGaugeRepository"] {
+    <<interface>>
+  }
+  java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepository --* java_org_springframework_boot_actuate_metrics_rich_RichGauge : repository
+  java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepository ..|> java_org_springframework_boot_actuate_metrics_rich_RichGaugeRepository
+  java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepositoryTests --* java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepository : repository
+  java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReader ..|> java_org_springframework_boot_actuate_metrics_rich_RichGaugeReader
+  java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReaderTests --* java_org_springframework_boot_actuate_metrics_rich_InMemoryRichGaugeRepository : data
+  java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReaderTests --* java_org_springframework_boot_actuate_metrics_rich_MultiMetricRichGaugeReader : reader
+  java_org_springframework_boot_actuate_metrics_rich_RichGaugeRepository --|> java_org_springframework_boot_actuate_metrics_rich_RichGaugeReader

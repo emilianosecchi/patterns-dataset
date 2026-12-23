@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner["ModifiedClassPathRunner"] {
+    +ModifiedClassPathRunner(testClass: Class<?>)
+    -createDependencies(allCoordinates: String[]) List<Dependency>
+    #createTest() Object
+    #createTestClass(testClass: Class<?>) TestClass
+    -createTestClassLoader(testClass: Class<?>) URLClassLoader
+    -extractUrls(classLoader: URLClassLoader) URL[]
+    -extractUrlsFromManifestClassPath(booterJar: URL) List<URL>
+    -getAdditionalUrls(testClass: Class<?>) List<URL>
+    -getClassPath(booterJar: URL) String[]
+    -isSurefireBooterJar(url: URL) boolean
+    -processUrls(urls: URL[], testClass: Class<?>) URL[]
+    -resolveCoordinates(coordinates: String[]) List<URL>
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner_ClassPathEntryFilter["ModifiedClassPathRunner.ClassPathEntryFilter"] {
+    -exclusions : List<String>
+    -matcher : AntPathMatcher
+    -ClassPathEntryFilter(testClass: Class<?>)
+    -isExcluded(url: URL) boolean
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner_ModifiedClassPathClassLoader["ModifiedClassPathRunner.ModifiedClassPathClassLoader"] {
+    -junitLoader : ClassLoader
+    ~ModifiedClassPathClassLoader(urls: URL[], parent: ClassLoader, junitLoader: ClassLoader)
+    +loadClass(name: String) Class<?>
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner_ModifiedClassPathTestClass["ModifiedClassPathRunner.ModifiedClassPathTestClass"] {
+    -classLoader : ClassLoader
+    ~ModifiedClassPathTestClass(classLoader: ClassLoader, testClassName: String)
+    -doWithModifiedClassPathThreadContextClassLoader(action: ModifiedClassPathTcclAction<T, E>) T
+    +getAnnotatedMethods(annotationClass: Class<? extends Annotation>) List<FrameworkMethod>
+    -getAnnotatedMethods(annotationClassName: String) List<FrameworkMethod>
+    -wrapFrameworkMethods(methods: List<FrameworkMethod>) List<FrameworkMethod>
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner_ModifiedClassPathTestClass_ModifiedClassPathFrameworkMethod["ModifiedClassPathRunner.ModifiedClassPathTestClass.ModifiedClassPathFrameworkMethod"] {
+    -ModifiedClassPathFrameworkMethod(method: Method)
+    +invokeExplosively(target: Object) Object
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunner_ModifiedClassPathTestClass_ModifiedClassPathTcclAction["ModifiedClassPathRunner.ModifiedClassPathTestClass.ModifiedClassPathTcclAction"] {
+    <<interface>>
+    ~perform() T
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunnerExclusionsTests["ModifiedClassPathRunnerExclusionsTests"] {
+    -EXCLUDED_RESOURCE : String
+    +thrown : ExpectedException
+    +entriesAreFilteredFromTestClassClassLoader()
+    +entriesAreFilteredFromThreadContextClassLoader()
+    +testsThatUseHamcrestWorkCorrectly()
+  }
+  class java_org_springframework_boot_junit_runner_classpath_ModifiedClassPathRunnerOverridesTests["ModifiedClassPathRunnerOverridesTests"] {
+    +classesAreLoadedFromOverride()
+    +classesAreLoadedFromTransitiveDependencyOfOverride()
+  }

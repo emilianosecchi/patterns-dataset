@@ -1,0 +1,92 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzer["NoSuchBeanDefinitionFailureAnalyzer"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -metadataReaderFactory : MetadataReaderFactory
+    -report : ConditionEvaluationReport
+    #analyze(rootFailure: Throwable, cause: NoSuchBeanDefinitionException, description: String) FailureAnalysis
+    -collectExcludedAutoConfiguration(cause: NoSuchBeanDefinitionException, results: List<AutoConfigurationResult>)
+    -collectReportedConditionOutcomes(cause: NoSuchBeanDefinitionException, results: List<AutoConfigurationResult>)
+    -extractBeanType(resolvableType: ResolvableType) Class<?>
+    -getAutoConfigurationResults(cause: NoSuchBeanDefinitionException) List<AutoConfigurationResult>
+    -getBeanDescription(cause: NoSuchBeanDefinitionException) String
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzer_AutoConfigurationResult["NoSuchBeanDefinitionFailureAnalyzer.AutoConfigurationResult"] {
+    -conditionOutcome : ConditionOutcome
+    -methodEvaluated : boolean
+    -methodMetadata : MethodMetadata
+    ~AutoConfigurationResult(methodMetadata: MethodMetadata, conditionOutcome: ConditionOutcome, methodEvaluated: boolean)
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzer_BeanMethods["NoSuchBeanDefinitionFailureAnalyzer.BeanMethods"] {
+    -methods : List<MethodMetadata>
+    ~BeanMethods(source: Source, cause: NoSuchBeanDefinitionException)
+    -findBeanMethods(source: Source, cause: NoSuchBeanDefinitionException) List<MethodMetadata>
+    -hasName(methodMetadata: MethodMetadata, name: String) boolean
+    -hasType(candidate: MethodMetadata, type: Class<?>) boolean
+    -isMatch(candidate: MethodMetadata, source: Source, cause: NoSuchBeanDefinitionException) boolean
+    +iterator() Iterator<MethodMetadata>
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzer_Source["NoSuchBeanDefinitionFailureAnalyzer.Source"] {
+    -className : String
+    -methodName : String
+    ~Source(source: String)
+    +getClassName() String
+    +getMethodName() String
+    +isMethod() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests["NoSuchBeanDefinitionFailureAnalyzerTests"] {
+    -analyzer : NoSuchBeanDefinitionFailureAnalyzer
+    -addExclusions(analyzer: NoSuchBeanDefinitionFailureAnalyzer)
+    -analyzeFailure(failure: Exception) FailureAnalysis
+    -assertActionMissingName(analysis: FailureAnalysis, name: String)
+    -assertActionMissingType(analysis: FailureAnalysis, type: Class<?>)
+    -assertBeanMethodDisabled(analysis: FailureAnalysis, description: String, target: Class<?>, methodName: String)
+    -assertClassDisabled(analysis: FailureAnalysis, description: String, methodName: String)
+    -assertDescriptionConstructorMissingType(analysis: FailureAnalysis, component: Class<?>, index: int, type: Class<?>)
+    -createFailure(config: Class<?>) FatalBeanException
+    +failureAnalysisForExcludedAutoConfigurationType()
+    +failureAnalysisForMissingBeanName()
+    +failureAnalysisForMissingClassOnAutoConfigurationType()
+    +failureAnalysisForMissingCollectionType()
+    +failureAnalysisForMissingMapType()
+    +failureAnalysisForMissingPropertyExactType()
+    +failureAnalysisForMissingPropertySubType()
+    +failureAnalysisForMultipleBeans()
+    +failureAnalysisForNoMatchName()
+    +failureAnalysisForNoMatchType()
+    +failureAnalysisForSeveralConditionsType()
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_IntegerPropertyTypeConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.IntegerPropertyTypeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_MissingClassOnAutoConfigurationConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.MissingClassOnAutoConfigurationConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_NumberHandler["NoSuchBeanDefinitionFailureAnalyzerTests.NumberHandler"] {
+    +NumberHandler(foo: Number)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_SeveralAutoConfigurationTypeConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.SeveralAutoConfigurationTypeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringCollectionConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.StringCollectionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringCollectionHandler["NoSuchBeanDefinitionFailureAnalyzerTests.StringCollectionHandler"] {
+    +StringCollectionHandler(collection: Collection<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringHandler["NoSuchBeanDefinitionFailureAnalyzerTests.StringHandler"] {
+    +StringHandler(foo: String)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringMapConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.StringMapConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringMapHandler["NoSuchBeanDefinitionFailureAnalyzerTests.StringMapHandler"] {
+    +StringMapHandler(map: Map<String, String>)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringMissingBeanNameConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.StringMissingBeanNameConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringNameHandler["NoSuchBeanDefinitionFailureAnalyzerTests.StringNameHandler"] {
+    +StringNameHandler(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_StringPropertyTypeConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.StringPropertyTypeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_TestMissingBeanAutoConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.TestMissingBeanAutoConfiguration"] {
+    +string() String
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_TestPropertyAutoConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.TestPropertyAutoConfiguration"] {
+    +integer() Integer
+    +string() String
+  }
+  class java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests_TestTypeClassAutoConfiguration["NoSuchBeanDefinitionFailureAnalyzerTests.TestTypeClassAutoConfiguration"] {
+    +string() String
+  }
+  java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzerTests --* java_org_springframework_boot_autoconfigure_diagnostics_analyzer_NoSuchBeanDefinitionFailureAnalyzer : analyzer

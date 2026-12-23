@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_install_DependencyResolver["DependencyResolver"] {
+    <<interface>>
+    ~resolve(artifactIdentifiers: List<String>) List<File>
+  }
+  class java_org_springframework_boot_cli_command_install_GroovyGrabDependencyResolver["GroovyGrabDependencyResolver"] {
+    -configuration : GroovyCompilerConfiguration
+    ~GroovyGrabDependencyResolver(configuration: GroovyCompilerConfiguration)
+    -createSources(artifactIdentifiers: List<String>) String
+    -getClassPathUrls(compiler: GroovyCompiler) List<URL>
+    +resolve(artifactIdentifiers: List<String>) List<File>
+    -toFile(url: URL) File
+  }
+  class java_org_springframework_boot_cli_command_install_GroovyGrabDependencyResolverTests["GroovyGrabDependencyResolverTests"] {
+    -resolver : DependencyResolver
+    +getNames(files: Collection<File>) Set<String>
+    +resolveArtifactWithDependencies()
+    +resolveArtifactWithNoDependencies()
+    +resolveMultipleArtifacts()
+    +resolveShorthandArtifactWithDependencies()
+    +setupResolver()
+  }
+  class java_org_springframework_boot_cli_command_install_InstallCommand["InstallCommand"] {
+    +InstallCommand()
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_install_InstallCommand_InstallOptionHandler["InstallCommand.InstallOptionHandler"] {
+    #run(options: OptionSet) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_install_Installer["Installer"] {
+    -dependencyResolver : DependencyResolver
+    -installCounts : Properties
+    ~Installer(options: OptionSet, compilerOptionHandler: CompilerOptionHandler)
+    ~Installer(resolver: DependencyResolver)
+    -createCompilerConfiguration(options: OptionSet, compilerOptionHandler: CompilerOptionHandler) GroovyCompilerConfiguration
+    -getDefaultExtDirectory() File
+    -getInstallCount(file: File) int
+    -getInstalled() File
+    +install(artifactIdentifiers: List<String>)
+    -loadInstallCounts() Properties
+    -saveInstallCounts()
+    -setInstallCount(file: File, count: int)
+    +uninstall(artifactIdentifiers: List<String>)
+    +uninstallAll()
+  }
+  class java_org_springframework_boot_cli_command_install_InstallerTests["InstallerTests"] {
+    -installer : Installer
+    +resolver : DependencyResolver
+    +tempFolder : TemporaryFolder
+    +cleanUp()
+    -createTemporaryFile(name: String) File
+    -getNamesOfFilesInLibExt() Set<String>
+    +installAndUninstall()
+    +installAndUninstallWithCommonDependencies()
+    +installNewDependency()
+    +setUp()
+    +uninstallAll()
+  }
+  class java_org_springframework_boot_cli_command_install_UninstallCommand["UninstallCommand"] {
+    +UninstallCommand()
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_install_UninstallCommand_UninstallOptionHandler["UninstallCommand.UninstallOptionHandler"] {
+    -allOption : OptionSpec<Void>
+    #doOptions()
+    #run(options: OptionSet) ExitStatus
+  }
+  java_org_springframework_boot_cli_command_install_GroovyGrabDependencyResolver ..|> java_org_springframework_boot_cli_command_install_DependencyResolver
+  java_org_springframework_boot_cli_command_install_GroovyGrabDependencyResolverTests --> java_org_springframework_boot_cli_command_install_DependencyResolver : resolver
+  java_org_springframework_boot_cli_command_install_Installer --> java_org_springframework_boot_cli_command_install_DependencyResolver : dependencyResolver
+  java_org_springframework_boot_cli_command_install_InstallerTests --> java_org_springframework_boot_cli_command_install_DependencyResolver : resolver
+  java_org_springframework_boot_cli_command_install_InstallerTests --> java_org_springframework_boot_cli_command_install_Installer : installer

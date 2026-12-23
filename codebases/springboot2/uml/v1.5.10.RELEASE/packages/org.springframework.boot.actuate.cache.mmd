@@ -1,0 +1,77 @@
+classDiagram
+  class java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider["AbstractJmxCacheStatisticsProvider"] {
+    <<abstract>>
+    -caches : Map<String, ObjectNameWrapper>
+    -logger : Logger
+    -mBeanServer : MBeanServer
+    #getAttribute(objectName: ObjectName, attributeName: String, type: Class<T>) T
+    +getCacheStatistics(cacheManager: CacheManager, cache: C) CacheStatistics
+    #getCacheStatistics(objectName: ObjectName) CacheStatistics
+    #getMBeanServer() MBeanServer
+    #getObjectName(cache: C) ObjectName
+    -internalGetObjectName(cache: C) ObjectName
+  }
+  class java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider_ObjectNameWrapper["AbstractJmxCacheStatisticsProvider.ObjectNameWrapper"] {
+    -objectName : ObjectName
+    ~ObjectNameWrapper(objectName: ObjectName)
+  }
+  class java_org_springframework_boot_actuate_cache_CacheStatistics["CacheStatistics"] {
+    <<interface>>
+    ~getHitRatio() Double
+    ~getMissRatio() Double
+    ~getSize() Long
+    ~toMetrics(prefix: String) Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_cache_CacheStatisticsProvider["CacheStatisticsProvider"] {
+    <<interface>>
+    ~getCacheStatistics(cacheManager: CacheManager, cache: C) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_CaffeineCacheStatisticsProvider["CaffeineCacheStatisticsProvider"] {
+    +getCacheStatistics(cacheManager: CacheManager, cache: CaffeineCache) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_ConcurrentMapCacheStatisticsProvider["ConcurrentMapCacheStatisticsProvider"] {
+    +getCacheStatistics(cacheManager: CacheManager, cache: ConcurrentMapCache) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_DefaultCacheStatistics["DefaultCacheStatistics"] {
+    -hitRatio : Double
+    -missRatio : Double
+    -size : Long
+    -addMetric(metrics: Collection<Metric<?>>, name: String, value: T)
+    +getHitRatio() Double
+    +getMissRatio() Double
+    +getSize() Long
+    +setGetCacheCounts(hitCount: long, missCount: long)
+    +setHitRatio(hitRatio: Double)
+    +setMissRatio(missRatio: Double)
+    +setSize(size: Long)
+    +toMetrics(prefix: String) Collection<Metric<?>>
+  }
+  class java_org_springframework_boot_actuate_cache_EhCacheStatisticsProvider["EhCacheStatisticsProvider"] {
+    -cacheHitRatio(stats: StatisticsGateway) double
+    +getCacheStatistics(cacheManager: CacheManager, cache: EhCacheCache) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_GuavaCacheStatisticsProvider["GuavaCacheStatisticsProvider"] {
+    +getCacheStatistics(cacheManager: CacheManager, cache: GuavaCache) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_HazelcastCacheStatisticsProvider["HazelcastCacheStatisticsProvider"] {
+    +getCacheStatistics(cacheManager: CacheManager, cache: HazelcastCache) CacheStatistics
+  }
+  class java_org_springframework_boot_actuate_cache_InfinispanCacheStatisticsProvider["InfinispanCacheStatisticsProvider"] {
+    #getCacheStatistics(objectName: ObjectName) CacheStatistics
+    #getObjectName(cache: SpringCache) ObjectName
+    -initializeStats(objectName: ObjectName, statistics: DefaultCacheStatistics)
+  }
+  class java_org_springframework_boot_actuate_cache_JCacheCacheStatisticsProvider["JCacheCacheStatisticsProvider"] {
+    #getCacheStatistics(objectName: ObjectName) CacheStatistics
+    #getObjectName(cache: JCacheCache) ObjectName
+  }
+  java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider --* java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider_ObjectNameWrapper : caches
+  java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_CaffeineCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_ConcurrentMapCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_DefaultCacheStatistics ..|> java_org_springframework_boot_actuate_cache_CacheStatistics
+  java_org_springframework_boot_actuate_cache_EhCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_GuavaCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_HazelcastCacheStatisticsProvider ..|> java_org_springframework_boot_actuate_cache_CacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_InfinispanCacheStatisticsProvider --|> java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider
+  java_org_springframework_boot_actuate_cache_JCacheCacheStatisticsProvider --|> java_org_springframework_boot_actuate_cache_AbstractJmxCacheStatisticsProvider

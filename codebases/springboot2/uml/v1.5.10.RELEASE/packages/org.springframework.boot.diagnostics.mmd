@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_springframework_boot_diagnostics_AbstractFailureAnalyzer["AbstractFailureAnalyzer"] {
+    <<abstract>>
+    +analyze(failure: Throwable) FailureAnalysis
+    #analyze(rootFailure: Throwable, cause: T) FailureAnalysis
+    #findCause(failure: Throwable, type: Class<E>) T
+    #getCauseType() Class<? extends T>
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalysis["FailureAnalysis"] {
+    -action : String
+    -cause : Throwable
+    -description : String
+    +FailureAnalysis(description: String, action: String, cause: Throwable)
+    +getAction() String
+    +getCause() Throwable
+    +getDescription() String
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalysisReporter["FailureAnalysisReporter"] {
+    <<interface>>
+    ~report(analysis: FailureAnalysis)
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzer["FailureAnalyzer"] {
+    <<interface>>
+    ~analyze(failure: Throwable) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzers["FailureAnalyzers"] {
+    -analyzers : List<FailureAnalyzer>
+    -classLoader : ClassLoader
+    -logger : Log
+    +FailureAnalyzers(context: ConfigurableApplicationContext)
+    ~FailureAnalyzers(context: ConfigurableApplicationContext, classLoader: ClassLoader)
+    -analyze(failure: Throwable, analyzers: List<FailureAnalyzer>) FailureAnalysis
+    +analyzeAndReport(failure: Throwable) boolean
+    -loadFailureAnalyzers(classLoader: ClassLoader) List<FailureAnalyzer>
+    -prepareAnalyzer(context: ConfigurableApplicationContext, analyzer: FailureAnalyzer)
+    -prepareFailureAnalyzers(analyzers: List<FailureAnalyzer>, context: ConfigurableApplicationContext)
+    -report(analysis: FailureAnalysis, classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersIntegrationTests["FailureAnalyzersIntegrationTests"] {
+    +outputCapture : InternalOutputCapture
+    +analysisIsPerformed()
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersIntegrationTests_TestConfiguration["FailureAnalyzersIntegrationTests.TestConfiguration"] {
+    +fail()
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests["FailureAnalyzersTests"] {
+    -failureAnalyzer : BeanFactoryAwareFailureAnalyzer
+    -analyzeAndReport(factoriesName: String, failure: Throwable)
+    +analyzerThatFailsDuringAnalysisDoesNotPreventOtherAnalyzersFromBeingCalled()
+    +analyzerThatFailsDuringInitializationDoesNotPreventOtherAnalyzersFromBeingCalled()
+    +analyzersAreLoadedAndCalled()
+    +beanFactoryIsInjectedIntoBeanFactoryAwareFailureAnalyzers()
+    +configureMock()
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BasicFailureAnalyzer["FailureAnalyzersTests.BasicFailureAnalyzer"] {
+    +analyze(failure: Throwable) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BeanFactoryAwareFailureAnalyzer["FailureAnalyzersTests.BeanFactoryAwareFailureAnalyzer"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BrokenAnalysisFailureAnalyzer["FailureAnalyzersTests.BrokenAnalysisFailureAnalyzer"] {
+    +analyze(failure: Throwable) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BrokenInitializationFailureAnalyzer["FailureAnalyzersTests.BrokenInitializationFailureAnalyzer"] {
+    +analyze(failure: Throwable) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_CustomSpringFactoriesClassLoader["FailureAnalyzersTests.CustomSpringFactoriesClassLoader"] {
+    -factoriesName : String
+    ~CustomSpringFactoriesClassLoader(factoriesName: String)
+    +getResources(name: String) Enumeration<URL>
+  }
+  class java_org_springframework_boot_diagnostics_FailureAnalyzersTests_StandardBeanFactoryAwareFailureAnalyzer["FailureAnalyzersTests.StandardBeanFactoryAwareFailureAnalyzer"] {
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_diagnostics_LoggingFailureAnalysisReporter["LoggingFailureAnalysisReporter"] {
+    -logger : Log
+    -buildMessage(failureAnalysis: FailureAnalysis) String
+    +report(failureAnalysis: FailureAnalysis)
+  }
+  java_org_springframework_boot_diagnostics_AbstractFailureAnalyzer ..|> java_org_springframework_boot_diagnostics_FailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzers --> java_org_springframework_boot_diagnostics_FailureAnalyzer : analyzers
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests --> java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BeanFactoryAwareFailureAnalyzer : failureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BasicFailureAnalyzer ..|> java_org_springframework_boot_diagnostics_FailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BeanFactoryAwareFailureAnalyzer --|> java_org_springframework_boot_diagnostics_FailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BrokenAnalysisFailureAnalyzer ..|> java_org_springframework_boot_diagnostics_FailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BrokenInitializationFailureAnalyzer ..|> java_org_springframework_boot_diagnostics_FailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_StandardBeanFactoryAwareFailureAnalyzer ..|> java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BeanFactoryAwareFailureAnalyzer
+  java_org_springframework_boot_diagnostics_FailureAnalyzersTests_StandardBeanFactoryAwareFailureAnalyzer --|> java_org_springframework_boot_diagnostics_FailureAnalyzersTests_BasicFailureAnalyzer
+  java_org_springframework_boot_diagnostics_LoggingFailureAnalysisReporter ..|> java_org_springframework_boot_diagnostics_FailureAnalysisReporter

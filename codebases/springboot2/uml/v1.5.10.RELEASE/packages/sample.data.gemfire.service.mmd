@@ -1,0 +1,30 @@
+classDiagram
+  class java_sample_data_gemfire_service_GemstoneRepository["GemstoneRepository"] {
+    <<interface>>
+    ~findByName(name: String) T
+  }
+  class java_sample_data_gemfire_service_GemstoneService["GemstoneService"] {
+    <<interface>>
+    ~count() long
+    ~get(id: Long) Gemstone
+    ~get(name: String) Gemstone
+    ~list() Iterable<Gemstone>
+    ~save(gemstone: Gemstone) Gemstone
+  }
+  class java_sample_data_gemfire_service_GemstoneServiceImpl["GemstoneServiceImpl"] {
+    #APPROVED_GEMS : List<String>
+    -repository : GemstoneRepository
+    +GemstoneServiceImpl(gemstoneRepository: GemstoneRepository)
+    +count() long
+    +get(id: Long) Gemstone
+    +get(name: String) Gemstone
+    +init()
+    +list() Iterable<Gemstone>
+    +save(gemstone: Gemstone) Gemstone
+    ~validate(gemstone: Gemstone) Gemstone
+  }
+  class java_sample_data_gemfire_service_IllegalGemstoneException["IllegalGemstoneException"] {
+    +IllegalGemstoneException(message: String)
+  }
+  java_sample_data_gemfire_service_GemstoneServiceImpl --> java_sample_data_gemfire_service_GemstoneRepository : repository
+  java_sample_data_gemfire_service_GemstoneServiceImpl ..|> java_sample_data_gemfire_service_GemstoneService

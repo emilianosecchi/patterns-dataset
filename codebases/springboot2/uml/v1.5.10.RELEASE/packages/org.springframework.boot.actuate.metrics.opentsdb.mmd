@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_opentsdb_DefaultOpenTsdbNamingStrategy["DefaultOpenTsdbNamingStrategy"] {
+    +DOMAIN_KEY : String
+    +PROCESS_KEY : String
+    -cache : Map<String, OpenTsdbName>
+    -tags : Map<String, String>
+    +DefaultOpenTsdbNamingStrategy()
+    +getName(name: String) OpenTsdbName
+    +setTags(staticTags: Map<String, String>)
+  }
+  class java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbData["OpenTsdbData"] {
+    -name : OpenTsdbName
+    -timestamp : Long
+    -value : Number
+    #OpenTsdbData()
+    +OpenTsdbData(metric: String, value: Number)
+    +OpenTsdbData(metric: String, value: Number, timestamp: Long)
+    +OpenTsdbData(name: OpenTsdbName, value: Number, timestamp: Long)
+    +getMetric() String
+    +getTags() Map<String, String>
+    +getTimestamp() Long
+    +getValue() Number
+    +setMetric(metric: String)
+    +setTags(tags: Map<String, String>)
+    +setTimestamp(timestamp: Long)
+    +setValue(value: Number)
+  }
+  class java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriter["OpenTsdbGaugeWriter"] {
+    -DEFAULT_CONNECT_TIMEOUT : int
+    -DEFAULT_READ_TIMEOUT : int
+    -buffer : List<OpenTsdbData>
+    -bufferSize : int
+    -logger : Log
+    -mediaType : MediaType
+    -namingStrategy : OpenTsdbNamingStrategy
+    -restTemplate : RestOperations
+    -url : String
+    +OpenTsdbGaugeWriter()
+    +OpenTsdbGaugeWriter(connectTimeout: int, readTimeout: int)
+    +flush()
+    -getBufferSnapshot() List<OpenTsdbData>
+    +getRestTemplate() RestOperations
+    +set(value: Metric<?>)
+    +setBufferSize(bufferSize: int)
+    +setMediaType(mediaType: MediaType)
+    +setNamingStrategy(namingStrategy: OpenTsdbNamingStrategy)
+    +setRestTemplate(restTemplate: RestOperations)
+    +setUrl(url: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriterTests["OpenTsdbGaugeWriterTests"] {
+    -restTemplate : RestOperations
+    -writer : OpenTsdbGaugeWriter
+    -anyMap() Class<Map>
+    -emptyResponse() ResponseEntity<Map>
+    +flushAutomatically()
+    +init()
+    +postSuccessfullyOnFlush()
+  }
+  class java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbName["OpenTsdbName"] {
+    -metric : String
+    -tags : Map<String, String>
+    #OpenTsdbName()
+    +OpenTsdbName(metric: String)
+    +getMetric() String
+    +getTags() Map<String, String>
+    +setMetric(metric: String)
+    +setTags(tags: Map<String, String>)
+    +tag(name: String, value: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbNamingStrategy["OpenTsdbNamingStrategy"] {
+    <<interface>>
+    ~getName(metricName: String) OpenTsdbName
+  }
+  java_org_springframework_boot_actuate_metrics_opentsdb_DefaultOpenTsdbNamingStrategy --* java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbName : cache
+  java_org_springframework_boot_actuate_metrics_opentsdb_DefaultOpenTsdbNamingStrategy ..|> java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbNamingStrategy
+  java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbData --> java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbName : name
+  java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriter --> java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbNamingStrategy : namingStrategy
+  java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriter --* java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbData : buffer
+  java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriterTests --> java_org_springframework_boot_actuate_metrics_opentsdb_OpenTsdbGaugeWriter : writer

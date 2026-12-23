@@ -1,0 +1,51 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializer["AutoConfigurationReportLoggingInitializer"] {
+    -applicationContext : ConfigurableApplicationContext
+    -logger : Log
+    -report : ConditionEvaluationReport
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    -logAutoConfigurationReport()
+    +logAutoConfigurationReport(isCrashReport: boolean)
+    #onApplicationEvent(event: ApplicationEvent)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializer_AutoConfigurationReportListener["AutoConfigurationReportLoggingInitializer.AutoConfigurationReportListener"] {
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEvent)
+    +supportsEventType(resolvableType: ResolvableType) boolean
+    +supportsSourceType(sourceType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializerTests["AutoConfigurationReportLoggingInitializerTests"] {
+    #debugLog : List<String>
+    #infoLog : List<String>
+    -initializer : AutoConfigurationReportLoggingInitializer
+    -log : Log
+    -logThreadLocal : ThreadLocal<Log>
+    +canBeUsedInApplicationContext()
+    +canBeUsedInNonGenericApplicationContext()
+    +cleanup()
+    +logsDebugOnContextRefresh()
+    +logsDebugOnError()
+    +logsInfoOnErrorIfDebugDisabled()
+    +logsOutput()
+    +noErrorIfNotInitialized()
+    +setup()
+    -setupLogging(debug: boolean, info: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializerTests_Config["AutoConfigurationReportLoggingInitializerTests.Config"]
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializerTests_ErrorConfig["AutoConfigurationReportLoggingInitializerTests.ErrorConfig"] {
+    +iBreak() String
+  }
+  class java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializerTests_MockLogFactory["AutoConfigurationReportLoggingInitializerTests.MockLogFactory"] {
+    +getInstance(name: String) Log
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportMessage["ConditionEvaluationReportMessage"] {
+    -message : StringBuilder
+    +ConditionEvaluationReportMessage(report: ConditionEvaluationReport)
+    -addMatchLogMessage(message: StringBuilder, source: String, matches: ConditionAndOutcomes)
+    -addNonMatchLogMessage(message: StringBuilder, source: String, conditionAndOutcomes: ConditionAndOutcomes)
+    -getLogMessage(report: ConditionEvaluationReport) StringBuilder
+    -logConditionAndOutcome(message: StringBuilder, indent: String, conditionAndOutcome: ConditionAndOutcome)
+    -orderByName(outcomes: Map<String, ConditionAndOutcomes>) Map<String, ConditionAndOutcomes>
+    +toString() String
+  }
+  java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializerTests --> java_org_springframework_boot_autoconfigure_logging_AutoConfigurationReportLoggingInitializer : initializer

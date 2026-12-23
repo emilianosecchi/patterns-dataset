@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_social_AbstractSocialAutoConfigurationTests["AbstractSocialAutoConfigurationTests"] {
+    <<abstract>>
+    #context : AnnotationConfigWebApplicationContext
+    +AbstractSocialAutoConfigurationTests()
+    #assertConnectionFrameworkBeans()
+    #assertMissingBean(beanClass: Class<?>)
+    #assertNoConnectionFrameworkBeans()
+    +close()
+  }
+  class java_org_springframework_boot_autoconfigure_social_FacebookAutoConfiguration["FacebookAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_social_FacebookAutoConfiguration_FacebookConfigurerAdapter["FacebookAutoConfiguration.FacebookConfigurerAdapter"] {
+    -properties : FacebookProperties
+    #FacebookConfigurerAdapter(properties: FacebookProperties)
+    #createConnectionFactory() ConnectionFactory<?>
+    +facebook(repository: ConnectionRepository) Facebook
+    +facebookConnectView() GenericConnectionStatusView
+  }
+  class java_org_springframework_boot_autoconfigure_social_FacebookAutoConfigurationTests["FacebookAutoConfigurationTests"] {
+    +expectedSocialBeansCreated()
+    +noFacebookBeanCreatedWhenPropertiesArentSet()
+  }
+  class java_org_springframework_boot_autoconfigure_social_FacebookProperties["FacebookProperties"]
+  class java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfiguration["LinkedInAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfiguration_LinkedInConfigurerAdapter["LinkedInAutoConfiguration.LinkedInConfigurerAdapter"] {
+    -properties : LinkedInProperties
+    #LinkedInConfigurerAdapter(properties: LinkedInProperties)
+    #createConnectionFactory() ConnectionFactory<?>
+    +linkedInConnectView() GenericConnectionStatusView
+    +linkedin(repository: ConnectionRepository) LinkedIn
+  }
+  class java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfigurationTests["LinkedInAutoConfigurationTests"] {
+    +expectedSocialBeansCreated()
+    +noLinkedInBeanCreatedIfPropertiesArentSet()
+  }
+  class java_org_springframework_boot_autoconfigure_social_LinkedInProperties["LinkedInProperties"]
+  class java_org_springframework_boot_autoconfigure_social_MultiApiAutoConfigurationTests["MultiApiAutoConfigurationTests"] {
+    +expectFacebookAndLinkedInConfigurationOnly()
+    +expectFacebookAndTwitterConfigurationOnly()
+    +expectFacebookConfigurationOnly()
+    +expectLinkedInAndTwitterConfigurationOnly()
+    +expectLinkedInConfigurationOnly()
+    +expectTwitterConfigurationOnly()
+    +noSocialBeansCreatedWhenPropertiesArentSet()
+    -setupContext()
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialAutoConfigurerAdapter["SocialAutoConfigurerAdapter"] {
+    <<abstract>>
+    +addConnectionFactories(configurer: ConnectionFactoryConfigurer, environment: Environment)
+    #createConnectionFactory() ConnectionFactory<?>
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialProperties["SocialProperties"] {
+    <<abstract>>
+    -appId : String
+    -appSecret : String
+    +getAppId() String
+    +getAppSecret() String
+    +setAppId(appId: String)
+    +setAppSecret(appSecret: String)
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration["SocialWebAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration_AnonymousUserIdSourceConfig["SocialWebAutoConfiguration.AnonymousUserIdSourceConfig"] {
+    +getUserIdSource() UserIdSource
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration_AuthenticationUserIdSourceConfig["SocialWebAutoConfiguration.AuthenticationUserIdSourceConfig"] {
+    +getUserIdSource() UserIdSource
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration_SecurityContextUserIdSource["SocialWebAutoConfiguration.SecurityContextUserIdSource"] {
+    +getUserId() String
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration_SocialAutoConfigurationAdapter["SocialWebAutoConfiguration.SocialAutoConfigurationAdapter"] {
+    -connectInterceptors : List<ConnectInterceptor<?>>
+    -disconnectInterceptors : List<DisconnectInterceptor<?>>
+    -signInInterceptors : List<ProviderSignInInterceptor<?>>
+    +SocialAutoConfigurationAdapter(connectInterceptorsProvider: ObjectProvider<List<ConnectInterceptor<?>>>, disconnectInterceptorsProvider: ObjectProvider<List<DisconnectInterceptor<?>>>, signInInterceptorsProvider: ObjectProvider<List<ProviderSignInInterceptor<?>>>)
+    +beanNameViewResolver() BeanNameViewResolver
+    +connectController(factoryLocator: ConnectionFactoryLocator, repository: ConnectionRepository) ConnectController
+    +signInController(factoryLocator: ConnectionFactoryLocator, usersRepository: UsersConnectionRepository, signInAdapter: SignInAdapter) ProviderSignInController
+  }
+  class java_org_springframework_boot_autoconfigure_social_SocialWebAutoConfiguration_SpringSocialThymeleafConfig["SocialWebAutoConfiguration.SpringSocialThymeleafConfig"] {
+    +springSocialDialect() SpringSocialDialect
+  }
+  class java_org_springframework_boot_autoconfigure_social_TwitterAutoConfiguration["TwitterAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_social_TwitterAutoConfiguration_TwitterConfigurerAdapter["TwitterAutoConfiguration.TwitterConfigurerAdapter"] {
+    -properties : TwitterProperties
+    #TwitterConfigurerAdapter(properties: TwitterProperties)
+    #createConnectionFactory() ConnectionFactory<?>
+    +twitter(repository: ConnectionRepository) Twitter
+    +twitterConnectView() GenericConnectionStatusView
+  }
+  class java_org_springframework_boot_autoconfigure_social_TwitterAutoConfigurationTests["TwitterAutoConfigurationTests"] {
+    +expectedSocialBeansCreated()
+    +noTwitterBeanCreatedWhenPropertiesArentSet()
+  }
+  class java_org_springframework_boot_autoconfigure_social_TwitterProperties["TwitterProperties"]
+  java_org_springframework_boot_autoconfigure_social_FacebookAutoConfiguration_FacebookConfigurerAdapter --> java_org_springframework_boot_autoconfigure_social_FacebookProperties : properties
+  java_org_springframework_boot_autoconfigure_social_FacebookAutoConfiguration_FacebookConfigurerAdapter --|> java_org_springframework_boot_autoconfigure_social_SocialAutoConfigurerAdapter
+  java_org_springframework_boot_autoconfigure_social_FacebookAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_social_AbstractSocialAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_social_FacebookProperties --|> java_org_springframework_boot_autoconfigure_social_SocialProperties
+  java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfiguration_LinkedInConfigurerAdapter --> java_org_springframework_boot_autoconfigure_social_LinkedInProperties : properties
+  java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfiguration_LinkedInConfigurerAdapter --|> java_org_springframework_boot_autoconfigure_social_SocialAutoConfigurerAdapter
+  java_org_springframework_boot_autoconfigure_social_LinkedInAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_social_AbstractSocialAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_social_LinkedInProperties --|> java_org_springframework_boot_autoconfigure_social_SocialProperties
+  java_org_springframework_boot_autoconfigure_social_MultiApiAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_social_AbstractSocialAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_social_TwitterAutoConfiguration_TwitterConfigurerAdapter --> java_org_springframework_boot_autoconfigure_social_TwitterProperties : properties
+  java_org_springframework_boot_autoconfigure_social_TwitterAutoConfiguration_TwitterConfigurerAdapter --|> java_org_springframework_boot_autoconfigure_social_SocialAutoConfigurerAdapter
+  java_org_springframework_boot_autoconfigure_social_TwitterAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_social_AbstractSocialAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_social_TwitterProperties --|> java_org_springframework_boot_autoconfigure_social_SocialProperties

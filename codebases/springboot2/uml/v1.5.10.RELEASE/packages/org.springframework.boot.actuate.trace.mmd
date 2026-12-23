@@ -1,0 +1,91 @@
+classDiagram
+  class java_org_springframework_boot_actuate_trace_InMemoryTraceRepository["InMemoryTraceRepository"] {
+    -capacity : int
+    -reverse : boolean
+    -traces : List<Trace>
+    +add(map: Map<String, Object>)
+    +findAll() List<Trace>
+    +setCapacity(capacity: int)
+    +setReverse(reverse: boolean)
+  }
+  class java_org_springframework_boot_actuate_trace_InMemoryTraceRepositoryTests["InMemoryTraceRepositoryTests"] {
+    -repository : InMemoryTraceRepository
+    +capacityLimited()
+    +reverseFalse()
+  }
+  class java_org_springframework_boot_actuate_trace_Trace["Trace"] {
+    -info : Map<String, Object>
+    -timestamp : Date
+    +Trace(timestamp: Date, info: Map<String, Object>)
+    +getInfo() Map<String, Object>
+    +getTimestamp() Date
+  }
+  class java_org_springframework_boot_actuate_trace_TraceProperties["TraceProperties"] {
+    -DEFAULT_INCLUDES : Set<Include>
+    -include : Set<Include>
+    +getInclude() Set<Include>
+    +setInclude(include: Set<Include>)
+  }
+  class java_org_springframework_boot_actuate_trace_TraceProperties_Include["TraceProperties.Include"]
+  class java_org_springframework_boot_actuate_trace_TraceRepository["TraceRepository"] {
+    <<interface>>
+    ~add(traceInfo: Map<String, Object>)
+    ~findAll() List<Trace>
+  }
+  class java_org_springframework_boot_actuate_trace_WebRequestTraceFilter["WebRequestTraceFilter"] {
+    -dumpRequests : boolean
+    -errorAttributes : ErrorAttributes
+    -logger : Log
+    -order : int
+    -properties : TraceProperties
+    -repository : TraceRepository
+    +WebRequestTraceFilter(repository: TraceRepository, properties: TraceProperties)
+    -add(trace: Map<String, Object>, include: Include, name: String, value: Object)
+    -addSessionIdIfNecessary(request: HttpServletRequest, trace: Map<String, Object>)
+    -addTimeTaken(trace: Map<String, Object>, startTime: long)
+    #doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, filterChain: FilterChain)
+    #enhanceTrace(trace: Map<String, Object>, response: HttpServletResponse)
+    -getExcludeHeaders() Set<String>
+    -getHeaderValue(request: HttpServletRequest, name: String) Object
+    +getOrder() int
+    -getParameterMapCopy(request: HttpServletRequest) Map<String, String[]>
+    -getRequestHeaders(request: HttpServletRequest) Map<String, Object>
+    -getResponseHeaders(response: HttpServletResponse) Map<String, String>
+    #getTrace(request: HttpServletRequest) Map<String, Object>
+    -isIncluded(include: Include) boolean
+    -logTrace(request: HttpServletRequest, trace: Map<String, Object>)
+    #postProcessRequestHeaders(headers: Map<String, Object>)
+    +setDumpRequests(dumpRequests: boolean)
+    +setErrorAttributes(errorAttributes: ErrorAttributes)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_actuate_trace_WebRequestTraceFilter_CustomStatusResponseWrapper["WebRequestTraceFilter.CustomStatusResponseWrapper"] {
+    -status : int
+    -CustomStatusResponseWrapper(response: HttpServletResponse, status: int)
+    +getStatus() int
+  }
+  class java_org_springframework_boot_actuate_trace_WebRequestTraceFilterTests["WebRequestTraceFilterTests"] {
+    -filter : WebRequestTraceFilter
+    -properties : TraceProperties
+    -repository : InMemoryTraceRepository
+    +filterAddsAuthorizationHeaderWhenAuthorizationHeaderIncluded()
+    +filterAddsTimeTaken()
+    +filterAddsTraceWithCustomIncludes()
+    +filterAddsTraceWithDefaultIncludes()
+    +filterDoesNotAddAuthorizationHeaderWithoutAuthorizationHeaderInclude()
+    +filterDoesNotAddRequestCookiesWithCookiesExclude()
+    +filterDoesNotAddResponseCookiesWithCookiesExclude()
+    +filterDoesNotAddResponseHeadersWithoutResponseHeadersInclude()
+    +filterHas500ResponseStatusWhenExceptionIsThrown()
+    +filterHasError()
+    +filterHasResponseStatus()
+    +postProcessRequestHeaders()
+  }
+  java_org_springframework_boot_actuate_trace_InMemoryTraceRepository --* java_org_springframework_boot_actuate_trace_Trace : traces
+  java_org_springframework_boot_actuate_trace_InMemoryTraceRepository ..|> java_org_springframework_boot_actuate_trace_TraceRepository
+  java_org_springframework_boot_actuate_trace_InMemoryTraceRepositoryTests --* java_org_springframework_boot_actuate_trace_InMemoryTraceRepository : repository
+  java_org_springframework_boot_actuate_trace_WebRequestTraceFilter --> java_org_springframework_boot_actuate_trace_TraceProperties : properties
+  java_org_springframework_boot_actuate_trace_WebRequestTraceFilter --> java_org_springframework_boot_actuate_trace_TraceRepository : repository
+  java_org_springframework_boot_actuate_trace_WebRequestTraceFilterTests --* java_org_springframework_boot_actuate_trace_InMemoryTraceRepository : repository
+  java_org_springframework_boot_actuate_trace_WebRequestTraceFilterTests --* java_org_springframework_boot_actuate_trace_TraceProperties : properties
+  java_org_springframework_boot_actuate_trace_WebRequestTraceFilterTests --* java_org_springframework_boot_actuate_trace_WebRequestTraceFilter : filter

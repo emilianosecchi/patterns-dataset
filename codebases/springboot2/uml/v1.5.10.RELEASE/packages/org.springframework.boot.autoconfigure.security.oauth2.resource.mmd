@@ -1,0 +1,385 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_AuthoritiesExtractor["AuthoritiesExtractor"] {
+    <<interface>>
+    ~extractAuthorities(map: Map<String, Object>) List<GrantedAuthority>
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_DefaultUserInfoRestTemplateFactory["DefaultUserInfoRestTemplateFactory"] {
+    -DEFAULT_RESOURCE_DETAILS : AuthorizationCodeResourceDetails
+    -customizers : List<UserInfoRestTemplateCustomizer>
+    -details : OAuth2ProtectedResourceDetails
+    -oauth2ClientContext : OAuth2ClientContext
+    -oauth2RestTemplate : OAuth2RestTemplate
+    +DefaultUserInfoRestTemplateFactory(customizers: ObjectProvider<List<UserInfoRestTemplateCustomizer>>, details: ObjectProvider<OAuth2ProtectedResourceDetails>, oauth2ClientContext: ObjectProvider<OAuth2ClientContext>)
+    -createOAuth2RestTemplate(details: OAuth2ProtectedResourceDetails) OAuth2RestTemplate
+    +getUserInfoRestTemplate() OAuth2RestTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedAuthoritiesExtractor["FixedAuthoritiesExtractor"] {
+    -AUTHORITIES : String
+    -AUTHORITY_KEYS : String[]
+    -asAuthorities(object: Object) String
+    -asAuthority(map: Map<?, ?>) Object
+    +extractAuthorities(map: Map<String, Object>) List<GrantedAuthority>
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedAuthoritiesExtractorTests["FixedAuthoritiesExtractorTests"] {
+    -extractor : FixedAuthoritiesExtractor
+    -map : Map<String, Object>
+    +authorities()
+    +authoritiesArray()
+    +authoritiesAsListOfMaps()
+    +authoritiesAsListOfMapsWithMultipleNonStandardKeys()
+    +authoritiesAsListOfMapsWithNonStandardKey()
+    +authoritiesAsListOfMapsWithStandardKey()
+    +authoritiesCommaSeparated()
+    +authoritiesList()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedPrincipalExtractor["FixedPrincipalExtractor"] {
+    -PRINCIPAL_KEYS : String[]
+    +extractPrincipal(map: Map<String, Object>) Object
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_JwtAccessTokenConverterConfigurer["JwtAccessTokenConverterConfigurer"] {
+    <<interface>>
+    ~configure(converter: JwtAccessTokenConverter)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_JwtAccessTokenConverterRestTemplateCustomizer["JwtAccessTokenConverterRestTemplateCustomizer"] {
+    <<interface>>
+    ~customize(template: RestTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_MultipleResourceServerConfigurationTests["MultipleResourceServerConfigurationTests"] {
+    -context : AnnotationConfigWebApplicationContext
+    +close()
+    +orderIsUnchangedWhenThereAreMultipleResourceServerConfigurations()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_MultipleResourceServerConfigurationTests_DoubleResourceConfiguration["MultipleResourceServerConfigurationTests.DoubleResourceConfiguration"] {
+    #adminResources() ResourceServerConfiguration
+    #otherResources() ResourceServerConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration["OAuth2ResourceServerConfiguration"] {
+    -resource : ResourceServerProperties
+    +OAuth2ResourceServerConfiguration(resource: ResourceServerProperties)
+    +resourceServer() ResourceServerConfigurer
+    +resourceServerFilterChainOrderProcessor(properties: ResourceServerProperties) ResourceServerFilterChainOrderProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_AuthorizationServerEndpointsConfigurationBeanCondition["OAuth2ResourceServerConfiguration.AuthorizationServerEndpointsConfigurationBeanCondition"] {
+    +matches(context: ConditionContext) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_ResourceSecurityConfigurer["OAuth2ResourceServerConfiguration.ResourceSecurityConfigurer"] {
+    -resource : ResourceServerProperties
+    +ResourceSecurityConfigurer(resource: ResourceServerProperties)
+    +configure(http: HttpSecurity)
+    +configure(resources: ResourceServerSecurityConfigurer)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_ResourceServerCondition["OAuth2ResourceServerConfiguration.ResourceServerCondition"] {
+    -AUTHORIZATION_ANNOTATION : String
+    +getConfigurationPhase() ConfigurationPhase
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -hasOAuthClientId(environment: Environment) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_ResourceServerFilterChainOrderProcessor["OAuth2ResourceServerConfiguration.ResourceServerFilterChainOrderProcessor"] {
+    -context : ApplicationContext
+    -properties : ResourceServerProperties
+    -ResourceServerFilterChainOrderProcessor(properties: ResourceServerProperties)
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    +setApplicationContext(context: ApplicationContext)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_PrincipalExtractor["PrincipalExtractor"] {
+    <<interface>>
+    ~extractPrincipal(map: Map<String, Object>) Object
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties["ResourceServerProperties"] {
+    -beanFactory : ListableBeanFactory
+    -clientId : String
+    -clientSecret : String
+    -filterOrder : int
+    -id : String
+    -jwk : Jwk
+    -jwt : Jwt
+    -preferTokenInfo : boolean
+    -serviceId : String
+    -tokenInfoUri : String
+    -tokenType : String
+    -userInfoUri : String
+    +ResourceServerProperties()
+    +ResourceServerProperties(clientId: String, clientSecret: String)
+    -countBeans(type: Class<?>) int
+    +getClientId() String
+    +getClientSecret() String
+    +getFilterOrder() int
+    +getId() String
+    +getJwk() Jwk
+    +getJwt() Jwt
+    +getResourceId() String
+    +getServiceId() String
+    +getTokenInfoUri() String
+    +getTokenType() String
+    +getUserInfoUri() String
+    +isPreferTokenInfo() boolean
+    +setBeanFactory(beanFactory: BeanFactory)
+    +setFilterOrder(filterOrder: int)
+    +setId(id: String)
+    +setJwk(jwk: Jwk)
+    +setJwt(jwt: Jwt)
+    +setPreferTokenInfo(preferTokenInfo: boolean)
+    +setServiceId(serviceId: String)
+    +setTokenInfoUri(tokenInfoUri: String)
+    +setTokenType(tokenType: String)
+    +setUserInfoUri(userInfoUri: String)
+    +supports(clazz: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+    -validate(target: ResourceServerProperties, errors: Errors)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties_Jwk["ResourceServerProperties.Jwk"] {
+    -keySetUri : String
+    +getKeySetUri() String
+    +setKeySetUri(keySetUri: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties_Jwt["ResourceServerProperties.Jwt"] {
+    -keyUri : String
+    -keyValue : String
+    +getKeyUri() String
+    +getKeyValue() String
+    +setKeyUri(keyUri: String)
+    +setKeyValue(keyValue: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerPropertiesTests["ResourceServerPropertiesTests"] {
+    -errors : Errors
+    -properties : ResourceServerProperties
+    +json()
+    -setListableBeanFactory()
+    +validateWhenBothJwtAndJwkKeyUrisPresentShouldFail()
+    +validateWhenBothJwtKeyValueAndJwkKeyUriPresentShouldFail()
+    +validateWhenClientIdNullShouldNotFail()
+    +validateWhenJwkKeySetUriProvidedShouldSucceed()
+    +validateWhenKeyConfigAbsentAndInfoUrisNotConfiguredShouldFail()
+    +validateWhenKeyValuePresentShouldSucceed()
+    +validateWhenKeysUriOrValuePresentAndUserInfoAbsentShouldNotFail()
+    +validateWhenTokenUriAbsentAndClientSecretAbsentShouldNotFail()
+    +validateWhenTokenUriConfiguredShouldNotFail()
+    +validateWhenTokenUriNotPreferredAndClientSecretAbsentShouldNotFail()
+    +validateWhenTokenUriPreferredAndClientSecretAbsentShouldFail()
+    +validateWhenUserInfoUriConfiguredShouldNotFail()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration["ResourceServerTokenServicesConfiguration"] {
+    +userInfoRestTemplateFactory(customizers: ObjectProvider<List<UserInfoRestTemplateCustomizer>>, details: ObjectProvider<OAuth2ProtectedResourceDetails>, oauth2ClientContext: ObjectProvider<OAuth2ClientContext>) UserInfoRestTemplateFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_AcceptJsonRequestEnhancer["ResourceServerTokenServicesConfiguration.AcceptJsonRequestEnhancer"] {
+    +enhance(request: AccessTokenRequest, resource: OAuth2ProtectedResourceDetails, form: MultiValueMap<String, String>, headers: HttpHeaders)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_AcceptJsonRequestInterceptor["ResourceServerTokenServicesConfiguration.AcceptJsonRequestInterceptor"] {
+    +intercept(request: HttpRequest, body: byte[], execution: ClientHttpRequestExecution) ClientHttpResponse
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwkCondition["ResourceServerTokenServicesConfiguration.JwkCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwkTokenStoreConfiguration["ResourceServerTokenServicesConfiguration.JwkTokenStoreConfiguration"] {
+    -resource : ResourceServerProperties
+    +JwkTokenStoreConfiguration(resource: ResourceServerProperties)
+    +jwkTokenServices(jwkTokenStore: TokenStore) DefaultTokenServices
+    +jwkTokenStore() TokenStore
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwtTokenCondition["ResourceServerTokenServicesConfiguration.JwtTokenCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwtTokenServicesConfiguration["ResourceServerTokenServicesConfiguration.JwtTokenServicesConfiguration"] {
+    -configurers : List<JwtAccessTokenConverterConfigurer>
+    -customizers : List<JwtAccessTokenConverterRestTemplateCustomizer>
+    -resource : ResourceServerProperties
+    +JwtTokenServicesConfiguration(resource: ResourceServerProperties, configurers: ObjectProvider<List<JwtAccessTokenConverterConfigurer>>, customizers: ObjectProvider<List<JwtAccessTokenConverterRestTemplateCustomizer>>)
+    -getKeyFromServer() String
+    +jwtTokenEnhancer() JwtAccessTokenConverter
+    +jwtTokenServices(jwtTokenStore: TokenStore) DefaultTokenServices
+    +jwtTokenStore() TokenStore
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_NotTokenInfoCondition["ResourceServerTokenServicesConfiguration.NotTokenInfoCondition"] {
+    -tokenInfoCondition : TokenInfoCondition
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenCondition["ResourceServerTokenServicesConfiguration.RemoteTokenCondition"] {
+    ~RemoteTokenCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenCondition_HasJwkConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenCondition.HasJwkConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenCondition_HasJwtConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenCondition.HasJwtConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenServicesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_SocialTokenServicesConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenServicesConfiguration.SocialTokenServicesConfiguration"] {
+    -authoritiesExtractor : AuthoritiesExtractor
+    -connectionFactory : OAuth2ConnectionFactory<?>
+    -principalExtractor : PrincipalExtractor
+    -restTemplate : OAuth2RestOperations
+    -sso : ResourceServerProperties
+    +SocialTokenServicesConfiguration(sso: ResourceServerProperties, connectionFactory: ObjectProvider<OAuth2ConnectionFactory<?>>, restTemplateFactory: UserInfoRestTemplateFactory, authoritiesExtractor: ObjectProvider<AuthoritiesExtractor>, principalExtractor: ObjectProvider<PrincipalExtractor>)
+    +socialTokenServices() SpringSocialTokenServices
+    +userInfoTokenServices() UserInfoTokenServices
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_TokenInfoServicesConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenServicesConfiguration.TokenInfoServicesConfiguration"] {
+    -resource : ResourceServerProperties
+    #TokenInfoServicesConfiguration(resource: ResourceServerProperties)
+    +remoteTokenServices() RemoteTokenServices
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_UserInfoTokenServicesConfiguration["ResourceServerTokenServicesConfiguration.RemoteTokenServicesConfiguration.UserInfoTokenServicesConfiguration"] {
+    -authoritiesExtractor : AuthoritiesExtractor
+    -principalExtractor : PrincipalExtractor
+    -restTemplate : OAuth2RestOperations
+    -sso : ResourceServerProperties
+    +UserInfoTokenServicesConfiguration(sso: ResourceServerProperties, restTemplateFactory: UserInfoRestTemplateFactory, authoritiesExtractor: ObjectProvider<AuthoritiesExtractor>, principalExtractor: ObjectProvider<PrincipalExtractor>)
+    +userInfoTokenServices() UserInfoTokenServices
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_TokenInfoCondition["ResourceServerTokenServicesConfiguration.TokenInfoCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests["ResourceServerTokenServicesConfigurationTests"] {
+    -PUBLIC_KEY : String
+    -context : ConfigurableApplicationContext
+    -environment : ConfigurableEnvironment
+    +thrown : ExpectedException
+    +asymmetricJwt()
+    +close()
+    +customUserInfoRestTemplateFactory()
+    +jwkConfiguration()
+    +jwkTokenStoreShouldBeConditionalOnMissingBean()
+    +jwtAccessTokenConverterIsConfiguredWhenKeyUriIsProvided()
+    +jwtTokenStoreShouldBeConditionalOnMissingBean()
+    +preferUserInfo()
+    +springSocialUserInfo()
+    +switchToJwt()
+    +switchToUserInfo()
+    +useRemoteTokenServices()
+    +userInfoWithAuthorities()
+    +userInfoWithClient()
+    +userInfoWithCustomizer()
+    +userInfoWithPrincipal()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_AuthoritiesConfiguration["ResourceServerTokenServicesConfigurationTests.AuthoritiesConfiguration"] {
+    ~authoritiesExtractor() AuthoritiesExtractor
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_CustomUserInfoRestTemplateFactory["ResourceServerTokenServicesConfigurationTests.CustomUserInfoRestTemplateFactory"] {
+    -restTemplate : OAuth2RestTemplate
+    +getUserInfoRestTemplate() OAuth2RestTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_Customizer["ResourceServerTokenServicesConfigurationTests.Customizer"] {
+    +customize(template: OAuth2RestTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_JwkTokenStoreConfiguration["ResourceServerTokenServicesConfigurationTests.JwkTokenStoreConfiguration"] {
+    +tokenStore() TokenStore
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_JwtAccessTokenConverterRestTemplateCustomizerConfiguration["ResourceServerTokenServicesConfigurationTests.JwtAccessTokenConverterRestTemplateCustomizerConfiguration"] {
+    +restTemplateCustomizer() JwtAccessTokenConverterRestTemplateCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_JwtTokenStoreConfiguration["ResourceServerTokenServicesConfigurationTests.JwtTokenStoreConfiguration"] {
+    +tokenStore(jwtTokenEnhancer: JwtAccessTokenConverter) TokenStore
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_MockRestCallCustomizer["ResourceServerTokenServicesConfigurationTests.MockRestCallCustomizer"] {
+    +customize(template: RestTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_PrincipalConfiguration["ResourceServerTokenServicesConfigurationTests.PrincipalConfiguration"] {
+    ~principalExtractor() PrincipalExtractor
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceConfiguration["ResourceServerTokenServicesConfigurationTests.ResourceConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceNoClientConfiguration["ResourceServerTokenServicesConfigurationTests.ResourceNoClientConfiguration"] {
+    +embeddedServletContainerFactory() MockEmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceServerPropertiesConfiguration["ResourceServerTokenServicesConfigurationTests.ResourceServerPropertiesConfiguration"] {
+    -credentials : OAuth2ClientProperties
+    +ResourceServerPropertiesConfiguration(credentials: OAuth2ClientProperties)
+    +resourceServerProperties() ResourceServerProperties
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_SocialResourceConfiguration["ResourceServerTokenServicesConfigurationTests.SocialResourceConfiguration"] {
+    +embeddedServletContainerFactory() EmbeddedServletContainerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_SpringSocialTokenServices["SpringSocialTokenServices"] {
+    -clientId : String
+    -connectionFactory : OAuth2ConnectionFactory<?>
+    +SpringSocialTokenServices(connectionFactory: OAuth2ConnectionFactory<?>, clientId: String)
+    -extractAuthentication(user: UserProfile) OAuth2Authentication
+    +loadAuthentication(accessToken: String) OAuth2Authentication
+    +readAccessToken(accessToken: String) OAuth2AccessToken
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateCustomizer["UserInfoRestTemplateCustomizer"] {
+    <<interface>>
+    ~customize(template: OAuth2RestTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateFactory["UserInfoRestTemplateFactory"] {
+    <<interface>>
+    ~getUserInfoRestTemplate() OAuth2RestTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServices["UserInfoTokenServices"] {
+    -authoritiesExtractor : AuthoritiesExtractor
+    -clientId : String
+    #logger : Log
+    -principalExtractor : PrincipalExtractor
+    -restTemplate : OAuth2RestOperations
+    -tokenType : String
+    -userInfoEndpointUrl : String
+    +UserInfoTokenServices(userInfoEndpointUrl: String, clientId: String)
+    -extractAuthentication(map: Map<String, Object>) OAuth2Authentication
+    -getMap(path: String, accessToken: String) Map<String, Object>
+    #getPrincipal(map: Map<String, Object>) Object
+    +loadAuthentication(accessToken: String) OAuth2Authentication
+    +readAccessToken(accessToken: String) OAuth2AccessToken
+    +setAuthoritiesExtractor(authoritiesExtractor: AuthoritiesExtractor)
+    +setPrincipalExtractor(principalExtractor: PrincipalExtractor)
+    +setRestTemplate(restTemplate: OAuth2RestOperations)
+    +setTokenType(tokenType: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesRefreshTokenTests["UserInfoTokenServicesRefreshTokenTests"] {
+    +expected : ExpectedException
+    -port : int
+    -services : UserInfoTokenServices
+    +init()
+    +sunnyDay()
+    +withRestTemplate()
+    +withRestTemplateChangesState()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesRefreshTokenTests_Application["UserInfoTokenServicesRefreshTokenTests.Application"] {
+    +expired()
+    +user(authorization: String) User
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesRefreshTokenTests_User["UserInfoTokenServicesRefreshTokenTests.User"] {
+    -userid : String
+    +getUserid() String
+    +setUserid(userid: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesTests["UserInfoTokenServicesTests"] {
+    +expected : ExpectedException
+    -map : Map<String, Object>
+    -resource : BaseOAuth2ProtectedResourceDetails
+    -services : UserInfoTokenServices
+    -template : OAuth2RestOperations
+    +badToken()
+    +init()
+    +sunnyDay()
+    +userId()
+  }
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_DefaultUserInfoRestTemplateFactory --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_DefaultUserInfoRestTemplateFactory ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateFactory
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedAuthoritiesExtractor ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_AuthoritiesExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedAuthoritiesExtractorTests --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedAuthoritiesExtractor : extractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_FixedPrincipalExtractor ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_PrincipalExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : resource
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_ResourceSecurityConfigurer --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : resource
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_OAuth2ResourceServerConfiguration_ResourceServerFilterChainOrderProcessor --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : properties
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties_Jwk : jwk
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties_Jwt : jwt
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerPropertiesTests --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : properties
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwkTokenStoreConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : resource
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwtTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_JwtAccessTokenConverterConfigurer : configurers
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwtTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_JwtAccessTokenConverterRestTemplateCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_JwtTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : resource
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_NotTokenInfoCondition --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_TokenInfoCondition : tokenInfoCondition
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_SocialTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_AuthoritiesExtractor : authoritiesExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_SocialTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_PrincipalExtractor : principalExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_SocialTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : sso
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_TokenInfoServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : resource
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_UserInfoTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_AuthoritiesExtractor : authoritiesExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_UserInfoTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_PrincipalExtractor : principalExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfiguration_RemoteTokenServicesConfiguration_UserInfoTokenServicesConfiguration --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerProperties : sso
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_AuthoritiesConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_CustomUserInfoRestTemplateFactory ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateFactory
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_Customizer ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoRestTemplateCustomizer
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_MockRestCallCustomizer ..|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_JwtAccessTokenConverterRestTemplateCustomizer
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_PrincipalConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceNoClientConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_SocialResourceConfiguration --|> java_org_springframework_boot_autoconfigure_security_oauth2_resource_ResourceServerTokenServicesConfigurationTests_ResourceConfiguration
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServices --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_AuthoritiesExtractor : authoritiesExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServices --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_PrincipalExtractor : principalExtractor
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesRefreshTokenTests --> java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServices : services
+  java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServicesTests --* java_org_springframework_boot_autoconfigure_security_oauth2_resource_UserInfoTokenServices : services

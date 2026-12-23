@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_json_JsonExcludeFilter["JsonExcludeFilter"] {
+    -DEFAULT_INCLUDES : Set<Class<?>>
+    -annotation : JsonTest
+    ~JsonExcludeFilter(testClass: Class<?>)
+    #getComponentIncludes() Set<Class<?>>
+    #getDefaultIncludes() Set<Class<?>>
+    #getFilters(type: FilterType) Filter[]
+    #hasAnnotation() boolean
+    #isUseDefaultFilters() boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestIntegrationTests["JsonTestIntegrationTests"] {
+    -basicJson : BasicJsonTester
+    -gsonJson : GsonTester<ExampleBasicObject>
+    -jacksonBasicJson : JacksonTester<ExampleBasicObject>
+    -jacksonCustomJson : JacksonTester<ExampleCustomObject>
+    -jacksonWithViewJson : JacksonTester<ExampleJsonObjectWithView>
+    +basicJson()
+    +customView()
+    +gson()
+    +jacksonBasic()
+    +jacksonCustom()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestWithAutoConfigureJsonTestersTests["JsonTestWithAutoConfigureJsonTestersTests"] {
+    -basicJson : BasicJsonTester
+    -gsonTester : GsonTester<ExampleBasicObject>
+    -jacksonTester : JacksonTester<ExampleBasicObject>
+    +basicJson()
+    +gson()
+    +jackson()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration["JsonTestersAutoConfiguration"] {
+    +basicJsonTesterFactoryBean() FactoryBean<BasicJsonTester>
+    +jsonMarshalTestersBeanPostProcessor() JsonMarshalTestersBeanPostProcessor
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_GsonJsonTestersConfiguration["JsonTestersAutoConfiguration.GsonJsonTestersConfiguration"] {
+    +gsonTesterFactoryBean(gson: Gson) FactoryBean<GsonTester<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JacksonJsonTestersConfiguration["JsonTestersAutoConfiguration.JacksonJsonTestersConfiguration"] {
+    +jacksonTesterFactoryBean(mapper: ObjectMapper) FactoryBean<JacksonTester<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonMarshalTestersBeanPostProcessor["JsonTestersAutoConfiguration.JsonMarshalTestersBeanPostProcessor"] {
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    -processField(bean: Object, field: Field)
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonTesterFactoryBean["JsonTestersAutoConfiguration.JsonTesterFactoryBean"] {
+    -marshaller : M
+    -objectType : Class<?>
+    ~JsonTesterFactoryBean(objectType: Class<?>, marshaller: M)
+    +getObject() T
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_SpringBootTestWithAutoConfigureJsonTestersTests["SpringBootTestWithAutoConfigureJsonTestersTests"] {
+    -basicJson : BasicJsonTester
+    -gsonTester : GsonTester<ExampleBasicObject>
+    -jacksonTester : JacksonTester<ExampleBasicObject>
+    +contextLoads()
+  }

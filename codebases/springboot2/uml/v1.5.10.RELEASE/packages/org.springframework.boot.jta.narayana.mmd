@@ -1,0 +1,219 @@
+classDiagram
+  class java_org_springframework_boot_jta_narayana_DataSourceXAResourceRecoveryHelper["DataSourceXAResourceRecoveryHelper"] {
+    -NO_XA_RESOURCES : XAResource[]
+    -delegate : XAResource
+    -logger : Log
+    -password : String
+    -user : String
+    -xaConnection : XAConnection
+    -xaDataSource : XADataSource
+    +DataSourceXAResourceRecoveryHelper(xaDataSource: XADataSource)
+    +DataSourceXAResourceRecoveryHelper(xaDataSource: XADataSource, user: String, password: String)
+    +commit(xid: Xid, onePhase: boolean)
+    -connect() boolean
+    -disconnect()
+    +end(xid: Xid, flags: int)
+    +forget(xid: Xid)
+    -getDelegate(required: boolean) XAResource
+    +getTransactionTimeout() int
+    +getXAResources() XAResource[]
+    -getXaConnection() XAConnection
+    +initialise(properties: String) boolean
+    +isSameRM(xaResource: XAResource) boolean
+    +prepare(xid: Xid) int
+    +recover(flag: int) Xid[]
+    +rollback(xid: Xid)
+    +setTransactionTimeout(seconds: int) boolean
+    +start(xid: Xid, flags: int)
+  }
+  class java_org_springframework_boot_jta_narayana_DataSourceXAResourceRecoveryHelperTests["DataSourceXAResourceRecoveryHelperTests"] {
+    -recoveryHelper : DataSourceXAResourceRecoveryHelper
+    -xaConnection : XAConnection
+    -xaDataSource : XADataSource
+    -xaResource : XAResource
+    +before()
+    +shouldCreateConnectionAndGetXAResource()
+    +shouldCreateConnectionWithCredentialsAndGetXAResource()
+    +shouldDelegateCommitCall()
+    +shouldDelegateEndCall()
+    +shouldDelegateForgetCall()
+    +shouldDelegateGetTransactionTimeoutCall()
+    +shouldDelegateIsSameRMCall()
+    +shouldDelegatePrepareCall()
+    +shouldDelegateRecoverCall()
+    +shouldDelegateRecoverCallAndCloseConnection()
+    +shouldDelegateRollbackCall()
+    +shouldDelegateSetTransactionTimeoutCall()
+    +shouldDelegateStartCall()
+    +shouldFailToCreateConnectionAndNotGetXAResource()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaBeanFactoryPostProcessor["NarayanaBeanFactoryPostProcessor"] {
+    -NO_BEANS : String[]
+    -ORDER : int
+    -addBeanDependencies(beanFactory: ConfigurableListableBeanFactory, beanName: String, dependencyType: String)
+    -addBeanDependencies(beanFactory: ConfigurableListableBeanFactory, beanNames: String[], dependencyType: String)
+    -getBeanNamesForType(beanFactory: ConfigurableListableBeanFactory, type: String) String[]
+    +getOrder() int
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaBeanFactoryPostProcessorTests["NarayanaBeanFactoryPostProcessorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +setsDependsOn()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaBeanFactoryPostProcessorTests_Config["NarayanaBeanFactoryPostProcessorTests.Config"] {
+    +connectionFactory() ConnectionFactory
+    +dataSource() DataSource
+    +narayanaPostProcessor() NarayanaBeanFactoryPostProcessor
+    +narayanaRecoveryManagerBean() NarayanaRecoveryManagerBean
+    +narayanaTransactionManager() TransactionManager
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaConfigurationBean["NarayanaConfigurationBean"] {
+    -JBOSSTS_PROPERTIES_FILE_NAME : String
+    -properties : NarayanaProperties
+    +NarayanaConfigurationBean(narayanaProperties: NarayanaProperties)
+    +afterPropertiesSet()
+    -getPopulator(beanClass: Class<T>) T
+    -getPopulator(beanClass: Class<T>, name: String) T
+    -isPropertiesFileAvailable() boolean
+    -setCommitOnePhase(isCommitOnePhase: boolean)
+    -setDefaultTimeout(defaultTimeout: int)
+    -setExpiryScanners(expiryScanners: List<String>)
+    -setNodeIdentifier(nodeIdentifier: String)
+    -setObjectStoreDir(objectStoreDir: String)
+    -setPeriodicRecoveryPeriod(periodicRecoveryPeriod: int)
+    -setRecoveryBackoffPeriod(recoveryBackoffPeriod: int)
+    -setRecoveryModules(recoveryModules: List<String>)
+    -setXaResourceOrphanFilters(xaResourceOrphanFilters: List<String>)
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaConfigurationBeanTests["NarayanaConfigurationBeanTests"] {
+    +cleanup()
+    +shouldSetDefaultProperties()
+    +shouldSetModifiedProperties()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaDataSourceBean["NarayanaDataSourceBean"] {
+    -xaDataSource : XADataSource
+    +NarayanaDataSourceBean(xaDataSource: XADataSource)
+    +getConnection() Connection
+    +getConnection(username: String, password: String) Connection
+    +getLogWriter() PrintWriter
+    +getLoginTimeout() int
+    +getParentLogger() Logger
+    +isWrapperFor(iface: Class<?>) boolean
+    +setLogWriter(out: PrintWriter)
+    +setLoginTimeout(seconds: int)
+    +unwrap(iface: Class<T>) T
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaDataSourceBeanTests["NarayanaDataSourceBeanTests"] {
+    -dataSource : XADataSource
+    -dataSourceBean : NarayanaDataSourceBean
+    +before()
+    +shouldBeAWrapper()
+    +shouldGetConnectionAndCommit()
+    +shouldGetConnectionAndCommitWithCredentials()
+    +shouldNotBeAWrapper()
+    +shouldUnwrapDataSource()
+    +shouldUnwrapXaDataSource()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaProperties["NarayanaProperties"] {
+    +PROPERTIES_PREFIX : String
+    -defaultTimeout : int
+    -expiryScanners : List<String>
+    -logDir : String
+    -onePhaseCommit : boolean
+    -periodicRecoveryPeriod : int
+    -recoveryBackoffPeriod : int
+    -recoveryDbPass : String
+    -recoveryDbUser : String
+    -recoveryJmsPass : String
+    -recoveryJmsUser : String
+    -recoveryModules : List<String>
+    -transactionManagerId : String
+    -xaResourceOrphanFilters : List<String>
+    +getDefaultTimeout() int
+    +getExpiryScanners() List<String>
+    +getLogDir() String
+    +getPeriodicRecoveryPeriod() int
+    +getRecoveryBackoffPeriod() int
+    +getRecoveryDbPass() String
+    +getRecoveryDbUser() String
+    +getRecoveryJmsPass() String
+    +getRecoveryJmsUser() String
+    +getRecoveryModules() List<String>
+    +getTransactionManagerId() String
+    +getXaResourceOrphanFilters() List<String>
+    +isOnePhaseCommit() boolean
+    +setDefaultTimeout(defaultTimeout: int)
+    +setExpiryScanners(expiryScanners: List<String>)
+    +setLogDir(logDir: String)
+    +setOnePhaseCommit(onePhaseCommit: boolean)
+    +setPeriodicRecoveryPeriod(periodicRecoveryPeriod: int)
+    +setRecoveryBackoffPeriod(recoveryBackoffPeriod: int)
+    +setRecoveryDbPass(recoveryDbPass: String)
+    +setRecoveryDbUser(recoveryDbUser: String)
+    +setRecoveryJmsPass(recoveryJmsPass: String)
+    +setRecoveryJmsUser(recoveryJmsUser: String)
+    +setRecoveryModules(recoveryModules: List<String>)
+    +setTransactionManagerId(transactionManagerId: String)
+    +setXaResourceOrphanFilters(xaResourceOrphanFilters: List<String>)
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean["NarayanaRecoveryManagerBean"] {
+    -recoveryManagerService : RecoveryManagerService
+    +NarayanaRecoveryManagerBean(recoveryManagerService: RecoveryManagerService)
+    +afterPropertiesSet()
+    +destroy()
+    -getXARecoveryModule() XARecoveryModule
+    ~registerXAResourceRecoveryHelper(xaResourceRecoveryHelper: XAResourceRecoveryHelper)
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBeanTests["NarayanaRecoveryManagerBeanTests"] {
+    -recoveryManager : NarayanaRecoveryManagerBean
+    -service : RecoveryManagerService
+    +before()
+    +shouldCreateAndStartRecoveryManagerService()
+    +shouldStopAndDestroyRecoveryManagerService()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapper["NarayanaXAConnectionFactoryWrapper"] {
+    -properties : NarayanaProperties
+    -recoveryManager : NarayanaRecoveryManagerBean
+    -transactionManager : TransactionManager
+    +NarayanaXAConnectionFactoryWrapper(transactionManager: TransactionManager, recoveryManager: NarayanaRecoveryManagerBean, properties: NarayanaProperties)
+    -getRecoveryHelper(xaConnectionFactory: XAConnectionFactory) XAResourceRecoveryHelper
+    +wrapConnectionFactory(xaConnectionFactory: XAConnectionFactory) ConnectionFactory
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapperTests["NarayanaXAConnectionFactoryWrapperTests"] {
+    -connectionFactory : XAConnectionFactory
+    -properties : NarayanaProperties
+    -recoveryManager : NarayanaRecoveryManagerBean
+    -transactionManager : TransactionManager
+    -wrapper : NarayanaXAConnectionFactoryWrapper
+    +wrap()
+    +wrapWithCredentials()
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapper["NarayanaXADataSourceWrapper"] {
+    -properties : NarayanaProperties
+    -recoveryManager : NarayanaRecoveryManagerBean
+    +NarayanaXADataSourceWrapper(recoveryManager: NarayanaRecoveryManagerBean, properties: NarayanaProperties)
+    -getRecoveryHelper(dataSource: XADataSource) XAResourceRecoveryHelper
+    +wrapDataSource(dataSource: XADataSource) DataSource
+  }
+  class java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapperTests["NarayanaXADataSourceWrapperTests"] {
+    -dataSource : XADataSource
+    -properties : NarayanaProperties
+    -recoveryManager : NarayanaRecoveryManagerBean
+    -wrapper : NarayanaXADataSourceWrapper
+    +wrap()
+    +wrapWithCredentials()
+  }
+  java_org_springframework_boot_jta_narayana_DataSourceXAResourceRecoveryHelperTests --> java_org_springframework_boot_jta_narayana_DataSourceXAResourceRecoveryHelper : recoveryHelper
+  java_org_springframework_boot_jta_narayana_NarayanaConfigurationBean --> java_org_springframework_boot_jta_narayana_NarayanaProperties : properties
+  java_org_springframework_boot_jta_narayana_NarayanaDataSourceBeanTests --> java_org_springframework_boot_jta_narayana_NarayanaDataSourceBean : dataSourceBean
+  java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBeanTests --> java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean : recoveryManager
+  java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapper --> java_org_springframework_boot_jta_narayana_NarayanaProperties : properties
+  java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapper --> java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean : recoveryManager
+  java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapperTests --> java_org_springframework_boot_jta_narayana_NarayanaProperties : properties
+  java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapperTests --> java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean : recoveryManager
+  java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapperTests --* java_org_springframework_boot_jta_narayana_NarayanaXAConnectionFactoryWrapper : wrapper
+  java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapper --> java_org_springframework_boot_jta_narayana_NarayanaProperties : properties
+  java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapper --> java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean : recoveryManager
+  java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapperTests --> java_org_springframework_boot_jta_narayana_NarayanaProperties : properties
+  java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapperTests --> java_org_springframework_boot_jta_narayana_NarayanaRecoveryManagerBean : recoveryManager
+  java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapperTests --* java_org_springframework_boot_jta_narayana_NarayanaXADataSourceWrapper : wrapper

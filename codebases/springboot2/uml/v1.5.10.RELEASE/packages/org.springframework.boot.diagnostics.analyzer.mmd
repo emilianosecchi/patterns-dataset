@@ -1,0 +1,211 @@
+classDiagram
+  class java_org_springframework_boot_diagnostics_analyzer_AbstractInjectionFailureAnalyzer["AbstractInjectionFailureAnalyzer"] {
+    <<abstract>>
+    #analyze(rootFailure: Throwable, cause: T) FailureAnalysis
+    #analyze(rootFailure: Throwable, cause: T, description: String) FailureAnalysis
+    -findMostNestedCause(root: Throwable, type: Class<C>) C
+    -getDescription(ex: BeanInstantiationException) String
+    -getDescription(ex: UnsatisfiedDependencyException) String
+    -getDescription(rootFailure: Throwable) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer["BeanCurrentlyInCreationFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: BeanCurrentlyInCreationException) FailureAnalysis
+    -buildMessage(dependencyCycle: DependencyCycle) String
+    -findCycle(rootFailure: Throwable) DependencyCycle
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_BeanInCycle["BeanCurrentlyInCreationFailureAnalyzer.BeanInCycle"] {
+    -description : String
+    -name : String
+    -BeanInCycle(ex: BeanCreationException)
+    -determineDescription(ex: BeanCreationException) String
+    +equals(obj: Object) boolean
+    -findFailedInjectionPoint(ex: BeanCreationException) InjectionPoint
+    -get(ex: BeanCreationException) BeanInCycle
+    +get(ex: Throwable) BeanInCycle
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_DependencyCycle["BeanCurrentlyInCreationFailureAnalyzer.DependencyCycle"] {
+    -beansInCycle : List<BeanInCycle>
+    -cycleStart : int
+    -DependencyCycle(beansInCycle: List<BeanInCycle>, cycleStart: int)
+    +getBeansInCycle() List<BeanInCycle>
+    +getCycleStart() int
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests["BeanCurrentlyInCreationFailureAnalyzerTests"] {
+    -analyzer : FailureAnalyzer
+    -createFailure(configuration: Class<?>) Exception
+    +cycleReferencedViaOtherBeans()
+    +cycleWithAnUnknownStartIsNotAnalyzed()
+    +cycleWithAutowiredFields()
+    +cyclicBeanMethods()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    -readDescriptionLines(analysis: FailureAnalysis) List<String>
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanOne["BeanCurrentlyInCreationFailureAnalyzerTests.BeanOne"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanThree["BeanCurrentlyInCreationFailureAnalyzerTests.BeanThree"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanTwo["BeanCurrentlyInCreationFailureAnalyzerTests.BeanTwo"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration"] {
+    +one(two: BeanTwo) BeanOne
+    +three(beanOne: BeanOne) BeanThree
+    +two(three: BeanThree) BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration_InnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration.InnerConfiguration"] {
+    +refererTwo() RefererTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration_InnerConfiguration_InnerInnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration.InnerConfiguration.InnerInnerConfiguration"] {
+    +refererOne() RefererOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields"] {
+    +one(two: BeanTwo) BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanThreeConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields.BeanThreeConfiguration"] {
+    +three(one: BeanOne) BeanThree
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanTwoConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields.BeanTwoConfiguration"] {
+    -three : BeanThree
+    +two() BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration"] {
+    +three(one: BeanOne) BeanThree
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration_InnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration.InnerConfiguration"] {
+    +two(three: BeanThree) BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration_InnerConfiguration_InnerInnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration.InnerConfiguration.InnerInnerConfiguration"] {
+    +one(two: BeanTwo) BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererOne["BeanCurrentlyInCreationFailureAnalyzerTests.RefererOne"] {
+    ~refererTwo : RefererTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo["BeanCurrentlyInCreationFailureAnalyzerTests.RefererTwo"] {
+    ~beanOne : BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzer["BeanNotOfRequiredTypeFailureAnalyzer"] {
+    -ACTION : String
+    #analyze(rootFailure: Throwable, cause: BeanNotOfRequiredTypeException) FailureAnalysis
+    -getDescription(ex: BeanNotOfRequiredTypeException) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests["BeanNotOfRequiredTypeFailureAnalyzerTests"] {
+    -analyzer : FailureAnalyzer
+    -createFailure(configuration: Class<?>) Exception
+    +jdkProxyCausesInjectionFailure()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_AsyncBean["BeanNotOfRequiredTypeFailureAnalyzerTests.AsyncBean"] {
+    +bar()
+    +foo()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_AsyncBeanUser["BeanNotOfRequiredTypeFailureAnalyzerTests.AsyncBeanUser"] {
+    ~AsyncBeanUser(asyncBean: AsyncBean)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_JdkProxyConfiguration["BeanNotOfRequiredTypeFailureAnalyzerTests.JdkProxyConfiguration"] {
+    +asyncBean() AsyncBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_SomeInterface["BeanNotOfRequiredTypeFailureAnalyzerTests.SomeInterface"] {
+    <<interface>>
+    ~bar()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_UserConfiguration["BeanNotOfRequiredTypeFailureAnalyzerTests.UserConfiguration"] {
+    +user(bean: AsyncBean) AsyncBeanUser
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzer["BindFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: BindException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests["BindFailureAnalyzerTests"] {
+    +bindExceptionWithFieldErrorsDueToValidationFailure()
+    +bindExceptionWithObjectErrorsDueToValidationFailure()
+    +cleanup()
+    -createFailure(configuration: Class<?>) BeanCreationException
+    -failure(property: String, value: String, reason: String) String
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    +setup()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_FieldValidationFailureConfiguration["BindFailureAnalyzerTests.FieldValidationFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_FieldValidationFailureProperties["BindFailureAnalyzerTests.FieldValidationFailureProperties"] {
+    -foo : String
+    -nested : Nested
+    -value : int
+    +getFoo() String
+    +getNested() Nested
+    +getValue() int
+    +setFoo(foo: String)
+    +setNested(nested: Nested)
+    +setValue(value: int)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_FieldValidationFailureProperties_Nested["BindFailureAnalyzerTests.FieldValidationFailureProperties.Nested"] {
+    -bar : String
+    +getBar() String
+    +setBar(bar: String)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_ObjectErrorFailureProperties["BindFailureAnalyzerTests.ObjectErrorFailureProperties"] {
+    +supports(clazz: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_ObjectValidationFailureConfiguration["BindFailureAnalyzerTests.ObjectValidationFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_ConnectorStartFailureAnalyzer["ConnectorStartFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: ConnectorStartFailedException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer["NoUniqueBeanDefinitionFailureAnalyzer"] {
+    -beanFactory : ConfigurableBeanFactory
+    #analyze(rootFailure: Throwable, cause: NoUniqueBeanDefinitionException, description: String) FailureAnalysis
+    -buildMessage(message: StringBuilder, beanName: String)
+    -extractBeanNames(cause: NoUniqueBeanDefinitionException) String[]
+    -getDefinitionDescription(beanName: String, definition: BeanDefinition) String
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests["NoUniqueBeanDefinitionFailureAnalyzerTests"] {
+    -analyzer : NoUniqueBeanDefinitionFailureAnalyzer
+    -analyzeFailure(failure: BeanCreationException) FailureAnalysis
+    -assertFoundBeans(analysis: FailureAnalysis)
+    -createFailure(consumer: Class<?>) BeanCreationException
+    +failureAnalysisForConstructorConsumer()
+    +failureAnalysisForFieldConsumer()
+    +failureAnalysisForMethodConsumer()
+    +failureAnalysisForObjectProviderConstructorConsumer()
+    +failureAnalysisForObjectProviderMethodConsumer()
+    +failureAnalysisForXmlConsumer()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ConstructorConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ConstructorConsumer"] {
+    ~ConstructorConsumer(testBean: TestBean)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_DuplicateBeansProducer["NoUniqueBeanDefinitionFailureAnalyzerTests.DuplicateBeansProducer"] {
+    ~beanOne() TestBean
+    ~beanTwo() TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_FieldConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.FieldConsumer"] {
+    -testBean : TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_MethodConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.MethodConsumer"] {
+    ~consumer(testBean: TestBean) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ObjectProviderConstructorConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ObjectProviderConstructorConsumer"] {
+    ~ObjectProviderConstructorConsumer(objectProvider: ObjectProvider<TestBean>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ObjectProviderMethodConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ObjectProviderMethodConsumer"] {
+    ~consumer(testBeanProvider: ObjectProvider<TestBean>) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ParentProducer["NoUniqueBeanDefinitionFailureAnalyzerTests.ParentProducer"] {
+    ~beanThree() TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_XmlConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.XmlConsumer"]
+  class java_org_springframework_boot_diagnostics_analyzer_PortInUseFailureAnalyzer["PortInUseFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: PortInUseException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_ValidationExceptionFailureAnalyzer["ValidationExceptionFailureAnalyzer"] {
+    -MISSING_IMPLEMENTATION_MESSAGE : String
+    #analyze(rootFailure: Throwable, cause: ValidationException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_ValidationExceptionFailureAnalyzerTests["ValidationExceptionFailureAnalyzerTests"] {
+    +test()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_ValidationExceptionFailureAnalyzerTests_TestConfiguration["ValidationExceptionFailureAnalyzerTests.TestConfiguration"] {
+    ~TestConfiguration(testProperties: TestProperties)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_ValidationExceptionFailureAnalyzerTests_TestProperties["ValidationExceptionFailureAnalyzerTests.TestProperties"]
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_DependencyCycle --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_BeanInCycle : beansInCycle
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanTwoConfiguration --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanThree : three
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererOne --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo : refererTwo
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanOne : beanOne
+  java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer --|> java_org_springframework_boot_diagnostics_analyzer_AbstractInjectionFailureAnalyzer
+  java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests --* java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer : analyzer

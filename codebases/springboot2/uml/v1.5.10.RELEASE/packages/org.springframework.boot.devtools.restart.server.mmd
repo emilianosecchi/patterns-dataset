@@ -1,0 +1,96 @@
+classDiagram
+  class java_org_springframework_boot_devtools_restart_server_DefaultSourceFolderUrlFilter["DefaultSourceFolderUrlFilter"] {
+    -COMMON_ENDINGS : String[]
+    -SKIPPED_PROJECTS : Set<String>
+    -URL_MODULE_PATTERN : Pattern
+    -VERSION_PATTERN : Pattern
+    -getJarName(url: URL) String
+    -isFolderMatch(folder: String, jarName: String) boolean
+    -isMatch(sourceFolder: String, jarName: String) boolean
+    +isMatch(sourceFolder: String, url: URL) boolean
+    -stripCommonEnds(string: String) String
+    -stripTrailingSlash(string: String) String
+  }
+  class java_org_springframework_boot_devtools_restart_server_DefaultSourceFolderUrlFilterTests["DefaultSourceFolderUrlFilterTests"] {
+    -COMMON_POSTFIXES : List<String>
+    -SOURCE_ROOT : String
+    -filter : DefaultSourceFolderUrlFilter
+    -doTest(sourcePostfix: String)
+    -doTest(sourcePostfix: String, moduleRoot: String, expected: boolean)
+    -getUrls(name: String) List<URL>
+    +gradleEclipseSourceFolder()
+    +mavenSourceFolder()
+    +skippedProjects()
+    +unusualSourceFolder()
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServer["HttpRestartServer"] {
+    -logger : Log
+    -server : RestartServer
+    +HttpRestartServer(restartServer: RestartServer)
+    +HttpRestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandler["HttpRestartServerHandler"] {
+    -server : HttpRestartServer
+    +HttpRestartServerHandler(server: HttpRestartServer)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandlerTests["HttpRestartServerHandlerTests"] {
+    +thrown : ExpectedException
+    +handleDelegatesToServer()
+    +serverMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests["HttpRestartServerTests"] {
+    -delegate : RestartServer
+    -filesCaptor : ArgumentCaptor<ClassLoaderFiles>
+    -server : HttpRestartServer
+    +thrown : ExpectedException
+    +restartServerMustNotBeNull()
+    +sendBadData()
+    +sendClassLoaderFiles()
+    +sendNoContent()
+    -serialize(object: Object) byte[]
+    +setup()
+    +sourceFolderUrlFilterMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServer["RestartServer"] {
+    -classLoader : ClassLoader
+    -logger : Log
+    -sourceFolderUrlFilter : SourceFolderUrlFilter
+    +RestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter)
+    +RestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter, classLoader: ClassLoader)
+    -getClassLoaderUrls() Set<URL>
+    -getMatchingUrls(urls: Set<URL>, sourceFolder: String) Set<URL>
+    -isFolderUrl(urlString: String) boolean
+    #restart(urls: Set<URL>, files: ClassLoaderFiles)
+    +updateAndRestart(files: ClassLoaderFiles)
+    -updateFileSystem(url: URL, name: String, classLoaderFile: ClassLoaderFile) boolean
+    -updateTimeStamp(url: URL)
+    -updateTimeStamp(urls: Iterable<URL>)
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServerTests["RestartServerTests"] {
+    +temp : TemporaryFolder
+    +thrown : ExpectedException
+    +sourceFolderUrlFilterMustNotBeNull()
+    +updateAndRestart()
+    +updateReplacesLocalFilesWhenPossible()
+    +updateSetsJarLastModified()
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServerTests_MockRestartServer["RestartServerTests.MockRestartServer"] {
+    -restartFiles : ClassLoaderFiles
+    -restartUrls : Set<URL>
+    ~MockRestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter, classLoader: ClassLoader)
+    #restart(urls: Set<URL>, files: ClassLoaderFiles)
+  }
+  class java_org_springframework_boot_devtools_restart_server_SourceFolderUrlFilter["SourceFolderUrlFilter"] {
+    <<interface>>
+    ~isMatch(sourceFolder: String, url: URL) boolean
+  }
+  java_org_springframework_boot_devtools_restart_server_DefaultSourceFolderUrlFilter ..|> java_org_springframework_boot_devtools_restart_server_SourceFolderUrlFilter
+  java_org_springframework_boot_devtools_restart_server_DefaultSourceFolderUrlFilterTests --* java_org_springframework_boot_devtools_restart_server_DefaultSourceFolderUrlFilter : filter
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServer --> java_org_springframework_boot_devtools_restart_server_RestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandler --> java_org_springframework_boot_devtools_restart_server_HttpRestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests --> java_org_springframework_boot_devtools_restart_server_HttpRestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests --> java_org_springframework_boot_devtools_restart_server_RestartServer : delegate
+  java_org_springframework_boot_devtools_restart_server_RestartServer --> java_org_springframework_boot_devtools_restart_server_SourceFolderUrlFilter : sourceFolderUrlFilter
+  java_org_springframework_boot_devtools_restart_server_RestartServerTests_MockRestartServer --|> java_org_springframework_boot_devtools_restart_server_RestartServer

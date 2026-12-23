@@ -1,0 +1,107 @@
+classDiagram
+  class java_org_springframework_boot_cli_compiler_dependencies_ArtifactCoordinatesResolver["ArtifactCoordinatesResolver"] {
+    <<interface>>
+    ~getArtifactId(module: String) String
+    ~getGroupId(module: String) String
+    ~getVersion(module: String) String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagement["CompositeDependencyManagement"] {
+    -delegates : List<DependencyManagement>
+    -dependencies : List<Dependency>
+    +CompositeDependencyManagement()
+    +find(artifactId: String) Dependency
+    +getDependencies() List<Dependency>
+    +getSpringBootVersion() String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagementTests["CompositeDependencyManagementTests"] {
+    -dependencyManagement1 : DependencyManagement
+    -dependencyManagement2 : DependencyManagement
+    +getDependencies()
+    +knownDependency()
+    +knownSpringBootVersion()
+    +setup()
+    +unknownDependency()
+    +unknownSpringBootVersion()
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_Dependency["Dependency"] {
+    -artifactId : String
+    -exclusions : List<Exclusion>
+    -groupId : String
+    -version : String
+    +Dependency(groupId: String, artifactId: String, version: String)
+    +Dependency(groupId: String, artifactId: String, version: String, exclusions: List<Exclusion>)
+    +equals(obj: Object) boolean
+    +getArtifactId() String
+    +getExclusions() List<Exclusion>
+    +getGroupId() String
+    +getVersion() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_Dependency_Exclusion["Dependency.Exclusion"] {
+    -artifactId : String
+    -groupId : String
+    ~Exclusion(groupId: String, artifactId: String)
+    +equals(obj: Object) boolean
+    +getArtifactId() String
+    +getGroupId() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement["DependencyManagement"] {
+    <<interface>>
+    ~find(artifactId: String) Dependency
+    ~getDependencies() List<Dependency>
+    ~getSpringBootVersion() String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolver["DependencyManagementArtifactCoordinatesResolver"] {
+    -dependencyManagement : DependencyManagement
+    +DependencyManagementArtifactCoordinatesResolver()
+    +DependencyManagementArtifactCoordinatesResolver(dependencyManagement: DependencyManagement)
+    -find(id: String) Dependency
+    +getArtifactId(id: String) String
+    +getGroupId(artifactId: String) String
+    +getVersion(module: String) String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolverTests["DependencyManagementArtifactCoordinatesResolverTests"] {
+    -dependencyManagement : DependencyManagement
+    -resolver : DependencyManagementArtifactCoordinatesResolver
+    +getGroupIdForBootArtifact()
+    +getGroupIdFound()
+    +getGroupIdNotFound()
+    +setup()
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_MavenModelDependencyManagement["MavenModelDependencyManagement"] {
+    -byArtifactId : Map<String, Dependency>
+    -dependencies : List<Dependency>
+    +MavenModelDependencyManagement(model: Model)
+    -extractDependenciesFromModel(model: Model) List<Dependency>
+    +find(artifactId: String) Dependency
+    +getDependencies() List<Dependency>
+    +getSpringBootVersion() String
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_SpringBootDependenciesDependencyManagement["SpringBootDependenciesDependencyManagement"] {
+    +SpringBootDependenciesDependencyManagement()
+    -readModel() Model
+  }
+  class java_org_springframework_boot_cli_compiler_dependencies_SpringBootDependenciesDependencyManagementTests["SpringBootDependenciesDependencyManagementTests"] {
+    -dependencyManagement : DependencyManagement
+    +find()
+    +getDependencies()
+    +springBootVersion()
+  }
+  java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagement --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : delegates
+  java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagement --* java_org_springframework_boot_cli_compiler_dependencies_Dependency : dependencies
+  java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagement ..|> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement
+  java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagementTests --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : dependencyManagement1
+  java_org_springframework_boot_cli_compiler_dependencies_CompositeDependencyManagementTests --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : dependencyManagement2
+  java_org_springframework_boot_cli_compiler_dependencies_Dependency --> java_org_springframework_boot_cli_compiler_dependencies_Dependency_Exclusion : exclusions
+  java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolver --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : dependencyManagement
+  java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolver ..|> java_org_springframework_boot_cli_compiler_dependencies_ArtifactCoordinatesResolver
+  java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolverTests --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : dependencyManagement
+  java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolverTests --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagementArtifactCoordinatesResolver : resolver
+  java_org_springframework_boot_cli_compiler_dependencies_MavenModelDependencyManagement --> java_org_springframework_boot_cli_compiler_dependencies_Dependency : dependencies
+  java_org_springframework_boot_cli_compiler_dependencies_MavenModelDependencyManagement --* java_org_springframework_boot_cli_compiler_dependencies_Dependency : byArtifactId
+  java_org_springframework_boot_cli_compiler_dependencies_MavenModelDependencyManagement ..|> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement
+  java_org_springframework_boot_cli_compiler_dependencies_SpringBootDependenciesDependencyManagement --|> java_org_springframework_boot_cli_compiler_dependencies_MavenModelDependencyManagement
+  java_org_springframework_boot_cli_compiler_dependencies_SpringBootDependenciesDependencyManagementTests --> java_org_springframework_boot_cli_compiler_dependencies_DependencyManagement : dependencyManagement

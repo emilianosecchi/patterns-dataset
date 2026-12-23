@@ -1,0 +1,400 @@
+classDiagram
+  class java_org_springframework_boot_context_properties_ConfigurationBeanFactoryMetaData["ConfigurationBeanFactoryMetaData"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -beans : Map<String, MetaData>
+    +findFactoryAnnotation(beanName: String, type: Class<A>) A
+    -findFactoryMethod(beanName: String) Method
+    +getBeansWithFactoryAnnotation(type: Class<A>) Map<String, Object>
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationBeanFactoryMetaData_MetaData["ConfigurationBeanFactoryMetaData.MetaData"] {
+    -bean : String
+    -method : String
+    ~MetaData(bean: String, method: String)
+    +getBean() String
+    +getMethod() String
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessor["ConfigurationPropertiesBindingPostProcessor"] {
+    +VALIDATOR_BEAN_NAME : String
+    -VALIDATOR_CLASSES : String[]
+    -applicationContext : ApplicationContext
+    -beanFactory : BeanFactory
+    -beans : ConfigurationBeanFactoryMetaData
+    -conversionService : ConversionService
+    -converters : List<Converter<?, ?>>
+    -defaultConversionService : DefaultConversionService
+    -environment : Environment
+    -genericConverters : List<GenericConverter>
+    -localValidator : Validator
+    -logger : Log
+    -order : int
+    -propertySources : PropertySources
+    -validator : Validator
+    +afterPropertiesSet()
+    -deducePropertySources() PropertySources
+    +destroy()
+    -determineValidator(bean: Object) Validator
+    -freeLocalValidator()
+    -getAnnotationDetails(annotation: ConfigurationProperties) String
+    -getDefaultConversionService() ConversionService
+    -getOptionalBean(name: String, type: Class<T>) T
+    +getOrder() int
+    -getSinglePropertySourcesPlaceholderConfigurer() PropertySourcesPlaceholderConfigurer
+    -getValidator() Validator
+    -isJsr303Present() boolean
+    +onApplicationEvent(event: ContextRefreshedEvent)
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -postProcessBeforeInitialization(bean: Object, beanName: String, annotation: ConfigurationProperties)
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setBeanFactory(beanFactory: BeanFactory)
+    +setBeanMetaDataStore(beans: ConfigurationBeanFactoryMetaData)
+    +setConversionService(conversionService: ConversionService)
+    +setConverters(converters: List<Converter<?, ?>>)
+    +setEnvironment(environment: Environment)
+    +setGenericConverters(converters: List<GenericConverter>)
+    +setOrder(order: int)
+    +setPropertySources(propertySources: PropertySources)
+    +setValidator(validator: Validator)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessor_ChainingValidator["ConfigurationPropertiesBindingPostProcessor.ChainingValidator"] {
+    -validators : Validator[]
+    ~ChainingValidator()
+    +supports(clazz: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessor_FlatPropertySources["ConfigurationPropertiesBindingPostProcessor.FlatPropertySources"] {
+    -propertySources : PropertySources
+    ~FlatPropertySources(propertySources: PropertySources)
+    +contains(name: String) boolean
+    -flattenPropertySources(propertySource: PropertySource<?>, result: MutablePropertySources)
+    +get(name: String) PropertySource<?>
+    -getFlattened() MutablePropertySources
+    +iterator() Iterator<PropertySource<?>>
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessor_ValidatedLocalValidatorFactoryBean["ConfigurationPropertiesBindingPostProcessor.ValidatedLocalValidatorFactoryBean"] {
+    -logger : Log
+    ~ValidatedLocalValidatorFactoryBean(applicationContext: ApplicationContext)
+    +supports(type: Class<?>) boolean
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorRegistrar["ConfigurationPropertiesBindingPostProcessorRegistrar"] {
+    +BINDER_BEAN_NAME : String
+    -METADATA_BEAN_NAME : String
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests["ConfigurationPropertiesBindingPostProcessorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +output : InternalOutputCapture
+    +thrown : ExpectedException
+    -assertBindingFailure(errorCount: int)
+    +bindWithoutConfigurationPropertiesAnnotation()
+    +close()
+    +configurationPropertiesWithArrayExpansion()
+    +configurationPropertiesWithCharArray()
+    +configurationPropertiesWithFactoryBean()
+    -doEnumSetTest(property: String)
+    -doEnumTest(property: String)
+    +multiplePropertySourcesPlaceholderConfigurer()
+    +nestedProperties()
+    +notWritablePropertyException()
+    +propertiesWithMap()
+    +relaxedPropertyNamesMixed()
+    +relaxedPropertyNamesSame()
+    +testInitializersSeeBoundProperties()
+    +testPropertyWithEnum()
+    -testRelaxedPropertyNames()
+    +testRelaxedPropertyWithEnum()
+    +testRelaxedPropertyWithSetOfEnum()
+    +testSuccessfulValidationWithInterface()
+    +testSuccessfulValidationWithJSR303()
+    +testValidationAndNullOutValidator()
+    +testValidationWithCustomValidator()
+    +testValidationWithCustomValidatorNotSupported()
+    +testValidationWithJSR303()
+    +testValidationWithSetter()
+    +testValidationWithoutJSR303()
+    +testValueBindingForDefaults()
+    +unknownFieldFailureMessageContainsDetailsOfPropertyOrigin()
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ConfigurationPropertiesWithFactoryBean["ConfigurationPropertiesBindingPostProcessorTests.ConfigurationPropertiesWithFactoryBean"] {
+    +factoryBeanInit : boolean
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ConfigurationPropertiesWithoutAnnotation["ConfigurationPropertiesBindingPostProcessorTests.ConfigurationPropertiesWithoutAnnotation"]
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_CustomPropertyValidator["ConfigurationPropertiesBindingPostProcessorTests.CustomPropertyValidator"] {
+    +supports(aClass: Class<?>) boolean
+    +validate(o: Object, errors: Errors)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_FactoryBeanTester["ConfigurationPropertiesBindingPostProcessorTests.FactoryBeanTester"] {
+    +afterPropertiesSet()
+    +getObject() Object
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_FooEnum["ConfigurationPropertiesBindingPostProcessorTests.FooEnum"]
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_MultiplePropertySourcesPlaceholderConfigurer["ConfigurationPropertiesBindingPostProcessorTests.MultiplePropertySourcesPlaceholderConfigurer"] {
+    +configurer1() PropertySourcesPlaceholderConfigurer
+    +configurer2() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertiesWithMap["ConfigurationPropertiesBindingPostProcessorTests.PropertiesWithMap"] {
+    -map : Map<String, String>
+    +getMap() Map<String, String>
+    +setMap(map: Map<String, String>)
+    +validator() Validator
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithCharArray["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithCharArray"] {
+    -chars : char[]
+    +getChars() char[]
+    +setChars(chars: char[])
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithCharArrayExpansion["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithCharArrayExpansion"] {
+    -chars : char[]
+    +getChars() char[]
+    +setChars(chars: char[])
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithCustomValidator["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithCustomValidator"] {
+    -foo : String
+    +getFoo() String
+    +setFoo(foo: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithEnum["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithEnum"] {
+    -theValue : FooEnum
+    -theValues : List<FooEnum>
+    +getTheValue() FooEnum
+    +getTheValues() List<FooEnum>
+    +setTheValue(value: FooEnum)
+    +setTheValues(theValues: List<FooEnum>)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithJSR303["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithJSR303"] {
+    -bar : String
+    +getBar() String
+    +setBar(bar: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithNestedValue["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithNestedValue"] {
+    -nested : Nested
+    +configurer() PropertySourcesPlaceholderConfigurer
+    +getNested() Nested
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithNestedValue_Nested["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithNestedValue.Nested"] {
+    -value : String
+    +getValue() String
+    +setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithValidatingSetter["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithValidatingSetter"] {
+    -foo : String
+    +getFoo() String
+    +setFoo(foo: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithValue["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithValue"] {
+    -value : String
+    +configurer() PropertySourcesPlaceholderConfigurer
+    +getValue() String
+    +setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithoutConfigurationPropertiesAnnotation["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithoutConfigurationPropertiesAnnotation"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithoutJSR303["ConfigurationPropertiesBindingPostProcessorTests.PropertyWithoutJSR303"] {
+    -foo : String
+    +getFoo() String
+    +setFoo(foo: String)
+    +supports(clazz: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_RelaxedPropertyNames["ConfigurationPropertiesBindingPostProcessorTests.RelaxedPropertyNames"] {
+    -barBAZ : String
+    -fooBar : String
+    +getBarBAZ() String
+    +getFooBar() String
+    +setBarBAZ(barBAZ: String)
+    +setFooBar(fooBar: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfiguration["ConfigurationPropertiesBindingPostProcessorTests.TestConfiguration"] {
+    -bar : String
+    +getBar() String
+    +setBar(bar: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithCustomValidator["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithCustomValidator"] {
+    +configurationPropertiesValidator() Validator
+    +propertyWithCustomValidator() PropertyWithCustomValidator
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithInitializer["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithInitializer"] {
+    -bar : String
+    +getBar() String
+    +init()
+    +setBar(bar: String)
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithJSR303["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithJSR303"] {
+    +testProperties() PropertyWithJSR303
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithValidatingSetter["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithValidatingSetter"] {
+    +testProperties() PropertyWithValidatingSetter
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithValidationAndInterface["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithValidationAndInterface"] {
+    +testProperties() ValidatedPropertiesImpl
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_TestConfigurationWithoutJSR303["ConfigurationPropertiesBindingPostProcessorTests.TestConfigurationWithoutJSR303"] {
+    +testProperties() PropertyWithoutJSR303
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ValidatedProperties["ConfigurationPropertiesBindingPostProcessorTests.ValidatedProperties"] {
+    <<interface>>
+    ~getFoo() String
+  }
+  class java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ValidatedPropertiesImpl["ConfigurationPropertiesBindingPostProcessorTests.ValidatedPropertiesImpl"] {
+    -foo : String
+    +getFoo() String
+    +setFoo(foo: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesImportSelector["EnableConfigurationPropertiesImportSelector"] {
+    +selectImports(metadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesImportSelector_ConfigurationPropertiesBeanRegistrar["EnableConfigurationPropertiesImportSelector.ConfigurationPropertiesBeanRegistrar"] {
+    -collectClasses(list: List<Object>) List<Class<?>>
+    -extractPrefix(type: Class<?>) String
+    -registerBeanDefinition(registry: BeanDefinitionRegistry, type: Class<?>, name: String)
+    +registerBeanDefinitions(metadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests["EnableConfigurationPropertiesTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +close()
+    -removeSystemProperties()
+    +testAnnotatedBean()
+    +testArrayPropertiesBinding()
+    +testBasicPropertiesBinding()
+    +testBasicPropertiesBindingWithAnnotationOnBaseClass()
+    +testBindingOnlyParentContext()
+    +testBindingWithMapKeyWithPeriod()
+    +testBindingWithParentContext()
+    +testBindingWithTwoBeans()
+    +testCollectionPropertiesBindingFromYamlArray()
+    +testCollectionPropertiesBindingWithOver256Elements()
+    +testExceptionOnValidation()
+    +testExplicitType()
+    +testIgnoreNestedPropertiesBinding()
+    +testMultipleExplicitTypes()
+    +testNestedOsEnvironmentVariableWithUnderscore()
+    +testNestedPropertiesBinding()
+    +testNestedSystemPropertiesBinding()
+    +testNestedSystemPropertiesBindingWithUnderscore()
+    +testNoExceptionOnValidation()
+    +testNoExceptionOnValidationWithoutValidated()
+    +testOsEnvironmentVariableEmbeddedBinding()
+    +testPropertiesBindingWithDefaultsInBeanMethod()
+    +testPropertiesBindingWithDefaultsInXml()
+    +testPropertiesBindingWithoutAnnotation()
+    +testPropertiesBindingWithoutAnnotationValue()
+    +testPropertiesEmbeddedBinding()
+    +testSimpleAutoConfig()
+    +testStrictPropertiesBinding()
+    +testSystemPropertiesBinding()
+    +testUnderscoresInPrefix()
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_Another["EnableConfigurationPropertiesTests.Another"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_AnotherExampleConfig["EnableConfigurationPropertiesTests.AnotherExampleConfig"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_BaseProperties["EnableConfigurationPropertiesTests.BaseProperties"] {
+    -name : String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_DefaultConfiguration["EnableConfigurationPropertiesTests.DefaultConfiguration"] {
+    +testProperties() TestProperties
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_DefaultXmlConfiguration["EnableConfigurationPropertiesTests.DefaultXmlConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_DerivedConfiguration["EnableConfigurationPropertiesTests.DerivedConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_DerivedProperties["EnableConfigurationPropertiesTests.DerivedProperties"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_EmbeddedTestConfiguration["EnableConfigurationPropertiesTests.EmbeddedTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_EmbeddedTestProperties["EnableConfigurationPropertiesTests.EmbeddedTestProperties"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_ExampleConfig["EnableConfigurationPropertiesTests.ExampleConfig"] {
+    +external() External
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_ExceptionIfInvalidTestConfiguration["EnableConfigurationPropertiesTests.ExceptionIfInvalidTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_ExceptionIfInvalidTestProperties["EnableConfigurationPropertiesTests.ExceptionIfInvalidTestProperties"] {
+    -description : String
+    +getDescription() String
+    +setDescription(description: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_External["EnableConfigurationPropertiesTests.External"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_FurtherExampleConfig["EnableConfigurationPropertiesTests.FurtherExampleConfig"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_IgnoreNestedTestConfiguration["EnableConfigurationPropertiesTests.IgnoreNestedTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_IgnoreNestedTestProperties["EnableConfigurationPropertiesTests.IgnoreNestedTestProperties"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_IgnoredIfInvalidButNotValidatedTestConfiguration["EnableConfigurationPropertiesTests.IgnoredIfInvalidButNotValidatedTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_IgnoredIfInvalidButNotValidatedTestProperties["EnableConfigurationPropertiesTests.IgnoredIfInvalidButNotValidatedTestProperties"] {
+    -description : String
+    +getDescription() String
+    +setDescription(description: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_InvalidConfiguration["EnableConfigurationPropertiesTests.InvalidConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_InvalidProperties["EnableConfigurationPropertiesTests.InvalidProperties"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_MoreConfiguration["EnableConfigurationPropertiesTests.MoreConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_MoreProperties["EnableConfigurationPropertiesTests.MoreProperties"] {
+    -name : String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_NestedConfiguration["EnableConfigurationPropertiesTests.NestedConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_NestedProperties["EnableConfigurationPropertiesTests.NestedProperties"] {
+    -name : String
+    -nested : Nested
+    +getNested() Nested
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_NestedProperties_Nested["EnableConfigurationPropertiesTests.NestedProperties.Nested"] {
+    -name : String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_NoExceptionIfInvalidTestConfiguration["EnableConfigurationPropertiesTests.NoExceptionIfInvalidTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_NoExceptionIfInvalidTestProperties["EnableConfigurationPropertiesTests.NoExceptionIfInvalidTestProperties"] {
+    -description : String
+    +getDescription() String
+    +setDescription(description: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_ResourceBindingPropertiesWithMap["EnableConfigurationPropertiesTests.ResourceBindingPropertiesWithMap"] {
+    -mymap : Map<String, String>
+    +getMymap() Map<String, String>
+    +setMymap(mymap: Map<String, String>)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_StrictTestConfiguration["EnableConfigurationPropertiesTests.StrictTestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_StrictTestProperties["EnableConfigurationPropertiesTests.StrictTestProperties"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_SystemEnvVar["EnableConfigurationPropertiesTests.SystemEnvVar"] {
+    -val : String
+    +getVal() String
+    +setVal(val: String)
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_SystemExampleConfig["EnableConfigurationPropertiesTests.SystemExampleConfig"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_TestConfiguration["EnableConfigurationPropertiesTests.TestConfiguration"]
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_TestConfigurationWithAnnotatedBean["EnableConfigurationPropertiesTests.TestConfigurationWithAnnotatedBean"] {
+    +testProperties() External
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_TestConsumer["EnableConfigurationPropertiesTests.TestConsumer"] {
+    -properties : TestProperties
+    +getName() String
+    +init()
+  }
+  class java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_TestProperties["EnableConfigurationPropertiesTests.TestProperties"] {
+    -array : int[]
+    -list : List<Integer>
+    -name : String
+    +getArray() int[]
+    +getList() List<Integer>
+    +setArray()
+    +setName(name: String)
+  }
+  java_org_springframework_boot_context_properties_ConfigurationBeanFactoryMetaData --* java_org_springframework_boot_context_properties_ConfigurationBeanFactoryMetaData_MetaData : beans
+  java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessor --* java_org_springframework_boot_context_properties_ConfigurationBeanFactoryMetaData : beans
+  java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithEnum --> java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_FooEnum : theValue
+  java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithEnum --> java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_FooEnum : theValues
+  java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithJSR303 --|> java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_PropertyWithoutJSR303
+  java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ValidatedPropertiesImpl ..|> java_org_springframework_boot_context_properties_ConfigurationPropertiesBindingPostProcessorTests_ValidatedProperties
+  java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_DerivedProperties --|> java_org_springframework_boot_context_properties_EnableConfigurationPropertiesTests_BaseProperties

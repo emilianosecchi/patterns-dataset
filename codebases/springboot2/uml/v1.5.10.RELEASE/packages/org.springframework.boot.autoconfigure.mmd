@@ -1,0 +1,477 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_AbstractDatabaseInitializer["AbstractDatabaseInitializer"] {
+    <<abstract>>
+    -PLATFORM_PLACEHOLDER : String
+    -dataSource : DataSource
+    -resourceLoader : ResourceLoader
+    #AbstractDatabaseInitializer(dataSource: DataSource, resourceLoader: ResourceLoader)
+    #getDatabaseName() String
+    #getSchemaLocation() String
+    #initialize()
+    #isEnabled() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_AbstractDependsOnBeanFactoryPostProcessor["AbstractDependsOnBeanFactoryPostProcessor"] {
+    <<abstract>>
+    -beanClass : Class<?>
+    -dependsOn : String[]
+    -factoryBeanClass : Class<? extends FactoryBean<?>>
+    #AbstractDependsOnBeanFactoryPostProcessor(beanClass: Class<?>, factoryBeanClass: Class<? extends FactoryBean<?>>)
+    -getBeanDefinition(beanName: String, beanFactory: ConfigurableListableBeanFactory) BeanDefinition
+    -getBeanNames(beanFactory: ListableBeanFactory) Iterable<String>
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_AdhocTestSuite["AdhocTestSuite"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilter["AutoConfigurationExcludeFilter"] {
+    -autoConfigurations : List<String>
+    -beanClassLoader : ClassLoader
+    #getAutoConfigurations() List<String>
+    -isAutoConfiguration(metadataReader: MetadataReader) boolean
+    -isConfiguration(metadataReader: MetadataReader) boolean
+    +match(metadataReader: MetadataReader, metadataReaderFactory: MetadataReaderFactory) boolean
+    +setBeanClassLoader(beanClassLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilterTests["AutoConfigurationExcludeFilterTests"] {
+    -FILTERED : Class<?>
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +cleanUp()
+    +filterExcludeAutoConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilterTests_Config["AutoConfigurationExcludeFilterTests.Config"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilterTests_TestAutoConfigurationExcludeFilter["AutoConfigurationExcludeFilterTests.TestAutoConfigurationExcludeFilter"] {
+    #getAutoConfigurations() List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportEvent["AutoConfigurationImportEvent"] {
+    -candidateConfigurations : List<String>
+    -exclusions : Set<String>
+    +AutoConfigurationImportEvent(source: Object, candidateConfigurations: List<String>, exclusions: Set<String>)
+    +getCandidateConfigurations() List<String>
+    +getExclusions() Set<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportFilter["AutoConfigurationImportFilter"] {
+    <<interface>>
+    ~match(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) boolean[]
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportListener["AutoConfigurationImportListener"] {
+    <<interface>>
+    ~onAutoConfigurationImportEvent(event: AutoConfigurationImportEvent)
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelector["AutoConfigurationImportSelector"] {
+    -NO_IMPORTS : String[]
+    -beanClassLoader : ClassLoader
+    -beanFactory : ConfigurableListableBeanFactory
+    -environment : Environment
+    -logger : Log
+    -resourceLoader : ResourceLoader
+    #asList(attributes: AnnotationAttributes, name: String) List<String>
+    -checkExcludedClasses(configurations: List<String>, exclusions: Set<String>)
+    -filter(configurations: List<String>, autoConfigurationMetadata: AutoConfigurationMetadata) List<String>
+    -fireAutoConfigurationImportEvents(configurations: List<String>, exclusions: Set<String>)
+    #getAnnotationClass() Class<?>
+    #getAttributes(metadata: AnnotationMetadata) AnnotationAttributes
+    #getAutoConfigurationImportFilters() List<AutoConfigurationImportFilter>
+    #getAutoConfigurationImportListeners() List<AutoConfigurationImportListener>
+    #getBeanClassLoader() ClassLoader
+    #getBeanFactory() ConfigurableListableBeanFactory
+    #getCandidateConfigurations(metadata: AnnotationMetadata, attributes: AnnotationAttributes) List<String>
+    #getEnvironment() Environment
+    -getExcludeAutoConfigurationsProperty() List<String>
+    #getExclusions(metadata: AnnotationMetadata, attributes: AnnotationAttributes) Set<String>
+    -getMetadataReaderFactory() MetadataReaderFactory
+    +getOrder() int
+    #getResourceLoader() ResourceLoader
+    #getSpringFactoriesLoaderFactoryClass() Class<?>
+    #handleInvalidExcludes(invalidExcludes: List<String>)
+    -invokeAwareMethods(instance: Object)
+    #isEnabled(metadata: AnnotationMetadata) boolean
+    #removeDuplicates(list: List<T>) List<T>
+    +selectImports(annotationMetadata: AnnotationMetadata) String[]
+    +setBeanClassLoader(classLoader: ClassLoader)
+    +setBeanFactory(beanFactory: BeanFactory)
+    +setEnvironment(environment: Environment)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    -sort(configurations: List<String>, autoConfigurationMetadata: AutoConfigurationMetadata) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests["AutoConfigurationImportSelectorTests"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -environment : MockEnvironment
+    +expected : ExpectedException
+    -filters : List<AutoConfigurationImportFilter>
+    -importSelector : TestAutoConfigurationImportSelector
+    +classExclusionsAreApplied()
+    +classExclusionsAreAppliedWhenUsingSpringBootApplication()
+    +classNamesExclusionsAreApplied()
+    +classNamesExclusionsAreAppliedWhenUsingSpringBootApplication()
+    +combinedExclusionsAreApplied()
+    +filterShouldFilterImports()
+    +filterShouldSupportAware()
+    -getAutoConfigurationClassNames() List<String>
+    +importsAreSelectedWhenUsingEnableAutoConfiguration()
+    +nameAndPropertyExclusionsWhenNotPresentOnClasspathShouldNotThrowException()
+    +nonAutoConfigurationClassExclusionsShouldThrowException()
+    +nonAutoConfigurationClassNameExclusionsWhenPresentOnClassPathShouldThrowException()
+    +nonAutoConfigurationPropertyExclusionsWhenPresentOnClassPathShouldThrowException()
+    +propertyExclusionsAreApplied()
+    -selectImports(source: Class<?>) String[]
+    +setup()
+    +severalPropertyExclusionsAreApplied()
+    +severalPropertyExclusionsAreAppliedWithExtraSpaces()
+    +severalPropertyYamlExclusionsAreApplied()
+    -testSeveralPropertyExclusionsAreApplied()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_BasicEnableAutoConfiguration["AutoConfigurationImportSelectorTests.BasicEnableAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithAbsentClassNameExclude["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithAbsentClassNameExclude"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithClassAndClassNameExclusions["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithClassAndClassNameExclusions"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithClassExclusions["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithClassExclusions"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithClassNameExclusions["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithClassNameExclusions"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithFaultyClassExclude["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithFaultyClassExclude"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_EnableAutoConfigurationWithFaultyClassNameExclude["AutoConfigurationImportSelectorTests.EnableAutoConfigurationWithFaultyClassNameExclude"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_SpringBootApplicationWithClassExclusions["AutoConfigurationImportSelectorTests.SpringBootApplicationWithClassExclusions"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_SpringBootApplicationWithClassNameExclusions["AutoConfigurationImportSelectorTests.SpringBootApplicationWithClassNameExclusions"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportFilter["AutoConfigurationImportSelectorTests.TestAutoConfigurationImportFilter"] {
+    -beanFactory : BeanFactory
+    -nonMatching : Set<String>
+    ~TestAutoConfigurationImportFilter(configurations: String[])
+    +getBeanFactory() BeanFactory
+    +match(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) boolean[]
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportSelector["AutoConfigurationImportSelectorTests.TestAutoConfigurationImportSelector"] {
+    -lastEvent : AutoConfigurationImportEvent
+    #getAutoConfigurationImportFilters() List<AutoConfigurationImportFilter>
+    #getAutoConfigurationImportListeners() List<AutoConfigurationImportListener>
+    +getLastEvent() AutoConfigurationImportEvent
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestConfiguration["AutoConfigurationImportSelectorTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationMetadata["AutoConfigurationMetadata"] {
+    <<interface>>
+    ~get(className: String, key: String) String
+    ~get(className: String, key: String, defaultValue: String) String
+    ~getInteger(className: String, key: String) Integer
+    ~getInteger(className: String, key: String, defaultValue: Integer) Integer
+    ~getSet(className: String, key: String) Set<String>
+    ~getSet(className: String, key: String, defaultValue: Set<String>) Set<String>
+    ~wasProcessed(className: String) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationMetadataLoader["AutoConfigurationMetadataLoader"] {
+    #PATH : String
+    -AutoConfigurationMetadataLoader()
+    +loadMetadata(classLoader: ClassLoader) AutoConfigurationMetadata
+    ~loadMetadata(classLoader: ClassLoader, path: String) AutoConfigurationMetadata
+    ~loadMetadata(properties: Properties) AutoConfigurationMetadata
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationMetadataLoader_PropertiesAutoConfigurationMetadata["AutoConfigurationMetadataLoader.PropertiesAutoConfigurationMetadata"] {
+    -properties : Properties
+    ~PropertiesAutoConfigurationMetadata(properties: Properties)
+    +get(className: String, key: String) String
+    +get(className: String, key: String, defaultValue: String) String
+    +getInteger(className: String, key: String) Integer
+    +getInteger(className: String, key: String, defaultValue: Integer) Integer
+    +getSet(className: String, key: String) Set<String>
+    +getSet(className: String, key: String, defaultValue: Set<String>) Set<String>
+    +wasProcessed(className: String) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationMetadataLoaderTests["AutoConfigurationMetadataLoaderTests"] {
+    +getIntegerShouldReturnValue()
+    +getIntegerWhenMissingShouldReturnNull()
+    +getIntegerWithDefaultWhenMissingShouldReturnDefault()
+    +getSetShouldReturnValue()
+    +getSetWhenMissingShouldReturnNull()
+    +getSetWithDefaultWhenMissingShouldReturnDefault()
+    +getShouldReturnValue()
+    +getWhenMissingShouldReturnNull()
+    +getWithDefaultWhenMissingShouldReturnDefault()
+    -load() AutoConfigurationMetadata
+    +loadShouldLoadProperties()
+    +wasProcessedWhenNotProcessedShouldReturnFalse()
+    +wasProcessedWhenProcessedShouldReturnTrue()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackages["AutoConfigurationPackages"] {
+    <<abstract>>
+    -BEAN : String
+    -logger : Log
+    -addBasePackages(constructorArguments: ConstructorArgumentValues, packageNames: String[]) String[]
+    +get(beanFactory: BeanFactory) List<String>
+    +has(beanFactory: BeanFactory) boolean
+    +register(registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackages_BasePackages["AutoConfigurationPackages.BasePackages"] {
+    -loggedBasePackageInfo : boolean
+    -packages : List<String>
+    ~BasePackages()
+    +get() List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackages_PackageImport["AutoConfigurationPackages.PackageImport"] {
+    -packageName : String
+    ~PackageImport(metadata: AnnotationMetadata)
+    +equals(obj: Object) boolean
+    +getPackageName() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackages_Registrar["AutoConfigurationPackages.Registrar"] {
+    +determineImports(metadata: AnnotationMetadata) Set<Object>
+    +registerBeanDefinitions(metadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackagesTests["AutoConfigurationPackagesTests"] {
+    +thrown : ExpectedException
+    +detectsMultipleAutoConfigurationPackages()
+    +getWithoutSet()
+    +setAndGet()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackagesTests_ConfigWithRegistrar["AutoConfigurationPackagesTests.ConfigWithRegistrar"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackagesTests_EmptyConfig["AutoConfigurationPackagesTests.EmptyConfig"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationPackagesTests_TestRegistrar["AutoConfigurationPackagesTests.TestRegistrar"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationReproTests["AutoConfigurationReproTests"] {
+    -context : ConfigurableApplicationContext
+    +cleanup()
+    +doesNotEarlyInitializeFactoryBeans()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationReproTests_Config["AutoConfigurationReproTests.Config"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationReproTests_EarlyInitConfig["AutoConfigurationReproTests.EarlyInitConfig"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorter["AutoConfigurationSorter"] {
+    -autoConfigurationMetadata : AutoConfigurationMetadata
+    -metadataReaderFactory : MetadataReaderFactory
+    ~AutoConfigurationSorter(metadataReaderFactory: MetadataReaderFactory, autoConfigurationMetadata: AutoConfigurationMetadata)
+    -doSortByAfterAnnotation(classes: AutoConfigurationClasses, toSort: List<String>, sorted: Set<String>, processing: Set<String>, current: String)
+    +getInPriorityOrder(classNames: Collection<String>) List<String>
+    -sortByAnnotation(classes: AutoConfigurationClasses, classNames: List<String>) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorter_AutoConfigurationClass["AutoConfigurationSorter.AutoConfigurationClass"] {
+    -after : Set<String>
+    -annotationMetadata : AnnotationMetadata
+    -autoConfigurationMetadata : AutoConfigurationMetadata
+    -before : Set<String>
+    -className : String
+    -metadataReaderFactory : MetadataReaderFactory
+    ~AutoConfigurationClass(className: String, metadataReaderFactory: MetadataReaderFactory, autoConfigurationMetadata: AutoConfigurationMetadata)
+    +getAfter() Set<String>
+    -getAnnotationMetadata() AnnotationMetadata
+    -getAnnotationValue(annotation: Class<?>) Set<String>
+    +getBefore() Set<String>
+    -getOrder() int
+    -readAfter() Set<String>
+    -readBefore() Set<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorter_AutoConfigurationClasses["AutoConfigurationSorter.AutoConfigurationClasses"] {
+    -classes : Map<String, AutoConfigurationClass>
+    ~AutoConfigurationClasses(metadataReaderFactory: MetadataReaderFactory, autoConfigurationMetadata: AutoConfigurationMetadata, classNames: Collection<String>)
+    +get(className: String) AutoConfigurationClass
+    +getClassesRequestedAfter(className: String) Set<String>
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests["AutoConfigurationSorterTests"] {
+    -A : String
+    -A2 : String
+    -B : String
+    -C : String
+    -D : String
+    -E : String
+    -HIGHEST : String
+    -LOWEST : String
+    -W : String
+    -W2 : String
+    -X : String
+    -Y : String
+    -Z : String
+    -autoConfigurationMetadata : AutoConfigurationMetadata
+    -sorter : AutoConfigurationSorter
+    +thrown : ExpectedException
+    +byAutoConfigureAfter()
+    +byAutoConfigureAfterDoubles()
+    +byAutoConfigureAfterWithCycle()
+    +byAutoConfigureAfterWithMissing()
+    +byAutoConfigureBefore()
+    +byAutoConfigureMixedBeforeAndAfter()
+    +byAutoConfigureMixedBeforeAndAfterWithClassNames()
+    +byAutoConfigureMixedBeforeAndAfterWithDifferentInputOrder()
+    +byOrderAnnotation()
+    -getAutoConfigurationMetadata() AutoConfigurationMetadata
+    -merge(value: Class<?>[], name: String[]) String
+    +setup()
+    +usesAnnotationPropertiesWhenPossible()
+  }
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureA["AutoConfigurationSorterTests.AutoConfigureA"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureA2["AutoConfigurationSorterTests.AutoConfigureA2"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureB["AutoConfigurationSorterTests.AutoConfigureB"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureC["AutoConfigurationSorterTests.AutoConfigureC"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureD["AutoConfigurationSorterTests.AutoConfigureD"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureE["AutoConfigurationSorterTests.AutoConfigureE"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureW["AutoConfigurationSorterTests.AutoConfigureW"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureW2["AutoConfigurationSorterTests.AutoConfigureW2"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureX["AutoConfigurationSorterTests.AutoConfigureX"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureY["AutoConfigurationSorterTests.AutoConfigureY"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_AutoConfigureZ["AutoConfigurationSorterTests.AutoConfigureZ"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_OrderHighest["AutoConfigurationSorterTests.OrderHighest"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests_OrderLowest["AutoConfigurationSorterTests.OrderLowest"]
+  class java_org_springframework_boot_autoconfigure_AutoConfigureConfigurationClassTests["AutoConfigureConfigurationClassTests"]
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer["BackgroundPreinitializer"] {
+    -preinitializationComplete : CountDownLatch
+    -preinitializationStarted : AtomicBoolean
+    +onApplicationEvent(event: SpringApplicationEvent)
+    -performPreinitialization()
+  }
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer_ConversionServiceInitializer["BackgroundPreinitializer.ConversionServiceInitializer"] {
+    +run()
+  }
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer_JacksonInitializer["BackgroundPreinitializer.JacksonInitializer"] {
+    +run()
+  }
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer_MBeanFactoryInitializer["BackgroundPreinitializer.MBeanFactoryInitializer"] {
+    +run()
+  }
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer_MessageConverterInitializer["BackgroundPreinitializer.MessageConverterInitializer"] {
+    +run()
+  }
+  class java_org_springframework_boot_autoconfigure_BackgroundPreinitializer_ValidationInitializer["BackgroundPreinitializer.ValidationInitializer"] {
+    +run()
+  }
+  class java_org_springframework_boot_autoconfigure_EarlyInitFactoryBean["EarlyInitFactoryBean"] {
+    -propertyFromConfig : String
+    +getObject() String
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+    +setPropertyFromConfig(propertyFromConfig: String)
+  }
+  class java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelector["EnableAutoConfigurationImportSelector"] {
+    #isEnabled(metadata: AnnotationMetadata) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelectorTests["EnableAutoConfigurationImportSelectorTests"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -environment : MockEnvironment
+    -importSelector : EnableAutoConfigurationImportSelector
+    +propertyOverrideSetToFalse()
+    +propertyOverrideSetToTrue()
+    -selectImports(source: Class<?>) String[]
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelectorTests_BasicEnableAutoConfiguration["EnableAutoConfigurationImportSelectorTests.BasicEnableAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelector["ImportAutoConfigurationImportSelector"] {
+    -ANNOTATION_NAMES : Set<String>
+    -collectAnnotations(source: Class<?>, annotations: MultiValueMap<Class<?>, Annotation>, seen: HashSet<Class<?>>)
+    -collectCandidateConfigurations(source: Class<?>, annotations: List<Annotation>, candidates: List<String>)
+    +determineImports(metadata: AnnotationMetadata) Set<Object>
+    #getAnnotations(metadata: AnnotationMetadata) Map<Class<?>, List<Annotation>>
+    #getAttributes(metadata: AnnotationMetadata) AnnotationAttributes
+    #getCandidateConfigurations(metadata: AnnotationMetadata, attributes: AnnotationAttributes) List<String>
+    -getConfigurationsForAnnotation(source: Class<?>, annotation: Annotation) Collection<String>
+    #getExclusions(metadata: AnnotationMetadata, attributes: AnnotationAttributes) Set<String>
+    +getOrder() int
+    #handleInvalidExcludes(invalidExcludes: List<String>)
+    #loadFactoryNames(source: Class<?>) Collection<String>
+  }
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests["ImportAutoConfigurationImportSelectorTests"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -environment : Environment
+    -importSelector : ImportAutoConfigurationImportSelector
+    +determineImportsShouldNotSetPackageImport()
+    +determineImportsWhenUsingMetaDifferentExcludeWithoutClassesShouldBeDifferent()
+    +determineImportsWhenUsingMetaExcludeWithoutClassesShouldBeEqual()
+    +determineImportsWhenUsingMetaWithoutClassesShouldBeEqual()
+    +determineImportsWhenUsingNonMetaWithClassesShouldBeSame()
+    +determineImportsWhenUsingNonMetaWithoutClassesShouldBeSame()
+    +exclusionsAliasesAreApplied()
+    +exclusionsAreApplied()
+    +exclusionsWithoutImport()
+    -getAnnotationMetadata(source: Class<?>) AnnotationMetadata
+    +importsAreSelected()
+    +importsAreSelectedUsingClassesAttribute()
+    +multipleImportsAreFound()
+    +propertyExclusionsAreNotApplied()
+    +selfAnnotatingAnnotationDoesNotCauseStackOverflow()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ExclusionWithoutImport["ImportAutoConfigurationImportSelectorTests.ExclusionWithoutImport"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportAutoConfigurationWithItemsOne["ImportAutoConfigurationImportSelectorTests.ImportAutoConfigurationWithItemsOne"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportAutoConfigurationWithItemsTwo["ImportAutoConfigurationImportSelectorTests.ImportAutoConfigurationWithItemsTwo"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportAutoConfigurationWithUnrelatedOne["ImportAutoConfigurationImportSelectorTests.ImportAutoConfigurationWithUnrelatedOne"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportAutoConfigurationWithUnrelatedTwo["ImportAutoConfigurationImportSelectorTests.ImportAutoConfigurationWithUnrelatedTwo"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportFreeMarker["ImportAutoConfigurationImportSelectorTests.ImportFreeMarker"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportFreeMarkerUsingClassesAttribute["ImportAutoConfigurationImportSelectorTests.ImportFreeMarkerUsingClassesAttribute"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportMetaAutoConfigurationExcludeWithUnrelatedOne["ImportAutoConfigurationImportSelectorTests.ImportMetaAutoConfigurationExcludeWithUnrelatedOne"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportMetaAutoConfigurationExcludeWithUnrelatedTwo["ImportAutoConfigurationImportSelectorTests.ImportMetaAutoConfigurationExcludeWithUnrelatedTwo"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportMetaAutoConfigurationWithUnrelatedOne["ImportAutoConfigurationImportSelectorTests.ImportMetaAutoConfigurationWithUnrelatedOne"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportMetaAutoConfigurationWithUnrelatedTwo["ImportAutoConfigurationImportSelectorTests.ImportMetaAutoConfigurationWithUnrelatedTwo"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportWithSelfAnnotatingAnnotation["ImportAutoConfigurationImportSelectorTests.ImportWithSelfAnnotatingAnnotation"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_ImportWithSelfAnnotatingAnnotationExclude["ImportAutoConfigurationImportSelectorTests.ImportWithSelfAnnotatingAnnotationExclude"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_MultipleImports["ImportAutoConfigurationImportSelectorTests.MultipleImports"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_MultipleImportsWithExclusion["ImportAutoConfigurationImportSelectorTests.MultipleImportsWithExclusion"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_TestImportAutoConfigurationImportSelector["ImportAutoConfigurationImportSelectorTests.TestImportAutoConfigurationImportSelector"] {
+    #loadFactoryNames(source: Class<?>) Collection<String>
+  }
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests["ImportAutoConfigurationTests"] {
+    +classesAsAnAlias()
+    +excluding()
+    -getImportedConfigBeans(config: Class<?>) List<String>
+    +multipleAnnotationsShouldMergeCorrectly()
+  }
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_AnotherConfig["ImportAutoConfigurationTests.AnotherConfig"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_AnotherConfigUsingClasses["ImportAutoConfigurationTests.AnotherConfigUsingClasses"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_Config["ImportAutoConfigurationTests.Config"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_ConfigA["ImportAutoConfigurationTests.ConfigA"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_ConfigB["ImportAutoConfigurationTests.ConfigB"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_ConfigC["ImportAutoConfigurationTests.ConfigC"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_ConfigD["ImportAutoConfigurationTests.ConfigD"]
+  class java_org_springframework_boot_autoconfigure_ImportAutoConfigurationTests_ExcludingConfig["ImportAutoConfigurationTests.ExcludingConfig"]
+  class java_org_springframework_boot_autoconfigure_MessageSourceAutoConfiguration["MessageSourceAutoConfiguration"] {
+    -REPLACEMENT : String[]
+  }
+  class java_org_springframework_boot_autoconfigure_MessageSourceAutoConfiguration_Selector["MessageSourceAutoConfiguration.Selector"] {
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_autoconfigure_PropertyPlaceholderAutoConfiguration["PropertyPlaceholderAutoConfiguration"] {
+    -REPLACEMENT : String[]
+  }
+  class java_org_springframework_boot_autoconfigure_PropertyPlaceholderAutoConfiguration_Selector["PropertyPlaceholderAutoConfiguration.Selector"] {
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_autoconfigure_SharedMetadataReaderFactoryContextInitializer["SharedMetadataReaderFactoryContextInitializer"] {
+    +BEAN_NAME : String
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_autoconfigure_SharedMetadataReaderFactoryContextInitializer_CachingMetadataReaderFactoryPostProcessor["SharedMetadataReaderFactoryContextInitializer.CachingMetadataReaderFactoryPostProcessor"] {
+    -configureConfigurationClassPostProcessor(registry: BeanDefinitionRegistry)
+    +getOrder() int
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -register(registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_SharedMetadataReaderFactoryContextInitializer_SharedMetadataReaderFactoryBean["SharedMetadataReaderFactoryContextInitializer.SharedMetadataReaderFactoryBean"] {
+    -metadataReaderFactory : ConcurrentReferenceCachingMetadataReaderFactory
+    +getObject() ConcurrentReferenceCachingMetadataReaderFactory
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+    +onApplicationEvent(event: ContextRefreshedEvent)
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_SpringJUnitTests["SpringJUnitTests"] {
+    -context : ApplicationContext
+    -foo : String
+    +testContextCreated()
+    +testContextInitialized()
+  }
+  class java_org_springframework_boot_autoconfigure_SpringJUnitTests_TestConfiguration["SpringJUnitTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_TestAutoConfigurationPackageRegistrar["TestAutoConfigurationPackageRegistrar"] {
+    +registerBeanDefinitions(metadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_TestAutoConfigurationSorter["TestAutoConfigurationSorter"] {
+    +TestAutoConfigurationSorter(metadataReaderFactory: MetadataReaderFactory)
+  }
+  java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilterTests_TestAutoConfigurationExcludeFilter --|> java_org_springframework_boot_autoconfigure_AutoConfigurationExcludeFilter
+  java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests --* java_org_springframework_boot_autoconfigure_AutoConfigurationImportFilter : filters
+  java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests --* java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportSelector : importSelector
+  java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportFilter ..|> java_org_springframework_boot_autoconfigure_AutoConfigurationImportFilter
+  java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportSelector --> java_org_springframework_boot_autoconfigure_AutoConfigurationImportEvent : lastEvent
+  java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelectorTests_TestAutoConfigurationImportSelector --|> java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelector
+  java_org_springframework_boot_autoconfigure_AutoConfigurationMetadataLoader_PropertiesAutoConfigurationMetadata ..|> java_org_springframework_boot_autoconfigure_AutoConfigurationMetadata
+  java_org_springframework_boot_autoconfigure_AutoConfigurationPackagesTests_TestRegistrar --|> java_org_springframework_boot_autoconfigure_AutoConfigurationPackages_Registrar
+  java_org_springframework_boot_autoconfigure_AutoConfigurationSorter --> java_org_springframework_boot_autoconfigure_AutoConfigurationMetadata : autoConfigurationMetadata
+  java_org_springframework_boot_autoconfigure_AutoConfigurationSorter_AutoConfigurationClass --> java_org_springframework_boot_autoconfigure_AutoConfigurationMetadata : autoConfigurationMetadata
+  java_org_springframework_boot_autoconfigure_AutoConfigurationSorter_AutoConfigurationClasses --* java_org_springframework_boot_autoconfigure_AutoConfigurationSorter_AutoConfigurationClass : classes
+  java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests --> java_org_springframework_boot_autoconfigure_AutoConfigurationMetadata : autoConfigurationMetadata
+  java_org_springframework_boot_autoconfigure_AutoConfigurationSorterTests --> java_org_springframework_boot_autoconfigure_AutoConfigurationSorter : sorter
+  java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelector --|> java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelector
+  java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelectorTests --* java_org_springframework_boot_autoconfigure_EnableAutoConfigurationImportSelector : importSelector
+  java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelector --|> java_org_springframework_boot_autoconfigure_AutoConfigurationImportSelector
+  java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests --> java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelector : importSelector
+  java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelectorTests_TestImportAutoConfigurationImportSelector --|> java_org_springframework_boot_autoconfigure_ImportAutoConfigurationImportSelector
+  java_org_springframework_boot_autoconfigure_TestAutoConfigurationSorter --|> java_org_springframework_boot_autoconfigure_AutoConfigurationSorter

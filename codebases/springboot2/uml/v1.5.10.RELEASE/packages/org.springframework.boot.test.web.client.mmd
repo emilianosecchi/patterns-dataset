@@ -1,0 +1,196 @@
+classDiagram
+  class java_org_springframework_boot_test_web_client_LocalHostUriTemplateHandler["LocalHostUriTemplateHandler"] {
+    -environment : Environment
+    -scheme : String
+    -serverPropertyResolver : RelaxedPropertyResolver
+    +LocalHostUriTemplateHandler(environment: Environment)
+    +LocalHostUriTemplateHandler(environment: Environment, scheme: String)
+    +getRootUri() String
+  }
+  class java_org_springframework_boot_test_web_client_LocalHostUriTemplateHandlerTests["LocalHostUriTemplateHandlerTests"] {
+    +thrown : ExpectedException
+    +createWhenEnvironmentIsNullShouldThrowException()
+    +createWhenSchemeIsNullShouldThrowException()
+    +getRootUriShouldUseContextPath()
+    +getRootUriShouldUseLocalServerPort()
+    +getRootUriUsesCustomScheme()
+    +getRootUriWhenLocalServerPortMissingShouldUsePort8080()
+  }
+  class java_org_springframework_boot_test_web_client_MockServerRestTemplateCustomizer["MockServerRestTemplateCustomizer"] {
+    -detectRootUri : boolean
+    -expectationManager : Class<? extends RequestExpectationManager>
+    -expectationManagers : Map<RestTemplate, RequestExpectationManager>
+    -servers : Map<RestTemplate, MockRestServiceServer>
+    +MockServerRestTemplateCustomizer()
+    +MockServerRestTemplateCustomizer(expectationManager: Class<? extends RequestExpectationManager>)
+    #createExpectationManager() RequestExpectationManager
+    +customize(restTemplate: RestTemplate)
+    +getExpectationManagers() Map<RestTemplate, RequestExpectationManager>
+    +getServer() MockRestServiceServer
+    +getServer(restTemplate: RestTemplate) MockRestServiceServer
+    +getServers() Map<RestTemplate, MockRestServiceServer>
+    +setDetectRootUri(detectRootUri: boolean)
+  }
+  class java_org_springframework_boot_test_web_client_MockServerRestTemplateCustomizerTests["MockServerRestTemplateCustomizerTests"] {
+    -customizer : MockServerRestTemplateCustomizer
+    +thrown : ExpectedException
+    +createShouldUseExpectationManagerClass()
+    +createShouldUseSimpleRequestExpectationManager()
+    +createWhenExpectationManagerClassIsNullShouldThrowException()
+    +customizeShouldBindServer()
+    +detectRootUriShouldDefaultToTrue()
+    +getExpectationManagersShouldReturnExpectationManagers()
+    +getServerWhenMultipleServersAreBoundShouldThrowException()
+    +getServerWhenNoServersAreBoundShouldThrowException()
+    +getServerWhenRestTemplateIsFoundShouldReturnServer()
+    +getServerWhenRestTemplateIsNotFoundShouldReturnNull()
+    +getServerWhenSingleServerIsBoundShouldReturnServer()
+    +getServersShouldReturnServers()
+    +setDetectRootUriShouldDisableRootUriDetection()
+    +setup()
+  }
+  class java_org_springframework_boot_test_web_client_RootUriRequestExpectationManager["RootUriRequestExpectationManager"] {
+    -expectationManager : RequestExpectationManager
+    -rootUri : String
+    +RootUriRequestExpectationManager(rootUri: String, expectationManager: RequestExpectationManager)
+    +bindTo(restTemplate: RestTemplate) MockRestServiceServer
+    +bindTo(restTemplate: RestTemplate, expectationManager: RequestExpectationManager) MockRestServiceServer
+    +expectRequest(count: ExpectedCount, requestMatcher: RequestMatcher) ResponseActions
+    +forRestTemplate(restTemplate: RestTemplate, expectationManager: RequestExpectationManager) RequestExpectationManager
+    -replaceURI(request: ClientHttpRequest, replacementUri: String) ClientHttpRequest
+    +reset()
+    +validateRequest(request: ClientHttpRequest) ClientHttpResponse
+    +verify()
+  }
+  class java_org_springframework_boot_test_web_client_RootUriRequestExpectationManager_ReplaceUriClientHttpRequest["RootUriRequestExpectationManager.ReplaceUriClientHttpRequest"] {
+    -uri : URI
+    ~ReplaceUriClientHttpRequest(uri: URI, request: ClientHttpRequest)
+    +execute() ClientHttpResponse
+    +getBody() OutputStream
+    +getRequest() ClientHttpRequest
+    +getURI() URI
+  }
+  class java_org_springframework_boot_test_web_client_RootUriRequestExpectationManagerTests["RootUriRequestExpectationManagerTests"] {
+    -delegate : RequestExpectationManager
+    -manager : RootUriRequestExpectationManager
+    -requestCaptor : ArgumentCaptor<ClientHttpRequest>
+    +thrown : ExpectedException
+    -uri : String
+    +bindToShouldReturnMockRestServiceServer()
+    +bindToWithExpectationManagerShouldReturnMockRestServiceServer()
+    +boundRestTemplateShouldPrefixRootUri()
+    +boundRestTemplateWhenUrlIncludesDomainShouldNotPrefixRootUri()
+    +createWhenExpectationManagerIsNullShouldThrowException()
+    +createWhenRootUriIsNullShouldThrowException()
+    +expectRequestShouldDelegateToExpectationManager()
+    +forRestTemplateWhenNotUsingRootUriTemplateHandlerShouldReturnOriginalRequestExpectationManager()
+    +forRestTemplateWhenUsingRootUriTemplateHandlerShouldReturnRootUriRequestExpectationManager()
+    +resetRequestShouldDelegateToExpectationManager()
+    +setup()
+    +validateRequestWhenRequestUriAssertionIsThrownShouldReplaceUriInMessage()
+    +validateRequestWhenUriDoesNotStartWithRootUriShouldDelegateToExpectationManager()
+    +validateRequestWhenUriStartsWithRootUriShouldReplaceUri()
+  }
+  class java_org_springframework_boot_test_web_client_TestRestTemplate["TestRestTemplate"] {
+    -httpClientOptions : HttpClientOption[]
+    -restTemplate : RestTemplate
+    +TestRestTemplate()
+    +TestRestTemplate(restTemplate: RestTemplate)
+    +TestRestTemplate(restTemplate: RestTemplate, username: String, password: String)
+    +TestRestTemplate(restTemplateBuilder: RestTemplateBuilder)
+    +TestRestTemplate(username: String, password: String)
+    -addAuthentication(restTemplate: RestTemplate, username: String, password: String)
+    -applyRootUriIfNecessary(uri: URI) URI
+    -buildRestTemplate(restTemplateBuilder: RestTemplateBuilder) RestTemplate
+    -createRequestEntityWithRootAppliedUri(requestEntity: RequestEntity<?>) RequestEntity<?>
+    +delete(url: String)
+    +delete(url: String, urlVariables: Map<String, ?>)
+    +delete(url: URI)
+    +exchange(requestEntity: RequestEntity<?>, responseType: Class<T>) ResponseEntity<T>
+    +exchange(requestEntity: RequestEntity<?>, responseType: ParameterizedTypeReference<T>) ResponseEntity<T>
+    +exchange(url: String, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: Class<T>) ResponseEntity<T>
+    +exchange(url: String, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: Class<T>, urlVariables: Map<String, ?>) ResponseEntity<T>
+    +exchange(url: String, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: ParameterizedTypeReference<T>) ResponseEntity<T>
+    +exchange(url: String, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: ParameterizedTypeReference<T>, urlVariables: Map<String, ?>) ResponseEntity<T>
+    +exchange(url: URI, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: Class<T>) ResponseEntity<T>
+    +exchange(url: URI, method: HttpMethod, requestEntity: HttpEntity<?>, responseType: ParameterizedTypeReference<T>) ResponseEntity<T>
+    +execute(url: String, method: HttpMethod, requestCallback: RequestCallback, responseExtractor: ResponseExtractor<T>) T
+    +execute(url: String, method: HttpMethod, requestCallback: RequestCallback, responseExtractor: ResponseExtractor<T>, urlVariables: Map<String, ?>) T
+    +execute(url: URI, method: HttpMethod, requestCallback: RequestCallback, responseExtractor: ResponseExtractor<T>) T
+    +getForEntity(url: String, responseType: Class<T>) ResponseEntity<T>
+    +getForEntity(url: String, responseType: Class<T>, urlVariables: Map<String, ?>) ResponseEntity<T>
+    +getForEntity(url: URI, responseType: Class<T>) ResponseEntity<T>
+    +getForObject(url: String, responseType: Class<T>) T
+    +getForObject(url: String, responseType: Class<T>, urlVariables: Map<String, ?>) T
+    +getForObject(url: URI, responseType: Class<T>) T
+    +getRestTemplate() RestTemplate
+    +headForHeaders(url: String) HttpHeaders
+    +headForHeaders(url: String, urlVariables: Map<String, ?>) HttpHeaders
+    +headForHeaders(url: URI) HttpHeaders
+    +optionsForAllow(url: String) Set<HttpMethod>
+    +optionsForAllow(url: String, urlVariables: Map<String, ?>) Set<HttpMethod>
+    +optionsForAllow(url: URI) Set<HttpMethod>
+    +patchForObject(url: String, request: Object, responseType: Class<T>) T
+    +patchForObject(url: String, request: Object, responseType: Class<T>, uriVariables: Map<String, ?>) T
+    +patchForObject(url: URI, request: Object, responseType: Class<T>) T
+    +postForEntity(url: String, request: Object, responseType: Class<T>) ResponseEntity<T>
+    +postForEntity(url: String, request: Object, responseType: Class<T>, urlVariables: Map<String, ?>) ResponseEntity<T>
+    +postForEntity(url: URI, request: Object, responseType: Class<T>) ResponseEntity<T>
+    +postForLocation(url: String, request: Object) URI
+    +postForLocation(url: String, request: Object, urlVariables: Map<String, ?>) URI
+    +postForLocation(url: URI, request: Object) URI
+    +postForObject(url: String, request: Object, responseType: Class<T>) T
+    +postForObject(url: String, request: Object, responseType: Class<T>, urlVariables: Map<String, ?>) T
+    +postForObject(url: URI, request: Object, responseType: Class<T>) T
+    +put(url: String, request: Object)
+    +put(url: String, request: Object, urlVariables: Map<String, ?>)
+    +put(url: URI, request: Object)
+    +setUriTemplateHandler(handler: UriTemplateHandler)
+    +withBasicAuth(username: String, password: String) TestRestTemplate
+  }
+  class java_org_springframework_boot_test_web_client_TestRestTemplate_CustomHttpComponentsClientHttpRequestFactory["TestRestTemplate.CustomHttpComponentsClientHttpRequestFactory"] {
+    -cookieSpec : String
+    -enableRedirects : boolean
+    +CustomHttpComponentsClientHttpRequestFactory(httpClientOptions: HttpClientOption[])
+    #createHttpContext(httpMethod: HttpMethod, uri: URI) HttpContext
+    -createSslHttpClient() HttpClient
+    #getRequestConfig() RequestConfig
+  }
+  class java_org_springframework_boot_test_web_client_TestRestTemplate_HttpClientOption["TestRestTemplate.HttpClientOption"]
+  class java_org_springframework_boot_test_web_client_TestRestTemplate_NoOpResponseErrorHandler["TestRestTemplate.NoOpResponseErrorHandler"] {
+    +handleError(response: ClientHttpResponse)
+  }
+  class java_org_springframework_boot_test_web_client_TestRestTemplateTests["TestRestTemplateTests"] {
+    -assertBasicAuthorizationInterceptorCredentials(testRestTemplate: TestRestTemplate, username: String, password: String)
+    +authenticated()
+    +deleteHandlesRelativeUris()
+    +exchangeHandlesRelativeUris()
+    +exchangeWithParameterizedTypeReferenceHandlesRelativeUris()
+    +exchangeWithRequestEntityAndClassHandlesRelativeUris()
+    +exchangeWithRequestEntityAndParameterizedTypeReferenceHandlesRelativeUris()
+    +executeHandlesRelativeUris()
+    +fromRestTemplateBuilder()
+    +getForEntityHandlesRelativeUris()
+    +getForObjectHandlesRelativeUris()
+    +headForHeadersHandlesRelativeUris()
+    +options()
+    +optionsForAllowHandlesRelativeUris()
+    +patchForObjectHandlesRelativeUris()
+    +postForEntityHandlesRelativeUris()
+    +postForLocationHandlesRelativeUris()
+    +postForObjectHandlesRelativeUris()
+    +putHandlesRelativeUris()
+    +restOperationsAreAvailable()
+    +simple()
+    -verifyRelativeUriHandling(callback: TestRestTemplateCallback)
+    +withBasicAuthAddsBasicAuthInterceptorWhenNotAlreadyPresent()
+    +withBasicAuthDoesNotResetErrorHandler()
+    +withBasicAuthReplacesBasicAuthInterceptorWhenAlreadyPresent()
+  }
+  class java_org_springframework_boot_test_web_client_TestRestTemplateTests_TestRestTemplateCallback["TestRestTemplateTests.TestRestTemplateCallback"] {
+    <<interface>>
+    ~doWithTestRestTemplate(testRestTemplate: TestRestTemplate, relativeUri: URI)
+  }
+  java_org_springframework_boot_test_web_client_MockServerRestTemplateCustomizerTests --> java_org_springframework_boot_test_web_client_MockServerRestTemplateCustomizer : customizer
+  java_org_springframework_boot_test_web_client_RootUriRequestExpectationManagerTests --> java_org_springframework_boot_test_web_client_RootUriRequestExpectationManager : manager
+  java_org_springframework_boot_test_web_client_TestRestTemplate --> java_org_springframework_boot_test_web_client_TestRestTemplate_HttpClientOption : httpClientOptions

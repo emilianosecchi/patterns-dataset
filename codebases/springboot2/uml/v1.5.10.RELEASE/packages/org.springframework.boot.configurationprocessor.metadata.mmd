@@ -1,0 +1,165 @@
+classDiagram
+  class java_org_springframework_boot_configurationprocessor_metadata_ConfigurationMetadata["ConfigurationMetadata"] {
+    -SEPARATORS : Set<Character>
+    -hints : Map<String, List<ItemHint>>
+    -items : Map<String, List<ItemMetadata>>
+    +ConfigurationMetadata()
+    +ConfigurationMetadata(metadata: ConfigurationMetadata)
+    +add(itemHint: ItemHint)
+    +add(itemMetadata: ItemMetadata)
+    -add(map: Map<K, List<V>>, key: K, value: V)
+    -findMatchingItemMetadata(metadata: ItemMetadata) ItemMetadata
+    -flattenValues(map: Map<?, List<T>>) List<T>
+    +getHints() List<ItemHint>
+    +getItems() List<ItemMetadata>
+    +merge(metadata: ConfigurationMetadata)
+    #mergeItemMetadata(metadata: ItemMetadata)
+    +nestedPrefix(prefix: String, name: String) String
+    -nullSafeEquals(o1: Object, o2: Object) boolean
+    ~toDashedCase(name: String) String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ConfigurationMetadataTests["ConfigurationMetadataTests"] {
+    -toDashedCase(name: String) String
+    +toDashedCaseCamelCase()
+    +toDashedCaseLowerCaseUnderscore()
+    +toDashedCaseLowercase()
+    +toDashedCaseMultipleUnderscores()
+    +toDashedCaseUpperCamelCaseMiddle()
+    +toDashedCaseUpperCamelCaseSuffix()
+    +toDashedCaseUpperUnderscoreMiddle()
+    +toDashedCaseUpperUnderscoreSuffix()
+    +toDashedCaseWordsSeveralUnderscores()
+    +toDashedCaseWordsUnderscore()
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_InvalidConfigurationMetadataException["InvalidConfigurationMetadataException"] {
+    -kind : Diagnostic.Kind
+    +InvalidConfigurationMetadataException(message: String, kind: Diagnostic.Kind)
+    +getKind() Diagnostic.Kind
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemDeprecation["ItemDeprecation"] {
+    -level : String
+    -reason : String
+    -replacement : String
+    +ItemDeprecation()
+    +ItemDeprecation(reason: String, replacement: String)
+    +ItemDeprecation(reason: String, replacement: String, level: String)
+    +equals(o: Object) boolean
+    +getLevel() String
+    +getReason() String
+    +getReplacement() String
+    +hashCode() int
+    -nullSafeEquals(o1: Object, o2: Object) boolean
+    -nullSafeHashCode(o: Object) int
+    +setLevel(level: String)
+    +setReason(reason: String)
+    +setReplacement(replacement: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemHint["ItemHint"] {
+    -name : String
+    -providers : List<ValueProvider>
+    -values : List<ValueHint>
+    +ItemHint(name: String, values: List<ValueHint>, providers: List<ValueProvider>)
+    +compareTo(other: ItemHint) int
+    +getName() String
+    +getProviders() List<ValueProvider>
+    +getValues() List<ValueHint>
+    +newHint(name: String) ItemHint
+    -toCanonicalName(name: String) String
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemHint_ValueHint["ItemHint.ValueHint"] {
+    -description : String
+    -value : Object
+    +ValueHint(value: Object, description: String)
+    +getDescription() String
+    +getValue() Object
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemHint_ValueProvider["ItemHint.ValueProvider"] {
+    -name : String
+    -parameters : Map<String, Object>
+    +ValueProvider(name: String, parameters: Map<String, Object>)
+    +getName() String
+    +getParameters() Map<String, Object>
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata["ItemMetadata"] {
+    -defaultValue : Object
+    -deprecation : ItemDeprecation
+    -description : String
+    -itemType : ItemType
+    -name : String
+    -sourceMethod : String
+    -sourceType : String
+    -type : String
+    ~ItemMetadata(itemType: ItemType, prefix: String, name: String, type: String, sourceType: String, sourceMethod: String, description: String, defaultValue: Object, deprecation: ItemDeprecation)
+    -buildName(prefix: String, name: String) String
+    #buildToStringProperty(string: StringBuilder, property: String, value: Object)
+    +compareTo(o: ItemMetadata) int
+    +equals(o: Object) boolean
+    +getDefaultValue() Object
+    +getDeprecation() ItemDeprecation
+    +getDescription() String
+    +getName() String
+    +getSourceMethod() String
+    +getSourceType() String
+    +getType() String
+    +hasSameType(metadata: ItemMetadata) boolean
+    +hashCode() int
+    +isOfItemType(itemType: ItemType) boolean
+    +newGroup(name: String, type: String, sourceType: String, sourceMethod: String) ItemMetadata
+    +newProperty(prefix: String, name: String, type: String, sourceType: String, sourceMethod: String, description: String, defaultValue: Object, deprecation: ItemDeprecation) ItemMetadata
+    -nullSafeEquals(o1: Object, o2: Object) boolean
+    -nullSafeHashCode(o: Object) int
+    +setDefaultValue(defaultValue: Object)
+    +setDeprecation(deprecation: ItemDeprecation)
+    +setDescription(description: String)
+    +setName(name: String)
+    +setSourceMethod(sourceMethod: String)
+    +setSourceType(sourceType: String)
+    +setType(type: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata_ItemType["ItemMetadata.ItemType"]
+  class java_org_springframework_boot_configurationprocessor_metadata_JSONOrderedObject["JSONOrderedObject"] {
+    -keys : Set<String>
+    +keys() Iterator
+    +put(key: String, value: Object) JSONObject
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_JsonConverter["JsonConverter"] {
+    -extractItemValue(value: Object) Object
+    -getItemHintProvider(provider: ItemHint.ValueProvider) JSONObject
+    -getItemHintProviders(hint: ItemHint) JSONArray
+    -getItemHintValue(value: ItemHint.ValueHint) JSONObject
+    -getItemHintValues(hint: ItemHint) JSONArray
+    -putDefaultValue(jsonObject: JSONObject, value: Object)
+    -putHintValue(jsonObject: JSONObject, value: Object)
+    -putIfPresent(jsonObject: JSONObject, name: String, value: Object)
+    +toJsonArray(hints: Collection<ItemHint>) JSONArray
+    +toJsonArray(metadata: ConfigurationMetadata, itemType: ItemType) JSONArray
+    -toJsonObject(hint: ItemHint) JSONObject
+    +toJsonObject(item: ItemMetadata) JSONObject
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_JsonMarshaller["JsonMarshaller"] {
+    -BUFFER_SIZE : int
+    -UTF_8 : Charset
+    +read(inputStream: InputStream) ConfigurationMetadata
+    -readItemValue(value: Object) Object
+    -toItemDeprecation(object: JSONObject) ItemDeprecation
+    -toItemHint(object: JSONObject) ItemHint
+    -toItemMetadata(object: JSONObject, itemType: ItemType) ItemMetadata
+    -toString(inputStream: InputStream) String
+    -toValueHint(object: JSONObject) ItemHint.ValueHint
+    -toValueProvider(object: JSONObject) ItemHint.ValueProvider
+    +write(metadata: ConfigurationMetadata, outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_JsonMarshallerTests["JsonMarshallerTests"] {
+    +marshallAndUnmarshal()
+  }
+  class java_org_springframework_boot_configurationprocessor_metadata_TestJsonConverter["TestJsonConverter"]
+  java_org_springframework_boot_configurationprocessor_metadata_ConfigurationMetadata --> java_org_springframework_boot_configurationprocessor_metadata_ItemHint : hints
+  java_org_springframework_boot_configurationprocessor_metadata_ConfigurationMetadata --> java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata : items
+  java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata --> java_org_springframework_boot_configurationprocessor_metadata_ItemDeprecation : deprecation
+  java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata --> java_org_springframework_boot_configurationprocessor_metadata_ItemMetadata_ItemType : itemType
+  java_org_springframework_boot_configurationprocessor_metadata_TestJsonConverter --|> java_org_springframework_boot_configurationprocessor_metadata_JsonConverter

@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_springframework_boot_test_rule_OutputCapture["OutputCapture"] {
+    -captureErr : CaptureOutputStream
+    -captureOut : CaptureOutputStream
+    -copy : ByteArrayOutputStream
+    -matchers : List<Matcher<? super String>>
+    +apply(base: Statement, description: Description) Statement
+    #captureOutput()
+    +expect(matcher: Matcher<? super String>)
+    +flush()
+    #releaseOutput()
+    +reset()
+    +toString() String
+  }
+  class java_org_springframework_boot_test_rule_OutputCapture_AnsiOutputControl["OutputCapture.AnsiOutputControl"] {
+    +disableAnsiOutput()
+    +enabledAnsiOutput()
+    +get() AnsiOutputControl
+  }
+  class java_org_springframework_boot_test_rule_OutputCapture_AnsiPresentOutputControl["OutputCapture.AnsiPresentOutputControl"] {
+    +disableAnsiOutput()
+    +enabledAnsiOutput()
+  }
+  class java_org_springframework_boot_test_rule_OutputCapture_CaptureOutputStream["OutputCapture.CaptureOutputStream"] {
+    -copy : OutputStream
+    -original : PrintStream
+    ~CaptureOutputStream(original: PrintStream, copy: OutputStream)
+    +flush()
+    +getOriginal() PrintStream
+    +write(b: byte[])
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_springframework_boot_test_rule_OutputCaptureTests["OutputCaptureTests"] {
+    +outputCapture : OutputCapture
+    +reset()
+    +toStringShouldReturnAllCapturedOutput()
+  }
+  java_org_springframework_boot_test_rule_OutputCapture_AnsiPresentOutputControl --|> java_org_springframework_boot_test_rule_OutputCapture_AnsiOutputControl
+  java_org_springframework_boot_test_rule_OutputCaptureTests --* java_org_springframework_boot_test_rule_OutputCapture : outputCapture

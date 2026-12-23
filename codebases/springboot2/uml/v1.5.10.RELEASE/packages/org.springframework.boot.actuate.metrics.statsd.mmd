@@ -1,0 +1,42 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriter["StatsdMetricWriter"] {
+    -client : StatsDClient
+    -logger : Log
+    +StatsdMetricWriter(client: StatsDClient)
+    +StatsdMetricWriter(host: String, port: int)
+    +StatsdMetricWriter(prefix: String, host: String, port: int)
+    +close()
+    +increment(delta: Delta<?>)
+    +reset(name: String)
+    -sanitizeMetricName(name: String) String
+    +set(value: Metric<?>)
+    -trimPrefix(prefix: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriter_LoggingStatsdErrorHandler["StatsdMetricWriter.LoggingStatsdErrorHandler"] {
+    +handle(e: Exception)
+  }
+  class java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriterTests["StatsdMetricWriterTests"] {
+    -port : int
+    -server : DummyStatsDServer
+    -writer : StatsdMetricWriter
+    +close()
+    +increment()
+    +incrementMetricWithInvalidCharsInName()
+    +nullPrefix()
+    +periodPrefix()
+    +setDoubleMetric()
+    +setLongMetric()
+    +setMetricWithInvalidCharsInName()
+    +setTimerMetric()
+  }
+  class java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriterTests_DummyStatsDServer["StatsdMetricWriterTests.DummyStatsDServer"] {
+    -messagesReceived : List<String>
+    -server : DatagramSocket
+    ~DummyStatsDServer(port: int)
+    +messagesReceived() List<String>
+    +run()
+    +stop()
+    +waitForMessage()
+  }
+  java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriterTests --* java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriter : writer
+  java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriterTests --* java_org_springframework_boot_actuate_metrics_statsd_StatsdMetricWriterTests_DummyStatsDServer : server

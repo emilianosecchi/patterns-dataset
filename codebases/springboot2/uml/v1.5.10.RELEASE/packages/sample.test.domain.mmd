@@ -1,0 +1,55 @@
+classDiagram
+  class java_sample_test_domain_User["User"] {
+    -id : Long
+    -username : String
+    -vin : VehicleIdentificationNumber
+    #User()
+    +User(username: String, vin: VehicleIdentificationNumber)
+    +getId() Long
+    +getUsername() String
+    +getVin() VehicleIdentificationNumber
+  }
+  class java_sample_test_domain_UserEntityTests["UserEntityTests"] {
+    -VIN : VehicleIdentificationNumber
+    -entityManager : TestEntityManager
+    +thrown : ExpectedException
+    +createWhenUsernameIsEmptyShouldThrowException()
+    +createWhenUsernameIsNullShouldThrowException()
+    +createWhenVinIsNullShouldThrowException()
+    +saveShouldPersistData()
+  }
+  class java_sample_test_domain_UserRepository["UserRepository"] {
+    <<interface>>
+    ~findByUsername(username: String) User
+  }
+  class java_sample_test_domain_UserRepositoryTests["UserRepositoryTests"] {
+    -VIN : VehicleIdentificationNumber
+    -entityManager : TestEntityManager
+    -repository : UserRepository
+    +findByUsernameShouldReturnUser()
+    +findByUsernameWhenNoUserShouldReturnNull()
+  }
+  class java_sample_test_domain_VehicleIdentificationNumber["VehicleIdentificationNumber"] {
+    -vin : String
+    +VehicleIdentificationNumber(vin: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_sample_test_domain_VehicleIdentificationNumberAttributeConverter["VehicleIdentificationNumberAttributeConverter"] {
+    +convertToDatabaseColumn(attribute: VehicleIdentificationNumber) String
+    +convertToEntityAttribute(dbData: String) VehicleIdentificationNumber
+  }
+  class java_sample_test_domain_VehicleIdentificationNumberTests["VehicleIdentificationNumberTests"] {
+    -SAMPLE_VIN : String
+    +thrown : ExpectedException
+    +createWhenVinIsLessThan17CharsShouldThrowException()
+    +createWhenVinIsMoreThan17CharsShouldThrowException()
+    +createWhenVinIsNullShouldThrowException()
+    +equalsAndHashCodeShouldBeBasedOnVin()
+    +toStringShouldReturnVin()
+  }
+  java_sample_test_domain_User --> java_sample_test_domain_VehicleIdentificationNumber : vin
+  java_sample_test_domain_UserEntityTests --* java_sample_test_domain_VehicleIdentificationNumber : VIN
+  java_sample_test_domain_UserRepositoryTests --> java_sample_test_domain_UserRepository : repository
+  java_sample_test_domain_UserRepositoryTests --* java_sample_test_domain_VehicleIdentificationNumber : VIN

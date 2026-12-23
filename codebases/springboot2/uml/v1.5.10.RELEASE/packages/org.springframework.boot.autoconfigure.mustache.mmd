@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfiguration["MustacheAutoConfiguration"] {
+    -applicationContext : ApplicationContext
+    -environment : Environment
+    -logger : Log
+    -mustache : MustacheProperties
+    +MustacheAutoConfiguration(mustache: MustacheProperties, environment: Environment, applicationContext: ApplicationContext)
+    +checkTemplateLocationExists()
+    -collector() Collector
+    +mustacheCompiler(mustacheTemplateLoader: TemplateLoader) Mustache.Compiler
+    +mustacheTemplateLoader() MustacheResourceTemplateLoader
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfiguration_MustacheWebConfiguration["MustacheAutoConfiguration.MustacheWebConfiguration"] {
+    -mustache : MustacheProperties
+    #MustacheWebConfiguration(mustache: MustacheProperties)
+    +mustacheViewResolver(mustacheCompiler: Compiler) MustacheViewResolver
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfigurationIntegrationTests["MustacheAutoConfigurationIntegrationTests"] {
+    -context : EmbeddedWebApplicationContext
+    -port : int
+    +init()
+    +testHomePage()
+    +testPartialPage()
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfigurationIntegrationTests_Application["MustacheAutoConfigurationIntegrationTests.Application"] {
+    +home(model: Map<String, Object>) String
+    +layout(model: Map<String, Object>) String
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheCompilerFactoryBean["MustacheCompilerFactoryBean"] {
+    -collector : Collector
+    -compiler : Compiler
+    -defaultValue : String
+    -delims : String
+    -emptyStringIsFalse : Boolean
+    -escaper : Escaper
+    -formatter : Formatter
+    -templateLoader : TemplateLoader
+    +getObject() Mustache.Compiler
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+    +setCollector(collector: Collector)
+    +setDefaultValue(defaultValue: String)
+    +setDelims(delims: String)
+    +setEmptyStringIsFalse(emptyStringIsFalse: Boolean)
+    +setEscaper(escaper: Escaper)
+    +setFormatter(formatter: Formatter)
+    +setTemplateLoader(templateLoader: TemplateLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheEnvironmentCollector["MustacheEnvironmentCollector"] {
+    -environment : ConfigurableEnvironment
+    -propertyFetcher : VariableFetcher
+    -propertyResolver : RelaxedPropertyResolver
+    -target : Map<String, Object>
+    +createFetcher(ctx: Object, name: String) VariableFetcher
+    +setEnvironment(environment: Environment)
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheEnvironmentCollector_PropertyVariableFetcher["MustacheEnvironmentCollector.PropertyVariableFetcher"] {
+    +get(ctx: Object, name: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheProperties["MustacheProperties"] {
+    +DEFAULT_PREFIX : String
+    +DEFAULT_SUFFIX : String
+    -prefix : String
+    -suffix : String
+    +MustacheProperties()
+    +getPrefix() String
+    +getSuffix() String
+    +setPrefix(prefix: String)
+    +setSuffix(suffix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheResourceTemplateLoader["MustacheResourceTemplateLoader"] {
+    -charSet : String
+    -prefix : String
+    -resourceLoader : ResourceLoader
+    -suffix : String
+    +MustacheResourceTemplateLoader()
+    +MustacheResourceTemplateLoader(prefix: String, suffix: String)
+    +getTemplate(name: String) Reader
+    +setCharset(charSet: String)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheStandaloneIntegrationTests["MustacheStandaloneIntegrationTests"] {
+    -compiler : Mustache.Compiler
+    +directCompilation()
+    +environmentCollectorCompoundKey()
+    +environmentCollectorCompoundKeyStandard()
+    +environmentCollectorSimpleKey()
+  }
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheStandaloneIntegrationTests_Application["MustacheStandaloneIntegrationTests.Application"]
+  class java_org_springframework_boot_autoconfigure_mustache_MustacheTemplateAvailabilityProvider["MustacheTemplateAvailabilityProvider"] {
+    +isTemplateAvailable(view: String, environment: Environment, classLoader: ClassLoader, resourceLoader: ResourceLoader) boolean
+  }
+  java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfiguration --> java_org_springframework_boot_autoconfigure_mustache_MustacheProperties : mustache
+  java_org_springframework_boot_autoconfigure_mustache_MustacheAutoConfiguration_MustacheWebConfiguration --> java_org_springframework_boot_autoconfigure_mustache_MustacheProperties : mustache

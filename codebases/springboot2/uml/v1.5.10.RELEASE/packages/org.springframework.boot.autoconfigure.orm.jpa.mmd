@@ -1,0 +1,250 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests["AbstractJpaAutoConfigurationTests"] {
+    <<abstract>>
+    #context : AnnotationConfigApplicationContext
+    +expected : ExpectedException
+    +close()
+    +customJpaProperties()
+    +customPersistenceUnitManager()
+    #getAutoConfigureClass() Class<?>
+    -getInterceptorBeans(context: ApplicationContext) String[]
+    #setupTestConfiguration()
+    #setupTestConfiguration(configClass: Class<?>)
+    +testDataSourceTransactionManagerNotCreated()
+    +testEntityManagerCreated()
+    +testNoDataSource()
+    +testOpenEntityManagerInViewInterceptorCreated()
+    +testOpenEntityManagerInViewInterceptorNotRegisteredWhenExplicitlyOff()
+    +testOpenEntityManagerInViewInterceptorNotRegisteredWhenFilterPresent()
+    +usesManuallyDefinedEntityManagerFactoryIfAvailable()
+    +usesManuallyDefinedLocalContainerEntityManagerFactoryBeanIfAvailable()
+    +usesManuallyDefinedTransactionManagerBeanIfAvailable()
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_CustomJpaTransactionManager["AbstractJpaAutoConfigurationTests.CustomJpaTransactionManager"]
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestConfiguration["AbstractJpaAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestConfigurationWithCustomPersistenceUnitManager["AbstractJpaAutoConfigurationTests.TestConfigurationWithCustomPersistenceUnitManager"] {
+    -dataSource : DataSource
+    +TestConfigurationWithCustomPersistenceUnitManager(dataSource: DataSource)
+    +persistenceUnitManager() PersistenceUnitManager
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestConfigurationWithEntityManagerFactory["AbstractJpaAutoConfigurationTests.TestConfigurationWithEntityManagerFactory"] {
+    +entityManagerFactory(dataSource: DataSource, adapter: JpaVendorAdapter) EntityManagerFactory
+    +transactionManager(emf: EntityManagerFactory) PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestConfigurationWithLocalContainerEntityManagerFactoryBean["AbstractJpaAutoConfigurationTests.TestConfigurationWithLocalContainerEntityManagerFactoryBean"] {
+    +entityManagerFactory(dataSource: DataSource, adapter: JpaVendorAdapter) LocalContainerEntityManagerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestConfigurationWithTransactionManager["AbstractJpaAutoConfigurationTests.TestConfigurationWithTransactionManager"] {
+    +transactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests_TestFilterConfiguration["AbstractJpaAutoConfigurationTests.TestFilterConfiguration"] {
+    +openEntityManagerInViewFilter() OpenEntityManagerInViewFilter
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_CustomHibernateJpaAutoConfigurationTests["CustomHibernateJpaAutoConfigurationTests"] {
+    #context : AnnotationConfigApplicationContext
+    +close()
+    +testDefaultDatabaseForH2()
+    +testDefaultDdlAutoForEmbedded()
+    +testDefaultDdlAutoForMySql()
+    +testNamingStrategyDelegatorTakesPrecedence()
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_CustomHibernateJpaAutoConfigurationTests_MockDataSourceConfiguration["CustomHibernateJpaAutoConfigurationTests.MockDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_CustomHibernateJpaAutoConfigurationTests_TestConfiguration["CustomHibernateJpaAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_orm_jpa_DataSourceInitializedPublisher["DataSourceInitializedPublisher"] {
+    -applicationContext : ApplicationContext
+    -dataSource : DataSource
+    -properties : JpaProperties
+    -findDataSource(entityManagerFactory: EntityManagerFactory) DataSource
+    -isInitializingDatabase(dataSource: DataSource) boolean
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -publishEventIfRequired(entityManagerFactory: EntityManagerFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_DataSourceInitializedPublisher_Registrar["DataSourceInitializedPublisher.Registrar"] {
+    -BEAN_NAME : String
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_DatabaseLookup["DatabaseLookup"] {
+    -LOOKUP : Map<DatabaseDriver, Database>
+    -logger : Log
+    -DatabaseLookup()
+    +getDatabase(dataSource: DataSource) Database
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_DatabaseLookupTests["DatabaseLookupTests"] {
+    +getDatabaseWhenDataSourceIsNullShouldReturnDefault()
+    +getDatabaseWhenDataSourceIsUnknownShouldReturnDefault()
+    +getDatabaseWhenDb2ShouldReturnDb2()
+    +getDatabaseWhenDerbyShouldReturnDerby()
+    +getDatabaseWhenH2ShouldReturnH2()
+    +getDatabaseWhenHsqldbShouldReturnHsqldb()
+    +getDatabaseWhenInformixShouldReturnInformix()
+    +getDatabaseWhenMysqlShouldReturnMysql()
+    +getDatabaseWhenOracleShouldReturnOracle()
+    +getDatabaseWhenPostgresShouldReturnPostgres()
+    +getDatabaseWhenSqlserverShouldReturnSqlserver()
+    -testGetDatabase(url: String, expected: Database)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfiguration["HibernateJpaAutoConfiguration"] {
+    -JTA_PLATFORM : String
+    -NO_JTA_PLATFORM_CLASSES : String[]
+    -WEBSPHERE_JTA_PLATFORM_CLASSES : String[]
+    -logger : Log
+    +HibernateJpaAutoConfiguration(dataSource: DataSource, jpaProperties: JpaProperties, jtaTransactionManager: ObjectProvider<JtaTransactionManager>, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    -configureJtaPlatform(vendorProperties: Map<String, Object>)
+    -configureSpringJtaPlatform(vendorProperties: Map<String, Object>, jtaTransactionManager: JtaTransactionManager)
+    -configureWebSphereTransactionPlatform(vendorProperties: Map<String, Object>)
+    #createJpaVendorAdapter() AbstractJpaVendorAdapter
+    #customizeVendorProperties(vendorProperties: Map<String, Object>)
+    -getJtaPlatformManager(candidates: String[]) Object
+    -getNoJtaPlatformManager() Object
+    #getVendorProperties() Map<String, Object>
+    -getWebSphereJtaPlatformManager() Object
+    -isUsingJndi() boolean
+    -runningOnWebSphere() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfiguration_HibernateEntityManagerCondition["HibernateJpaAutoConfiguration.HibernateEntityManagerCondition"] {
+    -CLASS_NAMES : String[]
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfigurationTests["HibernateJpaAutoConfigurationTests"] {
+    +thrown : ExpectedException
+    +cleanup()
+    +defaultJtaPlatform()
+    #getAutoConfigureClass() Class<?>
+    +testCustomJpaTransactionManagerUsingProperties()
+    +testCustomJtaPlatform()
+    +testCustomNamingStrategy()
+    +testCustomNamingStrategyViaJpaProperties()
+    +testDataScript()
+    +testDataScriptWithMissingDdl()
+    +testFlywayPlusValidation()
+    +testLiquibasePlusValidation()
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfigurationTests_TestJtaPlatform["HibernateJpaAutoConfigurationTests.TestJtaPlatform"] {
+    +canRegisterSynchronization() boolean
+    +getCurrentStatus() int
+    +getTransactionIdentifier(transaction: Transaction) Object
+    +registerSynchronization(synchronization: Synchronization)
+    +retrieveTransactionManager() TransactionManager
+    +retrieveUserTransaction() UserTransaction
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_HibernateVersion["HibernateVersion"] {
+    -HIBERNATE_5_CLASS : String
+    -running : HibernateVersion
+    +getRunning() HibernateVersion
+    ~setRunning(running: HibernateVersion)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaBaseConfiguration["JpaBaseConfiguration"] {
+    <<abstract>>
+    -beanFactory : ConfigurableListableBeanFactory
+    -dataSource : DataSource
+    -jtaTransactionManager : JtaTransactionManager
+    -properties : JpaProperties
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    #JpaBaseConfiguration(dataSource: DataSource, properties: JpaProperties, jtaTransactionManager: ObjectProvider<JtaTransactionManager>, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    #createJpaVendorAdapter() AbstractJpaVendorAdapter
+    #customizeVendorProperties(vendorProperties: Map<String, Object>)
+    +entityManagerFactory(factoryBuilder: EntityManagerFactoryBuilder) LocalContainerEntityManagerFactoryBean
+    +entityManagerFactoryBuilder(jpaVendorAdapter: JpaVendorAdapter, persistenceUnitManager: ObjectProvider<PersistenceUnitManager>) EntityManagerFactoryBuilder
+    #getDataSource() DataSource
+    #getJtaTransactionManager() JtaTransactionManager
+    #getPackagesToScan() String[]
+    #getProperties() JpaProperties
+    #getVendorCallback() EntityManagerFactoryBuilder.EntityManagerFactoryBeanCallback
+    #getVendorProperties() Map<String, Object>
+    #isJta() boolean
+    +jpaVendorAdapter() JpaVendorAdapter
+    +setBeanFactory(beanFactory: BeanFactory)
+    +transactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaBaseConfiguration_JpaWebConfiguration["JpaBaseConfiguration.JpaWebConfiguration"]
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaBaseConfiguration_JpaWebConfiguration_JpaWebMvcConfiguration["JpaBaseConfiguration.JpaWebConfiguration.JpaWebMvcConfiguration"] {
+    +addInterceptors(registry: InterceptorRegistry)
+    +openEntityManagerInViewInterceptor() OpenEntityManagerInViewInterceptor
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties["JpaProperties"] {
+    -database : Database
+    -databasePlatform : String
+    -generateDdl : boolean
+    -hibernate : Hibernate
+    -properties : Map<String, String>
+    -showSql : boolean
+    +determineDatabase(dataSource: DataSource) Database
+    +getDatabase() Database
+    +getDatabasePlatform() String
+    +getHibernate() Hibernate
+    +getHibernateProperties(dataSource: DataSource) Map<String, String>
+    +getProperties() Map<String, String>
+    +isGenerateDdl() boolean
+    +isShowSql() boolean
+    +setDatabase(database: Database)
+    +setDatabasePlatform(databasePlatform: String)
+    +setGenerateDdl(generateDdl: boolean)
+    +setHibernate(hibernate: Hibernate)
+    +setProperties(properties: Map<String, String>)
+    +setShowSql(showSql: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties_Hibernate["JpaProperties.Hibernate"] {
+    -USE_NEW_ID_GENERATOR_MAPPINGS : String
+    -ddlAuto : String
+    -naming : Naming
+    -useNewIdGeneratorMappings : Boolean
+    -applyNewIdGeneratorMappings(result: Map<String, String>)
+    -getAdditionalProperties(existing: Map<String, String>, dataSource: DataSource) Map<String, String>
+    +getDdlAuto() String
+    -getDefaultDdlAuto(dataSource: DataSource) String
+    +getNaming() Naming
+    -getOrDeduceDdlAuto(existing: Map<String, String>, dataSource: DataSource) String
+    +isUseNewIdGeneratorMappings() boolean
+    +setDdlAuto(ddlAuto: String)
+    +setUseNewIdGeneratorMappings(useNewIdGeneratorMappings: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties_Naming["JpaProperties.Naming"] {
+    -DEFAULT_HIBERNATE4_STRATEGY : String
+    -DEFAULT_IMPLICIT_STRATEGY : String
+    -DEFAULT_PHYSICAL_STRATEGY : String
+    -implicitStrategy : String
+    -physicalStrategy : String
+    -strategy : String
+    -applyHibernate4NamingStrategy(properties: Map<String, String>)
+    -applyHibernate5NamingStrategy(properties: Map<String, String>)
+    -applyHibernate5NamingStrategy(properties: Map<String, String>, key: String, strategy: String, defaultStrategy: String)
+    -applyNamingStrategy(properties: Map<String, String>)
+    -getHibernate4NamingStrategy(existing: Map<String, String>) String
+    +getImplicitStrategy() String
+    +getPhysicalStrategy() String
+    +getStrategy() String
+    +setImplicitStrategy(implicitStrategy: String)
+    +setPhysicalStrategy(physicalStrategy: String)
+    +setStrategy(strategy: String)
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaPropertiesTests["JpaPropertiesTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +determineDatabaseNoCheckIfDatabaseIsSet()
+    +determineDatabaseWithKnownUrl()
+    +determineDatabaseWithKnownUrlAndUserConfig()
+    +determineDatabaseWithUnknownUrl()
+    +hibernate4CustomNamingStrategy()
+    +hibernate4CustomNamingStrategyViaJpaProperties()
+    +hibernate4NoCustomNamingStrategy()
+    +hibernate5CustomNamingStrategies()
+    +hibernate5CustomNamingStrategiesViaJpaProperties()
+    +hibernate5NoCustomNamingStrategy()
+    -load(hibernateVersion: HibernateVersion) JpaProperties
+    -mockDataSource(jdbcUrl: String) DataSource
+    -mockStandaloneDataSource() DataSource
+    +useNewIdGeneratorMappingsDefaultHibernate4()
+    +useNewIdGeneratorMappingsDefaultHibernate5()
+    +useNewIdGeneratorMappingsTrue()
+  }
+  class java_org_springframework_boot_autoconfigure_orm_jpa_JpaPropertiesTests_TestConfiguration["JpaPropertiesTests.TestConfiguration"]
+  java_org_springframework_boot_autoconfigure_orm_jpa_DataSourceInitializedPublisher --> java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties : properties
+  java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfiguration --|> java_org_springframework_boot_autoconfigure_orm_jpa_JpaBaseConfiguration
+  java_org_springframework_boot_autoconfigure_orm_jpa_HibernateJpaAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_orm_jpa_AbstractJpaAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_orm_jpa_HibernateVersion --> java_org_springframework_boot_autoconfigure_orm_jpa_HibernateVersion : running
+  java_org_springframework_boot_autoconfigure_orm_jpa_JpaBaseConfiguration --> java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties : properties
+  java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties --* java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties_Hibernate : hibernate
+  java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties_Hibernate --* java_org_springframework_boot_autoconfigure_orm_jpa_JpaProperties_Naming : naming

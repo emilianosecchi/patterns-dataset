@@ -1,0 +1,30 @@
+classDiagram
+  class java_sample_bitronix_Account["Account"] {
+    -id : Long
+    -username : String
+    ~Account()
+    +Account(username: String)
+    +getUsername() String
+  }
+  class java_sample_bitronix_AccountRepository["AccountRepository"] {
+    <<interface>>
+  }
+  class java_sample_bitronix_AccountService["AccountService"] {
+    -accountRepository : AccountRepository
+    -jmsTemplate : JmsTemplate
+    +AccountService(jmsTemplate: JmsTemplate, accountRepository: AccountRepository)
+    +createAccountAndNotify(username: String)
+  }
+  class java_sample_bitronix_Messages["Messages"] {
+    +onMessage(content: String)
+  }
+  class java_sample_bitronix_SampleBitronixApplication["SampleBitronixApplication"] {
+    +main(args: String[])
+  }
+  class java_sample_bitronix_SampleBitronixApplicationTests["SampleBitronixApplicationTests"] {
+    +outputCapture : OutputCapture
+    -substring(times: int, substring: String) Condition<String>
+    +testExposesXaAndNonXa()
+    +testTransactionRollback()
+  }
+  java_sample_bitronix_AccountService --> java_sample_bitronix_AccountRepository : accountRepository

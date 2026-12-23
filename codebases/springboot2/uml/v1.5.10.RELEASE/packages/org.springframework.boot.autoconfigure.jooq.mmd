@@ -1,0 +1,101 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfiguration["JooqAutoConfiguration"] {
+    +dataSourceConnectionProvider(dataSource: DataSource) DataSourceConnectionProvider
+    +jooqExceptionTranslatorExecuteListenerProvider() DefaultExecuteListenerProvider
+    +transactionProvider(txManager: PlatformTransactionManager) SpringTransactionProvider
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfiguration_DslContextConfiguration["JooqAutoConfiguration.DslContextConfiguration"] {
+    -connection : ConnectionProvider
+    -executeListenerProviders : ExecuteListenerProvider[]
+    -properties : JooqProperties
+    -recordListenerProviders : RecordListenerProvider[]
+    -recordMapperProvider : RecordMapperProvider
+    -settings : Settings
+    -transactionProvider : TransactionProvider
+    -visitListenerProviders : VisitListenerProvider[]
+    +DslContextConfiguration(properties: JooqProperties, connectionProvider: ConnectionProvider, transactionProvider: ObjectProvider<TransactionProvider>, recordMapperProvider: ObjectProvider<RecordMapperProvider>, settings: ObjectProvider<Settings>, recordListenerProviders: ObjectProvider<RecordListenerProvider[]>, executeListenerProviders: ExecuteListenerProvider[], visitListenerProviders: ObjectProvider<VisitListenerProvider[]>)
+    +dslContext(configuration: org.jooq.Configuration) DefaultDSLContext
+    +jooqConfiguration() DefaultConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests["JooqAutoConfigurationTests"] {
+    -NO_BEANS : String[]
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +close()
+    +customProvidersArePickedUp()
+    -getBeanNames(type: Class<?>) String[]
+    +init()
+    +jooqWithTx()
+    +jooqWithoutTx()
+    +noDataSource()
+    -registerAndRefresh()
+    +relaxedBindingOfSqlDialect()
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_AssertFetch["JooqAutoConfigurationTests.AssertFetch"] {
+    -dsl : DSLContext
+    -expected : String
+    -sql : String
+    ~AssertFetch(dsl: DSLContext, sql: String, expected: String)
+    +run(configuration: org.jooq.Configuration)
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_ExecuteSql["JooqAutoConfigurationTests.ExecuteSql"] {
+    -dsl : DSLContext
+    -sql : String[]
+    ~ExecuteSql(dsl: DSLContext)
+    +run(configuration: org.jooq.Configuration)
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_JooqDataSourceConfiguration["JooqAutoConfigurationTests.JooqDataSourceConfiguration"] {
+    +jooqDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_TestExecuteListenerProvider["JooqAutoConfigurationTests.TestExecuteListenerProvider"] {
+    +provide() ExecuteListener
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_TestRecordListenerProvider["JooqAutoConfigurationTests.TestRecordListenerProvider"] {
+    +provide() RecordListener
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_TestRecordMapperProvider["JooqAutoConfigurationTests.TestRecordMapperProvider"] {
+    +provide(recordType: RecordType<R>, aClass: Class<? extends E>) RecordMapper<R, E>
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_TestVisitListenerProvider["JooqAutoConfigurationTests.TestVisitListenerProvider"] {
+    +provide() VisitListener
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfigurationTests_TxManagerConfiguration["JooqAutoConfigurationTests.TxManagerConfiguration"] {
+    +transactionManager(dataSource: DataSource) PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqExceptionTranslator["JooqExceptionTranslator"] {
+    -logger : Log
+    +exception(context: ExecuteContext)
+    -getTranslator(context: ExecuteContext) SQLExceptionTranslator
+    -handle(context: ExecuteContext, translator: SQLExceptionTranslator, exception: SQLException)
+    -translate(context: ExecuteContext, translator: SQLExceptionTranslator, exception: SQLException) DataAccessException
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqExceptionTranslatorTests["JooqExceptionTranslatorTests"] {
+    -dialect : SQLDialect
+    -exceptionTranslator : JooqExceptionTranslator
+    -sqlException : SQLException
+    +JooqExceptionTranslatorTests(dialect: SQLDialect, sqlException: SQLException)
+    +exceptionTranslation()
+    +parameters() Object[]
+    -sqlException(sqlState: String) SQLException
+    -sqlException(vendorCode: int) SQLException
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_JooqProperties["JooqProperties"] {
+    -sqlDialect : SQLDialect
+    +getSqlDialect() SQLDialect
+    +setSqlDialect(sqlDialect: SQLDialect)
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_SpringTransaction["SpringTransaction"] {
+    -transactionStatus : TransactionStatus
+    ~SpringTransaction(transactionStatus: TransactionStatus)
+    +getTxStatus() TransactionStatus
+  }
+  class java_org_springframework_boot_autoconfigure_jooq_SpringTransactionProvider["SpringTransactionProvider"] {
+    -transactionManager : PlatformTransactionManager
+    +SpringTransactionProvider(transactionManager: PlatformTransactionManager)
+    +begin(context: TransactionContext)
+    +commit(ctx: TransactionContext)
+    -getTransactionStatus(ctx: TransactionContext) TransactionStatus
+    +rollback(ctx: TransactionContext)
+  }
+  java_org_springframework_boot_autoconfigure_jooq_JooqAutoConfiguration_DslContextConfiguration --> java_org_springframework_boot_autoconfigure_jooq_JooqProperties : properties
+  java_org_springframework_boot_autoconfigure_jooq_JooqExceptionTranslatorTests --* java_org_springframework_boot_autoconfigure_jooq_JooqExceptionTranslator : exceptionTranslator

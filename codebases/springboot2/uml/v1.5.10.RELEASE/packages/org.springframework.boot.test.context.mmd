@@ -1,0 +1,444 @@
+classDiagram
+  class java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests["AbstractSpringBootTestEmbeddedWebEnvironmentTests"] {
+    <<abstract>>
+    -context : WebApplicationContext
+    -port : int
+    -restTemplate : TestRestTemplate
+    -servletContext : ServletContext
+    -value : int
+    +annotationAttributesOverridePropertiesFile()
+    +getContext() WebApplicationContext
+    +getRestTemplate() TestRestTemplate
+    +injectTestRestTemplate()
+    +runAndTestHttpEndpoint()
+    +validateWebApplicationContextIsSet()
+  }
+  class java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig["AbstractSpringBootTestEmbeddedWebEnvironmentTests.AbstractConfig"] {
+    -port : int
+    +dispatcherServlet() DispatcherServlet
+    +embeddedServletContainer() EmbeddedServletContainerFactory
+    +home() String
+    +propertyPlaceholder() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_ConfigFileApplicationContextInitializer["ConfigFileApplicationContextInitializer"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_test_context_ConfigFileApplicationContextInitializerTests["ConfigFileApplicationContextInitializerTests"] {
+    -environment : Environment
+    +initializerPopulatesEnvironment()
+  }
+  class java_org_springframework_boot_test_context_ConfigFileApplicationContextInitializerTests_Config["ConfigFileApplicationContextInitializerTests.Config"]
+  class java_org_springframework_boot_test_context_DefaultTestExecutionListenersPostProcessor["DefaultTestExecutionListenersPostProcessor"] {
+    <<interface>>
+    ~postProcessDefaultTestExecutionListeners(listeners: Set<Class<? extends TestExecutionListener>>) Set<Class<? extends TestExecutionListener>>
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer["ImportsContextCustomizer"] {
+    ~TEST_CLASS_ATTRIBUTE : String
+    -key : ContextCustomizerKey
+    -testClass : Class<?>
+    ~ImportsContextCustomizer(testClass: Class<?>)
+    +customizeContext(context: ConfigurableApplicationContext, mergedContextConfiguration: MergedContextConfiguration)
+    +equals(obj: Object) boolean
+    -getBeanDefinitionRegistry(context: ApplicationContext) BeanDefinitionRegistry
+    +hashCode() int
+    -registerBean(registry: BeanDefinitionRegistry, reader: AnnotatedBeanDefinitionReader, beanName: String, type: Class<?>) BeanDefinition
+    -registerCleanupPostProcessor(registry: BeanDefinitionRegistry, reader: AnnotatedBeanDefinitionReader)
+    -registerImportsConfiguration(registry: BeanDefinitionRegistry, reader: AnnotatedBeanDefinitionReader)
+    +toString() String
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_AnnotationFilter["ImportsContextCustomizer.AnnotationFilter"] {
+    <<interface>>
+    ~isIgnored(annotation: Annotation) boolean
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_ContextCustomizerKey["ImportsContextCustomizer.ContextCustomizerKey"] {
+    -ANNOTATION_FILTERS : Set<AnnotationFilter>
+    -NO_IMPORTS : Class<?>[]
+    -key : Set<Object>
+    ~ContextCustomizerKey(testClass: Class<?>)
+    -collectClassAnnotations(classType: Class<?>, annotations: Set<Annotation>, seen: Set<Class<?>>)
+    -collectElementAnnotations(element: AnnotatedElement, annotations: Set<Annotation>, seen: Set<Class<?>>)
+    -determineImports(annotations: Set<Annotation>, testClass: Class<?>) Set<Object>
+    -determineImports(source: Class<?>, metadata: AnnotationMetadata) Set<Object>
+    +equals(obj: Object) boolean
+    -getImports(annotation: Annotation) Class<?>[]
+    +hashCode() int
+    -instantiate(source: Class<T>) T
+    -isIgnoredAnnotation(annotation: Annotation) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_ImportsCleanupPostProcessor["ImportsContextCustomizer.ImportsCleanupPostProcessor"] {
+    ~BEAN_NAME : String
+    -testClass : Class<?>
+    ~ImportsCleanupPostProcessor(testClass: Class<?>)
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_ImportsConfiguration["ImportsContextCustomizer.ImportsConfiguration"] {
+    ~BEAN_NAME : String
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_ImportsSelector["ImportsContextCustomizer.ImportsSelector"] {
+    -NO_IMPORTS : String[]
+    -beanFactory : ConfigurableListableBeanFactory
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_JavaLangAnnotationFilter["ImportsContextCustomizer.JavaLangAnnotationFilter"] {
+    +isIgnored(annotation: Annotation) boolean
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_KotlinAnnotationFilter["ImportsContextCustomizer.KotlinAnnotationFilter"] {
+    +isIgnored(annotation: Annotation) boolean
+    -isInKotlinAnnotationPackage(annotation: Annotation) boolean
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizer_SpockAnnotationFilter["ImportsContextCustomizer.SpockAnnotationFilter"] {
+    +isIgnored(annotation: Annotation) boolean
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactory["ImportsContextCustomizerFactory"] {
+    -assertHasNoBeanMethods(testClass: Class<?>)
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryIntegrationTests["ImportsContextCustomizerFactoryIntegrationTests"] {
+    -bean : ImportedBean
+    -context : ApplicationContext
+    +beanWasImported()
+    +testItselfIsNotABean()
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryIntegrationTests_ImportedBean["ImportsContextCustomizerFactoryIntegrationTests.ImportedBean"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests["ImportsContextCustomizerFactoryTests"] {
+    -factory : ImportsContextCustomizerFactory
+    +thrown : ExpectedException
+    +contextCustomizerEqualsAndHashCode()
+    +contextCustomizerImportsBeans()
+    +getContextCustomizerWhenClassHasBeanMethodsShouldThrowException()
+    +getContextCustomizerWhenHasImportAnnotationShouldReturnCustomizer()
+    +getContextCustomizerWhenHasMetaImportAnnotationShouldReturnCustomizer()
+    +getContextCustomizerWhenHasNoImportAnnotationShouldReturnNull()
+    +selfAnnotatingAnnotationDoesNotCauseStackOverflow()
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_AnotherImportedBean["ImportsContextCustomizerFactoryTests.AnotherImportedBean"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_ImportedBean["ImportsContextCustomizerFactoryTests.ImportedBean"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithImport["ImportsContextCustomizerFactoryTests.TestWithImport"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithImportAndBeanMethod["ImportsContextCustomizerFactoryTests.TestWithImportAndBeanMethod"] {
+    +bean() String
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithImportAndMetaImport["ImportsContextCustomizerFactoryTests.TestWithImportAndMetaImport"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithImportAndSelfAnnotatingAnnotation["ImportsContextCustomizerFactoryTests.TestWithImportAndSelfAnnotatingAnnotation"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithMetaImport["ImportsContextCustomizerFactoryTests.TestWithMetaImport"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithNoImport["ImportsContextCustomizerFactoryTests.TestWithNoImport"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests_TestWithSameImportAndMetaImport["ImportsContextCustomizerFactoryTests.TestWithSameImportAndMetaImport"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests["ImportsContextCustomizerTests"] {
+    +customizersForTestClassesWithDifferentKotlinMetadataAreEqual()
+    +customizersForTestClassesWithDifferentSpockFrameworkAnnotationsAreEqual()
+    +customizersForTestClassesWithDifferentSpockLangAnnotationsAreEqual()
+    +determinableImportSelector()
+    +importSelectorsCouldUseAnyAnnotations()
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_FirstDeterminableImportSelectorAnnotatedClass["ImportsContextCustomizerTests.FirstDeterminableImportSelectorAnnotatedClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_FirstImportSelectorAnnotatedClass["ImportsContextCustomizerTests.FirstImportSelectorAnnotatedClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_FirstKotlinAnnotatedTestClass["ImportsContextCustomizerTests.FirstKotlinAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_FirstSpockFrameworkAnnotatedTestClass["ImportsContextCustomizerTests.FirstSpockFrameworkAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_FirstSpockLangAnnotatedTestClass["ImportsContextCustomizerTests.FirstSpockLangAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_SecondDeterminableImportSelectorAnnotatedClass["ImportsContextCustomizerTests.SecondDeterminableImportSelectorAnnotatedClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_SecondImportSelectorAnnotatedClass["ImportsContextCustomizerTests.SecondImportSelectorAnnotatedClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_SecondKotlinAnnotatedTestClass["ImportsContextCustomizerTests.SecondKotlinAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_SecondSpockFrameworkAnnotatedTestClass["ImportsContextCustomizerTests.SecondSpockFrameworkAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_SecondSpockLangAnnotatedTestClass["ImportsContextCustomizerTests.SecondSpockLangAnnotatedTestClass"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_TestConfig["ImportsContextCustomizerTests.TestConfig"]
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_TestDeterminableImportSelector["ImportsContextCustomizerTests.TestDeterminableImportSelector"] {
+    +determineImports(metadata: AnnotationMetadata) Set<Object>
+    +selectImports(arg0: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_test_context_ImportsContextCustomizerTests_TestImportSelector["ImportsContextCustomizerTests.TestImportSelector"] {
+    +selectImports(arg0: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_test_context_SpringBootConfigurationFinder["SpringBootConfigurationFinder"] {
+    -cache : Map<String, Class<?>>
+    -scanner : ClassPathScanningCandidateComponentProvider
+    ~SpringBootConfigurationFinder()
+    +findFromClass(source: Class<?>) Class<?>
+    +findFromPackage(source: String) Class<?>
+    -getParentPackage(sourcePackage: String) String
+    -scanPackage(source: String) Class<?>
+  }
+  class java_org_springframework_boot_test_context_SpringBootConfigurationFinder_Cache["SpringBootConfigurationFinder.Cache"] {
+    -maxSize : int
+    ~Cache(maxSize: int)
+    #removeEldestEntry(eldest: Map.Entry<String, Class<?>>) boolean
+  }
+  class java_org_springframework_boot_test_context_SpringBootConfigurationFinderTests["SpringBootConfigurationFinderTests"] {
+    -finder : SpringBootConfigurationFinder
+    +thrown : ExpectedException
+    +findFromClassWhenConfigurationIsFoundShouldReturnConfiguration()
+    +findFromClassWhenSourceIsNullShouldThrowException()
+    +findFromPackageWhenConfigurationIsFoundShouldReturnConfiguration()
+    +findFromPackageWhenNoConfigurationFoundShouldReturnNull()
+    +findFromPackageWhenSourceIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoader["SpringBootContextLoader"] {
+    -INTEGRATION_TEST_ANNOTATIONS : Set<String>
+    -convertToPropertySources(properties: List<String>) PropertySources
+    #detectDefaultConfigurationClasses(declaringClass: Class<?>) Class<?>[]
+    -disableJmx(properties: List<String>)
+    -getInitializers(config: MergedContextConfiguration, application: SpringApplication) List<ApplicationContextInitializer<?>>
+    #getInlinedProperties(config: MergedContextConfiguration) String[]
+    #getResourceSuffix() String
+    #getResourceSuffixes() String[]
+    -getSources(mergedConfig: MergedContextConfiguration) Set<Object>
+    #getSpringApplication() SpringApplication
+    -hasCustomServerPort(properties: List<String>) boolean
+    -isEmbeddedWebEnvironment(config: MergedContextConfiguration) boolean
+    +loadContext() ApplicationContext
+    +loadContext(config: MergedContextConfiguration) ApplicationContext
+    +processContextConfiguration(configAttributes: ContextConfigurationAttributes)
+    -setActiveProfiles(environment: ConfigurableEnvironment, profiles: String[])
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoader_ContextCustomizerAdapter["SpringBootContextLoader.ContextCustomizerAdapter"] {
+    -config : MergedContextConfiguration
+    -contextCustomizer : ContextCustomizer
+    ~ContextCustomizerAdapter(contextCustomizer: ContextCustomizer, config: MergedContextConfiguration)
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoader_ParentContextApplicationContextInitializer["SpringBootContextLoader.ParentContextApplicationContextInitializer"] {
+    -parent : ApplicationContext
+    ~ParentContextApplicationContextInitializer(parent: ApplicationContext)
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoader_WebConfigurer["SpringBootContextLoader.WebConfigurer"] {
+    -WEB_CONTEXT_CLASS : Class<GenericWebApplicationContext>
+    -addMockServletContext(initializers: List<ApplicationContextInitializer<?>>, webConfiguration: WebMergedContextConfiguration)
+    ~configure(configuration: MergedContextConfiguration, application: SpringApplication, initializers: List<ApplicationContextInitializer<?>>)
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderMockMvcTests["SpringBootContextLoaderMockMvcTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    -servletContext : ServletContext
+    +setUp()
+    +testMockHttpEndpoint()
+    +validateWebApplicationContextIsSet()
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderMockMvcTests_Config["SpringBootContextLoaderMockMvcTests.Config"] {
+    +home() String
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests["SpringBootContextLoaderTests"] {
+    -assertKey(actual: Map<String, Object>, key: String, value: Object)
+    +environmentPropertiesAnotherSeparatorInValue()
+    +environmentPropertiesAppend()
+    +environmentPropertiesNewLineInValue()
+    +environmentPropertiesOverrideDefaults()
+    +environmentPropertiesSeparatorInValue()
+    +environmentPropertiesSimple()
+    +environmentPropertiesSimpleNonAlias()
+    -getEnvironmentProperties(testClass: Class<?>) Map<String, Object>
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_AnotherSeparatorInValue["SpringBootContextLoaderTests.AnotherSeparatorInValue"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_AppendConfig["SpringBootContextLoaderTests.AppendConfig"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_Config["SpringBootContextLoaderTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_ExposedTestContextManager["SpringBootContextLoaderTests.ExposedTestContextManager"] {
+    ~ExposedTestContextManager(testClass: Class<?>)
+    +getExposedTestContext() TestContext
+  }
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_NewLineInValue["SpringBootContextLoaderTests.NewLineInValue"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_OverrideConfig["SpringBootContextLoaderTests.OverrideConfig"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_SameSeparatorInValue["SpringBootContextLoaderTests.SameSeparatorInValue"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_SimpleConfig["SpringBootContextLoaderTests.SimpleConfig"]
+  class java_org_springframework_boot_test_context_SpringBootContextLoaderTests_SimpleConfigNonAlias["SpringBootContextLoaderTests.SimpleConfigNonAlias"]
+  class java_org_springframework_boot_test_context_SpringBootTestActiveProfileTests["SpringBootTestActiveProfileTests"] {
+    -context : ApplicationContext
+    +profiles()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestActiveProfileTests_Config["SpringBootTestActiveProfileTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestContextBootstrapper["SpringBootTestContextBootstrapper"] {
+    -ACTIVATE_SERVLET_LISTENER : String
+    -WEB_ENVIRONMENT_CLASSES : String[]
+    -logger : Log
+    -addConfigAttributesClasses(configAttributes: ContextConfigurationAttributes, classes: Class<?>[])
+    +buildTestContext() TestContext
+    -containsNonTestComponent(classes: Class<?>[]) boolean
+    #createModifiedConfig(mergedConfig: MergedContextConfiguration, classes: Class<?>[]) MergedContextConfiguration
+    #createModifiedConfig(mergedConfig: MergedContextConfiguration, classes: Class<?>[], propertySourceProperties: String[]) MergedContextConfiguration
+    -getAndProcessPropertySourceProperties(mergedConfig: MergedContextConfiguration) List<String>
+    -getAnnotation(annotationType: Class<T>, testClass: Class<?>) T
+    #getAnnotation(testClass: Class<?>) SpringBootTest
+    #getClasses(testClass: Class<?>) Class<?>[]
+    #getDefaultContextLoaderClass(testClass: Class<?>) Class<? extends ContextLoader>
+    #getDefaultTestExecutionListenerClasses() Set<Class<? extends TestExecutionListener>>
+    #getDifferentiatorPropertySourceProperty() String
+    #getOrFindConfigurationClasses(mergedConfig: MergedContextConfiguration) Class<?>[]
+    #getProperties(testClass: Class<?>) String[]
+    #getWebEnvironment(testClass: Class<?>) WebEnvironment
+    -hasWebEnvironmentClasses() boolean
+    -isFromConfiguration(candidateConfig: MergedContextConfiguration, configuration: ContextConfiguration) boolean
+    -isWebEnvironmentSupported(mergedConfig: MergedContextConfiguration) boolean
+    -merge(head: Class<?>, existing: Class<?>[]) Class<?>[]
+    #processMergedContextConfiguration(mergedConfig: MergedContextConfiguration) MergedContextConfiguration
+    #processPropertySourceProperties(mergedConfig: MergedContextConfiguration, propertySourceProperties: List<String>)
+    #resolveContextLoader(testClass: Class<?>, configAttributesList: List<ContextConfigurationAttributes>) ContextLoader
+    #verifyConfiguration(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextCustomizer["SpringBootTestContextCustomizer"] {
+    +customizeContext(context: ConfigurableApplicationContext, mergedContextConfiguration: MergedContextConfiguration)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    -registerTestRestTemplate(context: ConfigurableApplicationContext)
+    -registerTestRestTemplate(context: ConfigurableApplicationContext, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextCustomizer_TestRestTemplateFactory["SpringBootTestContextCustomizer.TestRestTemplateFactory"] {
+    -DEFAULT_OPTIONS : HttpClientOption[]
+    -SSL_OPTIONS : HttpClientOption[]
+    -object : TestRestTemplate
+    +getObject() TestRestTemplate
+    +getObjectType() Class<?>
+    -getRestTemplateBuilder(applicationContext: ApplicationContext) RestTemplateBuilder
+    +isSingleton() boolean
+    -isSslEnabled(context: ApplicationContext) boolean
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextCustomizerFactory["SpringBootTestContextCustomizerFactory"] {
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextHierarchyTests["SpringBootTestContextHierarchyTests"] {
+    +contextLoads()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextHierarchyTests_ChildConfiguration["SpringBootTestContextHierarchyTests.ChildConfiguration"] {
+    ~ChildConfiguration(myBean: MyBean)
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestContextHierarchyTests_MyBean["SpringBootTestContextHierarchyTests.MyBean"]
+  class java_org_springframework_boot_test_context_SpringBootTestContextHierarchyTests_ParentConfiguration["SpringBootTestContextHierarchyTests.ParentConfiguration"] {
+    ~myBean() MyBean
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestCustomConfigNameTests["SpringBootTestCustomConfigNameTests"] {
+    -foo : String
+    +propertyIsLoadedFromConfigFileWithCustomName()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestCustomConfigNameTests_TestConfiguration["SpringBootTestCustomConfigNameTests.TestConfiguration"] {
+    +propertySourcesPlaceholderConfigurer() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestCustomPortTests["SpringBootTestCustomPortTests"] {
+    -environment : Environment
+    +validatePortIsNotOverwritten()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestCustomPortTests_Config["SpringBootTestCustomPortTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestDefaultConfigurationTests["SpringBootTestDefaultConfigurationTests"] {
+    -config : Config
+    +nestedConfigClasses()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestDefaultConfigurationTests_Config["SpringBootTestDefaultConfigurationTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestGroovyConfigurationTests["SpringBootTestGroovyConfigurationTests"] {
+    -foo : String
+    +groovyConfigLoaded()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestGroovyConventionConfigurationTests["SpringBootTestGroovyConventionConfigurationTests"] {
+    -foo : String
+    +groovyConfigLoaded()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestJmxTests["SpringBootTestJmxTests"] {
+    -jmx : boolean
+    +disabledByDefault()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestJmxTests_Config["SpringBootTestJmxTests.Config"] {
+    +propertySourcesPlaceholderConfigurer() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestMixedConfigurationTests["SpringBootTestMixedConfigurationTests"] {
+    -config : Config
+    -foo : String
+    +mixedConfigClasses()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestMixedConfigurationTests_Config["SpringBootTestMixedConfigurationTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestTestRestTemplateDefinedByUser["SpringBootTestTestRestTemplateDefinedByUser"] {
+    +restTemplateIsUserDefined()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestTestRestTemplateDefinedByUser_Config["SpringBootTestTestRestTemplateDefinedByUser.Config"] {
+    +testRestTemplate() RestTemplate
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentContextHierarchyTests["SpringBootTestWebEnvironmentContextHierarchyTests"] {
+    -context : ApplicationContext
+    +testShouldOnlyStartSingleServer()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentContextHierarchyTests_ChildConfiguration["SpringBootTestWebEnvironmentContextHierarchyTests.ChildConfiguration"]
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentContextHierarchyTests_ParentConfiguration["SpringBootTestWebEnvironmentContextHierarchyTests.ParentConfiguration"]
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentDefinedPortTests["SpringBootTestWebEnvironmentDefinedPortTests"]
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentDefinedPortTests_Config["SpringBootTestWebEnvironmentDefinedPortTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentMockTests["SpringBootTestWebEnvironmentMockTests"] {
+    -context : WebApplicationContext
+    -servletContext : ServletContext
+    -value : int
+    +annotationAttributesOverridePropertiesFile()
+    +resourcePath()
+    +setsRequestContextHolder()
+    +validateWebApplicationContextIsSet()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentMockTests_Config["SpringBootTestWebEnvironmentMockTests.Config"] {
+    +propertyPlaceholder() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentMockWithWebAppConfigurationTests["SpringBootTestWebEnvironmentMockWithWebAppConfigurationTests"] {
+    -servletContext : ServletContext
+    +resourcePath()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentMockWithWebAppConfigurationTests_Config["SpringBootTestWebEnvironmentMockWithWebAppConfigurationTests.Config"] {
+    +propertyPlaceholder() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortCustomPortTests["SpringBootTestWebEnvironmentRandomPortCustomPortTests"] {
+    -environment : Environment
+    +validatePortIsNotOverwritten()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortCustomPortTests_Config["SpringBootTestWebEnvironmentRandomPortCustomPortTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortTests["SpringBootTestWebEnvironmentRandomPortTests"] {
+    +testRestTemplateShouldUseBuilder()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortTests_Config["SpringBootTestWebEnvironmentRandomPortTests.Config"] {
+    +restTemplateBuilder() RestTemplateBuilder
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortTests_MyConverter["SpringBootTestWebEnvironmentRandomPortTests.MyConverter"]
+  class java_org_springframework_boot_test_context_SpringBootTestWithClassesIntegrationTests["SpringBootTestWithClassesIntegrationTests"] {
+    -context : ApplicationContext
+    +thrown : ExpectedException
+    +injectsOnlyConfig()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWithClassesIntegrationTests_AdditionalConfig["SpringBootTestWithClassesIntegrationTests.AdditionalConfig"]
+  class java_org_springframework_boot_test_context_SpringBootTestWithClassesIntegrationTests_Config["SpringBootTestWithClassesIntegrationTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestWithContextConfigurationIntegrationTests["SpringBootTestWithContextConfigurationIntegrationTests"] {
+    -context : ApplicationContext
+    +thrown : ExpectedException
+    +injectsOnlyConfig()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWithContextConfigurationIntegrationTests_AdditionalConfig["SpringBootTestWithContextConfigurationIntegrationTests.AdditionalConfig"]
+  class java_org_springframework_boot_test_context_SpringBootTestWithContextConfigurationIntegrationTests_Config["SpringBootTestWithContextConfigurationIntegrationTests.Config"]
+  class java_org_springframework_boot_test_context_SpringBootTestWithTestPropertySourceTests["SpringBootTestWithTestPropertySourceTests"] {
+    -config : Config
+    +propertyFromBootTestPropertiesOverridesPropertyFromPropertySourceLocations()
+    +propertyFromPropertySourcePropertiesOverridesPropertyFromBootTestProperties()
+    +propertyFromPropertySourcePropertiesOverridesPropertyFromPropertySourceLocations()
+    +propertyFromSpringBootTestProperties()
+    +propertyFromTestPropertySourceLocations()
+    +propertyFromTestPropertySourceProperties()
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestWithTestPropertySourceTests_Config["SpringBootTestWithTestPropertySourceTests.Config"] {
+    -bootTestInlined : String
+    -bootTestInlinedOverridesPropertySourceLocation : String
+    -propertySourceInlined : String
+    -propertySourceInlinedOverridesBootTestInlined : String
+    -propertySourceInlinedOverridesPropertySourceLocation : String
+    -propertySourceLocation : String
+    +propertyPlaceholder() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_test_context_SpringBootTestXmlConventionConfigurationTests["SpringBootTestXmlConventionConfigurationTests"] {
+    -foo : String
+    +xmlConfigLoaded()
+  }
+  java_org_springframework_boot_test_context_ImportsContextCustomizer --> java_org_springframework_boot_test_context_ImportsContextCustomizer_ContextCustomizerKey : key
+  java_org_springframework_boot_test_context_ImportsContextCustomizer_ContextCustomizerKey --> java_org_springframework_boot_test_context_ImportsContextCustomizer_AnnotationFilter : ANNOTATION_FILTERS
+  java_org_springframework_boot_test_context_ImportsContextCustomizer_JavaLangAnnotationFilter ..|> java_org_springframework_boot_test_context_ImportsContextCustomizer_AnnotationFilter
+  java_org_springframework_boot_test_context_ImportsContextCustomizer_KotlinAnnotationFilter ..|> java_org_springframework_boot_test_context_ImportsContextCustomizer_AnnotationFilter
+  java_org_springframework_boot_test_context_ImportsContextCustomizer_SpockAnnotationFilter ..|> java_org_springframework_boot_test_context_ImportsContextCustomizer_AnnotationFilter
+  java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryIntegrationTests --> java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryIntegrationTests_ImportedBean : bean
+  java_org_springframework_boot_test_context_ImportsContextCustomizerFactoryTests --* java_org_springframework_boot_test_context_ImportsContextCustomizerFactory : factory
+  java_org_springframework_boot_test_context_SpringBootConfigurationFinderTests --* java_org_springframework_boot_test_context_SpringBootConfigurationFinder : finder
+  java_org_springframework_boot_test_context_SpringBootTestMixedConfigurationTests --> java_org_springframework_boot_test_context_SpringBootTestMixedConfigurationTests_Config : config
+  java_org_springframework_boot_test_context_SpringBootTestTestRestTemplateDefinedByUser --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests
+  java_org_springframework_boot_test_context_SpringBootTestTestRestTemplateDefinedByUser_Config --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentContextHierarchyTests_ChildConfiguration --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentContextHierarchyTests_ParentConfiguration --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentDefinedPortTests --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentDefinedPortTests_Config --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortCustomPortTests_Config --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortTests --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests
+  java_org_springframework_boot_test_context_SpringBootTestWebEnvironmentRandomPortTests_Config --|> java_org_springframework_boot_test_context_AbstractSpringBootTestEmbeddedWebEnvironmentTests_AbstractConfig

@@ -1,0 +1,183 @@
+classDiagram
+  class java_org_springframework_boot_devtools_livereload_Connection["Connection"] {
+    +WEBSOCKET_GUID : String
+    -WEBSOCKET_KEY_PATTERN : Pattern
+    -header : String
+    -inputStream : ConnectionInputStream
+    -logger : Log
+    -outputStream : ConnectionOutputStream
+    -running : boolean
+    -socket : Socket
+    -webSocket : boolean
+    ~Connection(socket: Socket, inputStream: InputStream, outputStream: OutputStream)
+    +close()
+    -getWebsocketAcceptResponse() String
+    -readWebSocketFrame()
+    +run()
+    -runWebSocket(header: String)
+    +triggerReload()
+    -writeWebSocketFrame(frame: Frame)
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionClosedException["ConnectionClosedException"] {
+    ~ConnectionClosedException()
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionInputStream["ConnectionInputStream"] {
+    -BUFFER_SIZE : int
+    -HEADER_END : String
+    ~ConnectionInputStream(in: InputStream)
+    +checkedRead() int
+    +checkedRead(buffer: byte[], offset: int, length: int) int
+    +readFully(buffer: byte[], offset: int, length: int)
+    +readHeader() String
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionInputStreamTests["ConnectionInputStreamTests"] {
+    -NO_BYTES : byte[]
+    +thrown : ExpectedException
+    +checkedRead()
+    +checkedReadArray()
+    +readFully()
+    +readHeader()
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionInputStreamTests_LimitedInputStream["ConnectionInputStreamTests.LimitedInputStream"] {
+    -max : int
+    #LimitedInputStream(in: InputStream, max: int)
+    +read(b: byte[], off: int, len: int) int
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionOutputStream["ConnectionOutputStream"] {
+    ~ConnectionOutputStream(out: OutputStream)
+    +write(b: byte[], off: int, len: int)
+    +writeHeaders()
+    +writeHttp(content: InputStream, contentType: String)
+  }
+  class java_org_springframework_boot_devtools_livereload_ConnectionOutputStreamTests["ConnectionOutputStreamTests"] {
+    +write()
+    +writeHeaders()
+    +writeHttp()
+  }
+  class java_org_springframework_boot_devtools_livereload_Frame["Frame"] {
+    -NO_BYTES : byte[]
+    -payload : byte[]
+    -type : Type
+    ~Frame(payload: String)
+    ~Frame(type: Type)
+    ~Frame(type: Type, payload: byte[])
+    +getPayload() byte[]
+    +getType() Type
+    +read(inputStream: ConnectionInputStream) Frame
+    +toString() String
+    +write(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_devtools_livereload_Frame_Type["Frame.Type"] {
+    -code : int
+    ~Type(code: int)
+    +forCode(code: int) Type
+  }
+  class java_org_springframework_boot_devtools_livereload_FrameTests["FrameTests"] {
+    +thrown : ExpectedException
+    -createString(length: int) String
+    -newConnectionInputStream(bytes: byte[]) ConnectionInputStream
+    +payloadMustNotBeNull()
+    +readBinary()
+    +readClose()
+    +readContinuation()
+    +readFragmentedNotSupported()
+    +readLargeFramesNotSupported()
+    +readLargeTextFrame()
+    +readMaskedTextFrame()
+    +readPing()
+    +readPong()
+    +readSmallTextFrame()
+    +textPayload()
+    +typeMustNotBeNull()
+    +typedPayload()
+    +writeLargePayload()
+    +writeSmallPayload()
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServer["LiveReloadServer"] {
+    +DEFAULT_PORT : int
+    -READ_TIMEOUT : int
+    -connections : List<Connection>
+    -executor : ExecutorService
+    -listenThread : Thread
+    -logger : Log
+    -monitor : Object
+    -port : int
+    -serverSocket : ServerSocket
+    -threadFactory : ThreadFactory
+    +LiveReloadServer()
+    +LiveReloadServer(port: int)
+    +LiveReloadServer(port: int, threadFactory: ThreadFactory)
+    +LiveReloadServer(threadFactory: ThreadFactory)
+    -acceptConnections()
+    -addConnection(connection: Connection)
+    -closeAllConnections()
+    #createConnection(socket: Socket, inputStream: InputStream, outputStream: OutputStream) Connection
+    +getPort() int
+    +isStarted() boolean
+    -removeConnection(connection: Connection)
+    +start()
+    +stop()
+    +triggerReload()
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServer_ConnectionHandler["LiveReloadServer.ConnectionHandler"] {
+    -inputStream : InputStream
+    -socket : Socket
+    ~ConnectionHandler(socket: Socket)
+    -handle()
+    +run()
+    -runConnection(connection: Connection)
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServer_WorkerThreadFactory["LiveReloadServer.WorkerThreadFactory"] {
+    -threadNumber : AtomicInteger
+    +newThread(r: Runnable) Thread
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServerTests["LiveReloadServerTests"] {
+    -HANDSHAKE : String
+    -port : int
+    -server : MonitoredLiveReloadServer
+    -awaitClosedException()
+    +clientClose()
+    -connect() LiveReloadWebSocketHandler
+    +main(args: String[])
+    +pingPong()
+    +serverClose()
+    +servesLivereloadJs()
+    +setUp()
+    +tearDown()
+    +triggerReload()
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_LiveReloadWebSocketHandler["LiveReloadServerTests.LiveReloadWebSocketHandler"] {
+    -closeStatus : CloseStatus
+    -helloLatch : CountDownLatch
+    -messages : List<String>
+    -pongCount : int
+    -session : WebSocketSession
+    +afterConnectionClosed(session: WebSocketSession, status: CloseStatus)
+    +afterConnectionEstablished(session: WebSocketSession)
+    +awaitHello()
+    +close()
+    +getCloseStatus() CloseStatus
+    +getMessages() List<String>
+    +getPongCount() int
+    #handlePongMessage(session: WebSocketSession, message: PongMessage)
+    #handleTextMessage(session: WebSocketSession, message: TextMessage)
+    +sendMessage(message: WebSocketMessage<?>)
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer["LiveReloadServerTests.MonitoredLiveReloadServer"] {
+    -closedExceptions : List<ConnectionClosedException>
+    -monitor : Object
+    ~MonitoredLiveReloadServer(port: int)
+    #createConnection(socket: java.net.Socket, inputStream: InputStream, outputStream: OutputStream) Connection
+    +getClosedExceptions() List<ConnectionClosedException>
+  }
+  class java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer_MonitoredConnection["LiveReloadServerTests.MonitoredLiveReloadServer.MonitoredConnection"] {
+    ~MonitoredConnection(socket: java.net.Socket, inputStream: InputStream, outputStream: OutputStream)
+    +run()
+  }
+  java_org_springframework_boot_devtools_livereload_Connection --> java_org_springframework_boot_devtools_livereload_ConnectionInputStream : inputStream
+  java_org_springframework_boot_devtools_livereload_Connection --> java_org_springframework_boot_devtools_livereload_ConnectionOutputStream : outputStream
+  java_org_springframework_boot_devtools_livereload_LiveReloadServer --* java_org_springframework_boot_devtools_livereload_Connection : connections
+  java_org_springframework_boot_devtools_livereload_LiveReloadServerTests --> java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer : server
+  java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer --* java_org_springframework_boot_devtools_livereload_ConnectionClosedException : closedExceptions
+  java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer --|> java_org_springframework_boot_devtools_livereload_LiveReloadServer
+  java_org_springframework_boot_devtools_livereload_LiveReloadServerTests_MonitoredLiveReloadServer_MonitoredConnection --|> java_org_springframework_boot_devtools_livereload_Connection

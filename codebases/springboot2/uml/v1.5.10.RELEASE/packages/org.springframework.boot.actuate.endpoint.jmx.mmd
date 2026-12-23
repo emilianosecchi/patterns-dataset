@@ -1,0 +1,153 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_jmx_AbstractJmxEndpoint["AbstractJmxEndpoint"] {
+    <<abstract>>
+    -dataConverter : DataConverter
+    -enabled : Boolean
+    -environment : Environment
+    +AbstractJmxEndpoint(objectMapper: ObjectMapper)
+    #convert(data: Object) Object
+    +getEndpointType() Class<? extends Endpoint>
+    #getEnvironment() Environment
+    +getIdentity() String
+    +isEnabled() boolean
+    +setEnabled(enabled: Boolean)
+    +setEnvironment(environment: Environment)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_AuditEventsJmxEndpoint["AuditEventsJmxEndpoint"] {
+    -DATE_FORMAT : String
+    -auditEventRepository : AuditEventRepository
+    +AuditEventsJmxEndpoint(objectMapper: ObjectMapper, auditEventRepository: AuditEventRepository)
+    +getData(dateAfter: String) Object
+    +getData(dateAfter: String, principal: String) Object
+    +getData(principal: String, dateAfter: String, type: String) Object
+    -parseDate(date: String) Date
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_DataConverter["DataConverter"] {
+    -listObject : JavaType
+    -mapStringObject : JavaType
+    -objectMapper : ObjectMapper
+    ~DataConverter(objectMapper: ObjectMapper)
+    +convert(data: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_DataEndpointMBean["DataEndpointMBean"] {
+    +DataEndpointMBean(beanName: String, endpoint: Endpoint<?>, objectMapper: ObjectMapper)
+    +getData() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean["EndpointMBean"] {
+    <<abstract>>
+    -dataConverter : DataConverter
+    -endpoint : Endpoint<?>
+    +EndpointMBean(beanName: String, endpoint: Endpoint<?>, objectMapper: ObjectMapper)
+    #convert(data: Object) Object
+    +getEndpoint() Endpoint<?>
+    +getEndpointClass() String
+    +getEndpointType() Class<? extends Endpoint>
+    +getIdentity() String
+    +isEnabled() boolean
+    +isSensitive() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporter["EndpointMBeanExporter"] {
+    +DEFAULT_DOMAIN : String
+    -applicationContext : ApplicationContext
+    -assembler : MetadataMBeanInfoAssembler
+    -attributeSource : AnnotationJmxAttributeSource
+    -autoStartup : boolean
+    -beanFactory : ListableBeanFactory
+    -defaultNamingStrategy : MetadataNamingStrategy
+    -domain : String
+    -ensureUniqueRuntimeObjectNames : boolean
+    -lifecycleLock : ReentrantLock
+    -logger : Log
+    -objectMapper : ObjectMapper
+    -objectNameStaticProperties : Properties
+    -phase : int
+    -registeredEndpoints : Set<Class<?>>
+    -running : boolean
+    +EndpointMBeanExporter()
+    +EndpointMBeanExporter(objectMapper: ObjectMapper)
+    #adaptEndpoint(beanName: String, endpoint: Endpoint<?>) JmxEndpoint
+    #doStart()
+    #getEndpointMBean(beanName: String, endpoint: Endpoint<?>) EndpointMBean
+    #getObjectName(bean: Object, beanKey: String) ObjectName
+    -getObjectName(jmxEndpoint: JmxEndpoint, beanKey: String) ObjectName
+    +getPhase() int
+    -getStaticNames() String
+    -isAnnotatedWithManagedResource(type: Class<?>) boolean
+    +isAutoStartup() boolean
+    +isRunning() boolean
+    #locateAndRegisterEndpoints()
+    -parentContextContainsSameBean(applicationContext: ApplicationContext, beanKey: String) boolean
+    #registerEndpoint(beanName: String, endpoint: Endpoint<?>)
+    -registerEndpoints(endpoints: Map<String, Endpoint>)
+    -registerJmxEndpoints(endpoints: Map<String, JmxEndpoint>)
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setBeanFactory(beanFactory: BeanFactory)
+    +setDomain(domain: String)
+    +setEnsureUniqueRuntimeObjectNames(ensureUniqueRuntimeObjectNames: boolean)
+    +setObjectNameStaticProperties(objectNameStaticProperties: Properties)
+    +start()
+    +stop()
+    +stop(callback: Runnable)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporter_EndpointJmxAttributeSource["EndpointMBeanExporter.EndpointJmxAttributeSource"] {
+    +getManagedResource(beanClass: Class<?>) org.springframework.jmx.export.metadata.ManagedResource
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporterTests["EndpointMBeanExporterTests"] {
+    ~context : GenericApplicationContext
+    +thrown : ExpectedException
+    +close()
+    -getObjectName(beanKey: String, context: GenericApplicationContext) ObjectName
+    -getObjectName(domain: String, beanKey: String, includeIdentity: boolean, applicationContext: ApplicationContext) ObjectName
+    +jsonListConversion()
+    +jsonMapConversionWithCustomObjectMapper()
+    +jsonMapConversionWithDefaultObjectMapper()
+    +loggerEndpointLowerCaseLogLevel()
+    +loggerEndpointUnknownLogLevel()
+    -registerLoggersEndpoint() MBeanExporter
+    +testRegistrationOfEnabledEndpoint()
+    +testRegistrationOfOneEndpoint()
+    +testRegistrationTwoEndpoints()
+    +testRegistrationWithDifferentDomain()
+    +testRegistrationWithDifferentDomainAndIdentity()
+    +testRegistrationWithDifferentDomainAndIdentityAndStaticNames()
+    +testRegistrationWithParentContext()
+    +testSkipRegistrationOfDisabledEndpoint()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporterTests_JsonListConversionEndpoint["EndpointMBeanExporterTests.JsonListConversionEndpoint"] {
+    +JsonListConversionEndpoint()
+    +invoke() List<Object>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporterTests_JsonMapConversionEndpoint["EndpointMBeanExporterTests.JsonMapConversionEndpoint"] {
+    +JsonMapConversionEndpoint()
+    +invoke() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporterTests_TestEndpoint["EndpointMBeanExporterTests.TestEndpoint"] {
+    +TestEndpoint()
+    +invoke() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanExporterTests_TestEndpoint2["EndpointMBeanExporterTests.TestEndpoint2"]
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpoint["JmxEndpoint"] {
+    <<interface>>
+    ~getEndpointType() Class<? extends Endpoint>
+    ~getIdentity() String
+    ~isEnabled() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_LoggersEndpointMBean["LoggersEndpointMBean"] {
+    +LoggersEndpointMBean(beanName: String, endpoint: Endpoint<?>, objectMapper: ObjectMapper)
+    +getEndpoint() LoggersEndpoint
+    +getLogger(loggerName: String) Object
+    +getLoggers() Object
+    +setLogLevel(loggerName: String, logLevel: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_ShutdownEndpointMBean["ShutdownEndpointMBean"] {
+    +ShutdownEndpointMBean(beanName: String, endpoint: Endpoint<?>, objectMapper: ObjectMapper)
+    +shutdown() Object
+  }
+  java_org_springframework_boot_actuate_endpoint_jmx_AbstractJmxEndpoint --> java_org_springframework_boot_actuate_endpoint_jmx_DataConverter : dataConverter
+  java_org_springframework_boot_actuate_endpoint_jmx_AbstractJmxEndpoint ..|> java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_AuditEventsJmxEndpoint --|> java_org_springframework_boot_actuate_endpoint_jmx_AbstractJmxEndpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_DataEndpointMBean --|> java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean --> java_org_springframework_boot_actuate_endpoint_jmx_DataConverter : dataConverter
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean ..|> java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_LoggersEndpointMBean --|> java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean
+  java_org_springframework_boot_actuate_endpoint_jmx_ShutdownEndpointMBean --|> java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean

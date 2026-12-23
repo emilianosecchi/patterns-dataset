@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_jmx_DefaultMetricNamingStrategy["DefaultMetricNamingStrategy"] {
+    -namingStrategy : ObjectNamingStrategy
+    +getObjectName(managedBean: Object, beanKey: String) ObjectName
+  }
+  class java_org_springframework_boot_actuate_metrics_jmx_DefaultMetricNamingStrategyTests["DefaultMetricNamingStrategyTests"] {
+    -strategy : DefaultMetricNamingStrategy
+    +onePeriod()
+    +simpleName()
+    +threePeriods()
+    +twoPeriods()
+  }
+  class java_org_springframework_boot_actuate_metrics_jmx_JmxMetricWriter["JmxMetricWriter"] {
+    -domain : String
+    -exporter : MBeanExporter
+    -logger : Log
+    -namingStrategy : ObjectNamingStrategy
+    -values : ConcurrentMap<String, MetricValue>
+    +JmxMetricWriter(exporter: MBeanExporter)
+    -getName(name: String, value: MetricValue) ObjectName
+    -getValue(name: String) MetricValue
+    +increment(delta: Delta<?>)
+    +increment(name: String, value: long)
+    +reset(name: String)
+    +set(name: String, value: double)
+    +set(value: Metric<?>)
+    +setDomain(domain: String)
+    +setNamingStrategy(namingStrategy: ObjectNamingStrategy)
+  }
+  class java_org_springframework_boot_actuate_metrics_jmx_JmxMetricWriter_MetricValue["JmxMetricWriter.MetricValue"] {
+    -lastUpdated : long
+    -value : double
+    +getLastUpdated() Date
+    +getValue() double
+    +increment(value: long)
+    +setValue(value: double)
+  }
+  java_org_springframework_boot_actuate_metrics_jmx_DefaultMetricNamingStrategyTests --* java_org_springframework_boot_actuate_metrics_jmx_DefaultMetricNamingStrategy : strategy
+  java_org_springframework_boot_actuate_metrics_jmx_JmxMetricWriter --* java_org_springframework_boot_actuate_metrics_jmx_JmxMetricWriter_MetricValue : values

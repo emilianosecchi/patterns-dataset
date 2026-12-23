@@ -1,0 +1,160 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests["AbstractSessionAutoConfigurationTests"] {
+    <<abstract>>
+    #context : AnnotationConfigWebApplicationContext
+    +close()
+    #getSessionTimeout(sessionRepository: SessionRepository<?>) Integer
+    #load()
+    #load(configs: Collection<Class<?>>)
+    #validateSessionRepository(type: Class<T>) T
+  }
+  class java_org_springframework_boot_autoconfigure_session_HashMapSessionConfiguration["HashMapSessionConfiguration"] {
+    +sessionRepository(properties: SessionProperties) SessionRepository<ExpiringSession>
+  }
+  class java_org_springframework_boot_autoconfigure_session_HazelcastSessionConfiguration["HazelcastSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_HazelcastSessionConfiguration_SpringBootHazelcastHttpSessionConfiguration["HazelcastSessionConfiguration.SpringBootHazelcastHttpSessionConfiguration"] {
+    +customize(sessionProperties: SessionProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionConfiguration["JdbcSessionConfiguration"] {
+    +jdbcSessionDatabaseInitializer(dataSource: DataSource, resourceLoader: ResourceLoader, properties: SessionProperties) JdbcSessionDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionConfiguration_SpringBootJdbcHttpSessionConfiguration["JdbcSessionConfiguration.SpringBootJdbcHttpSessionConfiguration"] {
+    +customize(sessionProperties: SessionProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionDatabaseInitializer["JdbcSessionDatabaseInitializer"] {
+    -properties : SessionProperties.Jdbc
+    +JdbcSessionDatabaseInitializer(dataSource: DataSource, resourceLoader: ResourceLoader, properties: SessionProperties)
+    #getSchemaLocation() String
+    #isEnabled() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_session_MongoSessionConfiguration["MongoSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_MongoSessionConfiguration_SpringBootMongoHttpSessionConfiguration["MongoSessionConfiguration.SpringBootMongoHttpSessionConfiguration"] {
+    +customize(sessionProperties: SessionProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_session_NoOpSessionConfiguration["NoOpSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration["RedisSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration_SpringBootRedisHttpSessionConfiguration["RedisSessionConfiguration.SpringBootRedisHttpSessionConfiguration"] {
+    -sessionProperties : SessionProperties
+    +customize(sessionProperties: SessionProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration["SessionAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_SessionConfigurationImportSelector["SessionAutoConfiguration.SessionConfigurationImportSelector"] {
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_SessionRepositoryValidator["SessionAutoConfiguration.SessionRepositoryValidator"] {
+    -sessionProperties : SessionProperties
+    -sessionRepositoryProvider : ObjectProvider<SessionRepository<?>>
+    ~SessionRepositoryValidator(sessionProperties: SessionProperties, sessionRepositoryProvider: ObjectProvider<SessionRepository<?>>)
+    +checkSessionRepository()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests["SessionAutoConfigurationHazelcastTests"] {
+    +customFlushMode()
+    +customMapName()
+    +defaultConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests_HazelcastConfiguration["SessionAutoConfigurationHazelcastTests.HazelcastConfiguration"] {
+    +hazelcastInstance() HazelcastInstance
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests["SessionAutoConfigurationJdbcTests"] {
+    +thrown : ExpectedException
+    +customTableName()
+    +customTableNameWithDefaultSchemaDisablesInitializer()
+    +defaultConfig()
+    +disableDatabaseInitializer()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests["SessionAutoConfigurationRedisTests"] {
+    +redis : RedisTestServer
+    +redisSessionStore()
+    +redisSessionStoreWithCustomizations()
+    -validateSpringSessionUsesRedis()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests["SessionAutoConfigurationTests"] {
+    +thrown : ExpectedException
+    +autoConfigurationDisabledIfStoreTypeSetToNone()
+    +backOffIfSessionRepositoryIsPresent()
+    +contextFailsIfStoreTypeNotAvailable()
+    +contextFailsIfStoreTypeNotSet()
+    +hashMapSessionStore()
+    +hashMapSessionStoreCustomTimeout()
+    +mongoSessionStore()
+    +mongoSessionStoreWithCustomizations()
+    +springSessionTimeoutIsNotAValidProperty()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_SessionRepositoryConfiguration["SessionAutoConfigurationTests.SessionRepositoryConfiguration"] {
+    +mySessionRepository() SessionRepository<?>
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionCondition["SessionCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties["SessionProperties"] {
+    -hazelcast : Hazelcast
+    -jdbc : Jdbc
+    -mongo : Mongo
+    -redis : Redis
+    -storeType : StoreType
+    -timeout : Integer
+    +SessionProperties(serverProperties: ObjectProvider<ServerProperties>)
+    +getHazelcast() Hazelcast
+    +getJdbc() Jdbc
+    +getMongo() Mongo
+    +getRedis() Redis
+    +getStoreType() StoreType
+    +getTimeout() Integer
+    +setStoreType(storeType: StoreType)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Hazelcast["SessionProperties.Hazelcast"] {
+    -flushMode : HazelcastFlushMode
+    -mapName : String
+    +getFlushMode() HazelcastFlushMode
+    +getMapName() String
+    +setFlushMode(flushMode: HazelcastFlushMode)
+    +setMapName(mapName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Jdbc["SessionProperties.Jdbc"] {
+    -DEFAULT_SCHEMA_LOCATION : String
+    -DEFAULT_TABLE_NAME : String
+    -initializer : Initializer
+    -schema : String
+    -tableName : String
+    +getInitializer() Initializer
+    +getSchema() String
+    +getTableName() String
+    +setSchema(schema: String)
+    +setTableName(tableName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Jdbc_Initializer["SessionProperties.Jdbc.Initializer"] {
+    -enabled : Boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Mongo["SessionProperties.Mongo"] {
+    -collectionName : String
+    +getCollectionName() String
+    +setCollectionName(collectionName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Redis["SessionProperties.Redis"] {
+    -flushMode : RedisFlushMode
+    -namespace : String
+    +getFlushMode() RedisFlushMode
+    +getNamespace() String
+    +setFlushMode(flushMode: RedisFlushMode)
+    +setNamespace(namespace: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionStoreMappings["SessionStoreMappings"] {
+    -MAPPINGS : Map<StoreType, Class<?>>
+    -SessionStoreMappings()
+    +getConfigurationClass(sessionStoreType: StoreType) String
+    +getType(configurationClassName: String) StoreType
+  }
+  class java_org_springframework_boot_autoconfigure_session_StoreType["StoreType"]
+  java_org_springframework_boot_autoconfigure_session_JdbcSessionDatabaseInitializer --> java_org_springframework_boot_autoconfigure_session_SessionProperties_Jdbc : properties
+  java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration_SpringBootRedisHttpSessionConfiguration --> java_org_springframework_boot_autoconfigure_session_SessionProperties : sessionProperties
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_SessionRepositoryValidator --> java_org_springframework_boot_autoconfigure_session_SessionProperties : sessionProperties
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionProperties --> java_org_springframework_boot_autoconfigure_session_StoreType : storeType
+  java_org_springframework_boot_autoconfigure_session_SessionProperties --* java_org_springframework_boot_autoconfigure_session_SessionProperties_Jdbc : jdbc
+  java_org_springframework_boot_autoconfigure_session_SessionProperties --* java_org_springframework_boot_autoconfigure_session_SessionProperties_Mongo : mongo
+  java_org_springframework_boot_autoconfigure_session_SessionStoreMappings --> java_org_springframework_boot_autoconfigure_session_StoreType : MAPPINGS

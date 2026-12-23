@@ -1,0 +1,135 @@
+classDiagram
+  class java_org_springframework_boot_loader_archive_Archive["Archive"] {
+    <<interface>>
+    ~getManifest() Manifest
+    ~getNestedArchives(filter: EntryFilter) List<Archive>
+    ~getUrl() URL
+  }
+  class java_org_springframework_boot_loader_archive_Archive_Entry["Archive.Entry"] {
+    <<interface>>
+    ~getName() String
+    ~isDirectory() boolean
+  }
+  class java_org_springframework_boot_loader_archive_Archive_EntryFilter["Archive.EntryFilter"] {
+    <<interface>>
+    ~matches(entry: Entry) boolean
+  }
+  class java_org_springframework_boot_loader_archive_ExplodedArchive["ExplodedArchive"] {
+    -SKIPPED_NAMES : Set<String>
+    -manifest : Manifest
+    -manifestFile : File
+    -recursive : boolean
+    -root : File
+    +ExplodedArchive(root: File)
+    +ExplodedArchive(root: File, recursive: boolean)
+    +getManifest() Manifest
+    -getManifestFile(root: File) File
+    #getNestedArchive(entry: Entry) Archive
+    +getNestedArchives(filter: EntryFilter) List<Archive>
+    +getUrl() URL
+    +iterator() Iterator<Entry>
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_archive_ExplodedArchive_FileEntry["ExplodedArchive.FileEntry"] {
+    -file : File
+    -name : String
+    ~FileEntry(name: String, file: File)
+    +getFile() File
+    +getName() String
+    +isDirectory() boolean
+  }
+  class java_org_springframework_boot_loader_archive_ExplodedArchive_FileEntryIterator["ExplodedArchive.FileEntryIterator"] {
+    -current : File
+    -entryComparator : Comparator<File>
+    -recursive : boolean
+    -root : File
+    -stack : Deque<Iterator<File>>
+    ~FileEntryIterator(root: File, recursive: boolean)
+    +hasNext() boolean
+    -listFiles(file: File) Iterator<File>
+    +next() Entry
+    -poll() File
+    +remove()
+  }
+  class java_org_springframework_boot_loader_archive_ExplodedArchive_FileEntryIterator_EntryComparator["ExplodedArchive.FileEntryIterator.EntryComparator"] {
+    +compare(o1: File, o2: File) int
+  }
+  class java_org_springframework_boot_loader_archive_ExplodedArchiveTests["ExplodedArchiveTests"] {
+    -archive : ExplodedArchive
+    -rootFolder : File
+    +temporaryFolder : TemporaryFolder
+    -copy(in: InputStream, out: OutputStream)
+    -createArchive()
+    -createArchive(folderName: String)
+    +getEntries()
+    -getEntriesMap(archive: Archive) Map<String, Archive.Entry>
+    +getManifest()
+    +getNestedArchive()
+    +getNonRecursiveEntriesForRoot()
+    +getNonRecursiveManifest()
+    +getNonRecursiveManifestEvenIfNonRecursive()
+    +getResourceAsStream()
+    +getResourceAsStreamNonRecursive()
+    +getUrl()
+    +getUrlWithSpaceInPath()
+    +nestedDirArchive()
+    +setup()
+  }
+  class java_org_springframework_boot_loader_archive_JarFileArchive["JarFileArchive"] {
+    -BUFFER_SIZE : int
+    -UNPACK_MARKER : String
+    -jarFile : JarFile
+    -tempUnpackFolder : File
+    -url : URL
+    +JarFileArchive(file: File)
+    +JarFileArchive(file: File, url: URL)
+    +JarFileArchive(jarFile: JarFile)
+    -createUnpackFolder(parent: File) File
+    +getManifest() Manifest
+    #getNestedArchive(entry: Entry) Archive
+    +getNestedArchives(filter: EntryFilter) List<Archive>
+    -getTempUnpackFolder() File
+    -getUnpackedNestedArchive(jarEntry: JarEntry) Archive
+    +getUrl() URL
+    +iterator() Iterator<Entry>
+    +toString() String
+    -unpack(entry: JarEntry, file: File)
+  }
+  class java_org_springframework_boot_loader_archive_JarFileArchive_EntryIterator["JarFileArchive.EntryIterator"] {
+    -enumeration : Enumeration<JarEntry>
+    ~EntryIterator(enumeration: Enumeration<JarEntry>)
+    +hasNext() boolean
+    +next() Entry
+    +remove()
+  }
+  class java_org_springframework_boot_loader_archive_JarFileArchive_JarFileEntry["JarFileArchive.JarFileEntry"] {
+    -jarEntry : JarEntry
+    ~JarFileEntry(jarEntry: JarEntry)
+    +getJarEntry() JarEntry
+    +getName() String
+    +isDirectory() boolean
+  }
+  class java_org_springframework_boot_loader_archive_JarFileArchiveTests["JarFileArchiveTests"] {
+    -archive : JarFileArchive
+    -rootJarFile : File
+    -rootJarFileUrl : String
+    +temporaryFolder : TemporaryFolder
+    +thrown : ExpectedException
+    +getEntries()
+    -getEntriesMap(archive: Archive) Map<String, Archive.Entry>
+    +getManifest()
+    +getNestedArchive()
+    +getNestedUnpackedArchive()
+    +getUrl()
+    +nestedZip64ArchivesAreHandledGracefully()
+    +setup()
+    -setup(unpackNested: boolean)
+    +unpackedLocationsAreUniquePerArchive()
+    +unpackedLocationsFromSameArchiveShareSameParent()
+    -writeZip64Jar() byte[]
+    +zip64ArchivesAreHandledGracefully()
+  }
+  java_org_springframework_boot_loader_archive_ExplodedArchive ..|> java_org_springframework_boot_loader_archive_Archive
+  java_org_springframework_boot_loader_archive_ExplodedArchiveTests --> java_org_springframework_boot_loader_archive_ExplodedArchive : archive
+  java_org_springframework_boot_loader_archive_JarFileArchive ..|> java_org_springframework_boot_loader_archive_Archive
+  java_org_springframework_boot_loader_archive_JarFileArchiveTests --> java_org_springframework_boot_loader_archive_JarFileArchive : archive

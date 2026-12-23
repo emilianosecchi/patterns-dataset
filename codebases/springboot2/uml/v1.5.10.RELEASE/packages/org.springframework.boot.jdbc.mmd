@@ -1,0 +1,85 @@
+classDiagram
+  class java_org_springframework_boot_jdbc_BasicDataSourceExample["BasicDataSourceExample"]
+  class java_org_springframework_boot_jdbc_BasicDataSourceExample_BasicDataSourceConfiguration["BasicDataSourceExample.BasicDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_jdbc_BasicDataSourceExampleTests["BasicDataSourceExampleTests"] {
+    -context : ApplicationContext
+    +validateConfiguration()
+  }
+  class java_org_springframework_boot_jdbc_CompleteTwoDataSourcesExample["CompleteTwoDataSourcesExample"]
+  class java_org_springframework_boot_jdbc_CompleteTwoDataSourcesExample_CompleteDataSourcesConfiguration["CompleteTwoDataSourcesExample.CompleteDataSourcesConfiguration"] {
+    +barDataSource() DataSource
+    +barDataSourceProperties() DataSourceProperties
+    +fooDataSource() DataSource
+    +fooDataSourceProperties() DataSourceProperties
+  }
+  class java_org_springframework_boot_jdbc_CompleteTwoDataSourcesExampleTests["CompleteTwoDataSourcesExampleTests"] {
+    -context : ApplicationContext
+    +validateConfiguration()
+  }
+  class java_org_springframework_boot_jdbc_ConfigurableDataSourceExample["ConfigurableDataSourceExample"]
+  class java_org_springframework_boot_jdbc_ConfigurableDataSourceExample_ConfigurableDataSourceConfiguration["ConfigurableDataSourceExample.ConfigurableDataSourceConfiguration"] {
+    +dataSource(properties: DataSourceProperties) HikariDataSource
+    +dataSourceProperties() DataSourceProperties
+  }
+  class java_org_springframework_boot_jdbc_ConfigurableDataSourceExampleTests["ConfigurableDataSourceExampleTests"] {
+    -context : ApplicationContext
+    +validateConfiguration()
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriver["DatabaseDriver"] {
+    -driverClassName : String
+    -productName : String
+    -validationQuery : String
+    -xaDataSourceClassName : String
+    ~DatabaseDriver(productName: String, driverClassName: String)
+    ~DatabaseDriver(productName: String, driverClassName: String, xaDataSourceClassName: String)
+    ~DatabaseDriver(productName: String, driverClassName: String, xaDataSourceClassName: String, validationQuery: String)
+    +fromJdbcUrl(url: String) DatabaseDriver
+    +fromProductName(productName: String) DatabaseDriver
+    +getDriverClassName() String
+    +getId() String
+    #getUrlPrefixes() Collection<String>
+    +getValidationQuery() String
+    +getXaDataSourceClassName() String
+    #matchProductName(productName: String) boolean
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriverClassNameTests["DatabaseDriverClassNameTests"] {
+    -className : String
+    -excludedDrivers : EnumSet<DatabaseDriver>
+    -requiredType : Class<?>
+    +DatabaseDriverClassNameTests(driver: DatabaseDriver, className: String, requiredType: Class<?>)
+    +databaseClassIsOfRequiredType()
+    -getInterfaceNames(className: String) List<String>
+    +parameters() List<Object[]>
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriverTests["DatabaseDriverTests"] {
+    +thrown : ExpectedException
+    +classNameForKnownDatabase()
+    +databaseJdbcUrlLookups()
+    +databaseProductNameLookups()
+    +failureOnMalformedJdbcUrl()
+    +nullClassNameForUnknownDatabase()
+    +unknownOnNullJdbcUrl()
+    +unknownOnNullProductName()
+  }
+  class java_org_springframework_boot_jdbc_SampleApp["SampleApp"]
+  class java_org_springframework_boot_jdbc_SimpleDataSourceExample["SimpleDataSourceExample"]
+  class java_org_springframework_boot_jdbc_SimpleDataSourceExample_SimpleDataSourceConfiguration["SimpleDataSourceExample.SimpleDataSourceConfiguration"] {
+    +dataSource() HikariDataSource
+  }
+  class java_org_springframework_boot_jdbc_SimpleDataSourceExampleTests["SimpleDataSourceExampleTests"] {
+    -context : ApplicationContext
+    +validateConfiguration()
+  }
+  class java_org_springframework_boot_jdbc_SimpleTwoDataSourcesExample["SimpleTwoDataSourcesExample"]
+  class java_org_springframework_boot_jdbc_SimpleTwoDataSourcesExample_SimpleDataSourcesConfiguration["SimpleTwoDataSourcesExample.SimpleDataSourcesConfiguration"] {
+    +barDataSource() BasicDataSource
+    +fooDataSource() DataSource
+    +fooDataSourceProperties() DataSourceProperties
+  }
+  class java_org_springframework_boot_jdbc_SimpleTwoDataSourcesExampleTests["SimpleTwoDataSourcesExampleTests"] {
+    -context : ApplicationContext
+    +validateConfiguration()
+  }
+  java_org_springframework_boot_jdbc_DatabaseDriverClassNameTests --> java_org_springframework_boot_jdbc_DatabaseDriver : excludedDrivers

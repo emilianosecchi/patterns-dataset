@@ -1,0 +1,30 @@
+classDiagram
+  class java_org_springframework_boot_cloud_CloudFoundryVcapEnvironmentPostProcessor["CloudFoundryVcapEnvironmentPostProcessor"] {
+    -VCAP_APPLICATION : String
+    -VCAP_SERVICES : String
+    -logger : Log
+    -order : int
+    -parser : JsonParser
+    -addWithPrefix(properties: Properties, other: Properties, prefix: String)
+    -extractPropertiesFromApplication(properties: Properties, map: Map<String, Object>)
+    -extractPropertiesFromServices(properties: Properties, map: Map<String, Object>)
+    -flatten(properties: Properties, input: Map<String, Object>, path: String)
+    -getFullKey(path: String, key: String) String
+    +getOrder() int
+    -getPropertiesFromApplication(environment: Environment) Properties
+    -getPropertiesFromServices(environment: Environment) Properties
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_cloud_CloudPlatform["CloudPlatform"] {
+    +getActive(environment: Environment) CloudPlatform
+    +isActive(environment: Environment) boolean
+    +isUsingForwardHeaders() boolean
+  }
+  class java_org_springframework_boot_cloud_CloudPlatformTests["CloudPlatformTests"] {
+    +getActiveWhenEnvironmentIsNullShouldReturnNull()
+    +getActiveWhenHasDynoShouldReturnHeroku()
+    +getActiveWhenHasVcapApplicationShouldReturnCloudFoundry()
+    +getActiveWhenHasVcapServicesShouldReturnCloudFoundry()
+    +getActiveWhenNotInCloudShouldReturnNull()
+  }

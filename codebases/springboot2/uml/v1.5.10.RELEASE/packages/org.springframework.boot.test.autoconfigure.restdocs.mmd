@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_restdocs_ContentContainingCondition["ContentContainingCondition"] {
+    -toContain : String
+    ~ContentContainingCondition(toContain: String)
+    +matches(value: File) boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsAutoConfiguration["RestDocsAutoConfiguration"] {
+    +restDocsMockMvcConfigurer(configurationCustomizerProvider: ObjectProvider<RestDocsMockMvcConfigurationCustomizer>, contextProvider: RestDocumentationContextProvider) MockMvcRestDocumentationConfigurer
+    +restDocumentationConfigurer(configurer: MockMvcRestDocumentationConfigurer, resultHandler: ObjectProvider<RestDocumentationResultHandler>) RestDocsMockMvcBuilderCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsAutoConfigurationAdvancedConfigurationIntegrationTests["RestDocsAutoConfigurationAdvancedConfigurationIntegrationTests"] {
+    -documentationHandler : RestDocumentationResultHandler
+    -mvc : MockMvc
+    -contentContaining(toContain: String) Condition<File>
+    +deleteSnippets()
+    +snippetGeneration()
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsAutoConfigurationAdvancedConfigurationIntegrationTests_CustomizationConfiguration["RestDocsAutoConfigurationAdvancedConfigurationIntegrationTests.CustomizationConfiguration"] {
+    +customize(configurer: MockMvcRestDocumentationConfigurer)
+    +restDocumentation() RestDocumentationResultHandler
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsAutoConfigurationIntegrationTests["RestDocsAutoConfigurationIntegrationTests"] {
+    -mvc : MockMvc
+    -contentContaining(toContain: String) Condition<File>
+    +defaultSnippetsAreWritten()
+    +deleteSnippets()
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsMockMvcBuilderCustomizer["RestDocsMockMvcBuilderCustomizer"] {
+    -delegate : MockMvcRestDocumentationConfigurer
+    -resultHandler : RestDocumentationResultHandler
+    -uriHost : String
+    -uriPort : Integer
+    -uriScheme : String
+    ~RestDocsMockMvcBuilderCustomizer(delegate: MockMvcRestDocumentationConfigurer, resultHandler: RestDocumentationResultHandler)
+    +afterPropertiesSet()
+    +customize(builder: ConfigurableMockMvcBuilder<?>)
+    +getUriHost() String
+    +getUriPort() Integer
+    +getUriScheme() String
+    +setUriHost(uriHost: String)
+    +setUriPort(uriPort: Integer)
+    +setUriScheme(uriScheme: String)
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsMockMvcConfigurationCustomizer["RestDocsMockMvcConfigurationCustomizer"] {
+    <<interface>>
+    ~customize(configurer: MockMvcRestDocumentationConfigurer)
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsTestApplication["RestDocsTestApplication"]
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsTestController["RestDocsTestController"] {
+    +index() Map<String, Object>
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsTestExecutionListener["RestDocsTestExecutionListener"] {
+    -REST_DOCS_CLASS : String
+    +afterTestMethod(testContext: TestContext)
+    +beforeTestMethod(testContext: TestContext)
+    -restDocsIsPresent() boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsTestExecutionListener_DocumentationHandler["RestDocsTestExecutionListener.DocumentationHandler"] {
+    -afterTestMethod(testContext: TestContext)
+    -beforeTestMethod(testContext: TestContext)
+    -findManualRestDocumentation(testContext: TestContext) ManualRestDocumentation
+  }
+  class java_org_springframework_boot_test_autoconfigure_restdocs_RestDocumentationContextProviderRegistrar["RestDocumentationContextProviderRegistrar"] {
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsAutoConfigurationAdvancedConfigurationIntegrationTests_CustomizationConfiguration ..|> java_org_springframework_boot_test_autoconfigure_restdocs_RestDocsMockMvcConfigurationCustomizer

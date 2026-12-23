@@ -1,0 +1,144 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_AbstractCommand["AbstractCommand"] {
+    <<abstract>>
+    -description : String
+    -name : String
+    #AbstractCommand(name: String, description: String)
+    +getDescription() String
+    +getExamples() Collection<HelpExample>
+    +getHelp() String
+    +getName() String
+    +getOptionsHelp() Collection<OptionHelp>
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_Command["Command"] {
+    <<interface>>
+    ~getDescription() String
+    ~getExamples() Collection<HelpExample>
+    ~getHelp() String
+    ~getName() String
+    ~getOptionsHelp() Collection<OptionHelp>
+    ~getUsageHelp() String
+    ~run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_CommandException["CommandException"] {
+    -options : EnumSet<Option>
+    -serialVersionUID : long
+    +CommandException()
+    +CommandException(cause: Throwable)
+    +CommandException(message: String)
+    +CommandException(message: String, cause: Throwable)
+    -asEnumSet(options: Option[]) EnumSet<Option>
+    +getOptions() Set<Option>
+  }
+  class java_org_springframework_boot_cli_command_CommandException_Option["CommandException.Option"]
+  class java_org_springframework_boot_cli_command_CommandFactory["CommandFactory"] {
+    <<interface>>
+    ~getCommands() Collection<Command>
+  }
+  class java_org_springframework_boot_cli_command_CommandRunner["CommandRunner"] {
+    -NO_EXCEPTION_OPTIONS : Set<CommandException.Option>
+    -commands : List<Command>
+    -hiddenCommandClasses : Class<?>[]
+    -name : String
+    -optionCommandClasses : Class<?>[]
+    +CommandRunner(name: String)
+    +addCommand(command: Command)
+    +addCommands(commands: Iterable<Command>)
+    #afterRun(command: Command)
+    #beforeRun(command: Command)
+    #errorMessage(message: String) boolean
+    +findCommand(name: String) Command
+    #getCommands() List<Command>
+    +getName() String
+    -handleError(debug: boolean, ex: Exception) int
+    -isCommandInstanceOf(command: Command, commandClasses: Class<?>[]) boolean
+    -isHiddenCommand(command: Command) boolean
+    +isOptionCommand(command: Command) boolean
+    +iterator() Iterator<Command>
+    #printStackTrace(ex: Exception)
+    -removeDebugFlags(args: String[]) String[]
+    #run() ExitStatus
+    +runAndHandleErrors() int
+    +setHiddenCommands()
+    +setOptionCommands()
+    #showUsage()
+  }
+  class java_org_springframework_boot_cli_command_CommandRunnerIntegrationTests["CommandRunnerIntegrationTests"] {
+    +output : OutputCapture
+    +debugAddsAutoconfigReport()
+    +debugSwitchedOffForAppArgs()
+  }
+  class java_org_springframework_boot_cli_command_CommandRunnerTests["CommandRunnerTests"] {
+    -anotherCommand : Command
+    -calls : Set<Call>
+    -commandRunner : CommandRunner
+    -loader : ClassLoader
+    -regularCommand : Command
+    -shellCommand : Command
+    +thrown : ExpectedException
+    +appArguments()
+    +close()
+    +exceptionMessages()
+    +handlesExceptionWithDashD()
+    +handlesExceptionWithDashDashDebug()
+    +handlesNoSuchCommand()
+    +handlesRegularExceptionWithMessage()
+    +handlesRegularExceptionWithoutMessage()
+    +handlesSuccess()
+    +help()
+    +helpNoCommand()
+    +helpUnknownCommand()
+    +missingCommand()
+    +runCommand()
+    +runWithoutArguments()
+    +setup()
+  }
+  class java_org_springframework_boot_cli_command_CommandRunnerTests_Call["CommandRunnerTests.Call"]
+  class java_org_springframework_boot_cli_command_HelpExample["HelpExample"] {
+    -description : String
+    -example : String
+    +HelpExample(description: String, example: String)
+    +getDescription() String
+    +getExample() String
+  }
+  class java_org_springframework_boot_cli_command_NoArgumentsException["NoArgumentsException"] {
+    -serialVersionUID : long
+  }
+  class java_org_springframework_boot_cli_command_NoHelpCommandArgumentsException["NoHelpCommandArgumentsException"] {
+    -serialVersionUID : long
+    +NoHelpCommandArgumentsException()
+  }
+  class java_org_springframework_boot_cli_command_NoSuchCommandException["NoSuchCommandException"] {
+    -serialVersionUID : long
+    +NoSuchCommandException(name: String)
+  }
+  class java_org_springframework_boot_cli_command_OptionParsingCommand["OptionParsingCommand"] {
+    <<abstract>>
+    -handler : OptionHandler
+    #OptionParsingCommand(name: String, description: String, handler: OptionHandler)
+    #getHandler() OptionHandler
+    +getHelp() String
+    +getOptionsHelp() Collection<OptionHelp>
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_OptionParsingCommandTests["OptionParsingCommandTests"] {
+    +optionHelp()
+  }
+  class java_org_springframework_boot_cli_command_OptionParsingCommandTests_TestOptionParsingCommand["OptionParsingCommandTests.TestOptionParsingCommand"] {
+    ~TestOptionParsingCommand(name: String, description: String, handler: OptionHandler)
+  }
+  java_org_springframework_boot_cli_command_AbstractCommand ..|> java_org_springframework_boot_cli_command_Command
+  java_org_springframework_boot_cli_command_CommandException --> java_org_springframework_boot_cli_command_CommandException_Option : options
+  java_org_springframework_boot_cli_command_CommandRunner --> java_org_springframework_boot_cli_command_CommandException_Option : NO_EXCEPTION_OPTIONS
+  java_org_springframework_boot_cli_command_CommandRunner --* java_org_springframework_boot_cli_command_Command : commands
+  java_org_springframework_boot_cli_command_CommandRunnerTests --> java_org_springframework_boot_cli_command_Command : anotherCommand
+  java_org_springframework_boot_cli_command_CommandRunnerTests --> java_org_springframework_boot_cli_command_Command : regularCommand
+  java_org_springframework_boot_cli_command_CommandRunnerTests --> java_org_springframework_boot_cli_command_Command : shellCommand
+  java_org_springframework_boot_cli_command_CommandRunnerTests --> java_org_springframework_boot_cli_command_CommandRunner : commandRunner
+  java_org_springframework_boot_cli_command_CommandRunnerTests --> java_org_springframework_boot_cli_command_CommandRunnerTests_Call : calls
+  java_org_springframework_boot_cli_command_NoArgumentsException --|> java_org_springframework_boot_cli_command_CommandException
+  java_org_springframework_boot_cli_command_NoHelpCommandArgumentsException --|> java_org_springframework_boot_cli_command_CommandException
+  java_org_springframework_boot_cli_command_NoSuchCommandException --|> java_org_springframework_boot_cli_command_CommandException
+  java_org_springframework_boot_cli_command_OptionParsingCommand --|> java_org_springframework_boot_cli_command_AbstractCommand
+  java_org_springframework_boot_cli_command_OptionParsingCommandTests_TestOptionParsingCommand --|> java_org_springframework_boot_cli_command_OptionParsingCommand

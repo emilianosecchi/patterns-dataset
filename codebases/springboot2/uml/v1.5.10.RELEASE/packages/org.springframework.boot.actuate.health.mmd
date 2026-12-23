@@ -1,0 +1,397 @@
+classDiagram
+  class java_org_springframework_boot_actuate_health_AbstractHealthAggregator["AbstractHealthAggregator"] {
+    <<abstract>>
+    +aggregate(healths: Map<String, Health>) Health
+    #aggregateDetails(healths: Map<String, Health>) Map<String, Object>
+    #aggregateStatus(candidates: List<Status>) Status
+  }
+  class java_org_springframework_boot_actuate_health_AbstractHealthIndicator["AbstractHealthIndicator"] {
+    <<abstract>>
+    -logger : Log
+    #doHealthCheck(builder: Health.Builder)
+    +health() Health
+  }
+  class java_org_springframework_boot_actuate_health_ApplicationHealthIndicator["ApplicationHealthIndicator"] {
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_ApplicationHealthIndicatorTests["ApplicationHealthIndicatorTests"] {
+    +indicatesUp()
+  }
+  class java_org_springframework_boot_actuate_health_CassandraHealthIndicator["CassandraHealthIndicator"] {
+    -cassandraOperations : CassandraOperations
+    +CassandraHealthIndicator(cassandraOperations: CassandraOperations)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_CompositeHealthIndicator["CompositeHealthIndicator"] {
+    -healthAggregator : HealthAggregator
+    -indicators : Map<String, HealthIndicator>
+    +CompositeHealthIndicator(healthAggregator: HealthAggregator)
+    +CompositeHealthIndicator(healthAggregator: HealthAggregator, indicators: Map<String, HealthIndicator>)
+    +addHealthIndicator(name: String, indicator: HealthIndicator)
+    +health() Health
+  }
+  class java_org_springframework_boot_actuate_health_CompositeHealthIndicatorTests["CompositeHealthIndicatorTests"] {
+    -healthAggregator : HealthAggregator
+    -one : HealthIndicator
+    -three : HealthIndicator
+    -two : HealthIndicator
+    +createWithIndicators()
+    +createWithIndicatorsAndAdd()
+    +createWithoutAndAdd()
+    +setup()
+    +testSerialization()
+  }
+  class java_org_springframework_boot_actuate_health_CouchbaseHealthIndicator["CouchbaseHealthIndicator"] {
+    -couchbaseOperations : CouchbaseOperations
+    +CouchbaseHealthIndicator(couchbaseOperations: CouchbaseOperations)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_DataSourceHealthIndicator["DataSourceHealthIndicator"] {
+    -DEFAULT_QUERY : String
+    -dataSource : DataSource
+    -jdbcTemplate : JdbcTemplate
+    -query : String
+    +DataSourceHealthIndicator()
+    +DataSourceHealthIndicator(dataSource: DataSource)
+    +DataSourceHealthIndicator(dataSource: DataSource, query: String)
+    +afterPropertiesSet()
+    -doDataSourceHealthCheck(builder: Health.Builder)
+    #doHealthCheck(builder: Health.Builder)
+    -getProduct() String
+    +getQuery() String
+    #getValidationQuery(product: String) String
+    +setDataSource(dataSource: DataSource)
+    +setQuery(query: String)
+  }
+  class java_org_springframework_boot_actuate_health_DataSourceHealthIndicator_SingleColumnRowMapper["DataSourceHealthIndicator.SingleColumnRowMapper"] {
+    +mapRow(rs: ResultSet, rowNum: int) Object
+  }
+  class java_org_springframework_boot_actuate_health_DataSourceHealthIndicatorTests["DataSourceHealthIndicatorTests"] {
+    -dataSource : SingleConnectionDataSource
+    -indicator : DataSourceHealthIndicator
+    +close()
+    +connectionClosed()
+    +customQuery()
+    +database()
+    +error()
+    +init()
+  }
+  class java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicator["DiskSpaceHealthIndicator"] {
+    -logger : Log
+    -properties : DiskSpaceHealthIndicatorProperties
+    +DiskSpaceHealthIndicator(properties: DiskSpaceHealthIndicatorProperties)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicatorProperties["DiskSpaceHealthIndicatorProperties"] {
+    -DEFAULT_THRESHOLD : int
+    -MEGABYTES : int
+    -path : File
+    -threshold : long
+    +getPath() File
+    +getThreshold() long
+    +setPath(path: File)
+    +setThreshold(threshold: long)
+  }
+  class java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicatorTests["DiskSpaceHealthIndicatorTests"] {
+    ~THRESHOLD_BYTES : long
+    +exception : ExpectedException
+    -fileMock : File
+    -healthIndicator : HealthIndicator
+    -createProperties(path: File, threshold: long) DiskSpaceHealthIndicatorProperties
+    +diskSpaceIsDown()
+    +diskSpaceIsUp()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicator["ElasticsearchHealthIndicator"] {
+    -allIndices : String[]
+    -client : Client
+    -properties : ElasticsearchHealthIndicatorProperties
+    +ElasticsearchHealthIndicator(client: Client, properties: ElasticsearchHealthIndicatorProperties)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorProperties["ElasticsearchHealthIndicatorProperties"] {
+    -indices : List<String>
+    -responseTimeout : long
+    +getIndices() List<String>
+    +getResponseTimeout() long
+    +setIndices(indices: List<String>)
+    +setResponseTimeout(responseTimeout: long)
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorTests["ElasticsearchHealthIndicatorTests"] {
+    -admin : AdminClient
+    -client : Client
+    -cluster : ClusterAdminClient
+    -indicator : ElasticsearchHealthIndicator
+    -properties : ElasticsearchHealthIndicatorProperties
+    -assertDetail(details: Map<String, Object>, detail: String, value: T)
+    +certainIndices()
+    +customTimeout()
+    +defaultConfigurationQueriesAllIndicesWith100msTimeout()
+    +healthDetails()
+    +redResponseMapsToDown()
+    +responseTimeout()
+    +setUp()
+    +yellowResponseMapsToUp()
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorTests_StubClusterHealthResponse["ElasticsearchHealthIndicatorTests.StubClusterHealthResponse"] {
+    -status : ClusterHealthStatus
+    -StubClusterHealthResponse()
+    -StubClusterHealthResponse(status: ClusterHealthStatus)
+    +getActivePrimaryShards() int
+    +getActiveShards() int
+    +getInitializingShards() int
+    +getNumberOfDataNodes() int
+    +getNumberOfNodes() int
+    +getRelocatingShards() int
+    +getStatus() ClusterHealthStatus
+    +getUnassignedShards() int
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorTests_TestActionFuture["ElasticsearchHealthIndicatorTests.TestActionFuture"] {
+    -getTimeout : long
+    +actionGet(timeoutMillis: long) ClusterHealthResponse
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchJestHealthIndicator["ElasticsearchJestHealthIndicator"] {
+    -jestClient : JestClient
+    -jsonParser : JsonParser
+    +ElasticsearchJestHealthIndicator(jestClient: JestClient)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_ElasticsearchJestHealthIndicatorTests["ElasticsearchJestHealthIndicatorTests"] {
+    -healthIndicator : ElasticsearchJestHealthIndicator
+    -jestClient : JestClient
+    -createJestResult(shards: int, failedShards: int) JestResult
+    +elasticsearchIsDown()
+    +elasticsearchIsOutOfService()
+    +elasticsearchIsUp()
+  }
+  class java_org_springframework_boot_actuate_health_Health["Health"] {
+    -details : Map<String, Object>
+    -status : Status
+    -Health(builder: Builder)
+    +down() Builder
+    +down(ex: Exception) Builder
+    +equals(obj: Object) boolean
+    +getDetails() Map<String, Object>
+    +getStatus() Status
+    +hashCode() int
+    +outOfService() Builder
+    +status(status: Status) Builder
+    +status(statusCode: String) Builder
+    +toString() String
+    +unknown() Builder
+    +up() Builder
+  }
+  class java_org_springframework_boot_actuate_health_Health_Builder["Health.Builder"] {
+    -details : Map<String, Object>
+    -status : Status
+    +Builder()
+    +Builder(status: Status)
+    +Builder(status: Status, details: Map<String, ?>)
+    +build() Health
+    +down() Builder
+    +down(ex: Exception) Builder
+    +outOfService() Builder
+    +status(status: Status) Builder
+    +status(statusCode: String) Builder
+    +unknown() Builder
+    +up() Builder
+    +withDetail(key: String, value: Object) Builder
+    +withException(ex: Exception) Builder
+  }
+  class java_org_springframework_boot_actuate_health_HealthAggregator["HealthAggregator"] {
+    <<interface>>
+    ~aggregate(healths: Map<String, Health>) Health
+  }
+  class java_org_springframework_boot_actuate_health_HealthIndicator["HealthIndicator"] {
+    <<interface>>
+    ~health() Health
+  }
+  class java_org_springframework_boot_actuate_health_HealthTests["HealthTests"] {
+    +thrown : ExpectedException
+    +createWithDetails()
+    +createWithStatus()
+    +down()
+    +downWithException()
+    +equalsAndHashCode()
+    +outOfService()
+    +status()
+    +statusCode()
+    +statusMustNotBeNull()
+    +unknown()
+    +unknownWithDetails()
+    +up()
+    +upWithDetails()
+    +withDetails()
+    +withException()
+  }
+  class java_org_springframework_boot_actuate_health_JmsHealthIndicator["JmsHealthIndicator"] {
+    -connectionFactory : ConnectionFactory
+    +JmsHealthIndicator(connectionFactory: ConnectionFactory)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_JmsHealthIndicatorTests["JmsHealthIndicatorTests"] {
+    +jmsBrokerCouldNotRetrieveProviderMetadata()
+    +jmsBrokerIsDown()
+    +jmsBrokerIsUp()
+    +jmsBrokerUsesFailover()
+  }
+  class java_org_springframework_boot_actuate_health_LdapHealthIndicator["LdapHealthIndicator"] {
+    -ldapOperations : LdapOperations
+    -versionContextExecutor : ContextExecutor<String>
+    +LdapHealthIndicator(ldapOperations: LdapOperations)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_LdapHealthIndicator_VersionContextExecutor["LdapHealthIndicator.VersionContextExecutor"] {
+    +executeWithContext(ctx: DirContext) String
+  }
+  class java_org_springframework_boot_actuate_health_LdapHealthIndicatorTests["LdapHealthIndicatorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +indicatorExists()
+    +ldapIsDown()
+    +ldapIsUp()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_health_MailHealthIndicator["MailHealthIndicator"] {
+    -mailSender : JavaMailSenderImpl
+    +MailHealthIndicator(mailSender: JavaMailSenderImpl)
+    #doHealthCheck(builder: Builder)
+  }
+  class java_org_springframework_boot_actuate_health_MailHealthIndicatorTests["MailHealthIndicatorTests"] {
+    -indicator : MailHealthIndicator
+    -mailSender : JavaMailSenderImpl
+    +setup()
+    +smtpIsDown()
+    +smtpIsUp()
+  }
+  class java_org_springframework_boot_actuate_health_MailHealthIndicatorTests_SuccessTransport["MailHealthIndicatorTests.SuccessTransport"] {
+    +SuccessTransport(session: Session, urlName: URLName)
+    +connect(host: String, port: int, user: String, password: String)
+    +sendMessage(msg: Message, addresses: Address[])
+  }
+  class java_org_springframework_boot_actuate_health_MongoHealthIndicator["MongoHealthIndicator"] {
+    -mongoTemplate : MongoTemplate
+    +MongoHealthIndicator(mongoTemplate: MongoTemplate)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_MongoHealthIndicatorTests["MongoHealthIndicatorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +indicatorExists()
+    +mongoIsDown()
+    +mongoIsUp()
+  }
+  class java_org_springframework_boot_actuate_health_OrderedHealthAggregator["OrderedHealthAggregator"] {
+    -statusOrder : List<String>
+    +OrderedHealthAggregator()
+    #aggregateStatus(candidates: List<Status>) Status
+    +setStatusOrder()
+    +setStatusOrder(statusOrder: List<String>)
+  }
+  class java_org_springframework_boot_actuate_health_OrderedHealthAggregator_StatusComparator["OrderedHealthAggregator.StatusComparator"] {
+    -statusOrder : List<String>
+    ~StatusComparator(statusOrder: List<String>)
+    +compare(s1: Status, s2: Status) int
+  }
+  class java_org_springframework_boot_actuate_health_OrderedHealthAggregatorTests["OrderedHealthAggregatorTests"] {
+    -healthAggregator : OrderedHealthAggregator
+    +customOrder()
+    +customOrderWithCustomStatus()
+    +defaultOrder()
+    +defaultOrderWithCustomStatus()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_health_RabbitHealthIndicator["RabbitHealthIndicator"] {
+    -rabbitTemplate : RabbitTemplate
+    +RabbitHealthIndicator(rabbitTemplate: RabbitTemplate)
+    #doHealthCheck(builder: Health.Builder)
+    -getVersion() String
+  }
+  class java_org_springframework_boot_actuate_health_RabbitHealthIndicatorTests["RabbitHealthIndicatorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +indicatorExists()
+  }
+  class java_org_springframework_boot_actuate_health_RedisHealthIndicator["RedisHealthIndicator"] {
+    -REDIS_VERSION : String
+    -VERSION : String
+    -redisConnectionFactory : RedisConnectionFactory
+    +RedisHealthIndicator(connectionFactory: RedisConnectionFactory)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_RedisHealthIndicatorTests["RedisHealthIndicatorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +indicatorExists()
+    +redisClusterIsUp()
+    +redisIsDown()
+    +redisIsUp()
+  }
+  class java_org_springframework_boot_actuate_health_SolrHealthIndicator["SolrHealthIndicator"] {
+    -solrClient : SolrClient
+    +SolrHealthIndicator(solrClient: SolrClient)
+    #doHealthCheck(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_health_SolrHealthIndicatorTests["SolrHealthIndicatorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +close()
+    +indicatorExists()
+    -mockResponse(status: int) NamedList<Object>
+    +solrIsDown()
+    +solrIsUp()
+    +solrIsUpAndRequestFailed()
+  }
+  class java_org_springframework_boot_actuate_health_Status["Status"] {
+    +DOWN : Status
+    +OUT_OF_SERVICE : Status
+    +UNKNOWN : Status
+    +UP : Status
+    -code : String
+    -description : String
+    +Status(code: String)
+    +Status(code: String, description: String)
+    +equals(obj: Object) boolean
+    +getCode() String
+    +getDescription() String
+    +hashCode() int
+    +toString() String
+  }
+  java_org_springframework_boot_actuate_health_AbstractHealthAggregator ..|> java_org_springframework_boot_actuate_health_HealthAggregator
+  java_org_springframework_boot_actuate_health_AbstractHealthIndicator ..|> java_org_springframework_boot_actuate_health_HealthIndicator
+  java_org_springframework_boot_actuate_health_ApplicationHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_CassandraHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicator --> java_org_springframework_boot_actuate_health_HealthAggregator : healthAggregator
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicator --> java_org_springframework_boot_actuate_health_HealthIndicator : indicators
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicator ..|> java_org_springframework_boot_actuate_health_HealthIndicator
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicatorTests --> java_org_springframework_boot_actuate_health_HealthAggregator : healthAggregator
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicatorTests --> java_org_springframework_boot_actuate_health_HealthIndicator : one
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicatorTests --> java_org_springframework_boot_actuate_health_HealthIndicator : three
+  java_org_springframework_boot_actuate_health_CompositeHealthIndicatorTests --> java_org_springframework_boot_actuate_health_HealthIndicator : two
+  java_org_springframework_boot_actuate_health_CouchbaseHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_DataSourceHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_DataSourceHealthIndicatorTests --* java_org_springframework_boot_actuate_health_DataSourceHealthIndicator : indicator
+  java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicator --> java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicatorProperties : properties
+  java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_DiskSpaceHealthIndicatorTests --> java_org_springframework_boot_actuate_health_HealthIndicator : healthIndicator
+  java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicator --> java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorProperties : properties
+  java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorTests --> java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicator : indicator
+  java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorTests --* java_org_springframework_boot_actuate_health_ElasticsearchHealthIndicatorProperties : properties
+  java_org_springframework_boot_actuate_health_ElasticsearchJestHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_ElasticsearchJestHealthIndicatorTests --* java_org_springframework_boot_actuate_health_ElasticsearchJestHealthIndicator : healthIndicator
+  java_org_springframework_boot_actuate_health_Health --> java_org_springframework_boot_actuate_health_Status : status
+  java_org_springframework_boot_actuate_health_Health_Builder --> java_org_springframework_boot_actuate_health_Status : status
+  java_org_springframework_boot_actuate_health_JmsHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_LdapHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_MailHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_MailHealthIndicatorTests --> java_org_springframework_boot_actuate_health_MailHealthIndicator : indicator
+  java_org_springframework_boot_actuate_health_MongoHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_OrderedHealthAggregator --|> java_org_springframework_boot_actuate_health_AbstractHealthAggregator
+  java_org_springframework_boot_actuate_health_OrderedHealthAggregatorTests --> java_org_springframework_boot_actuate_health_OrderedHealthAggregator : healthAggregator
+  java_org_springframework_boot_actuate_health_RabbitHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_RedisHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_SolrHealthIndicator --|> java_org_springframework_boot_actuate_health_AbstractHealthIndicator
+  java_org_springframework_boot_actuate_health_Status --* java_org_springframework_boot_actuate_health_Status : DOWN
+  java_org_springframework_boot_actuate_health_Status --* java_org_springframework_boot_actuate_health_Status : OUT_OF_SERVICE
+  java_org_springframework_boot_actuate_health_Status --* java_org_springframework_boot_actuate_health_Status : UNKNOWN
+  java_org_springframework_boot_actuate_health_Status --* java_org_springframework_boot_actuate_health_Status : UP

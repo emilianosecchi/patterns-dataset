@@ -1,0 +1,39 @@
+classDiagram
+  class java_sample_integration_HelloWorldService["HelloWorldService"] {
+    -configuration : ServiceProperties
+    +HelloWorldService(configuration: ServiceProperties)
+    +getHelloMessage(name: String) String
+  }
+  class java_sample_integration_SampleCommandLineRunner["SampleCommandLineRunner"] {
+    -gateway : SampleMessageGateway
+    +SampleCommandLineRunner(gateway: SampleMessageGateway)
+    +run()
+  }
+  class java_sample_integration_SampleEndpoint["SampleEndpoint"] {
+    -helloWorldService : HelloWorldService
+    +SampleEndpoint(helloWorldService: HelloWorldService)
+    +hello(input: File) String
+  }
+  class java_sample_integration_SampleIntegrationApplication["SampleIntegrationApplication"] {
+    +fileReader() FileReadingMessageSource
+    +fileWriter() FileWritingMessageHandler
+    +inputChannel() DirectChannel
+    +integrationFlow(endpoint: SampleEndpoint) IntegrationFlow
+    +main(args: String[])
+    +outputChannel() DirectChannel
+  }
+  class java_sample_integration_SampleIntegrationApplication_FixedRatePoller["SampleIntegrationApplication.FixedRatePoller"] {
+    +accept(spec: SourcePollingChannelAdapterSpec)
+  }
+  class java_sample_integration_SampleMessageGateway["SampleMessageGateway"] {
+    <<interface>>
+    ~echo(message: String)
+  }
+  class java_sample_integration_ServiceProperties["ServiceProperties"] {
+    -greeting : String
+    +getGreeting() String
+    +setGreeting(greeting: String)
+  }
+  java_sample_integration_HelloWorldService --> java_sample_integration_ServiceProperties : configuration
+  java_sample_integration_SampleCommandLineRunner --> java_sample_integration_SampleMessageGateway : gateway
+  java_sample_integration_SampleEndpoint --> java_sample_integration_HelloWorldService : helloWorldService

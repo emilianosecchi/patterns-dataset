@@ -1,0 +1,103 @@
+classDiagram
+  class java_org_springframework_boot_loader_data_ByteArrayRandomAccessData["ByteArrayRandomAccessData"] {
+    -bytes : byte[]
+    -length : long
+    -offset : long
+    +ByteArrayRandomAccessData(bytes: byte[])
+    +ByteArrayRandomAccessData(bytes: byte[], offset: long, length: long)
+    +getInputStream(access: ResourceAccess) InputStream
+    +getSize() long
+    +getSubsection(offset: long, length: long) RandomAccessData
+  }
+  class java_org_springframework_boot_loader_data_ByteArrayRandomAccessDataTests["ByteArrayRandomAccessDataTests"] {
+    +testGetInputStream()
+    +testGetSubsection()
+  }
+  class java_org_springframework_boot_loader_data_RandomAccessData["RandomAccessData"] {
+    <<interface>>
+    ~getInputStream(access: ResourceAccess) InputStream
+    ~getSize() long
+    ~getSubsection(offset: long, length: long) RandomAccessData
+  }
+  class java_org_springframework_boot_loader_data_RandomAccessData_ResourceAccess["RandomAccessData.ResourceAccess"]
+  class java_org_springframework_boot_loader_data_RandomAccessDataFile["RandomAccessDataFile"] {
+    -DEFAULT_CONCURRENT_READS : int
+    -file : File
+    -filePool : FilePool
+    -length : long
+    -offset : long
+    +RandomAccessDataFile(file: File)
+    +RandomAccessDataFile(file: File, concurrentReads: int)
+    -RandomAccessDataFile(file: File, pool: FilePool, offset: long, length: long)
+    +close()
+    +getFile() File
+    +getInputStream(access: ResourceAccess) InputStream
+    +getSize() long
+    +getSubsection(offset: long, length: long) RandomAccessData
+  }
+  class java_org_springframework_boot_loader_data_RandomAccessDataFile_DataInputStream["RandomAccessDataFile.DataInputStream"] {
+    -file : RandomAccessFile
+    -position : int
+    ~DataInputStream(access: ResourceAccess)
+    -cap(n: long) int
+    +close()
+    +doRead(b: byte[], off: int, len: int) int
+    -moveOn(amount: int) long
+    +read() int
+    +read(b: byte[]) int
+    +read(b: byte[], off: int, len: int) int
+    +skip(n: long) long
+  }
+  class java_org_springframework_boot_loader_data_RandomAccessDataFile_FilePool["RandomAccessDataFile.FilePool"] {
+    -available : Semaphore
+    -file : File
+    -files : Queue<RandomAccessFile>
+    -size : int
+    ~FilePool(file: File, size: int)
+    +acquire() RandomAccessFile
+    +close()
+    +release(file: RandomAccessFile)
+  }
+  class java_org_springframework_boot_loader_data_RandomAccessDataFileTests["RandomAccessDataFileTests"] {
+    -BYTES : byte[]
+    -file : RandomAccessDataFile
+    -inputStream : InputStream
+    -tempFile : File
+    +temporaryFolder : TemporaryFolder
+    +thrown : ExpectedException
+    +cleanup()
+    +close()
+    +concurrentReads()
+    +fileExists()
+    +fileExistsWithConcurrentReads()
+    +fileNotNull()
+    +fileNotNullWithConcurrentReads()
+    +getFile()
+    +inputStreamRead()
+    +inputStreamReadBytes()
+    +inputStreamReadBytesPastSubsection()
+    +inputStreamReadMoreBytesThanAvailable()
+    +inputStreamReadNullBytes()
+    +inputStreamReadNullBytesWithOffset()
+    +inputStreamReadOffsetBytes()
+    +inputStreamReadPastEnd()
+    +inputStreamReadPastSubsection()
+    +inputStreamReadZeroLength()
+    +inputStreamSkip()
+    +inputStreamSkipMoreThanAvailable()
+    +inputStreamSkipNegative()
+    +inputStreamSkipPastEnd()
+    +inputStreamSkipPastSubsection()
+    +seekFailuresDoNotPreventSubsequentReads()
+    +setup()
+    +subsection()
+    +subsectionNegativeLength()
+    +subsectionNegativeOffset()
+    +subsectionTooBig()
+    +subsectionTooBigWithOffset()
+    +subsectionZeroLength()
+  }
+  java_org_springframework_boot_loader_data_ByteArrayRandomAccessData ..|> java_org_springframework_boot_loader_data_RandomAccessData
+  java_org_springframework_boot_loader_data_RandomAccessDataFile --> java_org_springframework_boot_loader_data_RandomAccessDataFile_FilePool : filePool
+  java_org_springframework_boot_loader_data_RandomAccessDataFile ..|> java_org_springframework_boot_loader_data_RandomAccessData
+  java_org_springframework_boot_loader_data_RandomAccessDataFileTests --> java_org_springframework_boot_loader_data_RandomAccessDataFile : file

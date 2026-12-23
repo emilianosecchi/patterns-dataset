@@ -1,0 +1,119 @@
+classDiagram
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries["ProjectLibraries"] {
+    -customConfigurationName : String
+    -excludeDevtools : boolean
+    -extension : SpringBootPluginExtension
+    -project : Project
+    -providedConfigurationName : String
+    -targetConfigurationResolver : TargetConfigurationResolver
+    ~ProjectLibraries(project: Project, extension: SpringBootPluginExtension, excludeDevTools: boolean)
+    -createTargetConfigurationResolver() TargetConfigurationResolver
+    +doWithLibraries(callback: LibraryCallback)
+    -getDuplicates(libraries: Set<GradleLibrary>) Set<String>
+    -getLibraries(configurationName: String, scope: LibraryScope) Set<GradleLibrary>
+    -getLibrariesForFileDependencies(configuration: Configuration, scope: LibraryScope) Set<GradleLibrary>
+    -isDevToolsJar(library: GradleLibrary) boolean
+    -isExcluded(library: GradleLibrary) boolean
+    -libraries(libraries: Set<GradleLibrary>, callback: LibraryCallback)
+    -minus(source: Set<GradleLibrary>, toRemove: Set<GradleLibrary>) Set<GradleLibrary>
+    +setCustomConfigurationName(customConfigurationName: String)
+    +setProvidedConfigurationName(providedConfigurationName: String)
+  }
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries_Gradle2TargetConfigurationResolver["ProjectLibraries.Gradle2TargetConfigurationResolver"] {
+    +resolveTargetConfiguration(projectDependency: ProjectDependency) Configuration
+  }
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries_Gradle3TargetConfigurationResolver["ProjectLibraries.Gradle3TargetConfigurationResolver"] {
+    -getTargetConfiguration : Method
+    -Gradle3TargetConfigurationResolver(getTargetConfiguration: Method)
+    +resolveTargetConfiguration(projectDependency: ProjectDependency) Configuration
+  }
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries_GradleLibrary["ProjectLibraries.GradleLibrary"] {
+    -group : String
+    -includeGroupName : boolean
+    ~GradleLibrary(group: String, file: File, scope: LibraryScope)
+    +equals(obj: Object) boolean
+    +getGroup() String
+    +getName() String
+    +hashCode() int
+    +setIncludeGroupName(includeGroupName: boolean)
+    +toString() String
+  }
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries_ResolvedArtifactLibrary["ProjectLibraries.ResolvedArtifactLibrary"] {
+    -artifact : ResolvedArtifact
+    ~ResolvedArtifactLibrary(artifact: ResolvedArtifact, scope: LibraryScope)
+    +isUnpackRequired() boolean
+  }
+  class java_org_springframework_boot_gradle_repackage_ProjectLibraries_TargetConfigurationResolver["ProjectLibraries.TargetConfigurationResolver"] {
+    <<interface>>
+    ~resolveTargetConfiguration(projectDependency: ProjectDependency) Configuration
+  }
+  class java_org_springframework_boot_gradle_repackage_RepackagePluginFeatures["RepackagePluginFeatures"] {
+    +REPACKAGE_TASK_NAME : String
+    -addRepackageTask(project: Project)
+    +apply(project: Project)
+    -ensureMainClassHasBeenFound(project: Project, task: Task)
+    -ensureTaskRunsOnAssembly(project: Project, task: Task)
+    -registerOutput(project: Project, task: RepackageTask)
+    -registerRepackageTaskProperty(project: Project)
+  }
+  class java_org_springframework_boot_gradle_repackage_RepackagePluginFeatures_RegisterInputsOutputsAction["RepackagePluginFeatures.RegisterInputsOutputsAction"] {
+    -project : Project
+    -task : RepackageTask
+    ~RegisterInputsOutputsAction(task: RepackageTask)
+    -addLibraryDependencies(task: RepackageTask)
+    +execute(jarTask: Jar)
+    -setupInputOutputs(jarTask: Jar, classifier: String)
+  }
+  class java_org_springframework_boot_gradle_repackage_RepackageTask["RepackageTask"] {
+    -classifier : String
+    -customConfiguration : String
+    -embeddedLaunchScript : File
+    -embeddedLaunchScriptProperties : Map<String, String>
+    -excludeDevtools : Boolean
+    -executable : Boolean
+    -mainClass : String
+    -outputFile : File
+    -withJarTask : Object
+    +getClassifier() String
+    +getEmbeddedLaunchScript() File
+    +getEmbeddedLaunchScriptProperties() Map<String, String>
+    +getExcludeDevtools() Boolean
+    +getExecutable() Boolean
+    +getLibraries() ProjectLibraries
+    +getMainClass() String
+    +getWithJarTask() Object
+    +repackage()
+    +setClassifier(classifier: String)
+    +setCustomConfiguration(customConfiguration: String)
+    +setEmbeddedLaunchScript(embeddedLaunchScript: File)
+    +setEmbeddedLaunchScriptProperties(embeddedLaunchScriptProperties: Map<String, String>)
+    +setExcludeDevtools(excludeDevtools: Boolean)
+    +setExecutable(executable: Boolean)
+    +setMainClass(mainClass: String)
+    ~setOutputFile(file: File)
+    +setWithJarTask(withJarTask: Object)
+  }
+  class java_org_springframework_boot_gradle_repackage_RepackageTask_LoggingMainClassTimeoutWarningListener["RepackageTask.LoggingMainClassTimeoutWarningListener"] {
+    +handleTimeoutWarning(duration: long, mainMethod: String)
+  }
+  class java_org_springframework_boot_gradle_repackage_RepackageTask_RepackageAction["RepackageTask.RepackageAction"] {
+    -extension : SpringBootPluginExtension
+    -libraries : ProjectLibraries
+    ~RepackageAction(extension: SpringBootPluginExtension, libraries: ProjectLibraries)
+    -copy(source: File, dest: File)
+    +execute(jarTask: Jar)
+    -getEmbeddedLaunchScript() File
+    -getEmbeddedLaunchScriptProperties() Map<String, String>
+    -getLaunchScript() LaunchScript
+    -getMainClassNameProperty() String
+    -isExecutable() boolean
+    -isTaskMatch(task: Jar, withJarTask: Object) boolean
+    -repackage(file: File)
+    -setMainClass(repackager: Repackager)
+  }
+  java_org_springframework_boot_gradle_repackage_ProjectLibraries --> java_org_springframework_boot_gradle_repackage_ProjectLibraries_TargetConfigurationResolver : targetConfigurationResolver
+  java_org_springframework_boot_gradle_repackage_ProjectLibraries_Gradle2TargetConfigurationResolver ..|> java_org_springframework_boot_gradle_repackage_ProjectLibraries_TargetConfigurationResolver
+  java_org_springframework_boot_gradle_repackage_ProjectLibraries_Gradle3TargetConfigurationResolver ..|> java_org_springframework_boot_gradle_repackage_ProjectLibraries_TargetConfigurationResolver
+  java_org_springframework_boot_gradle_repackage_ProjectLibraries_ResolvedArtifactLibrary --|> java_org_springframework_boot_gradle_repackage_ProjectLibraries_GradleLibrary
+  java_org_springframework_boot_gradle_repackage_RepackagePluginFeatures_RegisterInputsOutputsAction --> java_org_springframework_boot_gradle_repackage_RepackageTask : task
+  java_org_springframework_boot_gradle_repackage_RepackageTask_RepackageAction --> java_org_springframework_boot_gradle_repackage_ProjectLibraries : libraries

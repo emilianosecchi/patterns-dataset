@@ -1,0 +1,100 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_transaction_jta_AtomikosJtaConfiguration["AtomikosJtaConfiguration"] {
+    -jtaProperties : JtaProperties
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    ~AtomikosJtaConfiguration(jtaProperties: JtaProperties, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    +atomikosDependsOnBeanFactoryPostProcessor() AtomikosDependsOnBeanFactoryPostProcessor
+    +atomikosTransactionManager(userTransactionService: UserTransactionService) UserTransactionManager
+    -getLogBaseDir() String
+    +transactionManager(userTransaction: UserTransaction, transactionManager: TransactionManager) JtaTransactionManager
+    +userTransactionService(atomikosProperties: AtomikosProperties) UserTransactionServiceImp
+    +xaDataSourceWrapper() AtomikosXADataSourceWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_AtomikosJtaConfiguration_AtomikosJtaJmsConfiguration["AtomikosJtaConfiguration.AtomikosJtaJmsConfiguration"] {
+    +xaConnectionFactoryWrapper() AtomikosXAConnectionFactoryWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_BitronixJtaConfiguration["BitronixJtaConfiguration"] {
+    -jtaProperties : JtaProperties
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    ~BitronixJtaConfiguration(jtaProperties: JtaProperties, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    +bitronixConfiguration() bitronix.tm.Configuration
+    +bitronixDependentBeanFactoryPostProcessor() BitronixDependentBeanFactoryPostProcessor
+    +bitronixTransactionManager(configuration: bitronix.tm.Configuration) BitronixTransactionManager
+    -getLogBaseDir() File
+    +transactionManager(transactionManager: TransactionManager) JtaTransactionManager
+    +xaDataSourceWrapper() BitronixXADataSourceWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_BitronixJtaConfiguration_BitronixJtaJmsConfiguration["BitronixJtaConfiguration.BitronixJtaJmsConfiguration"] {
+    +xaConnectionFactoryWrapper() BitronixXAConnectionFactoryWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JndiJtaConfiguration["JndiJtaConfiguration"] {
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    ~JndiJtaConfiguration(transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    +transactionManager() JtaTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfiguration["JtaAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests["JtaAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +atomikosConnectionFactoryPoolConfiguration()
+    +atomikosCustomizeJtaTransactionManagerUsingProperties()
+    +atomikosDataSourcePoolConfiguration()
+    +atomikosSanityCheck()
+    +bitronixConnectionFactoryPoolConfiguration()
+    +bitronixCustomizeJtaTransactionManagerUsingProperties()
+    +bitronixDataSourcePoolConfiguration()
+    +bitronixSanityCheck()
+    +cleanUpLogs()
+    +closeContext()
+    +customAtomikosTransactionManagerName()
+    +customBitronixServerId()
+    +customPlatformTransactionManager()
+    +defaultAtomikosTransactionManagerName()
+    +defaultBitronixServerId()
+    +disableJtaSupport()
+    +narayanaRecoveryManagerBeanCanBeCustomized()
+    +narayanaSanityCheck()
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests_CustomNarayanaRecoveryManagerBean["JtaAutoConfigurationTests.CustomNarayanaRecoveryManagerBean"] {
+    -CustomNarayanaRecoveryManagerBean(recoveryManagerService: RecoveryManagerService)
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests_CustomNarayanaRecoveryManagerConfiguration["JtaAutoConfigurationTests.CustomNarayanaRecoveryManagerConfiguration"] {
+    +customRecoveryManagerBean(recoveryManagerService: RecoveryManagerService) NarayanaRecoveryManagerBean
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests_CustomTransactionManagerConfig["JtaAutoConfigurationTests.CustomTransactionManagerConfig"] {
+    +transactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests_JtaPropertiesConfiguration["JtaAutoConfigurationTests.JtaPropertiesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaAutoConfigurationTests_PoolConfiguration["JtaAutoConfigurationTests.PoolConfiguration"] {
+    +pooledConnectionFactory(wrapper: XAConnectionFactoryWrapper) ConnectionFactory
+    +pooledDataSource(wrapper: XADataSourceWrapper) DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_JtaProperties["JtaProperties"] {
+    -logDir : String
+    -transactionManagerId : String
+    +getLogDir() String
+    +getTransactionManagerId() String
+    +setLogDir(logDir: String)
+    +setTransactionManagerId(transactionManagerId: String)
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_NarayanaJtaConfiguration["NarayanaJtaConfiguration"] {
+    -jtaProperties : JtaProperties
+    -transactionManagerCustomizers : TransactionManagerCustomizers
+    +NarayanaJtaConfiguration(jtaProperties: JtaProperties, transactionManagerCustomizers: ObjectProvider<TransactionManagerCustomizers>)
+    -getLogDir() File
+    +narayanaBeanFactoryPostProcessor() NarayanaBeanFactoryPostProcessor
+    +narayanaConfiguration(properties: NarayanaProperties) NarayanaConfigurationBean
+    +narayanaProperties() NarayanaProperties
+    +narayanaRecoveryManager(recoveryManagerService: RecoveryManagerService) NarayanaRecoveryManagerBean
+    +narayanaRecoveryManagerService() RecoveryManagerService
+    +narayanaTransactionManager() TransactionManager
+    +narayanaUserTransaction() UserTransaction
+    +transactionManager(userTransaction: UserTransaction, transactionManager: TransactionManager) JtaTransactionManager
+    +xaDataSourceWrapper(narayanaRecoveryManagerBean: NarayanaRecoveryManagerBean, narayanaProperties: NarayanaProperties) XADataSourceWrapper
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_jta_NarayanaJtaConfiguration_NarayanaJtaJmsConfiguration["NarayanaJtaConfiguration.NarayanaJtaJmsConfiguration"] {
+    +xaConnectionFactoryWrapper(transactionManager: TransactionManager, narayanaRecoveryManagerBean: NarayanaRecoveryManagerBean, narayanaProperties: NarayanaProperties) NarayanaXAConnectionFactoryWrapper
+  }
+  java_org_springframework_boot_autoconfigure_transaction_jta_AtomikosJtaConfiguration --> java_org_springframework_boot_autoconfigure_transaction_jta_JtaProperties : jtaProperties
+  java_org_springframework_boot_autoconfigure_transaction_jta_BitronixJtaConfiguration --> java_org_springframework_boot_autoconfigure_transaction_jta_JtaProperties : jtaProperties
+  java_org_springframework_boot_autoconfigure_transaction_jta_NarayanaJtaConfiguration --> java_org_springframework_boot_autoconfigure_transaction_jta_JtaProperties : jtaProperties

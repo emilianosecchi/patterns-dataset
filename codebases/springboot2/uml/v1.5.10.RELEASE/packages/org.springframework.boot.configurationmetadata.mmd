@@ -1,0 +1,259 @@
+classDiagram
+  class java_org_springframework_boot_configurationmetadata_AbstractConfigurationMetadataTests["AbstractConfigurationMetadataTests"] {
+    <<abstract>>
+    +thrown : ExpectedException
+    #assertItem(actual: ConfigurationMetadataItem, sourceType: String)
+    #assertProperty(actual: ConfigurationMetadataProperty, id: String, name: String, type: Class<?>, defaultValue: Object)
+    #assertSource(actual: ConfigurationMetadataSource, groupId: String, type: String, sourceType: String)
+    #getInputStreamFor(name: String) InputStream
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataGroup["ConfigurationMetadataGroup"] {
+    -id : String
+    -properties : Map<String, ConfigurationMetadataProperty>
+    -sources : Map<String, ConfigurationMetadataSource>
+    +ConfigurationMetadataGroup(id: String)
+    +getId() String
+    +getProperties() Map<String, ConfigurationMetadataProperty>
+    +getSources() Map<String, ConfigurationMetadataSource>
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataHint["ConfigurationMetadataHint"] {
+    -KEY_SUFFIX : String
+    -VALUE_SUFFIX : String
+    -id : String
+    -valueHints : List<ValueHint>
+    -valueProviders : List<ValueProvider>
+    +getId() String
+    +getValueHints() List<ValueHint>
+    +getValueProviders() List<ValueProvider>
+    +isMapKeyHints() boolean
+    +isMapValueHints() boolean
+    +resolveId() String
+    +setId(id: String)
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataItem["ConfigurationMetadataItem"] {
+    -sourceMethod : String
+    -sourceType : String
+    +getSourceMethod() String
+    +getSourceType() String
+    +setSourceMethod(sourceMethod: String)
+    +setSourceType(sourceType: String)
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty["ConfigurationMetadataProperty"] {
+    -defaultValue : Object
+    -deprecation : Deprecation
+    -description : String
+    -hints : Hints
+    -id : String
+    -name : String
+    -shortDescription : String
+    -type : String
+    +getDefaultValue() Object
+    +getDeprecation() Deprecation
+    +getDescription() String
+    +getHints() Hints
+    +getId() String
+    +getName() String
+    +getShortDescription() String
+    +getType() String
+    +isDeprecated() boolean
+    +setDefaultValue(defaultValue: Object)
+    +setDeprecation(deprecation: Deprecation)
+    +setDescription(description: String)
+    +setId(id: String)
+    +setName(name: String)
+    +setShortDescription(shortDescription: String)
+    +setType(type: String)
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepository["ConfigurationMetadataRepository"] {
+    <<interface>>
+    ~ROOT_GROUP : String
+    ~getAllGroups() Map<String, ConfigurationMetadataGroup>
+    ~getAllProperties() Map<String, ConfigurationMetadataProperty>
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepositoryJsonBuilder["ConfigurationMetadataRepositoryJsonBuilder"] {
+    +UTF_8 : Charset
+    -defaultCharset : Charset
+    -reader : JsonReader
+    -repositories : List<SimpleConfigurationMetadataRepository>
+    -ConfigurationMetadataRepositoryJsonBuilder(defaultCharset: Charset)
+    -add(in: InputStream, charset: Charset) SimpleConfigurationMetadataRepository
+    -addMapHints(property: ConfigurationMetadataProperty, hint: ConfigurationMetadataHint)
+    -addValueHints(property: ConfigurationMetadataProperty, hint: ConfigurationMetadataHint)
+    +build() ConfigurationMetadataRepository
+    +create() ConfigurationMetadataRepositoryJsonBuilder
+    +create(defaultCharset: Charset) ConfigurationMetadataRepositoryJsonBuilder
+    -create(metadata: RawConfigurationMetadata) SimpleConfigurationMetadataRepository
+    -getSource(metadata: RawConfigurationMetadata, item: ConfigurationMetadataItem) ConfigurationMetadataSource
+    +withJsonResource(inputStream: InputStream) ConfigurationMetadataRepositoryJsonBuilder
+    +withJsonResource(inputStream: InputStream, charset: Charset) ConfigurationMetadataRepositoryJsonBuilder
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepositoryJsonBuilderTests["ConfigurationMetadataRepositoryJsonBuilderTests"] {
+    +builderInstancesAreIsolated()
+    -contains(source: Map<String, ?>)
+    +emptyGroups()
+    +hintsOnMaps()
+    +nullResource()
+    +repositoryWithRoot()
+    +severalRepositoriesIdenticalGroups()
+    +severalRepositoriesNoConflict()
+    +simpleRepository()
+    -validateBar(repo: ConfigurationMetadataRepository)
+    -validateEmptyGroup(repo: ConfigurationMetadataRepository)
+    -validateFoo(repo: ConfigurationMetadataRepository)
+    -validateMap(repo: ConfigurationMetadataRepository)
+    -validatePropertyHints(property: ConfigurationMetadataProperty, valueHints: int, valueProviders: int)
+  }
+  class java_org_springframework_boot_configurationmetadata_ConfigurationMetadataSource["ConfigurationMetadataSource"] {
+    -description : String
+    -groupId : String
+    -properties : Map<String, ConfigurationMetadataProperty>
+    -shortDescription : String
+    -sourceMethod : String
+    -sourceType : String
+    -type : String
+    +getDescription() String
+    +getGroupId() String
+    +getProperties() Map<String, ConfigurationMetadataProperty>
+    +getShortDescription() String
+    +getSourceMethod() String
+    +getSourceType() String
+    +getType() String
+    ~setDescription(description: String)
+    ~setGroupId(groupId: String)
+    +setShortDescription(shortDescription: String)
+    ~setSourceMethod(sourceMethod: String)
+    ~setSourceType(sourceType: String)
+    ~setType(type: String)
+  }
+  class java_org_springframework_boot_configurationmetadata_Deprecation["Deprecation"] {
+    -level : Level
+    -reason : String
+    -replacement : String
+    +getLevel() Level
+    +getReason() String
+    +getReplacement() String
+    +setLevel(level: Level)
+    +setReason(reason: String)
+    +setReplacement(replacement: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationmetadata_Deprecation_Level["Deprecation.Level"]
+  class java_org_springframework_boot_configurationmetadata_DescriptionExtractor["DescriptionExtractor"] {
+    -NEW_LINE : String
+    +getShortDescription(description: String) String
+    -removeSpaceBetweenLine(text: String) String
+  }
+  class java_org_springframework_boot_configurationmetadata_DescriptionExtractorTests["DescriptionExtractorTests"] {
+    -NEW_LINE : String
+    -extractor : DescriptionExtractor
+    +extractShortDescription()
+    +extractShortDescriptionNewLineBeforeDot()
+    +extractShortDescriptionNewLineBeforeDotWithSpaces()
+    +extractShortDescriptionNoDot()
+    +extractShortDescriptionNoDotMultipleLines()
+    +extractShortDescriptionNull()
+  }
+  class java_org_springframework_boot_configurationmetadata_Hints["Hints"] {
+    -keyHints : List<ValueHint>
+    -keyProviders : List<ValueProvider>
+    -valueHints : List<ValueHint>
+    -valueProviders : List<ValueProvider>
+    +getKeyHints() List<ValueHint>
+    +getKeyProviders() List<ValueProvider>
+    +getValueHints() List<ValueHint>
+    +getValueProviders() List<ValueProvider>
+  }
+  class java_org_springframework_boot_configurationmetadata_JsonReader["JsonReader"] {
+    -BUFFER_SIZE : int
+    -descriptionExtractor : DescriptionExtractor
+    -parseAllHints(root: JSONObject) List<ConfigurationMetadataHint>
+    -parseAllItems(root: JSONObject) List<ConfigurationMetadataItem>
+    -parseAllSources(root: JSONObject) List<ConfigurationMetadataSource>
+    -parseDeprecation(object: JSONObject) Deprecation
+    -parseDeprecationLevel(value: String) Deprecation.Level
+    -parseHint(json: JSONObject) ConfigurationMetadataHint
+    -parseItem(json: JSONObject) ConfigurationMetadataItem
+    -parseSource(json: JSONObject) ConfigurationMetadataSource
+    +read(in: InputStream, charset: Charset) RawConfigurationMetadata
+    -readItemValue(value: Object) Object
+    -readJson(in: InputStream, charset: Charset) JSONObject
+  }
+  class java_org_springframework_boot_configurationmetadata_JsonReaderTests["JsonReaderTests"] {
+    -DEFAULT_CHARSET : Charset
+    -reader : JsonReader
+    +deprecatedMetadata()
+    +emptyGroupName()
+    +emptyMetadata()
+    +invalidMetadata()
+    +metadataHints()
+    ~readFor(path: String) RawConfigurationMetadata
+    +rootMetadata()
+    +simpleMetadata()
+  }
+  class java_org_springframework_boot_configurationmetadata_RawConfigurationMetadata["RawConfigurationMetadata"] {
+    -hints : List<ConfigurationMetadataHint>
+    -items : List<ConfigurationMetadataItem>
+    -sources : List<ConfigurationMetadataSource>
+    ~RawConfigurationMetadata(sources: List<ConfigurationMetadataSource>, items: List<ConfigurationMetadataItem>, hints: List<ConfigurationMetadataHint>)
+    +getHints() List<ConfigurationMetadataHint>
+    +getItems() List<ConfigurationMetadataItem>
+    +getSource(type: String) ConfigurationMetadataSource
+    +getSources() List<ConfigurationMetadataSource>
+    -hasLength(string: String) boolean
+    -resolveName(item: ConfigurationMetadataItem)
+  }
+  class java_org_springframework_boot_configurationmetadata_SimpleConfigurationMetadataRepository["SimpleConfigurationMetadataRepository"] {
+    -allGroups : Map<String, ConfigurationMetadataGroup>
+    +add(property: ConfigurationMetadataProperty, source: ConfigurationMetadataSource)
+    +add(sources: Collection<ConfigurationMetadataSource>)
+    +getAllGroups() Map<String, ConfigurationMetadataGroup>
+    +getAllProperties() Map<String, ConfigurationMetadataProperty>
+    -getGroup(source: ConfigurationMetadataSource) ConfigurationMetadataGroup
+    +include(repository: ConfigurationMetadataRepository)
+    -putIfAbsent(map: Map<String, V>, key: String, value: V)
+  }
+  class java_org_springframework_boot_configurationmetadata_ValueHint["ValueHint"] {
+    -description : String
+    -shortDescription : String
+    -value : Object
+    +getDescription() String
+    +getShortDescription() String
+    +getValue() Object
+    +setDescription(description: String)
+    +setShortDescription(shortDescription: String)
+    +setValue(value: Object)
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationmetadata_ValueProvider["ValueProvider"] {
+    -name : String
+    -parameters : Map<String, Object>
+    +getName() String
+    +getParameters() Map<String, Object>
+    +setName(name: String)
+    +toString() String
+  }
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataGroup --* java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty : properties
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataGroup --* java_org_springframework_boot_configurationmetadata_ConfigurationMetadataSource : sources
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataHint --* java_org_springframework_boot_configurationmetadata_ValueHint : valueHints
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataHint --* java_org_springframework_boot_configurationmetadata_ValueProvider : valueProviders
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataItem --|> java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty --> java_org_springframework_boot_configurationmetadata_Deprecation : deprecation
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty --* java_org_springframework_boot_configurationmetadata_Hints : hints
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepositoryJsonBuilder --* java_org_springframework_boot_configurationmetadata_JsonReader : reader
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepositoryJsonBuilder --* java_org_springframework_boot_configurationmetadata_SimpleConfigurationMetadataRepository : repositories
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepositoryJsonBuilderTests --|> java_org_springframework_boot_configurationmetadata_AbstractConfigurationMetadataTests
+  java_org_springframework_boot_configurationmetadata_ConfigurationMetadataSource --* java_org_springframework_boot_configurationmetadata_ConfigurationMetadataProperty : properties
+  java_org_springframework_boot_configurationmetadata_Deprecation --> java_org_springframework_boot_configurationmetadata_Deprecation_Level : level
+  java_org_springframework_boot_configurationmetadata_DescriptionExtractorTests --* java_org_springframework_boot_configurationmetadata_DescriptionExtractor : extractor
+  java_org_springframework_boot_configurationmetadata_Hints --* java_org_springframework_boot_configurationmetadata_ValueHint : keyHints
+  java_org_springframework_boot_configurationmetadata_Hints --* java_org_springframework_boot_configurationmetadata_ValueHint : valueHints
+  java_org_springframework_boot_configurationmetadata_Hints --* java_org_springframework_boot_configurationmetadata_ValueProvider : keyProviders
+  java_org_springframework_boot_configurationmetadata_Hints --* java_org_springframework_boot_configurationmetadata_ValueProvider : valueProviders
+  java_org_springframework_boot_configurationmetadata_JsonReader --* java_org_springframework_boot_configurationmetadata_DescriptionExtractor : descriptionExtractor
+  java_org_springframework_boot_configurationmetadata_JsonReaderTests --* java_org_springframework_boot_configurationmetadata_JsonReader : reader
+  java_org_springframework_boot_configurationmetadata_JsonReaderTests --|> java_org_springframework_boot_configurationmetadata_AbstractConfigurationMetadataTests
+  java_org_springframework_boot_configurationmetadata_RawConfigurationMetadata --> java_org_springframework_boot_configurationmetadata_ConfigurationMetadataHint : hints
+  java_org_springframework_boot_configurationmetadata_RawConfigurationMetadata --> java_org_springframework_boot_configurationmetadata_ConfigurationMetadataItem : items
+  java_org_springframework_boot_configurationmetadata_RawConfigurationMetadata --> java_org_springframework_boot_configurationmetadata_ConfigurationMetadataSource : sources
+  java_org_springframework_boot_configurationmetadata_SimpleConfigurationMetadataRepository --* java_org_springframework_boot_configurationmetadata_ConfigurationMetadataGroup : allGroups
+  java_org_springframework_boot_configurationmetadata_SimpleConfigurationMetadataRepository ..|> java_org_springframework_boot_configurationmetadata_ConfigurationMetadataRepository

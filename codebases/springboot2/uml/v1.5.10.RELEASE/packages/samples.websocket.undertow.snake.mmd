@@ -1,0 +1,84 @@
+classDiagram
+  class java_samples_websocket_undertow_snake_Direction["Direction"]
+  class java_samples_websocket_undertow_snake_Location["Location"] {
+    +GRID_SIZE : int
+    +PLAYFIELD_HEIGHT : int
+    +PLAYFIELD_WIDTH : int
+    +x : int
+    +y : int
+    +Location(x: int, y: int)
+    +equals(o: Object) boolean
+    +getAdjacentLocation(direction: Direction) Location
+    +hashCode() int
+  }
+  class java_samples_websocket_undertow_snake_Snake["Snake"] {
+    -DEFAULT_LENGTH : int
+    -direction : Direction
+    -head : Location
+    -hexColor : String
+    -id : int
+    -length : int
+    -monitor : Object
+    -session : WebSocketSession
+    -tail : Deque<Location>
+    +Snake(id: int, session: WebSocketSession)
+    +getHead() Location
+    +getHexColor() String
+    +getId() int
+    +getLocationsJson() String
+    +getTail() Collection<Location>
+    -handleCollisions(snakes: Collection<Snake>)
+    -kill()
+    -resetState()
+    -reward()
+    #sendMessage(msg: String)
+    +setDirection(direction: Direction)
+    +update(snakes: Collection<Snake>)
+  }
+  class java_samples_websocket_undertow_snake_SnakeTimer["SnakeTimer"] {
+    -MONITOR : Object
+    -TICK_DELAY : long
+    -gameTimer : Timer
+    -log : Logger
+    -snakes : ConcurrentHashMap<Integer, Snake>
+    +addSnake(snake: Snake)
+    +broadcast(message: String)
+    +getSnakes() Collection<Snake>
+    +removeSnake(snake: Snake)
+    +startTimer()
+    +stopTimer()
+    +tick()
+  }
+  class java_samples_websocket_undertow_snake_SnakeTimerTests["SnakeTimerTests"] {
+    +removeDysfunctionalSnakes()
+  }
+  class java_samples_websocket_undertow_snake_SnakeUtils["SnakeUtils"] {
+    +GRID_SIZE : int
+    +PLAYFIELD_HEIGHT : int
+    +PLAYFIELD_WIDTH : int
+    -random : Random
+    +getRandomHexColor() String
+    +getRandomLocation() Location
+    -roundByGridSize(value: int) int
+  }
+  class java_samples_websocket_undertow_snake_SnakeWebSocketHandler["SnakeWebSocketHandler"] {
+    +GRID_SIZE : int
+    +PLAYFIELD_HEIGHT : int
+    +PLAYFIELD_WIDTH : int
+    -id : int
+    -random : Random
+    -snake : Snake
+    -snakeIds : AtomicInteger
+    +SnakeWebSocketHandler()
+    +afterConnectionClosed(session: WebSocketSession, status: CloseStatus)
+    +afterConnectionEstablished(session: WebSocketSession)
+    +getRandomHexColor() String
+    +getRandomLocation() Location
+    #handleTextMessage(session: WebSocketSession, message: TextMessage)
+    -roundByGridSize(value: int) int
+  }
+  java_samples_websocket_undertow_snake_Snake --> java_samples_websocket_undertow_snake_Direction : direction
+  java_samples_websocket_undertow_snake_Snake --> java_samples_websocket_undertow_snake_Location : head
+  java_samples_websocket_undertow_snake_Snake --* java_samples_websocket_undertow_snake_Location : tail
+  java_samples_websocket_undertow_snake_SnakeTimer --* java_samples_websocket_undertow_snake_Snake : snakes
+  java_samples_websocket_undertow_snake_SnakeWebSocketHandler --> java_samples_websocket_undertow_snake_Snake : snake

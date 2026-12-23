@@ -1,0 +1,131 @@
+classDiagram
+  class java_org_springframework_boot_logging_log4j2_ColorConverter["ColorConverter"] {
+    -ELEMENTS : Map<String, AnsiElement>
+    -LEVELS : Map<Integer, AnsiElement>
+    -formatters : List<PatternFormatter>
+    -styling : AnsiElement
+    -ColorConverter(formatters: List<PatternFormatter>, styling: AnsiElement)
+    #appendAnsiString(toAppendTo: StringBuilder, in: String, element: AnsiElement)
+    +format(event: LogEvent, toAppendTo: StringBuilder)
+    +handlesThrowable() boolean
+    +newInstance(config: Configuration, options: String[]) ColorConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_ColorConverterTests["ColorConverterTests"] {
+    -event : TestLogEvent
+    -in : String
+    +blue()
+    +cyan()
+    +faint()
+    +green()
+    +highlightDebug()
+    +highlightError()
+    +highlightFatal()
+    +highlightTrace()
+    +highlightWarn()
+    +magenta()
+    -newConverter(styling: String) ColorConverter
+    +red()
+    +resetAnsi()
+    +setUp()
+    +setupAnsi()
+    +yellow()
+  }
+  class java_org_springframework_boot_logging_log4j2_ColorConverterTests_TestLogEvent["ColorConverterTests.TestLogEvent"] {
+    -level : Level
+    +getLevel() Level
+    +setLevel(level: Level)
+  }
+  class java_org_springframework_boot_logging_log4j2_ExtendedWhitespaceThrowablePatternConverter["ExtendedWhitespaceThrowablePatternConverter"] {
+    -delegate : ExtendedThrowablePatternConverter
+    -ExtendedWhitespaceThrowablePatternConverter(options: String[])
+    +format(event: LogEvent, buffer: StringBuilder)
+    +newInstance(options: String[]) ExtendedWhitespaceThrowablePatternConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_ExtendedWhitespaceThrowablePatternConverterTests["ExtendedWhitespaceThrowablePatternConverterTests"] {
+    -LINE_SEPARATOR : String
+    -converter : ThrowablePatternConverter
+    +noStackTrace()
+    +withStackTrace()
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem["Log4J2LoggingSystem"] {
+    -FILE_PROTOCOL : String
+    -FILTER : Filter
+    -LEVELS : LogLevels<Level>
+    +Log4J2LoggingSystem(classLoader: ClassLoader)
+    +beforeInitialize()
+    +cleanUp()
+    -convertLoggerConfiguration(loggerConfig: LoggerConfig) LoggerConfiguration
+    -getConfigurationSource(url: URL) ConfigurationSource
+    -getCurrentlySupportedConfigLocations() String[]
+    -getLoggerConfig(name: String) LoggerConfig
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    -getLoggerContext() LoggerContext
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    +getSupportedLogLevels() Set<LogLevel>
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    -isAlreadyInitialized(loggerContext: LoggerContext) boolean
+    #isClassAvailable(className: String) boolean
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadConfiguration(location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    -markAsInitialized(loggerContext: LoggerContext)
+    -markAsUninitialized(loggerContext: LoggerContext)
+    #reinitialize(initializationContext: LoggingInitializationContext)
+    +setLogLevel(loggerName: String, logLevel: LogLevel)
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem_ShutdownHandler["Log4J2LoggingSystem.ShutdownHandler"] {
+    +run()
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests["Log4J2LoggingSystemTests"] {
+    -logger : Logger
+    -loggingSystem : TestLog4J2LoggingSystem
+    +output : InternalOutputCapture
+    +beforeInitializeFilterDisablesErrorLogging()
+    +configLocationsWithJacksonDatabind()
+    +configLocationsWithJacksonDatabindAndDataformatYaml()
+    +configLocationsWithJacksonDataformatYaml()
+    +configLocationsWithNoExtraDependencies()
+    +customExceptionConversionWord()
+    +exceptionsIncludeClassPackaging()
+    +getLoggingConfiguration()
+    +getLoggingConfigurations()
+    +getSupportedLevels()
+    +initializationIsOnlyPerformedOnceUntilCleanedUp()
+    +loggingThatUsesJulIsCaptured()
+    +noFile()
+    +setLevel()
+    +setLevelOfUnconfiguredLoggerDoesNotAffectRootConfiguration()
+    +setup()
+    +springConfigLocations()
+    +testNonDefaultConfigLocation()
+    +testNonexistentConfigLocation()
+    +withFile()
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests_TestLog4J2LoggingSystem["Log4J2LoggingSystemTests.TestLog4J2LoggingSystem"] {
+    -availableClasses : List<String>
+    ~TestLog4J2LoggingSystem()
+    -availableClasses()
+    +getConfiguration() Configuration
+    #isClassAvailable(className: String) boolean
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringBootConfigurationFactory["SpringBootConfigurationFactory"] {
+    -TYPES : String[]
+    +getConfiguration(loggerContext: LoggerContext, source: ConfigurationSource) Configuration
+    #getSupportedTypes() String[]
+  }
+  class java_org_springframework_boot_logging_log4j2_WhitespaceThrowablePatternConverter["WhitespaceThrowablePatternConverter"] {
+    -WhitespaceThrowablePatternConverter(options: String[])
+    +format(event: LogEvent, buffer: StringBuilder)
+    +newInstance(options: String[]) WhitespaceThrowablePatternConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_WhitespaceThrowablePatternConverterTests["WhitespaceThrowablePatternConverterTests"] {
+    -LINE_SEPARATOR : String
+    -converter : ThrowablePatternConverter
+    +noStackTrace()
+    +withStackTrace()
+  }
+  java_org_springframework_boot_logging_log4j2_ColorConverterTests --> java_org_springframework_boot_logging_log4j2_ColorConverterTests_TestLogEvent : event
+  java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests --* java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests_TestLog4J2LoggingSystem : loggingSystem
+  java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests_TestLog4J2LoggingSystem --|> java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem

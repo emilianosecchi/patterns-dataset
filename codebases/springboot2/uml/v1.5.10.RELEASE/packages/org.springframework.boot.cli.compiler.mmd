@@ -1,0 +1,294 @@
+classDiagram
+  class java_org_springframework_boot_cli_compiler_AnnotatedNodeASTTransformation["AnnotatedNodeASTTransformation"] {
+    <<abstract>>
+    -interestingAnnotationNames : Set<String>
+    -removeAnnotations : boolean
+    -sourceUnit : SourceUnit
+    #AnnotatedNodeASTTransformation(interestingAnnotationNames: Set<String>, removeAnnotations: boolean)
+    #getSourceUnit() SourceUnit
+    #processAnnotationNodes(annotationNodes: List<AnnotationNode>)
+    +visit(nodes: ASTNode[], source: SourceUnit)
+    -visitAnnotatedNode(annotatedNode: AnnotatedNode, annotatedNodes: List<AnnotationNode>)
+  }
+  class java_org_springframework_boot_cli_compiler_AnnotatedNodeASTTransformation_ClassVisitor["AnnotatedNodeASTTransformation.ClassVisitor"] {
+    -annotationNodes : List<AnnotationNode>
+    -source : SourceUnit
+    ~ClassVisitor(source: SourceUnit, annotationNodes: List<AnnotationNode>)
+    #getSourceUnit() SourceUnit
+    +visitAnnotations(node: AnnotatedNode)
+  }
+  class java_org_springframework_boot_cli_compiler_AstUtils["AstUtils"] {
+    <<abstract>>
+    +getClosure(block: BlockStatement, name: String) ClosureExpression
+    +getClosure(block: BlockStatement, name: String, remove: boolean) ClosureExpression
+    -getClosure(name: String, expression: MethodCallExpression) ClosureExpression
+    -getExpressionStatements(block: BlockStatement) List<ExpressionStatement>
+    +hasAtLeastOneAnnotation(node: AnnotatedNode) boolean
+    +hasAtLeastOneAnnotation(node: ClassNode) boolean
+    +hasAtLeastOneFieldOrMethod(node: ClassNode) boolean
+    +hasAtLeastOneInterface(classNode: ClassNode) boolean
+    +subclasses(node: ClassNode) boolean
+  }
+  class java_org_springframework_boot_cli_compiler_CompilerAutoConfiguration["CompilerAutoConfiguration"] {
+    <<abstract>>
+    +apply(loader: GroovyClassLoader, configuration: GroovyCompilerConfiguration, generatorContext: GeneratorContext, source: SourceUnit, classNode: ClassNode)
+    +applyDependencies(dependencies: DependencyCustomizer)
+    +applyImports(imports: ImportCustomizer)
+    +applyToMainClass(loader: GroovyClassLoader, configuration: GroovyCompilerConfiguration, generatorContext: GeneratorContext, source: SourceUnit, classNode: ClassNode)
+    +matches(classNode: ClassNode) boolean
+  }
+  class java_org_springframework_boot_cli_compiler_DependencyAutoConfigurationTransformation["DependencyAutoConfigurationTransformation"] {
+    +ORDER : int
+    -compilerAutoConfigurations : Iterable<CompilerAutoConfiguration>
+    -dependencyResolutionContext : DependencyResolutionContext
+    -loader : GroovyClassLoader
+    +DependencyAutoConfigurationTransformation(loader: GroovyClassLoader, dependencyResolutionContext: DependencyResolutionContext, compilerAutoConfigurations: Iterable<CompilerAutoConfiguration>)
+    +visit(nodes: ASTNode[], source: SourceUnit)
+    -visitModule(module: ModuleNode)
+  }
+  class java_org_springframework_boot_cli_compiler_DependencyCustomizer["DependencyCustomizer"] {
+    -classNode : ClassNode
+    -dependencyResolutionContext : DependencyResolutionContext
+    -loader : GroovyClassLoader
+    +DependencyCustomizer(loader: GroovyClassLoader, moduleNode: ModuleNode, dependencyResolutionContext: DependencyResolutionContext)
+    #DependencyCustomizer(parent: DependencyCustomizer)
+    +add() DependencyCustomizer
+    +add(module: String, classifier: String, type: String, transitive: boolean) DependencyCustomizer
+    +add(module: String, transitive: boolean) DependencyCustomizer
+    #canAdd() boolean
+    -createGrabAnnotation(group: String, module: String, version: String, classifier: String, type: String, transitive: boolean) AnnotationNode
+    +getDependencyResolutionContext() DependencyResolutionContext
+    +getVersion(artifactId: String) String
+    +getVersion(artifactId: String, defaultVersion: String) String
+    +ifAllMissingClasses() DependencyCustomizer
+    +ifAllResourcesPresent() DependencyCustomizer
+    +ifAnyMissingClasses() DependencyCustomizer
+    +ifAnyResourcesPresent() DependencyCustomizer
+  }
+  class java_org_springframework_boot_cli_compiler_DependencyCustomizerTests["DependencyCustomizerTests"] {
+    -classNode : ClassNode
+    -dependencyCustomizer : DependencyCustomizer
+    -moduleNode : ModuleNode
+    -resolver : ArtifactCoordinatesResolver
+    +allMissingClassesWithAllClassesMissingPerformsAdd()
+    +allMissingClassesWithMixtureOfClassesDoesNotPerformAdd()
+    +allMissingClassesWithNoMissingClassesDoesNotPerformAdd()
+    +anyMissingClassesWithMissingClassesPerformsAdd()
+    +anyMissingClassesWithMixtureOfClassesPerformsAdd()
+    +anyMissingClassesWithNoMissingClassesDoesNotPerformAdd()
+    -assertGrabAnnotation(annotationNode: AnnotationNode, group: String, module: String, version: String, classifier: String, type: String, transitive: boolean)
+    +basicAdd()
+    +fullyCustomized()
+    -getMemberValue(annotationNode: AnnotationNode, member: String) Object
+    +nonTransitiveAdd()
+    +setUp()
+  }
+  class java_org_springframework_boot_cli_compiler_DependencyManagementBomTransformation["DependencyManagementBomTransformation"] {
+    -DEPENDENCY_MANAGEMENT_BOM_ANNOTATION_NAMES : Set<String>
+    +ORDER : int
+    -resolutionContext : DependencyResolutionContext
+    +DependencyManagementBomTransformation(resolutionContext: DependencyResolutionContext)
+    -createDependencyMaps(valueExpression: Expression) List<Map<String, String>>
+    -createSyntaxErrorMessage(message: String, node: ASTNode) Message
+    -getConstantExpressions(valueExpression: Expression) List<ConstantExpression>
+    -getConstantExpressions(valueExpression: ListExpression) List<ConstantExpression>
+    -handleDuplicateDependencyManagementBomAnnotation(annotationNode: AnnotationNode)
+    -handleMalformedDependency(expression: Expression)
+    #processAnnotationNodes(annotationNodes: List<AnnotationNode>)
+    -processDependencyManagementBomAnnotation(annotationNode: AnnotationNode)
+    -reportError(message: String, node: ASTNode)
+    -updateDependencyResolutionContext(bomDependencies: List<Map<String, String>>)
+  }
+  class java_org_springframework_boot_cli_compiler_DependencyManagementBomTransformation_GrapeModelResolver["DependencyManagementBomTransformation.GrapeModelResolver"] {
+    +addRepository(repository: Repository)
+    +newCopy() ModelResolver
+    +resolveModel(groupId: String, artifactId: String, version: String) ModelSource
+  }
+  class java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader["ExtendedGroovyClassLoader"] {
+    -NO_URLS : URL[]
+    -SHARED_PACKAGE : String
+    -classResources : Map<String, byte[]>
+    -configuration : CompilerConfiguration
+    -scope : GroovyCompilerScope
+    +ExtendedGroovyClassLoader(scope: GroovyCompilerScope)
+    -ExtendedGroovyClassLoader(scope: GroovyCompilerScope, parent: ClassLoader, configuration: CompilerConfiguration)
+    +createCollector(unit: CompilationUnit, su: SourceUnit) ClassCollector
+    -createParentClassLoader(scope: GroovyCompilerScope) ClassLoader
+    #findClass(name: String) Class<?>
+    -findSharedClass(name: String) Class<?>
+    +getConfiguration() CompilerConfiguration
+    +getResourceAsStream(name: String) InputStream
+  }
+  class java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader_DefaultScopeParentClassLoader["ExtendedGroovyClassLoader.DefaultScopeParentClassLoader"] {
+    -GROOVY_JARS_PREFIXES : String[]
+    -groovyOnlyClassLoader : URLClassLoader
+    ~DefaultScopeParentClassLoader(parent: ClassLoader)
+    -findGroovyJarsDirectly(classLoader: ClassLoader, urls: Set<URL>)
+    -findGroovyJarsFromClassPath(parent: ClassLoader, urls: Set<URL>)
+    -getGroovyJars(parent: ClassLoader) URL[]
+    -isGroovyJar(entry: String) boolean
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader_ExtendedClassCollector["ExtendedGroovyClassLoader.ExtendedClassCollector"] {
+    #ExtendedClassCollector(loader: InnerLoader, unit: CompilationUnit, su: SourceUnit)
+    #createClass(code: byte[], classNode: ClassNode) Class<?>
+  }
+  class java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoaderTests["ExtendedGroovyClassLoaderTests"] {
+    -contextClassLoader : ClassLoader
+    -defaultScopeGroovyClassLoader : ExtendedGroovyClassLoader
+    +thrown : ExpectedException
+    +filtersNonGroovy()
+    +loadsGroovyFromSameClassLoader()
+    +loadsJavaTypes()
+    +setup()
+  }
+  class java_org_springframework_boot_cli_compiler_GenericBomAstTransformation["GenericBomAstTransformation"] {
+    <<abstract>>
+    -BOM : ClassNode
+    -addDependencyManagementBom(node: ModuleNode, module: String)
+    -getAnnotatedNode(node: ModuleNode) AnnotatedNode
+    -getAnnotation(annotated: AnnotatedNode) AnnotationNode
+    #getBomModule() String
+    -getConstantExpressions(valueExpression: Expression) List<ConstantExpression>
+    -getConstantExpressions(valueExpression: ListExpression) List<ConstantExpression>
+    +visit(nodes: ASTNode[], source: SourceUnit)
+    -visitModule(node: ModuleNode, module: String)
+  }
+  class java_org_springframework_boot_cli_compiler_GenericBomAstTransformationTests["GenericBomAstTransformationTests"] {
+    -moduleNode : ModuleNode
+    -sourceUnit : SourceUnit
+    -transformation : ASTTransformation
+    -findAnnotation() AnnotationNode
+    -getValue() List<String>
+    +transformationOfClass()
+    +transformationOfClassWithExistingManagedDependencies()
+    +transformationOfEmptyPackage()
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyBeansTransformation["GroovyBeansTransformation"] {
+    +ORDER : int
+    +visit(nodes: ASTNode[], source: SourceUnit)
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyBeansTransformation_ClassVisitor["GroovyBeansTransformation.ClassVisitor"] {
+    -BEANS : String
+    -SOURCE_INTERFACE : String
+    -classNode : ClassNode
+    -source : SourceUnit
+    -xformed : boolean
+    ~ClassVisitor(source: SourceUnit, classNode: ClassNode)
+    -beans(block: BlockStatement) ClosureExpression
+    #getSourceUnit() SourceUnit
+    +visitBlockStatement(block: BlockStatement)
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyCompiler["GroovyCompiler"] {
+    -compilerAutoConfigurations : Iterable<CompilerAutoConfiguration>
+    -configuration : GroovyCompilerConfiguration
+    -loader : ExtendedGroovyClassLoader
+    -transformations : List<ASTTransformation>
+    +GroovyCompiler(configuration: GroovyCompilerConfiguration)
+    -addAstTransformations(compilationUnit: CompilationUnit)
+    +addCompilationCustomizers()
+    +compile() Class<?>[]
+    -createLoader(configuration: GroovyCompilerConfiguration) ExtendedGroovyClassLoader
+    +getAstTransformations() List<ASTTransformation>
+    -getExistingUrls() URL[]
+    -getIndexOfASTTransformationVisitor(conversionOperations: LinkedList<?>) int
+    +getLoader() ExtendedGroovyClassLoader
+    -getPhaseOperations(compilationUnit: CompilationUnit) LinkedList[]
+    -processConversionOperations(conversionOperations: LinkedList)
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyCompiler_CompilerAutoConfigureCustomizer["GroovyCompiler.CompilerAutoConfigureCustomizer"] {
+    ~CompilerAutoConfigureCustomizer()
+    +call(source: SourceUnit, context: GeneratorContext, classNode: ClassNode)
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyCompiler_MainClass["GroovyCompiler.MainClass"] {
+    +get(classes: List<ClassNode>) ClassNode
+    +get(source: CompilationUnit) ClassNode
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyCompilerConfiguration["GroovyCompilerConfiguration"] {
+    <<interface>>
+    ~DEFAULT_CLASSPATH : String[]
+    ~getClasspath() String[]
+    ~getRepositoryConfiguration() List<RepositoryConfiguration>
+    ~getScope() GroovyCompilerScope
+    ~isAutoconfigure() boolean
+    ~isGuessDependencies() boolean
+    ~isGuessImports() boolean
+    ~isQuiet() boolean
+  }
+  class java_org_springframework_boot_cli_compiler_GroovyCompilerScope["GroovyCompilerScope"]
+  class java_org_springframework_boot_cli_compiler_RepositoryConfigurationFactory["RepositoryConfigurationFactory"] {
+    -MAVEN_CENTRAL : RepositoryConfiguration
+    -SPRING_MILESTONE : RepositoryConfiguration
+    -SPRING_SNAPSHOT : RepositoryConfiguration
+    -RepositoryConfigurationFactory()
+    -addActiveProfileRepositories(activeProfiles: List<Profile>, configurations: List<RepositoryConfiguration>)
+    -addDefaultCacheAsRepository(localRepository: String, repositoryConfiguration: List<RepositoryConfiguration>)
+    +createDefaultRepositoryConfiguration() List<RepositoryConfiguration>
+    -getLocalRepositoryDirectory(localRepository: String) File
+    -getM2HomeDirectory() File
+    -getRepositoryConfiguration(interpolator: Interpolator, repository: Repository) RepositoryConfiguration
+    -interpolate(interpolator: Interpolator, value: String) String
+  }
+  class java_org_springframework_boot_cli_compiler_RepositoryConfigurationFactoryTests["RepositoryConfigurationFactoryTests"] {
+    +activeByDefaultProfileRepositories()
+    +activeByPropertyProfileRepositories()
+    -assertRepositoryConfiguration(configurations: List<RepositoryConfiguration>)
+    +defaultRepositories()
+    +interpolationProfileRepositories()
+    +snapshotRepositoriesDisabled()
+  }
+  class java_org_springframework_boot_cli_compiler_ResolveDependencyCoordinatesTransformation["ResolveDependencyCoordinatesTransformation"] {
+    -GRAB_ANNOTATION_NAMES : Set<String>
+    +ORDER : int
+    -resolutionContext : DependencyResolutionContext
+    +ResolveDependencyCoordinatesTransformation(resolutionContext: DependencyResolutionContext)
+    -applyGroupAndVersion(annotation: AnnotationNode, module: String)
+    -getValue(annotation: AnnotationNode) String
+    -isConvenienceForm(value: String) boolean
+    #processAnnotationNodes(annotationNodes: List<AnnotationNode>)
+    -setMember(annotation: AnnotationNode, name: String, value: String)
+    -transformGrabAnnotation(grabAnnotation: AnnotationNode)
+  }
+  class java_org_springframework_boot_cli_compiler_ResolveDependencyCoordinatesTransformationTests["ResolveDependencyCoordinatesTransformationTests"] {
+    -coordinatesResolver : ArtifactCoordinatesResolver
+    -grabAnnotation : AnnotationNode
+    -moduleNode : ModuleNode
+    -resolutionContext : DependencyResolutionContext
+    -sourceUnit : SourceUnit
+    -transformation : ASTTransformation
+    -assertGrabAnnotationHasBeenTransformed()
+    -createGrabAnnotation() AnnotationNode
+    -getGrabAnnotationMemberAsString(memberName: String) Object
+    +setupExpectations()
+    +transformationOfAnnotationOnAnnotation()
+    +transformationOfAnnotationOnClass()
+    +transformationOfAnnotationOnConstructor()
+    +transformationOfAnnotationOnField()
+    +transformationOfAnnotationOnImport()
+    +transformationOfAnnotationOnLocalVariable()
+    +transformationOfAnnotationOnMethod()
+    +transformationOfAnnotationOnMethodParameter()
+    +transformationOfAnnotationOnPackage()
+    +transformationOfAnnotationOnStarImport()
+    +transformationOfAnnotationOnStaticImport()
+    +transformationOfAnnotationOnStaticStarImport()
+  }
+  class java_org_springframework_boot_cli_compiler_SmartImportCustomizer["SmartImportCustomizer"] {
+    -source : SourceUnit
+    ~SmartImportCustomizer(source: SourceUnit, context: GeneratorContext, classNode: ClassNode)
+    +addImport(alias: String, className: String) ImportCustomizer
+    +addImports() ImportCustomizer
+  }
+  class java_org_springframework_boot_cli_compiler_SpringBootAstTransformation["SpringBootAstTransformation"] {
+    <<interface>>
+  }
+  java_org_springframework_boot_cli_compiler_DependencyAutoConfigurationTransformation --> java_org_springframework_boot_cli_compiler_CompilerAutoConfiguration : compilerAutoConfigurations
+  java_org_springframework_boot_cli_compiler_DependencyCustomizerTests --> java_org_springframework_boot_cli_compiler_DependencyCustomizer : dependencyCustomizer
+  java_org_springframework_boot_cli_compiler_DependencyManagementBomTransformation --|> java_org_springframework_boot_cli_compiler_AnnotatedNodeASTTransformation
+  java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader --> java_org_springframework_boot_cli_compiler_GroovyCompilerScope : scope
+  java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoaderTests --> java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader : defaultScopeGroovyClassLoader
+  java_org_springframework_boot_cli_compiler_GenericBomAstTransformation ..|> java_org_springframework_boot_cli_compiler_SpringBootAstTransformation
+  java_org_springframework_boot_cli_compiler_GroovyCompiler --> java_org_springframework_boot_cli_compiler_CompilerAutoConfiguration : compilerAutoConfigurations
+  java_org_springframework_boot_cli_compiler_GroovyCompiler --> java_org_springframework_boot_cli_compiler_ExtendedGroovyClassLoader : loader
+  java_org_springframework_boot_cli_compiler_GroovyCompiler --> java_org_springframework_boot_cli_compiler_GroovyCompilerConfiguration : configuration
+  java_org_springframework_boot_cli_compiler_ResolveDependencyCoordinatesTransformation --|> java_org_springframework_boot_cli_compiler_AnnotatedNodeASTTransformation

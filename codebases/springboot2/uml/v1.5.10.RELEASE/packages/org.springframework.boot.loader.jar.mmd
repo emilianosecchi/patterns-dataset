@@ -1,0 +1,462 @@
+classDiagram
+  class java_org_springframework_boot_loader_jar_AsciiBytes["AsciiBytes"] {
+    -UTF_8 : Charset
+    -bytes : byte[]
+    -hash : int
+    -length : int
+    -offset : int
+    -string : String
+    ~AsciiBytes(bytes: byte[])
+    ~AsciiBytes(bytes: byte[], offset: int, length: int)
+    ~AsciiBytes(string: String)
+    +append(asciiBytes: AsciiBytes) AsciiBytes
+    +append(bytes: byte[]) AsciiBytes
+    +append(string: String) AsciiBytes
+    +endsWith(postfix: AsciiBytes) boolean
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +hashCode(hash: int, string: String) int
+    +hashCode(string: String) int
+    +length() int
+    +startsWith(prefix: AsciiBytes) boolean
+    +substring(beginIndex: int) AsciiBytes
+    +substring(beginIndex: int, endIndex: int) AsciiBytes
+    +toString() String
+    ~toString(bytes: byte[]) String
+  }
+  class java_org_springframework_boot_loader_jar_AsciiBytesTests["AsciiBytesTests"] {
+    +thrown : ExpectedException
+    +appendBytes()
+    +appendString()
+    +createFromBytes()
+    +createFromBytesWithOffset()
+    +createFromString()
+    +endsWith()
+    +hashCodeAndEquals()
+    +hashCodeSameAsString()
+    -hashCodeSameAsString(input: String)
+    +hashCodeSameAsStringWithCyrillicCharacters()
+    +hashCodeSameAsStringWithEmoji()
+    +hashCodeSameAsStringWithSpecial()
+    +length()
+    +startWith()
+    +substring()
+    +substringFromBeingIndex()
+  }
+  class java_org_springframework_boot_loader_jar_Bytes["Bytes"] {
+    -EMPTY_BYTES : byte[]
+    -Bytes()
+    +fill(inputStream: InputStream, bytes: byte[]) boolean
+    -fill(inputStream: InputStream, bytes: byte[], offset: int, length: int) boolean
+    +get(data: RandomAccessData) byte[]
+    +get(inputStream: InputStream, length: long) byte[]
+    +littleEndianValue(bytes: byte[], offset: int, length: int) long
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryEndRecord["CentralDirectoryEndRecord"] {
+    -COMMENT_LENGTH_OFFSET : int
+    -MAXIMUM_COMMENT_LENGTH : int
+    -MAXIMUM_SIZE : int
+    -MINIMUM_SIZE : int
+    -READ_BLOCK_SIZE : int
+    -SIGNATURE : int
+    -block : byte[]
+    -offset : int
+    -size : int
+    ~CentralDirectoryEndRecord(data: RandomAccessData)
+    -createBlockFromEndOfData(data: RandomAccessData, size: int) byte[]
+    +getCentralDirectory(data: RandomAccessData) RandomAccessData
+    +getNumberOfRecords() int
+    +getStartOfArchive(data: RandomAccessData) long
+    -isValid() boolean
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader["CentralDirectoryFileHeader"] {
+    -NO_COMMENT : AsciiBytes
+    -NO_EXTRA : byte[]
+    -SLASH : AsciiBytes
+    -comment : AsciiBytes
+    -extra : byte[]
+    -header : byte[]
+    -headerOffset : int
+    -localHeaderOffset : long
+    -name : AsciiBytes
+    ~CentralDirectoryFileHeader()
+    ~CentralDirectoryFileHeader(header: byte[], headerOffset: int, name: AsciiBytes, extra: byte[], comment: AsciiBytes, localHeaderOffset: long)
+    +clone() CentralDirectoryFileHeader
+    -decodeMsDosFormatDateTime(date: long, time: long) Calendar
+    +fromRandomAccessData(data: RandomAccessData, offset: int, filter: JarEntryFilter) CentralDirectoryFileHeader
+    +getComment() AsciiBytes
+    +getCompressedSize() long
+    +getCrc() long
+    +getExtra() byte[]
+    +getLocalHeaderOffset() long
+    +getMethod() int
+    +getName() AsciiBytes
+    +getSize() long
+    +getTime() long
+    +hasName(name: String, suffix: String) boolean
+    +isDirectory() boolean
+    ~load(data: byte[], dataOffset: int, variableData: RandomAccessData, variableOffset: int, filter: JarEntryFilter)
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryParser["CentralDirectoryParser"] {
+    -CENTRAL_DIRECTORY_HEADER_BASE_SIZE : int
+    -visitors : List<CentralDirectoryVisitor>
+    +addVisitor(visitor: T) T
+    -getArchiveData(endRecord: CentralDirectoryEndRecord, data: RandomAccessData) RandomAccessData
+    +parse(data: RandomAccessData, skipPrefixBytes: boolean) RandomAccessData
+    -parseEntries(endRecord: CentralDirectoryEndRecord, centralDirectoryData: RandomAccessData)
+    -visitEnd()
+    -visitFileHeader(dataOffset: int, fileHeader: CentralDirectoryFileHeader)
+    -visitStart(endRecord: CentralDirectoryEndRecord, centralDirectoryData: RandomAccessData)
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryParserTests["CentralDirectoryParserTests"] {
+    -jarData : RandomAccessData
+    -jarFile : File
+    +temporaryFolder : TemporaryFolder
+    +setup()
+    +visitRecords()
+    +visitsInOrder()
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryParserTests_Collector["CentralDirectoryParserTests.Collector"] {
+    -headers : List<CentralDirectoryFileHeader>
+    +getHeaders() List<CentralDirectoryFileHeader>
+    +visitEnd()
+    +visitFileHeader(fileHeader: CentralDirectoryFileHeader, dataOffset: int)
+    +visitStart(endRecord: CentralDirectoryEndRecord, centralDirectoryData: RandomAccessData)
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryParserTests_TestCentralDirectoryVisitor["CentralDirectoryParserTests.TestCentralDirectoryVisitor"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_loader_jar_CentralDirectoryVisitor["CentralDirectoryVisitor"] {
+    <<interface>>
+    ~visitEnd()
+    ~visitFileHeader(fileHeader: CentralDirectoryFileHeader, dataOffset: int)
+    ~visitStart(endRecord: CentralDirectoryEndRecord, centralDirectoryData: RandomAccessData)
+  }
+  class java_org_springframework_boot_loader_jar_FileHeader["FileHeader"] {
+    <<interface>>
+    ~getCompressedSize() long
+    ~getLocalHeaderOffset() long
+    ~getMethod() int
+    ~getSize() long
+    ~hasName(name: String, suffix: String) boolean
+  }
+  class java_org_springframework_boot_loader_jar_Handler["Handler"] {
+    -CURRENT_DIR : String
+    -CURRENT_DIR_PATTERN : Pattern
+    -FALLBACK_HANDLERS : String[]
+    -FILE_PROTOCOL : String
+    -JAR_PROTOCOL : String
+    -OPEN_CONNECTION_METHOD : Method
+    -PARENT_DIR : String
+    -SEPARATOR : String
+    -fallbackHandler : URLStreamHandler
+    -jarFile : JarFile
+    -rootFileCache : SoftReference<Map<File, JarFile>>
+    +Handler()
+    +Handler(jarFile: JarFile)
+    ~addToRootFileCache(sourceFile: File, jarFile: JarFile)
+    -canonicalize(path: String) String
+    -getFallbackHandler() URLStreamHandler
+    -getFileFromContext(context: URL, spec: String) String
+    -getFileFromSpec(spec: String) String
+    -getRootJarFile(name: String) JarFile
+    +getRootJarFileFromUrl(url: URL) JarFile
+    -hashCode(protocol: String, file: String) int
+    #hashCode(u: URL) int
+    -log(warning: boolean, message: String, cause: Exception)
+    -normalize(file: String) String
+    -openConnection(handler: URLStreamHandler, url: URL) URLConnection
+    #openConnection(url: URL) URLConnection
+    -openFallbackConnection(url: URL, reason: Exception) URLConnection
+    #parseURL(context: URL, spec: String, start: int, limit: int)
+    -replaceCurrentDir(file: String) String
+    -replaceParentDir(file: String) String
+    #sameFile(u1: URL, u2: URL) boolean
+    -setFile(context: URL, file: String)
+    +setUseFastConnectionExceptions(useFastConnectionExceptions: boolean)
+    -trimToJarRoot(file: String) String
+  }
+  class java_org_springframework_boot_loader_jar_HandlerTests["HandlerTests"] {
+    -handler : Handler
+    -assertStandardAndCustomHandlerUrlsAreEqual(context: String, spec: String)
+    -createUrl(file: String) URL
+    +hashcodesAreEqualForUrlsThatReferenceSameFileViaNestedArchiveAndFromRootOfJar()
+    +parseUrlWithDirectoryEntryContextAndAbsoluteSpecThatUsesContext()
+    +parseUrlWithDirectoryEntryContextAndRelativeSpecThatUsesContext()
+    +parseUrlWithFileEntryContextAndRelativeSpecThatUsesContext()
+    +parseUrlWithJarRootContextAndAbsoluteSpecThatUsesContext()
+    +parseUrlWithJarRootContextAndRelativeSpecThatUsesContext()
+    +parseUrlWithSpecThatIgnoresContext()
+    +sameFileReturnsFalseForDifferentFileInSameJar()
+    +sameFileReturnsFalseForSameFileInDifferentJars()
+    +sameFileReturnsFalseForUrlsWithDifferentProtocols()
+    +sameFileReturnsTrueForSameFileInSameJar()
+    +sameFileReturnsTrueForUrlsThatReferenceSameFileViaNestedArchiveAndFromRootOfJar()
+    +urlWithSpecReferencingAncestorDirectoryOutsideJarStopsAtJarRoot()
+    +urlWithSpecReferencingCurrentDirectory()
+    +urlWithSpecReferencingParentDirectory()
+  }
+  class java_org_springframework_boot_loader_jar_JarEntry["JarEntry"] {
+    -certificates : Certificate[]
+    -codeSigners : CodeSigner[]
+    -jarFile : JarFile
+    -localHeaderOffset : long
+    ~JarEntry(jarFile: JarFile, header: CentralDirectoryFileHeader)
+    +getAttributes() Attributes
+    +getCertificates() Certificate[]
+    +getCodeSigners() CodeSigner[]
+    +getLocalHeaderOffset() long
+    ~getUrl() URL
+    +hasName(name: String, suffix: String) boolean
+    ~setCertificates(entry: java.util.jar.JarEntry)
+  }
+  class java_org_springframework_boot_loader_jar_JarEntryFilter["JarEntryFilter"] {
+    <<interface>>
+    ~apply(name: AsciiBytes) AsciiBytes
+  }
+  class java_org_springframework_boot_loader_jar_JarEntryNameTests["JarEntryNameTests"] {
+    +basicName()
+    +nameWithDoubleByteEncodedCharacters()
+    +nameWithMixtureOfEncodedAndUnencodedDoubleByteCharacters()
+    +nameWithSingleByteEncodedCharacters()
+  }
+  class java_org_springframework_boot_loader_jar_JarFile["JarFile"] {
+    -HANDLERS_PACKAGE : String
+    -MANIFEST_NAME : String
+    -META_INF : AsciiBytes
+    -PROTOCOL_HANDLER : String
+    -SIGNATURE_FILE_EXTENSION : AsciiBytes
+    -data : RandomAccessData
+    -entries : JarFileEntries
+    -manifest : SoftReference<Manifest>
+    -pathFromRoot : String
+    -rootFile : RandomAccessDataFile
+    -signed : boolean
+    -type : JarFileType
+    -url : URL
+    +JarFile(file: File)
+    ~JarFile(file: RandomAccessDataFile)
+    -JarFile(rootFile: RandomAccessDataFile, pathFromRoot: String, data: RandomAccessData, filter: JarEntryFilter, type: JarFileType)
+    -JarFile(rootFile: RandomAccessDataFile, pathFromRoot: String, data: RandomAccessData, type: JarFileType)
+    -centralDirectoryVisitor() CentralDirectoryVisitor
+    +clearCache()
+    +close()
+    +containsEntry(name: String) boolean
+    -createJarFileFromDirectoryEntry(entry: JarEntry) JarFile
+    -createJarFileFromEntry(entry: JarEntry) JarFile
+    -createJarFileFromFileEntry(entry: JarEntry) JarFile
+    +entries() Enumeration<java.util.jar.JarEntry>
+    ~getData() RandomAccessData
+    +getEntry(name: String) ZipEntry
+    ~getInputStream(name: String, access: ResourceAccess) InputStream
+    +getInputStream(ze: ZipEntry) InputStream
+    +getInputStream(ze: ZipEntry, access: ResourceAccess) InputStream
+    +getJarEntry(name: String) JarEntry
+    +getManifest() Manifest
+    +getName() String
+    +getNestedJarFile(entry: JarEntry) JarFile
+    +getNestedJarFile(entry: ZipEntry) JarFile
+    #getPathFromRoot() String
+    #getRootJarFile() RandomAccessDataFile
+    ~getType() JarFileType
+    +getUrl() URL
+    ~isSigned() boolean
+    +registerUrlProtocolHandler()
+    -resetCachedUrlHandlers()
+    -setCertificates(entry: JarEntry, certEntry: java.util.jar.JarEntry)
+    ~setupEntryCertificates(entry: JarEntry)
+    +size() int
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_jar_JarFile_JarFileType["JarFile.JarFileType"]
+  class java_org_springframework_boot_loader_jar_JarFileEntries["JarFileEntries"] {
+    #ENTRY_CACHE_SIZE : int
+    -LOCAL_FILE_HEADER_SIZE : long
+    -NO_SUFFIX : String
+    -SLASH : String
+    -centralDirectoryData : RandomAccessData
+    -centralDirectoryOffsets : int[]
+    -entriesCache : Map<Integer, FileHeader>
+    -filter : JarEntryFilter
+    -hashCodes : int[]
+    -jarFile : JarFile
+    -positions : int[]
+    -size : int
+    ~JarFileEntries(jarFile: JarFile, filter: JarEntryFilter)
+    -add(name: AsciiBytes, fileHeader: CentralDirectoryFileHeader, dataOffset: int)
+    -applyFilter(name: AsciiBytes) AsciiBytes
+    +clearCache()
+    +containsEntry(name: String) boolean
+    -getEntry(hashCode: int, name: String, suffix: String, type: Class<T>, cacheEntry: boolean) T
+    -getEntry(index: int, type: Class<T>, cacheEntry: boolean) T
+    +getEntry(name: String) JarEntry
+    -getEntry(name: String, type: Class<T>, cacheEntry: boolean) T
+    -getEntryData(entry: FileHeader) RandomAccessData
+    +getEntryData(name: String) RandomAccessData
+    -getFirstIndex(hashCode: int) int
+    +getInputStream(entry: FileHeader, access: ResourceAccess) InputStream
+    +getInputStream(name: String, access: ResourceAccess) InputStream
+    +iterator() Iterator<JarEntry>
+    -sort(left: int, right: int)
+    -swap(array: int[], i: int, j: int)
+    -swap(i: int, j: int)
+    +visitEnd()
+    +visitFileHeader(fileHeader: CentralDirectoryFileHeader, dataOffset: int)
+    +visitStart(endRecord: CentralDirectoryEndRecord, centralDirectoryData: RandomAccessData)
+  }
+  class java_org_springframework_boot_loader_jar_JarFileEntries_EntryIterator["JarFileEntries.EntryIterator"] {
+    -index : int
+    +hasNext() boolean
+    +next() JarEntry
+  }
+  class java_org_springframework_boot_loader_jar_JarFileTests["JarFileTests"] {
+    -HANDLERS_PACKAGE : String
+    -PROTOCOL_HANDLER : String
+    -jarFile : JarFile
+    -rootJarFile : File
+    +temporaryFolder : TemporaryFolder
+    +thrown : ExpectedException
+    +cannotLoadMissingJar()
+    +close()
+    +createEntryUrl()
+    +createFromFile()
+    +createNonNestedUrlFromPathString()
+    +createNonNestedUrlFromString()
+    +createUrlFromString()
+    +getDirectoryInputStream()
+    +getDirectoryInputStreamWithoutSlash()
+    +getEntries()
+    +getEntryTime()
+    +getEntryUrlStream()
+    +getInputStream()
+    +getJarEntry()
+    +getManifest()
+    +getManifestEntry()
+    +getMissingEntryUrl()
+    +getName()
+    +getNestedJarDirectory()
+    +getNestedJarEntryUrl()
+    +getNestedJarFile()
+    +getSize()
+    +getSpecialResourceViaClassLoader()
+    +getUrl()
+    +getUrlStream()
+    +jarFileCanBeDeletedOnceItHasBeenClosed()
+    +jarFileWithScriptAtTheStart()
+    +jdkJarFile()
+    -nonNestedJarFileFromString(spec: String)
+    +registerUrlProtocolHandlerAddsToExistingRegistration()
+    +registerUrlProtocolHandlerWithNoExistingRegistration()
+    +sensibleToString()
+    +setup()
+    +verifySignedJar()
+  }
+  class java_org_springframework_boot_loader_jar_JarURLConnection["JarURLConnection"] {
+    -EMPTY_JAR_ENTRY_NAME : JarEntryName
+    -EMPTY_JAR_URL : URL
+    -FILE_NOT_FOUND_EXCEPTION : FileNotFoundException
+    -NOT_FOUND_CONNECTION : JarURLConnection
+    -NOT_FOUND_CONNECTION_EXCEPTION : IllegalStateException
+    -READ_ACTION : String
+    -SEPARATOR : String
+    -jarEntry : JarEntry
+    -jarEntryName : JarEntryName
+    -jarFile : JarFile
+    -jarFileUrl : URL
+    -permission : Permission
+    -useFastExceptions : ThreadLocal<Boolean>
+    -JarURLConnection(url: URL, jarFile: JarFile, jarEntryName: JarEntryName)
+    -buildJarFileUrl() URL
+    +connect()
+    -extractFullSpec(url: URL, pathFromRoot: String) String
+    ~get(url: URL, jarFile: JarFile) JarURLConnection
+    +getContent() Object
+    +getContentLength() int
+    +getContentLengthLong() long
+    +getContentType() String
+    +getEntryName() String
+    +getInputStream() InputStream
+    +getJarEntry() JarEntry
+    +getJarFile() JarFile
+    +getJarFileURL() URL
+    +getLastModified() long
+    +getPermission() Permission
+    -notFound() JarURLConnection
+    -notFound(jarFile: JarFile, jarEntryName: JarEntryName) JarURLConnection
+    ~setUseFastExceptions(useFastExceptions: boolean)
+    -throwFileNotFound(entry: Object, jarFile: JarFile)
+  }
+  class java_org_springframework_boot_loader_jar_JarURLConnection_JarEntryName["JarURLConnection.JarEntryName"] {
+    -contentType : String
+    -name : String
+    ~JarEntryName(spec: String)
+    -decode(source: String) String
+    -decodeEscapeSequence(source: String, i: int) char
+    -deduceContentType() String
+    +get(spec: String) JarEntryName
+    +get(spec: String, beginIndex: int) JarEntryName
+    +getContentType() String
+    +isEmpty() boolean
+    +toString() String
+    -write(source: String, outputStream: ByteArrayOutputStream)
+  }
+  class java_org_springframework_boot_loader_jar_JarURLConnectionTests["JarURLConnectionTests"] {
+    -jarFile : JarFile
+    -rootJarFile : File
+    +temporaryFolder : TemporaryFolder
+    +thrown : ExpectedException
+    +connectionToEntryInNestedJarFromUrlThatUsesExistingUrlAsContext()
+    +connectionToEntryUsingAbsoluteUrl()
+    +connectionToEntryUsingAbsoluteUrlForEntryFromNestedJarFile()
+    +connectionToEntryUsingAbsoluteUrlForNestedEntry()
+    +connectionToEntryUsingAbsoluteUrlWithFileColonSlashSlashPrefix()
+    +connectionToEntryUsingRelativeUrl()
+    +connectionToEntryUsingRelativeUrlForEntryFromNestedJarFile()
+    +connectionToEntryUsingRelativeUrlForNestedEntry()
+    +connectionToRootUsingAbsoluteUrl()
+    +connectionToRootUsingRelativeUrl()
+    -getAbsolutePath() String
+    +getContentLengthLongReturnsLengthOfUnderlyingEntry()
+    +getContentLengthReturnsLengthOfUnderlyingEntry()
+    +getLastModifiedReturnsLastModifiedTimeOfJarEntry()
+    -getRelativePath() String
+    +setup()
+  }
+  class java_org_springframework_boot_loader_jar_ZipInflaterInputStream["ZipInflaterInputStream"] {
+    -available : int
+    -extraBytesWritten : boolean
+    ~ZipInflaterInputStream(inputStream: InputStream, size: int)
+    +available() int
+    #fill()
+    -getInflaterBufferSize(size: long) int
+    +read(b: byte[], off: int, len: int) int
+  }
+  java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader --> java_org_springframework_boot_loader_jar_AsciiBytes : comment
+  java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader --> java_org_springframework_boot_loader_jar_AsciiBytes : name
+  java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader --* java_org_springframework_boot_loader_jar_AsciiBytes : NO_COMMENT
+  java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader --* java_org_springframework_boot_loader_jar_AsciiBytes : SLASH
+  java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader ..|> java_org_springframework_boot_loader_jar_FileHeader
+  java_org_springframework_boot_loader_jar_CentralDirectoryParser --* java_org_springframework_boot_loader_jar_CentralDirectoryVisitor : visitors
+  java_org_springframework_boot_loader_jar_CentralDirectoryParserTests_Collector --* java_org_springframework_boot_loader_jar_CentralDirectoryFileHeader : headers
+  java_org_springframework_boot_loader_jar_CentralDirectoryParserTests_Collector ..|> java_org_springframework_boot_loader_jar_CentralDirectoryVisitor
+  java_org_springframework_boot_loader_jar_CentralDirectoryParserTests_TestCentralDirectoryVisitor --|> java_org_springframework_boot_loader_jar_CentralDirectoryVisitor
+  java_org_springframework_boot_loader_jar_Handler --> java_org_springframework_boot_loader_jar_JarFile : jarFile
+  java_org_springframework_boot_loader_jar_Handler --> java_org_springframework_boot_loader_jar_JarFile : rootFileCache
+  java_org_springframework_boot_loader_jar_HandlerTests --* java_org_springframework_boot_loader_jar_Handler : handler
+  java_org_springframework_boot_loader_jar_JarEntry --> java_org_springframework_boot_loader_jar_JarFile : jarFile
+  java_org_springframework_boot_loader_jar_JarEntry ..|> java_org_springframework_boot_loader_jar_FileHeader
+  java_org_springframework_boot_loader_jar_JarFile --> java_org_springframework_boot_loader_jar_JarFile_JarFileType : type
+  java_org_springframework_boot_loader_jar_JarFile --> java_org_springframework_boot_loader_jar_JarFileEntries : entries
+  java_org_springframework_boot_loader_jar_JarFile --* java_org_springframework_boot_loader_jar_AsciiBytes : META_INF
+  java_org_springframework_boot_loader_jar_JarFile --* java_org_springframework_boot_loader_jar_AsciiBytes : SIGNATURE_FILE_EXTENSION
+  java_org_springframework_boot_loader_jar_JarFileEntries --> java_org_springframework_boot_loader_jar_JarEntryFilter : filter
+  java_org_springframework_boot_loader_jar_JarFileEntries --> java_org_springframework_boot_loader_jar_JarFile : jarFile
+  java_org_springframework_boot_loader_jar_JarFileEntries --* java_org_springframework_boot_loader_jar_FileHeader : entriesCache
+  java_org_springframework_boot_loader_jar_JarFileEntries ..|> java_org_springframework_boot_loader_jar_CentralDirectoryVisitor
+  java_org_springframework_boot_loader_jar_JarFileTests --> java_org_springframework_boot_loader_jar_JarFile : jarFile
+  java_org_springframework_boot_loader_jar_JarURLConnection --> java_org_springframework_boot_loader_jar_JarEntry : jarEntry
+  java_org_springframework_boot_loader_jar_JarURLConnection --> java_org_springframework_boot_loader_jar_JarFile : jarFile
+  java_org_springframework_boot_loader_jar_JarURLConnection --> java_org_springframework_boot_loader_jar_JarURLConnection : NOT_FOUND_CONNECTION
+  java_org_springframework_boot_loader_jar_JarURLConnection --> java_org_springframework_boot_loader_jar_JarURLConnection_JarEntryName : jarEntryName
+  java_org_springframework_boot_loader_jar_JarURLConnection --* java_org_springframework_boot_loader_jar_JarURLConnection_JarEntryName : EMPTY_JAR_ENTRY_NAME
+  java_org_springframework_boot_loader_jar_JarURLConnectionTests --> java_org_springframework_boot_loader_jar_JarFile : jarFile

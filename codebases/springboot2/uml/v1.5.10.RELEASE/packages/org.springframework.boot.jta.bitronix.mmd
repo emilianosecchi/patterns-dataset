@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_jta_bitronix_BitronixDependentBeanFactoryPostProcessor["BitronixDependentBeanFactoryPostProcessor"] {
+    -NO_BEANS : String[]
+    -order : int
+    -addTransactionManagerDependencies(beanFactory: ConfigurableListableBeanFactory, transactionManager: String)
+    -getBeanNamesForType(beanFactory: ConfigurableListableBeanFactory, type: String) String[]
+    +getOrder() int
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixDependentBeanFactoryPostProcessorTests["BitronixDependentBeanFactoryPostProcessorTests"] {
+    -context : AnnotationConfigApplicationContext
+    +setsDependsOn()
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixDependentBeanFactoryPostProcessorTests_Config["BitronixDependentBeanFactoryPostProcessorTests.Config"] {
+    +bitronixPostProcessor() BitronixDependentBeanFactoryPostProcessor
+    +bitronixTransactionManager() BitronixTransactionManager
+    +connectionFactory() ConnectionFactory
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixXAConnectionFactoryWrapper["BitronixXAConnectionFactoryWrapper"] {
+    +wrapConnectionFactory(connectionFactory: XAConnectionFactory) ConnectionFactory
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixXAConnectionFactoryWrapperTests["BitronixXAConnectionFactoryWrapperTests"] {
+    +wrap()
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixXADataSourceWrapper["BitronixXADataSourceWrapper"] {
+    +wrapDataSource(dataSource: XADataSource) PoolingDataSourceBean
+  }
+  class java_org_springframework_boot_jta_bitronix_BitronixXADataSourceWrapperTests["BitronixXADataSourceWrapperTests"] {
+    +wrap()
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBean["PoolingConnectionFactoryBean"] {
+    -beanName : String
+    -connectionFactory : XAConnectionFactory
+    -source : ThreadLocal<PoolingConnectionFactoryBean>
+    +PoolingConnectionFactoryBean()
+    +afterPropertiesSet()
+    +createPooledConnection(xaFactory: Object, bean: ResourceBean) XAStatefulHolder
+    +destroy()
+    #getConnectionFactory() XAConnectionFactory
+    +init()
+    +setBeanName(name: String)
+    +setConnectionFactory(connectionFactory: XAConnectionFactory)
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBean_DirectXAConnectionFactory["PoolingConnectionFactoryBean.DirectXAConnectionFactory"] {
+    -connectionFactory : XAConnectionFactory
+    +DirectXAConnectionFactory()
+    +createXAConnection() XAConnection
+    +createXAConnection(userName: String, password: String) XAConnection
+    +getConnectionFactory() XAConnectionFactory
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBeanTests["PoolingConnectionFactoryBeanTests"] {
+    -bean : PoolingConnectionFactoryBean
+    +doesNotSetUniqueNameIfNotNull()
+    +sensibleDefaults()
+    +setConnectionFactory()
+    +setsUniqueNameIfNull()
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingDataSourceBean["PoolingDataSourceBean"] {
+    -beanName : String
+    -dataSource : XADataSource
+    -source : ThreadLocal<PoolingDataSourceBean>
+    +PoolingDataSourceBean()
+    +afterPropertiesSet()
+    +createPooledConnection(xaFactory: Object, bean: ResourceBean) XAStatefulHolder
+    #getDataSource() XADataSource
+    +getParentLogger() Logger
+    +init()
+    +setBeanName(name: String)
+    +setDataSource(dataSource: XADataSource)
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingDataSourceBean_DirectXADataSource["PoolingDataSourceBean.DirectXADataSource"] {
+    -dataSource : XADataSource
+    +DirectXADataSource()
+    +getDataSource() XADataSource
+    +getLogWriter() PrintWriter
+    +getLoginTimeout() int
+    +getParentLogger() Logger
+    +getXAConnection() XAConnection
+    +getXAConnection(user: String, password: String) XAConnection
+    +setLogWriter(out: PrintWriter)
+    +setLoginTimeout(seconds: int)
+  }
+  class java_org_springframework_boot_jta_bitronix_PoolingDataSourceBeanTests["PoolingDataSourceBeanTests"] {
+    -bean : PoolingDataSourceBean
+    +doesNotSetUniqueNameIfNotNull()
+    +sensibleDefaults()
+    +setDataSource()
+    +setsUniqueNameIfNull()
+  }
+  java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBean --* java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBean : source
+  java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBeanTests --* java_org_springframework_boot_jta_bitronix_PoolingConnectionFactoryBean : bean
+  java_org_springframework_boot_jta_bitronix_PoolingDataSourceBean --* java_org_springframework_boot_jta_bitronix_PoolingDataSourceBean : source
+  java_org_springframework_boot_jta_bitronix_PoolingDataSourceBeanTests --* java_org_springframework_boot_jta_bitronix_PoolingDataSourceBean : bean

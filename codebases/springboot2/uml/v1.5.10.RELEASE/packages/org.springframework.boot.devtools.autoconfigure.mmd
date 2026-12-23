@@ -1,0 +1,335 @@
+classDiagram
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests["AbstractDevToolsDataSourceAutoConfigurationTests"] {
+    <<abstract>>
+    #configureDataSourceBehaviour(dataSource: DataSource) Statement
+    #createContext() ConfigurableApplicationContext
+    #createContext(driverClassName: String) ConfigurableApplicationContext
+    #createContext(driverClassName: String, url: String) ConfigurableApplicationContext
+    +emptyFactoryMethodMetadataIgnored()
+    +multipleDataSourcesAreIgnored()
+    +singleManuallyConfiguredDataSourceIsNotClosed()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests_DataSourcePropertiesConfiguration["AbstractDevToolsDataSourceAutoConfigurationTests.DataSourcePropertiesConfiguration"]
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests_DataSourceSpyBeanPostProcessor["AbstractDevToolsDataSourceAutoConfigurationTests.DataSourceSpyBeanPostProcessor"] {
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests_DataSourceSpyConfiguration["AbstractDevToolsDataSourceAutoConfigurationTests.DataSourceSpyConfiguration"] {
+    +dataSourceSpyBeanPostProcessor() DataSourceSpyBeanPostProcessor
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests_MultipleDataSourcesConfiguration["AbstractDevToolsDataSourceAutoConfigurationTests.MultipleDataSourcesConfiguration"] {
+    +dataSourceOne() DataSource
+    +dataSourceTwo() DataSource
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests_SingleDataSourceConfiguration["AbstractDevToolsDataSourceAutoConfigurationTests.SingleDataSourceConfiguration"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsDataSourceAutoConfiguration["DevToolsDataSourceAutoConfiguration"] {
+    ~inMemoryDatabaseShutdownExecutor(dataSource: DataSource, dataSourceProperties: DataSourceProperties) NonEmbeddedInMemoryDatabaseShutdownExecutor
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsDataSourceAutoConfiguration_DatabaseShutdownExecutorJpaDependencyConfiguration["DevToolsDataSourceAutoConfiguration.DatabaseShutdownExecutorJpaDependencyConfiguration"] {
+    ~DatabaseShutdownExecutorJpaDependencyConfiguration()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsDataSourceAutoConfiguration_DevToolsDataSourceCondition["DevToolsDataSourceAutoConfiguration.DevToolsDataSourceCondition"] {
+    +getConfigurationPhase() ConfigurationPhase
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsDataSourceAutoConfiguration_NonEmbeddedInMemoryDatabaseShutdownExecutor["DevToolsDataSourceAutoConfiguration.NonEmbeddedInMemoryDatabaseShutdownExecutor"] {
+    -dataSource : DataSource
+    -dataSourceProperties : DataSourceProperties
+    ~NonEmbeddedInMemoryDatabaseShutdownExecutor(dataSource: DataSource, dataSourceProperties: DataSourceProperties)
+    -dataSourceRequiresShutdown() boolean
+    +destroy()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsDataSourceAutoConfiguration_NonEmbeddedInMemoryDatabaseShutdownExecutor_InMemoryDatabase["DevToolsDataSourceAutoConfiguration.NonEmbeddedInMemoryDatabaseShutdownExecutor.InMemoryDatabase"] {
+    -driverClassNames : Set<String>
+    -urlPrefix : String
+    ~InMemoryDatabase(urlPrefix: String)
+    ~matches(properties: DataSourceProperties) boolean
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsEmbeddedDataSourceAutoConfigurationTests["DevToolsEmbeddedDataSourceAutoConfigurationTests"] {
+    +autoConfiguredDataSourceIsNotShutdown()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsPooledDataSourceAutoConfigurationTests["DevToolsPooledDataSourceAutoConfigurationTests"] {
+    +autoConfiguredExternalDataSourceIsNotShutdown()
+    +autoConfiguredInMemoryDataSourceIsShutdown()
+    +derbyClientIsNotShutdown()
+    +h2ServerIsNotShutdown()
+    +hsqlServerIsNotShutdown()
+    +inMemoryDerbyIsShutdown()
+    +inMemoryH2IsShutdown()
+    +inMemoryHsqlIsShutdown()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties["DevToolsProperties"] {
+    -livereload : Livereload
+    -remote : RemoteDevToolsProperties
+    -restart : Restart
+    +getLivereload() Livereload
+    +getRemote() RemoteDevToolsProperties
+    +getRestart() Restart
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties_Livereload["DevToolsProperties.Livereload"] {
+    -enabled : boolean
+    -port : int
+    +getPort() int
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setPort(port: int)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties_Restart["DevToolsProperties.Restart"] {
+    -DEFAULT_RESTART_EXCLUDES : String
+    -DEFAULT_RESTART_POLL_INTERVAL : long
+    -DEFAULT_RESTART_QUIET_PERIOD : long
+    -additionalExclude : String
+    -additionalPaths : List<File>
+    -enabled : boolean
+    -exclude : String
+    -pollInterval : long
+    -quietPeriod : long
+    -triggerFile : String
+    +getAdditionalExclude() String
+    +getAdditionalPaths() List<File>
+    +getAllExclude() String[]
+    +getExclude() String
+    +getPollInterval() long
+    +getQuietPeriod() long
+    +getTriggerFile() String
+    +isEnabled() boolean
+    +setAdditionalExclude(additionalExclude: String)
+    +setAdditionalPaths(additionalPaths: List<File>)
+    +setEnabled(enabled: boolean)
+    +setExclude(exclude: String)
+    +setPollInterval(pollInterval: long)
+    +setQuietPeriod(quietPeriod: long)
+    +setTriggerFile(triggerFile: String)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_DevToolsPropertiesTests["DevToolsPropertiesTests"] {
+    -devToolsProperties : DevToolsProperties
+    +additionalExcludeCustomDefault()
+    +additionalExcludeKeepsDefaults()
+    +additionalExcludeNoDefault()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_FileWatchingFailureHandler["FileWatchingFailureHandler"] {
+    -fileSystemWatcherFactory : FileSystemWatcherFactory
+    ~FileWatchingFailureHandler(fileSystemWatcherFactory: FileSystemWatcherFactory)
+    +handle(failure: Throwable) Outcome
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_FileWatchingFailureHandler_Listener["FileWatchingFailureHandler.Listener"] {
+    -latch : CountDownLatch
+    ~Listener(latch: CountDownLatch)
+    +onChange(changeSet: Set<ChangedFiles>)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_HateoasObjenesisCacheDisabler["HateoasObjenesisCacheDisabler"] {
+    -cacheDisabled : boolean
+    -logger : Log
+    ~disableCaching()
+    ~doDisableCaching()
+    -removeObjenesisCache(dummyInvocationUtils: Class<?>)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_HateoasObjenesisCacheDisablerTests["HateoasObjenesisCacheDisablerTests"] {
+    -objenesis : ObjenesisStd
+    +cacheIsDisabled()
+    +cacheIsEnabledByDefault()
+    +resetCacheField()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_HateoasObjenesisCacheDisablerTests_TestObject["HateoasObjenesisCacheDisablerTests.TestObject"]
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfiguration["LocalDevToolsAutoConfiguration"]
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfiguration_LiveReloadConfiguration["LocalDevToolsAutoConfiguration.LiveReloadConfiguration"] {
+    -liveReloadServer : LiveReloadServer
+    -properties : DevToolsProperties
+    +liveReloadServer() LiveReloadServer
+    +onClassPathChanged(event: ClassPathChangedEvent)
+    +onContextRefreshed(event: ContextRefreshedEvent)
+    +optionalLiveReloadServer() OptionalLiveReloadServer
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfiguration_RestartConfiguration["LocalDevToolsAutoConfiguration.RestartConfiguration"] {
+    -properties : DevToolsProperties
+    +classPathFileSystemWatcher() ClassPathFileSystemWatcher
+    +classPathRestartStrategy() ClassPathRestartStrategy
+    +fileSystemWatcherFactory() FileSystemWatcherFactory
+    +hateoasObjenesisCacheDisabler() HateoasObjenesisCacheDisabler
+    -newFileSystemWatcher() FileSystemWatcher
+    +onClassPathChanged(event: ClassPathChangedEvent)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfigurationTests["LocalDevToolsAutoConfigurationTests"] {
+    -context : ConfigurableApplicationContext
+    -liveReloadPort : int
+    +mockRestarter : MockRestarter
+    +thrown : ExpectedException
+    +cleanup()
+    +defaultPropertyCanBeOverriddenFromCommandLine()
+    +defaultPropertyCanBeOverriddenFromUserHomeProperties()
+    +devToolsSwitchesJspServletToDevelopmentMode()
+    -getDefaultProperties(specifiedProperties: Map<String, Object>) Map<String, Object>
+    -initializeAndRun(config: Class<?>) ConfigurableApplicationContext
+    -initializeAndRun(config: Class<?>, properties: Map<String, Object>) ConfigurableApplicationContext
+    +liveReloadDisabled()
+    +liveReloadNotTriggeredOnClassPathChangeWithRestart()
+    +liveReloadServer()
+    +liveReloadTriggeredOnClassPathChangeWithoutRestart()
+    +liveReloadTriggeredOnContextRefresh()
+    +resourceCachePeriodIsZero()
+    +restartDisabled()
+    +restartNotTriggeredOnClassPathChangeWithRestart()
+    +restartTriggeredOnClassPathChangeWithRestart()
+    +restartWatchingClassPath()
+    +restartWithTriggerFile()
+    +thymeleafCacheIsFalse()
+    +watchingAdditionalPaths()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfigurationTests_Config["LocalDevToolsAutoConfigurationTests.Config"]
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfigurationTests_ConfigWithMockLiveReload["LocalDevToolsAutoConfigurationTests.ConfigWithMockLiveReload"] {
+    +liveReloadServer() LiveReloadServer
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfigurationTests_SessionRedisTemplateConfig["LocalDevToolsAutoConfigurationTests.SessionRedisTemplateConfig"] {
+    +sessionRedisTemplate() RedisTemplate<Object, Object>
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfigurationTests_WebResourcesConfig["LocalDevToolsAutoConfigurationTests.WebResourcesConfig"]
+  class java_org_springframework_boot_devtools_autoconfigure_OptionalLiveReloadServer["OptionalLiveReloadServer"] {
+    -logger : Log
+    -server : LiveReloadServer
+    +OptionalLiveReloadServer(server: LiveReloadServer)
+    +startServer()
+    +triggerReload()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_OptionalLiveReloadServerTests["OptionalLiveReloadServerTests"] {
+    +nullServer()
+    +serverWontStart()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration["RemoteDevToolsAutoConfiguration"] {
+    -logger : Log
+    -properties : DevToolsProperties
+    -serverProperties : ServerProperties
+    +RemoteDevToolsAutoConfiguration(properties: DevToolsProperties, serverProperties: ServerProperties)
+    +remoteDevToolsAccessManager() AccessManager
+    +remoteDevToolsDispatcherFilter(accessManager: AccessManager, mappers: Collection<HandlerMapper>) DispatcherFilter
+    +remoteDevToolsHealthCheckHandlerMapper() HandlerMapper
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteDebugTunnelConfiguration["RemoteDevToolsAutoConfiguration.RemoteDebugTunnelConfiguration"] {
+    -properties : DevToolsProperties
+    -serverProperties : ServerProperties
+    +remoteDebugHandlerMapper(server: HttpTunnelServer) UrlHandlerMapper
+    +remoteDebugHttpTunnelServer() HttpTunnelServer
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteDevToolsSecurityConfiguration["RemoteDevToolsAutoConfiguration.RemoteDevToolsSecurityConfiguration"] {
+    +remoteRestartWebSecurityConfigurer() RemoteRestartWebSecurityConfigurer
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteDevToolsSecurityConfiguration_RemoteRestartWebSecurityConfigurer["RemoteDevToolsAutoConfiguration.RemoteDevToolsSecurityConfiguration.RemoteRestartWebSecurityConfigurer"] {
+    -properties : DevToolsProperties
+    +configure(http: HttpSecurity)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteRestartConfiguration["RemoteDevToolsAutoConfiguration.RemoteRestartConfiguration"] {
+    -properties : DevToolsProperties
+    -serverProperties : ServerProperties
+    +remoteRestartHandlerMapper(server: HttpRestartServer) UrlHandlerMapper
+    +remoteRestartHttpRestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter) HttpRestartServer
+    +remoteRestartSourceFolderUrlFilter() SourceFolderUrlFilter
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfigurationTests["RemoteDevToolsAutoConfigurationTests"] {
+    -DEFAULT_CONTEXT_PATH : String
+    -DEFAULT_SECRET_HEADER_NAME : String
+    -chain : MockFilterChain
+    -context : AnnotationConfigWebApplicationContext
+    +mockRestarter : MockRestarter
+    -request : MockHttpServletRequest
+    -response : MockHttpServletResponse
+    +thrown : ExpectedException
+    -assertRestartInvoked(value: boolean)
+    -assertTunnelInvoked(value: boolean)
+    +close()
+    +devToolsHealthReturns200()
+    +devToolsHealthWithCustomServerContextPathReturns200()
+    +disableRemoteDebug()
+    +disableRestart()
+    +disabledIfRemoteSecretIsMissing()
+    +ignoresIfMissingSecretFromRequest()
+    +ignoresInvalidSecretInRequest()
+    +ignoresUnmappedUrl()
+    +invokeRestartWithCustomServerContextPath()
+    +invokeRestartWithDefaultSetup()
+    +invokeTunnelWithCustomHeaderName()
+    +invokeTunnelWithCustomServerContextPath()
+    +invokeTunnelWithDefaultSetup()
+    -loadContext()
+    +setup()
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfigurationTests_Config["RemoteDevToolsAutoConfigurationTests.Config"] {
+    +remoteDebugHttpTunnelServer() HttpTunnelServer
+    +remoteRestartHttpRestartServer() HttpRestartServer
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfigurationTests_MockHttpRestartServer["RemoteDevToolsAutoConfigurationTests.MockHttpRestartServer"] {
+    -invoked : boolean
+    ~MockHttpRestartServer(sourceFolderUrlFilter: SourceFolderUrlFilter)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfigurationTests_MockHttpTunnelServer["RemoteDevToolsAutoConfigurationTests.MockHttpTunnelServer"] {
+    -invoked : boolean
+    ~MockHttpTunnelServer(serverConnection: TargetServerConnection)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties["RemoteDevToolsProperties"] {
+    +DEFAULT_CONTEXT_PATH : String
+    +DEFAULT_SECRET_HEADER_NAME : String
+    -contextPath : String
+    -debug : Debug
+    -proxy : Proxy
+    -restart : Restart
+    -secret : String
+    -secretHeaderName : String
+    +getContextPath() String
+    +getDebug() Debug
+    +getProxy() Proxy
+    +getRestart() Restart
+    +getSecret() String
+    +getSecretHeaderName() String
+    +setContextPath(contextPath: String)
+    +setSecret(secret: String)
+    +setSecretHeaderName(secretHeaderName: String)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties_Debug["RemoteDevToolsProperties.Debug"] {
+    +DEFAULT_LOCAL_PORT : Integer
+    -enabled : boolean
+    -localPort : int
+    +getLocalPort() int
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setLocalPort(localPort: int)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties_Proxy["RemoteDevToolsProperties.Proxy"] {
+    -host : String
+    -port : Integer
+    +getHost() String
+    +getPort() Integer
+    +setHost(host: String)
+    +setPort(port: Integer)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties_Restart["RemoteDevToolsProperties.Restart"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_TriggerFileFilter["TriggerFileFilter"] {
+    -name : String
+    +TriggerFileFilter(name: String)
+    +accept(file: File) boolean
+  }
+  class java_org_springframework_boot_devtools_autoconfigure_TriggerFileFilterTests["TriggerFileFilterTests"] {
+    +temp : TemporaryFolder
+    +thrown : ExpectedException
+    +acceptNameMatch()
+    +doesNotAcceptNameMismatch()
+    +nameMustNotBeNull()
+    +testName()
+  }
+  java_org_springframework_boot_devtools_autoconfigure_DevToolsEmbeddedDataSourceAutoConfigurationTests --|> java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests
+  java_org_springframework_boot_devtools_autoconfigure_DevToolsPooledDataSourceAutoConfigurationTests --|> java_org_springframework_boot_devtools_autoconfigure_AbstractDevToolsDataSourceAutoConfigurationTests
+  java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties --* java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties_Livereload : livereload
+  java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties --* java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties : remote
+  java_org_springframework_boot_devtools_autoconfigure_DevToolsPropertiesTests --* java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : devToolsProperties
+  java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfiguration_LiveReloadConfiguration --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_LocalDevToolsAutoConfiguration_RestartConfiguration --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteDebugTunnelConfiguration --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteDevToolsSecurityConfiguration_RemoteRestartWebSecurityConfigurer --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsAutoConfiguration_RemoteRestartConfiguration --> java_org_springframework_boot_devtools_autoconfigure_DevToolsProperties : properties
+  java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties --* java_org_springframework_boot_devtools_autoconfigure_RemoteDevToolsProperties_Debug : debug

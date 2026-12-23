@@ -1,0 +1,277 @@
+classDiagram
+  class java_org_springframework_boot_context_embedded_tomcat_ConnectorStartFailedException["ConnectorStartFailedException"] {
+    -port : int
+    +ConnectorStartFailedException(port: int)
+    +getPort() int
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_LazySessionIdGenerator["LazySessionIdGenerator"] {
+    #startInternal()
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_SkipPatternJarScanner["SkipPatternJarScanner"] {
+    -JAR_SCAN_FILTER_CLASS : String
+    -jarScanner : JarScanner
+    -patterns : Set<String>
+    ~SkipPatternJarScanner(jarScanner: JarScanner, patterns: Set<String>)
+    ~apply(context: TomcatEmbeddedContext, patterns: Set<String>)
+    +scan(context: ServletContext, classloader: ClassLoader, callback: JarScannerCallback, jarsToSkip: Set<String>)
+    -setPatternToTomcat8SkipFilter()
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_SkipPatternJarScanner_Tomcat8TldSkipSetter["SkipPatternJarScanner.Tomcat8TldSkipSetter"] {
+    -jarScanner : StandardJarScanner
+    ~Tomcat8TldSkipSetter(jarScanner: StandardJarScanner)
+    +setSkipPattern(patterns: Set<String>)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_SslStoreProviderUrlStreamHandlerFactory["SslStoreProviderUrlStreamHandlerFactory"] {
+    -KEY_STORE_PATH : String
+    ~KEY_STORE_URL : String
+    -PROTOCOL : String
+    -TRUST_STORE_PATH : String
+    ~TRUST_STORE_URL : String
+    -sslStoreProvider : SslStoreProvider
+    ~SslStoreProviderUrlStreamHandlerFactory(sslStoreProvider: SslStoreProvider)
+    +createURLStreamHandler(protocol: String) URLStreamHandler
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_SslStoreProviderUrlStreamHandlerFactory_KeyStoreUrlConnection["SslStoreProviderUrlStreamHandlerFactory.KeyStoreUrlConnection"] {
+    -keyStore : KeyStore
+    -KeyStoreUrlConnection(url: URL, keyStore: KeyStore)
+    +connect()
+    +getInputStream() InputStream
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TldSkipPatterns["TldSkipPatterns"] {
+    -ADDITIONAL : Set<String>
+    ~DEFAULT : Set<String>
+    -TOMCAT : Set<String>
+    -TldSkipPatterns()
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatConnectorCustomizer["TomcatConnectorCustomizer"] {
+    <<interface>>
+    ~customize(connector: Connector)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatContextCustomizer["TomcatContextCustomizer"] {
+    <<interface>>
+    ~customize(context: Context)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedContext["TomcatEmbeddedContext"] {
+    -overrideLoadOnStart : boolean
+    -starter : TomcatStarter
+    ~TomcatEmbeddedContext()
+    +deferredLoadOnStartup()
+    +getStarter() TomcatStarter
+    +loadOnStartup(children: Container[]) boolean
+    +setManager(manager: Manager)
+    +setStarter(starter: TomcatStarter)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainer["TomcatEmbeddedServletContainer"] {
+    -autoStart : boolean
+    -containerCounter : AtomicInteger
+    -logger : Log
+    -monitor : Object
+    -serviceConnectors : Map<Service, Connector[]>
+    -started : boolean
+    -tomcat : Tomcat
+    +TomcatEmbeddedServletContainer(tomcat: Tomcat)
+    +TomcatEmbeddedServletContainer(tomcat: Tomcat, autoStart: boolean)
+    -addInstanceIdToEngineName()
+    -addPreviouslyRemovedConnectors()
+    -checkThatConnectorsHaveStarted()
+    -findContext() Context
+    -getNamingToken(context: Context) Object
+    +getPort() int
+    -getPortsDescription(localPort: boolean) String
+    ~getServiceConnectors() Map<Service, Connector[]>
+    +getTomcat() Tomcat
+    -initialize()
+    -removeServiceConnectors()
+    -rethrowDeferredStartupExceptions()
+    +start()
+    -startConnector(connector: Connector)
+    -startDaemonAwaitThread()
+    +stop()
+    -stopProtocolHandler(connector: Connector)
+    -stopSilently()
+    -stopTomcat()
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactory["TomcatEmbeddedServletContainerFactory"] {
+    -DEFAULT_CHARSET : Charset
+    +DEFAULT_PROTOCOL : String
+    -NO_CLASSES : Set<Class<?>>
+    -additionalTomcatConnectors : List<Connector>
+    -backgroundProcessorDelay : int
+    -baseDirectory : File
+    -contextLifecycleListeners : List<LifecycleListener>
+    -contextValves : List<Valve>
+    -engineValves : List<Valve>
+    -protocol : String
+    -resourceLoader : ResourceLoader
+    -tldSkipPatterns : Set<String>
+    -tomcatConnectorCustomizers : List<TomcatConnectorCustomizer>
+    -tomcatContextCustomizers : List<TomcatContextCustomizer>
+    -uriEncoding : Charset
+    +TomcatEmbeddedServletContainerFactory()
+    +TomcatEmbeddedServletContainerFactory(contextPath: String, port: int)
+    +TomcatEmbeddedServletContainerFactory(port: int)
+    +addAdditionalTomcatConnectors()
+    +addConnectorCustomizers()
+    +addContextCustomizers()
+    +addContextLifecycleListeners()
+    +addContextValves()
+    -addDefaultServlet(context: Context)
+    +addEngineValves()
+    -addJasperInitializer(context: TomcatEmbeddedContext)
+    -addJspServlet(context: Context)
+    -addLocaleMappings(context: TomcatEmbeddedContext)
+    -addServletMapping(context: Context, pattern: String, name: String)
+    +addTldSkipPatterns()
+    -configureCompressibleMimeTypes(protocol: AbstractHttp11Protocol<?>, compression: Compression)
+    #configureContext(context: Context, initializers: ServletContextInitializer[])
+    -configureEngine(engine: Engine)
+    -configurePersistSession(manager: Manager)
+    -configureSession(context: Context)
+    #configureSsl(protocol: AbstractHttp11JsseProtocol<?>, ssl: Ssl)
+    -configureSslClientAuth(protocol: AbstractHttp11JsseProtocol<?>, ssl: Ssl)
+    -configureSslKeyStore(protocol: AbstractHttp11JsseProtocol<?>, ssl: Ssl)
+    #configureSslStoreProvider(protocol: AbstractHttp11JsseProtocol<?>, sslStoreProvider: SslStoreProvider)
+    -configureSslTrustStore(protocol: AbstractHttp11JsseProtocol<?>, ssl: Ssl)
+    -customizeCompression(connector: Connector)
+    #customizeConnector(connector: Connector)
+    -customizeProtocol(protocol: AbstractProtocol<?>)
+    -customizeSsl(connector: Connector)
+    +getAdditionalTomcatConnectors() List<Connector>
+    +getContextLifecycleListeners() Collection<LifecycleListener>
+    +getContextValves() Collection<Valve>
+    +getEmbeddedServletContainer() EmbeddedServletContainer
+    +getEngineValves() Collection<Valve>
+    -getSessionTimeoutInMinutes() long
+    +getTldSkipPatterns() Set<String>
+    +getTomcatConnectorCustomizers() Collection<TomcatConnectorCustomizer>
+    +getTomcatContextCustomizers() Collection<TomcatContextCustomizer>
+    #getTomcatEmbeddedServletContainer(tomcat: Tomcat) TomcatEmbeddedServletContainer
+    +getUriEncoding() Charset
+    #postProcessContext(context: Context)
+    #prepareContext(host: Host, initializers: ServletContextInitializer[])
+    -resetDefaultLocaleMapping(context: TomcatEmbeddedContext)
+    +setBackgroundProcessorDelay(delay: int)
+    +setBaseDirectory(baseDirectory: File)
+    +setContextLifecycleListeners(contextLifecycleListeners: Collection<? extends LifecycleListener>)
+    +setContextValves(contextValves: Collection<? extends Valve>)
+    +setEngineValves(engineValves: Collection<? extends Valve>)
+    +setProtocol(protocol: String)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    +setTldSkip(tldSkip: String)
+    +setTldSkipPatterns(patterns: Collection<String>)
+    +setTomcatConnectorCustomizers(tomcatConnectorCustomizers: Collection<? extends TomcatConnectorCustomizer>)
+    +setTomcatContextCustomizers(tomcatContextCustomizers: Collection<? extends TomcatContextCustomizer>)
+    +setUriEncoding(uriEncoding: Charset)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactory_DisablePersistSessionListener["TomcatEmbeddedServletContainerFactory.DisablePersistSessionListener"] {
+    +lifecycleEvent(event: LifecycleEvent)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactory_StoreMergedWebXmlListener["TomcatEmbeddedServletContainerFactory.StoreMergedWebXmlListener"] {
+    -MERGED_WEB_XML : String
+    -getEmptyWebXml() String
+    +lifecycleEvent(event: LifecycleEvent)
+    -onStart(context: Context)
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactoryTests["TomcatEmbeddedServletContainerFactoryTests"] {
+    +outputCapture : InternalOutputCapture
+    #addConnector(port: int, factory: AbstractEmbeddedServletContainerFactory)
+    +addNullAdditionalConnectorThrows()
+    +addNullConnectorCustomizersThrows()
+    +addNullContextCustomizersThrows()
+    -assertTimeout(factory: TomcatEmbeddedServletContainerFactory, expected: int)
+    +contextIsAddedToHostBeforeCustomizersAreCalled()
+    +defaultLocaleCharsetMappingsAreOverriden()
+    +defaultUriEncoding()
+    +disableDoesNotSaveSessionFiles()
+    +faultyFilterCausesStartFailure()
+    #getActualMimeMappings() Map<String, String>
+    #getCharset(locale: Locale) Charset
+    #getFactory() TomcatEmbeddedServletContainerFactory
+    #getJspServlet() JspServlet
+    -getTomcat(factory: TomcatEmbeddedServletContainerFactory) Tomcat
+    #handleExceptionCausedByBlockedPort(ex: RuntimeException, blockedPort: int)
+    +jndiLookupsCanBePerformedDuringApplicationContextRefresh()
+    +noSessionTimeout()
+    +primaryConnectorPortClashThrowsIllegalStateException()
+    +restoreTccl()
+    +sessionIdGeneratorIsConfiguredWithAttributesFromTheManager()
+    +sessionTimeout()
+    +sessionTimeoutInMins()
+    +setNullTomcatConnectorCustomizersThrows()
+    +setNullTomcatContextCustomizersThrows()
+    +sslCiphersConfiguration()
+    +sslEnabledMultipleProtocolsConfiguration()
+    +sslEnabledProtocolsConfiguration()
+    +startupFailureDoesNotResultInUnstoppedThreadsBeingReported()
+    +stopCalledWithoutStart()
+    +tomcatAdditionalConnectors()
+    +tomcatConnectorCustomizers()
+    +tomcatCustomizers()
+    +tomcatEngineNames()
+    +tomcatListeners()
+    +uriEncoding()
+    +useForwardHeaders()
+    +valve()
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedWebappClassLoader["TomcatEmbeddedWebappClassLoader"] {
+    -logger : Log
+    +TomcatEmbeddedWebappClassLoader()
+    +TomcatEmbeddedWebappClassLoader(parent: ClassLoader)
+    #addURL(url: URL)
+    -checkPackageAccess(name: String)
+    -doLoadClass(name: String) Class<?>
+    -findClassIgnoringNotFound(name: String) Class<?>
+    -findExistingLoadedClass(name: String) Class<?>
+    +loadClass(name: String, resolve: boolean) Class<?>
+    -loadFromParent(name: String) Class<?>
+    -resolveIfNecessary(resultClass: Class<?>, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatErrorPage["TomcatErrorPage"] {
+    -ERROR_PAGE_CLASS : String
+    -LEGACY_ERROR_PAGE_CLASS : String
+    -errorCode : int
+    -exceptionType : String
+    -location : String
+    -nativePage : Object
+    ~TomcatErrorPage(errorPage: ErrorPage)
+    +addToContext(context: Context)
+    -callMethod(target: Object, name: String, value: Object, type: Class<?>)
+    -createNativePage(errorPage: ErrorPage) Object
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatResources["TomcatResources"] {
+    <<abstract>>
+    -context : Context
+    ~TomcatResources(context: Context)
+    #addDir(dir: String, url: URL)
+    #addJar(jar: String)
+    ~addResourceJars(resourceJarUrls: List<URL>)
+    +get(context: Context) TomcatResources
+    #getContext() Context
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatResources_Tomcat7Resources["TomcatResources.Tomcat7Resources"] {
+    -addResourceJarUrlMethod : Method
+    ~Tomcat7Resources(context: Context)
+    #addDir(dir: String, url: URL)
+    #addJar(jar: String)
+    -getJarUrl(jar: String) URL
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatResources_Tomcat8Resources["TomcatResources.Tomcat8Resources"] {
+    ~Tomcat8Resources(context: Context)
+    #addDir(dir: String, url: URL)
+    #addJar(jar: String)
+    -addResourceSet(resource: String)
+    -isInsideNestedJar(dir: String) boolean
+  }
+  class java_org_springframework_boot_context_embedded_tomcat_TomcatStarter["TomcatStarter"] {
+    -initializers : ServletContextInitializer[]
+    -logger : Log
+    -startUpException : Exception
+    ~TomcatStarter(initializers: ServletContextInitializer[])
+    +getStartUpException() Exception
+    +onStartup(classes: Set<Class<?>>, servletContext: ServletContext)
+  }
+  java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedContext --> java_org_springframework_boot_context_embedded_tomcat_TomcatStarter : starter
+  java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactory --* java_org_springframework_boot_context_embedded_tomcat_TomcatConnectorCustomizer : tomcatConnectorCustomizers
+  java_org_springframework_boot_context_embedded_tomcat_TomcatEmbeddedServletContainerFactory --* java_org_springframework_boot_context_embedded_tomcat_TomcatContextCustomizer : tomcatContextCustomizers
+  java_org_springframework_boot_context_embedded_tomcat_TomcatResources_Tomcat7Resources --|> java_org_springframework_boot_context_embedded_tomcat_TomcatResources
+  java_org_springframework_boot_context_embedded_tomcat_TomcatResources_Tomcat8Resources --|> java_org_springframework_boot_context_embedded_tomcat_TomcatResources

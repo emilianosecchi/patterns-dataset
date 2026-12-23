@@ -1,0 +1,116 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration["FlywayAutoConfiguration"] {
+    +stringOrNumberMigrationVersionConverter() StringOrNumberToMigrationVersionConverter
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration["FlywayAutoConfiguration.FlywayConfiguration"] {
+    -dataSource : DataSource
+    -flywayDataSource : DataSource
+    -migrationStrategy : FlywayMigrationStrategy
+    -properties : FlywayProperties
+    -resourceLoader : ResourceLoader
+    +FlywayConfiguration(properties: FlywayProperties, resourceLoader: ResourceLoader, dataSource: ObjectProvider<DataSource>, flywayDataSource: ObjectProvider<DataSource>, migrationStrategy: ObjectProvider<FlywayMigrationStrategy>)
+    +checkLocationExists()
+    +flyway() Flyway
+    +flywayInitializer(flyway: Flyway) FlywayMigrationInitializer
+    -hasAtLeastOneLocation() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration_FlywayInitializerJpaDependencyConfiguration["FlywayAutoConfiguration.FlywayConfiguration.FlywayInitializerJpaDependencyConfiguration"] {
+    +FlywayInitializerJpaDependencyConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayJpaDependencyConfiguration["FlywayAutoConfiguration.FlywayJpaDependencyConfiguration"] {
+    +FlywayJpaDependencyConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_SpringBootFlyway["FlywayAutoConfiguration.SpringBootFlyway"] {
+    -VENDOR_PLACEHOLDER : String
+    +setLocations()
+    -usesVendorLocation() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_StringOrNumberToMigrationVersionConverter["FlywayAutoConfiguration.StringOrNumberToMigrationVersionConverter"] {
+    -CONVERTIBLE_TYPES : Set<ConvertiblePair>
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests["FlywayAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +changeLogDoesNotExist()
+    +checkLocationsAllExist()
+    +checkLocationsAllExistWithImplicitClasspathPrefix()
+    +checkLocationsAllMissing()
+    +close()
+    +createDataSource()
+    +customFlywayMigrationInitializer()
+    +customFlywayMigrationStrategy()
+    +customFlywayWithJpa()
+    +defaultFlyway()
+    +flywayDataSource()
+    +init()
+    +noDataSource()
+    +overrideBaselineVersionNumber()
+    +overrideBaselineVersionString()
+    +overrideLocations()
+    +overrideLocationsList()
+    +overrideSchemas()
+    -registerAndRefresh()
+    +useVendorDirectory()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayMigrationInitializer["FlywayAutoConfigurationTests.CustomFlywayMigrationInitializer"] {
+    +flywayMigrationInitializer(flyway: Flyway) FlywayMigrationInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayWithJpaConfiguration["FlywayAutoConfigurationTests.CustomFlywayWithJpaConfiguration"] {
+    -dataSource : DataSource
+    #CustomFlywayWithJpaConfiguration(dataSource: DataSource)
+    +entityManagerFactoryBean() LocalContainerEntityManagerFactoryBean
+    +flyway() Flyway
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_FlywayDataSourceConfiguration["FlywayAutoConfigurationTests.FlywayDataSourceConfiguration"] {
+    +flywayDataSource() DataSource
+    +normalDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_MockFlywayMigrationStrategy["FlywayAutoConfigurationTests.MockFlywayMigrationStrategy"] {
+    -called : boolean
+    +assertCalled()
+    +migrate(flyway: Flyway)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationInitializer["FlywayMigrationInitializer"] {
+    -flyway : Flyway
+    -migrationStrategy : FlywayMigrationStrategy
+    -order : int
+    +FlywayMigrationInitializer(flyway: Flyway)
+    +FlywayMigrationInitializer(flyway: Flyway, migrationStrategy: FlywayMigrationStrategy)
+    +afterPropertiesSet()
+    +getOrder() int
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy["FlywayMigrationStrategy"] {
+    <<interface>>
+    ~migrate(flyway: Flyway)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayProperties["FlywayProperties"] {
+    -checkLocation : boolean
+    -enabled : boolean
+    -initSqls : List<String>
+    -locations : List<String>
+    -password : String
+    -url : String
+    -user : String
+    +getInitSqls() List<String>
+    +getLocations() List<String>
+    +getPassword() String
+    +getUrl() String
+    +getUser() String
+    +isCheckLocation() boolean
+    +isCreateDataSource() boolean
+    +isEnabled() boolean
+    +setCheckLocation(checkLocation: boolean)
+    +setEnabled(enabled: boolean)
+    +setInitSqls(initSqls: List<String>)
+    +setLocations(locations: List<String>)
+    +setPassword(password: String)
+    +setUrl(url: String)
+    +setUser(user: String)
+  }
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration --> java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy : migrationStrategy
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_MockFlywayMigrationStrategy ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy
+  java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationInitializer --> java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy : migrationStrategy

@@ -1,0 +1,86 @@
+classDiagram
+  class java_org_springframework_boot_system_ApplicationPidFileWriter["ApplicationPidFileWriter"] {
+    -DEFAULT_FILE_NAME : String
+    -FAIL_ON_WRITE_ERROR_PROPERTIES : List<Property>
+    -FILE_PROPERTIES : List<Property>
+    -created : AtomicBoolean
+    -file : File
+    -logger : Log
+    -order : int
+    -triggerEventType : Class<? extends SpringApplicationEvent>
+    +ApplicationPidFileWriter()
+    +ApplicationPidFileWriter(file: File)
+    +ApplicationPidFileWriter(filename: String)
+    -failOnWriteError(event: SpringApplicationEvent) boolean
+    +getOrder() int
+    -getProperty(event: SpringApplicationEvent, candidates: List<Property>) String
+    +onApplicationEvent(event: SpringApplicationEvent)
+    #reset()
+    +setOrder(order: int)
+    +setTriggerEventType(triggerEventType: Class<? extends SpringApplicationEvent>)
+    -writePidFile(event: SpringApplicationEvent)
+  }
+  class java_org_springframework_boot_system_ApplicationPidFileWriter_Property["ApplicationPidFileWriter.Property"] {
+    <<interface>>
+    ~getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_system_ApplicationPidFileWriter_SpringProperty["ApplicationPidFileWriter.SpringProperty"] {
+    -key : String
+    -prefix : String
+    ~SpringProperty(prefix: String, key: String)
+    -getEnvironment(event: SpringApplicationEvent) Environment
+    +getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_system_ApplicationPidFileWriter_SystemProperty["ApplicationPidFileWriter.SystemProperty"] {
+    -properties : String[]
+    ~SystemProperty(name: String)
+    +getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_system_ApplicationPidFileWriterTests["ApplicationPidFileWriterTests"] {
+    -EVENT : ApplicationPreparedEvent
+    +exception : ExpectedException
+    +temporaryFolder : TemporaryFolder
+    +continueWhenPidFileIsReadOnly()
+    -createEnvironment(propName: String, propValue: String) ConfigurableEnvironment
+    -createEnvironmentPreparedEvent(propName: String, propValue: String) SpringApplicationEvent
+    +createPidFile()
+    -createPreparedEvent(propName: String, propValue: String) SpringApplicationEvent
+    -createReadyEvent(propName: String, propValue: String) SpringApplicationEvent
+    -mockPropertySource(name: String, value: String) MockPropertySource
+    +overridePidFile()
+    +overridePidFileWithSpring()
+    +resetListener()
+    +throwWhenPidFileIsReadOnly()
+    +throwWhenPidFileIsReadOnlyWithSpring()
+    +tryEnvironmentPreparedEvent()
+    +tryReadyEvent()
+    +withNoEnvironment()
+  }
+  class java_org_springframework_boot_system_EmbeddedServerPortFileWriter["EmbeddedServerPortFileWriter"] {
+    -DEFAULT_FILE_NAME : String
+    -PROPERTY_VARIABLES : String[]
+    -file : File
+    -logger : Log
+    +EmbeddedServerPortFileWriter()
+    +EmbeddedServerPortFileWriter(file: File)
+    +EmbeddedServerPortFileWriter(filename: String)
+    -createParentFolder(file: File)
+    #getPortFile(applicationContext: EmbeddedWebApplicationContext) File
+    -isUpperCase(name: String) boolean
+    +onApplicationEvent(event: EmbeddedServletContainerInitializedEvent)
+  }
+  class java_org_springframework_boot_system_EmbeddedServerPortFileWriterTests["EmbeddedServerPortFileWriterTests"] {
+    +temporaryFolder : TemporaryFolder
+    -collectFileNames(directory: File) Set<String>
+    +createManagementPortFile()
+    +createPortFile()
+    +createUpperCaseManagementPortFile()
+    -mockEvent(name: String, port: int) EmbeddedServletContainerInitializedEvent
+    +overridePortFileWithDefault()
+    +overridePortFileWithExplicitFile()
+    +reset()
+  }
+  class java_org_springframework_boot_system_SystemProperties["SystemProperties"] {
+    -SystemProperties()
+    +get() String
+  }

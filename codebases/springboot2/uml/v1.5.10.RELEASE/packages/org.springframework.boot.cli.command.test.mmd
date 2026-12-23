@@ -1,0 +1,43 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_test_TestCommand["TestCommand"] {
+    +TestCommand()
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_test_TestCommand_TestOptionHandler["TestCommand.TestOptionHandler"] {
+    -runner : TestRunner
+    #run(options: OptionSet) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_test_TestCommand_TestOptionHandler_TestRunnerConfigurationAdapter["TestCommand.TestOptionHandler.TestRunnerConfigurationAdapter"] {
+    ~TestRunnerConfigurationAdapter(options: OptionSet, optionHandler: CompilerOptionHandler)
+  }
+  class java_org_springframework_boot_cli_command_test_TestFailedException["TestFailedException"] {
+    +TestFailedException(cause: Throwable)
+  }
+  class java_org_springframework_boot_cli_command_test_TestRunner["TestRunner"] {
+    -JUNIT_TEST_ANNOTATION : String
+    -compiler : GroovyCompiler
+    -sources : String[]
+    -threadException : Throwable
+    ~TestRunner(configuration: TestRunnerConfiguration, sources: String[], args: String[])
+    +compileAndRunTests()
+  }
+  class java_org_springframework_boot_cli_command_test_TestRunner_RunThread["TestRunner.RunThread"] {
+    -spockSpecificationClass : Class<?>
+    -testClasses : Class<?>[]
+    ~RunThread()
+    -getTestClasses(sources: Object[]) Class<?>[]
+    -isJunitTest(sourceClass: Class<?>) boolean
+    -isSpockTest(sourceClass: Class<?>) boolean
+    -isTestable(sourceClass: Class<?>) boolean
+    -loadSpockSpecificationClass(contextClassLoader: ClassLoader) Class<?>
+    +run()
+  }
+  class java_org_springframework_boot_cli_command_test_TestRunnerConfiguration["TestRunnerConfiguration"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_cli_command_test_TestRunnerTests["TestRunnerTests"] {
+    +thrown : ExpectedException
+    +exceptionMessageWhenSourcesContainsNoClasses()
+  }
+  java_org_springframework_boot_cli_command_test_TestCommand_TestOptionHandler --> java_org_springframework_boot_cli_command_test_TestRunner : runner
+  java_org_springframework_boot_cli_command_test_TestCommand_TestOptionHandler_TestRunnerConfigurationAdapter ..|> java_org_springframework_boot_cli_command_test_TestRunnerConfiguration

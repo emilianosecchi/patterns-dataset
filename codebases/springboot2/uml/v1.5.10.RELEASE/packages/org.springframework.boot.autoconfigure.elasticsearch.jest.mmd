@@ -1,0 +1,70 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_HttpClientConfigBuilderCustomizer["HttpClientConfigBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfiguration["JestAutoConfiguration"] {
+    -builderCustomizers : List<HttpClientConfigBuilderCustomizer>
+    -gsonProvider : ObjectProvider<Gson>
+    -properties : JestProperties
+    +JestAutoConfiguration(properties: JestProperties, gson: ObjectProvider<Gson>, builderCustomizers: ObjectProvider<List<HttpClientConfigBuilderCustomizer>>)
+    #createHttpClientConfig() HttpClientConfig
+    -customize(builder: HttpClientConfig.Builder)
+    +jestClient() JestClient
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfigurationTests["JestAutoConfigurationTests"] {
+    #context : AnnotationConfigApplicationContext
+    +thrown : ExpectedException
+    +close()
+    +customGson()
+    +customJestClient()
+    +customizerOverridesAutoConfig()
+    +jestCanCommunicateWithElasticsearchInstance()
+    +jestClientOnLocalhostByDefault()
+    -load()
+    -load(config: Class<?>)
+    +proxyHostWithoutPort()
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfigurationTests_BuilderCustomizer["JestAutoConfigurationTests.BuilderCustomizer"] {
+    -gson : Gson
+    +customizer() HttpClientConfigBuilderCustomizer
+    ~getGson() Gson
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfigurationTests_CustomGson["JestAutoConfigurationTests.CustomGson"] {
+    +customGson() Gson
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfigurationTests_CustomJestClient["JestAutoConfigurationTests.CustomJestClient"] {
+    +customJestClient() JestClient
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestProperties["JestProperties"] {
+    -connectionTimeout : int
+    -multiThreaded : boolean
+    -password : String
+    -proxy : Proxy
+    -readTimeout : int
+    -uris : List<String>
+    -username : String
+    +getConnectionTimeout() int
+    +getPassword() String
+    +getProxy() Proxy
+    +getReadTimeout() int
+    +getUris() List<String>
+    +getUsername() String
+    +isMultiThreaded() boolean
+    +setConnectionTimeout(connectionTimeout: int)
+    +setMultiThreaded(multiThreaded: boolean)
+    +setPassword(password: String)
+    +setReadTimeout(readTimeout: int)
+    +setUris(uris: List<String>)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestProperties_Proxy["JestProperties.Proxy"] {
+    -host : String
+    -port : Integer
+    +getHost() String
+    +getPort() Integer
+    +setHost(host: String)
+    +setPort(port: Integer)
+  }
+  java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfiguration --> java_org_springframework_boot_autoconfigure_elasticsearch_jest_HttpClientConfigBuilderCustomizer : builderCustomizers
+  java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestAutoConfiguration --> java_org_springframework_boot_autoconfigure_elasticsearch_jest_JestProperties : properties

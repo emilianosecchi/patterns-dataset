@@ -1,0 +1,46 @@
+classDiagram
+  class java_org_springframework_boot_cli_app_SpringApplicationLauncher["SpringApplicationLauncher"] {
+    -DEFAULT_SPRING_APPLICATION_CLASS : String
+    -classLoader : ClassLoader
+    +SpringApplicationLauncher(classLoader: ClassLoader)
+    #getEnvironmentVariable(name: String) String
+    -getSpringApplicationClassName() String
+    +launch(sources: Object[], args: String[]) Object
+  }
+  class java_org_springframework_boot_cli_app_SpringApplicationLauncherTests["SpringApplicationLauncherTests"] {
+    -env : Map<String, String>
+    +cleanUp()
+    +defaultLaunch()
+    -launch() Set<String>
+    +launchWithClassConfiguredByEnvironmentVariable()
+    +launchWithClassConfiguredBySystemProperty()
+    +sourcesDefaultPropertiesAndArgsAreUsedToLaunch()
+    +systemPropertyOverridesEnvironmentVariable()
+  }
+  class java_org_springframework_boot_cli_app_SpringApplicationLauncherTests_TestClassLoader["SpringApplicationLauncherTests.TestClassLoader"] {
+    -classes : Set<String>
+    ~TestClassLoader(parent: ClassLoader)
+    #findClass(name: String) Class<?>
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_cli_app_SpringApplicationLauncherTests_TestSpringApplication["SpringApplicationLauncherTests.TestSpringApplication"] {
+    -args : String[]
+    -defaultProperties : Map<String, String>
+    -sources : Object[]
+    +TestSpringApplication(sources: Object[])
+    +run(args: String[])
+    +setDefaultProperties(defaultProperties: Map<String, String>)
+  }
+  class java_org_springframework_boot_cli_app_SpringApplicationLauncherTests_TestSpringApplicationLauncher["SpringApplicationLauncherTests.TestSpringApplicationLauncher"] {
+    ~TestSpringApplicationLauncher(classLoader: ClassLoader)
+    #getEnvironmentVariable(name: String) String
+  }
+  class java_org_springframework_boot_cli_app_SpringApplicationWebApplicationInitializer["SpringApplicationWebApplicationInitializer"] {
+    +SOURCE_ENTRY : String
+    -sources : String[]
+    #configure(builder: SpringApplicationBuilder) SpringApplicationBuilder
+    -getManifest(servletContext: ServletContext) Manifest
+    -getSources(servletContext: ServletContext) String[]
+    +onStartup(servletContext: ServletContext)
+  }
+  java_org_springframework_boot_cli_app_SpringApplicationLauncherTests_TestSpringApplicationLauncher --|> java_org_springframework_boot_cli_app_SpringApplicationLauncher

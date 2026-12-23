@@ -1,0 +1,117 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_writer_CompositeMetricWriter["CompositeMetricWriter"] {
+    -writers : List<MetricWriter>
+    +CompositeMetricWriter()
+    +CompositeMetricWriter(writers: List<MetricWriter>)
+    +increment(delta: Delta<?>)
+    +iterator() Iterator<MetricWriter>
+    +reset(metricName: String)
+    +set(value: Metric<?>)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_CounterWriter["CounterWriter"] {
+    <<interface>>
+    ~increment(delta: Delta<?>)
+    ~reset(metricName: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_DefaultCounterService["DefaultCounterService"] {
+    -names : ConcurrentHashMap<String, String>
+    -writer : MetricWriter
+    +DefaultCounterService(writer: MetricWriter)
+    +decrement(metricName: String)
+    +increment(metricName: String)
+    +reset(metricName: String)
+    -wrap(metricName: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_DefaultCounterServiceTests["DefaultCounterServiceTests"] {
+    -captor : ArgumentCaptor<Delta<Number>>
+    -repository : MetricWriter
+    -service : DefaultCounterService
+    +decrementPrependsCounter()
+    +incrementPrependsCounter()
+    +incrementWithExistingCounter()
+    +incrementWithExistingNearCounter()
+    +resetResetsCounter()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeService["DefaultGaugeService"] {
+    -names : ConcurrentHashMap<String, String>
+    -writer : MetricWriter
+    +DefaultGaugeService(writer: MetricWriter)
+    +submit(metricName: String, value: double)
+    -wrap(metricName: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeServiceTests["DefaultGaugeServiceTests"] {
+    -repository : MetricWriter
+    -service : DefaultGaugeService
+    +setPrependsGauge()
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_Delta["Delta"] {
+    +Delta(name: String, value: T)
+    +Delta(name: String, value: T, timestamp: Date)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_GaugeWriter["GaugeWriter"] {
+    <<interface>>
+    ~set(value: Metric<?>)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriter["MessageChannelMetricWriter"] {
+    -channel : MessageChannel
+    +MessageChannelMetricWriter(channel: MessageChannel)
+    +increment(delta: Delta<?>)
+    +reset(metricName: String)
+    +set(value: Metric<?>)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriterTests["MessageChannelMetricWriterTests"] {
+    -channel : MessageChannel
+    -handler : MetricWriterMessageHandler
+    -observer : MetricWriter
+    -writer : MessageChannelMetricWriter
+    +messageSentOnAdd()
+    +messageSentOnReset()
+    +messageSentOnSet()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_MetricMessage["MetricMessage"] {
+    -DELETE : String
+    -METRIC_NAME : String
+    -message : Message<?>
+    ~MetricMessage(message: Message<?>)
+    +forIncrement(delta: Delta<?>) Message<?>
+    -forPayload(metricName: String, payload: Object) Message<?>
+    +forReset(metricName: String) Message<?>
+    +forSet(value: Metric<?>) Message<?>
+    +getMetricName() String
+    +getPayload() Object
+    +isReset() boolean
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_MetricWriter["MetricWriter"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_MetricWriterMessageHandler["MetricWriterMessageHandler"] {
+    -logger : Log
+    -observer : MetricWriter
+    +MetricWriterMessageHandler(observer: MetricWriter)
+    +handleMessage(message: Message<?>)
+    -handleMessage(message: MetricMessage)
+  }
+  class java_org_springframework_boot_actuate_metrics_writer_PrefixMetricWriter["PrefixMetricWriter"] {
+    <<interface>>
+    ~increment(group: String, delta: Delta<?>)
+    ~reset(group: String)
+    ~set(group: String, values: Collection<Metric<?>>)
+  }
+  java_org_springframework_boot_actuate_metrics_writer_CompositeMetricWriter --* java_org_springframework_boot_actuate_metrics_writer_MetricWriter : writers
+  java_org_springframework_boot_actuate_metrics_writer_CompositeMetricWriter ..|> java_org_springframework_boot_actuate_metrics_writer_MetricWriter
+  java_org_springframework_boot_actuate_metrics_writer_DefaultCounterService --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : writer
+  java_org_springframework_boot_actuate_metrics_writer_DefaultCounterServiceTests --> java_org_springframework_boot_actuate_metrics_writer_Delta : captor
+  java_org_springframework_boot_actuate_metrics_writer_DefaultCounterServiceTests --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : repository
+  java_org_springframework_boot_actuate_metrics_writer_DefaultCounterServiceTests --* java_org_springframework_boot_actuate_metrics_writer_DefaultCounterService : service
+  java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeService --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : writer
+  java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeServiceTests --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : repository
+  java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeServiceTests --* java_org_springframework_boot_actuate_metrics_writer_DefaultGaugeService : service
+  java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriter ..|> java_org_springframework_boot_actuate_metrics_writer_MetricWriter
+  java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriterTests --> java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriter : writer
+  java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriterTests --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : observer
+  java_org_springframework_boot_actuate_metrics_writer_MessageChannelMetricWriterTests --> java_org_springframework_boot_actuate_metrics_writer_MetricWriterMessageHandler : handler
+  java_org_springframework_boot_actuate_metrics_writer_MetricWriter --|> java_org_springframework_boot_actuate_metrics_writer_CounterWriter
+  java_org_springframework_boot_actuate_metrics_writer_MetricWriter --|> java_org_springframework_boot_actuate_metrics_writer_GaugeWriter
+  java_org_springframework_boot_actuate_metrics_writer_MetricWriterMessageHandler --> java_org_springframework_boot_actuate_metrics_writer_MetricWriter : observer

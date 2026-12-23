@@ -1,0 +1,58 @@
+classDiagram
+  class java_org_springframework_boot_actuate_audit_AuditEvent["AuditEvent"] {
+    -data : Map<String, Object>
+    -principal : String
+    -timestamp : Date
+    -type : String
+    +AuditEvent(principal: String, type: String)
+    +AuditEvent(principal: String, type: String, data: Map<String, Object>)
+    +AuditEvent(timestamp: Date, principal: String, type: String, data: Map<String, Object>)
+    -convert(data: String[]) Map<String, Object>
+    +getData() Map<String, Object>
+    +getPrincipal() String
+    +getTimestamp() Date
+    +getType() String
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventRepository["AuditEventRepository"] {
+    <<interface>>
+    ~add(event: AuditEvent)
+    ~find(after: Date) List<AuditEvent>
+    ~find(principal: String, after: Date) List<AuditEvent>
+    ~find(principal: String, after: Date, type: String) List<AuditEvent>
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventTests["AuditEventTests"] {
+    +thrown : ExpectedException
+    +convertStringsToData()
+    +jsonFormat()
+    +nowEvent()
+    +nullPrincipalIsMappedToEmptyString()
+    +nullTimestamp()
+    +nullType()
+  }
+  class java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository["InMemoryAuditEventRepository"] {
+    -DEFAULT_CAPACITY : int
+    -events : AuditEvent[]
+    -monitor : Object
+    -tail : int
+    +InMemoryAuditEventRepository()
+    +InMemoryAuditEventRepository(capacity: int)
+    +add(event: AuditEvent)
+    +find(after: Date) List<AuditEvent>
+    +find(principal: String, after: Date) List<AuditEvent>
+    +find(principal: String, after: Date, type: String) List<AuditEvent>
+    -isMatch(principal: String, after: Date, type: String, event: AuditEvent) boolean
+    -resolveTailEvent(offset: int) AuditEvent
+    +setCapacity(capacity: int)
+  }
+  class java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepositoryTests["InMemoryAuditEventRepositoryTests"] {
+    +thrown : ExpectedException
+    +addNullAuditEvent()
+    +capacity()
+    +findByDate()
+    +findByPrincipal()
+    +findByPrincipalAndType()
+    +lessThanCapacity()
+  }
+  java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository --> java_org_springframework_boot_actuate_audit_AuditEvent : events
+  java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository ..|> java_org_springframework_boot_actuate_audit_AuditEventRepository

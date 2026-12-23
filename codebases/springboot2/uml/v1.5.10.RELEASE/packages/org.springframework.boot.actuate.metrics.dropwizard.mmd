@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices["DropwizardMetricServices"] {
+    -gauges : ConcurrentMap<String, SimpleGauge>
+    -names : ConcurrentHashMap<String, String>
+    -registry : MetricRegistry
+    -reservoirFactory : ReservoirFactory
+    +DropwizardMetricServices(registry: MetricRegistry)
+    +DropwizardMetricServices(registry: MetricRegistry, reservoirFactory: ReservoirFactory)
+    +decrement(name: String)
+    +increment(name: String)
+    -incrementInternal(name: String, value: long)
+    -register(name: String, registrar: MetricRegistrar<T>) T
+    +reset(name: String)
+    -setGaugeValue(name: String, value: double)
+    +submit(name: String, value: double)
+    -submitHistogram(name: String, value: double)
+    -submitTimer(name: String, value: double)
+    -wrapCounterName(metricName: String) String
+    -wrapGaugeName(metricName: String) String
+    -wrapName(metricName: String, prefix: String) String
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_HistogramMetricRegistrar["DropwizardMetricServices.HistogramMetricRegistrar"] {
+    #createForReservoir(reservoir: Reservoir) Histogram
+    #register(registry: MetricRegistry, name: String) Histogram
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_MetricRegistrar["DropwizardMetricServices.MetricRegistrar"] {
+    <<abstract>>
+    -type : Class<T>
+    ~MetricRegistrar()
+    +checkExisting(metric: Metric)
+    #createForReservoir(reservoir: Reservoir) T
+    #register(registry: MetricRegistry, name: String) T
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_SimpleGauge["DropwizardMetricServices.SimpleGauge"] {
+    -value : double
+    -SimpleGauge(value: double)
+    +getValue() Double
+    +setValue(value: double)
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_TimerMetricRegistrar["DropwizardMetricServices.TimerMetricRegistrar"] {
+    #createForReservoir(reservoir: Reservoir) Timer
+    #register(registry: MetricRegistry, name: String) Timer
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServicesTests["DropwizardMetricServicesTests"] {
+    -registry : MetricRegistry
+    -reservoirFactory : ReservoirFactory
+    -writer : DropwizardMetricServices
+    +incrementCounter()
+    +setCustomReservoirHistogram()
+    +setCustomReservoirTimer()
+    +setGauge()
+    +setPredefinedHistogram()
+    +setPredefinedTimer()
+    +setup()
+    +testParallelism()
+    +updatePredefinedCounter()
+    +updatePredefinedMeter()
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServicesTests_WriterThread["DropwizardMetricServicesTests.WriterThread"] {
+    -failed : boolean
+    -index : int
+    -writer : DropwizardMetricServices
+    +WriterThread(group: ThreadGroup, index: int, writer: DropwizardMetricServices)
+    +isFailed() boolean
+    +run()
+  }
+  class java_org_springframework_boot_actuate_metrics_dropwizard_ReservoirFactory["ReservoirFactory"] {
+    <<interface>>
+    ~NONE : ReservoirFactory
+    ~getReservoir(name: String) Reservoir
+  }
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices --> java_org_springframework_boot_actuate_metrics_dropwizard_ReservoirFactory : reservoirFactory
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices --* java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_SimpleGauge : gauges
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_HistogramMetricRegistrar --|> java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_MetricRegistrar
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_TimerMetricRegistrar --|> java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices_MetricRegistrar
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServicesTests --> java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices : writer
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServicesTests --> java_org_springframework_boot_actuate_metrics_dropwizard_ReservoirFactory : reservoirFactory
+  java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServicesTests_WriterThread --> java_org_springframework_boot_actuate_metrics_dropwizard_DropwizardMetricServices : writer
+  java_org_springframework_boot_actuate_metrics_dropwizard_ReservoirFactory --* java_org_springframework_boot_actuate_metrics_dropwizard_ReservoirFactory : NONE

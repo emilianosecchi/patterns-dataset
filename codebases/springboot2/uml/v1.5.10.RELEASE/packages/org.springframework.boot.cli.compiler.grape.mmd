@@ -1,0 +1,189 @@
+classDiagram
+  class java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngine["AetherGrapeEngine"] {
+    -WILDCARD_EXCLUSION : Collection<Exclusion>
+    -classLoader : GroovyClassLoader
+    -progressReporter : ProgressReporter
+    -repositories : List<RemoteRepository>
+    -repositorySystem : RepositorySystem
+    -resolutionContext : DependencyResolutionContext
+    -session : DefaultRepositorySystemSession
+    +AetherGrapeEngine(classLoader: GroovyClassLoader, repositorySystem: RepositorySystem, repositorySystemSession: DefaultRepositorySystemSession, remoteRepositories: List<RemoteRepository>, resolutionContext: DependencyResolutionContext, quiet: boolean)
+    -addManagedDependencies(result: DependencyResult)
+    #addRepository(repository: RemoteRepository)
+    +addResolver(args: Map<String, Object>)
+    -applyAuthentication(repository: RemoteRepository) RemoteRepository
+    -applyProxy(repository: RemoteRepository) RemoteRepository
+    -createArtifact(dependencyMap: Map<?, ?>) Artifact
+    -createDependencies(dependencyMaps: Map<?, ?>[], exclusions: List<Exclusion>) List<Dependency>
+    -createDependency(dependencyMap: Map<?, ?>, exclusions: List<Exclusion>) Dependency
+    -createExclusion(exclusionMap: Map<String, Object>) Exclusion
+    -createExclusions(args: Map<?, ?>) List<Exclusion>
+    -determineType(dependencyMap: Map<?, ?>) String
+    +enumerateGrapes() Map<String, Map<String, List<String>>>
+    -getClassLoader(args: Map) GroovyClassLoader
+    -getCollectRequest(dependencies: List<Dependency>) CollectRequest
+    -getDependencies(dependencyResult: DependencyResult) List<Dependency>
+    -getDependencyRequest(collectRequest: CollectRequest) DependencyRequest
+    -getFiles(dependencyResult: DependencyResult) List<File>
+    -getPossibleMirror(remoteRepository: RemoteRepository) RemoteRepository
+    -getProgressReporter(session: DefaultRepositorySystemSession, quiet: boolean) ProgressReporter
+    +grab(args: Map) Object
+    +grab(endorsedModule: String) Object
+    -isTransitive(dependencyMap: Map<?, ?>) boolean
+    +listDependencies(classLoader: ClassLoader) Map[]
+    +resolve(args: Map) URI[]
+    +resolve(args: Map, depsInfo: List) URI[]
+    -resolve(dependencies: List<Dependency>) List<File>
+  }
+  class java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngineFactory["AetherGrapeEngineFactory"] {
+    <<abstract>>
+    +create(classLoader: GroovyClassLoader, repositoryConfigurations: List<RepositoryConfiguration>, dependencyResolutionContext: DependencyResolutionContext, quiet: boolean) AetherGrapeEngine
+    -createRepositories(repositoryConfigurations: List<RepositoryConfiguration>) List<RemoteRepository>
+    -createServiceLocator() ServiceLocator
+  }
+  class java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngineTests["AetherGrapeEngineTests"] {
+    -groovyClassLoader : GroovyClassLoader
+    -springMilestones : RepositoryConfiguration
+    -createDependency(group: String, module: String, version: String) Map<String, Object>
+    -createDependency(group: String, module: String, version: String, transitive: boolean) Map<String, Object>
+    -createExclusion(group: String, module: String) Map<String, Object>
+    -createGrapeEngine() AetherGrapeEngine
+    -createResolver(name: String, url: String) Map<String, Object>
+    +dependencyResolution()
+    +dependencyResolutionWithCustomClassLoader()
+    +dependencyResolutionWithExclusions()
+    +differingTypeAndExt()
+    -doWithCustomUserHome(action: Runnable)
+    -doWithSystemProperty(key: String, value: String, action: Runnable)
+    +nonTransitiveDependencyResolution()
+    +pomDependencyResolutionViaExt()
+    +pomDependencyResolutionViaType()
+    +proxySelector()
+    +repositoryAuthentication()
+    +repositoryMirrors()
+    +resolutionWithClassifier()
+    +resolutionWithCustomResolver()
+    -setOrClearSystemProperty(key: String, value: String) String
+  }
+  class java_org_springframework_boot_cli_compiler_grape_CompositeProxySelector["CompositeProxySelector"] {
+    -selectors : List<ProxySelector>
+    +CompositeProxySelector(selectors: List<ProxySelector>)
+    +getProxy(repository: RemoteRepository) Proxy
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DefaultRepositorySystemSessionAutoConfiguration["DefaultRepositorySystemSessionAutoConfiguration"] {
+    +apply(session: DefaultRepositorySystemSession, repositorySystem: RepositorySystem)
+    -getDefaultM2HomeDirectory() File
+    -getM2RepoDirectory() File
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DependencyResolutionContext["DependencyResolutionContext"] {
+    -artifactCoordinatesResolver : ArtifactCoordinatesResolver
+    -dependencyManagement : DependencyManagement
+    -managedDependencies : List<Dependency>
+    -managedDependencyByGroupAndArtifact : Map<String, Dependency>
+    +addDependencyManagement(dependencyManagement: DependencyManagement)
+    +addManagedDependencies(dependencies: List<Dependency>)
+    +getArtifactCoordinatesResolver() ArtifactCoordinatesResolver
+    -getIdentifier(dependency: Dependency) String
+    -getIdentifier(groupId: String, artifactId: String) String
+    +getManagedDependencies() List<Dependency>
+    -getManagedDependency(group: String, artifact: String) Dependency
+    +getManagedVersion(groupId: String, artifactId: String) String
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DependencyResolutionContextTests["DependencyResolutionContextTests"] {
+    +canAddSpringBootDependencies()
+    +defaultDependenciesEmpty()
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DependencyResolutionFailedException["DependencyResolutionFailedException"] {
+    +DependencyResolutionFailedException(cause: Throwable)
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DetailedProgressReporter["DetailedProgressReporter"] {
+    ~DetailedProgressReporter(session: DefaultRepositorySystemSession, out: PrintStream)
+    +finished()
+    -getResourceIdentifier(resource: TransferResource) String
+    -getTransferSpeed(event: TransferEvent) String
+  }
+  class java_org_springframework_boot_cli_compiler_grape_DetailedProgressReporterTests["DetailedProgressReporterTests"] {
+    -ARTIFACT : String
+    -REPOSITORY : String
+    -baos : ByteArrayOutputStream
+    -out : PrintStream
+    -resource : TransferResource
+    -session : DefaultRepositorySystemSession
+    +downloaded()
+    +downloading()
+    +initialize()
+  }
+  class java_org_springframework_boot_cli_compiler_grape_GrapeEngineInstaller["GrapeEngineInstaller"] {
+    <<abstract>>
+    +install(engine: GrapeEngine)
+  }
+  class java_org_springframework_boot_cli_compiler_grape_GrapeRootRepositorySystemSessionAutoConfiguration["GrapeRootRepositorySystemSessionAutoConfiguration"] {
+    +apply(session: DefaultRepositorySystemSession, repositorySystem: RepositorySystem)
+    -configureLocalRepository(session: DefaultRepositorySystemSession, repositorySystem: RepositorySystem, grapeRoot: String)
+  }
+  class java_org_springframework_boot_cli_compiler_grape_GrapeRootRepositorySystemSessionAutoConfigurationTests["GrapeRootRepositorySystemSessionAutoConfigurationTests"] {
+    -repositorySystem : RepositorySystem
+    -session : DefaultRepositorySystemSession
+    +grapeRootConfiguresLocalRepositoryLocation()
+    +noLocalRepositoryWhenNoGrapeRoot()
+    +setup()
+  }
+  class java_org_springframework_boot_cli_compiler_grape_GrapeRootRepositorySystemSessionAutoConfigurationTests_LocalRepositoryManagerAnswer["GrapeRootRepositorySystemSessionAutoConfigurationTests.LocalRepositoryManagerAnswer"] {
+    +answer(invocation: InvocationOnMock) LocalRepositoryManager
+  }
+  class java_org_springframework_boot_cli_compiler_grape_ProgressReporter["ProgressReporter"] {
+    <<interface>>
+    ~finished()
+  }
+  class java_org_springframework_boot_cli_compiler_grape_RepositoryConfiguration["RepositoryConfiguration"] {
+    -name : String
+    -snapshotsEnabled : boolean
+    -uri : URI
+    +RepositoryConfiguration(name: String, uri: URI, snapshotsEnabled: boolean)
+    +equals(obj: Object) boolean
+    +getName() String
+    +getSnapshotsEnabled() boolean
+    +getUri() URI
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_cli_compiler_grape_RepositorySystemSessionAutoConfiguration["RepositorySystemSessionAutoConfiguration"] {
+    <<interface>>
+    ~apply(session: DefaultRepositorySystemSession, repositorySystem: RepositorySystem)
+  }
+  class java_org_springframework_boot_cli_compiler_grape_SettingsXmlRepositorySystemSessionAutoConfiguration["SettingsXmlRepositorySystemSessionAutoConfiguration"] {
+    +apply(session: DefaultRepositorySystemSession, repositorySystem: RepositorySystem)
+    -getSettings(session: DefaultRepositorySystemSession) MavenSettings
+  }
+  class java_org_springframework_boot_cli_compiler_grape_SettingsXmlRepositorySystemSessionAutoConfigurationTests["SettingsXmlRepositorySystemSessionAutoConfigurationTests"] {
+    -repositorySystem : RepositorySystem
+    +thrown : ExpectedException
+    -assertAuthenticationSelectorConfiguration(session: DefaultRepositorySystemSession, repository: RemoteRepository)
+    -assertMirrorSelectorConfiguration(session: DefaultRepositorySystemSession, repository: RemoteRepository)
+    -assertProxySelectorConfiguration(session: DefaultRepositorySystemSession, repository: RemoteRepository)
+    -assertSessionCustomization(userHome: String)
+    +basicSessionCustomization()
+    +encryptedSettingsSessionCustomization()
+    +propertyInterpolation()
+    +setup()
+  }
+  class java_org_springframework_boot_cli_compiler_grape_SummaryProgressReporter["SummaryProgressReporter"] {
+    -INITIAL_DELAY : long
+    -PROGRESS_DELAY : long
+    -finished : boolean
+    -lastProgressTime : long
+    -out : PrintStream
+    -startTime : long
+    -started : boolean
+    ~SummaryProgressReporter(session: DefaultRepositorySystemSession, out: PrintStream)
+    +finished()
+    -reportProgress()
+  }
+  java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngine --> java_org_springframework_boot_cli_compiler_grape_DependencyResolutionContext : resolutionContext
+  java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngine --> java_org_springframework_boot_cli_compiler_grape_ProgressReporter : progressReporter
+  java_org_springframework_boot_cli_compiler_grape_AetherGrapeEngineTests --* java_org_springframework_boot_cli_compiler_grape_RepositoryConfiguration : springMilestones
+  java_org_springframework_boot_cli_compiler_grape_DefaultRepositorySystemSessionAutoConfiguration ..|> java_org_springframework_boot_cli_compiler_grape_RepositorySystemSessionAutoConfiguration
+  java_org_springframework_boot_cli_compiler_grape_DetailedProgressReporter ..|> java_org_springframework_boot_cli_compiler_grape_ProgressReporter
+  java_org_springframework_boot_cli_compiler_grape_GrapeRootRepositorySystemSessionAutoConfiguration ..|> java_org_springframework_boot_cli_compiler_grape_RepositorySystemSessionAutoConfiguration
+  java_org_springframework_boot_cli_compiler_grape_SettingsXmlRepositorySystemSessionAutoConfiguration ..|> java_org_springframework_boot_cli_compiler_grape_RepositorySystemSessionAutoConfiguration
+  java_org_springframework_boot_cli_compiler_grape_SummaryProgressReporter ..|> java_org_springframework_boot_cli_compiler_grape_ProgressReporter

@@ -1,0 +1,31 @@
+classDiagram
+  class java_sample_parent_HelloWorldService["HelloWorldService"] {
+    -configuration : ServiceProperties
+    +HelloWorldService(configuration: ServiceProperties)
+    +getHelloMessage(name: String) String
+  }
+  class java_sample_parent_SampleEndpoint["SampleEndpoint"] {
+    -helloWorldService : HelloWorldService
+    +SampleEndpoint(helloWorldService: HelloWorldService)
+    +hello(input: File) String
+  }
+  class java_sample_parent_SampleParentContextApplication["SampleParentContextApplication"] {
+    +main(args: String[])
+  }
+  class java_sample_parent_SampleParentContextApplication_Parent["SampleParentContextApplication.Parent"] {
+    +fileReader() FileReadingMessageSource
+    +fileWriter() FileWritingMessageHandler
+    +inputChannel() DirectChannel
+    +integrationFlow(endpoint: SampleEndpoint) IntegrationFlow
+    +outputChannel() DirectChannel
+  }
+  class java_sample_parent_SampleParentContextApplication_Parent_FixedRatePoller["SampleParentContextApplication.Parent.FixedRatePoller"] {
+    +accept(spec: SourcePollingChannelAdapterSpec)
+  }
+  class java_sample_parent_ServiceProperties["ServiceProperties"] {
+    -greeting : String
+    +getGreeting() String
+    +setGreeting(greeting: String)
+  }
+  java_sample_parent_HelloWorldService --> java_sample_parent_ServiceProperties : configuration
+  java_sample_parent_SampleEndpoint --> java_sample_parent_HelloWorldService : helloWorldService

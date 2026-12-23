@@ -1,0 +1,76 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_repository_redis_RedisMetricRepository["RedisMetricRepository"] {
+    -DEFAULT_KEY : String
+    -DEFAULT_METRICS_PREFIX : String
+    -key : String
+    -prefix : String
+    -redisOperations : RedisOperations<String, String>
+    -zSetOperations : BoundZSetOperations<String, String>
+    +RedisMetricRepository(redisConnectionFactory: RedisConnectionFactory)
+    +RedisMetricRepository(redisConnectionFactory: RedisConnectionFactory, prefix: String)
+    +RedisMetricRepository(redisConnectionFactory: RedisConnectionFactory, prefix: String, key: String)
+    +count() long
+    -deserialize(redisKey: String, v: String, value: Double) Metric<?>
+    +findAll() Iterable<Metric<?>>
+    +findOne(metricName: String) Metric<?>
+    +increment(delta: Delta<?>)
+    -keyFor(name: String) String
+    -nameFor(redisKey: String) String
+    +reset(metricName: String)
+    -serialize(entity: Metric<?>) String
+    +set(value: Metric<?>)
+    -trackMembership(redisKey: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_redis_RedisMetricRepositoryTests["RedisMetricRepositoryTests"] {
+    -prefix : String
+    +redis : RedisTestServer
+    -repository : RedisMetricRepository
+    +clear()
+    +count()
+    +findAll()
+    +findOneWithAll()
+    +incrementAndGet()
+    +init()
+    +setAndGet()
+    +setIncrementAndGet()
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_redis_RedisMultiMetricRepository["RedisMultiMetricRepository"] {
+    -DEFAULT_METRICS_PREFIX : String
+    -keys : String
+    -prefix : String
+    -redisOperations : RedisOperations<String, String>
+    -zSetOperations : BoundZSetOperations<String, String>
+    +RedisMultiMetricRepository(redisConnectionFactory: RedisConnectionFactory)
+    +RedisMultiMetricRepository(redisConnectionFactory: RedisConnectionFactory, prefix: String)
+    +countGroups() long
+    -deserialize(group: String, redisKey: String, v: String, value: Double) Metric<?>
+    +findAll(group: String) Iterable<Metric<?>>
+    +groups() Iterable<String>
+    +increment(group: String, delta: Delta<?>)
+    -keyFor(name: String) String
+    -nameFor(redisKey: String) String
+    +reset(group: String)
+    -serialize(entity: Metric<?>) String
+    +set(group: String, values: Collection<Metric<?>>)
+    -trackMembership(redisKey: String)
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_redis_RedisMultiMetricRepositoryTests["RedisMultiMetricRepositoryTests"] {
+    +prefix : String
+    +redis : RedisTestServer
+    -repository : RedisMultiMetricRepository
+    +clear()
+    +count()
+    +groups()
+    +increment()
+    +init()
+    +parameters() List<Object[]>
+    +setAndGet()
+    +setAndGetMultiple()
+  }
+  class java_org_springframework_boot_actuate_metrics_repository_redis_RedisUtils["RedisUtils"] {
+    -RedisUtils()
+    ~createRedisTemplate(connectionFactory: RedisConnectionFactory, valueClass: Class<V>) RedisTemplate<K, V>
+    ~stringTemplate(redisConnectionFactory: RedisConnectionFactory) RedisOperations<String, String>
+  }
+  java_org_springframework_boot_actuate_metrics_repository_redis_RedisMetricRepositoryTests --> java_org_springframework_boot_actuate_metrics_repository_redis_RedisMetricRepository : repository
+  java_org_springframework_boot_actuate_metrics_repository_redis_RedisMultiMetricRepositoryTests --> java_org_springframework_boot_actuate_metrics_repository_redis_RedisMultiMetricRepository : repository

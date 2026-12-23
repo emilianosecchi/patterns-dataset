@@ -1,0 +1,64 @@
+classDiagram
+  class java_org_springframework_boot_launchscript_LaunchScriptTestApplication["LaunchScriptTestApplication"] {
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_launchscript_LaunchVerificationController["LaunchVerificationController"] {
+    +verifyLaunch() String
+  }
+  class java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT["SysVinitLaunchScriptIT"] {
+    -ESC : char
+    -commandExecFactory : SpringBootDockerCmdExecFactory
+    -os : String
+    -version : String
+    +SysVinitLaunchScriptIT(os: String, version: String)
+    +basicLaunch()
+    -buildImage(docker: DockerClient) String
+    -coloredString(color: AnsiColor, string: String) Condition<String>
+    -copyFilesToContainer(docker: DockerClient, container: String, script: String)
+    -copyToContainer(docker: DockerClient, container: String, file: File)
+    -createClient() DockerClient
+    -createContainer(docker: DockerClient, imageId: String, testScript: String) String
+    -doLaunch(script: String)
+    -doTest(script: String) String
+    -extract(label: String, output: String) String
+    -extractPid(output: String) String
+    -findApplication() File
+    +forceStopWhenStopped()
+    +launchWithMultipleCommandLineArguments()
+    +launchWithMultipleJavaOpts()
+    +launchWithMultipleRunArgs()
+    +launchWithRelativeLogFolder()
+    +launchWithRelativePidFolder()
+    +launchWithSingleCommandLineArgument()
+    +launchWithSingleJavaOpt()
+    +launchWithSingleRunArg()
+    +launchWithUseOfStartStopDaemonDisabled()
+    +logFileOwnership()
+    +parameters() List<Object[]>
+    +pidFileOwnership()
+    +pidFolderOwnership()
+    +restartWhenStarted()
+    +restartWhenStopped()
+    +startWhenStarted()
+    +startWhenStopped()
+    +statusWhenKilled()
+    +statusWhenStarted()
+    +statusWhenStopped()
+    +stopWhenStopped()
+  }
+  class java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT_CopyToContainerCmd["SysVinitLaunchScriptIT.CopyToContainerCmd"] {
+    -container : String
+    -file : File
+    -CopyToContainerCmd(container: String, file: File)
+    +close()
+    +getContainer() String
+    +getFile() File
+  }
+  class java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT_CopyToContainerCmdExec["SysVinitLaunchScriptIT.CopyToContainerCmdExec"] {
+    -CopyToContainerCmdExec(baseResource: WebTarget, dockerClientConfig: DockerClientConfig)
+    #execute(command: CopyToContainerCmd) Void
+  }
+  class java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT_SpringBootDockerCmdExecFactory["SysVinitLaunchScriptIT.SpringBootDockerCmdExecFactory"] {
+    -createCopyToContainerCmdExec() CopyToContainerCmdExec
+  }
+  java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT --* java_org_springframework_boot_launchscript_SysVinitLaunchScriptIT_SpringBootDockerCmdExecFactory : commandExecFactory

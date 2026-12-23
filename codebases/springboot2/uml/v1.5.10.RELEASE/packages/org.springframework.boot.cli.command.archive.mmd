@@ -1,0 +1,101 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_archive_ArchiveCommand["ArchiveCommand"] {
+    <<abstract>>
+    #ArchiveCommand(name: String, description: String, optionHandler: OptionHandler)
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_archive_ArchiveCommand_ArchiveOptionHandler["ArchiveCommand.ArchiveOptionHandler"] {
+    <<abstract>>
+    -excludeOption : OptionSpec<String>
+    -includeOption : OptionSpec<String>
+    -layout : Layout
+    -type : String
+    +ArchiveOptionHandler(type: String, layout: Layout)
+    #addClass(writer: JarWriter, classLoader: ClassLoader, sourceClass: String)
+    #addClass(writer: JarWriter, sourceClass: Class<?>)
+    -addClasspathEntries(writer: JarWriter, entries: List<MatchedResource>) List<Library>
+    #addCliClasses(writer: JarWriter)
+    -addManifest(writer: JarWriter, compiledClasses: Class<?>[])
+    -addResource(writer: JarWriter, resource: Resource, name: String)
+    -commaDelimitedClassNames(classes: Class<?>[]) String
+    -createCompiler(options: OptionSet) GroovyCompiler
+    -createLibraries(dependencies: List<URL>) List<Library>
+    -deleteIfExists(file: File)
+    #doOptions()
+    -findMatchingClasspathEntries(classpath: List<URL>, options: OptionSet) List<MatchedResource>
+    -getClassPathUrls(compiler: GroovyCompiler) List<URL>
+    #getLayout() Layout
+    #getLibraryScope(file: File) LibraryScope
+    #run(options: OptionSet) ExitStatus
+    #writeClasspathEntry(writer: JarWriter, entry: MatchedResource)
+    -writeJar(file: File, compiledClasses: Class<?>[], classpathEntries: List<MatchedResource>, dependencies: List<URL>)
+  }
+  class java_org_springframework_boot_cli_command_archive_ArchiveCommand_GrabAnnotationTransform["ArchiveCommand.GrabAnnotationTransform"] {
+    -disableGrabResolvers(nodes: List<? extends AnnotatedNode>)
+    +visit(nodes: ASTNode[], source: SourceUnit)
+    -visitModule(module: ModuleNode)
+  }
+  class java_org_springframework_boot_cli_command_archive_JarCommand["JarCommand"] {
+    +JarCommand()
+  }
+  class java_org_springframework_boot_cli_command_archive_JarCommand_JarOptionHandler["JarCommand.JarOptionHandler"] {
+    ~JarOptionHandler()
+    #getLibraryScope(file: File) LibraryScope
+  }
+  class java_org_springframework_boot_cli_command_archive_ResourceMatcher["ResourceMatcher"] {
+    -DEFAULT_EXCLUDES : String[]
+    -DEFAULT_INCLUDES : String[]
+    -excludes : List<String>
+    -includes : List<String>
+    -pathMatcher : AntPathMatcher
+    ~ResourceMatcher(includes: List<String>, excludes: List<String>)
+    +find(roots: List<File>) List<MatchedResource>
+    -findInFolder(folder: File) List<MatchedResource>
+    -getOptions(values: List<String>, defaults: String[]) List<String>
+    -isExcluded(matchedResource: MatchedResource) boolean
+  }
+  class java_org_springframework_boot_cli_command_archive_ResourceMatcher_FolderClassLoader["ResourceMatcher.FolderClassLoader"] {
+    ~FolderClassLoader(rootFolder: File)
+    +getResource(name: String) URL
+    +getResources(name: String) Enumeration<URL>
+  }
+  class java_org_springframework_boot_cli_command_archive_ResourceMatcher_FolderResourceLoader["ResourceMatcher.FolderResourceLoader"] {
+    -rootFolder : File
+    ~FolderResourceLoader(root: File)
+    #getResourceByPath(path: String) Resource
+  }
+  class java_org_springframework_boot_cli_command_archive_ResourceMatcher_MatchedResource["ResourceMatcher.MatchedResource"] {
+    -file : File
+    -name : String
+    -root : boolean
+    -MatchedResource(file: File)
+    -MatchedResource(resourceFile: File, path: String, root: boolean)
+    -MatchedResource(rootFolder: File, file: File)
+    +getFile() File
+    +getName() String
+    +isRoot() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_cli_command_archive_ResourceMatcherTests["ResourceMatcherTests"] {
+    +defaults()
+    +excludedDeltas()
+    +excludedWins()
+    +includedDeltas()
+    +includedDeltasAndNewEntries()
+    +jarFileAlwaysMatches()
+    +nonExistentRoot()
+    +resourceMatching()
+  }
+  class java_org_springframework_boot_cli_command_archive_WarCommand["WarCommand"] {
+    +WarCommand()
+  }
+  class java_org_springframework_boot_cli_command_archive_WarCommand_WarOptionHandler["WarCommand.WarOptionHandler"] {
+    ~WarOptionHandler()
+    #addCliClasses(writer: JarWriter)
+    #getLibraryScope(file: File) LibraryScope
+    #writeClasspathEntry(writer: JarWriter, entry: ResourceMatcher.MatchedResource)
+  }
+  java_org_springframework_boot_cli_command_archive_JarCommand --|> java_org_springframework_boot_cli_command_archive_ArchiveCommand
+  java_org_springframework_boot_cli_command_archive_JarCommand_JarOptionHandler --|> java_org_springframework_boot_cli_command_archive_ArchiveCommand_ArchiveOptionHandler
+  java_org_springframework_boot_cli_command_archive_WarCommand --|> java_org_springframework_boot_cli_command_archive_ArchiveCommand
+  java_org_springframework_boot_cli_command_archive_WarCommand_WarOptionHandler --|> java_org_springframework_boot_cli_command_archive_ArchiveCommand_ArchiveOptionHandler

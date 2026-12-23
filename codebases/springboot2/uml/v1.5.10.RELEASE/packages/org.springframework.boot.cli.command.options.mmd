@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_options_CompilerOptionHandler["CompilerOptionHandler"] {
+    -autoconfigureOption : OptionSpec<Boolean>
+    -classpathOption : OptionSpec<String>
+    -noGuessDependenciesOption : OptionSpec<Void>
+    -noGuessImportsOption : OptionSpec<Void>
+    #doOptions()
+    +getAutoconfigureOption() OptionSpec<Boolean>
+    +getClasspathOption() OptionSpec<String>
+    +getNoGuessDependenciesOption() OptionSpec<Void>
+    +getNoGuessImportsOption() OptionSpec<Void>
+    #options()
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHandler["OptionHandler"] {
+    -help : String
+    -optionHelp : Collection<OptionHelp>
+    -parser : OptionParser
+    +getHelp() String
+    +getOptionsHelp() Collection<OptionHelp>
+    +getParser() OptionParser
+    +option(aliases: Collection<String>, description: String) OptionSpecBuilder
+    +option(name: String, description: String) OptionSpecBuilder
+    #options()
+    +run() ExitStatus
+    #run(options: OptionSet) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpAdapter["OptionHandler.OptionHelpAdapter"] {
+    -description : String
+    -options : LinkedHashSet<String>
+    ~OptionHelpAdapter(descriptor: OptionDescriptor)
+    +getOptions() Set<String>
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpFormatter["OptionHandler.OptionHelpFormatter"] {
+    -help : List<OptionHelp>
+    +format(options: Map<String, ? extends OptionDescriptor>) String
+    +getOptionHelp() Collection<OptionHelp>
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHelp["OptionHelp"] {
+    <<interface>>
+    ~getOptions() Set<String>
+    ~getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_options_OptionSetGroovyCompilerConfiguration["OptionSetGroovyCompilerConfiguration"] {
+    -optionHandler : CompilerOptionHandler
+    -options : OptionSet
+    -repositoryConfiguration : List<RepositoryConfiguration>
+    #OptionSetGroovyCompilerConfiguration(optionSet: OptionSet, compilerOptionHandler: CompilerOptionHandler)
+    +OptionSetGroovyCompilerConfiguration(optionSet: OptionSet, compilerOptionHandler: CompilerOptionHandler, repositoryConfiguration: List<RepositoryConfiguration>)
+    +getClasspath() String[]
+    #getOptions() OptionSet
+    +getRepositoryConfiguration() List<RepositoryConfiguration>
+    +getScope() GroovyCompilerScope
+    +isAutoconfigure() boolean
+    +isGuessDependencies() boolean
+    +isGuessImports() boolean
+    +isQuiet() boolean
+  }
+  class java_org_springframework_boot_cli_command_options_SourceOptions["SourceOptions"] {
+    -args : List<?>
+    -sources : List<String>
+    +SourceOptions(arguments: List<?>)
+    -SourceOptions(nonOptionArguments: List<?>, classLoader: ClassLoader)
+    +SourceOptions(optionSet: OptionSet, classLoader: ClassLoader)
+    +SourceOptions(options: OptionSet)
+    +getArgs() List<?>
+    +getArgsArray() String[]
+    +getSources() List<String>
+    +getSourcesArray() String[]
+    -isAbsoluteWindowsFile(file: File) boolean
+    -isSource(name: String) boolean
+    -isWindows() boolean
+  }
+  java_org_springframework_boot_cli_command_options_CompilerOptionHandler --|> java_org_springframework_boot_cli_command_options_OptionHandler
+  java_org_springframework_boot_cli_command_options_OptionHandler --> java_org_springframework_boot_cli_command_options_OptionHelp : optionHelp
+  java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpAdapter ..|> java_org_springframework_boot_cli_command_options_OptionHelp
+  java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpFormatter --* java_org_springframework_boot_cli_command_options_OptionHelp : help
+  java_org_springframework_boot_cli_command_options_OptionSetGroovyCompilerConfiguration --> java_org_springframework_boot_cli_command_options_CompilerOptionHandler : optionHandler

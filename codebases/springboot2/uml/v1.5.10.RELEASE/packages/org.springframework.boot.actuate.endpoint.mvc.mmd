@@ -1,0 +1,902 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMapping["AbstractEndpointHandlerMapping"] {
+    <<abstract>>
+    -corsConfiguration : CorsConfiguration
+    -disabled : boolean
+    -endpoints : Set<E>
+    -prefix : String
+    -securityInterceptor : HandlerInterceptor
+    +AbstractEndpointHandlerMapping(endpoints: Collection<? extends E>)
+    +AbstractEndpointHandlerMapping(endpoints: Collection<? extends E>, corsConfiguration: CorsConfiguration)
+    -addSecurityInterceptor(chain: HandlerExecutionChain) HandlerExecutionChain
+    +afterPropertiesSet()
+    #extendInterceptors(interceptors: List<Object>)
+    #getCorsHandlerExecutionChain(request: HttpServletRequest, chain: HandlerExecutionChain, config: CorsConfiguration) HandlerExecutionChain
+    -getEndpointPatterns(path: String, mapping: RequestMappingInfo) String[]
+    +getEndpoints() Set<E>
+    #getHandlerExecutionChain(handler: Object, request: HttpServletRequest) HandlerExecutionChain
+    #getPath(endpoint: MvcEndpoint) String
+    +getPath(endpoint: String) String
+    -getPatterns(handler: Object, mapping: RequestMappingInfo) String[]
+    +getPrefix() String
+    #initCorsConfiguration(handler: Object, method: Method, mappingInfo: RequestMappingInfo) CorsConfiguration
+    +isDisabled() boolean
+    #isHandler(beanType: Class<?>) boolean
+    #postProcessEndpoints(endpoints: Set<E>)
+    #registerHandlerMethod(handler: Object, method: Method, mapping: RequestMappingInfo)
+    +setDisabled(disabled: boolean)
+    +setPrefix(prefix: String)
+    +setSecurityInterceptor(securityInterceptor: HandlerInterceptor)
+    -withNewPatterns(mapping: RequestMappingInfo, patternStrings: String[]) RequestMappingInfo
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMapping_SkipPathExtensionContentNegotiation["AbstractEndpointHandlerMapping.SkipPathExtensionContentNegotiation"] {
+    -SKIP_ATTRIBUTE : String
+    +preHandle(request: HttpServletRequest, response: HttpServletResponse, handler: Object) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests["AbstractEndpointHandlerMappingTests"] {
+    <<abstract>>
+    -context : StaticApplicationContext
+    +pathNotMappedWhenGetPathReturnsNull()
+    -request(method: String, requestURI: String) MockHttpServletRequest
+    +securityInterceptorIfNullShouldNotBeAdded()
+    +securityInterceptorShouldBePresentAfterCorsInterceptorForCorsRequest()
+    +securityInterceptorShouldBePresentForNonCorsRequest()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestActionEndpoint["AbstractEndpointHandlerMappingTests.TestActionEndpoint"] {
+    ~TestActionEndpoint(delegate: TestEndpoint)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestEndpoint["AbstractEndpointHandlerMappingTests.TestEndpoint"] {
+    ~TestEndpoint(id: String)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestEndpointHandlerMapping["AbstractEndpointHandlerMappingTests.TestEndpointHandlerMapping"] {
+    ~TestEndpointHandlerMapping(endpoints: Collection<E>)
+    #getPath(endpoint: MvcEndpoint) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestMvcEndpoint["AbstractEndpointHandlerMappingTests.TestMvcEndpoint"] {
+    ~TestMvcEndpoint(delegate: TestEndpoint)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointMvcAdapter["AbstractEndpointMvcAdapter"] {
+    <<abstract>>
+    -delegate : E
+    -path : String
+    +AbstractEndpointMvcAdapter(delegate: E)
+    +getDelegate() E
+    #getDisabledResponse() ResponseEntity<?>
+    +getEndpointType() Class<? extends Endpoint>
+    +getName() String
+    +getPath() String
+    #invoke() Object
+    +isSensitive() boolean
+    +setPath(path: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractMvcEndpoint["AbstractMvcEndpoint"] {
+    <<abstract>>
+    -enabled : Boolean
+    -environment : Environment
+    -path : String
+    -sensitive : Boolean
+    -sensitiveDefault : boolean
+    +AbstractMvcEndpoint(path: String, sensitive: boolean)
+    +AbstractMvcEndpoint(path: String, sensitive: boolean, enabled: boolean)
+    +getEndpointType() Class<? extends Endpoint>
+    #getEnvironment() Environment
+    +getPath() String
+    +isEnabled() boolean
+    +isSensitive() boolean
+    +setEnabled(enabled: Boolean)
+    +setEnvironment(environment: Environment)
+    +setPath(path: String)
+    +setSensitive(sensitive: Boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint["AbstractNamedMvcEndpoint"] {
+    <<abstract>>
+    -name : String
+    +AbstractNamedMvcEndpoint(name: String, path: String, sensitive: boolean)
+    +AbstractNamedMvcEndpoint(name: String, path: String, sensitive: boolean, enabled: boolean)
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ActuatorMediaTypes["ActuatorMediaTypes"] {
+    +APPLICATION_ACTUATOR_V1_JSON : MediaType
+    +APPLICATION_ACTUATOR_V1_JSON_VALUE : String
+    -ActuatorMediaTypes()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AuditEventsMvcEndpoint["AuditEventsMvcEndpoint"] {
+    -auditEventRepository : AuditEventRepository
+    +AuditEventsMvcEndpoint(auditEventRepository: AuditEventRepository)
+    +findByPrincipalAndAfterAndType(principal: String, after: Date, type: String) ResponseEntity<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AuditEventsMvcEndpointTests["AuditEventsMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +contentTypeCanBeApplicationJson()
+    +contentTypeDefaultsToActuatorV1Json()
+    +invokeFilterByDateAfter()
+    +invokeFilterByPrincipalAndDateAfter()
+    +invokeFilterByPrincipalAndDateAfterAndType()
+    +invokeWhenDisabledShouldReturnNotFoundStatus()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_AuditEventsMvcEndpointTests_TestConfiguration["AuditEventsMvcEndpointTests.TestConfiguration"] {
+    +auditEventsRepository() AuditEventRepository
+    -createEvent(instant: String, principal: String, type: String) AuditEvent
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint["DocsMvcEndpoint"] {
+    -DOCS_LOCATION : String
+    -curies : Curies
+    -managementServletContext : ManagementServletContext
+    +DocsMvcEndpoint(managementServletContext: ManagementServletContext)
+    +addResourceHandlers(registry: ResourceHandlerRegistry)
+    +browse() String
+    +getCuries() Curies
+    +redirect() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint_Curies["DocsMvcEndpoint.Curies"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMapping["EndpointHandlerMapping"] {
+    +EndpointHandlerMapping(endpoints: Collection<? extends MvcEndpoint>)
+    +EndpointHandlerMapping(endpoints: Collection<? extends MvcEndpoint>, corsConfiguration: CorsConfiguration)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingCustomizer["EndpointHandlerMappingCustomizer"] {
+    <<interface>>
+    ~customize(mapping: EndpointHandlerMapping)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests["EndpointHandlerMappingTests"] {
+    -context : StaticApplicationContext
+    -method : Method
+    +disabled()
+    +duplicatePath()
+    +init()
+    +onlyGetHttpMethodForNonActionEndpoints()
+    +onlyPostHttpMethodForActionEndpoints()
+    +postHttpMethodForActionEndpoints()
+    -request(method: String, requestURI: String) MockHttpServletRequest
+    +withPrefix()
+    +withoutPrefix()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests_TestActionEndpoint["EndpointHandlerMappingTests.TestActionEndpoint"] {
+    ~TestActionEndpoint(delegate: TestEndpoint)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests_TestEndpoint["EndpointHandlerMappingTests.TestEndpoint"] {
+    ~TestEndpoint(id: String)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests_TestMvcEndpoint["EndpointHandlerMappingTests.TestMvcEndpoint"] {
+    ~TestMvcEndpoint(delegate: TestEndpoint)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter["EndpointMvcAdapter"] {
+    +EndpointMvcAdapter(delegate: Endpoint<?>)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpoint["EnvironmentMvcEndpoint"] {
+    -environment : Environment
+    +EnvironmentMvcEndpoint(delegate: EnvironmentEndpoint)
+    +setEnvironment(environment: Environment)
+    +value(name: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpoint_NamePatternEnvironmentFilter["EnvironmentMvcEndpoint.NamePatternEnvironmentFilter"] {
+    ~NamePatternEnvironmentFilter(source: Environment)
+    -getNames(propertySources: PropertySources, callback: NameCallback)
+    #getNames(source: Environment, callback: NameCallback)
+    #getOptionalValue(source: Environment, name: String) Object
+    -getValue(name: String) Object
+    #getValue(source: Environment, name: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpoint_NoSuchPropertyException["EnvironmentMvcEndpoint.NoSuchPropertyException"] {
+    +NoSuchPropertyException(string: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpointTests["EnvironmentMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +home()
+    +homeContentTypeCanBeApplicationJson()
+    +homeContentTypeDefaultsToActuatorV1Json()
+    +nestedPathMatchedByRegexWhenPlaceholderCannotBeResolvedShouldReturnUnresolvedProperty()
+    +nestedPathMatchedByRegexWithSensitivePlaceholderShouldSanitize()
+    +nestedPathWhenPlaceholderCannotBeResolvedShouldReturnUnresolvedProperty()
+    +nestedPathWithSensitivePlaceholderShouldSanitize()
+    +propertyWithTypeOtherThanStringShouldNotFail()
+    +regex()
+    +setUp()
+    +sub()
+    +subContentTypeCanBeApplicationJson()
+    +subContentTypeDefaultsToActuatorV1Json()
+    +subWhenDisabled()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpointTests_TestConfiguration["EnvironmentMvcEndpointTests.TestConfiguration"] {
+    +endpoint() EnvironmentEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint["HalBrowserMvcEndpoint"] {
+    -DEFAULT_CHARSET : Charset
+    -HAL_BROWSER_RESOURCE_LOCATIONS : HalBrowserLocation[]
+    -location : HalBrowserLocation
+    +HalBrowserMvcEndpoint(managementServletContext: ManagementServletContext)
+    +addResourceHandlers(registry: ResourceHandlerRegistry)
+    +browse(request: HttpServletRequest) String
+    +getHalBrowserLocation(resourceLoader: ResourceLoader) HalBrowserLocation
+    +setResourceLoader(resourceLoader: ResourceLoader)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint_HalBrowserLocation["HalBrowserMvcEndpoint.HalBrowserLocation"] {
+    -htmlFile : String
+    -resourceLocation : String
+    +HalBrowserLocation(resourceLocation: String, html: String)
+    +getHtmlFile() String
+    +getResourceLocation() String
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint_InitialUrlTransformer["HalBrowserMvcEndpoint.InitialUrlTransformer"] {
+    -replaceInitialLink(request: HttpServletRequest, resource: Resource) Resource
+    +transform(request: HttpServletRequest, resource: Resource, transformerChain: ResourceTransformerChain) Resource
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointBrowserPathIntegrationTests["HalBrowserMvcEndpointBrowserPathIntegrationTests"] {
+    -context : WebApplicationContext
+    -mockMvc : MockMvc
+    +requestWithTrailingSlashIsRedirectedToBrowserHtml()
+    +requestWithoutTrailingSlashIsRedirectedToBrowserHtml()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointBrowserPathIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointBrowserPathIntegrationTests.SpringBootHypermediaApplication"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointDisabledIntegrationTests["HalBrowserMvcEndpointDisabledIntegrationTests"] {
+    -context : WebApplicationContext
+    -mockMvc : MockMvc
+    -mvcEndpoints : MvcEndpoints
+    +browserRedirect()
+    +endpointsDoNotHaveLinks()
+    +linksOnActuator()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointDisabledIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointDisabledIntegrationTests.SpringBootHypermediaApplication"] {
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointEndpointsDisabledIntegrationTests["HalBrowserMvcEndpointEndpointsDisabledIntegrationTests"] {
+    -context : WebApplicationContext
+    -mockMvc : MockMvc
+    -mvcEndpoints : MvcEndpoints
+    +browser()
+    +endpointsAllDisabled()
+    +envValue()
+    +links()
+    +setUp()
+    +trace()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointEndpointsDisabledIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointEndpointsDisabledIntegrationTests.SpringBootHypermediaApplication"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointManagementContextPathIntegrationTests["HalBrowserMvcEndpointManagementContextPathIntegrationTests"] {
+    -context : WebApplicationContext
+    -mockMvc : MockMvc
+    -mvcEndpoints : MvcEndpoints
+    +actuatorBrowserHtml()
+    +actuatorHomeHtml()
+    +actuatorHomeJson()
+    +actuatorHomeWithTrailingSlashJson()
+    +endpointsAllListed()
+    +setUp()
+    +trace()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointManagementContextPathIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointManagementContextPathIntegrationTests.SpringBootHypermediaApplication"] {
+    +home() ResourceSupport
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerContextPathIntegrationTests["HalBrowserMvcEndpointServerContextPathIntegrationTests"] {
+    -port : int
+    +actuatorBrowserEntryPoint()
+    +actuatorBrowserRedirect()
+    +actuatorLinks()
+    +actuatorLinksWithTrailingSlash()
+    +linksAddedToHomePage()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerContextPathIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointServerContextPathIntegrationTests.SpringBootHypermediaApplication"] {
+    +home() ResourceSupport
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerPortIntegrationTests["HalBrowserMvcEndpointServerPortIntegrationTests"] {
+    -port : int
+    +browserRedirect()
+    +links()
+    +linksWithTrailingSlash()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerPortIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointServerPortIntegrationTests.SpringBootHypermediaApplication"] {
+    +home() ResourceSupport
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerServletPathIntegrationTests["HalBrowserMvcEndpointServerServletPathIntegrationTests"] {
+    -port : int
+    +actuatorBrowserEntryPoint()
+    +actuatorBrowserRedirect()
+    +actuatorLinks()
+    +actuatorLinksWithTrailingSlash()
+    +linksAddedToHomePage()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointServerServletPathIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointServerServletPathIntegrationTests.SpringBootHypermediaApplication"] {
+    +home() ResourceSupport
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointVanillaIntegrationTests["HalBrowserMvcEndpointVanillaIntegrationTests"] {
+    -context : WebApplicationContext
+    -mockMvc : MockMvc
+    -mvcEndpoints : MvcEndpoints
+    +browser()
+    +endpointsAllListed()
+    +endpointsEachHaveSelf()
+    +envValue()
+    +links()
+    +linksWithTrailingSlash()
+    +setUp()
+    +trace()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointVanillaIntegrationTests_SpringBootHypermediaApplication["HalBrowserMvcEndpointVanillaIntegrationTests.SpringBootHypermediaApplication"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_HalJsonMvcEndpoint["HalJsonMvcEndpoint"] {
+    -managementServletContext : ManagementServletContext
+    +HalJsonMvcEndpoint(managementServletContext: ManagementServletContext)
+    -getDefaultPath(managementServletContext: ManagementServletContext) String
+    #getManagementServletContext() ManagementServletContext
+    +links() ResourceSupport
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint["HealthMvcEndpoint"] {
+    -cachedHealth : CachedHealth
+    -roles : List<String>
+    -secure : boolean
+    -securityPropertyResolver : RelaxedPropertyResolver
+    -statusMapping : Map<String, HttpStatus>
+    +HealthMvcEndpoint(delegate: HealthEndpoint)
+    +HealthMvcEndpoint(delegate: HealthEndpoint, secure: boolean)
+    +HealthMvcEndpoint(delegate: HealthEndpoint, secure: boolean, roles: List<String>)
+    +addStatusMapping(status: Status, httpStatus: HttpStatus)
+    +addStatusMapping(statusCode: String, httpStatus: HttpStatus)
+    +addStatusMapping(statusMapping: Map<String, HttpStatus>)
+    #exposeHealthDetails(request: HttpServletRequest, principal: Principal) boolean
+    -getCurrentHealth() Health
+    -getHealth(request: HttpServletRequest, principal: Principal) Health
+    -getRoles() List<String>
+    -getStatus(health: Health) HttpStatus
+    +invoke(request: HttpServletRequest, principal: Principal) Object
+    -isSpringSecurityAuthentication(principal: Principal) boolean
+    +setEnvironment(environment: Environment)
+    +setStatusMapping(statusMapping: Map<String, HttpStatus>)
+    -setupDefaultStatusMapping()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint_CachedHealth["HealthMvcEndpoint.CachedHealth"] {
+    -creationTime : long
+    -health : Health
+    ~CachedHealth(health: Health, creationTime: long)
+    +getHealth() Health
+    +isStale(accessTime: long, timeToLive: long) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpointTests["HealthMvcEndpointTests"] {
+    -SECURITY_ROLES : PropertySource<?>
+    -defaultUser : HttpServletRequest
+    -endpoint : HealthEndpoint
+    -environment : MockEnvironment
+    -hero : HttpServletRequest
+    -mvc : HealthMvcEndpoint
+    -request : HttpServletRequest
+    -createAuthenticationRequest(role: String) HttpServletRequest
+    +customMapping()
+    +customMappingWithRelaxedName()
+    +customRoleFromListShouldExposeDetails()
+    +customRoleFromListShouldNotExposeDetailsForDefaultRole()
+    +customRolePresentShouldExposeDetails()
+    +customRoleShouldNotExposeDetailsForDefaultRole()
+    +down()
+    +healthIsCached()
+    +init()
+    +managementSecurityDisabledShouldExposeDetails()
+    +newValueIsReturnedOnceTtlExpires()
+    +noCachingWhenTimeToLiveIsZero()
+    +presenceOfRightRoleShouldExposeDetails()
+    +rightAuthorityPresentShouldExposeDetails()
+    +rightRoleNotPresentShouldNotExposeDetails()
+    +up()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint["HeapdumpMvcEndpoint"] {
+    -heapDumper : HeapDumper
+    -lock : Lock
+    -timeout : long
+    +HeapdumpMvcEndpoint()
+    #HeapdumpMvcEndpoint(timeout: long)
+    #createHeapDumper() HeapDumper
+    -createTempFile(live: boolean) File
+    -dumpHeap(live: boolean, request: HttpServletRequest, response: HttpServletResponse)
+    #handle(heapDumpFile: File, request: HttpServletRequest, response: HttpServletResponse)
+    +invoke(live: boolean, request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HeapDumper["HeapdumpMvcEndpoint.HeapDumper"] {
+    <<interface>>
+    ~dumpHeap(file: File, live: boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HeapDumperUnavailableException["HeapdumpMvcEndpoint.HeapDumperUnavailableException"] {
+    +HeapDumperUnavailableException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HotSpotDiagnosticMXBeanHeapDumper["HeapdumpMvcEndpoint.HotSpotDiagnosticMXBeanHeapDumper"] {
+    -diagnosticMXBean : Object
+    -dumpHeapMethod : Method
+    #HotSpotDiagnosticMXBeanHeapDumper()
+    +dumpHeap(file: File, live: boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointSecureOptionsTests["HeapdumpMvcEndpointSecureOptionsTests"] {
+    -context : WebApplicationContext
+    -endpoint : TestHeapdumpMvcEndpoint
+    -mvc : MockMvc
+    +invokeOptionsShouldReturnSize()
+    +reset()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointSecureOptionsTests_TestConfiguration["HeapdumpMvcEndpointSecureOptionsTests.TestConfiguration"] {
+    +endpoint() HeapdumpMvcEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointSecureOptionsTests_TestHeapdumpMvcEndpoint["HeapdumpMvcEndpointSecureOptionsTests.TestHeapdumpMvcEndpoint"] {
+    -available : boolean
+    -heapDump : String
+    -locked : boolean
+    ~TestHeapdumpMvcEndpoint()
+    #createHeapDumper() HeapDumper
+    +reset()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointTests["HeapdumpMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -endpoint : TestHeapdumpMvcEndpoint
+    -mvc : MockMvc
+    +invokeOptionsShouldReturnSize()
+    +invokeShouldReturnGzipContent()
+    +invokeWhenDisabledShouldReturnNotFoundStatus()
+    +invokeWhenLockedShouldReturnTooManyRequestsStatus()
+    +invokeWhenNotAvailableShouldReturnServiceUnavailableStatus()
+    +reset()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointTests_TestConfiguration["HeapdumpMvcEndpointTests.TestConfiguration"] {
+    +endpoint() HeapdumpMvcEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointTests_TestHeapdumpMvcEndpoint["HeapdumpMvcEndpointTests.TestHeapdumpMvcEndpoint"] {
+    -available : boolean
+    -heapDump : String
+    -locked : boolean
+    ~TestHeapdumpMvcEndpoint()
+    #createHeapDumper() HeapDumper
+    +reset()
+    +setAvailable(available: boolean)
+    +setLocked(locked: boolean)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_InfoMvcEndpointTests["InfoMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +contentTypeCanBeApplicationJson()
+    +contentTypeDefaultsToActuatorV1Json()
+    +home()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_InfoMvcEndpointTests_TestConfiguration["InfoMvcEndpointTests.TestConfiguration"] {
+    +beanName1() InfoContributor
+    +beanName2() InfoContributor
+    +endpoint() InfoEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_InfoMvcEndpointWithNoInfoContributorsTests["InfoMvcEndpointWithNoInfoContributorsTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +home()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_InfoMvcEndpointWithNoInfoContributorsTests_TestConfiguration["InfoMvcEndpointWithNoInfoContributorsTests.TestConfiguration"] {
+    +endpoint() InfoEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpoint["JolokiaMvcEndpoint"] {
+    -controller : ServletWrappingController
+    +JolokiaMvcEndpoint()
+    +afterPropertiesSet()
+    +destroy()
+    +handle(request: HttpServletRequest, response: HttpServletResponse) ModelAndView
+    +setApplicationContext(context: ApplicationContext)
+    +setInitParameters(initParameters: Properties)
+    +setServletContext(servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpoint_PathStripper["JolokiaMvcEndpoint.PathStripper"] {
+    -path : String
+    -urlPathHelper : UrlPathHelper
+    ~PathStripper(request: HttpServletRequest, path: String)
+    +getPathInfo() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointContextPathTests["JolokiaMvcEndpointContextPathTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +read()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointContextPathTests_Config["JolokiaMvcEndpointContextPathTests.Config"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointContextPathTests_ContextPathListener["JolokiaMvcEndpointContextPathTests.ContextPathListener"] {
+    +initialize(context: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointIntegrationTests["JolokiaMvcEndpointIntegrationTests"] {
+    -context : WebApplicationContext
+    -endpoints : MvcEndpoints
+    -mvc : MockMvc
+    +endpointRegistered()
+    +list()
+    +read()
+    +search()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointIntegrationTests_Config["JolokiaMvcEndpointIntegrationTests.Config"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointTests["JolokiaMvcEndpointTests"] {
+    -controller : ServletWrappingController
+    -endpoint : JolokiaMvcEndpoint
+    +before()
+    +controllerIsDestroyed()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpoint["LogFileMvcEndpoint"] {
+    -externalFile : File
+    -logger : Log
+    +LogFileMvcEndpoint()
+    +getExternalFile() File
+    -getLogFileResource() Resource
+    +invoke(request: HttpServletRequest, response: HttpServletResponse)
+    +setExternalFile(externalFile: File)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpoint_Handler["LogFileMvcEndpoint.Handler"] {
+    -resource : Resource
+    ~Handler(resource: Resource, servletContext: ServletContext)
+    #getMediaType(resource: Resource) MediaType
+    #getResource(request: HttpServletRequest) Resource
+    #initAllowedLocations()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpointTests["LogFileMvcEndpointTests"] {
+    -environment : MockEnvironment
+    -logFile : File
+    -mvc : LogFileMvcEndpoint
+    +temp : TemporaryFolder
+    +availableWithLogFile()
+    +before()
+    +invokeGetsContent()
+    +invokeGetsContentExternalFile()
+    +notAvailableIfDisabled()
+    +notAvailableWithMissingLogFile()
+    +notAvailableWithoutLogFile()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LoggersMvcEndpoint["LoggersMvcEndpoint"] {
+    -delegate : LoggersEndpoint
+    +LoggersMvcEndpoint(delegate: LoggersEndpoint)
+    +get(name: String) Object
+    -getLogLevel(configuration: Map<String, String>) LogLevel
+    +set(name: String, configuration: Map<String, String>) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LoggersMvcEndpoint_InvalidLogLevelException["LoggersMvcEndpoint.InvalidLogLevelException"] {
+    +InvalidLogLevelException(level: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LoggersMvcEndpointTests["LoggersMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -loggingSystem : LoggingSystem
+    -mvc : MockMvc
+    +contentTypeForGetCanBeApplicationJson()
+    +contentTypeForGetDefaultsToActuatorV1Json()
+    +getLoggerShouldReturnAllLoggerConfigurations()
+    +getLoggerShouldReturnLogLevels()
+    +getLoggersRootWhenDisabledShouldReturnNotFound()
+    +getLoggersWhenDisabledShouldReturnNotFound()
+    +getLoggersWhenLoggerNotFoundShouldReturnNotFound()
+    +logLevelForLoggerWithNameThatCouldBeMistakenForAPathExtension()
+    +resetMocks()
+    +setLoggerUsingActuatorV1JsonShouldSetLogLevel()
+    +setLoggerUsingApplicationJsonShouldSetLogLevel()
+    +setLoggerWhenDisabledShouldReturnNotFound()
+    +setLoggerWithWrongLogLevel()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_LoggersMvcEndpointTests_TestConfiguration["LoggersMvcEndpointTests.TestConfiguration"] {
+    +endpoint(loggingSystem: LoggingSystem) LoggersEndpoint
+    +loggingSystem() LoggingSystem
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ManagementErrorEndpoint["ManagementErrorEndpoint"] {
+    -errorAttributes : ErrorAttributes
+    +ManagementErrorEndpoint(errorAttributes: ErrorAttributes)
+    +invoke() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ManagementServletContext["ManagementServletContext"] {
+    <<interface>>
+    ~getContextPath() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpoint["MetricsMvcEndpoint"] {
+    -delegate : MetricsEndpoint
+    +MetricsMvcEndpoint(delegate: MetricsEndpoint)
+    +value(name: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpoint_NamePatternMapFilter["MetricsMvcEndpoint.NamePatternMapFilter"] {
+    ~NamePatternMapFilter(source: Map<String, ?>)
+    #getNames(source: Map<String, ?>, callback: NameCallback)
+    #getOptionalValue(source: Map<String, ?>, name: String) Object
+    #getValue(source: Map<String, ?>, name: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpoint_NoSuchMetricException["MetricsMvcEndpoint.NoSuchMetricException"] {
+    +NoSuchMetricException(string: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpointTests["MetricsMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +home()
+    +homeContentTypeCanBeApplicationJson()
+    +homeContentTypeDefaultsToActuatorV1Json()
+    +homeWhenDisabled()
+    +regexAll()
+    +regexGroup1()
+    +regexGroupDot()
+    +setUp()
+    +specificMetric()
+    +specificMetricContentTypeCanBeApplicationJson()
+    +specificMetricContentTypeDefaultsToActuatorV1Json()
+    +specificMetricThatDoesNotExist()
+    +specificMetricWhenDisabled()
+    +specificMetricWithDot()
+    +specificMetricWithNameThatCouldBeMistakenForAPathExtension()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpointTests_TestConfiguration["MetricsMvcEndpointTests.TestConfiguration"] {
+    +endpoint() MetricsEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoint["MvcEndpoint"] {
+    <<interface>>
+    ~DISABLED_RESPONSE : ResponseEntity<Map<String, String>>
+    ~getEndpointType() Class<? extends Endpoint>
+    ~getPath() String
+    ~isSensitive() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointCorsIntegrationTests["MvcEndpointCorsIntegrationTests"] {
+    -context : AnnotationConfigWebApplicationContext
+    +allowedHeadersCanBeConfigured()
+    +allowedMethodsCanBeConfigured()
+    +corsIsDisabledByDefault()
+    +createContext()
+    -createMockMvc() MockMvc
+    +credentialsCanBeAllowed()
+    +credentialsCanBeDisabled()
+    +jolokiaEndpointUsesGlobalCorsConfiguration()
+    +maxAgeCanBeConfigured()
+    +maxAgeDefaultsTo30Minutes()
+    -performAcceptedCorsRequest() ResultActions
+    -performAcceptedCorsRequest(url: String) ResultActions
+    +requestsWithDisallowedHeadersAreRejected()
+    +requestsWithDisallowedMethodsAreRejected()
+    +settingAllowedOriginsEnablesCors()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointIntegrationTests["MvcEndpointIntegrationTests"] {
+    -LINE_SEPARATOR : String
+    -context : AnnotationConfigWebApplicationContext
+    -assertIndentedJsonResponse(configuration: Class<?>)
+    +close()
+    -createMockMvc() MockMvc
+    -createSecureMockMvc() MockMvc
+    +defaultJsonResponseIsNotIndented()
+    -doCreateMockMvc() MockMvc
+    +endpointSecurityCanBeDisabled()
+    +endpointSecurityCanBeDisabledWithCustomContextPath()
+    +fileExtensionNotFound()
+    +jsonExtensionProvided()
+    +jsonResponsesCanBeIndented()
+    +jsonResponsesCanBeIndentedWhenSpringDataRestIsAutoConfigured()
+    +jsonResponsesCanBeIndentedWhenSpringHateoasIsAutoConfigured()
+    +nonSensitiveEndpointsAreNotSecureByDefault()
+    +nonSensitiveEndpointsAreNotSecureByDefaultWithCustomContextPath()
+    +sensitiveEndpointsAreSecureByDefault()
+    +sensitiveEndpointsAreSecureByDefaultWithCustomContextPath()
+    +sensitiveEndpointsAreSecureWithActuatorRoleWithCustomContextPath()
+    +sensitiveEndpointsAreSecureWithNonActuatorRoleWithCustomContextPath()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointIntegrationTests_DefaultConfiguration["MvcEndpointIntegrationTests.DefaultConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointIntegrationTests_SecureConfiguration["MvcEndpointIntegrationTests.SecureConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointIntegrationTests_SpringDataRestConfiguration["MvcEndpointIntegrationTests.SpringDataRestConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointIntegrationTests_SpringHateoasConfiguration["MvcEndpointIntegrationTests.SpringHateoasConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptor["MvcEndpointSecurityInterceptor"] {
+    -loggedUnauthorizedAttempt : AtomicBoolean
+    -logger : Log
+    -roles : List<String>
+    -secure : boolean
+    +MvcEndpointSecurityInterceptor(secure: boolean, roles: List<String>)
+    -isSpringSecurityAvailable() boolean
+    -isUserAllowedAccess(request: HttpServletRequest) boolean
+    -logUnauthorizedAttempt()
+    +preHandle(request: HttpServletRequest, response: HttpServletResponse, handler: Object) boolean
+    -sendFailureResponse(request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptor_AuthoritiesValidator["MvcEndpointSecurityInterceptor.AuthoritiesValidator"] {
+    -hasAuthority(role: String) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptorTests["MvcEndpointSecurityInterceptorTests"] {
+    -endpoint : TestEndpoint
+    -handlerMethod : HandlerMethod
+    -mvcEndpoint : TestMvcEndpoint
+    +output : OutputCapture
+    -request : MockHttpServletRequest
+    -response : HttpServletResponse
+    -roles : List<String>
+    -securityInterceptor : MvcEndpointSecurityInterceptor
+    -servletContext : MockServletContext
+    +endpointNotSensitiveShouldAllowAccess()
+    +securityDisabledShouldAllowAccess()
+    +sensitiveEndpointIfNotAuthenticatedShouldNotAllowAccess()
+    +sensitiveEndpointIfRoleAndAuthoritiesNotCorrectShouldNotAllowAccess()
+    +sensitiveEndpointIfRoleIsNotCorrectShouldNotAllowAccess()
+    +sensitiveEndpointIfRoleIsPresentShouldAllowAccess()
+    +sensitiveEndpointIfRoleNotCorrectShouldCheckAuthorities()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptorTests_TestEndpoint["MvcEndpointSecurityInterceptorTests.TestEndpoint"] {
+    ~TestEndpoint(id: String)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptorTests_TestMvcEndpoint["MvcEndpointSecurityInterceptorTests.TestMvcEndpoint"] {
+    ~TestMvcEndpoint(delegate: TestEndpoint)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints["MvcEndpoints"] {
+    -applicationContext : ApplicationContext
+    -customTypes : Set<Class<?>>
+    -endpoints : Set<MvcEndpoint>
+    +afterPropertiesSet()
+    -determinePath(endpoint: Endpoint<?>, environment: Environment) String
+    -findEndpointClasses(existing: Collection<MvcEndpoint>) Set<Class<?>>
+    +getEndpoints() Set<MvcEndpoint>
+    +getEndpoints(type: Class<E>) Set<E>
+    -isGenericEndpoint(type: Class<?>) boolean
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests["MvcEndpointsTests"] {
+    -context : StaticApplicationContext
+    -endpoints : MvcEndpoints
+    +changesPath()
+    +getEndpointsForSpecifiedType()
+    +picksUpEndpointDelegates()
+    +picksUpEndpointDelegatesFromParent()
+    +picksUpMvcEndpoints()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests_OtherTestMvcEndpoint["MvcEndpointsTests.OtherTestMvcEndpoint"] {
+    ~OtherTestMvcEndpoint(delegate: Endpoint<?>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests_TestEndpoint["MvcEndpointsTests.TestEndpoint"] {
+    ~TestEndpoint()
+    +invoke() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests_TestMvcEndpoint["MvcEndpointsTests.TestMvcEndpoint"] {
+    ~TestMvcEndpoint(delegate: Endpoint<?>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter["NamePatternFilter"] {
+    <<abstract>>
+    -REGEX_PARTS : String[]
+    -source : T
+    ~NamePatternFilter(source: T)
+    -compilePatternIfNecessary(name: String) Pattern
+    #getNames(source: T, callback: NameCallback)
+    #getOptionalValue(source: T, name: String) Object
+    +getResults(name: String) Map<String, Object>
+    #getValue(source: T, name: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter_NameCallback["NamePatternFilter.NameCallback"] {
+    <<interface>>
+    ~addName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter_ResultCollectingNameCallback["NamePatternFilter.ResultCollectingNameCallback"] {
+    -pattern : Pattern
+    -results : Map<String, Object>
+    ~ResultCollectingNameCallback(pattern: Pattern)
+    +addName(name: String)
+    +getResults() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilterTests["NamePatternFilterTests"] {
+    +nonRegex()
+    +nonRegexThatContainsRegexPart()
+    +regexCharacterClass()
+    +regexEndAnchor()
+    +regexRepetitionOneOrMore()
+    +regexRepetitionZeroOrMore()
+    +regexStartAnchor()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilterTests_MockNamePatternFilter["NamePatternFilterTests.MockNamePatternFilter"] {
+    -getNamesCalled : boolean
+    ~MockNamePatternFilter()
+    #getNames(source: Object, callback: NameCallback)
+    #getOptionalValue(source: Object, name: String) Object
+    #getValue(source: Object, name: String) Object
+    +isGetNamesCalled() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NamedMvcEndpoint["NamedMvcEndpoint"] {
+    <<interface>>
+    ~getName() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityHealthMvcEndpointIntegrationTests["NoSpringSecurityHealthMvcEndpointIntegrationTests"] {
+    -context : AnnotationConfigWebApplicationContext
+    +closeContext()
+    -getRequestPostProcessor() RequestPostProcessor
+    +healthDetailPresent()
+    +healthWhenRightRoleNotPresentShouldNotExposeHealthDetails()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityHealthMvcEndpointIntegrationTests_TestConfiguration["NoSpringSecurityHealthMvcEndpointIntegrationTests.TestConfiguration"] {
+    +testHealthIndicator() HealthIndicator
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityMvcEndpointSecurityInterceptorTests["NoSpringSecurityMvcEndpointSecurityInterceptorTests"] {
+    -endpoint : TestEndpoint
+    -handlerMethod : HandlerMethod
+    -mvcEndpoint : TestMvcEndpoint
+    -request : MockHttpServletRequest
+    -response : HttpServletResponse
+    -roles : List<String>
+    -securityInterceptor : MvcEndpointSecurityInterceptor
+    -servletContext : MockServletContext
+    +sensitiveEndpointIfRoleNotPresentShouldNotValidateAuthorities()
+    +setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityMvcEndpointSecurityInterceptorTests_TestEndpoint["NoSpringSecurityMvcEndpointSecurityInterceptorTests.TestEndpoint"] {
+    ~TestEndpoint(id: String)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityMvcEndpointSecurityInterceptorTests_TestMvcEndpoint["NoSpringSecurityMvcEndpointSecurityInterceptorTests.TestMvcEndpoint"] {
+    ~TestMvcEndpoint(delegate: TestEndpoint)
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ShutdownMvcEndpoint["ShutdownMvcEndpoint"] {
+    +ShutdownMvcEndpoint(delegate: ShutdownEndpoint)
+    +invoke() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ShutdownMvcEndpointTests["ShutdownMvcEndpointTests"] {
+    -context : WebApplicationContext
+    -mvc : MockMvc
+    +contentTypeCanBeApplicationJson()
+    +contentTypeDefaultsToActuatorV1Json()
+    +setUp()
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ShutdownMvcEndpointTests_TestConfiguration["ShutdownMvcEndpointTests.TestConfiguration"] {
+    +contextCloseLatch() CountDownLatch
+    +endpoint() TestShutdownEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_mvc_ShutdownMvcEndpointTests_TestShutdownEndpoint["ShutdownMvcEndpointTests.TestShutdownEndpoint"] {
+    -contextCloseLatch : CountDownLatch
+    ~TestShutdownEndpoint(contextCloseLatch: CountDownLatch)
+    +setApplicationContext(context: ApplicationContext)
+  }
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestActionEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestEndpointHandlerMapping --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMapping
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests_TestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointMvcAdapter ..|> java_org_springframework_boot_actuate_endpoint_mvc_NamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractMvcEndpoint ..|> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint ..|> java_org_springframework_boot_actuate_endpoint_mvc_NamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_AuditEventsMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint --> java_org_springframework_boot_actuate_endpoint_mvc_ManagementServletContext : managementServletContext
+  java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint --* java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint_Curies : curies
+  java_org_springframework_boot_actuate_endpoint_mvc_DocsMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMapping --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMapping
+  java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointHandlerMappingTests
+  java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests_TestActionEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_EndpointHandlerMappingTests_TestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_EnvironmentMvcEndpoint_NamePatternEnvironmentFilter --|> java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint --> java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint_HalBrowserLocation : location
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint --* java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint_HalBrowserLocation : HAL_BROWSER_RESOURCE_LOCATIONS
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_HalJsonMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointDisabledIntegrationTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : mvcEndpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointEndpointsDisabledIntegrationTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : mvcEndpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointManagementContextPathIntegrationTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : mvcEndpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_HalBrowserMvcEndpointVanillaIntegrationTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : mvcEndpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_HalJsonMvcEndpoint --> java_org_springframework_boot_actuate_endpoint_mvc_ManagementServletContext : managementServletContext
+  java_org_springframework_boot_actuate_endpoint_mvc_HalJsonMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint --> java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint_CachedHealth : cachedHealth
+  java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractEndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpointTests --> java_org_springframework_boot_actuate_endpoint_mvc_HealthMvcEndpoint : mvc
+  java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint --> java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HeapDumper : heapDumper
+  java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HotSpotDiagnosticMXBeanHeapDumper ..|> java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint_HeapDumper
+  java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointSecureOptionsTests_TestHeapdumpMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpointTests_TestHeapdumpMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_HeapdumpMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointIntegrationTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : endpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpointTests --* java_org_springframework_boot_actuate_endpoint_mvc_JolokiaMvcEndpoint : endpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_AbstractNamedMvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpointTests --> java_org_springframework_boot_actuate_endpoint_mvc_LogFileMvcEndpoint : mvc
+  java_org_springframework_boot_actuate_endpoint_mvc_LoggersMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_MetricsMvcEndpoint_NamePatternMapFilter --|> java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptorTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptorTests_TestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints --* java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoint : endpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests --* java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoints : endpoints
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests_OtherTestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointsTests_TestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter_ResultCollectingNameCallback ..|> java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter_NameCallback
+  java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilterTests_MockNamePatternFilter --|> java_org_springframework_boot_actuate_endpoint_mvc_NamePatternFilter
+  java_org_springframework_boot_actuate_endpoint_mvc_NamedMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpoint
+  java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityMvcEndpointSecurityInterceptorTests --> java_org_springframework_boot_actuate_endpoint_mvc_MvcEndpointSecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_endpoint_mvc_NoSpringSecurityMvcEndpointSecurityInterceptorTests_TestMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter
+  java_org_springframework_boot_actuate_endpoint_mvc_ShutdownMvcEndpoint --|> java_org_springframework_boot_actuate_endpoint_mvc_EndpointMvcAdapter

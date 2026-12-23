@@ -1,0 +1,144 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata["AbstractDataSourcePoolMetadata"] {
+    <<abstract>>
+    -dataSource : T
+    #AbstractDataSourcePoolMetadata(dataSource: T)
+    #getDataSource() T
+    +getUsage() Float
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadataTests["AbstractDataSourcePoolMetadataTests"] {
+    <<abstract>>
+    #getDataSourceMetadata() D
+    +getMaxPoolSize()
+    +getMinPoolSize()
+    +getPoolSizeNoConnection()
+    +getPoolSizeOneConnection()
+    +getPoolSizeTwoConnections()
+    +getValidationQuery()
+    #initializeBuilder() DataSourceBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadata["CommonsDbcp2DataSourcePoolMetadata"] {
+    +CommonsDbcp2DataSourcePoolMetadata(dataSource: BasicDataSource)
+    +getActive() Integer
+    +getMax() Integer
+    +getMin() Integer
+    +getValidationQuery() String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadataTests["CommonsDbcp2DataSourcePoolMetadataTests"] {
+    -dataSourceMetadata : CommonsDbcp2DataSourcePoolMetadata
+    -createDataSource() BasicDataSource
+    -createDataSourceMetadata(minSize: int, maxSize: int) CommonsDbcp2DataSourcePoolMetadata
+    #getDataSourceMetadata() CommonsDbcp2DataSourcePoolMetadata
+    +getPoolUsageWithNoCurrent()
+    +getPoolUsageWithNoMax()
+    +getPoolUsageWithUnlimitedPool()
+    +getValidationQuery()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadata["CommonsDbcpDataSourcePoolMetadata"] {
+    +CommonsDbcpDataSourcePoolMetadata(dataSource: BasicDataSource)
+    +getActive() Integer
+    +getMax() Integer
+    +getMin() Integer
+    +getValidationQuery() String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadataTests["CommonsDbcpDataSourcePoolMetadataTests"] {
+    -dataSourceMetadata : CommonsDbcpDataSourcePoolMetadata
+    -createDataSource() BasicDataSource
+    -createDataSourceMetadata(minSize: int, maxSize: int) CommonsDbcpDataSourcePoolMetadata
+    #getDataSourceMetadata() CommonsDbcpDataSourcePoolMetadata
+    +getPoolUsageWithNoCurrent()
+    +getPoolUsageWithNoMax()
+    +getPoolUsageWithUnlimitedPool()
+    +getValidationQuery()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadata["DataSourcePoolMetadata"] {
+    <<interface>>
+    ~getActive() Integer
+    ~getMax() Integer
+    ~getMin() Integer
+    ~getUsage() Float
+    ~getValidationQuery() String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvider["DataSourcePoolMetadataProvider"] {
+    <<interface>>
+    ~getDataSourcePoolMetadata(dataSource: DataSource) DataSourcePoolMetadata
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProviders["DataSourcePoolMetadataProviders"] {
+    -providers : List<DataSourcePoolMetadataProvider>
+    +DataSourcePoolMetadataProviders(providers: Collection<? extends DataSourcePoolMetadataProvider>)
+    +getDataSourcePoolMetadata(dataSource: DataSource) DataSourcePoolMetadata
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersConfiguration["DataSourcePoolMetadataProvidersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersConfiguration_CommonsDbcp2PoolDataSourceMetadataProviderConfiguration["DataSourcePoolMetadataProvidersConfiguration.CommonsDbcp2PoolDataSourceMetadataProviderConfiguration"] {
+    +commonsDbcp2PoolDataSourceMetadataProvider() DataSourcePoolMetadataProvider
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersConfiguration_CommonsDbcpPoolDataSourceMetadataProviderConfiguration["DataSourcePoolMetadataProvidersConfiguration.CommonsDbcpPoolDataSourceMetadataProviderConfiguration"] {
+    +commonsDbcpPoolDataSourceMetadataProvider() DataSourcePoolMetadataProvider
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersConfiguration_HikariPoolDataSourceMetadataProviderConfiguration["DataSourcePoolMetadataProvidersConfiguration.HikariPoolDataSourceMetadataProviderConfiguration"] {
+    +hikariPoolDataSourceMetadataProvider() DataSourcePoolMetadataProvider
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersConfiguration_TomcatDataSourcePoolMetadataProviderConfiguration["DataSourcePoolMetadataProvidersConfiguration.TomcatDataSourcePoolMetadataProviderConfiguration"] {
+    +tomcatPoolDataSourceMetadataProvider() DataSourcePoolMetadataProvider
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersTests["DataSourcePoolMetadataProvidersTests"] {
+    -first : DataSourcePoolMetadata
+    -firstDataSource : DataSource
+    -firstProvider : DataSourcePoolMetadataProvider
+    -second : DataSourcePoolMetadata
+    -secondDataSource : DataSource
+    -secondProvider : DataSourcePoolMetadataProvider
+    -unknownDataSource : DataSource
+    +createWithProviders()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadata["HikariDataSourcePoolMetadata"] {
+    +HikariDataSourcePoolMetadata(dataSource: HikariDataSource)
+    +getActive() Integer
+    -getHikariPool() HikariPool
+    +getMax() Integer
+    +getMin() Integer
+    +getValidationQuery() String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadataTests["HikariDataSourcePoolMetadataTests"] {
+    -dataSourceMetadata : HikariDataSourcePoolMetadata
+    -createDataSource(minSize: int, maxSize: int) HikariDataSource
+    #getDataSourceMetadata() HikariDataSourcePoolMetadata
+    +getValidationQuery()
+    +setup()
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadata["TomcatDataSourcePoolMetadata"] {
+    +TomcatDataSourcePoolMetadata(dataSource: DataSource)
+    +getActive() Integer
+    +getMax() Integer
+    +getMin() Integer
+    +getValidationQuery() String
+  }
+  class java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadataTests["TomcatDataSourcePoolMetadataTests"] {
+    -dataSourceMetadata : TomcatDataSourcePoolMetadata
+    -createDataSource(minSize: int, maxSize: int) DataSource
+    #getDataSourceMetadata() TomcatDataSourcePoolMetadata
+    +getValidationQuery()
+    +setup()
+  }
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata ..|> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadata --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadataTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadata : dataSourceMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcp2DataSourcePoolMetadataTests --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadataTests
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadata --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadataTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadata : dataSourceMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_CommonsDbcpDataSourcePoolMetadataTests --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadataTests
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProviders --> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvider : providers
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProviders ..|> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvider
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadata : first
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadata : second
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvider : firstProvider
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvidersTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_DataSourcePoolMetadataProvider : secondProvider
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadata --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadataTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadata : dataSourceMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_HikariDataSourcePoolMetadataTests --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadataTests
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadata --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadataTests --> java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadata : dataSourceMetadata
+  java_org_springframework_boot_autoconfigure_jdbc_metadata_TomcatDataSourcePoolMetadataTests --|> java_org_springframework_boot_autoconfigure_jdbc_metadata_AbstractDataSourcePoolMetadataTests
