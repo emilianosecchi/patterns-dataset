@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_logging_java_JavaLoggingSystem["JavaLoggingSystem"] {
+    -LEVELS : LogLevels<Level>
+    -configuredLoggers : Set<Logger>
+    +JavaLoggingSystem(classLoader: ClassLoader)
+    +beforeInitialize()
+    +cleanUp()
+    -getEffectiveLevel(root: Logger) Level
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    +getSupportedLogLevels() Set<LogLevel>
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadConfiguration(location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_logging_java_JavaLoggingSystem_Factory["JavaLoggingSystem.Factory"] {
+    -PRESENT : boolean
+    +getLoggingSystem(classLoader: ClassLoader) LoggingSystem
+  }
+  class java_org_springframework_boot_logging_java_JavaLoggingSystemRuntimeHints["JavaLoggingSystemRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_logging_java_JavaLoggingSystemTests["JavaLoggingSystemTests"] {
+    -SPRING_LOG_FILTER : FileFilter
+    -defaultLocale : Locale
+    -logger : Logger
+    -loggingSystem : JavaLoggingSystem
+    ~getLoggingConfiguration()
+    ~getLoggingConfigurations()
+    ~getSupportedLevels()
+    ~init()
+    ~noFile(output: CapturedOutput)
+    ~resetLogger()
+    ~restoreLocale()
+    ~setLevel(output: CapturedOutput)
+    ~setLevelToNull(output: CapturedOutput)
+    ~testCustomFormatter(output: CapturedOutput)
+    ~testNonDefaultConfigLocation(output: CapturedOutput)
+    ~testNonexistentConfigLocation()
+    ~testSystemPropertyInitializesFormat(output: CapturedOutput)
+    ~withFile(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_logging_java_SimpleFormatter["SimpleFormatter"] {
+    -DEFAULT_FORMAT : String
+    -date : Date
+    -format : String
+    -pid : String
+    +format(record: LogRecord) String
+    -getOrUseDefault(key: String, defaultValue: String) String
+    -getThreadName() String
+    -getThrowable(record: LogRecord) String
+  }
+  class java_org_springframework_boot_logging_java_TestFormatter["TestFormatter"] {
+    +format(record: LogRecord) String
+  }
+  java_org_springframework_boot_logging_java_JavaLoggingSystemTests --* java_org_springframework_boot_logging_java_JavaLoggingSystem : loggingSystem

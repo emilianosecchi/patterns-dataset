@@ -1,0 +1,402 @@
+classDiagram
+  class java_org_springframework_boot_logging_logback_ColorConverter["ColorConverter"] {
+    -ELEMENTS : Map<String, AnsiElement>
+    -LEVELS : Map<Integer, AnsiElement>
+    #toAnsiString(in: String, element: AnsiElement) String
+    #transform(event: ILoggingEvent, in: String) String
+  }
+  class java_org_springframework_boot_logging_logback_ColorConverterTests["ColorConverterTests"] {
+    -converter : ColorConverter
+    -event : LoggingEvent
+    -in : String
+    ~blue()
+    ~cyan()
+    ~faint()
+    ~green()
+    ~highlightDebug()
+    ~highlightError()
+    ~highlightTrace()
+    ~highlightWarn()
+    ~magenta()
+    ~red()
+    ~resetAnsi()
+    ~setupAnsi()
+    ~yellow()
+  }
+  class java_org_springframework_boot_logging_logback_DebugLogbackConfigurator["DebugLogbackConfigurator"] {
+    ~DebugLogbackConfigurator(context: LoggerContext)
+    +appender(name: String, appender: Appender<?>)
+    +conversionRule(conversionWord: String, converterClass: Class<? extends Converter>)
+    -info(message: String)
+    +logger(name: String, level: Level, additive: boolean, appender: Appender<ILoggingEvent>)
+    +start(lifeCycle: LifeCycle)
+  }
+  class java_org_springframework_boot_logging_logback_DefaultLogbackConfiguration["DefaultLogbackConfiguration"] {
+    -logFile : LogFile
+    ~DefaultLogbackConfiguration(logFile: LogFile)
+    ~apply(config: LogbackConfigurator)
+    -consoleAppender(config: LogbackConfigurator) Appender<ILoggingEvent>
+    -defaults(config: LogbackConfigurator)
+    -fileAppender(config: LogbackConfigurator, logFile: String) Appender<ILoggingEvent>
+    -resolve(config: LogbackConfigurator, val: String) String
+    -resolveBoolean(config: LogbackConfigurator, val: String) boolean
+    -resolveCharset(config: LogbackConfigurator, val: String) Charset
+    -resolveFileSize(config: LogbackConfigurator, val: String) FileSize
+    -resolveInt(config: LogbackConfigurator, val: String) int
+    -setRollingPolicy(appender: RollingFileAppender<ILoggingEvent>, config: LogbackConfigurator)
+  }
+  class java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverter["ExtendedWhitespaceThrowableProxyConverter"] {
+    #throwableProxyToString(tp: IThrowableProxy) String
+  }
+  class java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverterTests["ExtendedWhitespaceThrowableProxyConverterTests"] {
+    -converter : ExtendedWhitespaceThrowableProxyConverter
+    -event : LoggingEvent
+    ~noStackTrace()
+    ~withStackTrace()
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests["LogbackConfigurationAotContributionTests"] {
+    -applyContribution(model: Model) TestGenerationContext
+    ~componentModelClassAndSetterParametersAreRegisteredForReflection()
+    ~componentModelReferencingImportedClassNameIsRegisteredForReflection()
+    ~contributionOfBasicModel()
+    ~implicitModelClassAndSetterParametersAreRegisteredForReflection()
+    -invokePublicConstructorsAndInspectAndInvokePublicMethodsOf(type: Class<?>) Predicate<RuntimeHints>
+    -invokePublicConstructorsOf(name: String) Predicate<RuntimeHints>
+    -load(source: InputStreamSource) Properties
+    -namesOf() String[]
+    ~patternRulesAreStoredAndRegisteredForReflection()
+    ~prepare()
+    -resource(name: String) Condition<InMemoryGeneratedFiles>
+    ~typeFromParentsDefaultClassAnnotatedSetterIsRegisteredForReflection()
+    ~typeFromParentsSetterIsRegisteredForReflection()
+    -withSystemProperty(name: String, value: String, action: Runnable)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_Contract["LogbackConfigurationAotContributionTests.Contract"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_Implementation["LogbackConfigurationAotContributionTests.Implementation"]
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_Outer["LogbackConfigurationAotContributionTests.Outer"] {
+    +setImplementation(implementation: Implementation)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_OuterWithDefaultClass["LogbackConfigurationAotContributionTests.OuterWithDefaultClass"] {
+    +setContract(contract: Contract)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurationTests["LogbackConfigurationTests"] {
+    ~consolePatternCanBeOverridden()
+    ~customRollingFileNamePattern()
+    ~defaultRollingFileNamePattern()
+    ~filePatternCanBeOverridden()
+  }
+  class java_org_springframework_boot_logging_logback_LogbackConfigurator["LogbackConfigurator"] {
+    -context : LoggerContext
+    ~LogbackConfigurator(context: LoggerContext)
+    ~appender(name: String, appender: Appender<?>)
+    ~conversionRule(conversionWord: String, converterClass: Class<? extends Converter>)
+    ~getConfigurationLock() Object
+    ~getContext() LoggerContext
+    ~logger(name: String, level: Level)
+    ~logger(name: String, level: Level, additive: boolean)
+    ~logger(name: String, level: Level, additive: boolean, appender: Appender<ILoggingEvent>)
+    ~root(level: Level)
+    ~start(lifeCycle: LifeCycle)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystem["LogbackLoggingSystem"] {
+    -BRIDGE_HANDLER : String
+    -CONFIGURATION_FILE_PROPERTY : String
+    -FILTER : TurboFilter
+    -LEVELS : LogLevels<Level>
+    +LogbackLoggingSystem(classLoader: ClassLoader)
+    -addLevelChangePropagator(loggerContext: LoggerContext)
+    +beforeInitialize()
+    +cleanUp()
+    -configureByResourceUrl(initializationContext: LoggingInitializationContext, loggerContext: LoggerContext, url: URL)
+    -configureJdkLoggingBridgeHandler()
+    -getLocation(factory: ILoggerFactory) Object
+    -getLogger(name: String) ch.qos.logback.classic.Logger
+    -getLoggerConfiguration(logger: ch.qos.logback.classic.Logger) LoggerConfiguration
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    -getLoggerContext() LoggerContext
+    -getLoggerName(name: String) String
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    +getSupportedLogLevels() Set<LogLevel>
+    +getSystemProperties(environment: ConfigurableEnvironment) LoggingSystemProperties
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    -initializeFromAotGeneratedArtifactsIfPossible(initializationContext: LoggingInitializationContext, logFile: LogFile) boolean
+    -isAlreadyInitialized(loggerContext: LoggerContext) boolean
+    -isBridgeHandlerAvailable() boolean
+    -isBridgeHandlerInstalled() boolean
+    -isBridgeJulIntoSlf4j() boolean
+    -isJulUsingASingleConsoleHandlerAtMost() boolean
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    -markAsInitialized(loggerContext: LoggerContext)
+    -markAsUninitialized(loggerContext: LoggerContext)
+    +processAheadOfTime(beanFactory: ConfigurableListableBeanFactory) BeanFactoryInitializationAotContribution
+    #reinitialize(initializationContext: LoggingInitializationContext)
+    -removeDefaultRootHandler()
+    -removeJdkLoggingBridgeHandler()
+    +setLogLevel(loggerName: String, level: LogLevel)
+    -stopAndReset(loggerContext: LoggerContext)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystem_Factory["LogbackLoggingSystem.Factory"] {
+    -PRESENT : boolean
+    +getLoggingSystem(classLoader: ClassLoader) LoggingSystem
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystemProperties["LogbackLoggingSystemProperties"] {
+    -JBOSS_LOGGING_PRESENT : boolean
+    +ROLLINGPOLICY_CLEAN_HISTORY_ON_START : String
+    +ROLLINGPOLICY_FILE_NAME_PATTERN : String
+    +ROLLINGPOLICY_MAX_FILE_SIZE : String
+    +ROLLINGPOLICY_MAX_HISTORY : String
+    +ROLLINGPOLICY_TOTAL_SIZE_CAP : String
+    +LogbackLoggingSystemProperties(environment: Environment)
+    +LogbackLoggingSystemProperties(environment: Environment, setter: BiConsumer<String, String>)
+    #apply(logFile: LogFile, resolver: PropertyResolver)
+    -applyJBossLoggingProperties()
+    -applyRollingPolicy(resolver: PropertyResolver, systemPropertyName: String, propertyName: String, deprecatedPropertyName: String)
+    -applyRollingPolicy(resolver: PropertyResolver, systemPropertyName: String, propertyName: String, deprecatedPropertyName: String, type: Class<T>)
+    -applyRollingPolicyProperties(resolver: PropertyResolver)
+    #getDefaultCharset() Charset
+    -getProperty(resolver: PropertyResolver, key: String, type: Class<T>) T
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystemPropertiesTests["LogbackLoggingSystemPropertiesTests"] {
+    -environment : MockEnvironment
+    -systemPropertyNames : Set<Object>
+    ~applySetsLogbackSystemProperties()
+    ~applySetsLogbackSystemPropertiesFromDeprecated()
+    ~applySetsStandardSystemProperties()
+    ~captureSystemPropertyNames()
+    ~consoleCharsetWhenNoPropertyUsesDefault()
+    ~fileCharsetWhenNoPropertyUsesDefault()
+    ~restoreSystemProperties()
+  }
+  class java_org_springframework_boot_logging_logback_LogbackLoggingSystemTests["LogbackLoggingSystemTests"] {
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Logger
+    -loggingSystem : LogbackLoggingSystem
+    -systemPropertyNames : Set<Object>
+    -bridgeHandlerInstalled() boolean
+    ~bridgeHandlerLifecycle()
+    ~cleanUp()
+    ~customCharset()
+    ~customExceptionConversionWord(output: CapturedOutput)
+    ~defaultConfigConfiguresAConsoleAppender()
+    ~exceptionsIncludeClassPackaging(output: CapturedOutput)
+    -getConsoleAppender() ConsoleAppender<?>
+    -getFileAppender() RollingFileAppender<?>
+    -getLineWithText(file: File, outputSearch: CharSequence) String
+    -getLineWithText(output: CharSequence, outputSearch: CharSequence) String
+    ~getLoggingConfiguration()
+    ~getLoggingConfigurationForALL()
+    ~getLoggingConfigurationForLoggerThatDoesNotExistShouldReturnNull()
+    ~getLoggingConfigurations()
+    -getRollingPolicy() SizeAndTimeBasedRollingPolicy<?>
+    -getRootLogger() Logger
+    ~getSupportedLevels()
+    ~initializationIsOnlyPerformedOnceUntilCleanedUp()
+    -initialize(context: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    ~initializeShouldApplyLogbackSystemPropertiesToTheContext()
+    ~initializeShouldSetSystemProperty()
+    -isPublicStaticFinal(field: Field) boolean
+    ~jbossLoggingRoutesThroughLog4j2ByDefault()
+    ~jbossLoggingRoutesThroughSlf4jWhenLoggingSystemIsInitialized()
+    ~logbackDebugPropertyIsHonored(output: CapturedOutput)
+    ~loggingLevelIsPropagatedToJul(output: CapturedOutput)
+    ~loggingThatUsesJulIsCaptured(output: CapturedOutput)
+    ~noDebugOutputIsProducedByDefault(output: CapturedOutput)
+    ~noFile(output: CapturedOutput)
+    ~setLevel(output: CapturedOutput)
+    ~setLevelToNull(output: CapturedOutput)
+    ~setup()
+    ~springConfigLocations()
+    ~standardConfigLocations()
+    ~systemLevelTraceShouldReturnNativeLevelTraceNotAll()
+    ~testCleanHistoryOnStartProperty()
+    ~testCleanHistoryOnStartPropertyWithXmlConfiguration()
+    ~testConsolePatternProperty(output: CapturedOutput)
+    ~testDateformatPatternDefault(output: CapturedOutput)
+    ~testDateformatPatternProperty(output: CapturedOutput)
+    ~testDateformatPatternPropertyDirect(output: CapturedOutput)
+    ~testFilePatternProperty(output: CapturedOutput)
+    ~testLevelPatternProperty(output: CapturedOutput)
+    ~testLogbackSpecificSystemProperty(output: CapturedOutput)
+    -testMaxFileSizeProperty(sizeValue: String, expectedFileSize: String)
+    ~testMaxFileSizePropertyWithBytesValue()
+    ~testMaxFileSizePropertyWithDataSize()
+    ~testMaxFileSizePropertyWithLogbackFileSize()
+    ~testMaxFileSizePropertyWithXmlConfiguration()
+    ~testMaxHistoryProperty()
+    ~testMaxHistoryPropertyWithXmlConfiguration()
+    ~testNonDefaultConfigLocation(output: CapturedOutput)
+    ~testNonexistentConfigLocation()
+    ~testRollingFileNameProperty()
+    -testTotalSizeCapProperty(sizeValue: String, expectedFileSize: String)
+    ~testTotalSizeCapPropertyWithBytesValue()
+    ~testTotalSizeCapPropertyWithDataSize()
+    ~testTotalSizeCapPropertyWithLogbackFileSize()
+    ~testTotalSizeCapPropertyWithXmlConfiguration()
+    ~whenContextHasAotContributionThenProcessAheadOfTimeClearsAndReturnsIt()
+    ~whenContextHasNoAotContributionThenProcessAheadOfTimeReturnsNull()
+    ~withFile(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackRuntimeHints["LogbackRuntimeHints"] {
+    -registerForPublicConstructorInvocation(reflection: ReflectionHints)
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerHintsForBuiltInLogbackConverters(reflection: ReflectionHints)
+    -registerHintsForLogbackLoggingSystemTypeChecks(reflection: ReflectionHints, classLoader: ClassLoader)
+    -registerHintsForSpringBootConverters(reflection: ReflectionHints)
+  }
+  class java_org_springframework_boot_logging_logback_LogbackRuntimeHintsTests["LogbackRuntimeHintsTests"] {
+    ~doesNotRegisterHintsWhenLoggerContextIsNotAvailable()
+    -logbackConverters() List<Class<?>>
+    -registerHints() ReflectionHints
+    -registeredForPublicConstructorInvocation(reflection: ReflectionHints) Consumer<Class<?>>
+    ~registersHintsForBuiltInLogbackConverters()
+    ~registersHintsForSpringBootConverters()
+    ~registersHintsForTypesCheckedByLogbackLoggingSystem()
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator["SpringBootJoranConfigurator"] {
+    -initializationContext : LoggingInitializationContext
+    ~SpringBootJoranConfigurator(initializationContext: LoggingInitializationContext)
+    +addElementSelectorAndActionAssociations(ruleStore: RuleStore)
+    #addModelHandlerAssociations(defaultProcessor: DefaultProcessor)
+    ~configureUsingAotGeneratedArtifacts() boolean
+    -isAotProcessingInProgress() boolean
+    +processModel(model: Model)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_LogbackConfigurationAotContribution["SpringBootJoranConfigurator.LogbackConfigurationAotContribution"] {
+    -modelWriter : ModelWriter
+    -patternRules : PatternRules
+    -LogbackConfigurationAotContribution(model: Model, interpretationContext: ModelInterpretationContext, context: Context)
+    +applyTo(generationContext: GenerationContext, beanFactoryInitializationCode: BeanFactoryInitializationCode)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_ModelReader["SpringBootJoranConfigurator.ModelReader"] {
+    -read() Model
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_ModelWriter["SpringBootJoranConfigurator.ModelWriter"] {
+    -MODEL_RESOURCE_LOCATION : String
+    -model : Model
+    -modelInterpretationContext : ModelInterpretationContext
+    -ModelWriter(model: Model, modelInterpretationContext: ModelInterpretationContext)
+    -determineType(model: Model, parentSupplier: Supplier<Object>) Class<?>
+    -inferTypeFromParent(parentSupplier: Supplier<Object>, tag: String) Class<?>
+    -instantiate(type: Class<?>) Object
+    -loadComponentType(componentType: String) Class<?>
+    -loadImportType(className: String) Class<?>
+    -parameterTypesNames(methods: Collection<Method>) Collection<String>
+    -processComponent(componentType: Class<?>, reflectionTypes: Set<String>)
+    -reflectionTypes(model: Model) Set<String>
+    -reflectionTypes(model: Model, parent: Supplier<Object>) Set<String>
+    -serializationTypes(model: Model) Set<Class<? extends Serializable>>
+    -writeTo(generationContext: GenerationContext)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_PatternRules["SpringBootJoranConfigurator.PatternRules"] {
+    -RESOURCE_LOCATION : String
+    -context : Context
+    -PatternRules(context: Context)
+    -asInputStream(patternRuleRegistry: Map<String, String>) InputStream
+    -getRegistryMap() Map<String, String>
+    -load() boolean
+    -save(generationContext: GenerationContext)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfiguratorTests["SpringBootJoranConfiguratorTests"] {
+    -configurator : JoranConfigurator
+    -context : LoggerContext
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Logger
+    -output : CapturedOutput
+    ~addsAotContributionToContextDuringAotProcessing()
+    -doTestNestedProfile(expected: boolean)
+    -initialize(config: String)
+    ~multipleNamesFirstProfileActive()
+    ~multipleNamesSecondProfileActive()
+    ~profileActive()
+    ~profileExpressionMatchFirst()
+    ~profileExpressionMatchSecond()
+    ~profileExpressionNoMatch()
+    ~profileNestedActiveActive()
+    ~profileNestedActiveNotActive()
+    ~profileNestedNotActiveActive()
+    ~profileNestedNotActiveNotActive()
+    ~profileNotActive()
+    ~relaxedSpringProperty()
+    ~relaxedSpringPropertyNoValue()
+    ~relaxedSpringPropertyWithDefaultValue()
+    ~reset()
+    ~setup(output: CapturedOutput)
+    ~springProperty()
+    ~springPropertyInIfWhenFalse()
+    ~springPropertyInIfWhenTrue()
+    ~springPropertyNoValue()
+    ~springPropertyWithDefaultValue()
+    -withSystemProperty(name: String, value: String, action: Action)
+  }
+  class java_org_springframework_boot_logging_logback_SpringBootJoranConfiguratorTests_Action["SpringBootJoranConfiguratorTests.Action"] {
+    <<interface>>
+    ~perform()
+  }
+  class java_org_springframework_boot_logging_logback_SpringProfileAction["SpringProfileAction"] {
+    #buildCurrentModel(interpretationContext: SaxEventInterpretationContext, name: String, attributes: Attributes) Model
+  }
+  class java_org_springframework_boot_logging_logback_SpringProfileModel["SpringProfileModel"]
+  class java_org_springframework_boot_logging_logback_SpringProfileModelHandler["SpringProfileModelHandler"] {
+    -environment : Environment
+    ~SpringProfileModelHandler(context: Context, environment: Environment)
+    -acceptsProfiles(ic: ModelInterpretationContext, model: SpringProfileModel) boolean
+    +handle(intercon: ModelInterpretationContext, model: Model)
+  }
+  class java_org_springframework_boot_logging_logback_SpringProfileModelHandlerTests["SpringProfileModelHandlerTests"] {
+    -action : SpringProfileModelHandler
+    -context : Context
+    -environment : Environment
+    -interpretationContext : ModelInterpretationContext
+    ~environmentIsQueriedWithMultipleProfilesFromCommaSeparatedModelName()
+    ~environmentIsQueriedWithProfileFromModelName()
+    ~environmentIsQueriedWithResolvedValueWhenModelNameUsesAPlaceholder()
+    ~environmentIsQueriedWithResolvedValuesFromCommaSeparatedNameNameAttributeWithPlaceholders()
+    ~setUp()
+  }
+  class java_org_springframework_boot_logging_logback_SpringPropertyAction["SpringPropertyAction"] {
+    -DEFAULT_VALUE_ATTRIBUTE : String
+    -SOURCE_ATTRIBUTE : String
+    #buildCurrentModel(interpretationContext: SaxEventInterpretationContext, name: String, attributes: Attributes) Model
+  }
+  class java_org_springframework_boot_logging_logback_SpringPropertyModel["SpringPropertyModel"] {
+    -defaultValue : String
+    -scope : String
+    -source : String
+    ~getDefaultValue() String
+    ~getScope() String
+    ~getSource() String
+    ~setDefaultValue(defaultValue: String)
+    ~setScope(scope: String)
+    ~setSource(source: String)
+  }
+  class java_org_springframework_boot_logging_logback_SpringPropertyModelHandler["SpringPropertyModelHandler"] {
+    -environment : Environment
+    ~SpringPropertyModelHandler(context: Context, environment: Environment)
+    -getValue(source: String, defaultValue: String) String
+    +handle(intercon: ModelInterpretationContext, model: Model)
+  }
+  class java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverter["WhitespaceThrowableProxyConverter"] {
+    #throwableProxyToString(tp: IThrowableProxy) String
+  }
+  class java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverterTests["WhitespaceThrowableProxyConverterTests"] {
+    -converter : WhitespaceThrowableProxyConverter
+    -event : LoggingEvent
+    ~noStackTrace()
+    ~withStackTrace()
+  }
+  java_org_springframework_boot_logging_logback_ColorConverterTests --* java_org_springframework_boot_logging_logback_ColorConverter : converter
+  java_org_springframework_boot_logging_logback_DebugLogbackConfigurator --|> java_org_springframework_boot_logging_logback_LogbackConfigurator
+  java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverterTests --* java_org_springframework_boot_logging_logback_ExtendedWhitespaceThrowableProxyConverter : converter
+  java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_Implementation ..|> java_org_springframework_boot_logging_logback_LogbackConfigurationAotContributionTests_Contract
+  java_org_springframework_boot_logging_logback_LogbackLoggingSystemTests --* java_org_springframework_boot_logging_logback_LogbackLoggingSystem : loggingSystem
+  java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_LogbackConfigurationAotContribution --> java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_ModelWriter : modelWriter
+  java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_LogbackConfigurationAotContribution --> java_org_springframework_boot_logging_logback_SpringBootJoranConfigurator_PatternRules : patternRules
+  java_org_springframework_boot_logging_logback_SpringProfileModelHandlerTests --* java_org_springframework_boot_logging_logback_SpringProfileModelHandler : action
+  java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverterTests --* java_org_springframework_boot_logging_logback_WhitespaceThrowableProxyConverter : converter

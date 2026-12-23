@@ -1,0 +1,113 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker["CachingOperationInvoker"] {
+    -CACHE_CLEANUP_THRESHOLD : int
+    -IS_REACTOR_PRESENT : boolean
+    -cachedResponses : Map<CacheKey, CachedResponse>
+    -invoker : OperationInvoker
+    -timeToLive : long
+    ~CachingOperationInvoker(invoker: OperationInvoker, timeToLive: long)
+    -cleanExpiredCachedResponses(accessTime: long)
+    -createCachedResponse(response: Object, accessTime: long) CachedResponse
+    -getCacheKey(context: InvocationContext) CacheKey
+    +getTimeToLive() long
+    -hasInput(context: InvocationContext) boolean
+    +invoke(context: InvocationContext) Object
+    ~isApplicable(parameters: OperationParameters) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_CacheKey["CachingOperationInvoker.CacheKey"] {
+    -CACHEABLE_TYPES : Class<?>[]
+    -apiVersion : ApiVersion
+    -principal : Principal
+    -serverNamespace : WebServerNamespace
+    -CacheKey(apiVersion: ApiVersion, principal: Principal, serverNamespace: WebServerNamespace)
+    ~containsType(type: Class<?>) boolean
+    +equals(obj: Object) boolean
+    +hashCode() int
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_CachedResponse["CachingOperationInvoker.CachedResponse"] {
+    -creationTime : long
+    -response : Object
+    ~CachedResponse(response: Object, creationTime: long)
+    ~getResponse() Object
+    ~isStale(accessTime: long, timeToLive: long) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_ReactiveCachedResponse["CachingOperationInvoker.ReactiveCachedResponse"] {
+    ~ReactiveCachedResponse(response: Object, creationTime: long, timeToLive: long)
+    -applyCaching(response: Object, timeToLive: long) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerAdvisor["CachingOperationInvokerAdvisor"] {
+    -endpointIdTimeToLive : Function<EndpointId, Long>
+    +CachingOperationInvokerAdvisor(endpointIdTimeToLive: Function<EndpointId, Long>)
+    +apply(endpointId: EndpointId, operationType: OperationType, parameters: OperationParameters, invoker: OperationInvoker) OperationInvoker
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerAdvisorTests["CachingOperationInvokerAdvisorTests"] {
+    -advisor : CachingOperationInvokerAdvisor
+    -invoker : OperationInvoker
+    -timeToLive : Function<EndpointId, Long>
+    ~applyShouldAddCacheAdvise()
+    ~applyWhenHasAtLeaseOneMandatoryParameterShouldNotAddAdvise()
+    ~applyWhenOperationIsNotReadShouldNotAddAdvise()
+    ~applyWhenTimeToLiveIsZeroShouldNotAddAdvise()
+    ~applyWhenTimeToLiveReturnsNullShouldNotAddAdvise()
+    ~applyWithAllOptionalParametersShouldAddAdvise()
+    ~applyWithApiVersionShouldAddAdvise()
+    ~applyWithMandatoryCachedAndNonCachedShouldAddAdvise()
+    ~applyWithSecurityContextShouldAddAdvise()
+    ~applyWithWebServerNamespaceShouldAddAdvise()
+    -assertAdviseIsApplied(parameters: OperationParameters)
+    -getOperationMethod(methodName: String) OperationMethod
+    -getParameters(methodName: String) OperationParameters
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerAdvisorTests_TestOperations["CachingOperationInvokerAdvisorTests.TestOperations"] {
+    ~get() String
+    ~getWithAllOptionalParameters(foo: String, bar: String) String
+    ~getWithApiVersion(apiVersion: ApiVersion, bar: String) String
+    ~getWithParameters(foo: String, bar: String) String
+    ~getWithSecurityContext(securityContext: SecurityContext, bar: String) String
+    ~getWithServerNamespace(serverNamespace: WebServerNamespace, bar: String) String
+    ~getWithServerNamespaceAndOtherMandatory(serverNamespace: WebServerNamespace, bar: String) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerTests["CachingOperationInvokerTests"] {
+    -CACHE_TTL : long
+    -assertCacheIsUsed(parameters: Map<String, Object>)
+    -assertCacheIsUsed(parameters: Map<String, Object>, principal: Principal)
+    ~cacheInTtlRangeWithNoParameter()
+    ~cacheInTtlWithFluxResponse()
+    ~cacheInTtlWithMonoResponse()
+    ~cacheInTtlWithNullParameters()
+    ~cacheInTtlWithPrincipal()
+    ~cacheWhenEachPrincipalIsUniqueDoesNotConsumeTooMuchMemory()
+    ~createInstanceWithTtlSetToZero()
+    -invokeWithUniquePrincipal(invoker: CachingOperationInvoker)
+    ~targetAlwaysInvokedWithDifferentPrincipals()
+    ~targetAlwaysInvokedWithParameters()
+    ~targetInvokedWhenCacheExpires()
+    ~targetInvokedWhenCalledWithAndWithoutPrincipal()
+    ~targetInvokedWithDifferentApiVersion()
+    ~targetInvokedWithDifferentWebServerNamespace()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerTests_ApiVersionArgumentResolver["CachingOperationInvokerTests.ApiVersionArgumentResolver"] {
+    -apiVersion : ApiVersion
+    -ApiVersionArgumentResolver(apiVersion: ApiVersion)
+    +canResolve(type: Class<?>) boolean
+    +resolve(type: Class<T>) T
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerTests_FluxOperationInvoker["CachingOperationInvokerTests.FluxOperationInvoker"] {
+    ~invocations : AtomicInteger
+    +invoke(context: InvocationContext) Flux<String>
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerTests_MonoOperationInvoker["CachingOperationInvokerTests.MonoOperationInvoker"] {
+    ~invocations : AtomicInteger
+    +invoke(context: InvocationContext) Mono<String>
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerTests_WebServerNamespaceArgumentResolver["CachingOperationInvokerTests.WebServerNamespaceArgumentResolver"] {
+    -webServerNamespace : WebServerNamespace
+    -WebServerNamespaceArgumentResolver(webServerNamespace: WebServerNamespace)
+    +canResolve(type: Class<?>) boolean
+    +resolve(type: Class<T>) T
+  }
+  java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker --> java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_CacheKey : cachedResponses
+  java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker --> java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_CachedResponse : cachedResponses
+  java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_ReactiveCachedResponse --|> java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvoker_CachedResponse
+  java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerAdvisorTests --> java_org_springframework_boot_actuate_endpoint_invoker_cache_CachingOperationInvokerAdvisor : advisor

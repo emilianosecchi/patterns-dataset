@@ -1,0 +1,48 @@
+classDiagram
+  class java_org_springframework_boot_actuate_web_exchanges_servlet_HttpExchangesFilter["HttpExchangesFilter"] {
+    -includes : Set<Include>
+    -order : int
+    -repository : HttpExchangeRepository
+    +HttpExchangesFilter(repository: HttpExchangeRepository, includes: Set<Include>)
+    #doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, filterChain: FilterChain)
+    +getOrder() int
+    -getSessionId(request: HttpServletRequest) String
+    -isRequestValid(request: HttpServletRequest) boolean
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_servlet_HttpExchangesFilterTests["HttpExchangesFilterTests"] {
+    -filter : HttpExchangesFilter
+    -repository : InMemoryHttpExchangeRepository
+    ~filterRecordsExchange()
+    ~filterRecordsPrincipal()
+    ~filterRecordsSessionId()
+    ~filterRejectsInvalidRequests()
+    ~statusIsAssumedToBe500WhenChainFails()
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_servlet_RecordableServletHttpRequest["RecordableServletHttpRequest"] {
+    -request : HttpServletRequest
+    ~RecordableServletHttpRequest(request: HttpServletRequest)
+    -appendQueryString(queryString: String) StringBuffer
+    -extractHeaders() Map<String, List<String>>
+    +getHeaders() Map<String, List<String>>
+    +getMethod() String
+    +getRemoteAddress() String
+    +getUri() URI
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_servlet_RecordableServletHttpRequestTests["RecordableServletHttpRequestTests"] {
+    -request : MockHttpServletRequest
+    ~getUriShouldReturnUriWithQueryString()
+    ~getUriWithSpecialCharactersEncodedShouldNotDoubleEncode()
+    ~getUriWithSpecialCharactersInQueryStringShouldEncode()
+    ~getUriWithoutQueryStringShouldReturnUri()
+    ~setup()
+    -validate(expectedUri: String)
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_servlet_RecordableServletHttpResponse["RecordableServletHttpResponse"] {
+    -delegate : HttpServletResponse
+    -status : int
+    ~RecordableServletHttpResponse(response: HttpServletResponse, status: int)
+    +getHeaders() Map<String, List<String>>
+    +getStatus() int
+  }
+  java_org_springframework_boot_actuate_web_exchanges_servlet_HttpExchangesFilterTests --* java_org_springframework_boot_actuate_web_exchanges_servlet_HttpExchangesFilter : filter

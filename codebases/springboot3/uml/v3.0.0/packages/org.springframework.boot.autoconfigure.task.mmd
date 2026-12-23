@@ -1,0 +1,158 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilter["ScheduledBeanLazyInitializationExcludeFilter"] {
+    -nonAnnotatedClasses : Set<Class<?>>
+    ~ScheduledBeanLazyInitializationExcludeFilter()
+    -hasScheduledTask(type: Class<?>) boolean
+    +isExcluded(beanName: String, beanDefinition: BeanDefinition, beanType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilterTests["ScheduledBeanLazyInitializationExcludeFilterTests"] {
+    -filter : ScheduledBeanLazyInitializationExcludeFilter
+    ~beanWithScheduledMethodIsDetected()
+    ~beanWithSchedulesMethodIsDetected()
+    ~beanWithoutScheduledMethodIsDetected()
+    -isExcluded(type: Class<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilterTests_AnotherTestBean["ScheduledBeanLazyInitializationExcludeFilterTests.AnotherTestBean"] {
+    ~doStuff()
+  }
+  class java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilterTests_TestBean["ScheduledBeanLazyInitializationExcludeFilterTests.TestBean"] {
+    ~doStuff()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfiguration["TaskExecutionAutoConfiguration"] {
+    +APPLICATION_TASK_EXECUTOR_BEAN_NAME : String
+    +applicationTaskExecutor(builder: TaskExecutorBuilder) ThreadPoolTaskExecutor
+    +taskExecutorBuilder(properties: TaskExecutionProperties, taskExecutorCustomizers: ObjectProvider<TaskExecutorCustomizer>, taskDecorator: ObjectProvider<TaskDecorator>) TaskExecutorBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests["TaskExecutionAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertTaskExecutor(taskExecutor: Consumer<ThreadPoolTaskExecutor>) ContextConsumer<AssertableApplicationContext>
+    ~enableAsyncUsesAutoConfiguredOneByDefault()
+    ~enableAsyncUsesAutoConfiguredOneByDefaultEvenThoughSchedulingIsConfigured()
+    ~taskExecutorAutoConfiguredIsLazy()
+    ~taskExecutorBuilderShouldApplyCustomSettings()
+    ~taskExecutorBuilderShouldApplyCustomizer()
+    ~taskExecutorBuilderShouldUseTaskDecorator()
+    ~taskExecutorBuilderWhenHasCustomBuilderShouldUseCustomBuilder()
+    ~taskExecutorWhenHasCustomTaskExecutorShouldBackOff()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_AsyncConfiguration["TaskExecutionAutoConfigurationTests.AsyncConfiguration"]
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_CustomTaskExecutorBuilderConfig["TaskExecutionAutoConfigurationTests.CustomTaskExecutorBuilderConfig"] {
+    -taskExecutorBuilder : TaskExecutorBuilder
+    ~customTaskExecutorBuilder() TaskExecutorBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_CustomTaskExecutorConfig["TaskExecutionAutoConfigurationTests.CustomTaskExecutorConfig"] {
+    ~customTaskExecutor() Executor
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_SchedulingConfiguration["TaskExecutionAutoConfigurationTests.SchedulingConfiguration"]
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_TaskDecoratorConfig["TaskExecutionAutoConfigurationTests.TaskDecoratorConfig"] {
+    ~mockTaskDecorator() TaskDecorator
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_TaskExecutorCustomizerConfig["TaskExecutionAutoConfigurationTests.TaskExecutorCustomizerConfig"] {
+    ~mockTaskExecutorCustomizer() TaskExecutorCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionAutoConfigurationTests_TestBean["TaskExecutionAutoConfigurationTests.TestBean"] {
+    ~echo(text: String) Future<String>
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionProperties["TaskExecutionProperties"] {
+    -pool : Pool
+    -shutdown : Shutdown
+    -threadNamePrefix : String
+    +getPool() Pool
+    +getShutdown() Shutdown
+    +getThreadNamePrefix() String
+    +setThreadNamePrefix(threadNamePrefix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionProperties_Pool["TaskExecutionProperties.Pool"] {
+    -allowCoreThreadTimeout : boolean
+    -coreSize : int
+    -keepAlive : Duration
+    -maxSize : int
+    -queueCapacity : int
+    +getCoreSize() int
+    +getKeepAlive() Duration
+    +getMaxSize() int
+    +getQueueCapacity() int
+    +isAllowCoreThreadTimeout() boolean
+    +setAllowCoreThreadTimeout(allowCoreThreadTimeout: boolean)
+    +setCoreSize(coreSize: int)
+    +setKeepAlive(keepAlive: Duration)
+    +setMaxSize(maxSize: int)
+    +setQueueCapacity(queueCapacity: int)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskExecutionProperties_Shutdown["TaskExecutionProperties.Shutdown"] {
+    -awaitTermination : boolean
+    -awaitTerminationPeriod : Duration
+    +getAwaitTerminationPeriod() Duration
+    +isAwaitTermination() boolean
+    +setAwaitTermination(awaitTermination: boolean)
+    +setAwaitTerminationPeriod(awaitTerminationPeriod: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfiguration["TaskSchedulingAutoConfiguration"] {
+    +scheduledBeanLazyInitializationExcludeFilter() LazyInitializationExcludeFilter
+    +taskScheduler(builder: TaskSchedulerBuilder) ThreadPoolTaskScheduler
+    +taskSchedulerBuilder(properties: TaskSchedulingProperties, taskSchedulerCustomizers: ObjectProvider<TaskSchedulerCustomizer>) TaskSchedulerBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests["TaskSchedulingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~enableSchedulingWithConfigurerBacksOff()
+    ~enableSchedulingWithExistingScheduledExecutorServiceBacksOff()
+    ~enableSchedulingWithExistingTaskSchedulerBacksOff()
+    ~enableSchedulingWithLazyInitializationInvokeScheduledMethods()
+    ~enableSchedulingWithNoTaskExecutorAppliesCustomizers()
+    ~enableSchedulingWithNoTaskExecutorAutoConfiguresOne()
+    ~noSchedulingDoesNotExposeScheduledBeanLazyInitializationExcludeFilter()
+    ~noSchedulingDoesNotExposeTaskScheduler()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_LazyTestBean["TaskSchedulingAutoConfigurationTests.LazyTestBean"] {
+    -threadNames : List<String>
+    ~LazyTestBean(threadNames: List<String>)
+    ~accumulate()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_ScheduledExecutorServiceConfiguration["TaskSchedulingAutoConfigurationTests.ScheduledExecutorServiceConfiguration"] {
+    ~customScheduledExecutorService() ScheduledExecutorService
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_SchedulingConfiguration["TaskSchedulingAutoConfigurationTests.SchedulingConfiguration"]
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_SchedulingConfigurerConfiguration["TaskSchedulingAutoConfigurationTests.SchedulingConfigurerConfiguration"] {
+    -taskScheduler : TaskScheduler
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_TaskSchedulerConfiguration["TaskSchedulingAutoConfigurationTests.TaskSchedulerConfiguration"] {
+    ~customTaskScheduler() TaskScheduler
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_TaskSchedulerCustomizerConfiguration["TaskSchedulingAutoConfigurationTests.TaskSchedulerCustomizerConfiguration"] {
+    ~testTaskSchedulerCustomizer() TaskSchedulerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_TestBean["TaskSchedulingAutoConfigurationTests.TestBean"] {
+    -latch : CountDownLatch
+    -threadNames : Set<String>
+    ~accumulate()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_TestConfiguration["TaskSchedulingAutoConfigurationTests.TestConfiguration"] {
+    ~testBean() TestBean
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingAutoConfigurationTests_TestTaskScheduler["TaskSchedulingAutoConfigurationTests.TestTaskScheduler"] {
+    ~TestTaskScheduler()
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingProperties["TaskSchedulingProperties"] {
+    -pool : Pool
+    -shutdown : Shutdown
+    -threadNamePrefix : String
+    +getPool() Pool
+    +getShutdown() Shutdown
+    +getThreadNamePrefix() String
+    +setThreadNamePrefix(threadNamePrefix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingProperties_Pool["TaskSchedulingProperties.Pool"] {
+    -size : int
+    +getSize() int
+    +setSize(size: int)
+  }
+  class java_org_springframework_boot_autoconfigure_task_TaskSchedulingProperties_Shutdown["TaskSchedulingProperties.Shutdown"] {
+    -awaitTermination : boolean
+    -awaitTerminationPeriod : Duration
+    +getAwaitTerminationPeriod() Duration
+    +isAwaitTermination() boolean
+    +setAwaitTermination(awaitTermination: boolean)
+    +setAwaitTerminationPeriod(awaitTerminationPeriod: Duration)
+  }
+  java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilterTests --* java_org_springframework_boot_autoconfigure_task_ScheduledBeanLazyInitializationExcludeFilter : filter

@@ -1,0 +1,90 @@
+classDiagram
+  class java_org_springframework_boot_devtools_restart_server_DefaultSourceDirectoryUrlFilter["DefaultSourceDirectoryUrlFilter"] {
+    -COMMON_ENDINGS : String[]
+    -URL_MODULE_PATTERN : Pattern
+    -VERSION_PATTERN : Pattern
+    -getJarName(url: URL) String
+    -isDirectoryMatch(directory: String, jarName: String) boolean
+    -isMatch(sourceDirectory: String, jarName: String) boolean
+    +isMatch(sourceDirectory: String, url: URL) boolean
+    -stripCommonEnds(string: String) String
+    -stripTrailingSlash(string: String) String
+  }
+  class java_org_springframework_boot_devtools_restart_server_DefaultSourceDirectoryUrlFilterTests["DefaultSourceDirectoryUrlFilterTests"] {
+    -COMMON_POSTFIXES : List<String>
+    -SOURCE_ROOT : String
+    -filter : DefaultSourceDirectoryUrlFilter
+    -doTest(sourcePostfix: String)
+    -doTest(sourcePostfix: String, moduleRoot: String, expected: boolean)
+    -getUrls(name: String) List<URL>
+    ~gradleEclipseSourceDirectory()
+    ~mavenSourceDirectory()
+    ~unusualSourceDirectory()
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServer["HttpRestartServer"] {
+    -logger : Log
+    -server : RestartServer
+    +HttpRestartServer(restartServer: RestartServer)
+    +HttpRestartServer(sourceDirectoryUrlFilter: SourceDirectoryUrlFilter)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandler["HttpRestartServerHandler"] {
+    -server : HttpRestartServer
+    +HttpRestartServerHandler(server: HttpRestartServer)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandlerTests["HttpRestartServerHandlerTests"] {
+    ~handleDelegatesToServer()
+    ~serverMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests["HttpRestartServerTests"] {
+    -delegate : RestartServer
+    -filesCaptor : ArgumentCaptor<ClassLoaderFiles>
+    -server : HttpRestartServer
+    ~restartServerMustNotBeNull()
+    ~sendBadData()
+    ~sendClassLoaderFiles()
+    ~sendNoContent()
+    -serialize(object: Object) byte[]
+    ~setup()
+    ~sourceDirectoryUrlFilterMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServer["RestartServer"] {
+    -classLoader : ClassLoader
+    -logger : Log
+    -sourceDirectoryUrlFilter : SourceDirectoryUrlFilter
+    +RestartServer(sourceDirectoryUrlFilter: SourceDirectoryUrlFilter)
+    +RestartServer(sourceDirectoryUrlFilter: SourceDirectoryUrlFilter, classLoader: ClassLoader)
+    -getClassLoaderUrls() Set<URL>
+    -getMatchingUrls(urls: Set<URL>, sourceDirectory: String) Set<URL>
+    -isDirectoryUrl(urlString: String) boolean
+    #restart(urls: Set<URL>, files: ClassLoaderFiles)
+    +updateAndRestart(files: ClassLoaderFiles)
+    -updateFileSystem(url: URL, name: String, classLoaderFile: ClassLoaderFile) boolean
+    -updateTimeStamp(url: URL)
+    -updateTimeStamp(urls: Iterable<URL>)
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServerTests["RestartServerTests"] {
+    ~sourceDirectoryUrlFilterMustNotBeNull()
+    ~updateAndRestart()
+    ~updateReplacesLocalFilesWhenPossible(directory: File)
+    ~updateSetsJarLastModified(directory: File)
+  }
+  class java_org_springframework_boot_devtools_restart_server_RestartServerTests_MockRestartServer["RestartServerTests.MockRestartServer"] {
+    -restartFiles : ClassLoaderFiles
+    -restartUrls : Set<URL>
+    ~MockRestartServer(sourceDirectoryUrlFilter: SourceDirectoryUrlFilter, classLoader: ClassLoader)
+    #restart(urls: Set<URL>, files: ClassLoaderFiles)
+  }
+  class java_org_springframework_boot_devtools_restart_server_SourceDirectoryUrlFilter["SourceDirectoryUrlFilter"] {
+    <<interface>>
+    ~isMatch(sourceDirectory: String, url: URL) boolean
+  }
+  java_org_springframework_boot_devtools_restart_server_DefaultSourceDirectoryUrlFilter ..|> java_org_springframework_boot_devtools_restart_server_SourceDirectoryUrlFilter
+  java_org_springframework_boot_devtools_restart_server_DefaultSourceDirectoryUrlFilterTests --* java_org_springframework_boot_devtools_restart_server_DefaultSourceDirectoryUrlFilter : filter
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServer --> java_org_springframework_boot_devtools_restart_server_RestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerHandler --> java_org_springframework_boot_devtools_restart_server_HttpRestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests --> java_org_springframework_boot_devtools_restart_server_HttpRestartServer : server
+  java_org_springframework_boot_devtools_restart_server_HttpRestartServerTests --> java_org_springframework_boot_devtools_restart_server_RestartServer : delegate
+  java_org_springframework_boot_devtools_restart_server_RestartServer --> java_org_springframework_boot_devtools_restart_server_SourceDirectoryUrlFilter : sourceDirectoryUrlFilter
+  java_org_springframework_boot_devtools_restart_server_RestartServerTests_MockRestartServer --|> java_org_springframework_boot_devtools_restart_server_RestartServer

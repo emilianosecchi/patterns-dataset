@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_springframework_boot_actuate_neo4j_Neo4jHealthDetails["Neo4jHealthDetails"] {
+    -edition : String
+    -summary : ResultSummary
+    -version : String
+    ~Neo4jHealthDetails(record: Record, summary: ResultSummary)
+    ~getEdition() String
+    ~getSummary() ResultSummary
+    ~getVersion() String
+  }
+  class java_org_springframework_boot_actuate_neo4j_Neo4jHealthDetailsHandler["Neo4jHealthDetailsHandler"] {
+    ~addHealthDetails(builder: Builder, healthDetails: Neo4jHealthDetails)
+  }
+  class java_org_springframework_boot_actuate_neo4j_Neo4jHealthIndicator["Neo4jHealthIndicator"] {
+    ~CYPHER : String
+    ~DEFAULT_SESSION_CONFIG : SessionConfig
+    ~MESSAGE_SESSION_EXPIRED : String
+    -driver : Driver
+    -healthDetailsHandler : Neo4jHealthDetailsHandler
+    -logger : Log
+    +Neo4jHealthIndicator(driver: Driver)
+    #doHealthCheck(builder: Health.Builder)
+    -runHealthCheckQuery(builder: Health.Builder)
+  }
+  class java_org_springframework_boot_actuate_neo4j_Neo4jHealthIndicatorTests["Neo4jHealthIndicatorTests"] {
+    -mockDriver(resultSummary: ResultSummary, version: String, edition: String) Driver
+    -mockStatementResult(resultSummary: ResultSummary, version: String, edition: String) Result
+    ~neo4jIsDown()
+    ~neo4jIsUp()
+    ~neo4jIsUpWithEmptyDatabaseName()
+    ~neo4jIsUpWithOneSessionExpiredException()
+    ~neo4jIsUpWithoutDatabaseName()
+  }
+  class java_org_springframework_boot_actuate_neo4j_Neo4jReactiveHealthIndicator["Neo4jReactiveHealthIndicator"] {
+    -driver : Driver
+    -healthDetailsHandler : Neo4jHealthDetailsHandler
+    -logger : Log
+    +Neo4jReactiveHealthIndicator(driver: Driver)
+    #doHealthCheck(builder: Health.Builder) Mono<Health>
+    ~runHealthCheckQuery() Mono<Neo4jHealthDetails>
+  }
+  class java_org_springframework_boot_actuate_neo4j_Neo4jReactiveHealthIndicatorTests["Neo4jReactiveHealthIndicatorTests"] {
+    -mockDriver(resultSummary: ResultSummary, version: String, edition: String) Driver
+    -mockStatementResult(resultSummary: ResultSummary, version: String, edition: String) ReactiveResult
+    ~neo4jIsDown()
+    ~neo4jIsUp()
+    ~neo4jIsUpWithOneSessionExpiredException()
+  }
+  class java_org_springframework_boot_actuate_neo4j_ResultSummaryMock["ResultSummaryMock"] {
+    -ResultSummaryMock()
+    ~createResultSummary(serverAddress: String, databaseName: String) ResultSummary
+  }
+  java_org_springframework_boot_actuate_neo4j_Neo4jHealthIndicator --> java_org_springframework_boot_actuate_neo4j_Neo4jHealthDetailsHandler : healthDetailsHandler
+  java_org_springframework_boot_actuate_neo4j_Neo4jReactiveHealthIndicator --> java_org_springframework_boot_actuate_neo4j_Neo4jHealthDetailsHandler : healthDetailsHandler

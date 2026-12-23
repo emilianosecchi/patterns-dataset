@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_GraphQlRSocketAutoConfiguration["GraphQlRSocketAutoConfiguration"] {
+    +graphQlRSocketController(handler: GraphQlRSocketHandler) GraphQlRSocketController
+    +graphQlRSocketHandler(graphQlService: ExecutionGraphQlService, interceptors: ObjectProvider<RSocketGraphQlInterceptor>, objectMapper: ObjectMapper) GraphQlRSocketHandler
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_GraphQlRSocketAutoConfigurationTests["GraphQlRSocketAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -assertThatSimpleQueryWorks(client: RSocketGraphQlClient)
+    ~shouldContributeDefaultBeans()
+    ~simpleQueryShouldWorkWithTcpServer()
+    ~simpleQueryShouldWorkWithWebSocketServer()
+    -testWithRSocketTcp(consumer: Consumer<RSocketGraphQlClient>)
+    -testWithRSocketWebSocket(consumer: Consumer<RSocketGraphQlClient>)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_GraphQlRSocketAutoConfigurationTests_DataFetchersConfiguration["GraphQlRSocketAutoConfigurationTests.DataFetchersConfiguration"] {
+    ~bookDataFetcher() RuntimeWiringConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_GraphQlRSocketAutoConfigurationTests_NettyServerConfiguration["GraphQlRSocketAutoConfigurationTests.NettyServerConfiguration"] {
+    ~serverFactory(routeProvider: NettyRouteProvider) NettyReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_GraphQlRSocketController["GraphQlRSocketController"] {
+    -handler : GraphQlRSocketHandler
+    ~GraphQlRSocketController(handler: GraphQlRSocketHandler)
+    ~handle(payload: Map<String, Object>) Mono<Map<String, Object>>
+    ~handleSubscription(payload: Map<String, Object>) Flux<Map<String, Object>>
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_RSocketGraphQlClientAutoConfiguration["RSocketGraphQlClientAutoConfiguration"] {
+    +rsocketGraphQlClientBuilder(rsocketRequesterBuilder: RSocketRequester.Builder) RSocketGraphQlClient.Builder<?>
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_RSocketGraphQlClientAutoConfigurationTests["RSocketGraphQlClientAutoConfigurationTests"] {
+    -builderInstance : RSocketGraphQlClient.Builder<?>
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateBuilder()
+    ~shouldGetPrototypeScopedBean()
+    ~shouldNotCreateBuilderIfAlreadyPresent()
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_rsocket_RSocketGraphQlClientAutoConfigurationTests_CustomRSocketGraphQlClientBuilder["RSocketGraphQlClientAutoConfigurationTests.CustomRSocketGraphQlClientBuilder"] {
+    ~myRSocketGraphQlClientBuilder() RSocketGraphQlClient.Builder<?>
+  }

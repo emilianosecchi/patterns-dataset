@@ -1,0 +1,103 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_transaction_PlatformTransactionManagerCustomizer["PlatformTransactionManagerCustomizer"] {
+    <<interface>>
+    ~customize(transactionManager: T)
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfiguration["TransactionAutoConfiguration"] {
+    +platformTransactionManagerCustomizers(customizers: ObjectProvider<PlatformTransactionManagerCustomizer<?>>) TransactionManagerCustomizers
+    +transactionalOperator(transactionManager: ReactiveTransactionManager) TransactionalOperator
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfiguration_EnableTransactionManagementConfiguration["TransactionAutoConfiguration.EnableTransactionManagementConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfiguration_EnableTransactionManagementConfiguration_CglibAutoProxyConfiguration["TransactionAutoConfiguration.EnableTransactionManagementConfiguration.CglibAutoProxyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfiguration_EnableTransactionManagementConfiguration_JdkDynamicAutoProxyConfiguration["TransactionAutoConfiguration.EnableTransactionManagementConfiguration.JdkDynamicAutoProxyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfiguration_TransactionTemplateConfiguration["TransactionAutoConfiguration.TransactionTemplateConfiguration"] {
+    +transactionTemplate(transactionManager: PlatformTransactionManager) TransactionTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests["TransactionAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~customEnableTransactionManagementTakesPrecedence()
+    ~platformTransactionManagerCustomizers()
+    ~transactionManagerCanBeConfiguredToJdkProxy()
+    ~transactionManagerUsesCglibByDefault()
+    ~transactionNotManagedWithNoTransactionManager()
+    ~whenAUserProvidesATransactionTemplateTheAutoConfiguredTemplateBacksOff()
+    ~whenAUserProvidesATransactionalOperatorTheAutoConfiguredOperatorBacksOff()
+    ~whenThereAreBothReactiveAndPlatformTransactionManagersATemplateAndAnOperatorAreAutoConfigured()
+    ~whenThereAreSeveralPlatformTransactionManagersNoTransactionTemplateIsAutoConfigured()
+    ~whenThereAreSeveralReactiveTransactionManagersNoTransactionOperatorIsAutoConfigured()
+    ~whenThereIsASinglePlatformTransactionManagerATransactionTemplateIsAutoConfigured()
+    ~whenThereIsASingleReactiveTransactionManagerATransactionalOperatorIsAutoConfigured()
+    ~whenThereIsNoPlatformTransactionManagerNoTransactionTemplateIsAutoConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_AnotherService["TransactionAutoConfigurationTests.AnotherService"] {
+    <<interface>>
+    ~isTransactionActive() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_AnotherServiceImpl["TransactionAutoConfigurationTests.AnotherServiceImpl"] {
+    +isTransactionActive() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_BaseConfiguration["TransactionAutoConfigurationTests.BaseConfiguration"] {
+    ~anotherService() AnotherServiceImpl
+    ~transactionalService() TransactionalService
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_CustomPlatformTransactionManagerConfiguration["TransactionAutoConfigurationTests.CustomPlatformTransactionManagerConfiguration"] {
+    ~transactionManagerFoo() PlatformTransactionManager
+    ~transactionTemplateFoo(transactionManager: PlatformTransactionManager) TransactionTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_CustomTransactionManagementConfiguration["TransactionAutoConfigurationTests.CustomTransactionManagementConfiguration"]
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_CustomTransactionalOperatorConfiguration["TransactionAutoConfigurationTests.CustomTransactionalOperatorConfiguration"] {
+    ~customTransactionalOperator() TransactionalOperator
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_PlatformTransactionManagersConfiguration["TransactionAutoConfigurationTests.PlatformTransactionManagersConfiguration"] {
+    ~dataSource() DataSource
+    ~transactionManager(dataSource: DataSource) DataSourceTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_SeveralPlatformTransactionManagersConfiguration["TransactionAutoConfigurationTests.SeveralPlatformTransactionManagersConfiguration"] {
+    ~transactionManagerOne() PlatformTransactionManager
+    ~transactionManagerTwo() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_SeveralReactiveTransactionManagersConfiguration["TransactionAutoConfigurationTests.SeveralReactiveTransactionManagersConfiguration"] {
+    ~reactiveTransactionManager1() ReactiveTransactionManager
+    ~reactiveTransactionManager2() ReactiveTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_SinglePlatformTransactionManagerConfiguration["TransactionAutoConfigurationTests.SinglePlatformTransactionManagerConfiguration"] {
+    ~transactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_SingleReactiveTransactionManagerConfiguration["TransactionAutoConfigurationTests.SingleReactiveTransactionManagerConfiguration"] {
+    ~reactiveTransactionManager() ReactiveTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_TransactionalService["TransactionAutoConfigurationTests.TransactionalService"] {
+    <<interface>>
+    ~isTransactionActive() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_TransactionalServiceImpl["TransactionAutoConfigurationTests.TransactionalServiceImpl"] {
+    +isTransactionActive() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizers["TransactionManagerCustomizers"] {
+    -customizers : List<PlatformTransactionManagerCustomizer<?>>
+    +TransactionManagerCustomizers(customizers: Collection<? extends PlatformTransactionManagerCustomizer<?>>)
+    +customize(transactionManager: PlatformTransactionManager)
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizersTests["TransactionManagerCustomizersTests"] {
+    ~customizeShouldCheckGeneric()
+    ~customizeWithNullCustomizersShouldDoNothing()
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizersTests_TestCustomizer["TransactionManagerCustomizersTests.TestCustomizer"] {
+    -count : int
+    +customize(transactionManager: T)
+    ~getCount() int
+  }
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizersTests_TestJtaCustomizer["TransactionManagerCustomizersTests.TestJtaCustomizer"]
+  class java_org_springframework_boot_autoconfigure_transaction_TransactionProperties["TransactionProperties"] {
+    -defaultTimeout : Duration
+    -rollbackOnCommitFailure : Boolean
+    +customize(transactionManager: AbstractPlatformTransactionManager)
+    +getDefaultTimeout() Duration
+    +getRollbackOnCommitFailure() Boolean
+    +setDefaultTimeout(defaultTimeout: Duration)
+    +setRollbackOnCommitFailure(rollbackOnCommitFailure: Boolean)
+  }
+  java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_AnotherServiceImpl ..|> java_org_springframework_boot_autoconfigure_transaction_TransactionAutoConfigurationTests_AnotherService
+  java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizers --> java_org_springframework_boot_autoconfigure_transaction_PlatformTransactionManagerCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_transaction_TransactionManagerCustomizersTests_TestCustomizer ..|> java_org_springframework_boot_autoconfigure_transaction_PlatformTransactionManagerCustomizer
+  java_org_springframework_boot_autoconfigure_transaction_TransactionProperties ..|> java_org_springframework_boot_autoconfigure_transaction_PlatformTransactionManagerCustomizer

@@ -1,0 +1,337 @@
+classDiagram
+  class java_org_springframework_boot_web_client_AbstractClientHttpRequestFactoriesTests["AbstractClientHttpRequestFactoriesTests"] {
+    <<abstract>>
+    -requestFactoryType : Class<T>
+    #AbstractClientHttpRequestFactoriesTests(requestFactoryType: Class<T>)
+    #connectTimeout(requestFactory: T) long
+    ~getOfGeneralTypeReturnsRequestFactoryOfExpectedType()
+    ~getOfSpecificTypeReturnsRequestFactoryOfExpectedType()
+    ~getReturnsRequestFactoryOfExpectedType()
+    ~getReturnsRequestFactoryWithConfiguredConnectTimeout()
+    ~getReturnsRequestFactoryWithConfiguredReadTimeout()
+    #readTimeout(requestFactory: T) long
+  }
+  class java_org_springframework_boot_web_client_AbstractRestTemplateBuilderRequestFactoryConfigurationTests["AbstractRestTemplateBuilderRequestFactoryConfigurationTests"] {
+    <<abstract>>
+    -builder : RestTemplateBuilder
+    -factoryType : Class<? extends ClientHttpRequestFactory>
+    #AbstractRestTemplateBuilderRequestFactoryConfigurationTests(factoryType: Class<T>)
+    #connectTimeout(requestFactory: T) long
+    ~connectTimeoutCanBeConfiguredOnDetectedFactory()
+    ~connectTimeoutCanBeConfiguredOnFactory()
+    #readTimeout(requestFactory: T) long
+    ~readTimeoutCanBeConfiguredOnDetectedFactory()
+    ~readTimeoutCanBeConfiguredOnFactory()
+  }
+  class java_org_springframework_boot_web_client_BasicAuthentication["BasicAuthentication"] {
+    -charset : Charset
+    -password : String
+    -username : String
+    ~BasicAuthentication(username: String, password: String, charset: Charset)
+    ~applyTo(headers: HttpHeaders)
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactories["ClientHttpRequestFactories"] {
+    ~APACHE_HTTP_CLIENT_CLASS : String
+    -APACHE_HTTP_CLIENT_PRESENT : boolean
+    ~OKHTTP_CLIENT_CLASS : String
+    -OKHTTP_CLIENT_PRESENT : boolean
+    -ClientHttpRequestFactories()
+    -createRequestFactory(requestFactory: Class<T>) T
+    +get(requestFactorySupplier: Supplier<T>, settings: ClientHttpRequestFactorySettings) T
+    +get(requestFactoryType: Class<T>, settings: ClientHttpRequestFactorySettings) T
+    +get(settings: ClientHttpRequestFactorySettings) ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactories_HttpComponents["ClientHttpRequestFactories.HttpComponents"] {
+    -createHttpClient(readTimeout: Duration) HttpClient
+    -createRequestFactory(readTimeout: Duration) HttpComponentsClientHttpRequestFactory
+    ~get(settings: ClientHttpRequestFactorySettings) HttpComponentsClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactories_OkHttp["ClientHttpRequestFactories.OkHttp"] {
+    ~get(settings: ClientHttpRequestFactorySettings) OkHttp3ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactories_Reflective["ClientHttpRequestFactories.Reflective"] {
+    -configure(requestFactory: ClientHttpRequestFactory, settings: ClientHttpRequestFactorySettings)
+    -findMethod(requestFactory: ClientHttpRequestFactory, methodName: String) Method
+    ~get(requestFactorySupplier: Supplier<T>, settings: ClientHttpRequestFactorySettings) T
+    -invoke(requestFactory: ClientHttpRequestFactory, method: Method)
+    -setBufferRequestBody(factory: ClientHttpRequestFactory, bufferRequestBody: boolean)
+    -setConnectTimeout(factory: ClientHttpRequestFactory, connectTimeout: Duration)
+    -setReadTimeout(factory: ClientHttpRequestFactory, readTimeout: Duration)
+    -unwrapRequestFactoryIfNecessary(requestFactory: ClientHttpRequestFactory) ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactories_Simple["ClientHttpRequestFactories.Simple"] {
+    ~get(settings: ClientHttpRequestFactorySettings) SimpleClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesHttpComponentsTests["ClientHttpRequestFactoriesHttpComponentsTests"] {
+    ~ClientHttpRequestFactoriesHttpComponentsTests()
+    #connectTimeout(requestFactory: HttpComponentsClientHttpRequestFactory) long
+    #readTimeout(requestFactory: HttpComponentsClientHttpRequestFactory) long
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesOkHttp3Tests["ClientHttpRequestFactoriesOkHttp3Tests"] {
+    ~ClientHttpRequestFactoriesOkHttp3Tests()
+    #connectTimeout(requestFactory: OkHttp3ClientHttpRequestFactory) long
+    ~getFailsWhenBufferRequestBodyIsEnabled()
+    ~okHttp3IsBeingUsed()
+    #readTimeout(requestFactory: OkHttp3ClientHttpRequestFactory) long
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesOkHttp4Tests["ClientHttpRequestFactoriesOkHttp4Tests"] {
+    ~ClientHttpRequestFactoriesOkHttp4Tests()
+    #connectTimeout(requestFactory: OkHttp3ClientHttpRequestFactory) long
+    ~getFailsWhenBufferRequestBodyIsEnabled()
+    ~okHttp4IsBeingUsed()
+    #readTimeout(requestFactory: OkHttp3ClientHttpRequestFactory) long
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesRuntimeHints["ClientHttpRequestFactoriesRuntimeHints"] {
+    -findField(type: Class<?>, name: String) Field
+    -registerHints(hints: ReflectionHints, classLoader: ClassLoader)
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerMethod(hints: ReflectionHints, requestFactoryType: Class<? extends ClientHttpRequestFactory>, methodName: String)
+    -registerReflectionHints(hints: ReflectionHints, requestFactoryType: Class<? extends ClientHttpRequestFactory>)
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesRuntimeHintsTests["ClientHttpRequestFactoriesRuntimeHintsTests"] {
+    -method(target: Class<?>, name: String) Method
+    ~shouldRegisterHints()
+    ~shouldRegisterHttpComponentHints()
+    ~shouldRegisterOkHttpHints()
+    ~shouldRegisterSimpleHttpHints()
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesSimpleTests["ClientHttpRequestFactoriesSimpleTests"] {
+    ~ClientHttpRequestFactoriesSimpleTests()
+    #connectTimeout(requestFactory: SimpleClientHttpRequestFactory) long
+    #readTimeout(requestFactory: SimpleClientHttpRequestFactory) long
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesTests["ClientHttpRequestFactoriesTests"] {
+    ~bufferRequestBodyCanBeConfiguredOnAWrappedRequestFactory()
+    ~connectTimeoutCanBeConfiguredOnAWrappedRequestFactory()
+    ~getOfGeneralTypeReturnsRequestFactoryOfExpectedType()
+    ~getOfHttpComponentsFactoryReturnsHttpComponentsFactory()
+    ~getOfOkHttpFactoryReturnsOkHttpFactory()
+    ~getOfSimpleFactoryReturnsSimpleFactory()
+    ~getOfTypeWithDeprecatedBufferRequestBodyThrowsWithBufferRequestBody()
+    ~getOfTypeWithDeprecatedConnectTimeoutThrowsWithConnectTimeout()
+    ~getOfTypeWithDeprecatedReadTimeoutThrowsWithReadTimeout()
+    ~getOfUnconfigurableTypeWithBodyBufferingThrows()
+    ~getOfUnconfigurableTypeWithConnectTimeoutThrows()
+    ~getOfUnconfigurableTypeWithReadTimeoutThrows()
+    ~getOfUnknownTypeCreatesFactory()
+    ~getOfUnknownTypeWithBodyBufferingCreatesFactoryAndConfiguresBodyBuffering()
+    ~getOfUnknownTypeWithConnectTimeoutCreatesFactoryAndConfiguresConnectTimeout()
+    ~getOfUnknownTypeWithReadTimeoutCreatesFactoryAndConfiguresReadTimeout()
+    ~getReturnsRequestFactoryOfExpectedType()
+    ~readTimeoutCanBeConfiguredOnAWrappedRequestFactory()
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesTests_DeprecatedMethodsClientHttpRequestFactory["ClientHttpRequestFactoriesTests.DeprecatedMethodsClientHttpRequestFactory"] {
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +setBufferRequestBody(bufferRequestBody: boolean)
+    +setConnectTimeout(timeout: int)
+    +setReadTimeout(timeout: int)
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesTests_TestClientHttpRequestFactory["ClientHttpRequestFactoriesTests.TestClientHttpRequestFactory"] {
+    -bufferRequestBody : boolean
+    -connectTimeout : int
+    -readTimeout : int
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +setBufferRequestBody(bufferRequestBody: boolean)
+    +setConnectTimeout(timeout: int)
+    +setReadTimeout(timeout: int)
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactoriesTests_UnconfigurableClientHttpRequestFactory["ClientHttpRequestFactoriesTests.UnconfigurableClientHttpRequestFactory"] {
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactorySettings["ClientHttpRequestFactorySettings"] {
+    +DEFAULTS : ClientHttpRequestFactorySettings
+    -bufferRequestBody : Boolean
+    -connectTimeout : Duration
+    -readTimeout : Duration
+    +withBufferRequestBody(bufferRequestBody: Boolean) ClientHttpRequestFactorySettings
+    +withConnectTimeout(connectTimeout: Duration) ClientHttpRequestFactorySettings
+    +withReadTimeout(readTimeout: Duration) ClientHttpRequestFactorySettings
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactorySettingsTests["ClientHttpRequestFactorySettingsTests"] {
+    -ONE_SECOND : Duration
+    ~defaultsHasNullValues()
+    ~withBufferRequestBodyReturnsInstanceWithUpdatedBufferRequestBody()
+    ~withConnectTimeoutReturnsInstanceWithUpdatedConnectionTimeout()
+    ~withReadTimeoutReturnsInstanceWithUpdatedReadTimeout()
+  }
+  class java_org_springframework_boot_web_client_ClientHttpRequestFactorySupplier["ClientHttpRequestFactorySupplier"] {
+    +get() ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_web_client_RestTemplateBuilder["RestTemplateBuilder"] {
+    -basicAuthentication : BasicAuthentication
+    -customizers : Set<RestTemplateCustomizer>
+    -defaultHeaders : Map<String, List<String>>
+    -detectRequestFactory : boolean
+    -errorHandler : ResponseErrorHandler
+    -interceptors : Set<ClientHttpRequestInterceptor>
+    -messageConverters : Set<HttpMessageConverter<?>>
+    -requestCustomizers : Set<RestTemplateRequestCustomizer<?>>
+    -requestFactory : Function<ClientHttpRequestFactorySettings, ClientHttpRequestFactory>
+    -requestFactorySettings : ClientHttpRequestFactorySettings
+    -rootUri : String
+    -uriTemplateHandler : UriTemplateHandler
+    +RestTemplateBuilder()
+    -RestTemplateBuilder(requestFactorySettings: ClientHttpRequestFactorySettings, detectRequestFactory: boolean, rootUri: String, messageConverters: Set<HttpMessageConverter<?>>, interceptors: Set<ClientHttpRequestInterceptor>, requestFactory: Function<ClientHttpRequestFactorySettings, ClientHttpRequestFactory>, uriTemplateHandler: UriTemplateHandler, errorHandler: ResponseErrorHandler, basicAuthentication: BasicAuthentication, defaultHeaders: Map<String, List<String>>, customizers: Set<RestTemplateCustomizer>, requestCustomizers: Set<RestTemplateRequestCustomizer<?>>)
+    -addClientHttpRequestInitializer(restTemplate: RestTemplate)
+    +additionalCustomizers() RestTemplateBuilder
+    +additionalCustomizers(customizers: Collection<? extends RestTemplateCustomizer>) RestTemplateBuilder
+    +additionalInterceptors() RestTemplateBuilder
+    +additionalInterceptors(interceptors: Collection<? extends ClientHttpRequestInterceptor>) RestTemplateBuilder
+    +additionalMessageConverters() RestTemplateBuilder
+    +additionalMessageConverters(messageConverters: Collection<? extends HttpMessageConverter<?>>) RestTemplateBuilder
+    +additionalRequestCustomizers() RestTemplateBuilder
+    +additionalRequestCustomizers(requestCustomizers: Collection<? extends RestTemplateRequestCustomizer<?>>) RestTemplateBuilder
+    -append(collection: Collection<? extends T>, additions: Collection<? extends T>) Set<T>
+    -append(map: Map<K, List<V>>, key: K, values: V[]) Map<K, List<V>>
+    +basicAuthentication(username: String, password: String) RestTemplateBuilder
+    +basicAuthentication(username: String, password: String, charset: Charset) RestTemplateBuilder
+    +build() RestTemplate
+    +build(restTemplateClass: Class<T>) T
+    +buildRequestFactory() ClientHttpRequestFactory
+    +configure(restTemplate: T) T
+    -copiedListOf(items: T[]) List<T>
+    -copiedSetOf() Set<T>
+    -copiedSetOf(collection: Collection<? extends T>) Set<T>
+    +customizers() RestTemplateBuilder
+    +customizers(customizers: Collection<? extends RestTemplateCustomizer>) RestTemplateBuilder
+    +defaultHeader(name: String) RestTemplateBuilder
+    +defaultMessageConverters() RestTemplateBuilder
+    +detectRequestFactory(detectRequestFactory: boolean) RestTemplateBuilder
+    +errorHandler(errorHandler: ResponseErrorHandler) RestTemplateBuilder
+    +interceptors() RestTemplateBuilder
+    +interceptors(interceptors: Collection<ClientHttpRequestInterceptor>) RestTemplateBuilder
+    +messageConverters() RestTemplateBuilder
+    +messageConverters(messageConverters: Collection<? extends HttpMessageConverter<?>>) RestTemplateBuilder
+    +requestCustomizers() RestTemplateBuilder
+    +requestCustomizers(requestCustomizers: Collection<? extends RestTemplateRequestCustomizer<?>>) RestTemplateBuilder
+    +requestFactory(requestFactoryFunction: Function<ClientHttpRequestFactorySettings, ClientHttpRequestFactory>) RestTemplateBuilder
+    +requestFactory(requestFactorySupplier: Supplier<ClientHttpRequestFactory>) RestTemplateBuilder
+    +requestFactory(requestFactoryType: Class<? extends ClientHttpRequestFactory>) RestTemplateBuilder
+    +rootUri(rootUri: String) RestTemplateBuilder
+    +setBufferRequestBody(bufferRequestBody: boolean) RestTemplateBuilder
+    +setConnectTimeout(connectTimeout: Duration) RestTemplateBuilder
+    +setReadTimeout(readTimeout: Duration) RestTemplateBuilder
+    +uriTemplateHandler(uriTemplateHandler: UriTemplateHandler) RestTemplateBuilder
+  }
+  class java_org_springframework_boot_web_client_RestTemplateBuilderClientHttpRequestInitializer["RestTemplateBuilderClientHttpRequestInitializer"] {
+    -basicAuthentication : BasicAuthentication
+    -defaultHeaders : Map<String, List<String>>
+    -requestCustomizers : Set<RestTemplateRequestCustomizer<?>>
+    ~RestTemplateBuilderClientHttpRequestInitializer(basicAuthentication: BasicAuthentication, defaultHeaders: Map<String, List<String>>, requestCustomizers: Set<RestTemplateRequestCustomizer<?>>)
+    +initialize(request: ClientHttpRequest)
+  }
+  class java_org_springframework_boot_web_client_RestTemplateBuilderClientHttpRequestInitializerTests["RestTemplateBuilderClientHttpRequestInitializerTests"] {
+    -request : MockClientHttpRequest
+    ~createRequestWhenHasBasicAuthAndExistingAuthHeaderDoesNotAddHeader()
+    ~createRequestWhenHasBasicAuthAndNoAuthHeaderAddsHeader()
+    ~createRequestWhenHasDefaultHeadersAddsMissing()
+    ~createRequestWhenHasRequestCustomizersAppliesThemInOrder()
+  }
+  class java_org_springframework_boot_web_client_RestTemplateBuilderTests["RestTemplateBuilderTests"] {
+    -builder : RestTemplateBuilder
+    -interceptor : ClientHttpRequestInterceptor
+    -messageConverter : HttpMessageConverter<Object>
+    ~additionalCustomizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~additionalCustomizersShouldAddToExisting()
+    ~additionalCustomizersWhenCustomizersAreNullShouldThrowException()
+    ~additionalInterceptorsCollectionWhenInterceptorsAreNullShouldThrowException()
+    ~additionalInterceptorsShouldAddToExisting()
+    ~additionalInterceptorsWhenInterceptorsAreNullShouldThrowException()
+    ~additionalMessageConvertersCollectionWhenConvertersAreNullShouldThrowException()
+    ~additionalMessageConvertersShouldAddToExisting()
+    ~additionalMessageConvertersWhenConvertersAreNullShouldThrowException()
+    ~additionalRequestCustomizersAddsCustomizers()
+    ~basicAuthenticationShouldApply()
+    ~buildClassShouldReturnClassInstance()
+    ~buildShouldDetectRequestFactory()
+    ~buildShouldReturnRestTemplate()
+    ~configureShouldApply()
+    -createRequest(template: RestTemplate) ClientHttpRequest
+    ~createWhenCustomizersAreNullShouldThrowException()
+    ~createWithCustomizersShouldApplyCustomizers()
+    ~customizerShouldBeAppliedAtTheEnd()
+    ~customizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~customizersShouldApply()
+    ~customizersShouldBeAppliedLast()
+    ~customizersShouldReplaceExisting()
+    ~customizersWhenCustomizersAreNullShouldThrowException()
+    ~defaultHeaderAddsHeader()
+    ~defaultHeaderAddsHeaderValues()
+    ~defaultHeaderWhenUsingMockRestServiceServerAddsHeader()
+    ~defaultMessageConvertersShouldClearExisting()
+    ~defaultMessageConvertersShouldSetDefaultList()
+    ~detectRequestFactoryWhenFalseShouldDisableDetection()
+    ~errorHandlerShouldApply()
+    ~errorHandlerWhenHandlerIsNullShouldThrowException()
+    ~interceptorsCollectionWhenInterceptorsAreNullShouldThrowException()
+    ~interceptorsShouldApply()
+    ~interceptorsShouldReplaceExisting()
+    ~interceptorsWhenInterceptorsAreNullShouldThrowException()
+    ~messageConvertersCollectionWhenConvertersAreNullShouldThrowException()
+    ~messageConvertersShouldApply()
+    ~messageConvertersShouldReplaceExisting()
+    ~messageConvertersWhenConvertersAreNullShouldThrowException()
+    ~requestCustomizersAddsCustomizers()
+    ~requestFactoryClassShouldApply()
+    ~requestFactoryClassWhenFactoryIsNullShouldThrowException()
+    ~requestFactoryPackagePrivateClassShouldApply()
+    ~requestFactoryShouldApply()
+    ~requestFactoryWhenFunctionIsNullShouldThrowException()
+    ~requestFactoryWhenSupplierIsNullShouldThrowException()
+    ~rootUriShouldApply()
+    ~rootUriShouldApplyAfterUriTemplateHandler()
+    ~unwrappingDoesNotAffectRequestFactoryThatIsSetOnTheBuiltTemplate()
+    ~uriTemplateHandlerShouldApply()
+    ~uriTemplateHandlerWhenHandlerIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_web_client_RestTemplateBuilderTests_RestTemplateSubclass["RestTemplateBuilderTests.RestTemplateSubclass"]
+  class java_org_springframework_boot_web_client_RestTemplateBuilderTests_TestClientHttpRequestFactory["RestTemplateBuilderTests.TestClientHttpRequestFactory"]
+  class java_org_springframework_boot_web_client_RestTemplateBuilderTests_TestHttpComponentsClientHttpRequestFactory["RestTemplateBuilderTests.TestHttpComponentsClientHttpRequestFactory"]
+  class java_org_springframework_boot_web_client_RestTemplateCustomizer["RestTemplateCustomizer"] {
+    <<interface>>
+    ~customize(restTemplate: RestTemplate)
+  }
+  class java_org_springframework_boot_web_client_RestTemplateRequestCustomizer["RestTemplateRequestCustomizer"] {
+    <<interface>>
+    ~customize(request: T)
+  }
+  class java_org_springframework_boot_web_client_RootUriTemplateHandler["RootUriTemplateHandler"] {
+    -handler : UriTemplateHandler
+    -rootUri : String
+    #RootUriTemplateHandler(handler: UriTemplateHandler)
+    +RootUriTemplateHandler(rootUri: String)
+    +RootUriTemplateHandler(rootUri: String, handler: UriTemplateHandler)
+    +addTo(restTemplate: RestTemplate, rootUri: String) RootUriTemplateHandler
+    -apply(uriTemplate: String) String
+    +expand(uriTemplate: String) URI
+    +expand(uriTemplate: String, uriVariables: Map<String, ?>) URI
+    +getRootUri() String
+    +withHandlerWrapper(wrapper: Function<UriTemplateHandler, UriTemplateHandler>) RootUriTemplateHandler
+  }
+  class java_org_springframework_boot_web_client_RootUriTemplateHandlerTests["RootUriTemplateHandlerTests"] {
+    +delegate : UriTemplateHandler
+    +handler : UriTemplateHandler
+    -uri : URI
+    ~applyShouldWrapExistingTemplate()
+    ~createWithNullHandlerShouldThrowException()
+    ~createWithNullRootUriShouldThrowException()
+    ~expandArrayVariablesShouldPrefixRoot()
+    ~expandArrayVariablesWhenPathDoesNotStartWithSlashShouldNotPrefixRoot()
+    ~expandMapVariablesShouldPrefixRoot()
+    ~expandMapVariablesWhenPathDoesNotStartWithSlashShouldNotPrefixRoot()
+    ~setup()
+  }
+  java_org_springframework_boot_web_client_AbstractRestTemplateBuilderRequestFactoryConfigurationTests --* java_org_springframework_boot_web_client_RestTemplateBuilder : builder
+  java_org_springframework_boot_web_client_ClientHttpRequestFactoriesHttpComponentsTests --|> java_org_springframework_boot_web_client_AbstractClientHttpRequestFactoriesTests
+  java_org_springframework_boot_web_client_ClientHttpRequestFactoriesOkHttp3Tests --|> java_org_springframework_boot_web_client_AbstractClientHttpRequestFactoriesTests
+  java_org_springframework_boot_web_client_ClientHttpRequestFactoriesOkHttp4Tests --|> java_org_springframework_boot_web_client_AbstractClientHttpRequestFactoriesTests
+  java_org_springframework_boot_web_client_ClientHttpRequestFactoriesSimpleTests --|> java_org_springframework_boot_web_client_AbstractClientHttpRequestFactoriesTests
+  java_org_springframework_boot_web_client_ClientHttpRequestFactorySettings --* java_org_springframework_boot_web_client_ClientHttpRequestFactorySettings : DEFAULTS
+  java_org_springframework_boot_web_client_RestTemplateBuilder --> java_org_springframework_boot_web_client_BasicAuthentication : basicAuthentication
+  java_org_springframework_boot_web_client_RestTemplateBuilder --> java_org_springframework_boot_web_client_ClientHttpRequestFactorySettings : requestFactory
+  java_org_springframework_boot_web_client_RestTemplateBuilder --> java_org_springframework_boot_web_client_ClientHttpRequestFactorySettings : requestFactorySettings
+  java_org_springframework_boot_web_client_RestTemplateBuilder --> java_org_springframework_boot_web_client_RestTemplateCustomizer : customizers
+  java_org_springframework_boot_web_client_RestTemplateBuilder --> java_org_springframework_boot_web_client_RestTemplateRequestCustomizer : requestCustomizers
+  java_org_springframework_boot_web_client_RestTemplateBuilderClientHttpRequestInitializer --> java_org_springframework_boot_web_client_BasicAuthentication : basicAuthentication
+  java_org_springframework_boot_web_client_RestTemplateBuilderClientHttpRequestInitializer --> java_org_springframework_boot_web_client_RestTemplateRequestCustomizer : requestCustomizers
+  java_org_springframework_boot_web_client_RestTemplateBuilderTests --* java_org_springframework_boot_web_client_RestTemplateBuilder : builder

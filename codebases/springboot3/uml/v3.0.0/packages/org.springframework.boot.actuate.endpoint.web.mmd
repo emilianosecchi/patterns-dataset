@@ -1,0 +1,289 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointLinksResolver["EndpointLinksResolver"] {
+    -endpoints : Collection<? extends ExposableEndpoint<?>>
+    -logger : Log
+    +EndpointLinksResolver(endpoints: Collection<? extends ExposableEndpoint<?>>)
+    +EndpointLinksResolver(endpoints: Collection<? extends ExposableEndpoint<?>>, basePath: String)
+    -collectLinks(links: Map<String, Link>, endpoint: ExposableWebEndpoint, normalizedUrl: String)
+    -createLink(requestUrl: String, operation: WebOperation) Link
+    -createLink(requestUrl: String, path: String) Link
+    -normalizeRequestUrl(requestUrl: String) String
+    +resolveLinks(requestUrl: String) Map<String, Link>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointLinksResolverTests["EndpointLinksResolverTests"] {
+    ~linkResolutionWithTrailingSlashStripsSlashOnSelfLink()
+    ~linkResolutionWithoutTrailingSlash()
+    -linkWithHref(href: String) Condition<Link>
+    -operationWithPath(path: String, id: String) WebOperation
+    ~resolvedLinksContainsALinkForControllerEndpoint()
+    ~resolvedLinksContainsALinkForEachWebEndpointOperation()
+    ~resolvedLinksContainsALinkForServletEndpoint()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointMapping["EndpointMapping"] {
+    -path : String
+    +EndpointMapping(path: String)
+    +createSubPath(path: String) String
+    +getPath() String
+    -normalizePath(path: String) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointMappingTests["EndpointMappingTests"] {
+    ~normalizationAddsALeadingSlash()
+    ~normalizationAddsALeadingSlashAndRemovesATrailingSlash()
+    ~normalizationLeavesAPathWithALeadingSlashAndNoTrailingSlashAsIs()
+    ~normalizationLeavesAnEmptyStringAsIs()
+    ~normalizationRemovesATrailingSlash()
+    ~normalizationTurnsASlashIntoAnEmptyString()
+    ~subPathForAnEmptyStringReturnsBasePath()
+    ~subPathWithALeadingSlashIsSeparatedFromBasePathBySingleSlash()
+    ~subPathWithoutALeadingSlashIsSeparatedFromBasePathBySingleSlash()
+    ~trailingSlashIsRemovedFromASubPath()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointMediaTypes["EndpointMediaTypes"] {
+    +DEFAULT : EndpointMediaTypes
+    -consumed : List<String>
+    -produced : List<String>
+    +EndpointMediaTypes()
+    +EndpointMediaTypes(produced: List<String>, consumed: List<String>)
+    +EndpointMediaTypes(producedAndConsumed: List<String>)
+    +getConsumed() List<String>
+    +getProduced() List<String>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointMediaTypesTests["EndpointMediaTypesTests"] {
+    -V2_JSON : String
+    -V3_JSON : String
+    ~createFromProducedAndConsumedUsesSameListForBoth()
+    ~createWhenConsumedIsNullShouldThrowException()
+    ~createWhenProducedIsNullShouldThrowException()
+    ~defaultReturnsExpectedProducedAndConsumedTypes()
+    ~getConsumedShouldReturnConsumed()
+    ~getProducedShouldReturnProduced()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointServlet["EndpointServlet"] {
+    -initParameters : Map<String, String>
+    -loadOnStartup : int
+    -servlet : Servlet
+    +EndpointServlet(servlet: Class<? extends Servlet>)
+    +EndpointServlet(servlet: Servlet)
+    -EndpointServlet(servlet: Servlet, initParameters: Map<String, String>, loadOnStartup: int)
+    ~getInitParameters() Map<String, String>
+    ~getLoadOnStartup() int
+    ~getServlet() Servlet
+    -instantiateClass(servlet: Class<? extends Servlet>) Servlet
+    +withInitParameter(name: String, value: String) EndpointServlet
+    +withInitParameters(initParameters: Map<String, String>) EndpointServlet
+    +withLoadOnStartup(loadOnStartup: int) EndpointServlet
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointServletTests["EndpointServletTests"] {
+    ~createWhenServletClassIsNullShouldThrowException()
+    ~createWhenServletIsNullShouldThrowException()
+    ~createWithServletClassShouldCreateServletInstance()
+    ~getServletShouldGetServlet()
+    ~withInitParameterEmptyName()
+    ~withInitParameterNullName()
+    ~withInitParameterShouldReturnNewInstance()
+    ~withInitParameterWhenHasExistingShouldMergeParameters()
+    ~withInitParametersEmptyName()
+    ~withInitParametersNullName()
+    ~withInitParametersShouldCreateNewInstance()
+    ~withInitParametersWhenHasExistingShouldMergeParameters()
+    ~withLoadOnStartupNotSetShouldReturnDefaultValue()
+    ~withLoadOnStartupSetShouldReturnValue()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_EndpointServletTests_TestServlet["EndpointServletTests.TestServlet"] {
+    +service(req: ServletRequest, res: ServletResponse)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_ExposableServletEndpoint["ExposableServletEndpoint"] {
+    <<interface>>
+    ~getEndpointServlet() EndpointServlet
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_ExposableWebEndpoint["ExposableWebEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_Link["Link"] {
+    -href : String
+    -templated : boolean
+    +Link(href: String)
+    +getHref() String
+    +isTemplated() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_LinkTests["LinkTests"] {
+    ~createWhenHrefIsNullShouldThrowException()
+    ~getHrefShouldReturnHref()
+    ~isTemplatedWhenContainsNoPlaceholderShouldReturnFalse()
+    ~isTemplatedWhenContainsPlaceholderShouldReturnTrue()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoint["PathMappedEndpoint"] {
+    <<interface>>
+    ~getRootPath() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoints["PathMappedEndpoints"] {
+    -basePath : String
+    -endpoints : Map<EndpointId, PathMappedEndpoint>
+    +PathMappedEndpoints(basePath: String, supplier: EndpointsSupplier<?>)
+    +PathMappedEndpoints(basePath: String, suppliers: Collection<EndpointsSupplier<?>>)
+    +getAllPaths() Collection<String>
+    +getAllRootPaths() Collection<String>
+    +getBasePath() String
+    +getEndpoint(endpointId: EndpointId) PathMappedEndpoint
+    -getEndpoints(suppliers: Collection<EndpointsSupplier<?>>) Map<EndpointId, PathMappedEndpoint>
+    -getPath(endpoint: PathMappedEndpoint) String
+    +getPath(endpointId: EndpointId) String
+    +getRootPath(endpointId: EndpointId) String
+    +iterator() Iterator<PathMappedEndpoint>
+    +stream() Stream<PathMappedEndpoint>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpointsTests["PathMappedEndpointsTests"] {
+    -createTestMapped(basePath: String) PathMappedEndpoints
+    ~createWhenSupplierIsNullShouldThrowException()
+    ~createWhenSuppliersIsNullShouldThrowException()
+    ~getAllPathsShouldReturnAllPaths()
+    ~getAllRootPathsShouldReturnAllPaths()
+    ~getEndpointWhenContainsIdShouldReturnPathMappedEndpoint()
+    ~getEndpointWhenMissingIdShouldReturnNull()
+    ~getPathWhenContainsIdShouldReturnRootPath()
+    ~getPathWhenMissingIdShouldReturnNull()
+    ~getRootPathWhenContainsIdShouldReturnRootPath()
+    ~getRootPathWhenMissingIdShouldReturnNull()
+    ~iteratorShouldReturnPathMappedEndpoints()
+    -mockEndpoint(id: EndpointId) TestEndpoint
+    -mockEndpoint(id: EndpointId, rootPath: String) TestPathMappedEndpoint
+    ~streamShouldReturnPathMappedEndpoints()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpointsTests_TestEndpoint["PathMappedEndpointsTests.TestEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpointsTests_TestPathMappedEndpoint["PathMappedEndpointsTests.TestPathMappedEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_PathMapper["PathMapper"] {
+    <<interface>>
+    ~getRootPath(endpointId: EndpointId) String
+    ~getRootPath(pathMappers: List<PathMapper>, endpointId: EndpointId) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_ServletEndpointRegistrar["ServletEndpointRegistrar"] {
+    -basePath : String
+    -logger : Log
+    -servletEndpoints : Collection<ExposableServletEndpoint>
+    +ServletEndpointRegistrar(basePath: String, servletEndpoints: Collection<ExposableServletEndpoint>)
+    -cleanBasePath(basePath: String) String
+    +onStartup(servletContext: ServletContext)
+    -register(servletContext: ServletContext, endpoint: ExposableServletEndpoint)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_ServletEndpointRegistrarTests["ServletEndpointRegistrarTests"] {
+    -dynamic : Dynamic
+    -servlet : ArgumentCaptor<Servlet>
+    -servletContext : ServletContext
+    -assertBasePath(basePath: String, expectedMapping: String)
+    ~createWhenServletEndpointsIsNullShouldThrowException()
+    -mockEndpoint(endpointServlet: EndpointServlet) ExposableServletEndpoint
+    ~onStartupShouldRegisterServlets()
+    ~onStartupWhenHasBasePathShouldIncludeBasePath()
+    ~onStartupWhenHasEmptyBasePathShouldPrefixWithSlash()
+    ~onStartupWhenHasInitParametersShouldRegisterInitParameters()
+    ~onStartupWhenHasLoadOnStartupShouldRegisterLoadOnStartup()
+    ~onStartupWhenHasNotLoadOnStartupShouldRegisterDefaultValue()
+    ~onStartupWhenHasRootBasePathShouldNotAddDuplicateSlash()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_ServletEndpointRegistrarTests_TestServlet["ServletEndpointRegistrarTests.TestServlet"] {
+    +service(req: ServletRequest, res: ServletResponse)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebEndpointHttpMethod["WebEndpointHttpMethod"]
+  class java_org_springframework_boot_actuate_endpoint_web_WebEndpointResponse["WebEndpointResponse"] {
+    +STATUS_BAD_REQUEST : int
+    +STATUS_INTERNAL_SERVER_ERROR : int
+    +STATUS_NOT_FOUND : int
+    +STATUS_NO_CONTENT : int
+    +STATUS_OK : int
+    +STATUS_SERVICE_UNAVAILABLE : int
+    +STATUS_TOO_MANY_REQUESTS : int
+    -body : T
+    -contentType : MimeType
+    -status : int
+    +WebEndpointResponse()
+    +WebEndpointResponse(body: T)
+    +WebEndpointResponse(body: T, contentType: MimeType)
+    +WebEndpointResponse(body: T, producible: Producible<?>)
+    +WebEndpointResponse(body: T, status: int)
+    +WebEndpointResponse(body: T, status: int, contentType: MimeType)
+    +WebEndpointResponse(status: int)
+    +getBody() T
+    +getContentType() MimeType
+    +getStatus() int
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebEndpointResponseTests["WebEndpointResponseTests"] {
+    ~createWithBodyAndStatusShouldReturnStatusAndBody()
+    ~createWithBodyShouldReturnBody()
+    ~createWithNoParamsShouldReturn200()
+    ~createWithStatusShouldReturnStatus()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebEndpointsSupplier["WebEndpointsSupplier"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebOperation["WebOperation"] {
+    <<interface>>
+    ~getId() String
+    ~getRequestPredicate() WebOperationRequestPredicate
+    ~isBlocking() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebOperationRequestPredicate["WebOperationRequestPredicate"] {
+    -ALL_REMAINING_PATH_SEGMENTS_VAR_PATTERN : Pattern
+    -PATH_VAR_PATTERN : Pattern
+    -canonicalPath : String
+    -consumes : Collection<String>
+    -httpMethod : WebEndpointHttpMethod
+    -matchAllRemainingPathSegmentsVariable : String
+    -path : String
+    -produces : Collection<String>
+    +WebOperationRequestPredicate(path: String, httpMethod: WebEndpointHttpMethod, consumes: Collection<String>, produces: Collection<String>)
+    +equals(obj: Object) boolean
+    -extractCanonicalPath(path: String) String
+    -extractMatchAllRemainingPathSegmentsVariable(path: String) String
+    +getConsumes() Collection<String>
+    +getHttpMethod() WebEndpointHttpMethod
+    +getMatchAllRemainingPathSegmentsVariable() String
+    +getPath() String
+    +getProduces() Collection<String>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebOperationRequestPredicateTests["WebOperationRequestPredicateTests"] {
+    ~predicateWithNoPathVariableDoesNotReturnMatchAllRemainingPathSegmentsVariable()
+    -predicateWithPath(path: String) WebOperationRequestPredicate
+    ~predicateWithRegularPathVariableDoesNotReturnMatchAllRemainingPathSegmentsVariable()
+    ~predicateWithWildcardPathVariableReturnsMatchAllRemainingPathSegmentsVariable()
+    ~predicatesWhereOneHasAPathAndTheOtherHasAVariableAreNotEqual()
+    ~predicatesWithDifferentPathsAreNotEqual()
+    ~predicatesWithIdenticalPathsAreEqual()
+    ~predicatesWithIdenticalPathsWithVariablesAreEqual()
+    ~predicatesWithMultiplePathVariablesInTheSamePlaceAreEqual()
+    ~predicatesWithSinglePathVariablesInTheSamePlaceAreEqual()
+    ~predicatesWithSingleWildcardPathVariableAndRegularVariableInTheSamePlaceAreNotEqual()
+    ~predicatesWithSingleWildcardPathVariablesInTheSamePlaceAreEqual()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebServerNamespace["WebServerNamespace"] {
+    +MANAGEMENT : WebServerNamespace
+    +SERVER : WebServerNamespace
+    -value : String
+    -WebServerNamespace(value: String)
+    +equals(obj: Object) boolean
+    +from(value: String) WebServerNamespace
+    +getValue() String
+    +hashCode() int
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_WebServerNamespaceTests["WebServerNamespaceTests"] {
+    ~fromWhenValueHasText()
+    ~fromWhenValueIsEmpty()
+    ~fromWhenValueIsNull()
+    ~namespaceWithDifferentValuesAreNotEqual()
+    ~namespaceWithSameValueAreEqual()
+  }
+  java_org_springframework_boot_actuate_endpoint_web_EndpointMediaTypes --* java_org_springframework_boot_actuate_endpoint_web_EndpointMediaTypes : DEFAULT
+  java_org_springframework_boot_actuate_endpoint_web_ExposableServletEndpoint --|> java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoint
+  java_org_springframework_boot_actuate_endpoint_web_ExposableWebEndpoint --|> java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoint
+  java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoints --> java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoint : endpoints
+  java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpointsTests_TestPathMappedEndpoint --|> java_org_springframework_boot_actuate_endpoint_web_PathMappedEndpoint
+  java_org_springframework_boot_actuate_endpoint_web_ServletEndpointRegistrar --> java_org_springframework_boot_actuate_endpoint_web_ExposableServletEndpoint : servletEndpoints
+  java_org_springframework_boot_actuate_endpoint_web_WebOperationRequestPredicate --> java_org_springframework_boot_actuate_endpoint_web_WebEndpointHttpMethod : httpMethod
+  java_org_springframework_boot_actuate_endpoint_web_WebServerNamespace --* java_org_springframework_boot_actuate_endpoint_web_WebServerNamespace : MANAGEMENT
+  java_org_springframework_boot_actuate_endpoint_web_WebServerNamespace --* java_org_springframework_boot_actuate_endpoint_web_WebServerNamespace : SERVER

@@ -1,0 +1,88 @@
+classDiagram
+  class java_org_springframework_boot_context_event_ApplicationContextInitializedEvent["ApplicationContextInitializedEvent"] {
+    -context : ConfigurableApplicationContext
+    +ApplicationContextInitializedEvent(application: SpringApplication, args: String[], context: ConfigurableApplicationContext)
+    +getApplicationContext() ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_context_event_ApplicationEnvironmentPreparedEvent["ApplicationEnvironmentPreparedEvent"] {
+    -bootstrapContext : ConfigurableBootstrapContext
+    -environment : ConfigurableEnvironment
+    +ApplicationEnvironmentPreparedEvent(bootstrapContext: ConfigurableBootstrapContext, application: SpringApplication, args: String[], environment: ConfigurableEnvironment)
+    +getBootstrapContext() ConfigurableBootstrapContext
+    +getEnvironment() ConfigurableEnvironment
+  }
+  class java_org_springframework_boot_context_event_ApplicationFailedEvent["ApplicationFailedEvent"] {
+    -context : ConfigurableApplicationContext
+    -exception : Throwable
+    +ApplicationFailedEvent(application: SpringApplication, args: String[], context: ConfigurableApplicationContext, exception: Throwable)
+    +getApplicationContext() ConfigurableApplicationContext
+    +getException() Throwable
+  }
+  class java_org_springframework_boot_context_event_ApplicationPreparedEvent["ApplicationPreparedEvent"] {
+    -context : ConfigurableApplicationContext
+    +ApplicationPreparedEvent(application: SpringApplication, args: String[], context: ConfigurableApplicationContext)
+    +getApplicationContext() ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_context_event_ApplicationReadyEvent["ApplicationReadyEvent"] {
+    -context : ConfigurableApplicationContext
+    -timeTaken : Duration
+    +ApplicationReadyEvent(application: SpringApplication, args: String[], context: ConfigurableApplicationContext, timeTaken: Duration)
+    +getApplicationContext() ConfigurableApplicationContext
+    +getTimeTaken() Duration
+  }
+  class java_org_springframework_boot_context_event_ApplicationStartedEvent["ApplicationStartedEvent"] {
+    -context : ConfigurableApplicationContext
+    -timeTaken : Duration
+    +ApplicationStartedEvent(application: SpringApplication, args: String[], context: ConfigurableApplicationContext, timeTaken: Duration)
+    +getApplicationContext() ConfigurableApplicationContext
+    +getTimeTaken() Duration
+  }
+  class java_org_springframework_boot_context_event_ApplicationStartingEvent["ApplicationStartingEvent"] {
+    -bootstrapContext : ConfigurableBootstrapContext
+    +ApplicationStartingEvent(bootstrapContext: ConfigurableBootstrapContext, application: SpringApplication, args: String[])
+    +getBootstrapContext() ConfigurableBootstrapContext
+  }
+  class java_org_springframework_boot_context_event_EventPublishingRunListener["EventPublishingRunListener"] {
+    -application : SpringApplication
+    -args : String[]
+    -initialMulticaster : SimpleApplicationEventMulticaster
+    ~EventPublishingRunListener(application: SpringApplication, args: String[])
+    +contextLoaded(context: ConfigurableApplicationContext)
+    +contextPrepared(context: ConfigurableApplicationContext)
+    +environmentPrepared(bootstrapContext: ConfigurableBootstrapContext, environment: ConfigurableEnvironment)
+    +failed(context: ConfigurableApplicationContext, exception: Throwable)
+    +getOrder() int
+    -multicastInitialEvent(event: ApplicationEvent)
+    +ready(context: ConfigurableApplicationContext, timeTaken: Duration)
+    -refreshApplicationListeners()
+    +started(context: ConfigurableApplicationContext, timeTaken: Duration)
+    +starting(bootstrapContext: ConfigurableBootstrapContext)
+  }
+  class java_org_springframework_boot_context_event_EventPublishingRunListener_LoggingErrorHandler["EventPublishingRunListener.LoggingErrorHandler"] {
+    -logger : Log
+    +handleError(throwable: Throwable)
+  }
+  class java_org_springframework_boot_context_event_EventPublishingRunListenerTests["EventPublishingRunListenerTests"] {
+    ~initialEventListenerCanAddAdditionalListenersToApplication()
+    ~shouldPublishLifecycleEvents()
+  }
+  class java_org_springframework_boot_context_event_EventPublishingRunListenerTests_TestApplicationListener["EventPublishingRunListenerTests.TestApplicationListener"] {
+    -events : Deque<ApplicationEvent>
+    ~assertReceivedEvent()
+    ~assertReceivedNoEvents()
+    +onApplicationEvent(event: ApplicationEvent)
+  }
+  class java_org_springframework_boot_context_event_SpringApplicationEvent["SpringApplicationEvent"] {
+    <<abstract>>
+    -args : String[]
+    +SpringApplicationEvent(application: SpringApplication, args: String[])
+    +getArgs() String[]
+    +getSpringApplication() SpringApplication
+  }
+  java_org_springframework_boot_context_event_ApplicationContextInitializedEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationEnvironmentPreparedEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationFailedEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationPreparedEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationReadyEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationStartedEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent
+  java_org_springframework_boot_context_event_ApplicationStartingEvent --|> java_org_springframework_boot_context_event_SpringApplicationEvent

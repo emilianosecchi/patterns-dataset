@@ -1,0 +1,1174 @@
+classDiagram
+  class java_org_springframework_boot_AbstractApplicationEnvironmentTests["AbstractApplicationEnvironmentTests"] {
+    <<abstract>>
+    #createEnvironment() StandardEnvironment
+    ~getActiveProfilesDoesNotResolveProperty()
+    ~getDefaultProfilesDoesNotResolveProperty()
+    ~propertyResolverIsOptimizedForConfigurationProperties()
+  }
+  class java_org_springframework_boot_ApplicationArguments["ApplicationArguments"] {
+    <<interface>>
+    ~containsOption(name: String) boolean
+    ~getNonOptionArgs() List<String>
+    ~getOptionNames() Set<String>
+    ~getOptionValues(name: String) List<String>
+    ~getSourceArgs() String[]
+  }
+  class java_org_springframework_boot_ApplicationContextFactory["ApplicationContextFactory"] {
+    <<interface>>
+    ~DEFAULT : ApplicationContextFactory
+    ~create(webApplicationType: WebApplicationType) ConfigurableApplicationContext
+    ~createEnvironment(webApplicationType: WebApplicationType) ConfigurableEnvironment
+    ~getEnvironmentType(webApplicationType: WebApplicationType) Class<? extends ConfigurableEnvironment>
+    ~of(supplier: Supplier<ConfigurableApplicationContext>) ApplicationContextFactory
+    ~ofContextClass(contextClass: Class<? extends ConfigurableApplicationContext>) ApplicationContextFactory
+  }
+  class java_org_springframework_boot_ApplicationEnvironment["ApplicationEnvironment"] {
+    #createPropertyResolver(propertySources: MutablePropertySources) ConfigurablePropertyResolver
+    #doGetActiveProfilesProperty() String
+    #doGetDefaultProfilesProperty() String
+  }
+  class java_org_springframework_boot_ApplicationEnvironmentTests["ApplicationEnvironmentTests"] {
+    #createEnvironment() StandardEnvironment
+  }
+  class java_org_springframework_boot_ApplicationRunner["ApplicationRunner"] {
+    <<interface>>
+    ~run(args: ApplicationArguments)
+  }
+  class java_org_springframework_boot_Banner["Banner"] {
+    <<interface>>
+    ~printBanner(environment: Environment, sourceClass: Class<?>, out: PrintStream)
+  }
+  class java_org_springframework_boot_Banner_Mode["Banner.Mode"]
+  class java_org_springframework_boot_BannerTests["BannerTests"] {
+    -context : ConfigurableApplicationContext
+    -sourceClassCaptor : ArgumentCaptor<Class<?>>
+    ~cleanUp()
+    -createSpringApplication() SpringApplication
+    ~testBannerInContext()
+    ~testCustomBanner(output: CapturedOutput)
+    ~testCustomBannerInContext()
+    ~testDefaultBanner(output: CapturedOutput)
+    ~testDefaultBannerInLog(output: CapturedOutput)
+    ~testDisableBannerInContext()
+  }
+  class java_org_springframework_boot_BannerTests_Config["BannerTests.Config"]
+  class java_org_springframework_boot_BannerTests_DummyBanner["BannerTests.DummyBanner"] {
+    +printBanner(environment: Environment, sourceClass: Class<?>, out: PrintStream)
+  }
+  class java_org_springframework_boot_BeanDefinitionLoader["BeanDefinitionLoader"] {
+    -GROOVY_CLOSURE_PATTERN : Pattern
+    -annotatedReader : AnnotatedBeanDefinitionReader
+    -groovyReader : BeanDefinitionReader
+    -resourceLoader : ResourceLoader
+    -scanner : ClassPathBeanDefinitionScanner
+    -sources : Object[]
+    -xmlReader : AbstractBeanDefinitionReader
+    ~BeanDefinitionLoader(registry: BeanDefinitionRegistry)
+    -findPackage(source: CharSequence) Package
+    -findResources(source: String) Resource[]
+    -hasNoConstructors(type: Class<?>) boolean
+    -isEligible(type: Class<?>) boolean
+    -isGroovyClosure(type: Class<?>) boolean
+    -isGroovyPresent() boolean
+    -isLoadCandidate(resource: Resource) boolean
+    ~load()
+    -load(source: CharSequence)
+    -load(source: Class<?>)
+    -load(source: Object)
+    -load(source: Package)
+    -load(source: Resource)
+    -loadAsResources(resolvedSource: String) boolean
+    ~setBeanNameGenerator(beanNameGenerator: BeanNameGenerator)
+    ~setEnvironment(environment: ConfigurableEnvironment)
+    ~setResourceLoader(resourceLoader: ResourceLoader)
+  }
+  class java_org_springframework_boot_BeanDefinitionLoader_ClassExcludeFilter["BeanDefinitionLoader.ClassExcludeFilter"] {
+    -classNames : Set<String>
+    ~ClassExcludeFilter()
+    #matchClassName(className: String) boolean
+  }
+  class java_org_springframework_boot_BeanDefinitionLoader_GroovyBeanDefinitionSource["BeanDefinitionLoader.GroovyBeanDefinitionSource"] {
+    <<interface>>
+    ~getBeans() Closure<?>
+  }
+  class java_org_springframework_boot_BeanDefinitionLoaderTests["BeanDefinitionLoaderTests"] {
+    -registry : StaticApplicationContext
+    ~anonymousClassNotLoaded()
+    ~cleanUp()
+    -load(loader: BeanDefinitionLoader) int
+    ~loadClass()
+    ~loadClassName()
+    ~loadGroovyName()
+    ~loadGroovyResource()
+    ~loadGroovyResourceWithNamespace()
+    ~loadJsr330Class()
+    ~loadPackage()
+    ~loadPackageAndClassDoesNotDoubleAdd()
+    ~loadPackageName()
+    ~loadPackageNameWithoutDot()
+    ~loadResourceName()
+    ~loadXmlResource()
+    ~setup()
+  }
+  class java_org_springframework_boot_BootstrapContext["BootstrapContext"] {
+    <<interface>>
+    ~get(type: Class<T>) T
+    ~getOrElse(type: Class<T>, other: T) T
+    ~getOrElseSupply(type: Class<T>, other: Supplier<T>) T
+    ~getOrElseThrow(type: Class<T>, exceptionSupplier: Supplier<? extends X>) T
+    ~isRegistered(type: Class<T>) boolean
+  }
+  class java_org_springframework_boot_BootstrapContextClosedEvent["BootstrapContextClosedEvent"] {
+    -applicationContext : ConfigurableApplicationContext
+    ~BootstrapContextClosedEvent(source: BootstrapContext, applicationContext: ConfigurableApplicationContext)
+    +getApplicationContext() ConfigurableApplicationContext
+    +getBootstrapContext() BootstrapContext
+  }
+  class java_org_springframework_boot_BootstrapRegistry["BootstrapRegistry"] {
+    <<interface>>
+    ~addCloseListener(listener: ApplicationListener<BootstrapContextClosedEvent>)
+    ~getRegisteredInstanceSupplier(type: Class<T>) InstanceSupplier<T>
+    ~isRegistered(type: Class<T>) boolean
+    ~register(type: Class<T>, instanceSupplier: InstanceSupplier<T>)
+    ~registerIfAbsent(type: Class<T>, instanceSupplier: InstanceSupplier<T>)
+  }
+  class java_org_springframework_boot_BootstrapRegistry_InstanceSupplier["BootstrapRegistry.InstanceSupplier"] {
+    <<interface>>
+    ~from(supplier: Supplier<T>) InstanceSupplier<T>
+    ~get(context: BootstrapContext) T
+    ~getScope() Scope
+    ~of(instance: T) InstanceSupplier<T>
+    ~withScope(scope: Scope) InstanceSupplier<T>
+  }
+  class java_org_springframework_boot_BootstrapRegistry_Scope["BootstrapRegistry.Scope"]
+  class java_org_springframework_boot_BootstrapRegistryInitializer["BootstrapRegistryInitializer"] {
+    <<interface>>
+    ~initialize(registry: BootstrapRegistry)
+  }
+  class java_org_springframework_boot_ClearCachesApplicationListener["ClearCachesApplicationListener"] {
+    -clearClassLoaderCaches(classLoader: ClassLoader)
+    +onApplicationEvent(event: ContextRefreshedEvent)
+  }
+  class java_org_springframework_boot_CommandLineRunner["CommandLineRunner"] {
+    <<interface>>
+    ~run()
+  }
+  class java_org_springframework_boot_ConfigurableBootstrapContext["ConfigurableBootstrapContext"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_DefaultApplicationArguments["DefaultApplicationArguments"] {
+    -args : String[]
+    -source : Source
+    +DefaultApplicationArguments()
+    +containsOption(name: String) boolean
+    +getNonOptionArgs() List<String>
+    +getOptionNames() Set<String>
+    +getOptionValues(name: String) List<String>
+    +getSourceArgs() String[]
+  }
+  class java_org_springframework_boot_DefaultApplicationArguments_Source["DefaultApplicationArguments.Source"] {
+    ~Source(args: String[])
+    +getNonOptionArgs() List<String>
+    +getOptionValues(name: String) List<String>
+  }
+  class java_org_springframework_boot_DefaultApplicationArgumentsTests["DefaultApplicationArgumentsTests"] {
+    -ARGS : String[]
+    ~argumentsMustNotBeNull()
+    ~containsOption()
+    ~getArgs()
+    ~getNoNonOptionArgs()
+    ~getNonOptionArgs()
+    ~getOptionValues()
+    ~optionNames()
+  }
+  class java_org_springframework_boot_DefaultApplicationContextFactory["DefaultApplicationContextFactory"] {
+    +create(webApplicationType: WebApplicationType) ConfigurableApplicationContext
+    -createDefaultApplicationContext() ConfigurableApplicationContext
+    +createEnvironment(webApplicationType: WebApplicationType) ConfigurableEnvironment
+    +getEnvironmentType(webApplicationType: WebApplicationType) Class<? extends ConfigurableEnvironment>
+    -getFromSpringFactories(webApplicationType: WebApplicationType, action: BiFunction<ApplicationContextFactory, WebApplicationType, T>, defaultResult: Supplier<T>) T
+  }
+  class java_org_springframework_boot_DefaultBootstrapContext["DefaultBootstrapContext"] {
+    -events : ApplicationEventMulticaster
+    -instanceSuppliers : Map<Class<?>, InstanceSupplier<?>>
+    -instances : Map<Class<?>, Object>
+    +addCloseListener(listener: ApplicationListener<BootstrapContextClosedEvent>)
+    +close(applicationContext: ConfigurableApplicationContext)
+    +get(type: Class<T>) T
+    -getInstance(type: Class<T>, instanceSupplier: InstanceSupplier<?>) T
+    +getOrElse(type: Class<T>, other: T) T
+    +getOrElseSupply(type: Class<T>, other: Supplier<T>) T
+    +getOrElseThrow(type: Class<T>, exceptionSupplier: Supplier<? extends X>) T
+    +getRegisteredInstanceSupplier(type: Class<T>) InstanceSupplier<T>
+    +isRegistered(type: Class<T>) boolean
+    +register(type: Class<T>, instanceSupplier: InstanceSupplier<T>)
+    -register(type: Class<T>, instanceSupplier: InstanceSupplier<T>, replaceExisting: boolean)
+    +registerIfAbsent(type: Class<T>, instanceSupplier: InstanceSupplier<T>)
+  }
+  class java_org_springframework_boot_DefaultBootstrapContextTests["DefaultBootstrapContextTests"] {
+    -applicationContext : StaticApplicationContext
+    -context : DefaultBootstrapContext
+    -counter : AtomicInteger
+    ~addCloseListenerIgnoresMultipleCallsWithSameListener()
+    ~closeMulticastsEventToListeners()
+    ~getOrElseCreatesReturnsOnlyOneInstance()
+    ~getOrElseSupplyCreatesOnlyOneInstance()
+    ~getOrElseSupplyWhenNoRegistrationReturnsSupplied()
+    ~getOrElseSupplyWhenRegisteredAsNullReturnsNull()
+    ~getOrElseThrowCreatesOnlyOneInstance()
+    ~getOrElseThrowWhenNoRegistrationThrowsSuppliedException()
+    ~getOrElseThrowWhenRegisteredAsNullReturnsNull()
+    ~getOrElseWhenNoRegistrationReturnsOther()
+    ~getOrElseWhenRegisteredAsNullReturnsNull()
+    ~getRegisteredInstanceSupplierWhenNotRegisteredReturnsNull()
+    ~getRegisteredInstanceSupplierWhenRegisteredReturnsRegistration()
+    ~getWhenNoRegistrationThrowsIllegalStateException()
+    ~getWhenPrototypeCreatesOnlyNewInstances()
+    ~getWhenRegisteredAsNullReturnsNull()
+    ~getWhenSingletonCreatesOnlyOneInstance()
+    ~instanceSupplierGetScopeWhenNotConfiguredReturnsSingleton()
+    ~instanceSupplierWithScopeChangesScope()
+    -integerAsString(context: BootstrapContext) String
+    ~isRegisteredWhenNotRegisteredReturnsFalse()
+    ~isRegisteredWhenRegisteredReturnsTrue()
+    ~registerIfAbsentWhenAbsentRegisters()
+    ~registerIfAbsentWhenPresentDoesNotRegister()
+    ~registerWhenAlreadyCreatedThrowsException()
+    ~registerWhenAlreadyRegisteredRegistersReplacedInstance()
+    ~registerWhenNotAlreadyRegisteredRegistersInstance()
+    ~registerWhenPrototypeAlreadyCreatedReplacesInstance()
+    ~registerWhenRegistrationIsNullThrowException()
+    ~registerWhenSingletonAlreadyCreatedThrowsException()
+    ~registerWhenTypeIsNullThrowsException()
+    ~registerWithDependencyRegistersInstance()
+    ~testName()
+  }
+  class java_org_springframework_boot_DefaultBootstrapContextTests_CloseListenerAssert["DefaultBootstrapContextTests.CloseListenerAssert"] {
+    ~CloseListenerAssert(actual: TestCloseListener)
+    ~hasApplicationContextSameAs(applicationContext: ApplicationContext) CloseListenerAssert
+    ~hasBootstrapContextSameAs(bootstrapContext: BootstrapContext) CloseListenerAssert
+    ~wasCalledOnlyOnce() CloseListenerAssert
+    ~wasNotCalled() CloseListenerAssert
+  }
+  class java_org_springframework_boot_DefaultBootstrapContextTests_TestCloseListener["DefaultBootstrapContextTests.TestCloseListener"] {
+    -applicationContext : ConfigurableApplicationContext
+    -bootstrapContext : BootstrapContext
+    -called : int
+    +assertThat() CloseListenerAssert
+    +onApplicationEvent(event: BootstrapContextClosedEvent)
+  }
+  class java_org_springframework_boot_DefaultPropertiesPropertySource["DefaultPropertiesPropertySource"] {
+    +NAME : String
+    +DefaultPropertiesPropertySource(source: Map<String, Object>)
+    +addOrMerge(source: Map<String, Object>, sources: MutablePropertySources)
+    +hasMatchingName(propertySource: PropertySource<?>) boolean
+    +ifNotEmpty(source: Map<String, Object>, action: Consumer<DefaultPropertiesPropertySource>)
+    -mergeIfPossible(source: Map<String, Object>, sources: MutablePropertySources, resultingSource: Map<String, Object>)
+    +moveToEnd(environment: ConfigurableEnvironment)
+    +moveToEnd(propertySources: MutablePropertySources)
+  }
+  class java_org_springframework_boot_DefaultPropertiesPropertySourceTests["DefaultPropertiesPropertySourceTests"] {
+    -action : Consumer<DefaultPropertiesPropertySource>
+    -captor : ArgumentCaptor<DefaultPropertiesPropertySource>
+    ~addOrMergeWhenExistingFoundShouldMerge()
+    ~addOrMergeWhenExistingNotFoundShouldAdd()
+    ~addOrMergeWhenExistingNotMapPropertySourceShouldNotMerge()
+    ~createCreatesSource()
+    ~hasMatchingNameWhenNameDoesNotMatchReturnsFalse()
+    ~hasMatchingNameWhenNameMatchesReturnsTrue()
+    ~hasMatchingNameWhenPropertySourceIsNullReturnsFalse()
+    ~ifNotEmptyHasValueCallsAction()
+    ~ifNotEmptyWhenEmptyDoesNotCallAction()
+    ~ifNotEmptyWhenNullDoesNotCallAction()
+    ~moveToEndWhenNotPresentDoesNothing()
+    ~moveToEndWhenPresentMovesToEnd()
+    ~nameIsDefaultProperties()
+  }
+  class java_org_springframework_boot_EnvironmentConverter["EnvironmentConverter"] {
+    -CONFIGURABLE_WEB_ENVIRONMENT_CLASS : String
+    -SERVLET_ENVIRONMENT_SOURCE_NAMES : Set<String>
+    -classLoader : ClassLoader
+    ~EnvironmentConverter(classLoader: ClassLoader)
+    -convertEnvironment(environment: ConfigurableEnvironment, type: Class<? extends ConfigurableEnvironment>) ConfigurableEnvironment
+    ~convertEnvironmentIfNecessary(environment: ConfigurableEnvironment, type: Class<? extends ConfigurableEnvironment>) ConfigurableEnvironment
+    -copyPropertySources(source: ConfigurableEnvironment, target: ConfigurableEnvironment)
+    -createEnvironment(type: Class<? extends ConfigurableEnvironment>) ConfigurableEnvironment
+    -isServletEnvironment(conversionType: Class<?>, classLoader: ClassLoader) boolean
+    -removePropertySources(propertySources: MutablePropertySources, isServletEnvironment: boolean)
+  }
+  class java_org_springframework_boot_EnvironmentConverterTests["EnvironmentConverterTests"] {
+    -environmentConverter : EnvironmentConverter
+    ~convertedEnvironmentHasSameActiveProfiles()
+    ~convertedEnvironmentHasSameConversionService()
+    ~envClassSameShouldReturnEnvironmentUnconverted()
+    ~envClassSameShouldReturnEnvironmentUnconvertedEvenForWeb()
+    ~servletPropertySourcesAreNotCopiedOverIfNotWebEnvironment()
+    ~servletPropertySourcesArePresentWhenTypeToConvertIsWeb()
+    ~standardServletEnvironmentIsConverted()
+  }
+  class java_org_springframework_boot_ExitCodeEvent["ExitCodeEvent"] {
+    -exitCode : int
+    +ExitCodeEvent(source: Object, exitCode: int)
+    +getExitCode() int
+  }
+  class java_org_springframework_boot_ExitCodeExceptionMapper["ExitCodeExceptionMapper"] {
+    <<interface>>
+    ~getExitCode(exception: Throwable) int
+  }
+  class java_org_springframework_boot_ExitCodeGenerator["ExitCodeGenerator"] {
+    <<interface>>
+    ~getExitCode() int
+  }
+  class java_org_springframework_boot_ExitCodeGenerators["ExitCodeGenerators"] {
+    -generators : List<ExitCodeGenerator>
+    ~add(exception: Throwable, mapper: ExitCodeExceptionMapper)
+    ~add(generator: ExitCodeGenerator)
+    ~addAll()
+    ~addAll(exception: Throwable)
+    ~addAll(exception: Throwable, mappers: Iterable<? extends ExitCodeExceptionMapper>)
+    ~addAll(generators: Iterable<? extends ExitCodeGenerator>)
+    ~getExitCode() int
+    +iterator() Iterator<ExitCodeGenerator>
+  }
+  class java_org_springframework_boot_ExitCodeGenerators_MappedExitCodeGenerator["ExitCodeGenerators.MappedExitCodeGenerator"] {
+    -exception : Throwable
+    -mapper : ExitCodeExceptionMapper
+    ~MappedExitCodeGenerator(exception: Throwable, mapper: ExitCodeExceptionMapper)
+    +getExitCode() int
+  }
+  class java_org_springframework_boot_ExitCodeGeneratorsTests["ExitCodeGeneratorsTests"] {
+    ~addAllWhenGeneratorsIsNullShouldThrowException()
+    ~addWhenGeneratorIsNullShouldThrowException()
+    ~getExitCodeWhenGeneratorThrowsShouldReturnOne()
+    ~getExitCodeWhenNoGeneratorsShouldReturnZero()
+    ~getExitCodeWhenUsingExitCodeExceptionMapperShouldCallMapper()
+    ~getExitCodeWithOrderedGeneratorsReturnsFirstNonZeroExitCode()
+    ~getExitCodeWithUnorderedGeneratorsReturnsFirstNonZeroExitCode()
+    -mockGenerator(exitCode: int) ExitCodeGenerator
+    -mockMapper(exceptionType: Class<?>, exitCode: int) ExitCodeExceptionMapper
+    -orderedMockGenerator(exitCode: int, order: int) ExitCodeGenerator
+  }
+  class java_org_springframework_boot_LazyInitializationBeanFactoryPostProcessor["LazyInitializationBeanFactoryPostProcessor"] {
+    -getBeanType(beanFactory: ConfigurableListableBeanFactory, beanName: String) Class<?>
+    -getFilters(beanFactory: ConfigurableListableBeanFactory) Collection<LazyInitializationExcludeFilter>
+    +getOrder() int
+    -isExcluded(filters: Collection<LazyInitializationExcludeFilter>, beanName: String, beanDefinition: AbstractBeanDefinition, beanType: Class<?>) boolean
+    -postProcess(beanFactory: ConfigurableListableBeanFactory, filters: Collection<LazyInitializationExcludeFilter>, beanName: String, beanDefinition: AbstractBeanDefinition)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_LazyInitializationBeanFactoryPostProcessorTests["LazyInitializationBeanFactoryPostProcessorTests"] {
+    ~whenLazyInitializationIsEnabledThenNormalBeansAreNotInitializedUntilRequired()
+    ~whenLazyInitializationIsEnabledThenSmartInitializingSingletonsAreInitializedDuringRefresh()
+  }
+  class java_org_springframework_boot_LazyInitializationBeanFactoryPostProcessorTests_BeanState["LazyInitializationBeanFactoryPostProcessorTests.BeanState"] {
+    -initializedBeans : List<Class<?>>
+  }
+  class java_org_springframework_boot_LazyInitializationBeanFactoryPostProcessorTests_ExampleBean["LazyInitializationBeanFactoryPostProcessorTests.ExampleBean"] {
+    ~ExampleBean(beanState: BeanState)
+  }
+  class java_org_springframework_boot_LazyInitializationBeanFactoryPostProcessorTests_ExampleSmartInitializingSingleton["LazyInitializationBeanFactoryPostProcessorTests.ExampleSmartInitializingSingleton"] {
+    -callbackInvoked : boolean
+    ~ExampleSmartInitializingSingleton(beanState: BeanState)
+    +afterSingletonsInstantiated()
+  }
+  class java_org_springframework_boot_LazyInitializationExcludeFilter["LazyInitializationExcludeFilter"] {
+    <<interface>>
+    ~forBeanTypes() LazyInitializationExcludeFilter
+    ~isExcluded(beanName: String, beanDefinition: BeanDefinition, beanType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_LazyInitializationExcludeFilterTests["LazyInitializationExcludeFilterTests"] {
+    ~forBeanTypesMatchesTypes()
+  }
+  class java_org_springframework_boot_MockApplicationEnvironment["MockApplicationEnvironment"] {
+    #doGetActiveProfilesProperty() String
+    #doGetDefaultProfilesProperty() String
+  }
+  class java_org_springframework_boot_OverrideSourcesTests["OverrideSourcesTests"] {
+    -context : ConfigurableApplicationContext
+    ~beanInjectedToMainConfiguration()
+    ~cleanUp()
+    ~primaryBeanInjectedProvingSourcesNotOverridden()
+  }
+  class java_org_springframework_boot_OverrideSourcesTests_MainConfiguration["OverrideSourcesTests.MainConfiguration"] {
+    ~Service() Service
+    ~first() TestBean
+  }
+  class java_org_springframework_boot_OverrideSourcesTests_Service["OverrideSourcesTests.Service"] {
+    -bean : TestBean
+  }
+  class java_org_springframework_boot_OverrideSourcesTests_TestBean["OverrideSourcesTests.TestBean"] {
+    -name : String
+    ~TestBean(name: String)
+  }
+  class java_org_springframework_boot_OverrideSourcesTests_TestConfiguration["OverrideSourcesTests.TestConfiguration"] {
+    ~another() TestBean
+  }
+  class java_org_springframework_boot_ResourceBanner["ResourceBanner"] {
+    -logger : Log
+    -resource : Resource
+    +ResourceBanner(resource: Resource)
+    -getAnsiResolver() PropertyResolver
+    #getApplicationTitle(sourceClass: Class<?>) String
+    #getApplicationVersion(sourceClass: Class<?>) String
+    #getBootVersion() String
+    #getPropertyResolvers(environment: Environment, sourceClass: Class<?>) List<PropertyResolver>
+    -getTitleResolver(sourceClass: Class<?>) PropertyResolver
+    -getVersionResolver(sourceClass: Class<?>) PropertyResolver
+    -getVersionString(version: String, format: boolean) String
+    -getVersionsMap(sourceClass: Class<?>) Map<String, Object>
+    +printBanner(environment: Environment, sourceClass: Class<?>, out: PrintStream)
+  }
+  class java_org_springframework_boot_ResourceBannerTests["ResourceBannerTests"] {
+    -printBanner(resource: Resource, bootVersion: String, applicationVersion: String, applicationTitle: String) String
+    ~renderFormattedVersions()
+    ~renderVersions()
+    ~renderWith256Colors()
+    ~renderWith256ColorsButDisabled()
+    ~renderWithColors()
+    ~renderWithColorsButDisabled()
+    ~renderWithTitle()
+    ~renderWithoutFormattedVersions()
+    ~renderWithoutTitle()
+    ~renderWithoutVersions()
+    ~reset()
+  }
+  class java_org_springframework_boot_ResourceBannerTests_MockResourceBanner["ResourceBannerTests.MockResourceBanner"] {
+    -applicationTitle : String
+    -applicationVersion : String
+    -bootVersion : String
+    ~MockResourceBanner(resource: Resource, bootVersion: String, applicationVersion: String, applicationTitle: String)
+    #getApplicationTitle(sourceClass: Class<?>) String
+    #getApplicationVersion(sourceClass: Class<?>) String
+    #getBootVersion() String
+  }
+  class java_org_springframework_boot_SimpleMainTests["SimpleMainTests"] {
+    -SPRING_STARTUP : String
+    ~basePackageScan(output: CapturedOutput)
+    ~configClassContext(output: CapturedOutput)
+    ~emptyApplicationContext()
+    -getArgs() String[]
+    ~mixedContext(output: CapturedOutput)
+    ~xmlContext(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_SpringApplication["SpringApplication"] {
+    +BANNER_LOCATION_PROPERTY : String
+    +BANNER_LOCATION_PROPERTY_VALUE : String
+    -SYSTEM_PROPERTY_JAVA_AWT_HEADLESS : String
+    -addCommandLineProperties : boolean
+    -addConversionService : boolean
+    -additionalProfiles : Set<String>
+    -allowBeanDefinitionOverriding : boolean
+    -allowCircularReferences : boolean
+    -applicationContextFactory : ApplicationContextFactory
+    -applicationHook : ThreadLocal<SpringApplicationHook>
+    -applicationStartup : ApplicationStartup
+    -banner : Banner
+    -bannerMode : Banner.Mode
+    -beanNameGenerator : BeanNameGenerator
+    -bootstrapRegistryInitializers : List<BootstrapRegistryInitializer>
+    -defaultProperties : Map<String, Object>
+    -environment : ConfigurableEnvironment
+    -environmentPrefix : String
+    -headless : boolean
+    -initializers : List<ApplicationContextInitializer<?>>
+    -isCustomEnvironment : boolean
+    -lazyInitialization : boolean
+    -listeners : List<ApplicationListener<?>>
+    -logStartupInfo : boolean
+    -logger : Log
+    -mainApplicationClass : Class<?>
+    -primarySources : Set<Class<?>>
+    -registerShutdownHook : boolean
+    -resourceLoader : ResourceLoader
+    ~shutdownHook : SpringApplicationShutdownHook
+    -sources : Set<String>
+    -webApplicationType : WebApplicationType
+    +SpringApplication()
+    +SpringApplication(resourceLoader: ResourceLoader)
+    -addAotGeneratedInitializerIfNecessary(initializers: List<ApplicationContextInitializer<?>>)
+    +addBootstrapRegistryInitializer(bootstrapRegistryInitializer: BootstrapRegistryInitializer)
+    +addInitializers()
+    +addListeners()
+    +addPrimarySources(additionalPrimarySources: Collection<Class<?>>)
+    #afterRefresh(context: ConfigurableApplicationContext, args: ApplicationArguments)
+    #applyInitializers(context: ConfigurableApplicationContext)
+    -asUnmodifiableOrderedSet(elements: Collection<E>) Set<E>
+    #bindToSpringApplication(environment: ConfigurableEnvironment)
+    -callRunner(runner: ApplicationRunner, args: ApplicationArguments)
+    -callRunner(runner: CommandLineRunner, args: ApplicationArguments)
+    -callRunners(context: ApplicationContext, args: ApplicationArguments)
+    -close(context: ApplicationContext)
+    #configureEnvironment(environment: ConfigurableEnvironment, args: String[])
+    -configureHeadlessProperty()
+    #configureProfiles(environment: ConfigurableEnvironment, args: String[])
+    #configurePropertySources(environment: ConfigurableEnvironment, args: String[])
+    #createApplicationContext() ConfigurableApplicationContext
+    #createBeanDefinitionLoader(registry: BeanDefinitionRegistry, sources: Object[]) BeanDefinitionLoader
+    -createBootstrapContext() DefaultBootstrapContext
+    -deduceEnvironmentClass() Class<? extends ConfigurableEnvironment>
+    -deduceMainApplicationClass() Class<?>
+    +exit(context: ApplicationContext) int
+    -findMainClass(stack: Stream<StackFrame>) Optional<Class<?>>
+    +getAdditionalProfiles() Set<String>
+    +getAllSources() Set<Object>
+    #getApplicationLog() Log
+    +getApplicationStartup() ApplicationStartup
+    -getBeanDefinitionRegistry(context: ApplicationContext) BeanDefinitionRegistry
+    +getClassLoader() ClassLoader
+    +getEnvironmentPrefix() String
+    -getExceptionReporters(context: ConfigurableApplicationContext) Collection<SpringBootExceptionReporter>
+    -getExitCodeFromException(context: ConfigurableApplicationContext, exception: Throwable) int
+    -getExitCodeFromExitCodeGeneratorException(exception: Throwable) int
+    -getExitCodeFromMappedException(context: ConfigurableApplicationContext, exception: Throwable) int
+    +getInitializers() Set<ApplicationContextInitializer<?>>
+    +getListeners() Set<ApplicationListener<?>>
+    +getMainApplicationClass() Class<?>
+    -getOrCreateEnvironment() ConfigurableEnvironment
+    +getResourceLoader() ResourceLoader
+    -getRunListeners(args: String[]) SpringApplicationRunListeners
+    +getShutdownHandlers() SpringApplicationShutdownHandlers
+    +getSources() Set<String>
+    ~getSpringBootExceptionHandler() SpringBootExceptionHandler
+    -getSpringFactoriesInstances(type: Class<T>) List<T>
+    -getSpringFactoriesInstances(type: Class<T>, argumentResolver: ArgumentResolver) List<T>
+    +getWebApplicationType() WebApplicationType
+    -handleExitCode(context: ConfigurableApplicationContext, exception: Throwable)
+    -handleRunFailure(context: ConfigurableApplicationContext, exception: Throwable, listeners: SpringApplicationRunListeners)
+    -isMainThread(currentThread: Thread) boolean
+    #load(context: ApplicationContext, sources: Object[])
+    #logStartupInfo(isRoot: boolean)
+    #logStartupProfileInfo(context: ConfigurableApplicationContext)
+    +main(args: String[])
+    #postProcessApplicationContext(context: ConfigurableApplicationContext)
+    -prepareContext(bootstrapContext: DefaultBootstrapContext, context: ConfigurableApplicationContext, environment: ConfigurableEnvironment, listeners: SpringApplicationRunListeners, applicationArguments: ApplicationArguments, printedBanner: Banner)
+    -prepareEnvironment(listeners: SpringApplicationRunListeners, bootstrapContext: DefaultBootstrapContext, applicationArguments: ApplicationArguments) ConfigurableEnvironment
+    -printBanner(environment: ConfigurableEnvironment) Banner
+    -quoteProfiles(profiles: String[]) List<String>
+    #refresh(applicationContext: ConfigurableApplicationContext)
+    -refreshContext(context: ConfigurableApplicationContext)
+    #registerLoggedException(exception: Throwable)
+    -reportFailure(exceptionReporters: Collection<SpringBootExceptionReporter>, failure: Throwable)
+    +run() ConfigurableApplicationContext
+    +run(primarySource: Class<?>) ConfigurableApplicationContext
+    +run(primarySources: Class<?>[], args: String[]) ConfigurableApplicationContext
+    +setAddCommandLineProperties(addCommandLineProperties: boolean)
+    +setAddConversionService(addConversionService: boolean)
+    +setAdditionalProfiles()
+    +setAllowBeanDefinitionOverriding(allowBeanDefinitionOverriding: boolean)
+    +setAllowCircularReferences(allowCircularReferences: boolean)
+    +setApplicationContextFactory(applicationContextFactory: ApplicationContextFactory)
+    +setApplicationStartup(applicationStartup: ApplicationStartup)
+    +setBanner(banner: Banner)
+    +setBannerMode(bannerMode: Banner.Mode)
+    +setBeanNameGenerator(beanNameGenerator: BeanNameGenerator)
+    +setDefaultProperties(defaultProperties: Map<String, Object>)
+    +setDefaultProperties(defaultProperties: Properties)
+    +setEnvironment(environment: ConfigurableEnvironment)
+    +setEnvironmentPrefix(environmentPrefix: String)
+    +setHeadless(headless: boolean)
+    +setInitializers(initializers: Collection<? extends ApplicationContextInitializer<?>>)
+    +setLazyInitialization(lazyInitialization: boolean)
+    +setListeners(listeners: Collection<? extends ApplicationListener<?>>)
+    +setLogStartupInfo(logStartupInfo: boolean)
+    +setMainApplicationClass(mainApplicationClass: Class<?>)
+    +setRegisterShutdownHook(registerShutdownHook: boolean)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    +setSources(sources: Set<String>)
+    +setWebApplicationType(webApplicationType: WebApplicationType)
+    +withHook(hook: SpringApplicationHook, action: Runnable)
+    +withHook(hook: SpringApplicationHook, action: ThrowingSupplier<T>) T
+  }
+  class java_org_springframework_boot_SpringApplication_AbandonedRunException["SpringApplication.AbandonedRunException"] {
+    -applicationContext : ConfigurableApplicationContext
+    +AbandonedRunException()
+    +AbandonedRunException(applicationContext: ConfigurableApplicationContext)
+    +getApplicationContext() ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_SpringApplication_PropertySourceOrderingBeanFactoryPostProcessor["SpringApplication.PropertySourceOrderingBeanFactoryPostProcessor"] {
+    -context : ConfigurableApplicationContext
+    ~PropertySourceOrderingBeanFactoryPostProcessor(context: ConfigurableApplicationContext)
+    +getOrder() int
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_SpringApplication_SpringApplicationRuntimeHints["SpringApplication.SpringApplicationRuntimeHints"] {
+    ~SpringApplicationRuntimeHints()
+  }
+  class java_org_springframework_boot_SpringApplicationAotProcessor["SpringApplicationAotProcessor"] {
+    -applicationArgs : String[]
+    +SpringApplicationAotProcessor(application: Class<?>, settings: Settings, applicationArgs: String[])
+    +main(args: String[])
+    #prepareApplicationContext(application: Class<?>) GenericApplicationContext
+  }
+  class java_org_springframework_boot_SpringApplicationAotProcessor_AotProcessorHook["SpringApplicationAotProcessor.AotProcessorHook"] {
+    -application : Class<?>
+    -AotProcessorHook(application: Class<?>)
+    +getRunListener(application: SpringApplication) SpringApplicationRunListener
+    -run(action: ThrowingSupplier<T>) GenericApplicationContext
+  }
+  class java_org_springframework_boot_SpringApplicationAotProcessorTests["SpringApplicationAotProcessorTests"] {
+    ~invokeMainParsesArgumentsAndInvokesRunMethod(directory: Path)
+    ~invokeMainParsesArgumentsAndInvokesRunMethodWithoutGroupId(directory: Path)
+    ~invokeMainWithMissingArguments()
+    ~processApplicationInvokesRunMethod(directory: Path)
+    ~processApplicationWithMainMethodThatDoesNotRun(directory: Path)
+    -settings(directory: Path) Settings
+    ~setup()
+  }
+  class java_org_springframework_boot_SpringApplicationAotProcessorTests_BrokenApplication["SpringApplicationAotProcessorTests.BrokenApplication"] {
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_SpringApplicationAotProcessorTests_SampleApplication["SpringApplicationAotProcessorTests.SampleApplication"] {
+    +argsHolder : String[]
+    +postRunInvoked : boolean
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_SpringApplicationBannerPrinter["SpringApplicationBannerPrinter"] {
+    ~BANNER_LOCATION_PROPERTY : String
+    -DEFAULT_BANNER : Banner
+    ~DEFAULT_BANNER_LOCATION : String
+    -fallbackBanner : Banner
+    -resourceLoader : ResourceLoader
+    ~SpringApplicationBannerPrinter(resourceLoader: ResourceLoader, fallbackBanner: Banner)
+    -createStringFromBanner(banner: Banner, environment: Environment, mainApplicationClass: Class<?>) String
+    -getBanner(environment: Environment) Banner
+    -getTextBanner(environment: Environment) Banner
+    ~print(environment: Environment, sourceClass: Class<?>, logger: Log) Banner
+    ~print(environment: Environment, sourceClass: Class<?>, out: PrintStream) Banner
+  }
+  class java_org_springframework_boot_SpringApplicationBannerPrinter_PrintedBanner["SpringApplicationBannerPrinter.PrintedBanner"] {
+    -banner : Banner
+    -sourceClass : Class<?>
+    ~PrintedBanner(banner: Banner, sourceClass: Class<?>)
+    +printBanner(environment: Environment, sourceClass: Class<?>, out: PrintStream)
+  }
+  class java_org_springframework_boot_SpringApplicationBannerPrinter_SpringApplicationBannerPrinterRuntimeHints["SpringApplicationBannerPrinter.SpringApplicationBannerPrinterRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_SpringApplicationBannerPrinterTests["SpringApplicationBannerPrinterTests"] {
+    ~shouldRegisterRuntimeHints()
+  }
+  class java_org_springframework_boot_SpringApplicationHook["SpringApplicationHook"] {
+    <<interface>>
+    ~getRunListener(springApplication: SpringApplication) SpringApplicationRunListener
+  }
+  class java_org_springframework_boot_SpringApplicationNoWebTests["SpringApplicationNoWebTests"] {
+    ~detectWebApplicationTypeToNone()
+    ~specificApplicationContextClass()
+  }
+  class java_org_springframework_boot_SpringApplicationNoWebTests_ExampleConfig["SpringApplicationNoWebTests.ExampleConfig"]
+  class java_org_springframework_boot_SpringApplicationRunListener["SpringApplicationRunListener"] {
+    <<interface>>
+    ~contextLoaded(context: ConfigurableApplicationContext)
+    ~contextPrepared(context: ConfigurableApplicationContext)
+    ~environmentPrepared(bootstrapContext: ConfigurableBootstrapContext, environment: ConfigurableEnvironment)
+    ~failed(context: ConfigurableApplicationContext, exception: Throwable)
+    ~ready(context: ConfigurableApplicationContext, timeTaken: Duration)
+    ~started(context: ConfigurableApplicationContext, timeTaken: Duration)
+    ~starting(bootstrapContext: ConfigurableBootstrapContext)
+  }
+  class java_org_springframework_boot_SpringApplicationRunListeners["SpringApplicationRunListeners"] {
+    -applicationStartup : ApplicationStartup
+    -listeners : List<SpringApplicationRunListener>
+    -log : Log
+    ~SpringApplicationRunListeners(log: Log, listeners: List<SpringApplicationRunListener>, applicationStartup: ApplicationStartup)
+    -callFailedListener(listener: SpringApplicationRunListener, context: ConfigurableApplicationContext, exception: Throwable)
+    ~contextLoaded(context: ConfigurableApplicationContext)
+    ~contextPrepared(context: ConfigurableApplicationContext)
+    -doWithListeners(stepName: String, listenerAction: Consumer<SpringApplicationRunListener>)
+    -doWithListeners(stepName: String, listenerAction: Consumer<SpringApplicationRunListener>, stepAction: Consumer<StartupStep>)
+    ~environmentPrepared(bootstrapContext: ConfigurableBootstrapContext, environment: ConfigurableEnvironment)
+    ~failed(context: ConfigurableApplicationContext, exception: Throwable)
+    ~ready(context: ConfigurableApplicationContext, timeTaken: Duration)
+    ~started(context: ConfigurableApplicationContext, timeTaken: Duration)
+    ~starting(bootstrapContext: ConfigurableBootstrapContext, mainApplicationClass: Class<?>)
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHandlers["SpringApplicationShutdownHandlers"] {
+    <<interface>>
+    ~add(action: Runnable)
+    ~remove(action: Runnable)
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHook["SpringApplicationShutdownHook"] {
+    -SLEEP : int
+    -TIMEOUT : long
+    -closedContexts : Set<ConfigurableApplicationContext>
+    -contextCloseListener : ApplicationContextClosedListener
+    -contexts : Set<ConfigurableApplicationContext>
+    -handlers : Handlers
+    -inProgress : boolean
+    -logger : Log
+    -shutdownHookAdded : AtomicBoolean
+    ~addRuntimeShutdownHook()
+    -addRuntimeShutdownHookIfNecessary()
+    -assertNotInProgress()
+    -closeAndWait(context: ConfigurableApplicationContext)
+    ~deregisterFailedApplicationContext(applicationContext: ConfigurableApplicationContext)
+    ~getHandlers() SpringApplicationShutdownHandlers
+    ~isApplicationContextRegistered(context: ConfigurableApplicationContext) boolean
+    ~registerApplicationContext(context: ConfigurableApplicationContext)
+    ~reset()
+    +run()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHook_ApplicationContextClosedListener["SpringApplicationShutdownHook.ApplicationContextClosedListener"] {
+    +onApplicationEvent(event: ContextClosedEvent)
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHook_Handlers["SpringApplicationShutdownHook.Handlers"] {
+    -actions : Set<Runnable>
+    +add(action: Runnable)
+    ~getActions() Set<Runnable>
+    +remove(action: Runnable)
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookInstance["SpringApplicationShutdownHookInstance"] {
+    -shutdownHook : SpringApplicationShutdownHook
+    -SpringApplicationShutdownHookInstance(shutdownHook: SpringApplicationShutdownHook)
+    +assertThat() Assert
+    +get() SpringApplicationShutdownHookInstance
+    ~getShutdownHook() SpringApplicationShutdownHook
+    +reset()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookInstance_Assert["SpringApplicationShutdownHookInstance.Assert"] {
+    ~Assert(actual: SpringApplicationShutdownHook)
+    -assertThatIsApplicationContextRegistered(context: ConfigurableApplicationContext) AbstractBooleanAssert<?>
+    +didNotRegisterApplicationContext(context: ConfigurableApplicationContext) Assert
+    +registeredApplicationContext(context: ConfigurableApplicationContext) Assert
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests["SpringApplicationShutdownHookTests"] {
+    ~addHandlerActionWhenNullThrowsException()
+    ~addHandlerActionWhenShuttingDownThrowsException()
+    ~deregistersFailedContext()
+    ~failsWhenDeregisterActiveContext()
+    ~removeHandlerActionWhenNullThrowsException()
+    ~removeHandlerActionWhenShuttingDownThrowsException()
+    ~runClosesContextsBeforeRunningHandlerActions()
+    ~runDueToExitDuringRefreshWhenContextHasBeenClosedDoesNotDeadlock()
+    ~runWhenContextIsBeingClosedInAnotherThreadWaitsUntilContextIsInactive()
+    ~runWhenContextIsClosedDirectlyRunsHandlerActions()
+    ~shutdownHookIsNotAddedUntilContextIsRegistered()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests_CloseContextAndExit["SpringApplicationShutdownHookTests.CloseContextAndExit"] {
+    -context : ConfigurableApplicationContext
+    -shutdownHook : Runnable
+    ~CloseContextAndExit(context: ConfigurableApplicationContext, shutdownHook: SpringApplicationShutdownHook)
+    +afterPropertiesSet()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests_FailingBean["SpringApplicationShutdownHookTests.FailingBean"] {
+    +afterPropertiesSet()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests_TestApplicationContext["SpringApplicationShutdownHookTests.TestApplicationContext"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -closing : CountDownLatch
+    -finished : List<Object>
+    -proceedWithClose : CountDownLatch
+    ~TestApplicationContext(finished: List<Object>)
+    ~TestApplicationContext(finished: List<Object>, closing: CountDownLatch, proceedWithClose: CountDownLatch)
+    #closeBeanFactory()
+    +getBeanFactory() ConfigurableListableBeanFactory
+    #onClose()
+    #refreshBeanFactory()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests_TestHandlerAction["SpringApplicationShutdownHookTests.TestHandlerAction"] {
+    -finished : List<Object>
+    ~TestHandlerAction(finished: List<Object>)
+    +run()
+  }
+  class java_org_springframework_boot_SpringApplicationShutdownHookTests_TestSpringApplicationShutdownHook["SpringApplicationShutdownHookTests.TestSpringApplicationShutdownHook"] {
+    -runtimeShutdownHookAdded : boolean
+    #addRuntimeShutdownHook()
+    ~isRuntimeShutdownHookAdded() boolean
+  }
+  class java_org_springframework_boot_SpringApplicationTests["SpringApplicationTests"] {
+    -context : ConfigurableApplicationContext
+    -headlessProperty : String
+    ~addBootstrapRegistryInitializer()
+    ~addBootstrapRegistryInitializerCanRegisterBeans()
+    -addListener(application: SpringApplication, eventType: Class<E>) AtomicReference<E>
+    ~addProfiles()
+    ~addProfilesOrderWithProperties()
+    ~additionalProfilesOrderedBeforeActiveProfiles()
+    ~applicationListenerFromApplicationIsCalledWhenContextFailsRefreshAfterListenerRegistration()
+    ~applicationListenerFromApplicationIsCalledWhenContextFailsRefreshBeforeListenerRegistration()
+    ~applicationListenerFromContextIsCalledWhenContextFailsRefreshAfterListenerRegistration()
+    ~applicationListenerFromContextIsCalledWhenContextFailsRefreshBeforeListenerRegistration()
+    ~applicationReadyEventHasReadyTime()
+    ~applicationRunnerFailureCausesApplicationFailedEventToBePublished()
+    ~applicationRunningEventListener()
+    ~applicationStartedEventHasStartedTime()
+    ~beanDefinitionOverridingCanBeEnabled()
+    ~beanDefinitionOverridingIsDisabledByDefault()
+    ~bindsBooleanAsStringBannerModeToSpringApplication()
+    ~bindsEnvironmentPrefixToSpringApplication()
+    ~bindsSystemPropertyToSpringApplication()
+    ~bindsYamlStyleBannerModeToSpringApplication()
+    ~circularReferencesAreDisabledByDefault()
+    ~circularReferencesCanBeEnabled()
+    ~cleanUp()
+    ~commandLineArgsApplyToSpringApplication()
+    ~commandLinePropertySource()
+    ~commandLinePropertySourceEnhancesEnvironment()
+    ~commandLineRunnerFailureCausesApplicationFailedEventToBePublished()
+    ~contextRefreshedEventListener()
+    ~contextUsesApplicationConversionService()
+    ~contextWhenHasAddConversionServiceFalseUsesRegularConversionService()
+    ~customApplicationStartupPublishStartupSteps()
+    ~customApplicationStartupPublishStartupStepsWithFailure()
+    ~customBanner(output: CapturedOutput)
+    ~customBannerWithProperties(output: CapturedOutput)
+    ~customBeanNameGenerator()
+    ~customBeanNameGeneratorWithNonWebApplication()
+    ~customEnvironment()
+    ~customId()
+    ~customResourceLoader()
+    ~customResourceLoaderFromConstructor()
+    ~defaultApplicationContext()
+    ~defaultApplicationContextForReactiveWeb()
+    ~defaultApplicationContextForWeb()
+    ~defaultCommandLineArgs()
+    ~defaultPropertiesShouldBeMerged()
+    ~deregistersShutdownHookForFailedApplicationContext()
+    ~disableCommandLinePropertySource()
+    ~emptyCommandLinePropertySourceNotAdded()
+    ~enableBannerInLogViaProperty(output: CapturedOutput)
+    ~environmentForReactiveWeb()
+    ~environmentForWeb()
+    ~environmentIsConvertedIfTypeDoesNotMatch()
+    ~eventsArePublishedInExpectedOrder()
+    ~exceptionFromRefreshIsHandledGracefully(output: CapturedOutput)
+    ~exit()
+    ~exitWithExplicitCode()
+    ~exitWithExplicitCodeFromException()
+    ~exitWithExplicitCodeFromMappedException()
+    ~failureInReadyEventListenerCloseApplicationContext(output: CapturedOutput)
+    ~failureInReadyEventListenerDoesNotCausePublicationOfFailedEvent()
+    ~failureResultsInSingleStackTrace(output: CapturedOutput)
+    ~getApplicationArgumentsBean()
+    -getEnvironment() Environment
+    ~headless()
+    ~headlessFalse()
+    ~headlessSystemPropertyTakesPrecedence()
+    -isAvailabilityChangeEventWithState(state: S) ArgumentMatcher<ApplicationEvent>
+    ~lazyInitializationCanBeEnabled()
+    ~lazyInitializationIgnoresBeansThatAreExplicitlyNotLazy()
+    ~lazyInitializationIgnoresLazyInitializationExcludeFilteredBeans()
+    ~lazyInitializationIsDisabledByDefault()
+    ~loadSources()
+    ~logsActiveProfilesWithMultipleProfiles(output: CapturedOutput)
+    ~logsActiveProfilesWithSingleProfile(output: CapturedOutput)
+    ~logsActiveProfilesWithoutProfileAndMultipleDefaults(output: CapturedOutput)
+    ~logsActiveProfilesWithoutProfileAndSingleDefault(output: CapturedOutput)
+    -matchingPropertySource(propertySourceClass: Class<?>, name: String) Condition<ConfigurableEnvironment>
+    ~movesConfigClassPropertySourcesToEnd()
+    ~nonWebApplicationConfiguredViaAPropertyHasTheCorrectTypeOfContextAndEnvironment()
+    ~propertiesFileEnhancesEnvironment()
+    ~reactiveApplicationConfiguredViaAPropertyHasTheCorrectTypeOfContextAndEnvironment()
+    ~registerListener()
+    ~registerListenerWithCustomMulticaster()
+    ~registerShutdownHook()
+    ~registerShutdownHookOff()
+    ~reinstateHeadlessProperty()
+    ~relaxedBindingShouldWorkBeforeEnvironmentIsPrepared()
+    ~run()
+    ~runCommandLineRunnersAndApplicationRunners()
+    ~runComponents()
+    -runTestRunnerBean(name: String) Condition<ConfigurableApplicationContext>
+    ~runnersAreCalledAfterStartedIsLoggedAndBeforeApplicationReadyEventIsPublished(output: CapturedOutput)
+    ~settingEnvironmentPrefixViaPropertiesThrowsException()
+    ~shouldRegisterHints()
+    ~shouldUseAotInitializer()
+    ~sourcesMustBeAccessible()
+    ~sourcesMustNotBeEmpty()
+    ~sourcesMustNotBeNull()
+    ~specificApplicationContextFactory()
+    ~specificApplicationContextInitializer()
+    ~storeAndClearHeadlessProperty()
+    ~triggersConfigFileApplicationListenerBeforeBinding()
+    -verifyRegisteredListenerFailedFromApplicationEvents(listener: ApplicationListener<ApplicationEvent>)
+    -verifyRegisteredListenerSuccessEvents()
+    ~webApplicationConfiguredViaAPropertyHasTheCorrectTypeOfContextAndEnvironment()
+    ~webApplicationSwitchedOffInListener()
+    ~wildcardSources()
+    ~withCallableHookRunsWithHook()
+    ~withHookWhenHookThrowsAbandonedRunExceptionAbandonsRun()
+    ~withRunnableHookRunsWithHook()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_AbstractTestRunner["SpringApplicationTests.AbstractTestRunner"] {
+    <<abstract>>
+    -applicationContext : ApplicationContext
+    -expectedBefore : String[]
+    -order : int
+    -run : boolean
+    ~AbstractTestRunner(order: int)
+    +getOrder() int
+    ~hasRun() boolean
+    ~markAsRan()
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_BrokenPostConstructConfig["SpringApplicationTests.BrokenPostConstructConfig"] {
+    ~thing() Thing
+  }
+  class java_org_springframework_boot_SpringApplicationTests_BrokenPostConstructConfig_Thing["SpringApplicationTests.BrokenPostConstructConfig.Thing"] {
+    ~boom()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_CommandLineRunConfig["SpringApplicationTests.CommandLineRunConfig"] {
+    ~runnerA() TestCommandLineRunner
+    ~runnerB() TestApplicationRunner
+    ~runnerC() TestCommandLineRunner
+  }
+  class java_org_springframework_boot_SpringApplicationTests_Example["SpringApplicationTests.Example"]
+  class java_org_springframework_boot_SpringApplicationTests_ExampleAotProcessedMainClass["SpringApplicationTests.ExampleAotProcessedMainClass"]
+  class java_org_springframework_boot_SpringApplicationTests_ExampleAotProcessedMainClass__ApplicationContextInitializer["SpringApplicationTests.ExampleAotProcessedMainClass__ApplicationContextInitializer"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleConfig["SpringApplicationTests.ExampleConfig"] {
+    ~someBean() String
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleConfigurer["SpringApplicationTests.ExampleConfigurer"] {
+    <<interface>>
+    ~configure(example: Example)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleConsumerConfiguration["SpringApplicationTests.ExampleConsumerConfiguration"] {
+    ~example : Example
+    ~configurer() ExampleConfigurer
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleProducerConfiguration["SpringApplicationTests.ExampleProducerConfiguration"] {
+    ~example(configurers: ObjectProvider<ExampleConfigurer>) Example
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleReactiveWebConfig["SpringApplicationTests.ExampleReactiveWebConfig"] {
+    ~httpHandler() HttpHandler
+    ~webServerFactory() NettyReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExampleWebConfig["SpringApplicationTests.ExampleWebConfig"] {
+    ~webServer() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExitCodeCommandLineRunConfig["SpringApplicationTests.ExitCodeCommandLineRunConfig"] {
+    ~runner() CommandLineRunner
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExitCodeListener["SpringApplicationTests.ExitCodeListener"] {
+    -exitCode : Integer
+    ~getExitCode() Integer
+    +onApplicationEvent(event: ExitCodeEvent)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ExitStatusException["SpringApplicationTests.ExitStatusException"] {
+    +getExitCode() int
+  }
+  class java_org_springframework_boot_SpringApplicationTests_FailingConfig["SpringApplicationTests.FailingConfig"] {
+    ~fail() Object
+  }
+  class java_org_springframework_boot_SpringApplicationTests_InaccessibleConfiguration["SpringApplicationTests.InaccessibleConfiguration"] {
+    -InaccessibleConfiguration()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_LazyInitializationConfig["SpringApplicationTests.LazyInitializationConfig"] {
+    ~counter() AtomicInteger
+    ~lazyBean(counter: AtomicInteger) LazyBean
+  }
+  class java_org_springframework_boot_SpringApplicationTests_LazyInitializationConfig_LazyBean["SpringApplicationTests.LazyInitializationConfig.LazyBean"] {
+    ~LazyBean(counter: AtomicInteger)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_LazyInitializationExcludeFilterConfig["SpringApplicationTests.LazyInitializationExcludeFilterConfig"] {
+    ~counter() AtomicInteger
+    ~lazyInitializationExcludeFilter() LazyInitializationExcludeFilter
+    ~notLazyBean(counter: AtomicInteger) NotLazyBean
+  }
+  class java_org_springframework_boot_SpringApplicationTests_ListenerConfig["SpringApplicationTests.ListenerConfig"] {
+    ~testApplicationListener() ApplicationListener<?>
+  }
+  class java_org_springframework_boot_SpringApplicationTests_MappedExitCodeCommandLineRunConfig["SpringApplicationTests.MappedExitCodeCommandLineRunConfig"] {
+    ~exceptionMapper() ExitCodeExceptionMapper
+    ~runner() CommandLineRunner
+  }
+  class java_org_springframework_boot_SpringApplicationTests_MockResourceLoader["SpringApplicationTests.MockResourceLoader"] {
+    -resources : Map<String, Resource>
+    ~addResource(source: String, path: String)
+    +getClassLoader() ClassLoader
+    +getResource(path: String) Resource
+  }
+  class java_org_springframework_boot_SpringApplicationTests_Multicaster["SpringApplicationTests.Multicaster"] {
+    ~applicationEventMulticaster() ApplicationEventMulticaster
+  }
+  class java_org_springframework_boot_SpringApplicationTests_NotLazyBean["SpringApplicationTests.NotLazyBean"] {
+    ~NotLazyBean(counter: AtomicInteger)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_NotLazyInitializationConfig["SpringApplicationTests.NotLazyInitializationConfig"] {
+    ~NotLazyBean(counter: AtomicInteger) NotLazyBean
+    ~counter() AtomicInteger
+  }
+  class java_org_springframework_boot_SpringApplicationTests_NotLazyInitializationConfig_NotLazyBean["SpringApplicationTests.NotLazyInitializationConfig.NotLazyBean"] {
+    ~NotLazyBean(counter: AtomicInteger)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_OverrideConfig["SpringApplicationTests.OverrideConfig"] {
+    ~someBean() String
+  }
+  class java_org_springframework_boot_SpringApplicationTests_PropertySourceConfig["SpringApplicationTests.PropertySourceConfig"]
+  class java_org_springframework_boot_SpringApplicationTests_RefreshFailureConfig["SpringApplicationTests.RefreshFailureConfig"] {
+    ~fail()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_RefreshFailureException["SpringApplicationTests.RefreshFailureException"]
+  class java_org_springframework_boot_SpringApplicationTests_SpyApplicationContext["SpringApplicationTests.SpyApplicationContext"] {
+    ~applicationContext : ConfigurableApplicationContext
+    +close()
+    ~getApplicationContext() ConfigurableApplicationContext
+    +registerShutdownHook()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_TestApplicationListener["SpringApplicationTests.TestApplicationListener"] {
+    -events : MultiValueMap<Class<?>, ApplicationEvent>
+    ~getEvent(type: Class<E>) E
+    +onApplicationEvent(event: ApplicationEvent)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_TestApplicationRunner["SpringApplicationTests.TestApplicationRunner"] {
+    ~TestApplicationRunner(order: int)
+    +run(args: ApplicationArguments)
+  }
+  class java_org_springframework_boot_SpringApplicationTests_TestCommandLineRunner["SpringApplicationTests.TestCommandLineRunner"] {
+    ~TestCommandLineRunner(order: int)
+    +run()
+  }
+  class java_org_springframework_boot_SpringApplicationTests_TestEventListener["SpringApplicationTests.TestEventListener"] {
+    -eventType : Class<E>
+    -reference : AtomicReference<E>
+    ~TestEventListener(eventType: Class<E>, reference: AtomicReference<E>)
+    +onApplicationEvent(event: ApplicationEvent)
+    +supportsEventType(eventType: Class<? extends ApplicationEvent>) boolean
+  }
+  class java_org_springframework_boot_SpringApplicationTests_TestSpringApplication["SpringApplicationTests.TestSpringApplication"] {
+    -bannerMode : Banner.Mode
+    -loader : BeanDefinitionLoader
+    -useMockLoader : boolean
+    ~TestSpringApplication()
+    ~TestSpringApplication(resourceLoader: ResourceLoader)
+    #createBeanDefinitionLoader(registry: BeanDefinitionRegistry, sources: Object[]) BeanDefinitionLoader
+    ~getBannerMode() Banner.Mode
+    ~getLoader() BeanDefinitionLoader
+    +setBannerMode(bannerMode: Banner.Mode)
+    ~setUseMockLoader(useMockLoader: boolean)
+  }
+  class java_org_springframework_boot_SpringBootBanner["SpringBootBanner"] {
+    -BANNER : String[]
+    -SPRING_BOOT : String
+    -STRAP_LINE_SIZE : int
+    +printBanner(environment: Environment, sourceClass: Class<?>, printStream: PrintStream)
+  }
+  class java_org_springframework_boot_SpringBootConfigurationTests["SpringBootConfigurationTests"] {
+    ~proxyBeanMethodsCanBeDisabled()
+    ~proxyBeanMethodsIsEnabledByDefault()
+  }
+  class java_org_springframework_boot_SpringBootConfigurationTests_DefaultSpringBootConfiguration["SpringBootConfigurationTests.DefaultSpringBootConfiguration"]
+  class java_org_springframework_boot_SpringBootConfigurationTests_NoBeanMethodProxyingSpringBootConfiguration["SpringBootConfigurationTests.NoBeanMethodProxyingSpringBootConfiguration"]
+  class java_org_springframework_boot_SpringBootExceptionHandler["SpringBootExceptionHandler"] {
+    -LOG_CONFIGURATION_MESSAGES : Set<String>
+    -exitCode : int
+    -handler : LoggedExceptionHandlerThreadLocal
+    -loggedExceptions : List<Throwable>
+    -parent : UncaughtExceptionHandler
+    ~SpringBootExceptionHandler(parent: UncaughtExceptionHandler)
+    ~forCurrentThread() SpringBootExceptionHandler
+    -isLogConfigurationMessage(ex: Throwable) boolean
+    -isPassedToParent(ex: Throwable) boolean
+    -isRegistered(ex: Throwable) boolean
+    ~registerExitCode(exitCode: int)
+    ~registerLoggedException(exception: Throwable)
+    +uncaughtException(thread: Thread, ex: Throwable)
+  }
+  class java_org_springframework_boot_SpringBootExceptionHandler_LoggedExceptionHandlerThreadLocal["SpringBootExceptionHandler.LoggedExceptionHandlerThreadLocal"] {
+    #initialValue() SpringBootExceptionHandler
+  }
+  class java_org_springframework_boot_SpringBootExceptionHandlerTests["SpringBootExceptionHandlerTests"] {
+    -handler : SpringBootExceptionHandler
+    -parent : UncaughtExceptionHandler
+    ~uncaughtExceptionDoesNotForwardLoggedErrorToParent()
+    ~uncaughtExceptionForwardsLogConfigurationErrorToParent()
+    ~uncaughtExceptionForwardsWrappedLogConfigurationErrorToParent()
+  }
+  class java_org_springframework_boot_SpringBootExceptionReporter["SpringBootExceptionReporter"] {
+    <<interface>>
+    ~reportException(failure: Throwable) boolean
+  }
+  class java_org_springframework_boot_SpringBootVersion["SpringBootVersion"] {
+    -SpringBootVersion()
+    +getVersion() String
+  }
+  class java_org_springframework_boot_SpringBootVersionTests["SpringBootVersionTests"] {
+    -findGradleProperties() File
+    ~getVersionShouldReturnVersionMatchingGradleProperties()
+  }
+  class java_org_springframework_boot_StartupInfoLogger["StartupInfoLogger"] {
+    -sourceClass : Class<?>
+    ~StartupInfoLogger(sourceClass: Class<?>)
+    -append(message: StringBuilder, prefix: String, call: Callable<Object>)
+    -append(message: StringBuilder, prefix: String, call: Callable<Object>, defaultValue: String)
+    -appendAotMode(message: StringBuilder)
+    -appendApplicationName(message: StringBuilder)
+    -appendContext(message: StringBuilder)
+    -appendJavaVersion(message: StringBuilder)
+    -appendPid(message: StringBuilder)
+    -appendVersion(message: StringBuilder, source: Class<?>)
+    -callIfPossible(call: Callable<Object>) Object
+    -getRunningMessage() CharSequence
+    -getStartedMessage(timeTakenToStartup: Duration) CharSequence
+    -getStartingMessage() CharSequence
+    ~logStarted(applicationLog: Log, timeTakenToStartup: Duration)
+    ~logStarting(applicationLog: Log)
+  }
+  class java_org_springframework_boot_StartupInfoLoggerTests["StartupInfoLoggerTests"] {
+    -log : Log
+    ~startedFormat()
+    ~startingFormat()
+    ~startingFormatInAotMode()
+  }
+  class java_org_springframework_boot_WebApplicationType["WebApplicationType"] {
+    -JERSEY_INDICATOR_CLASS : String
+    -SERVLET_INDICATOR_CLASSES : String[]
+    -WEBFLUX_INDICATOR_CLASS : String
+    -WEBMVC_INDICATOR_CLASS : String
+    ~deduceFromClasspath() WebApplicationType
+  }
+  class java_org_springframework_boot_WebApplicationType_WebApplicationTypeRuntimeHints["WebApplicationType.WebApplicationTypeRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerTypeIfPresent(typeName: String, classLoader: ClassLoader, hints: RuntimeHints)
+  }
+  java_org_springframework_boot_ApplicationContextFactory --> java_org_springframework_boot_ApplicationContextFactory : DEFAULT
+  java_org_springframework_boot_ApplicationEnvironmentTests --|> java_org_springframework_boot_AbstractApplicationEnvironmentTests
+  java_org_springframework_boot_BannerTests_DummyBanner ..|> java_org_springframework_boot_Banner
+  java_org_springframework_boot_ConfigurableBootstrapContext --|> java_org_springframework_boot_BootstrapContext
+  java_org_springframework_boot_ConfigurableBootstrapContext --|> java_org_springframework_boot_BootstrapRegistry
+  java_org_springframework_boot_DefaultApplicationArguments ..|> java_org_springframework_boot_ApplicationArguments
+  java_org_springframework_boot_DefaultApplicationContextFactory ..|> java_org_springframework_boot_ApplicationContextFactory
+  java_org_springframework_boot_DefaultBootstrapContext --> java_org_springframework_boot_BootstrapRegistry_InstanceSupplier : instanceSuppliers
+  java_org_springframework_boot_DefaultBootstrapContext ..|> java_org_springframework_boot_ConfigurableBootstrapContext
+  java_org_springframework_boot_DefaultBootstrapContextTests --* java_org_springframework_boot_DefaultBootstrapContext : context
+  java_org_springframework_boot_DefaultBootstrapContextTests_TestCloseListener --> java_org_springframework_boot_BootstrapContext : bootstrapContext
+  java_org_springframework_boot_DefaultPropertiesPropertySourceTests --> java_org_springframework_boot_DefaultPropertiesPropertySource : action
+  java_org_springframework_boot_DefaultPropertiesPropertySourceTests --> java_org_springframework_boot_DefaultPropertiesPropertySource : captor
+  java_org_springframework_boot_EnvironmentConverterTests --* java_org_springframework_boot_EnvironmentConverter : environmentConverter
+  java_org_springframework_boot_ExitCodeGenerators --> java_org_springframework_boot_ExitCodeGenerator : generators
+  java_org_springframework_boot_ExitCodeGenerators_MappedExitCodeGenerator --> java_org_springframework_boot_ExitCodeExceptionMapper : mapper
+  java_org_springframework_boot_ExitCodeGenerators_MappedExitCodeGenerator ..|> java_org_springframework_boot_ExitCodeGenerator
+  java_org_springframework_boot_ResourceBanner ..|> java_org_springframework_boot_Banner
+  java_org_springframework_boot_ResourceBannerTests_MockResourceBanner --|> java_org_springframework_boot_ResourceBanner
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_ApplicationContextFactory : applicationContextFactory
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_Banner : banner
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_Banner_Mode : bannerMode
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_BootstrapRegistryInitializer : bootstrapRegistryInitializers
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_SpringApplicationHook : applicationHook
+  java_org_springframework_boot_SpringApplication --> java_org_springframework_boot_WebApplicationType : webApplicationType
+  java_org_springframework_boot_SpringApplication --* java_org_springframework_boot_SpringApplicationShutdownHook : shutdownHook
+  java_org_springframework_boot_SpringApplicationAotProcessor_AotProcessorHook ..|> java_org_springframework_boot_SpringApplicationHook
+  java_org_springframework_boot_SpringApplicationBannerPrinter --> java_org_springframework_boot_Banner : DEFAULT_BANNER
+  java_org_springframework_boot_SpringApplicationBannerPrinter --> java_org_springframework_boot_Banner : fallbackBanner
+  java_org_springframework_boot_SpringApplicationBannerPrinter_PrintedBanner --> java_org_springframework_boot_Banner : banner
+  java_org_springframework_boot_SpringApplicationBannerPrinter_PrintedBanner ..|> java_org_springframework_boot_Banner
+  java_org_springframework_boot_SpringApplicationRunListeners --> java_org_springframework_boot_SpringApplicationRunListener : listeners
+  java_org_springframework_boot_SpringApplicationShutdownHook --* java_org_springframework_boot_SpringApplicationShutdownHook_ApplicationContextClosedListener : contextCloseListener
+  java_org_springframework_boot_SpringApplicationShutdownHook --* java_org_springframework_boot_SpringApplicationShutdownHook_Handlers : handlers
+  java_org_springframework_boot_SpringApplicationShutdownHook_Handlers ..|> java_org_springframework_boot_SpringApplicationShutdownHandlers
+  java_org_springframework_boot_SpringApplicationShutdownHookInstance --> java_org_springframework_boot_SpringApplicationShutdownHook : shutdownHook
+  java_org_springframework_boot_SpringApplicationShutdownHookTests_TestSpringApplicationShutdownHook --|> java_org_springframework_boot_SpringApplicationShutdownHook
+  java_org_springframework_boot_SpringApplicationTests_ExitStatusException ..|> java_org_springframework_boot_ExitCodeGenerator
+  java_org_springframework_boot_SpringApplicationTests_TestApplicationRunner ..|> java_org_springframework_boot_ApplicationRunner
+  java_org_springframework_boot_SpringApplicationTests_TestApplicationRunner --|> java_org_springframework_boot_SpringApplicationTests_AbstractTestRunner
+  java_org_springframework_boot_SpringApplicationTests_TestCommandLineRunner ..|> java_org_springframework_boot_CommandLineRunner
+  java_org_springframework_boot_SpringApplicationTests_TestCommandLineRunner --|> java_org_springframework_boot_SpringApplicationTests_AbstractTestRunner
+  java_org_springframework_boot_SpringApplicationTests_TestSpringApplication --> java_org_springframework_boot_Banner_Mode : bannerMode
+  java_org_springframework_boot_SpringApplicationTests_TestSpringApplication --> java_org_springframework_boot_BeanDefinitionLoader : loader
+  java_org_springframework_boot_SpringApplicationTests_TestSpringApplication --|> java_org_springframework_boot_SpringApplication
+  java_org_springframework_boot_SpringBootBanner ..|> java_org_springframework_boot_Banner
+  java_org_springframework_boot_SpringBootExceptionHandler --* java_org_springframework_boot_SpringBootExceptionHandler_LoggedExceptionHandlerThreadLocal : handler
+  java_org_springframework_boot_SpringBootExceptionHandlerTests --* java_org_springframework_boot_SpringBootExceptionHandler : handler

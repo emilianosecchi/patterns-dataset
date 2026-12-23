@@ -1,0 +1,76 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_DefaultWebClientExchangeTagsProvider["DefaultWebClientExchangeTagsProvider"] {
+    +tags(request: ClientRequest, response: ClientResponse, throwable: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_DefaultWebClientExchangeTagsProviderTests["DefaultWebClientExchangeTagsProviderTests"] {
+    -URI_TEMPLATE_ATTRIBUTE : String
+    -request : ClientRequest
+    -response : ClientResponse
+    -tagsProvider : WebClientExchangeTagsProvider
+    ~setup()
+    ~tagsShouldBePopulated()
+    ~tagsWhenCancelledRequestShouldReturnClientErrorStatus()
+    ~tagsWhenExceptionShouldReturnClientErrorStatus()
+    ~tagsWhenIoExceptionShouldReturnIoErrorStatus()
+    ~tagsWhenNoUriTemplateShouldProvideUriPath()
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_ObservationWebClientCustomizer["ObservationWebClientCustomizer"] {
+    -observationConvention : ClientRequestObservationConvention
+    -observationRegistry : ObservationRegistry
+    +ObservationWebClientCustomizer(observationRegistry: ObservationRegistry, observationConvention: ClientRequestObservationConvention)
+    +customize(webClientBuilder: WebClient.Builder)
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_ObservationWebClientCustomizerTests["ObservationWebClientCustomizerTests"] {
+    -TEST_METRIC_NAME : String
+    -clientBuilder : WebClient.Builder
+    -customizer : ObservationWebClientCustomizer
+    -observationConvention : ClientRequestObservationConvention
+    -observationRegistry : TestObservationRegistry
+    ~shouldCustomizeObservationConfiguration()
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_WebClientExchangeTags["WebClientExchangeTags"] {
+    -CLIENT_ERROR : Tag
+    -CLIENT_NAME_NONE : Tag
+    -IO_ERROR : Tag
+    -PATTERN_BEFORE_PATH : Pattern
+    -URI_TEMPLATE_ATTRIBUTE : String
+    -WebClientExchangeTags()
+    +clientName(request: ClientRequest) Tag
+    -extractPath(url: String) String
+    +method(request: ClientRequest) Tag
+    +outcome(response: ClientResponse) Tag
+    +status(response: ClientResponse, throwable: Throwable) Tag
+    +uri(request: ClientRequest) Tag
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_WebClientExchangeTagsProvider["WebClientExchangeTagsProvider"] {
+    <<interface>>
+    ~tags(request: ClientRequest, response: ClientResponse, throwable: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_client_WebClientExchangeTagsTests["WebClientExchangeTagsTests"] {
+    -URI_TEMPLATE_ATTRIBUTE : String
+    -request : ClientRequest
+    -response : ClientResponse
+    ~clientName()
+    ~method()
+    ~outcomeTagIsClientErrorWhenResponseIs4xx()
+    ~outcomeTagIsClientErrorWhenResponseIsNonStandardInClientSeries()
+    ~outcomeTagIsInformationalWhenResponseIs1xx()
+    ~outcomeTagIsRedirectionWhenResponseIs3xx()
+    ~outcomeTagIsServerErrorWhenResponseIs5xx()
+    ~outcomeTagIsSuccessWhenResponseIs2xx()
+    ~outcomeTagIsUnknownWhenResponseIsNull()
+    ~outcomeTagIsUnknownWhenResponseStatusIsInUnknownSeries()
+    ~setup()
+    ~status()
+    ~statusWhenCancelled()
+    ~statusWhenClientException()
+    ~statusWhenIOException()
+    ~statusWhenNonStandard()
+    ~uriWhenAbsoluteTemplateIsAvailableShouldReturnTemplate()
+    ~uriWhenRelativeTemplateIsAvailableShouldReturnTemplate()
+    ~uriWhenTemplateIsMissingShouldReturnPath()
+    ~uriWhenTemplateIsMissingShouldReturnPathWithQueryParams()
+  }
+  java_org_springframework_boot_actuate_metrics_web_reactive_client_DefaultWebClientExchangeTagsProvider ..|> java_org_springframework_boot_actuate_metrics_web_reactive_client_WebClientExchangeTagsProvider
+  java_org_springframework_boot_actuate_metrics_web_reactive_client_DefaultWebClientExchangeTagsProviderTests --> java_org_springframework_boot_actuate_metrics_web_reactive_client_WebClientExchangeTagsProvider : tagsProvider
+  java_org_springframework_boot_actuate_metrics_web_reactive_client_ObservationWebClientCustomizerTests --* java_org_springframework_boot_actuate_metrics_web_reactive_client_ObservationWebClientCustomizer : customizer

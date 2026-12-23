@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_DefaultEndpointObjectNameFactory["DefaultEndpointObjectNameFactory"] {
+    -contextId : String
+    -jmxProperties : JmxProperties
+    -mBeanServer : MBeanServer
+    -properties : JmxEndpointProperties
+    ~DefaultEndpointObjectNameFactory(properties: JmxEndpointProperties, jmxProperties: JmxProperties, mBeanServer: MBeanServer, contextId: String)
+    -determineDomain() String
+    +getObjectName(endpoint: ExposableJmxEndpoint) ObjectName
+    -getStaticNames() String
+    -hasMBean(baseObjectName: String) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_DefaultEndpointObjectNameFactoryTests["DefaultEndpointObjectNameFactoryTests"] {
+    -contextId : String
+    -jmxProperties : JmxProperties
+    -mBeanServer : MBeanServer
+    -properties : JmxEndpointProperties
+    -assertUniqueObjectName()
+    -endpoint(id: EndpointId) ExposableJmxEndpoint
+    ~generateObjectName()
+    -generateObjectName(endpoint: ExposableJmxEndpoint) ObjectName
+    ~generateObjectNameWithCapitalizedId()
+    ~generateObjectNameWithCustomDomain()
+    ~generateObjectNameWithDuplicate()
+    ~generateObjectNameWithStaticNames()
+    ~generateObjectNameWithUniqueNames()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointAutoConfiguration["JmxEndpointAutoConfiguration"] {
+    -applicationContext : ApplicationContext
+    -jmxProperties : JmxProperties
+    -properties : JmxEndpointProperties
+    +JmxEndpointAutoConfiguration(applicationContext: ApplicationContext, properties: JmxEndpointProperties, jmxProperties: JmxProperties)
+    ~eagerlyInitializeJmxEndpointExporter() LazyInitializationExcludeFilter
+    +endpointObjectNameFactory(mBeanServer: MBeanServer) DefaultEndpointObjectNameFactory
+    +jmxAnnotationEndpointDiscoverer(parameterValueMapper: ParameterValueMapper, invokerAdvisors: ObjectProvider<OperationInvokerAdvisor>, filters: ObjectProvider<EndpointFilter<ExposableJmxEndpoint>>) JmxEndpointDiscoverer
+    +jmxIncludeExcludePropertyEndpointFilter() IncludeExcludeEndpointFilter<ExposableJmxEndpoint>
+    +jmxMBeanExporter(mBeanServer: MBeanServer, endpointObjectNameFactory: EndpointObjectNameFactory, objectMapper: ObjectProvider<ObjectMapper>, jmxEndpointsSupplier: JmxEndpointsSupplier) JmxEndpointExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointAutoConfigurationTests["JmxEndpointAutoConfigurationTests"] {
+    -NO_OPERATION : ContextConsumer<ConfigurableApplicationContext>
+    -contextRunner : ApplicationContextRunner
+    -mBeanServer : MBeanServer
+    ~jmxEndpointWithContextHierarchyGeneratesUniqueNamesForEachEndpoint()
+    ~jmxEndpointWithCustomEndpointObjectNameFactory()
+    ~jmxEndpointWithJmxSupportAutoConfigured()
+    ~jmxEndpointWithoutJmxSupportNotAutoConfigured()
+    -mockMBeanServer() Function<ApplicationContextRunner, ApplicationContextRunner>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointAutoConfigurationTests_TestEndpoint["JmxEndpointAutoConfigurationTests.TestEndpoint"] {
+    ~hello() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointProperties["JmxEndpointProperties"] {
+    -domain : String
+    -exposure : Exposure
+    -staticNames : Properties
+    +getDomain() String
+    +getExposure() Exposure
+    +getStaticNames() Properties
+    +setDomain(domain: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointProperties_Exposure["JmxEndpointProperties.Exposure"] {
+    -exclude : Set<String>
+    -include : Set<String>
+    +getExclude() Set<String>
+    +getInclude() Set<String>
+    +setExclude(exclude: Set<String>)
+    +setInclude(include: Set<String>)
+  }
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_DefaultEndpointObjectNameFactory --> java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_DefaultEndpointObjectNameFactoryTests --* java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointAutoConfiguration --> java_org_springframework_boot_actuate_autoconfigure_endpoint_jmx_JmxEndpointProperties : properties

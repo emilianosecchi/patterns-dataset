@@ -1,0 +1,212 @@
+classDiagram
+  class java_org_springframework_boot_util_Instantiator["Instantiator"] {
+    -CONSTRUCTOR_COMPARATOR : Comparator<Constructor<?>>
+    -availableParameters : Map<Class<?>, Function<Class<?>, Object>>
+    -failureHandler : FailureHandler
+    -throwingFailureHandler : FailureHandler
+    -type : Class<?>
+    +Instantiator(type: Class<?>, availableParameters: Consumer<AvailableParameters>)
+    +Instantiator(type: Class<?>, availableParameters: Consumer<AvailableParameters>, failureHandler: FailureHandler)
+    -getArgs(parameterTypes: Class<?>[]) Object[]
+    -getAvailableParameter(parameterType: Class<?>) Function<Class<?>, Object>
+    -getAvailableParameters(availableParameters: Consumer<AvailableParameters>) Map<Class<?>, Function<Class<?>, Object>>
+    +instantiate(classLoader: ClassLoader, names: Collection<String>) List<T>
+    +instantiate(names: Collection<String>) List<T>
+    -instantiate(type: Class<?>) T
+    -instantiate(typeSupplier: TypeSupplier) T
+    -instantiate(typeSuppliers: Stream<TypeSupplier>) List<T>
+    +instantiateTypes(types: Collection<Class<?>>) List<T>
+  }
+  class java_org_springframework_boot_util_Instantiator_AvailableParameters["Instantiator.AvailableParameters"] {
+    <<interface>>
+    ~add(type: Class<?>, factory: Function<Class<?>, Object>)
+    ~add(type: Class<?>, instance: Object)
+  }
+  class java_org_springframework_boot_util_Instantiator_FailureHandler["Instantiator.FailureHandler"] {
+    <<interface>>
+    ~handleFailure(type: Class<?>, implementationName: String, failure: Throwable)
+  }
+  class java_org_springframework_boot_util_Instantiator_TypeSupplier["Instantiator.TypeSupplier"] {
+    <<interface>>
+    ~forName(classLoader: ClassLoader, name: String) TypeSupplier
+    ~forType(type: Class<?>) TypeSupplier
+    ~get() Class<?>
+    ~getName() String
+  }
+  class java_org_springframework_boot_util_InstantiatorTests["InstantiatorTests"] {
+    -paramA : ParamA
+    -paramB : ParamB
+    -paramC : ParamC
+    -createInstance(type: Class<T>) T
+    -createInstantiator(type: Class<T>) Instantiator<T>
+    ~createWhenWrongTypeThrowsException()
+    ~createWithFailureHandlerInvokesFailureHandler()
+    ~instantiateOrdersInstances()
+    ~instantiateTypesCreatesInstance()
+    ~instantiateWhenAdditionalConstructorPicksMostSuitable()
+    ~instantiateWhenMultipleConstructorPicksMostArguments()
+    ~instantiateWhenOnlyDefaultConstructorCreatesInstance()
+    ~instantiateWithClassLoaderCreatesInstance()
+    ~instantiateWithFactory()
+  }
+  class java_org_springframework_boot_util_InstantiatorTests_CustomFailureHandler["InstantiatorTests.CustomFailureHandler"] {
+    +handleFailure(type: Class<?>, implementationName: String, failure: Throwable)
+  }
+  class java_org_springframework_boot_util_InstantiatorTests_ParamA["InstantiatorTests.ParamA"]
+  class java_org_springframework_boot_util_InstantiatorTests_ParamB["InstantiatorTests.ParamB"]
+  class java_org_springframework_boot_util_InstantiatorTests_ParamC["InstantiatorTests.ParamC"] {
+    ~ParamC(type: Class<?>)
+  }
+  class java_org_springframework_boot_util_InstantiatorTests_WithAdditionalConstructor["InstantiatorTests.WithAdditionalConstructor"] {
+    ~WithAdditionalConstructor(paramA: ParamA, paramB: ParamB)
+    ~WithAdditionalConstructor(paramA: ParamA, paramB: ParamB, extra: String)
+  }
+  class java_org_springframework_boot_util_InstantiatorTests_WithDefaultConstructorSubclass["InstantiatorTests.WithDefaultConstructorSubclass"]
+  class java_org_springframework_boot_util_InstantiatorTests_WithFactory["InstantiatorTests.WithFactory"] {
+    -paramC : ParamC
+    ~WithFactory(paramC: ParamC)
+    ~getParamC() ParamC
+  }
+  class java_org_springframework_boot_util_InstantiatorTests_WithMultipleConstructors["InstantiatorTests.WithMultipleConstructors"] {
+    ~WithMultipleConstructors()
+    ~WithMultipleConstructors(paramA: ParamA)
+    ~WithMultipleConstructors(paramA: ParamA, paramB: ParamB)
+  }
+  class java_org_springframework_boot_util_LambdaSafe["LambdaSafe"] {
+    -CLASS_GET_MODULE : Method
+    -MODULE_GET_NAME : Method
+    -LambdaSafe()
+    +callback(callbackType: Class<C>, callbackInstance: C, argument: A) Callback<C, A>
+    +callbacks(callbackType: Class<C>, callbackInstances: Collection<? extends C>, argument: A) Callbacks<C, A>
+  }
+  class java_org_springframework_boot_util_LambdaSafe_Callback["LambdaSafe.Callback"] {
+    -callbackInstance : C
+    -Callback(callbackType: Class<C>, callbackInstance: C, argument: A, additionalArguments: Object[])
+    +invoke(invoker: Consumer<C>)
+    +invokeAnd(invoker: Function<C, R>) InvocationResult<R>
+  }
+  class java_org_springframework_boot_util_LambdaSafe_Callbacks["LambdaSafe.Callbacks"] {
+    -callbackInstances : Collection<? extends C>
+    -Callbacks(callbackType: Class<C>, callbackInstances: Collection<? extends C>, argument: A, additionalArguments: Object[])
+    +invoke(invoker: Consumer<C>)
+    +invokeAnd(invoker: Function<C, R>) Stream<R>
+  }
+  class java_org_springframework_boot_util_LambdaSafe_Filter["LambdaSafe.Filter"] {
+    <<interface>>
+    ~allowAll() Filter<C, A>
+    ~match(callbackType: Class<C>, callbackInstance: C, argument: A, additionalArguments: Object[]) boolean
+  }
+  class java_org_springframework_boot_util_LambdaSafe_GenericTypeFilter["LambdaSafe.GenericTypeFilter"] {
+    +match(callbackType: Class<C>, callbackInstance: C, argument: A, additionalArguments: Object[]) boolean
+  }
+  class java_org_springframework_boot_util_LambdaSafe_InvocationResult["LambdaSafe.InvocationResult"] {
+    -NONE : InvocationResult<?>
+    -value : R
+    -InvocationResult(value: R)
+    +get() R
+    +get(fallback: R) R
+    +hasResult() boolean
+    +noResult() InvocationResult<R>
+    +of(value: R) InvocationResult<R>
+  }
+  class java_org_springframework_boot_util_LambdaSafe_LambdaSafeCallback["LambdaSafe.LambdaSafeCallback"] {
+    <<abstract>>
+    -additionalArguments : Object[]
+    -argument : A
+    -callbackType : Class<C>
+    -filter : Filter<C, A>
+    -logger : Log
+    ~LambdaSafeCallback(callbackType: Class<C>, argument: A, additionalArguments: Object[])
+    #invoke(callbackInstance: C, supplier: Supplier<R>) InvocationResult<R>
+    -isLambdaGenericProblem(ex: ClassCastException) boolean
+    -logNonMatchingType(callback: C, ex: ClassCastException)
+    -self() SELF
+    -startsWithArgumentClassName(message: String) boolean
+    -startsWithArgumentClassName(message: String, argument: Object) boolean
+    ~withFilter(filter: Filter<C, A>) SELF
+    +withLogger(logger: Log) SELF
+    +withLogger(loggerSource: Class<?>) SELF
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests["LambdaSafeTests"] {
+    ~callbackInvokeAndWhenHasGenericShouldReturnResult()
+    ~callbackInvokeAndWhenHasResolvableGenericMatchShouldReturnResult()
+    ~callbackInvokeAndWhenHasResolvableGenericNonMatchShouldReturnNoResult()
+    ~callbackInvokeAndWhenLambdaMismatchOnDifferentArgumentShouldSwallowException()
+    ~callbackInvokeAndWhenLambdaMismatchShouldSwallowException()
+    ~callbackInvokeAndWhenNoGenericShouldReturnResult()
+    ~callbackInvokeAndWhenReturnNullShouldReturnResult()
+    ~callbackInvokeWhenHasGenericShouldInvokeCallback()
+    ~callbackInvokeWhenHasResolvableGenericMatchShouldInvokeCallback()
+    ~callbackInvokeWhenHasResolvableGenericNonMatchShouldNotInvokeCallback()
+    ~callbackInvokeWhenLambdaMismatchOnDifferentArgumentShouldSwallowException()
+    ~callbackInvokeWhenLambdaMismatchShouldSwallowException()
+    ~callbackInvokeWhenNoGenericShouldInvokeCallback()
+    ~callbackWhenCallbackInstanceIsNullShouldThrowException()
+    ~callbackWhenCallbackTypeIsNullShouldThrowException()
+    ~callbackWithFilterShouldUseFilter()
+    ~callbackWithLoggerShouldUseLogger()
+    ~callbacksInvokeAndWhenHasGenericShouldReturnResult()
+    ~callbacksInvokeAndWhenHasResolvableGenericMatchShouldReturnResult()
+    ~callbacksInvokeAndWhenHasResolvableGenericNonMatchShouldReturnNoResult()
+    ~callbacksInvokeAndWhenLambdaMismatchOnDifferentArgumentShouldSwallowException()
+    ~callbacksInvokeAndWhenLambdaMismatchShouldSwallowException()
+    ~callbacksInvokeAndWhenNoGenericShouldReturnResult()
+    ~callbacksInvokeAndWhenReturnNullShouldReturnResult()
+    ~callbacksInvokeWhenHasGenericShouldInvokeCallback()
+    ~callbacksInvokeWhenHasResolvableGenericMatchShouldInvokeCallback()
+    ~callbacksInvokeWhenHasResolvableGenericNonMatchShouldNotInvokeCallback()
+    ~callbacksInvokeWhenLambdaMismatchOnDifferentArgumentShouldSwallowException()
+    ~callbacksInvokeWhenLambdaMismatchShouldSwallowException()
+    ~callbacksInvokeWhenMultipleShouldInvokeSuitable()
+    ~callbacksInvokeWhenNoGenericShouldInvokeCallbacks()
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_GenericCallback["LambdaSafeTests.GenericCallback"] {
+    <<interface>>
+    ~handle(argument: T)
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_GenericFactory["LambdaSafeTests.GenericFactory"] {
+    <<interface>>
+    ~handle(argument: T) Integer
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_GenericMultiArgCallback["LambdaSafeTests.GenericMultiArgCallback"] {
+    <<interface>>
+    ~handle(number: Integer, argument: T, bool: Boolean)
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_GenericMultiArgFactory["LambdaSafeTests.GenericMultiArgFactory"] {
+    <<interface>>
+    ~handle(number: Integer, argument: T, bool: Boolean) Integer
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_NonGenericCallback["LambdaSafeTests.NonGenericCallback"] {
+    <<interface>>
+    ~handle(argument: String)
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_NonGenericFactory["LambdaSafeTests.NonGenericFactory"] {
+    <<interface>>
+    ~handle(argument: String) Integer
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_StringBuilderCallback["LambdaSafeTests.StringBuilderCallback"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_StringBuilderFactory["LambdaSafeTests.StringBuilderFactory"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_StringCallback["LambdaSafeTests.StringCallback"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_util_LambdaSafeTests_StringFactory["LambdaSafeTests.StringFactory"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_util_WithDefaultConstructor["WithDefaultConstructor"]
+  java_org_springframework_boot_util_InstantiatorTests --> java_org_springframework_boot_util_InstantiatorTests_ParamC : paramC
+  java_org_springframework_boot_util_InstantiatorTests --* java_org_springframework_boot_util_InstantiatorTests_ParamA : paramA
+  java_org_springframework_boot_util_InstantiatorTests --* java_org_springframework_boot_util_InstantiatorTests_ParamB : paramB
+  java_org_springframework_boot_util_InstantiatorTests_CustomFailureHandler ..|> java_org_springframework_boot_util_Instantiator_FailureHandler
+  java_org_springframework_boot_util_InstantiatorTests_WithDefaultConstructorSubclass --|> java_org_springframework_boot_util_WithDefaultConstructor
+  java_org_springframework_boot_util_InstantiatorTests_WithFactory --> java_org_springframework_boot_util_InstantiatorTests_ParamC : paramC
+  java_org_springframework_boot_util_LambdaSafe_Callback --|> java_org_springframework_boot_util_LambdaSafe_LambdaSafeCallback
+  java_org_springframework_boot_util_LambdaSafe_Callbacks --|> java_org_springframework_boot_util_LambdaSafe_LambdaSafeCallback
+  java_org_springframework_boot_util_LambdaSafe_InvocationResult --* java_org_springframework_boot_util_LambdaSafe_InvocationResult : NONE
+  java_org_springframework_boot_util_LambdaSafeTests_StringBuilderCallback --|> java_org_springframework_boot_util_LambdaSafeTests_GenericCallback
+  java_org_springframework_boot_util_LambdaSafeTests_StringBuilderFactory --|> java_org_springframework_boot_util_LambdaSafeTests_GenericFactory
+  java_org_springframework_boot_util_LambdaSafeTests_StringCallback --|> java_org_springframework_boot_util_LambdaSafeTests_GenericCallback
+  java_org_springframework_boot_util_LambdaSafeTests_StringFactory --|> java_org_springframework_boot_util_LambdaSafeTests_GenericFactory

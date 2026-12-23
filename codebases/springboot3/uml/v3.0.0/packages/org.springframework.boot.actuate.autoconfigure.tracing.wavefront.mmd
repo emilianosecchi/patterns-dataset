@@ -1,0 +1,69 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_MeterRegistrySpanMetrics["MeterRegistrySpanMetrics"] {
+    -meterRegistry : MeterRegistry
+    -reportErrors : Counter
+    -spansDropped : Counter
+    -spansReceived : Counter
+    ~MeterRegistrySpanMetrics(meterRegistry: MeterRegistry)
+    +registerQueueRemainingCapacity(queue: BlockingQueue<?>)
+    +registerQueueSize(queue: BlockingQueue<?>)
+    -remainingCapacity(queue: BlockingQueue<?>) double
+    +reportDropped()
+    +reportErrors()
+    +reportReceived()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_MeterRegistrySpanMetricsTests["MeterRegistrySpanMetricsTests"] {
+    -meterRegistry : SimpleMeterRegistry
+    -sut : MeterRegistrySpanMetrics
+    -getCounterValue(name: String) double
+    -getGaugeValue(name: String) double
+    ~registerQueueRemainingCapacityShouldCreateGauge()
+    ~registerQueueSizeShouldCreateGauge()
+    ~reportDroppedShouldIncreaseCounter()
+    ~reportErrorsShouldIncreaseCounter()
+    ~reportReceivedShouldIncreaseCounter()
+    ~setUp()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfiguration["WavefrontTracingAutoConfiguration"] {
+    ~wavefrontSpanHandler(properties: WavefrontProperties, wavefrontSender: WavefrontSender, spanMetrics: SpanMetrics, applicationTags: ApplicationTags) WavefrontSpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfiguration_MeterRegistrySpanMetricsConfiguration["WavefrontTracingAutoConfiguration.MeterRegistrySpanMetricsConfiguration"] {
+    ~meterRegistrySpanMetrics(meterRegistry: MeterRegistry) MeterRegistrySpanMetrics
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfiguration_NoopSpanMetricsConfiguration["WavefrontTracingAutoConfiguration.NoopSpanMetricsConfiguration"] {
+    ~meterRegistrySpanMetrics() SpanMetrics
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfiguration_WavefrontBrave["WavefrontTracingAutoConfiguration.WavefrontBrave"] {
+    ~wavefrontBraveSpanHandler(wavefrontSpanHandler: WavefrontSpanHandler) WavefrontBraveSpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfiguration_WavefrontOpenTelemetry["WavefrontTracingAutoConfiguration.WavefrontOpenTelemetry"] {
+    ~wavefrontOtelSpanExporter(wavefrontSpanHandler: WavefrontSpanHandler) WavefrontOtelSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfigurationTests["WavefrontTracingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldBackOffOnCustomBeans()
+    ~shouldHaveADefaultApplicationNameAndServiceName()
+    ~shouldHonorConfigProperties()
+    ~shouldNotSupplyBeansIfMicrometerReporterWavefrontIsMissing()
+    ~shouldNotSupplyBeansIfTracingIsDisabled()
+    ~shouldNotSupplyBeansIfWavefrontSenderIsMissing()
+    ~shouldNotSupplyWavefrontBraveSpanHandlerIfBraveIsMissing()
+    ~shouldNotSupplyWavefrontOtelSpanExporterIfOtelIsMissing()
+    ~shouldSupplyBeans()
+    ~shouldSupplyMeterRegistrySpanMetricsIfMeterRegistryIsAvailable()
+    ~shouldUseSpringApplicationNameForServiceName()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfigurationTests_CustomConfiguration["WavefrontTracingAutoConfigurationTests.CustomConfiguration"] {
+    ~customApplicationTags() ApplicationTags
+    ~customSpanMetrics() SpanMetrics
+    ~customWavefrontBraveSpanHandler() WavefrontBraveSpanHandler
+    ~customWavefrontOtelSpanExporter() WavefrontOtelSpanExporter
+    ~customWavefrontSpanHandler() WavefrontSpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfigurationTests_MeterRegistryConfiguration["WavefrontTracingAutoConfigurationTests.MeterRegistryConfiguration"] {
+    ~meterRegistry() MeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_WavefrontTracingAutoConfigurationTests_WavefrontSenderConfiguration["WavefrontTracingAutoConfigurationTests.WavefrontSenderConfiguration"] {
+    ~wavefrontSender() WavefrontSender
+  }
+  java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_MeterRegistrySpanMetricsTests --> java_org_springframework_boot_actuate_autoconfigure_tracing_wavefront_MeterRegistrySpanMetrics : sut

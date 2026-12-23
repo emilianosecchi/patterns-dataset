@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_ServerRequestObservationConventionAdapter["ServerRequestObservationConventionAdapter"] {
+    -localeContextResolver : LocaleContextResolver
+    -name : String
+    -serverCodecConfigurer : ServerCodecConfigurer
+    -tagsProvider : WebFluxTagsProvider
+    -webSessionManager : WebSessionManager
+    ~ServerRequestObservationConventionAdapter(name: String, contributors: List<WebFluxTagsContributor>)
+    ~ServerRequestObservationConventionAdapter(name: String, tagsProvider: WebFluxTagsProvider)
+    +getLowCardinalityKeyValues(context: ServerRequestObservationContext) KeyValues
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_ServerRequestObservationConventionAdapterTests["ServerRequestObservationConventionAdapterTests"] {
+    -TEST_METRIC_NAME : String
+    -convention : ServerRequestObservationConventionAdapter
+    ~shouldPushTagsAsLowCardinalityKeyValues()
+    ~shouldUseConfiguredName()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfiguration["WebFluxObservationAutoConfiguration"] {
+    -metricsProperties : MetricsProperties
+    -observationProperties : ObservationProperties
+    +WebFluxObservationAutoConfiguration(metricsProperties: MetricsProperties, observationProperties: ObservationProperties)
+    -createConvention(customConvention: ServerRequestObservationConvention, name: String, tagsProvider: WebFluxTagsProvider, tagsContributors: List<WebFluxTagsContributor>) ServerRequestObservationConvention
+    +webfluxObservationFilter(registry: ObservationRegistry, customConvention: ObjectProvider<ServerRequestObservationConvention>, tagConfigurer: ObjectProvider<WebFluxTagsProvider>, contributorsProvider: ObjectProvider<WebFluxTagsContributor>) ServerHttpObservationFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfiguration_MeterFilterConfiguration["WebFluxObservationAutoConfiguration.MeterFilterConfiguration"] {
+    ~metricsHttpServerUriTagFilter(metricsProperties: MetricsProperties, observationProperties: ObservationProperties) MeterFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests["WebFluxObservationAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~afterMaxUrisReachedFurtherUrisAreDenied(output: CapturedOutput)
+    ~afterMaxUrisReachedFurtherUrisAreDeniedWhenUsingCustomMetricName(output: CapturedOutput)
+    ~afterMaxUrisReachedFurtherUrisAreDeniedWhenUsingCustomObservationName(output: CapturedOutput)
+    -getInitializedMeterRegistry(context: AssertableReactiveWebApplicationContext) MeterRegistry
+    ~shouldNotDenyNorLogIfMaxUrisIsNotReached(output: CapturedOutput)
+    ~shouldProvideWebFluxObservationFilter()
+    ~shouldUseConventionAdapterWhenCustomTagsContributor()
+    ~shouldUseConventionAdapterWhenCustomTagsProvider()
+    ~shouldUseCustomConventionWhenAvailable()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests_CustomConvention["WebFluxObservationAutoConfigurationTests.CustomConvention"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests_CustomConventionConfiguration["WebFluxObservationAutoConfigurationTests.CustomConventionConfiguration"] {
+    ~customConvention() CustomConvention
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests_CustomTagsContributor["WebFluxObservationAutoConfigurationTests.CustomTagsContributor"] {
+    +httpRequestTags(exchange: ServerWebExchange, ex: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests_CustomTagsContributorConfiguration["WebFluxObservationAutoConfigurationTests.CustomTagsContributorConfiguration"] {
+    ~tagsContributor() WebFluxTagsContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_WebFluxObservationAutoConfigurationTests_CustomTagsProviderConfiguration["WebFluxObservationAutoConfigurationTests.CustomTagsProviderConfiguration"] {
+    ~tagsProvider() WebFluxTagsProvider
+  }
+  java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_ServerRequestObservationConventionAdapterTests --* java_org_springframework_boot_actuate_autoconfigure_observation_web_reactive_ServerRequestObservationConventionAdapter : convention

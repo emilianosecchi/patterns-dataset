@@ -1,0 +1,99 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontAutoConfiguration["WavefrontAutoConfiguration"] {
+    +wavefrontApplicationTags(environment: Environment, properties: WavefrontProperties) ApplicationTags
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontAutoConfigurationTests["WavefrontAutoConfigurationTests"] {
+    ~contextRunner : ApplicationContextRunner
+    ~wavefrontApplicationTagsMapsProperties()
+    ~wavefrontApplicationTagsWhenHasNoServiceNamePropertyAndNoSpringApplicationNameUsesDefault()
+    ~wavefrontApplicationTagsWhenHasUserBeanBacksOff()
+    ~wavefrontApplicationTagsWhenNoPropertiesUsesDefaults()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontAutoConfigurationTests_TestApplicationTagsConfiguration["WavefrontAutoConfigurationTests.TestApplicationTagsConfiguration"] {
+    ~applicationTags() ApplicationTags
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties["WavefrontProperties"] {
+    -apiToken : String
+    -application : Application
+    -metrics : Metrics
+    -sender : Sender
+    -source : String
+    -uri : URI
+    +getApiToken() String
+    +getApiTokenOrThrow() String
+    +getApplication() Application
+    +getEffectiveUri() URI
+    +getMetrics() Metrics
+    +getSender() Sender
+    +getSource() String
+    -getSourceDefault() String
+    +getSourceOrDefault() String
+    +getUri() URI
+    +setApiToken(apiToken: String)
+    +setSource(source: String)
+    +setUri(uri: URI)
+    -usesProxy() boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Application["WavefrontProperties.Application"] {
+    -clusterName : String
+    -name : String
+    -serviceName : String
+    -shardName : String
+    +getClusterName() String
+    +getName() String
+    +getServiceName() String
+    +getShardName() String
+    +setClusterName(clusterName: String)
+    +setName(name: String)
+    +setServiceName(serviceName: String)
+    +setShardName(shardName: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Metrics["WavefrontProperties.Metrics"] {
+    -export : Export
+    +getExport() Export
+    +setExport(export: Export)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Metrics_Export["WavefrontProperties.Metrics.Export"] {
+    -globalPrefix : String
+    +getBatchSize() Integer
+    +getGlobalPrefix() String
+    +setBatchSize(batchSize: Integer)
+    +setGlobalPrefix(globalPrefix: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Sender["WavefrontProperties.Sender"] {
+    -batchSize : int
+    -flushInterval : Duration
+    -maxQueueSize : int
+    -messageSize : DataSize
+    +getBatchSize() int
+    +getFlushInterval() Duration
+    +getMaxQueueSize() int
+    +getMessageSize() DataSize
+    +setBatchSize(batchSize: int)
+    +setFlushInterval(flushInterval: Duration)
+    +setMaxQueueSize(maxQueueSize: int)
+    +setMessageSize(messageSize: DataSize)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontPropertiesMetricsExportTests["WavefrontPropertiesMetricsExportTests"] {
+    ~defaultValuesAreConsistent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontPropertiesTests["WavefrontPropertiesTests"] {
+    ~apiTokenIsMandatoryWhenNotUsingProxy()
+    ~apiTokenIsOptionalWhenUsingProxy()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontSenderConfiguration["WavefrontSenderConfiguration"] {
+    +wavefrontSender(properties: WavefrontProperties) WavefrontSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontSenderConfigurationTests["WavefrontSenderConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allowsWavefrontSenderToBeCustomized()
+    ~configureWavefrontSender()
+    ~defaultWavefrontSenderSettingsAreConsistent()
+    ~failsWithoutAnApiTokenWhenPublishingDirectly()
+    ~shouldNotFailIfWavefrontIsMissing()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontSenderConfigurationTests_CustomSenderConfiguration["WavefrontSenderConfigurationTests.CustomSenderConfiguration"] {
+    ~customSender() WavefrontSender
+  }
+  java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties --* java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Metrics : metrics
+  java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Metrics --* java_org_springframework_boot_actuate_autoconfigure_wavefront_WavefrontProperties_Metrics_Export : export

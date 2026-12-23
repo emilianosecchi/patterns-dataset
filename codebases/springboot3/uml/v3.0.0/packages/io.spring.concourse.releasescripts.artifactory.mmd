@@ -1,0 +1,42 @@
+classDiagram
+  class java_io_spring_concourse_releasescripts_artifactory_ArtifactoryProperties["ArtifactoryProperties"] {
+    -password : String
+    -username : String
+    +getPassword() String
+    +getUsername() String
+    +setPassword(password: String)
+    +setUsername(username: String)
+  }
+  class java_io_spring_concourse_releasescripts_artifactory_ArtifactoryService["ArtifactoryService"] {
+    -ARTIFACTORY_URL : String
+    -BUILD_INFO_URL : String
+    -PROMOTION_URL : String
+    -STAGING_REPO : String
+    -logger : Logger
+    -restTemplate : RestTemplate
+    +ArtifactoryService(builder: RestTemplateBuilder, artifactoryProperties: ArtifactoryProperties)
+    -getPromotionRequest(targetRepo: String) PromotionRequest
+    -isAlreadyPromoted(buildName: String, buildNumber: String, targetRepo: String) boolean
+    +promote(targetRepo: String, releaseInfo: ReleaseInfo)
+  }
+  class java_io_spring_concourse_releasescripts_artifactory_ArtifactoryServiceTests["ArtifactoryServiceTests"] {
+    -properties : ArtifactoryProperties
+    -server : MockRestServiceServer
+    -service : ArtifactoryService
+    -getClassPathResource(path: String) ClassPathResource
+    -getReleaseInfo() ReleaseInfo
+    ~promoteWhenArtifactsAlreadyPromoted()
+    ~promoteWhenCheckForArtifactsAlreadyPromotedFails()
+    ~promoteWhenCheckForArtifactsAlreadyPromotedReturnsNoStatus()
+    ~promoteWhenPromotionFails()
+    ~promoteWhenSuccessful()
+    ~tearDown()
+    -withJsonFrom(path: String) DefaultResponseCreator
+  }
+  class java_io_spring_concourse_releasescripts_artifactory_DistributionTimeoutException["DistributionTimeoutException"] {
+    -message : String
+    ~DistributionTimeoutException(message: String)
+    +getMessage() String
+  }
+  java_io_spring_concourse_releasescripts_artifactory_ArtifactoryServiceTests --> java_io_spring_concourse_releasescripts_artifactory_ArtifactoryProperties : properties
+  java_io_spring_concourse_releasescripts_artifactory_ArtifactoryServiceTests --> java_io_spring_concourse_releasescripts_artifactory_ArtifactoryService : service

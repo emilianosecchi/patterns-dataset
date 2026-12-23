@@ -1,0 +1,58 @@
+classDiagram
+  class java_smoketest_groovytemplates_InMemoryMessageRepository["InMemoryMessageRepository"] {
+    -counter : AtomicLong
+    -messages : ConcurrentMap<Long, Message>
+    +findAll() Iterable<Message>
+    +findMessage(id: Long) Message
+    +save(message: Message) Message
+  }
+  class java_smoketest_groovytemplates_Message["Message"] {
+    -created : Date
+    -id : Long
+    -summary : String
+    -text : String
+    +getCreated() Date
+    +getId() Long
+    +getSummary() String
+    +getText() String
+    +setCreated(created: Date)
+    +setId(id: Long)
+    +setSummary(summary: String)
+    +setText(text: String)
+  }
+  class java_smoketest_groovytemplates_MessageControllerWebTests["MessageControllerWebTests"] {
+    -mockMvc : MockMvc
+    -wac : WebApplicationContext
+    ~setup()
+    ~testCreate()
+    ~testCreateValidation()
+    ~testHome()
+  }
+  class java_smoketest_groovytemplates_MessageControllerWebTests_RegexMatcher["MessageControllerWebTests.RegexMatcher"] {
+    -regex : String
+    ~RegexMatcher(regex: String)
+    +describeMismatchSafely(item: String, mismatchDescription: Description)
+    +describeTo(description: Description)
+    ~matches(regex: String) org.hamcrest.Matcher<java.lang.String>
+    +matchesSafely(item: String) boolean
+  }
+  class java_smoketest_groovytemplates_MessageRepository["MessageRepository"] {
+    <<interface>>
+    ~findAll() Iterable<Message>
+    ~findMessage(id: Long) Message
+    ~save(message: Message) Message
+  }
+  class java_smoketest_groovytemplates_SampleGroovyTemplateApplication["SampleGroovyTemplateApplication"] {
+    +main(args: String[])
+    +messageConverter() Converter<String, Message>
+    +messageRepository() MessageRepository
+  }
+  class java_smoketest_groovytemplates_SampleGroovyTemplateApplicationTests["SampleGroovyTemplateApplicationTests"] {
+    -port : int
+    -restTemplate : TestRestTemplate
+    ~testCreate()
+    ~testCss()
+    ~testHome()
+  }
+  java_smoketest_groovytemplates_InMemoryMessageRepository --> java_smoketest_groovytemplates_Message : messages
+  java_smoketest_groovytemplates_InMemoryMessageRepository ..|> java_smoketest_groovytemplates_MessageRepository

@@ -1,0 +1,22 @@
+classDiagram
+  class java_org_springframework_boot_actuate_data_redis_RedisHealth["RedisHealth"] {
+    -RedisHealth()
+    ~fromClusterInfo(builder: Health.Builder, clusterInfo: ClusterInfo) Builder
+    ~up(builder: Health.Builder, info: Properties) Builder
+  }
+  class java_org_springframework_boot_actuate_data_redis_RedisHealthIndicator["RedisHealthIndicator"] {
+    -redisConnectionFactory : RedisConnectionFactory
+    +RedisHealthIndicator(connectionFactory: RedisConnectionFactory)
+    #doHealthCheck(builder: Health.Builder)
+    -doHealthCheck(builder: Health.Builder, connection: RedisConnection)
+  }
+  class java_org_springframework_boot_actuate_data_redis_RedisReactiveHealthIndicator["RedisReactiveHealthIndicator"] {
+    -connectionFactory : ReactiveRedisConnectionFactory
+    +RedisReactiveHealthIndicator(connectionFactory: ReactiveRedisConnectionFactory)
+    #doHealthCheck(builder: Health.Builder) Mono<Health>
+    -doHealthCheck(builder: Health.Builder, connection: ReactiveRedisConnection) Mono<Health>
+    -fromClusterInfo(builder: Health.Builder, clusterInfo: ClusterInfo) Health
+    -getConnection() Mono<ReactiveRedisConnection>
+    -getHealth(builder: Health.Builder, connection: ReactiveRedisConnection) Mono<Health>
+    -up(builder: Health.Builder, info: Properties) Health
+  }

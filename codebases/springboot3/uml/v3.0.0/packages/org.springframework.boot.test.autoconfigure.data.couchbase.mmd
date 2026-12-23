@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestContextBootstrapper["DataCouchbaseTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestIntegrationTests["DataCouchbaseTestIntegrationTests"] {
+    -BUCKET_NAME : String
+    -applicationContext : ApplicationContext
+    ~couchbase : CouchbaseContainer
+    -couchbaseTemplate : CouchbaseTemplate
+    -exampleRepository : ExampleRepository
+    ~couchbaseProperties(registry: DynamicPropertyRegistry)
+    ~didNotInjectExampleService()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestPropertiesIntegrationTests["DataCouchbaseTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestReactiveIntegrationTests["DataCouchbaseTestReactiveIntegrationTests"] {
+    -BUCKET_NAME : String
+    ~couchbase : CouchbaseContainer
+    -couchbaseTemplate : ReactiveCouchbaseTemplate
+    -exampleReactiveRepository : ExampleReactiveRepository
+    ~couchbaseProperties(registry: DynamicPropertyRegistry)
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestWithIncludeFilterIntegrationTests["DataCouchbaseTestWithIncludeFilterIntegrationTests"] {
+    -BUCKET_NAME : String
+    ~couchbase : CouchbaseContainer
+    -exampleRepository : ExampleRepository
+    -service : ExampleService
+    ~couchbaseProperties(registry: DynamicPropertyRegistry)
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTypeExcludeFilter["DataCouchbaseTypeExcludeFilter"] {
+    ~DataCouchbaseTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleCouchbaseApplication["ExampleCouchbaseApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleDocument["ExampleDocument"] {
+    -id : String
+    -text : String
+    +getId() String
+    +getText() String
+    +setId(id: String)
+    +setText(text: String)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleReactiveRepository["ExampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleService["ExampleService"] {
+    -couchbaseTemplate : CouchbaseTemplate
+    +ExampleService(couchbaseTemplate: CouchbaseTemplate)
+    +findById(id: String) ExampleDocument
+  }
+  java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestReactiveIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleReactiveRepository : exampleReactiveRepository
+  java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_couchbase_DataCouchbaseTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_couchbase_ExampleService : service

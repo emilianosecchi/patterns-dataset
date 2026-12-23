@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestContextBootstrapper["DataRedisTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestIntegrationTests["DataRedisTestIntegrationTests"] {
+    -CHARSET : Charset
+    -applicationContext : ApplicationContext
+    -exampleRepository : ExampleRepository
+    -operations : RedisOperations<Object, Object>
+    ~redis : RedisContainer
+    ~didNotInjectExampleService()
+    ~redisProperties(registry: DynamicPropertyRegistry)
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestPropertiesIntegrationTests["DataRedisTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~redis : RedisContainer
+    ~environmentWithNewProfile()
+    ~redisProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestReactiveIntegrationTests["DataRedisTestReactiveIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -operations : ReactiveRedisOperations<Object, Object>
+    ~redis : RedisContainer
+    ~didNotInjectExampleService()
+    ~redisProperties(registry: DynamicPropertyRegistry)
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestWithIncludeFilterIntegrationTests["DataRedisTestWithIncludeFilterIntegrationTests"] {
+    -exampleRepository : ExampleRepository
+    ~redis : RedisContainer
+    -service : ExampleService
+    ~redisProperties(registry: DynamicPropertyRegistry)
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTypeExcludeFilter["DataRedisTypeExcludeFilter"] {
+    ~DataRedisTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_ExampleRedisApplication["ExampleRedisApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_redis_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_ExampleService["ExampleService"] {
+    -CHARSET : Charset
+    -operations : RedisOperations<Object, Object>
+    +ExampleService(operations: RedisOperations<Object, Object>)
+    +hasRecord(personHash: PersonHash) boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_redis_PersonHash["PersonHash"] {
+    -description : String
+    -id : String
+    +getDescription() String
+    +getId() String
+    +setDescription(description: String)
+    +setId(id: String)
+  }
+  java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_redis_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_redis_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_redis_DataRedisTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_redis_ExampleService : service

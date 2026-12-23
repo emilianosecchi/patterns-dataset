@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_springframework_boot_testsupport_gradle_testkit_Dsl["Dsl"] {
+    -extension : String
+    -name : String
+    ~Dsl(name: String, extension: String)
+    ~getExtension() String
+    +getName() String
+  }
+  class java_org_springframework_boot_testsupport_gradle_testkit_GradleBuild["GradleBuild"] {
+    -configurationCache : boolean
+    -dsl : Dsl
+    -expectDeprecationWarnings : GradleVersion
+    -expectedDeprecationMessages : List<String>
+    -gradleVersion : String
+    -projectDir : File
+    -script : String
+    -scriptProperties : Map<String, String>
+    -settings : String
+    -springBootVersion : String
+    +GradleBuild()
+    +GradleBuild(dsl: Dsl)
+    ~after()
+    ~before()
+    +bootVersion(version: String) GradleBuild
+    +build() BuildResult
+    +buildAndFail() BuildResult
+    +configurationCache() GradleBuild
+    -copyTransformedScript(script: String, destination: File)
+    +expectDeprecationMessages() GradleBuild
+    +expectDeprecationWarningsWithAtLeastVersion(gradleVersion: String) GradleBuild
+    -getBootVersion() String
+    -getDependencyManagementPluginVersion() String
+    +getDsl() Dsl
+    +getGradleVersion() String
+    +getProjectDir() File
+    -getProperty(propertiesFile: File, key: String) String
+    -getTestKitDir() File
+    +gradleVersion(version: String) GradleBuild
+    +isConfigurationCache() boolean
+    -pathOfJarContaining(className: String) String
+    -pathOfJarContaining(type: Class<?>) String
+    -pluginClasspath() List<File>
+    +prepareRunner() GradleRunner
+    +script(script: String) GradleBuild
+    +scriptProperty(key: String, value: String) GradleBuild
+    +scriptPropertyFrom(propertiesFile: File, key: String) GradleBuild
+    +setProjectDir(projectDir: File)
+    +settings(settings: String)
+  }
+  class java_org_springframework_boot_testsupport_gradle_testkit_GradleBuildExtension["GradleBuildExtension"] {
+    -GRADLE_VERSION_PATTERN : Pattern
+    -dsl : Dsl
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    -extractGradleBuild(context: ExtensionContext) GradleBuild
+    -findDefaultScript(context: ExtensionContext) URL
+    -getScriptForTestClass(testClass: Class<?>) URL
+    -getScriptForTestMethod(context: ExtensionContext) URL
+    -getSettings(context: ExtensionContext) URL
+    -removeGradleVersion(methodName: String) String
+  }
+  class java_org_springframework_boot_testsupport_gradle_testkit_GradleVersions["GradleVersions"] {
+    -GradleVersions()
+    +allCompatible() List<String>
+    +currentOrMinimumCompatible() String
+  }
+  java_org_springframework_boot_testsupport_gradle_testkit_GradleBuild --> java_org_springframework_boot_testsupport_gradle_testkit_Dsl : dsl
+  java_org_springframework_boot_testsupport_gradle_testkit_GradleBuildExtension --> java_org_springframework_boot_testsupport_gradle_testkit_Dsl : dsl

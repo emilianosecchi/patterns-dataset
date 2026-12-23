@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilityMissingIntegrationTests["AutoConfigureObservabilityMissingIntegrationTests"] {
+    ~customizerRunsAndOnlyEnablesSimpleMeterRegistryWhenNoAnnotationPresent(applicationContext: ApplicationContext)
+    ~customizerRunsAndSetsExclusionPropertiesWhenNoAnnotationPresent(environment: Environment)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilityPresentIntegrationTests["AutoConfigureObservabilityPresentIntegrationTests"] {
+    ~customizerDoesNotDisableAvailableMeterRegistriesWhenAnnotationPresent(applicationContext: ApplicationContext)
+    ~customizerDoesNotSetExclusionPropertiesWhenAnnotationPresent(environment: Environment)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilitySpringBootApplication["AutoConfigureObservabilitySpringBootApplication"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory["ObservabilityContextCustomizerFactory"] {
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory_DisableObservabilityContextCustomizer["ObservabilityContextCustomizerFactory.DisableObservabilityContextCustomizer"] {
+    -disableMetrics : boolean
+    -disableTracing : boolean
+    ~DisableObservabilityContextCustomizer(disableMetrics: boolean, disableTracing: boolean)
+    +customizeContext(context: ConfigurableApplicationContext, mergedContextConfiguration: MergedContextConfiguration)
+    +equals(o: Object) boolean
+    +hashCode() int
+    -registerNoopTracer(context: ConfigurableApplicationContext)
+    -registerNoopTracer(registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory_NoopTracerFactoryBean["ObservabilityContextCustomizerFactory.NoopTracerFactoryBean"] {
+    +getObject() Tracer
+    +getObjectType() Class<?>
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory_NoopTracerRegistrar["ObservabilityContextCustomizerFactory.NoopTracerRegistrar"] {
+    -beanFactory : BeanFactory
+    +getOrder() int
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests["ObservabilityContextCustomizerFactoryTests"] {
+    -factory : ObservabilityContextCustomizerFactory
+    -applyCustomizer(customizer: ContextCustomizer) ApplicationContextInitializer<ConfigurableApplicationContext>
+    -applyCustomizerToContext(customizer: ContextCustomizer, context: ConfigurableApplicationContext)
+    -assertThatMetricsAreDisabled(context: ConfigurableApplicationContext)
+    -assertThatMetricsAreEnabled(context: ConfigurableApplicationContext)
+    -assertThatTracingIsDisabled(context: ConfigurableApplicationContext)
+    -assertThatTracingIsEnabled(context: ConfigurableApplicationContext)
+    -createContextCustomizer(testClass: Class<?>) ContextCustomizer
+    ~hashCodeAndEquals()
+    ~shouldBackOffOnCustomTracer()
+    ~shouldDisableBothWhenNotAnnotated()
+    ~shouldDisableOnlyMetrics()
+    ~shouldDisableOnlyTracing()
+    ~shouldEnableBothWhenAnnotated()
+    ~shouldNotRegisterNoopTracerIfMicrometerTracingIsNotPresent()
+    ~shouldNotRegisterNoopTracerIfTracingIsEnabled()
+    ~shouldNotRunIfAotIsEnabled()
+    ~shouldRegisterNoopTracerIfTracingIsDisabled()
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_CustomTracer["ObservabilityContextCustomizerFactoryTests.CustomTracer"] {
+    ~customTracer() Tracer
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_NoAnnotation["ObservabilityContextCustomizerFactoryTests.NoAnnotation"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_OnlyMetrics["ObservabilityContextCustomizerFactoryTests.OnlyMetrics"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_OnlyTracing["ObservabilityContextCustomizerFactoryTests.OnlyTracing"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_WithAnnotation["ObservabilityContextCustomizerFactoryTests.WithAnnotation"]
+  java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests --* java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory : factory

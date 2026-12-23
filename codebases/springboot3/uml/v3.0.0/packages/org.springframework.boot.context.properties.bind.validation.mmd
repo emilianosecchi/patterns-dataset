@@ -1,0 +1,172 @@
+classDiagram
+  class java_org_springframework_boot_context_properties_bind_validation_BindValidationException["BindValidationException"] {
+    -validationErrors : ValidationErrors
+    ~BindValidationException(validationErrors: ValidationErrors)
+    -getMessage(errors: ValidationErrors) String
+    +getValidationErrors() ValidationErrors
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_BindValidationExceptionTests["BindValidationExceptionTests"] {
+    ~createWhenValidationErrorsIsNullShouldThrowException()
+    ~getValidationErrorsShouldReturnValidationErrors()
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_OriginTrackedFieldError["OriginTrackedFieldError"] {
+    -origin : Origin
+    -OriginTrackedFieldError(fieldError: FieldError, origin: Origin)
+    +getOrigin() Origin
+    ~of(fieldError: FieldError, origin: Origin) FieldError
+    +toString() String
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_OriginTrackedFieldErrorTests["OriginTrackedFieldErrorTests"] {
+    -FIELD_ERROR : FieldError
+    -ORIGIN : Origin
+    ~ofShouldReturnOriginCapableFieldError()
+    ~ofWhenFieldErrorIsNullShouldReturnNull()
+    ~ofWhenOriginIsNullShouldReturnFieldErrorWithoutOrigin()
+    ~toStringShouldAddOrigin()
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandler["ValidationBindHandler"] {
+    -boundProperties : Set<ConfigurationProperty>
+    -boundResults : Map<ConfigurationPropertyName, Object>
+    -boundTypes : Map<ConfigurationPropertyName, ResolvableType>
+    -exception : BindValidationException
+    -validators : Validator[]
+    +ValidationBindHandler()
+    +ValidationBindHandler(parent: BindHandler)
+    -clear()
+    -getValidationTarget(target: Bindable<?>, context: BindContext, result: Object) Object
+    +onFailure(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, error: Exception) Object
+    +onFinish(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object)
+    +onStart(name: ConfigurationPropertyName, target: Bindable<T>, context: BindContext) Bindable<T>
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+    -validate(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object)
+    -validateAndPush(name: ConfigurationPropertyName, target: Object, type: Class<?>)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandler_ValidationResult["ValidationBindHandler.ValidationResult"] {
+    -name : ConfigurationPropertyName
+    #ValidationResult(name: ConfigurationPropertyName, target: Object)
+    #getActualFieldValue(field: String) Object
+    -getBoundField(boundFields: Map<ConfigurationPropertyName, T>, field: String) T
+    +getFieldType(field: String) Class<?>
+    -getName(field: String) ConfigurationPropertyName
+    +getObjectName() String
+    ~getValidationErrors() ValidationErrors
+    -isFieldNameMatch(name: ConfigurationPropertyName, fieldName: ConfigurationPropertyName) boolean
+    -isPropertyNotReadable(ex: Throwable) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests["ValidationBindHandlerTests"] {
+    -binder : Binder
+    -handler : ValidationBindHandler
+    -sources : List<ConfigurationPropertySource>
+    -validator : LocalValidatorFactoryBean
+    -bindAndExpectValidationError(action: Runnable) BindValidationException
+    ~bindShouldBindWithoutHandler()
+    ~bindShouldFailIfExistingValueIsInvalid()
+    ~bindShouldFailWithAccessToBoundProperties()
+    ~bindShouldFailWithAccessToNameAndValue()
+    ~bindShouldFailWithAccessToOrigin()
+    ~bindShouldFailWithHandler()
+    ~bindShouldNotValidateDepthGreaterThanZero()
+    ~bindShouldNotValidateIfOtherHandlersInChainThrowError()
+    ~bindShouldValidateIfOtherHandlersInChainIgnoreError()
+    ~bindShouldValidateIfOtherHandlersInChainReplaceErrorWithResult()
+    ~bindShouldValidateNestedProperties()
+    ~bindShouldValidateWithoutAnnotation()
+    -getMapValidator() Validator
+    ~setup()
+    ~validateMapValues()
+    ~validateMapValuesWithNonUniformSource()
+    ~validationErrorsForCamelCaseFieldsShouldContainRejectedValue()
+    ~validationShouldBeSkippedIfPreviousValidationErrorPresent()
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleCamelCase["ValidationBindHandlerTests.ExampleCamelCase"] {
+    -inner : InnerProperties
+    ~getInner() InnerProperties
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleCamelCase_InnerProperties["ValidationBindHandlerTests.ExampleCamelCase.InnerProperties"] {
+    -personAge : int
+    ~getPersonAge() int
+    ~setPersonAge(personAge: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleMapValue["ValidationBindHandlerTests.ExampleMapValue"] {
+    -number : String
+    ~getNumber() String
+    ~setNumber(number: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleNested["ValidationBindHandlerTests.ExampleNested"] {
+    -address : String
+    -age : int
+    -name : String
+    ~getAddress() String
+    ~getAge() int
+    ~getName() String
+    ~setAddress(address: String)
+    ~setAge(age: int)
+    ~setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleNonValidatedBean["ValidationBindHandlerTests.ExampleNonValidatedBean"] {
+    -age : int
+    ~getAge() int
+    ~setAge(age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedBean["ValidationBindHandlerTests.ExampleValidatedBean"] {
+    -age : int
+    ~getAge() int
+    ~setAge(age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedBeanSubclass["ValidationBindHandlerTests.ExampleValidatedBeanSubclass"] {
+    -years : int
+    ~ExampleValidatedBeanSubclass()
+    +getYears() int
+    +setYears(years: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedBeanWithGetterException["ValidationBindHandlerTests.ExampleValidatedBeanWithGetterException"] {
+    ~getAge() int
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedWithNestedBean["ValidationBindHandlerTests.ExampleValidatedWithNestedBean"] {
+    -nested : ExampleNested
+    ~getNested() ExampleNested
+    ~setNested(nested: ExampleNested)
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleWithMap["ValidationBindHandlerTests.ExampleWithMap"] {
+    -items : Map<String, ExampleMapValue>
+    ~getItems() Map<String, ExampleMapValue>
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_TestHandler["ValidationBindHandlerTests.TestHandler"] {
+    -result : Object
+    ~TestHandler(result: Object)
+    +onFailure(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, error: Exception) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationErrors["ValidationErrors"] {
+    -boundProperties : Set<ConfigurationProperty>
+    -errors : List<ObjectError>
+    -name : ConfigurationPropertyName
+    ~ValidationErrors(name: ConfigurationPropertyName, boundProperties: Set<ConfigurationProperty>, errors: List<ObjectError>)
+    -convertError(name: ConfigurationPropertyName, boundProperties: Set<ConfigurationProperty>, error: ObjectError) ObjectError
+    -convertErrors(name: ConfigurationPropertyName, boundProperties: Set<ConfigurationProperty>, errors: List<ObjectError>) List<ObjectError>
+    -convertFieldError(name: ConfigurationPropertyName, boundProperties: Set<ConfigurationProperty>, error: FieldError) FieldError
+    -findFieldErrorOrigin(name: ConfigurationPropertyName, boundProperties: Set<ConfigurationProperty>, error: FieldError) Origin
+    +getAllErrors() List<ObjectError>
+    +getBoundProperties() Set<ConfigurationProperty>
+    +getName() ConfigurationPropertyName
+    +hasErrors() boolean
+    -isForError(name: ConfigurationPropertyName, boundPropertyName: ConfigurationPropertyName, error: FieldError) boolean
+    +iterator() Iterator<ObjectError>
+  }
+  class java_org_springframework_boot_context_properties_bind_validation_ValidationErrorsTests["ValidationErrorsTests"] {
+    -NAME : ConfigurationPropertyName
+    ~createWhenBoundPropertiesIsNullShouldThrowException()
+    ~createWhenErrorsIsNullShouldThrowException()
+    ~createWhenNameIsNullShouldThrowException()
+    ~getBoundPropertiesShouldReturnBoundProperties()
+    ~getErrorsShouldAdaptFieldErrorsToBeOriginProviders()
+    ~getErrorsShouldReturnErrors()
+    ~getNameShouldReturnName()
+    ~iteratorShouldIterateErrors()
+  }
+  java_org_springframework_boot_context_properties_bind_validation_BindValidationException --> java_org_springframework_boot_context_properties_bind_validation_ValidationErrors : validationErrors
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandler --> java_org_springframework_boot_context_properties_bind_validation_BindValidationException : exception
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests --> java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandler : handler
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleCamelCase --* java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleCamelCase_InnerProperties : inner
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedBeanSubclass --|> java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedBean
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleValidatedWithNestedBean --* java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleNested : nested
+  java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleWithMap --> java_org_springframework_boot_context_properties_bind_validation_ValidationBindHandlerTests_ExampleMapValue : items

@@ -1,0 +1,40 @@
+classDiagram
+  class java_smoketest_parent_HelloWorldService["HelloWorldService"] {
+    -configuration : ServiceProperties
+    +HelloWorldService(configuration: ServiceProperties)
+    +getHelloMessage(name: String) String
+  }
+  class java_smoketest_parent_SampleEndpoint["SampleEndpoint"] {
+    -helloWorldService : HelloWorldService
+    +SampleEndpoint(helloWorldService: HelloWorldService)
+    +hello(input: File) String
+  }
+  class java_smoketest_parent_SampleParentContextApplication["SampleParentContextApplication"] {
+    +main(args: String[])
+  }
+  class java_smoketest_parent_SampleParentContextApplication_Parent["SampleParentContextApplication.Parent"] {
+    -serviceProperties : ServiceProperties
+    +Parent(serviceProperties: ServiceProperties)
+    +fileReader() FileReadingMessageSource
+    +fileWriter() FileWritingMessageHandler
+    +inputChannel() DirectChannel
+    +integrationFlow(endpoint: SampleEndpoint) IntegrationFlow
+    +outputChannel() DirectChannel
+  }
+  class java_smoketest_parent_SampleParentContextApplication_Parent_FixedRatePoller["SampleParentContextApplication.Parent.FixedRatePoller"] {
+    +accept(spec: SourcePollingChannelAdapterSpec)
+  }
+  class java_smoketest_parent_ServiceProperties["ServiceProperties"] {
+    -greeting : String
+    -inputDir : File
+    -outputDir : File
+    +getGreeting() String
+    +getInputDir() File
+    +getOutputDir() File
+    +setGreeting(greeting: String)
+    +setInputDir(inputDir: File)
+    +setOutputDir(outputDir: File)
+  }
+  java_smoketest_parent_HelloWorldService --> java_smoketest_parent_ServiceProperties : configuration
+  java_smoketest_parent_SampleEndpoint --> java_smoketest_parent_HelloWorldService : helloWorldService
+  java_smoketest_parent_SampleParentContextApplication_Parent --> java_smoketest_parent_ServiceProperties : serviceProperties

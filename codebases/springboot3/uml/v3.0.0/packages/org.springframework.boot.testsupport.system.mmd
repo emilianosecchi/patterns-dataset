@@ -1,0 +1,69 @@
+classDiagram
+  class java_org_springframework_boot_testsupport_system_CapturedOutput["CapturedOutput"] {
+    <<interface>>
+    ~charAt(index: int) char
+    ~getAll() String
+    ~getErr() String
+    ~getOut() String
+    ~length() int
+    ~subSequence(start: int, end: int) CharSequence
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture["OutputCapture"] {
+    -systemCaptures : Deque<SystemCapture>
+    +equals(obj: Object) boolean
+    -get(filter: Predicate<Type>) String
+    +getAll() String
+    +getErr() String
+    +getOut() String
+    +hashCode() int
+    ~pop()
+    ~push()
+    ~reset()
+    +toString() String
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture_CapturedString["OutputCapture.CapturedString"] {
+    -string : String
+    -type : Type
+    ~CapturedString(type: Type, string: String)
+    ~getType() Type
+    +toString() String
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture_OutputStreamCapture["OutputCapture.OutputStreamCapture"] {
+    -copy : Consumer<String>
+    -systemStream : PrintStream
+    ~OutputStreamCapture(systemStream: PrintStream, copy: Consumer<String>)
+    +flush()
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture_PrintStreamCapture["OutputCapture.PrintStreamCapture"] {
+    -parent : PrintStream
+    ~PrintStreamCapture(parent: PrintStream, copy: Consumer<String>)
+    ~getParent() PrintStream
+    -getSystemStream(printStream: PrintStream) PrintStream
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture_SystemCapture["OutputCapture.SystemCapture"] {
+    -capturedStrings : List<CapturedString>
+    -err : PrintStreamCapture
+    -monitor : Object
+    -out : PrintStreamCapture
+    ~SystemCapture()
+    ~append(builder: StringBuilder, filter: Predicate<Type>)
+    -captureErr(string: String)
+    -captureOut(string: String)
+    ~release()
+    ~reset()
+  }
+  class java_org_springframework_boot_testsupport_system_OutputCapture_Type["OutputCapture.Type"]
+  class java_org_springframework_boot_testsupport_system_OutputCaptureExtension["OutputCaptureExtension"] {
+    ~OutputCaptureExtension()
+    +afterAll(context: ExtensionContext)
+    +afterEach(context: ExtensionContext)
+    +beforeAll(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    -getOutputCapture(context: ExtensionContext) OutputCapture
+    -getStore(context: ExtensionContext) Store
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  java_org_springframework_boot_testsupport_system_OutputCapture ..|> java_org_springframework_boot_testsupport_system_CapturedOutput

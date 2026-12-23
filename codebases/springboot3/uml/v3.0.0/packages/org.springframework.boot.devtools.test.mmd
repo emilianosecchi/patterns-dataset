@@ -1,0 +1,23 @@
+classDiagram
+  class java_org_springframework_boot_devtools_test_MockClientHttpRequestFactory["MockClientHttpRequestFactory"] {
+    -NO_DATA : byte[]
+    -executedRequests : List<MockClientHttpRequest>
+    -responses : Deque<Object>
+    -seq : AtomicLong
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +getExecutedRequests() List<MockClientHttpRequest>
+    +willRespond()
+    +willRespondAfterDelay(delay: int, status: HttpStatus)
+  }
+  class java_org_springframework_boot_devtools_test_MockClientHttpRequestFactory_MockRequest["MockClientHttpRequestFactory.MockRequest"] {
+    ~MockRequest(uri: URI, httpMethod: HttpMethod)
+    #executeInternal() ClientHttpResponse
+  }
+  class java_org_springframework_boot_devtools_test_MockClientHttpRequestFactory_Response["MockClientHttpRequestFactory.Response"] {
+    -delay : int
+    -payload : byte[]
+    -status : HttpStatus
+    ~Response(delay: int, payload: byte[], status: HttpStatus)
+    ~asHttpResponse(seq: AtomicLong) ClientHttpResponse
+    -waitForDelay()
+  }

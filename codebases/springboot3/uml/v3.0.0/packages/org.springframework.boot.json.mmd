@@ -1,0 +1,114 @@
+classDiagram
+  class java_org_springframework_boot_json_AbstractJsonParser["AbstractJsonParser"] {
+    <<abstract>>
+    #parseList(json: String, parser: Function<String, List<Object>>) List<Object>
+    #parseMap(json: String, parser: Function<String, Map<String, Object>>) Map<String, Object>
+    #trimParse(json: String, prefix: String, parser: Function<String, T>) T
+    #tryParse(parser: Callable<T>, check: Class<? extends Exception>) T
+  }
+  class java_org_springframework_boot_json_AbstractJsonParserTests["AbstractJsonParserTests"] {
+    <<abstract>>
+    -parser : JsonParser
+    ~deeplyNestedMap()
+    ~doubleValue()
+    ~emptyList()
+    ~emptyMap()
+    ~escapeDoubleQuote()
+    #getParser() JsonParser
+    ~largeMalformed()
+    ~listOfMaps()
+    ~listWithEmptyStringThrowsARuntimeException()
+    ~listWithLeadingWhitespace()
+    ~listWithLeadingWhitespaceMapThrowsARuntimeException()
+    ~listWithMalformedMap()
+    ~listWithMapThrowsARuntimeException()
+    ~listWithNullThrowsARuntimeException()
+    ~listWithRepeatedOpenArray()
+    ~mapOfLists()
+    ~mapWithEmptyStringThrowsARuntimeException()
+    ~mapWithKeyAndNoValue()
+    ~mapWithLeadingWhitespace()
+    ~mapWithLeadingWhitespaceListThrowsARuntimeException()
+    ~mapWithListThrowsARuntimeException()
+    ~mapWithNullThrowsARuntimeException()
+    ~nestedLeadingAndTrailingWhitespace()
+    ~simpleList()
+    ~simpleMap()
+    ~stringContainingComma()
+    ~stringContainingNumber()
+  }
+  class java_org_springframework_boot_json_BasicJsonParser["BasicJsonParser"] {
+    -MAX_DEPTH : int
+    -parseInternal(nesting: int, json: String) Object
+    +parseList(json: String) List<Object>
+    -parseListInternal(nesting: int, json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+    -parseMapInternal(nesting: int, json: String) Map<String, Object>
+    -tokenize(json: String) List<String>
+    -trimLeadingCharacter(string: String, c: char) String
+    -trimTrailingCharacter(string: String, c: char) String
+  }
+  class java_org_springframework_boot_json_BasicJsonParserTests["BasicJsonParserTests"] {
+    #getParser() JsonParser
+  }
+  class java_org_springframework_boot_json_GsonJsonParser["GsonJsonParser"] {
+    -LIST_TYPE : TypeToken<?>
+    -MAP_TYPE : TypeToken<?>
+    -gson : Gson
+    +parseList(json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_GsonJsonParser_ListTypeToken["GsonJsonParser.ListTypeToken"]
+  class java_org_springframework_boot_json_GsonJsonParser_MapTypeToken["GsonJsonParser.MapTypeToken"]
+  class java_org_springframework_boot_json_GsonJsonParserTests["GsonJsonParserTests"] {
+    #getParser() JsonParser
+    ~listWithRepeatedOpenArray()
+  }
+  class java_org_springframework_boot_json_JacksonJsonParser["JacksonJsonParser"] {
+    -LIST_TYPE : ListTypeReference
+    -MAP_TYPE : MapTypeReference
+    -objectMapper : ObjectMapper
+    +JacksonJsonParser()
+    +JacksonJsonParser(objectMapper: ObjectMapper)
+    -getObjectMapper() ObjectMapper
+    +parseList(json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_JacksonJsonParser_ListTypeReference["JacksonJsonParser.ListTypeReference"]
+  class java_org_springframework_boot_json_JacksonJsonParser_MapTypeReference["JacksonJsonParser.MapTypeReference"]
+  class java_org_springframework_boot_json_JacksonJsonParserTests["JacksonJsonParserTests"] {
+    #getParser() JsonParser
+    ~instanceWithSpecificObjectMapper()
+    ~listWithRepeatedOpenArray()
+  }
+  class java_org_springframework_boot_json_JacksonRuntimeHints["JacksonRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerSerializers(hints: ReflectionHints)
+  }
+  class java_org_springframework_boot_json_JacksonRuntimeHintsTests["JacksonRuntimeHintsTests"] {
+    -registerHints() ReflectionHints
+    ~shouldRegisterSerializerConstructors()
+  }
+  class java_org_springframework_boot_json_JsonParseException["JsonParseException"] {
+    +JsonParseException()
+    +JsonParseException(cause: Throwable)
+  }
+  class java_org_springframework_boot_json_JsonParser["JsonParser"] {
+    <<interface>>
+    ~parseList(json: String) List<Object>
+    ~parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_JsonParserFactory["JsonParserFactory"] {
+    <<abstract>>
+    +getJsonParser() JsonParser
+  }
+  java_org_springframework_boot_json_AbstractJsonParser ..|> java_org_springframework_boot_json_JsonParser
+  java_org_springframework_boot_json_AbstractJsonParserTests --> java_org_springframework_boot_json_JsonParser : parser
+  java_org_springframework_boot_json_BasicJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_BasicJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests
+  java_org_springframework_boot_json_GsonJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_GsonJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests
+  java_org_springframework_boot_json_JacksonJsonParser --* java_org_springframework_boot_json_JacksonJsonParser_ListTypeReference : LIST_TYPE
+  java_org_springframework_boot_json_JacksonJsonParser --* java_org_springframework_boot_json_JacksonJsonParser_MapTypeReference : MAP_TYPE
+  java_org_springframework_boot_json_JacksonJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_JacksonJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests

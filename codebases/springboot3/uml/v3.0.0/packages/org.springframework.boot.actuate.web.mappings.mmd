@@ -1,0 +1,70 @@
+classDiagram
+  class java_org_springframework_boot_actuate_web_mappings_HandlerMethodDescription["HandlerMethodDescription"] {
+    -className : String
+    -descriptor : String
+    -name : String
+    +HandlerMethodDescription(handlerMethod: HandlerMethod)
+    +getClassName() String
+    +getDescriptor() String
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingDescriptionProvider["MappingDescriptionProvider"] {
+    <<interface>>
+    ~describeMappings(context: ApplicationContext) Object
+    ~getMappingName() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint["MappingsEndpoint"] {
+    -context : ApplicationContext
+    -descriptionProviders : Collection<MappingDescriptionProvider>
+    +MappingsEndpoint(descriptionProviders: Collection<MappingDescriptionProvider>, context: ApplicationContext)
+    +mappings() ApplicationMappingsDescriptor
+    -mappingsForContext(applicationContext: ApplicationContext) ContextMappingsDescriptor
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint_ApplicationMappingsDescriptor["MappingsEndpoint.ApplicationMappingsDescriptor"] {
+    -contextMappings : Map<String, ContextMappingsDescriptor>
+    -ApplicationMappingsDescriptor(contextMappings: Map<String, ContextMappingsDescriptor>)
+    +getContexts() Map<String, ContextMappingsDescriptor>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint_ContextMappingsDescriptor["MappingsEndpoint.ContextMappingsDescriptor"] {
+    -mappings : Map<String, Object>
+    -parentId : String
+    -ContextMappingsDescriptor(mappings: Map<String, Object>, parentId: String)
+    +getMappings() Map<String, Object>
+    +getParentId() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests["MappingsEndpointTests"] {
+    -contextMappings(context: ApplicationContext) ContextMappingsDescriptor
+    -mappings(contextMappings: ContextMappingsDescriptor, key: String) T
+    -prepareContextSupplier() Supplier<ConfigurableWebApplicationContext>
+    ~reactiveWebMappings()
+    ~servletWebMappings()
+    ~servletWebMappingsWithAdditionalDispatcherServlets()
+    ~servletWebMappingsWithPathPatternParser()
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests_CustomDispatcherServletConfiguration["MappingsEndpointTests.CustomDispatcherServletConfiguration"] {
+    ~anotherDispatcherServlet(context: WebApplicationContext) DispatcherServlet
+    ~anotherDispatcherServletRegistration(dispatcherServlet: DispatcherServlet, context: WebApplicationContext) ServletRegistrationBean<DispatcherServlet>
+    -createTestDispatcherServlet(context: WebApplicationContext) DispatcherServlet
+    ~customDispatcherServletRegistration(context: WebApplicationContext) ServletRegistrationBean<DispatcherServlet>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests_EndpointConfiguration["MappingsEndpointTests.EndpointConfiguration"] {
+    ~mappingsEndpoint(descriptionProviders: Collection<MappingDescriptionProvider>, context: ApplicationContext) MappingsEndpoint
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests_PathPatternParserConfiguration["MappingsEndpointTests.PathPatternParserConfiguration"] {
+    ~pathPatternParserConfigurer() WebMvcConfigurer
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests_ReactiveWebConfiguration["MappingsEndpointTests.ReactiveWebConfiguration"] {
+    ~dispatcherHandlersMappingDescriptionProvider() DispatcherHandlersMappingDescriptionProvider
+    ~routerFunction() RouterFunction<ServerResponse>
+    ~routerFunctionWithAttributes() RouterFunction<ServerResponse>
+    ~three()
+  }
+  class java_org_springframework_boot_actuate_web_mappings_MappingsEndpointTests_ServletWebConfiguration["MappingsEndpointTests.ServletWebConfiguration"] {
+    ~dispatcherServlet(context: WebApplicationContext) DispatcherServlet
+    ~dispatcherServletsMappingDescriptionProvider() DispatcherServletsMappingDescriptionProvider
+    ~filtersMappingDescriptionProvider() FiltersMappingDescriptionProvider
+    ~servletsMappingDescriptionProvider() ServletsMappingDescriptionProvider
+    ~three()
+  }
+  java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint --> java_org_springframework_boot_actuate_web_mappings_MappingDescriptionProvider : descriptionProviders
+  java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint_ApplicationMappingsDescriptor --> java_org_springframework_boot_actuate_web_mappings_MappingsEndpoint_ContextMappingsDescriptor : contextMappings

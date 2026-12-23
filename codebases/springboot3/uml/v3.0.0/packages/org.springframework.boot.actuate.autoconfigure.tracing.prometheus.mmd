@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_LazyTracingSpanContextSupplierTests["LazyTracingSpanContextSupplierTests"] {
+    -objectProvider : ObjectProvider<Tracer>
+    -spanContextSupplier : LazyTracingSpanContextSupplier
+    -tracer : Tracer
+    ~whenCurrentSpanHasDeferredSamplingThenSampledIsFalse()
+    ~whenCurrentSpanHasNoSpanIdThenSpanIdIsNull()
+    ~whenCurrentSpanHasNoTraceIdThenTraceIdIsFNull()
+    ~whenCurrentSpanHasSpanIdThenSpanIdIsFromSpan()
+    ~whenCurrentSpanHasTraceIdThenTraceIdIsFromSpan()
+    ~whenCurrentSpanIsNotSampledThenSampledIsFalse()
+    ~whenCurrentSpanIsNullThenSampledIsFalse()
+    ~whenCurrentSpanIsNullThenSpanIdIsNull()
+    ~whenCurrentSpanIsNullThenTraceIdIsNull()
+    ~whenCurrentSpanIsSampledThenSampledIsTrue()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration["PrometheusExemplarsAutoConfiguration"] {
+    ~spanContextSupplier(tracerProvider: ObjectProvider<Tracer>) SpanContextSupplier
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration_LazyTracingSpanContextSupplier["PrometheusExemplarsAutoConfiguration.LazyTracingSpanContextSupplier"] {
+    -tracer : SingletonSupplier<Tracer>
+    ~LazyTracingSpanContextSupplier(tracerProvider: ObjectProvider<Tracer>)
+    -currentSpan() Span
+    +getSpanId() String
+    +getTraceId() String
+    +isSampled() boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfigurationTests["PrometheusExemplarsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~prometheusOpenMetricsOutputShouldContainExemplars()
+    ~shouldNotSupplyBeansIfMicrometerTracingIsMissing()
+    ~shouldNotSupplyBeansIfPrometheusSupportIsMissing()
+    ~shouldNotSupplyBeansIfTracingIsDisabled()
+    ~shouldSupplyCustomBeans()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfigurationTests_CustomConfiguration["PrometheusExemplarsAutoConfigurationTests.CustomConfiguration"] {
+    ~SUPPLIER : SpanContextSupplier
+    ~customSpanContextSupplier() SpanContextSupplier
+  }
+  java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_LazyTracingSpanContextSupplierTests --* java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration_LazyTracingSpanContextSupplier : spanContextSupplier

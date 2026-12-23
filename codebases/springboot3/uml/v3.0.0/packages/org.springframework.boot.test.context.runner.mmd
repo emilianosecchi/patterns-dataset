@@ -1,0 +1,169 @@
+classDiagram
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner["AbstractApplicationContextRunner"] {
+    <<abstract>>
+    -instanceFactory : Function<RunnerConfiguration<C>, SELF>
+    -runnerConfiguration : RunnerConfiguration<C>
+    #AbstractApplicationContextRunner(configuration: RunnerConfiguration<C>, instanceFactory: Function<RunnerConfiguration<C>, SELF>)
+    #AbstractApplicationContextRunner(contextFactory: Supplier<C>, instanceFactory: Function<RunnerConfiguration<C>, SELF>)
+    -accept(consumer: ContextConsumer<? super A>, context: A)
+    -configureContext(context: C, refresh: boolean)
+    -consumeAssertableContext(refresh: boolean, consumer: ContextConsumer<? super A>)
+    -createAndLoadContext(refresh: boolean) C
+    -createAssertableContext(refresh: boolean) A
+    -newInstance(runnerConfiguration: RunnerConfiguration<C>) SELF
+    +prepare(consumer: ContextConsumer<? super A>) SELF
+    -rethrow(e: Throwable)
+    +run(consumer: ContextConsumer<? super A>) SELF
+    +with(customizer: Function<SELF, SELF>) SELF
+    +withAllowBeanDefinitionOverriding(allowBeanDefinitionOverriding: boolean) SELF
+    +withAllowCircularReferences(allowCircularReferences: boolean) SELF
+    +withBean(name: String, type: Class<T>) SELF
+    +withBean(name: String, type: Class<T>, supplier: Supplier<T>) SELF
+    +withBean(type: Class<T>) SELF
+    +withBean(type: Class<T>, supplier: Supplier<T>) SELF
+    +withClassLoader(classLoader: ClassLoader) SELF
+    +withConfiguration(configurations: Configurations) SELF
+    -withContextClassLoader(classLoader: ClassLoader, action: Runnable)
+    +withInitializer(initializer: ApplicationContextInitializer<? super C>) SELF
+    +withParent(parent: ApplicationContext) SELF
+    +withPropertyValues() SELF
+    +withSystemProperties() SELF
+    +withUserConfiguration() SELF
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_BeanRegistration["AbstractApplicationContextRunner.BeanRegistration"] {
+    ~registrar : Consumer<GenericApplicationContext>
+    +BeanRegistration(name: String, type: Class<T>)
+    +BeanRegistration(name: String, type: Class<T>, supplier: Supplier<T>)
+    +apply(context: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_RunnerConfiguration["AbstractApplicationContextRunner.RunnerConfiguration"] {
+    -allowBeanDefinitionOverriding : boolean
+    -allowCircularReferences : boolean
+    -beanRegistrations : List<BeanRegistration<?>>
+    -classLoader : ClassLoader
+    -configurations : List<Configurations>
+    -contextFactory : Supplier<C>
+    -environmentProperties : TestPropertyValues
+    -initializers : List<ApplicationContextInitializer<? super C>>
+    -parent : ApplicationContext
+    -systemProperties : TestPropertyValues
+    -RunnerConfiguration(contextFactory: Supplier<C>)
+    -RunnerConfiguration(source: RunnerConfiguration<C>)
+    -add(list: List<T>, element: T) List<T>
+    -withAllowBeanDefinitionOverriding(allowBeanDefinitionOverriding: boolean) RunnerConfiguration<C>
+    -withAllowCircularReferences(allowCircularReferences: boolean) RunnerConfiguration<C>
+    -withBean(name: String, type: Class<T>) RunnerConfiguration<C>
+    -withBean(name: String, type: Class<T>, supplier: Supplier<T>) RunnerConfiguration<C>
+    -withClassLoader(classLoader: ClassLoader) RunnerConfiguration<C>
+    -withConfiguration(configurations: Configurations) RunnerConfiguration<C>
+    -withInitializer(initializer: ApplicationContextInitializer<? super C>) RunnerConfiguration<C>
+    -withParent(parent: ApplicationContext) RunnerConfiguration<C>
+    -withPropertyValues() RunnerConfiguration<C>
+    -withSystemProperties() RunnerConfiguration<C>
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests["AbstractApplicationContextRunnerTests"] {
+    <<abstract>>
+    ~changesMadeByInitializersShouldBeVisibleToRegisteredClasses()
+    ~circularReferencesCanBeAllowed()
+    ~consecutiveRunWithFilteredClassLoaderShouldHaveBeanWithLazyProperties()
+    #get() T
+    ~prepareDoesNotRefreshContext()
+    ~runDisablesBeanOverridingByDefault()
+    ~runDisablesCircularReferencesByDefault()
+    ~runWithClassLoaderShouldSetClassLoaderOnConditionContext()
+    ~runWithClassLoaderShouldSetClassLoaderOnContext()
+    ~runWithConfigurationsAndUserBeanShouldRegisterUserBeanLast()
+    ~runWithConfigurationsShouldRegisterConfigurations()
+    ~runWithFailedContextShouldReturnFailedAssertableContext()
+    ~runWithInitializerShouldInitialize()
+    ~runWithMultipleConfigurationsShouldRegisterAllConfigurations()
+    ~runWithMultiplePropertyValuesShouldAllAllValues()
+    ~runWithPropertyValuesWhenHasExistingShouldReplaceValue()
+    ~runWithSystemPropertiesShouldRestoreOriginalProperties()
+    ~runWithSystemPropertiesShouldSetAndRemoveProperties()
+    ~runWithSystemPropertiesWhenContextFailsShouldRemoveProperties()
+    ~runWithSystemPropertiesWhenValueIsNullShouldRemoveProperty()
+    ~runWithUserBeanShouldBeRegisteredInOrder()
+    ~runWithUserBeanShouldRegisterBeanWithDefaultName()
+    ~runWithUserNamedBeanShouldRegisterBean()
+    -throwCheckedException(message: String)
+    ~thrownRuleWorksWithCheckedException()
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_BarConfig["AbstractApplicationContextRunnerTests.BarConfig"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ConditionalConfig["AbstractApplicationContextRunnerTests.ConditionalConfig"]
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_Example["AbstractApplicationContextRunnerTests.Example"]
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ExampleBeanWithLazyProperties["AbstractApplicationContextRunnerTests.ExampleBeanWithLazyProperties"] {
+    ~exampleProperties : ExampleProperties
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ExampleConfigurer["AbstractApplicationContextRunnerTests.ExampleConfigurer"] {
+    <<interface>>
+    ~configure(example: Example)
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ExampleConsumerConfiguration["AbstractApplicationContextRunnerTests.ExampleConsumerConfiguration"] {
+    ~example : Example
+    ~configurer() ExampleConfigurer
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ExampleProducerConfiguration["AbstractApplicationContextRunnerTests.ExampleProducerConfiguration"] {
+    ~example(configurers: ObjectProvider<ExampleConfigurer>) Example
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ExampleProperties["AbstractApplicationContextRunnerTests.ExampleProperties"]
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_FailingConfig["AbstractApplicationContextRunnerTests.FailingConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_FilteredClassLoaderCondition["AbstractApplicationContextRunnerTests.FilteredClassLoaderCondition"] {
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_FooConfig["AbstractApplicationContextRunnerTests.FooConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_LazyConfig["AbstractApplicationContextRunnerTests.LazyConfig"] {
+    ~exampleBeanWithLazyProperties() ExampleBeanWithLazyProperties
+  }
+  class java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests_ProfileConfig["AbstractApplicationContextRunnerTests.ProfileConfig"]
+  class java_org_springframework_boot_test_context_runner_ApplicationContextRunner["ApplicationContextRunner"] {
+    +ApplicationContextRunner()
+    +ApplicationContextRunner(contextFactory: Supplier<ConfigurableApplicationContext>)
+    -ApplicationContextRunner(runnerConfiguration: RunnerConfiguration<ConfigurableApplicationContext>)
+  }
+  class java_org_springframework_boot_test_context_runner_ApplicationContextRunnerTests["ApplicationContextRunnerTests"] {
+    #get() ApplicationContextRunner
+  }
+  class java_org_springframework_boot_test_context_runner_ContextConsumer["ContextConsumer"] {
+    <<interface>>
+    ~accept(context: C)
+    ~andThen(after: ContextConsumer<? super C>) ContextConsumer<C>
+  }
+  class java_org_springframework_boot_test_context_runner_ContextConsumerTests["ContextConsumerTests"] {
+    ~andThenInvokeInOrder()
+    ~andThenNoInvokedIfThisFails()
+    ~andThenWithNull()
+  }
+  class java_org_springframework_boot_test_context_runner_ReactiveWebApplicationContextRunner["ReactiveWebApplicationContextRunner"] {
+    +ReactiveWebApplicationContextRunner()
+    -ReactiveWebApplicationContextRunner(configuration: RunnerConfiguration<ConfigurableReactiveWebApplicationContext>)
+    +ReactiveWebApplicationContextRunner(contextFactory: Supplier<ConfigurableReactiveWebApplicationContext>)
+  }
+  class java_org_springframework_boot_test_context_runner_ReactiveWebApplicationContextRunnerTests["ReactiveWebApplicationContextRunnerTests"] {
+    #get() ReactiveWebApplicationContextRunner
+  }
+  class java_org_springframework_boot_test_context_runner_WebApplicationContextRunner["WebApplicationContextRunner"] {
+    +WebApplicationContextRunner()
+    -WebApplicationContextRunner(configuration: RunnerConfiguration<ConfigurableWebApplicationContext>)
+    +WebApplicationContextRunner(contextFactory: Supplier<ConfigurableWebApplicationContext>)
+    +withMockServletContext(contextFactory: Supplier<ConfigurableWebApplicationContext>) Supplier<ConfigurableWebApplicationContext>
+  }
+  class java_org_springframework_boot_test_context_runner_WebApplicationContextRunnerTests["WebApplicationContextRunnerTests"] {
+    ~contextShouldHaveMockServletContext()
+    #get() WebApplicationContextRunner
+  }
+  java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner --> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_RunnerConfiguration : instanceFactory
+  java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner --> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_RunnerConfiguration : runnerConfiguration
+  java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_RunnerConfiguration --> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner_BeanRegistration : beanRegistrations
+  java_org_springframework_boot_test_context_runner_ApplicationContextRunner --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner
+  java_org_springframework_boot_test_context_runner_ApplicationContextRunnerTests --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests
+  java_org_springframework_boot_test_context_runner_ReactiveWebApplicationContextRunner --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner
+  java_org_springframework_boot_test_context_runner_ReactiveWebApplicationContextRunnerTests --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests
+  java_org_springframework_boot_test_context_runner_WebApplicationContextRunner --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunner
+  java_org_springframework_boot_test_context_runner_WebApplicationContextRunnerTests --|> java_org_springframework_boot_test_context_runner_AbstractApplicationContextRunnerTests

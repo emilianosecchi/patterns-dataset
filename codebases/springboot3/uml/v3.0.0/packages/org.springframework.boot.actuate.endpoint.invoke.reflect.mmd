@@ -1,0 +1,106 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethod["OperationMethod"] {
+    -DEFAULT_PARAMETER_NAME_DISCOVERER : ParameterNameDiscoverer
+    -method : Method
+    -operationParameters : OperationParameters
+    -operationType : OperationType
+    +OperationMethod(method: Method, operationType: OperationType)
+    +getMethod() Method
+    +getOperationType() OperationType
+    +getParameters() OperationParameters
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodParameter["OperationMethodParameter"] {
+    -jsr305Present : boolean
+    -name : String
+    -parameter : Parameter
+    ~OperationMethodParameter(name: String, parameter: Parameter)
+    +getName() String
+    +getType() Class<?>
+    +isMandatory() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodParameter_Jsr305["OperationMethodParameter.Jsr305"] {
+    ~isMandatory(parameter: Parameter) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodParameterTests["OperationMethodParameterTests"] {
+    -example : Method
+    -exampleJsr305 : Method
+    -exampleJsr305NonNull : Method
+    -exampleMetaJsr305 : Method
+    ~example(one: String, two: String)
+    ~exampleJsr305(one: String, two: String)
+    ~exampleJsr305NonNull(one: String, two: String)
+    ~exampleMetaJsr305(one: String, two: String)
+    ~getNameShouldReturnName()
+    ~getTypeShouldReturnType()
+    ~isMandatoryWhenJsrMetaNullableAnnotationShouldReturnFalse()
+    ~isMandatoryWhenJsrNonnullAnnotationShouldReturnTrue()
+    ~isMandatoryWhenJsrNullableAnnotationShouldReturnFalse()
+    ~isMandatoryWhenNoAnnotationShouldReturnTrue()
+    ~isMandatoryWhenNullableAnnotationShouldReturnFalse()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodParameters["OperationMethodParameters"] {
+    -operationParameters : List<OperationParameter>
+    ~OperationMethodParameters(method: Method, parameterNameDiscoverer: ParameterNameDiscoverer)
+    +get(index: int) OperationParameter
+    -getOperationParameters(parameters: Parameter[], names: String[]) List<OperationParameter>
+    +getParameterCount() int
+    +iterator() Iterator<OperationParameter>
+    +stream() Stream<OperationParameter>
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodParametersTests["OperationMethodParametersTests"] {
+    -exampleMethod : Method
+    -exampleNoParamsMethod : Method
+    -assertParameters(stream: Stream<OperationParameter>)
+    ~createWhenMethodIsNullShouldThrowException()
+    ~createWhenParameterNameDiscovererIsNullShouldThrowException()
+    ~createWhenParameterNameDiscovererReturnsNullShouldThrowException()
+    ~example(name: String) String
+    ~exampleNoParams() String
+    ~getParameterCountShouldReturnParameterCount()
+    ~hasParametersWhenHasNoParametersShouldReturnFalse()
+    ~hasParametersWhenHasParametersShouldReturnTrue()
+    ~iteratorShouldIterateOperationParameters()
+    ~streamShouldStreamOperationParameters()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethodTests["OperationMethodTests"] {
+    -exampleMethod : Method
+    ~createWhenMethodIsNullShouldThrowException()
+    ~createWhenOperationTypeIsNullShouldThrowException()
+    ~example(name: String) String
+    ~getMethodShouldReturnMethod()
+    ~getOperationTypeShouldReturnOperationType()
+    ~getParametersShouldReturnParameters()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_ReflectiveOperationInvoker["ReflectiveOperationInvoker"] {
+    -operationMethod : OperationMethod
+    -parameterValueMapper : ParameterValueMapper
+    -target : Object
+    +ReflectiveOperationInvoker(target: Object, operationMethod: OperationMethod, parameterValueMapper: ParameterValueMapper)
+    +invoke(context: InvocationContext) Object
+    -isMissing(context: InvocationContext, parameter: OperationParameter) boolean
+    -resolveArgument(parameter: OperationParameter, context: InvocationContext) Object
+    -resolveArguments(context: InvocationContext) Object[]
+    +toString() String
+    -validateRequiredParameters(context: InvocationContext)
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_ReflectiveOperationInvokerTests["ReflectiveOperationInvokerTests"] {
+    -operationMethod : OperationMethod
+    -parameterValueMapper : ParameterValueMapper
+    -target : Example
+    ~createWhenOperationMethodIsNullShouldThrowException()
+    ~createWhenParameterValueMapperIsNullShouldThrowException()
+    ~createWhenTargetIsNullShouldThrowException()
+    ~invokeShouldInvokeMethod()
+    ~invokeShouldResolveParameters()
+    ~invokeWhenMissingNonNullableArgumentShouldThrowException()
+    ~invokeWhenMissingNullableArgumentShouldInvoke()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_reflect_ReflectiveOperationInvokerTests_Example["ReflectiveOperationInvokerTests.Example"] {
+    ~reverse(apiVersion: ApiVersion, securityContext: SecurityContext, name: String) String
+    ~reverseNullable(apiVersion: ApiVersion, securityContext: SecurityContext, name: String) String
+  }
+  java_org_springframework_boot_actuate_endpoint_invoke_reflect_ReflectiveOperationInvoker --> java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethod : operationMethod
+  java_org_springframework_boot_actuate_endpoint_invoke_reflect_ReflectiveOperationInvokerTests --> java_org_springframework_boot_actuate_endpoint_invoke_reflect_OperationMethod : operationMethod

@@ -1,0 +1,60 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfiguration["JmxAutoConfiguration"] {
+    -properties : JmxProperties
+    +JmxAutoConfiguration(properties: JmxProperties)
+    +mbeanExporter(namingStrategy: ObjectNamingStrategy, beanFactory: BeanFactory) AnnotationMBeanExporter
+    +mbeanServer() MBeanServer
+    +objectNamingStrategy() ParentAwareNamingStrategy
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfigurationTests["JmxAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~customJmxDomain()
+    ~testBasicParentContext()
+    ~testDefaultDomainConfiguredOnMBeanExport()
+    ~testDefaultMBeanExport()
+    ~testDisabledMBeanExport()
+    ~testEnabledMBeanExport()
+    ~testParentContext()
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfigurationTests_Counter["JmxAutoConfigurationTests.Counter"] {
+    -counter : int
+    +get() int
+    +increment()
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfigurationTests_CustomJmxDomainConfiguration["JmxAutoConfigurationTests.CustomJmxDomainConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfigurationTests_TestConfiguration["JmxAutoConfigurationTests.TestConfiguration"] {
+    ~counter() Counter
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_JmxProperties["JmxProperties"] {
+    -defaultDomain : String
+    -enabled : boolean
+    -server : String
+    -uniqueNames : boolean
+    +getDefaultDomain() String
+    +getEnabled() boolean
+    +getServer() String
+    +isUniqueNames() boolean
+    +setDefaultDomain(defaultDomain: String)
+    +setEnabled(enabled: boolean)
+    +setServer(server: String)
+    +setUniqueNames(uniqueNames: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_ParentAwareNamingStrategy["ParentAwareNamingStrategy"] {
+    -applicationContext : ApplicationContext
+    -ensureUniqueRuntimeObjectNames : boolean
+    +ParentAwareNamingStrategy(attributeSource: JmxAttributeSource)
+    -appendToObjectName(name: ObjectName, key: String, value: String) ObjectName
+    +getObjectName(managedBean: Object, beanKey: String) ObjectName
+    -parentContextContainsSameBean(context: ApplicationContext, beanKey: String) boolean
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setEnsureUniqueRuntimeObjectNames(ensureUniqueRuntimeObjectNames: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_ParentAwareNamingStrategyTests["ParentAwareNamingStrategyTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~objectNameMatchesManagedResourceByDefault()
+    ~sameBeanInParentContextAddsContextProperty()
+    ~uniqueObjectNameAddsIdentityProperty()
+    ~uniqueObjectNameAndSameBeanInParentContextOnlyAddsIdentityProperty()
+  }
+  class java_org_springframework_boot_autoconfigure_jmx_ParentAwareNamingStrategyTests_TestManagedResource["ParentAwareNamingStrategyTests.TestManagedResource"]
+  java_org_springframework_boot_autoconfigure_jmx_JmxAutoConfiguration --> java_org_springframework_boot_autoconfigure_jmx_JmxProperties : properties

@@ -1,0 +1,116 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityHealthContributorAutoConfiguration["AvailabilityHealthContributorAutoConfiguration"] {
+    +livenessStateHealthIndicator(applicationAvailability: ApplicationAvailability) LivenessStateHealthIndicator
+    +readinessStateHealthIndicator(applicationAvailability: ApplicationAvailability) ReadinessStateHealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityHealthContributorAutoConfigurationTests["AvailabilityHealthContributorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~livenessIndicatorWhenPropertyEnabledAddsBeans()
+    ~probesWhenNotKubernetesAddsNoBeans()
+    ~readinessIndicatorWhenPropertyEnabledAddsBeans()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesAutoConfiguration["AvailabilityProbesAutoConfiguration"] {
+    +availabilityProbesHealthEndpointGroupsPostProcessor(environment: Environment) AvailabilityProbesHealthEndpointGroupsPostProcessor
+    +livenessStateHealthIndicator(applicationAvailability: ApplicationAvailability) LivenessStateHealthIndicator
+    +readinessStateHealthIndicator(applicationAvailability: ApplicationAvailability) ReadinessStateHealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesAutoConfiguration_ProbesCondition["AvailabilityProbesAutoConfiguration.ProbesCondition"] {
+    -DEPRECATED_ENABLED_PROPERTY : String
+    -ENABLED_PROPERTY : String
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -onProperty(environment: Environment, message: ConditionMessage.Builder, propertyName: String) ConditionOutcome
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesAutoConfigurationTests["AvailabilityProbesAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~probesWhenKubernetesAddsBeans()
+    ~probesWhenKubernetesAndPropertyDisabledAddsNotBeans()
+    ~probesWhenNotKubernetesAddsNoBeans()
+    ~probesWhenPropertyEnabledAddsBeans()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroup["AvailabilityProbesHealthEndpointGroup"] {
+    -additionalPath : AdditionalHealthEndpointPath
+    -members : Set<String>
+    ~AvailabilityProbesHealthEndpointGroup(additionalPath: AdditionalHealthEndpointPath)
+    +getAdditionalPath() AdditionalHealthEndpointPath
+    +getHttpCodeStatusMapper() HttpCodeStatusMapper
+    +getStatusAggregator() StatusAggregator
+    +isMember(name: String) boolean
+    +showComponents(securityContext: SecurityContext) boolean
+    +showDetails(securityContext: SecurityContext) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupTests["AvailabilityProbesHealthEndpointGroupTests"] {
+    -group : AvailabilityProbesHealthEndpointGroup
+    ~getHttpCodeStatusMapperReturnsDefaultHttpCodeStatusMapper()
+    ~getStatusAggregatorReturnsDefaultStatusAggregator()
+    ~isMemberWhenMemberReturnsTrue()
+    ~isMemberWhenNotMemberReturnsFalse()
+    ~showComponentsReturnsFalse()
+    ~showDetailsReturnsFalse()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroups["AvailabilityProbesHealthEndpointGroups"] {
+    -LIVENESS : String
+    -READINESS : String
+    -groups : HealthEndpointGroups
+    -names : Set<String>
+    -probeGroups : Map<String, HealthEndpointGroup>
+    ~AvailabilityProbesHealthEndpointGroups(groups: HealthEndpointGroups, addAdditionalPaths: boolean)
+    -createProbeGroups(addAdditionalPaths: boolean) Map<String, HealthEndpointGroup>
+    -determineAdditionalPathForExistingGroup(addAdditionalPath: boolean, path: String, group: HealthEndpointGroup) HealthEndpointGroup
+    +get(name: String) HealthEndpointGroup
+    +getNames() Set<String>
+    -getOrCreateProbeGroup(addAdditionalPath: boolean, name: String, path: String, members: String) HealthEndpointGroup
+    +getPrimary() HealthEndpointGroup
+    -isProbeGroup(name: String) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupsPostProcessor["AvailabilityProbesHealthEndpointGroupsPostProcessor"] {
+    -addAdditionalPaths : boolean
+    ~AvailabilityProbesHealthEndpointGroupsPostProcessor(environment: Environment)
+    +postProcessHealthEndpointGroups(groups: HealthEndpointGroups) HealthEndpointGroups
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupsPostProcessorTests["AvailabilityProbesHealthEndpointGroupsPostProcessorTests"] {
+    -postProcessor : AvailabilityProbesHealthEndpointGroupsPostProcessor
+    -getPostProcessed(value: String) HealthEndpointGroups
+    ~postProcessHealthEndpointGroupsWhenAdditionalPathPropertyIsFalse()
+    ~postProcessHealthEndpointGroupsWhenAdditionalPathPropertyIsNull()
+    ~postProcessHealthEndpointGroupsWhenAdditionalPathPropertyIsTrue()
+    ~postProcessHealthEndpointGroupsWhenGroupContainsOneReturnsPostProcessed()
+    ~postProcessHealthEndpointGroupsWhenGroupsAlreadyContainedAndAdditionalPathPropertyIsTrue()
+    ~postProcessHealthEndpointGroupsWhenGroupsAlreadyContainedReturnsOriginal()
+    ~postProcessHealthEndpointGroupsWhenGroupsContainsNoneReturnsProcessed()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupsTests["AvailabilityProbesHealthEndpointGroupsTests"] {
+    -delegate : HealthEndpointGroups
+    -group : HealthEndpointGroup
+    ~createWhenGroupsIsNullThrowsException()
+    ~getLivenessProbeHasOnlyLivenessStateAsMember()
+    ~getNamesIncludesAvailabilityProbeGroups()
+    ~getPrimaryDelegatesToGroups()
+    ~getReadinessProbeHasOnlyReadinessStateAsMember()
+    ~getWhenNotProbeAndNotInDelegateReturnsNull()
+    ~getWhenProbeInDelegateAndAdditionalPathReturnsGroupWithAdditionalPath()
+    ~getWhenProbeInDelegateAndExistingAdditionalPathReturnsOriginalGroup()
+    ~getWhenProbeInDelegateReturnsOriginalGroup()
+    ~getWhenProbeNotInDelegateReturnsProbeGroup()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_DelegatingAvailabilityProbesHealthEndpointGroup["DelegatingAvailabilityProbesHealthEndpointGroup"] {
+    -additionalPath : AdditionalHealthEndpointPath
+    -delegate : HealthEndpointGroup
+    ~DelegatingAvailabilityProbesHealthEndpointGroup(delegate: HealthEndpointGroup, additionalPath: AdditionalHealthEndpointPath)
+    +getAdditionalPath() AdditionalHealthEndpointPath
+    +getHttpCodeStatusMapper() HttpCodeStatusMapper
+    +getStatusAggregator() StatusAggregator
+    +isMember(name: String) boolean
+    +showComponents(securityContext: SecurityContext) boolean
+    +showDetails(securityContext: SecurityContext) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_availability_DelegatingAvailabilityProbesHealthEndpointGroupTests["DelegatingAvailabilityProbesHealthEndpointGroupTests"] {
+    -aggregator : StatusAggregator
+    -group : DelegatingAvailabilityProbesHealthEndpointGroup
+    -mapper : HttpCodeStatusMapper
+    ~groupDelegatesToDelegate()
+    ~setup()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupTests --* java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroup : group
+  java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupsPostProcessorTests --* java_org_springframework_boot_actuate_autoconfigure_availability_AvailabilityProbesHealthEndpointGroupsPostProcessor : postProcessor
+  java_org_springframework_boot_actuate_autoconfigure_availability_DelegatingAvailabilityProbesHealthEndpointGroupTests --> java_org_springframework_boot_actuate_autoconfigure_availability_DelegatingAvailabilityProbesHealthEndpointGroup : group

@@ -1,0 +1,55 @@
+classDiagram
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanProperties["SdkmanProperties"] {
+    -consumerKey : String
+    -consumerToken : String
+    +getConsumerKey() String
+    +getConsumerToken() String
+    +setConsumerKey(consumerKey: String)
+    +setConsumerToken(consumerToken: String)
+  }
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanService["SdkmanService"] {
+    -CHANGELOG_URL : String
+    -CONSUMER_KEY_HEADER : String
+    -CONSUMER_TOKEN_HEADER : String
+    -DOWNLOAD_URL : String
+    -SDKMAN_URL : String
+    -SPRING_BOOT : String
+    -logger : Logger
+    -properties : SdkmanProperties
+    -restTemplate : RestTemplate
+    +SdkmanService(builder: RestTemplateBuilder, properties: SdkmanProperties)
+    -broadcast(version: String)
+    -makeDefault(version: String)
+    +publish(version: String, makeDefault: boolean)
+    -release(version: String)
+  }
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanService_BroadcastRequest["SdkmanService.BroadcastRequest"] {
+    -hashtag : String
+    -url : String
+    ~BroadcastRequest(version: String, url: String)
+    +getHashtag() String
+    +getUrl() String
+  }
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanService_ReleaseRequest["SdkmanService.ReleaseRequest"] {
+    -url : String
+    ~ReleaseRequest(version: String, url: String)
+    +getUrl() String
+  }
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanService_Request["SdkmanService.Request"] {
+    -candidate : String
+    -version : String
+    ~Request(version: String)
+    +getCandidate() String
+    +getVersion() String
+  }
+  class java_io_spring_concourse_releasescripts_sdkman_SdkmanServiceTests["SdkmanServiceTests"] {
+    -server : MockRestServiceServer
+    -service : SdkmanService
+    ~publishWhenMakeDefaultFalse()
+    ~publishWhenMakeDefaultTrue()
+    -setupExpectation(url: String, body: String)
+    -setupExpectation(url: String, body: String, method: HttpMethod)
+    ~tearDown()
+  }
+  java_io_spring_concourse_releasescripts_sdkman_SdkmanService --> java_io_spring_concourse_releasescripts_sdkman_SdkmanProperties : properties
+  java_io_spring_concourse_releasescripts_sdkman_SdkmanServiceTests --> java_io_spring_concourse_releasescripts_sdkman_SdkmanService : service

@@ -1,0 +1,75 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProvider["DefaultWebFluxTagsProvider"] {
+    -contributors : List<WebFluxTagsContributor>
+    -ignoreTrailingSlash : boolean
+    +DefaultWebFluxTagsProvider()
+    +DefaultWebFluxTagsProvider(contributors: List<WebFluxTagsContributor>)
+    +DefaultWebFluxTagsProvider(ignoreTrailingSlash: boolean)
+    +DefaultWebFluxTagsProvider(ignoreTrailingSlash: boolean, contributors: List<WebFluxTagsContributor>)
+    +httpRequestTags(exchange: ServerWebExchange, exception: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProviderTests["DefaultWebFluxTagsProviderTests"] {
+    -asMap(tags: Iterable<Tag>) Map<String, Tag>
+    ~givenSomeContributorsWhenTagsAreProvidedThenDefaultTagsAndContributedTagsArePresent()
+    ~whenTagsAreProvidedThenDefaultTagsArePresent()
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProviderTests_TestWebFluxTagsContributor["DefaultWebFluxTagsProviderTests.TestWebFluxTagsContributor"] {
+    -tagNames : List<String>
+    -TestWebFluxTagsContributor()
+    +httpRequestTags(exchange: ServerWebExchange, ex: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTags["WebFluxTags"] {
+    -DISCONNECTED_CLIENT_EXCEPTIONS : Set<String>
+    -EXCEPTION_NONE : Tag
+    -FORWARD_SLASHES_PATTERN : Pattern
+    -URI_NOT_FOUND : Tag
+    -URI_REDIRECTION : Tag
+    -URI_ROOT : Tag
+    -URI_UNKNOWN : Tag
+    -WebFluxTags()
+    +exception(exception: Throwable) Tag
+    -getPathInfo(exchange: ServerWebExchange) String
+    +method(exchange: ServerWebExchange) Tag
+    +outcome(exchange: ServerWebExchange, exception: Throwable) Tag
+    -removeTrailingSlash(text: String) String
+    +status(exchange: ServerWebExchange) Tag
+    +uri(exchange: ServerWebExchange) Tag
+    +uri(exchange: ServerWebExchange, ignoreTrailingSlash: boolean) Tag
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsContributor["WebFluxTagsContributor"] {
+    <<interface>>
+    ~httpRequestTags(exchange: ServerWebExchange, ex: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsProvider["WebFluxTagsProvider"] {
+    <<interface>>
+    ~httpRequestTags(exchange: ServerWebExchange, ex: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsTests["WebFluxTagsTests"] {
+    -exchange : MockServerWebExchange
+    -parser : PathPatternParser
+    ~methodTagToleratesNonStandardHttpMethods()
+    ~outcomeTagIsClientErrorWhenResponseIs4xx()
+    ~outcomeTagIsClientErrorWhenResponseIsNonStandardInClientSeries()
+    ~outcomeTagIsInformationalWhenResponseIs1xx()
+    ~outcomeTagIsRedirectionWhenResponseIs3xx()
+    ~outcomeTagIsServerErrorWhenResponseIs5xx()
+    ~outcomeTagIsSuccessWhenResponseIs2xx()
+    ~outcomeTagIsSuccessWhenResponseStatusIsAvailableFromUnderlyingServer()
+    ~outcomeTagIsSuccessWhenResponseStatusIsNull()
+    ~outcomeTagIsUnknownWhenExceptionIsDisconnectedClient()
+    ~outcomeTagIsUnknownWhenResponseStatusIsInUnknownSeries()
+    ~setup()
+    ~uriTagToleratesCustomResponseStatus()
+    ~uriTagValueIsBestMatchingPatternWhenAvailable()
+    ~uriTagValueIsNotFoundWhenResponseStatusIs404()
+    ~uriTagValueIsRedirectionWhenResponseStatusIs3xx()
+    ~uriTagValueIsRootWhenBestMatchingPatternIsEmpty()
+    ~uriTagValueIsRootWhenRequestHasNoPatternAndSlashPathInfo()
+    ~uriTagValueIsRootWhenRequestHasNoPatternOrPathInfo()
+    ~uriTagValueIsUnknownWhenRequestHasNoPatternAndNonRootPathInfo()
+    ~uriTagValueWithBestMatchingPatternAndIgnoreTrailingSlashKeepSingleSlash()
+    ~uriTagValueWithBestMatchingPatternAndIgnoreTrailingSlashRemoveTrailingSlash()
+  }
+  java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProvider --> java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsContributor : contributors
+  java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProvider ..|> java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsProvider
+  java_org_springframework_boot_actuate_metrics_web_reactive_server_DefaultWebFluxTagsProviderTests_TestWebFluxTagsContributor ..|> java_org_springframework_boot_actuate_metrics_web_reactive_server_WebFluxTagsContributor

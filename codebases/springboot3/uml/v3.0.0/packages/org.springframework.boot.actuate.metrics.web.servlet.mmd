@@ -1,0 +1,45 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_web_servlet_DefaultWebMvcTagsProvider["DefaultWebMvcTagsProvider"] {
+    -contributors : List<WebMvcTagsContributor>
+    -ignoreTrailingSlash : boolean
+    +DefaultWebMvcTagsProvider()
+    +DefaultWebMvcTagsProvider(contributors: List<WebMvcTagsContributor>)
+    +DefaultWebMvcTagsProvider(ignoreTrailingSlash: boolean)
+    +DefaultWebMvcTagsProvider(ignoreTrailingSlash: boolean, contributors: List<WebMvcTagsContributor>)
+    +getLongRequestTags(request: HttpServletRequest, handler: Object) Iterable<Tag>
+    +getTags(request: HttpServletRequest, response: HttpServletResponse, handler: Object, exception: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_servlet_WebMvcTags["WebMvcTags"] {
+    -DATA_REST_PATH_PATTERN_ATTRIBUTE : String
+    -EXCEPTION_NONE : Tag
+    -METHOD_UNKNOWN : Tag
+    -MULTIPLE_SLASH_PATTERN : Pattern
+    -STATUS_UNKNOWN : Tag
+    -TRAILING_SLASH_PATTERN : Pattern
+    -URI_NOT_FOUND : Tag
+    -URI_REDIRECTION : Tag
+    -URI_ROOT : Tag
+    -URI_UNKNOWN : Tag
+    -WebMvcTags()
+    +exception(exception: Throwable) Tag
+    -extractStatus(response: HttpServletResponse) HttpStatus
+    -getMatchingPattern(request: HttpServletRequest) String
+    -getPathInfo(request: HttpServletRequest) String
+    +method(request: HttpServletRequest) Tag
+    +outcome(response: HttpServletResponse) Tag
+    +status(response: HttpServletResponse) Tag
+    +uri(request: HttpServletRequest, response: HttpServletResponse) Tag
+    +uri(request: HttpServletRequest, response: HttpServletResponse, ignoreTrailingSlash: boolean) Tag
+  }
+  class java_org_springframework_boot_actuate_metrics_web_servlet_WebMvcTagsContributor["WebMvcTagsContributor"] {
+    <<interface>>
+    ~getLongRequestTags(request: HttpServletRequest, handler: Object) Iterable<Tag>
+    ~getTags(request: HttpServletRequest, response: HttpServletResponse, handler: Object, exception: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_web_servlet_WebMvcTagsProvider["WebMvcTagsProvider"] {
+    <<interface>>
+    ~getLongRequestTags(request: HttpServletRequest, handler: Object) Iterable<Tag>
+    ~getTags(request: HttpServletRequest, response: HttpServletResponse, handler: Object, exception: Throwable) Iterable<Tag>
+  }
+  java_org_springframework_boot_actuate_metrics_web_servlet_DefaultWebMvcTagsProvider --> java_org_springframework_boot_actuate_metrics_web_servlet_WebMvcTagsContributor : contributors
+  java_org_springframework_boot_actuate_metrics_web_servlet_DefaultWebMvcTagsProvider ..|> java_org_springframework_boot_actuate_metrics_web_servlet_WebMvcTagsProvider

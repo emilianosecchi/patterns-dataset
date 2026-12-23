@@ -1,0 +1,110 @@
+classDiagram
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactory["AbstractReactiveWebServerFactory"] {
+    <<abstract>>
+    +AbstractReactiveWebServerFactory()
+    +AbstractReactiveWebServerFactory(port: int)
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests["AbstractReactiveWebServerFactoryTests"] {
+    <<abstract>>
+    #webServer : WebServer
+    #assertForwardHeaderIsUsed(factory: AbstractReactiveWebServerFactory)
+    #assertResponseIsCompressed(response: ResponseEntity<Void>)
+    #assertResponseIsNotCompressed(response: ResponseEntity<Void>)
+    #assertThatSslWithInvalidAliasCallFails(call: ThrowingCallable)
+    ~basicSslFromClassPath()
+    ~basicSslFromFileSystem()
+    #buildTrustAllSslConnector() ReactorClientHttpConnector
+    #buildTrustAllSslWithClientKeyConnector(keyStoreFile: String, keyStorePassword: String) ReactorClientHttpConnector
+    #compressionOfResponseToGetRequest()
+    #compressionOfResponseToPostRequest()
+    #doWithBlockedPort(action: BlockedPortAction)
+    -doWithRetry(action: Callable<T>) T
+    #getFactory() AbstractReactiveWebServerFactory
+    #getWebClient(client: HttpClient, port: int) WebClient.Builder
+    #getWebClient(port: int) WebClient.Builder
+    ~givenAnInflightRequestWhenTheServerIsStoppedThenGracefulShutdownCallbackIsCalledWithRequestsActive()
+    ~noCompressionForMimeType()
+    ~noCompressionForResponseWithInvalidContentType()
+    ~noCompressionForSmallResponse()
+    #noCompressionForUserAgent()
+    ~portIsMinusOneWhenConnectionIsClosed()
+    #prepareCompressionTest() WebClient
+    #prepareCompressionTest(compression: Compression) WebClient
+    #prepareCompressionTest(compression: Compression, responseContentType: String) WebClient
+    ~specificPort()
+    ~sslNeedsClientAuthenticationFailsWithoutClientCertificate()
+    ~sslNeedsClientAuthenticationSucceedsWithClientCertificate()
+    ~sslWantsClientAuthenticationSucceedsWithClientCertificate()
+    ~sslWantsClientAuthenticationSucceedsWithoutClientCertificate()
+    ~sslWithInvalidAliasFailsDuringStartup()
+    ~sslWithPemCertificates()
+    ~sslWithValidAlias()
+    ~tearDown()
+    #testBasicSslWithKeyStore(keyStore: String, keyPassword: String)
+    #testClientAuthFailure(sslConfiguration: Ssl, clientConnector: ReactorClientHttpConnector)
+    #testClientAuthSuccess(sslConfiguration: Ssl, clientConnector: ReactorClientHttpConnector)
+    ~whenARequestIsActiveAfterGracefulShutdownEndsThenStopWillComplete()
+    ~whenARequestIsActiveThenStopWillComplete()
+    ~whenARequestRemainsInFlightThenShutDownGracefullyDoesNotInvokeCallbackUntilTheRequestCompletes()
+    #whenHttp2IsEnabledAndSslIsDisabledThenH2cCanBeUsed()
+    #whenHttp2IsEnabledAndSslIsDisabledThenHttp11CanStillBeUsed()
+    ~whenSslIsEnabledAndNoKeyStoreIsConfiguredThenServerFailsToStart()
+    ~whenThereAreNoInFlightRequestsShutDownGracefullyReturnsTrueBeforePeriodElapses()
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_BlockedPortAction["AbstractReactiveWebServerFactoryTests.BlockedPortAction"] {
+    <<interface>>
+    ~run(port: int)
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_BlockingHandler["AbstractReactiveWebServerFactoryTests.BlockingHandler"] {
+    -blocking : boolean
+    -processors : BlockingQueue<Sinks.Empty<Void>>
+    +BlockingHandler()
+    +awaitQueue()
+    +completeOne()
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse) Mono<Void>
+    +stopBlocking()
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_CharsHandler["AbstractReactiveWebServerFactoryTests.CharsHandler"] {
+    -bytes : DataBuffer
+    -factory : DefaultDataBufferFactory
+    -mediaType : String
+    ~CharsHandler(contentSize: int, mediaType: String)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse) Mono<Void>
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_CompressionDetectionHandler["AbstractReactiveWebServerFactoryTests.CompressionDetectionHandler"] {
+    +channelRead(ctx: ChannelHandlerContext, msg: Object)
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_EchoHandler["AbstractReactiveWebServerFactoryTests.EchoHandler"] {
+    +EchoHandler()
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse) Mono<Void>
+  }
+  class java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactoryTests_XForwardedHandler["AbstractReactiveWebServerFactoryTests.XForwardedHandler"] {
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse) Mono<Void>
+  }
+  class java_org_springframework_boot_web_reactive_server_ConfigurableReactiveWebServerFactory["ConfigurableReactiveWebServerFactory"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_reactive_server_MockReactiveWebServerFactory["MockReactiveWebServerFactory"] {
+    -webServer : MockReactiveWebServer
+    +getWebServer() MockReactiveWebServer
+    +getWebServer(httpHandler: HttpHandler) WebServer
+  }
+  class java_org_springframework_boot_web_reactive_server_MockReactiveWebServerFactory_MockReactiveWebServer["MockReactiveWebServerFactory.MockReactiveWebServer"] {
+    -httpHandler : HttpHandler
+    -httpHandlerMap : Map<String, HttpHandler>
+    -port : int
+    ~MockReactiveWebServer(httpHandler: HttpHandler, port: int)
+    ~MockReactiveWebServer(httpHandlerMap: Map<String, HttpHandler>, port: int)
+    +getHttpHandler() HttpHandler
+    +getHttpHandlerMap() Map<String, HttpHandler>
+    +getPort() int
+    +start()
+    +stop()
+  }
+  class java_org_springframework_boot_web_reactive_server_ReactiveWebServerFactory["ReactiveWebServerFactory"] {
+    <<interface>>
+    ~getWebServer(httpHandler: HttpHandler) WebServer
+  }
+  java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactory ..|> java_org_springframework_boot_web_reactive_server_ConfigurableReactiveWebServerFactory
+  java_org_springframework_boot_web_reactive_server_ConfigurableReactiveWebServerFactory --|> java_org_springframework_boot_web_reactive_server_ReactiveWebServerFactory
+  java_org_springframework_boot_web_reactive_server_MockReactiveWebServerFactory --|> java_org_springframework_boot_web_reactive_server_AbstractReactiveWebServerFactory

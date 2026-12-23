@@ -1,0 +1,120 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest["EndpointRequest"] {
+    -EMPTY_MATCHER : ServerWebExchangeMatcher
+    -EndpointRequest()
+    +to() EndpointServerWebExchangeMatcher
+    +toAnyEndpoint() EndpointServerWebExchangeMatcher
+    +toLinks() LinksServerWebExchangeMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_AbstractWebExchangeMatcher["EndpointRequest.AbstractWebExchangeMatcher"] {
+    <<abstract>>
+    -managementPortType : ManagementPortType
+    ~AbstractWebExchangeMatcher(contextClass: Class<? extends T>)
+    #ignoreApplicationContext(applicationContext: ApplicationContext) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_EndpointServerWebExchangeMatcher["EndpointRequest.EndpointServerWebExchangeMatcher"] {
+    -delegate : ServerWebExchangeMatcher
+    -excludes : List<Object>
+    -includeLinks : boolean
+    -includes : List<Object>
+    -EndpointServerWebExchangeMatcher(endpoints: Class<?>[], includeLinks: boolean)
+    -EndpointServerWebExchangeMatcher(endpoints: String[], includeLinks: boolean)
+    -EndpointServerWebExchangeMatcher(includeLinks: boolean)
+    -EndpointServerWebExchangeMatcher(includes: List<Object>, excludes: List<Object>, includeLinks: boolean)
+    -createDelegate(pathMappedEndpoints: PathMappedEndpoints) ServerWebExchangeMatcher
+    -createDelegate(pathMappedEndpoints: Supplier<PathMappedEndpoints>) ServerWebExchangeMatcher
+    +excluding() EndpointServerWebExchangeMatcher
+    +excludingLinks() EndpointServerWebExchangeMatcher
+    -getDelegateMatcher(path: String) PathPatternParserServerWebExchangeMatcher
+    -getDelegateMatchers(paths: Set<String>) List<ServerWebExchangeMatcher>
+    -getEndpointId(source: Class<?>) EndpointId
+    -getEndpointId(source: Object) EndpointId
+    #initialized(pathMappedEndpoints: Supplier<PathMappedEndpoints>)
+    #matches(exchange: ServerWebExchange, context: Supplier<PathMappedEndpoints>) Mono<MatchResult>
+    -streamPaths(source: List<Object>, pathMappedEndpoints: PathMappedEndpoints) Stream<String>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_LinksServerWebExchangeMatcher["EndpointRequest.LinksServerWebExchangeMatcher"] {
+    -delegate : ServerWebExchangeMatcher
+    -LinksServerWebExchangeMatcher()
+    -createDelegate(properties: WebEndpointProperties) ServerWebExchangeMatcher
+    #initialized(properties: Supplier<WebEndpointProperties>)
+    #matches(exchange: ServerWebExchange, context: Supplier<WebEndpointProperties>) Mono<MatchResult>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests["EndpointRequestTests"] {
+    -assertMatcher(matcher: ServerWebExchangeMatcher) RequestMatcherAssert
+    -assertMatcher(matcher: ServerWebExchangeMatcher, basePath: String) RequestMatcherAssert
+    -assertMatcher(matcher: ServerWebExchangeMatcher, pathMappedEndpoints: PathMappedEndpoints) RequestMatcherAssert
+    ~excludeByClassShouldNotMatchExcluded()
+    ~excludeByClassShouldNotMatchLinksIfExcluded()
+    ~excludeByIdShouldNotMatchExcluded()
+    ~excludeByIdShouldNotMatchLinksIfExcluded()
+    ~excludeLinksShouldNotMatchBasePath()
+    ~excludeLinksShouldNotMatchBasePathIfEmptyAndExcluded()
+    -mockEndpoint(id: EndpointId, rootPath: String) TestEndpoint
+    -mockPathMappedEndpoints(basePath: String) PathMappedEndpoints
+    ~noEndpointPathsBeansShouldNeverMatch()
+    ~toAnyEndpointShouldMatchEndpointPath()
+    ~toAnyEndpointShouldMatchEndpointPathWithTrailingSlash()
+    ~toAnyEndpointShouldNotMatchOtherPath()
+    ~toAnyEndpointWhenBasePathIsEmptyShouldNotMatchLinks()
+    ~toEndpointClassShouldMatchEndpointPath()
+    ~toEndpointClassShouldNotMatchOtherPath()
+    ~toEndpointIdShouldMatchEndpointPath()
+    ~toEndpointIdShouldNotMatchOtherPath()
+    ~toLinksShouldOnlyMatchLinks()
+    ~toLinksWhenBasePathEmptyShouldNotMatch()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests_BazServletEndpoint["EndpointRequestTests.BazServletEndpoint"]
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests_FooEndpoint["EndpointRequestTests.FooEndpoint"]
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests_RequestMatcherAssert["EndpointRequestTests.RequestMatcherAssert"] {
+    -context : StaticApplicationContext
+    -matcher : ServerWebExchangeMatcher
+    ~RequestMatcherAssert(context: StaticApplicationContext, matcher: ServerWebExchangeMatcher)
+    -doesNotMatch(exchange: ServerWebExchange)
+    ~doesNotMatch(path: String)
+    -getRequestPath(exchange: ServerWebExchange) String
+    -matches(exchange: ServerWebExchange)
+    ~matches(path: String)
+    -webHandler() TestHttpWebHandlerAdapter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests_TestEndpoint["EndpointRequestTests.TestEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequestTests_TestHttpWebHandlerAdapter["EndpointRequestTests.TestHttpWebHandlerAdapter"] {
+    ~TestHttpWebHandlerAdapter(delegate: WebHandler)
+    #createExchange(request: ServerHttpRequest, response: ServerHttpResponse) ServerWebExchange
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfiguration["ReactiveManagementWebSecurityAutoConfiguration"] {
+    +springSecurityFilterChain(http: ServerHttpSecurity, handler: PreFlightRequestHandler) SecurityWebFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfigurationTests["ReactiveManagementWebSecurityAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~backOffIfReactiveOAuth2ResourceServerAutoConfigurationPresent()
+    ~backsOffIfCustomSecurityIsAdded()
+    ~backsOffWhenWebFilterChainProxyBeanPresent()
+    -getAuthenticateHeader(context: AssertableReactiveWebApplicationContext, path: String) List<String>
+    -getLocationHeader(context: AssertableReactiveWebApplicationContext, path: String) URI
+    -performFilter(context: AssertableReactiveWebApplicationContext, path: String) ServerWebExchange
+    ~permitAllForHealth()
+    ~securesEverythingElse()
+    ~usesMatchersBasedOffConfiguredActuatorBasePath()
+    -webHandler(context: AssertableReactiveWebApplicationContext) TestHttpWebHandlerAdapter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfigurationTests_CustomSecurityConfiguration["ReactiveManagementWebSecurityAutoConfigurationTests.CustomSecurityConfiguration"] {
+    ~springSecurityFilterChain(http: ServerHttpSecurity) SecurityWebFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfigurationTests_TestHttpWebHandlerAdapter["ReactiveManagementWebSecurityAutoConfigurationTests.TestHttpWebHandlerAdapter"] {
+    ~TestHttpWebHandlerAdapter(delegate: WebHandler)
+    #createExchange(request: ServerHttpRequest, response: ServerHttpResponse) ServerWebExchange
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfigurationTests_WebFilterChainProxyConfiguration["ReactiveManagementWebSecurityAutoConfigurationTests.WebFilterChainProxyConfiguration"] {
+    ~authenticationManager() ReactiveAuthenticationManager
+    -getFilterChains(http: ServerHttpSecurity) List<SecurityWebFilterChain>
+    ~http(authenticationManager: ReactiveAuthenticationManager) TestServerHttpSecurity
+    ~webFilterChainProxy(http: ServerHttpSecurity) WebFilterChainProxy
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_reactive_ReactiveManagementWebSecurityAutoConfigurationTests_WebFilterChainProxyConfiguration_TestServerHttpSecurity["ReactiveManagementWebSecurityAutoConfigurationTests.WebFilterChainProxyConfiguration.TestServerHttpSecurity"] {
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_EndpointServerWebExchangeMatcher --|> java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_AbstractWebExchangeMatcher
+  java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_LinksServerWebExchangeMatcher --|> java_org_springframework_boot_actuate_autoconfigure_security_reactive_EndpointRequest_AbstractWebExchangeMatcher

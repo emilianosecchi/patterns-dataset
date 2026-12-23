@@ -1,0 +1,73 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfiguration["DataSourcePoolMetricsAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfiguration_DataSourcePoolMetadataMetricsConfiguration["DataSourcePoolMetricsAutoConfiguration.DataSourcePoolMetadataMetricsConfiguration"] {
+    -DATASOURCE_SUFFIX : String
+    ~dataSourcePoolMetadataMeterBinder(dataSources: Map<String, DataSource>, metadataProviders: ObjectProvider<DataSourcePoolMetadataProvider>) DataSourcePoolMetadataMeterBinder
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfiguration_DataSourcePoolMetadataMetricsConfiguration_DataSourcePoolMetadataMeterBinder["DataSourcePoolMetricsAutoConfiguration.DataSourcePoolMetadataMetricsConfiguration.DataSourcePoolMetadataMeterBinder"] {
+    -dataSources : Map<String, DataSource>
+    -metadataProviders : ObjectProvider<DataSourcePoolMetadataProvider>
+    ~DataSourcePoolMetadataMeterBinder(dataSources: Map<String, DataSource>, metadataProviders: ObjectProvider<DataSourcePoolMetadataProvider>)
+    -bindDataSourceToRegistry(beanName: String, dataSource: DataSource, metadataProviders: Collection<DataSourcePoolMetadataProvider>, registry: MeterRegistry)
+    +bindTo(registry: MeterRegistry)
+    -getDataSourceName(beanName: String) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfiguration_HikariDataSourceMetricsConfiguration["DataSourcePoolMetricsAutoConfiguration.HikariDataSourceMetricsConfiguration"] {
+    ~hikariDataSourceMeterBinder(dataSources: ObjectProvider<DataSource>) HikariDataSourceMeterBinder
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfiguration_HikariDataSourceMetricsConfiguration_HikariDataSourceMeterBinder["DataSourcePoolMetricsAutoConfiguration.HikariDataSourceMetricsConfiguration.HikariDataSourceMeterBinder"] {
+    -dataSources : ObjectProvider<DataSource>
+    -logger : Log
+    ~HikariDataSourceMeterBinder(dataSources: ObjectProvider<DataSource>)
+    -bindMetricsRegistryToHikariDataSource(hikari: HikariDataSource, registry: MeterRegistry)
+    +bindTo(registry: MeterRegistry)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests["DataSourcePoolMetricsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allDataSourcesCanBeInstrumented()
+    ~allDataSourcesCanBeInstrumentedWithLazyInitialization()
+    ~allHikariDataSourcesCanBeInstrumented()
+    ~allHikariDataSourcesCanBeInstrumentedWhenUsingLazyInitialization()
+    ~autoConfiguredDataSourceIsInstrumented()
+    ~autoConfiguredHikariDataSourceIsInstrumented()
+    ~autoConfiguredHikariDataSourceIsInstrumentedWhenUsingDataSourceInitialization()
+    -createHikariDataSource(poolName: String) HikariDataSource
+    ~dataSourceInstrumentationCanBeDisabled()
+    ~hikariCanBeInstrumentedAfterThePoolHasBeenSealed()
+    ~hikariDataSourceInstrumentationCanBeDisabled()
+    ~hikariDataSourceIsInstrumentedWithoutMetadataProvider()
+    ~hikariProxiedDataSourceCanBeInstrumented()
+    ~someHikariDataSourcesCanBeInstrumented()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_BaseConfiguration["DataSourcePoolMetricsAutoConfigurationTests.BaseConfiguration"] {
+    ~simpleMeterRegistry() SimpleMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_HikariSealingConfiguration["DataSourcePoolMetricsAutoConfigurationTests.HikariSealingConfiguration"] {
+    ~hikariSealer() HikariSealer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_HikariSealingConfiguration_HikariSealer["DataSourcePoolMetricsAutoConfigurationTests.HikariSealingConfiguration.HikariSealer"] {
+    +getOrder() int
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_MixedDataSourcesConfiguration["DataSourcePoolMetricsAutoConfigurationTests.MixedDataSourcesConfiguration"] {
+    -createHikariDataSource(poolName: String) HikariDataSource
+    -createTomcatDataSource() org.apache.tomcat.jdbc.pool.DataSource
+    ~firstDataSource() DataSource
+    ~secondOne() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_OneHikariDataSourceConfiguration["DataSourcePoolMetricsAutoConfigurationTests.OneHikariDataSourceConfiguration"] {
+    ~hikariDataSource() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_ProxiedHikariDataSourcesConfiguration["DataSourcePoolMetricsAutoConfigurationTests.ProxiedHikariDataSourcesConfiguration"] {
+    ~delegateDataSource() DataSource
+    ~proxiedDataSource() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_TwoDataSourcesConfiguration["DataSourcePoolMetricsAutoConfigurationTests.TwoDataSourcesConfiguration"] {
+    -createDataSource() DataSource
+    ~firstDataSource() DataSource
+    ~secondOne() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_jdbc_DataSourcePoolMetricsAutoConfigurationTests_TwoHikariDataSourcesConfiguration["DataSourcePoolMetricsAutoConfigurationTests.TwoHikariDataSourcesConfiguration"] {
+    ~firstDataSource() DataSource
+    ~secondOne() DataSource
+  }

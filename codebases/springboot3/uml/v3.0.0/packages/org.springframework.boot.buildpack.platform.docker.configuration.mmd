@@ -1,0 +1,105 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration["DockerConfiguration"] {
+    -bindHostToBuilder : boolean
+    -builderAuthentication : DockerRegistryAuthentication
+    -host : DockerHost
+    -publishAuthentication : DockerRegistryAuthentication
+    +DockerConfiguration()
+    -DockerConfiguration(host: DockerHost, builderAuthentication: DockerRegistryAuthentication, publishAuthentication: DockerRegistryAuthentication, bindHostToBuilder: boolean)
+    +getBuilderRegistryAuthentication() DockerRegistryAuthentication
+    +getHost() DockerHost
+    +getPublishRegistryAuthentication() DockerRegistryAuthentication
+    +isBindHostToBuilder() boolean
+    +withBindHostToBuilder(bindHostToBuilder: boolean) DockerConfiguration
+    +withBuilderRegistryTokenAuthentication(token: String) DockerConfiguration
+    +withBuilderRegistryUserAuthentication(username: String, password: String, url: String, email: String) DockerConfiguration
+    +withEmptyPublishRegistryAuthentication() DockerConfiguration
+    +withHost(address: String, secure: boolean, certificatePath: String) DockerConfiguration
+    +withPublishRegistryTokenAuthentication(token: String) DockerConfiguration
+    +withPublishRegistryUserAuthentication(username: String, password: String, url: String, email: String) DockerConfiguration
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationTests["DockerConfigurationTests"] {
+    ~createDockerConfigurationWithDefaults()
+    ~createDockerConfigurationWithTokenAuth()
+    ~createDockerConfigurationWithUserAuth()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerHost["DockerHost"] {
+    -address : String
+    -certificatePath : String
+    -secure : boolean
+    +DockerHost(address: String)
+    +DockerHost(address: String, secure: boolean, certificatePath: String)
+    +getAddress() String
+    +getCertificatePath() String
+    +isSecure() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication["DockerRegistryAuthentication"] {
+    <<interface>>
+    ~getAuthHeader() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthentication["DockerRegistryTokenAuthentication"] {
+    -token : String
+    ~DockerRegistryTokenAuthentication(token: String)
+    ~getToken() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthenticationTests["DockerRegistryTokenAuthenticationTests"] {
+    ~createAuthHeaderReturnsEncodedHeader()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthentication["DockerRegistryUserAuthentication"] {
+    -email : String
+    -password : String
+    -url : String
+    -username : String
+    ~DockerRegistryUserAuthentication(username: String, password: String, url: String, email: String)
+    ~getEmail() String
+    ~getPassword() String
+    ~getUrl() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthenticationTests["DockerRegistryUserAuthenticationTests"] {
+    ~createFullAuthHeaderReturnsEncodedHeader()
+    ~createMinimalAuthHeaderReturnsEncodedHeader()
+    -decoded(header: String) String
+    -jsonContent(s: String) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication["JsonEncodedDockerRegistryAuthentication"] {
+    -authHeader : String
+    #createAuthHeader()
+    +getAuthHeader() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHost["ResolvedDockerHost"] {
+    -DOCKER_CERT_PATH : String
+    -DOCKER_HOST : String
+    -DOCKER_TLS_VERIFY : String
+    -DOMAIN_SOCKET_PATH : String
+    -UNIX_SOCKET_PREFIX : String
+    -WINDOWS_NAMED_PIPE_PATH : String
+    ~ResolvedDockerHost(address: String, secure: boolean, certificatePath: String)
+    +from(dockerHost: DockerHost) ResolvedDockerHost
+    ~from(environment: Environment, dockerHost: DockerHost) ResolvedDockerHost
+    +getAddress() String
+    +isLocalFileReference() boolean
+    +isRemote() boolean
+    -isTrue(value: String) boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHostTests["ResolvedDockerHostTests"] {
+    -environment : Map<String, String>
+    ~resolveWhenDockerHostAddressIsHttpReturnsAddress()
+    ~resolveWhenDockerHostAddressIsHttpsReturnsAddress()
+    ~resolveWhenDockerHostAddressIsLocalReturnsAddress(tempDir: Path)
+    ~resolveWhenDockerHostAddressIsLocalWithSchemeReturnsAddress(tempDir: Path)
+    ~resolveWhenDockerHostAddressIsNullReturnsLinuxDefault()
+    ~resolveWhenDockerHostAddressIsTcpReturnsAddress()
+    ~resolveWhenDockerHostIsNullReturnsLinuxDefault()
+    ~resolveWhenDockerHostIsNullReturnsWindowsDefault()
+    ~resolveWhenEnvironmentAddressIsLocalReturnsAddress(tempDir: Path)
+    ~resolveWhenEnvironmentAddressIsLocalWithSchemeReturnsAddress(tempDir: Path)
+    ~resolveWhenEnvironmentAddressIsTcpReturnsAddress()
+  }
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerHost : host
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : builderAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : publishAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthentication --|> java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthentication --|> java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication ..|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHost --|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerHost

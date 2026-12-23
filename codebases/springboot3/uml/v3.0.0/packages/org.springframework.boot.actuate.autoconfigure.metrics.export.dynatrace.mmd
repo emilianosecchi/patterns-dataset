@@ -1,0 +1,102 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfiguration["DynatraceMetricsExportAutoConfiguration"] {
+    -properties : DynatraceProperties
+    +DynatraceMetricsExportAutoConfiguration(properties: DynatraceProperties)
+    +dynatraceConfig() DynatraceConfig
+    +dynatraceMeterRegistry(dynatraceConfig: DynatraceConfig, clock: Clock) DynatraceMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfigurationTests["DynatraceMetricsExportAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allowsCustomConfigToBeUsed()
+    ~allowsCustomRegistryToBeUsed()
+    ~autoConfigurationCanBeDisabledWithDefaultsEnabledProperty()
+    ~autoConfigurationCanBeDisabledWithSpecificEnabledProperty()
+    ~autoConfiguresConfigAndMeterRegistry()
+    ~backsOffWithoutAClock()
+    ~failsWithADeviceIdWithoutAUri()
+    ~stopsMeterRegistryForV1ApiWhenContextIsClosed()
+    ~stopsMeterRegistryForV2ApiWhenContextIsClosed()
+    -v1MandatoryProperties() Function<ApplicationContextRunner, ApplicationContextRunner>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfigurationTests_BaseConfiguration["DynatraceMetricsExportAutoConfigurationTests.BaseConfiguration"] {
+    ~clock() Clock
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfigurationTests_CustomConfigConfiguration["DynatraceMetricsExportAutoConfigurationTests.CustomConfigConfiguration"] {
+    ~customConfig() DynatraceConfig
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfigurationTests_CustomRegistryConfiguration["DynatraceMetricsExportAutoConfigurationTests.CustomRegistryConfiguration"] {
+    ~customRegistry(config: DynatraceConfig, clock: Clock) DynatraceMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties["DynatraceProperties"] {
+    -apiToken : String
+    -uri : String
+    -v1 : V1
+    -v2 : V2
+    +getApiToken() String
+    +getUri() String
+    +getV1() V1
+    +getV2() V2
+    +setApiToken(apiToken: String)
+    +setUri(uri: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties_V1["DynatraceProperties.V1"] {
+    -deviceId : String
+    -group : String
+    -technologyType : String
+    +getDeviceId() String
+    +getGroup() String
+    +getTechnologyType() String
+    +setDeviceId(deviceId: String)
+    +setGroup(group: String)
+    +setTechnologyType(technologyType: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties_V2["DynatraceProperties.V2"] {
+    -defaultDimensions : Map<String, String>
+    -enrichWithDynatraceMetadata : boolean
+    -metricKeyPrefix : String
+    -useDynatraceSummaryInstruments : boolean
+    +getDefaultDimensions() Map<String, String>
+    +getMetricKeyPrefix() String
+    +isEnrichWithDynatraceMetadata() boolean
+    +isUseDynatraceSummaryInstruments() boolean
+    +setDefaultDimensions(defaultDimensions: Map<String, String>)
+    +setEnrichWithDynatraceMetadata(enrichWithDynatraceMetadata: Boolean)
+    +setMetricKeyPrefix(metricKeyPrefix: String)
+    +setUseDynatraceSummaryInstruments(useDynatraceSummaryInstruments: boolean)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatracePropertiesConfigAdapter["DynatracePropertiesConfigAdapter"] {
+    ~DynatracePropertiesConfigAdapter(properties: DynatraceProperties)
+    +apiToken() String
+    +apiVersion() DynatraceApiVersion
+    +defaultDimensions() Map<String, String>
+    +deviceId() String
+    +enrichWithDynatraceMetadata() boolean
+    +group() String
+    +metricKeyPrefix() String
+    +prefix() String
+    +technologyType() String
+    +uri() String
+    +useDynatraceSummaryInstruments() boolean
+    -v1(getter: Function<V1, V>) Function<DynatraceProperties, V>
+    -v2(getter: Function<V2, V>) Function<DynatraceProperties, V>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatracePropertiesConfigAdapterTests["DynatracePropertiesConfigAdapterTests"] {
+    ~defaultValues()
+    ~whenDeviceIdIsNotSetThenAdapterApiVersionIsV2()
+    ~whenPropertiesApiTokenIsSetAdapterApiTokenReturnsIt()
+    ~whenPropertiesDefaultDimensionsIsSetAdapterDefaultDimensionsReturnsIt()
+    ~whenPropertiesEnrichWithOneAgentMetadataIsSetAdapterEnrichWithOneAgentMetadataReturnsIt()
+    ~whenPropertiesMetricKeyPrefixIsSetAdapterMetricKeyPrefixReturnsIt()
+    ~whenPropertiesUriIsSetAdapterUriReturnsIt()
+    ~whenPropertiesUseDynatraceInstrumentsIsSetAdapterUseDynatraceInstrumentsReturnsIt()
+    ~whenPropertiesV1DeviceIdIsSetAdapterDeviceIdReturnsIt()
+    ~whenPropertiesV1GroupIsSetAdapterGroupReturnsIt()
+    ~whenPropertiesV1TechnologyTypeIsSetAdapterTechnologyTypeReturnsIt()
+    ~whenV1DeviceIdIsSetThenAdapterApiVersionIsV1()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatracePropertiesTests["DynatracePropertiesTests"] {
+    ~defaultValuesAreConsistent()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceMetricsExportAutoConfiguration --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties --* java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties_V1 : v1
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties --* java_org_springframework_boot_actuate_autoconfigure_metrics_export_dynatrace_DynatraceProperties_V2 : v2

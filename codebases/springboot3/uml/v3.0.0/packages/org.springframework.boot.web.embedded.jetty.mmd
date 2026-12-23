@@ -1,0 +1,326 @@
+classDiagram
+  class java_org_springframework_boot_web_embedded_jetty_ConfigurableJettyWebServerFactory["ConfigurableJettyWebServerFactory"] {
+    <<interface>>
+    ~addServerCustomizers()
+    ~setAcceptors(acceptors: int)
+    ~setSelectors(selectors: int)
+    ~setThreadPool(threadPool: ThreadPool)
+    ~setUseForwardHeaders(useForwardHeaders: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_ForwardHeadersCustomizer["ForwardHeadersCustomizer"] {
+    +customize(server: Server)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_GracefulShutdown["GracefulShutdown"] {
+    -activeRequests : Supplier<Integer>
+    -logger : Log
+    -server : Server
+    -shuttingDown : boolean
+    ~GracefulShutdown(server: Server, activeRequests: Supplier<Integer>)
+    ~abort()
+    -awaitShutdown(callback: GracefulShutdownCallback)
+    -isJetty10() boolean
+    ~shutDownGracefully(callback: GracefulShutdownCallback)
+    -shutdown(connector: Connector, getResult: boolean)
+    -sleep(millis: long)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JasperInitializer["JasperInitializer"] {
+    -INITIALIZER_CLASSES : String[]
+    -context : WebAppContext
+    -initializer : ServletContainerInitializer
+    ~JasperInitializer(context: WebAppContext)
+    #doStart()
+    -newInitializer() ServletContainerInitializer
+    -setExtendedListenerTypes(extended: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JasperInitializer_WarURLConnection["JasperInitializer.WarURLConnection"] {
+    -connection : URLConnection
+    #WarURLConnection(url: URL)
+    +connect()
+    +getInputStream() InputStream
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JasperInitializer_WarUrlStreamHandler["JasperInitializer.WarUrlStreamHandler"] {
+    #openConnection(u: URL) URLConnection
+    #parseURL(u: URL, spec: String, start: int, limit: int)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JasperInitializer_WarUrlStreamHandlerFactory["JasperInitializer.WarUrlStreamHandlerFactory"] {
+    +createURLStreamHandler(protocol: String) URLStreamHandler
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyEmbeddedErrorHandler["JettyEmbeddedErrorHandler"] {
+    -HANDLED_HTTP_METHODS : Set<String>
+    +errorPageForMethod(method: String) boolean
+    +handle(target: String, baseRequest: Request, request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyEmbeddedWebAppContext["JettyEmbeddedWebAppContext"] {
+    ~deferredInitialize()
+    #newServletHandler() ServletHandler
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyEmbeddedWebAppContext_JettyEmbeddedServletHandler["JettyEmbeddedWebAppContext.JettyEmbeddedServletHandler"] {
+    ~deferredInitialize()
+    +initialize()
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyHandlerWrappers["JettyHandlerWrappers"] {
+    -JettyHandlerWrappers()
+    ~createGzipHandlerWrapper(compression: Compression) HandlerWrapper
+    ~createServerHeaderHandlerWrapper(header: String) HandlerWrapper
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyHandlerWrappers_ServerHeaderHandler["JettyHandlerWrappers.ServerHeaderHandler"] {
+    -SERVER_HEADER : String
+    -value : String
+    ~ServerHeaderHandler(value: String)
+    +handle(target: String, baseRequest: Request, request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyReactiveWebServerFactory["JettyReactiveWebServerFactory"] {
+    -acceptors : int
+    -jettyServerCustomizers : Set<JettyServerCustomizer>
+    -logger : Log
+    -resourceFactory : JettyResourceFactory
+    -selectors : int
+    -threadPool : ThreadPool
+    -useForwardHeaders : boolean
+    +JettyReactiveWebServerFactory()
+    +JettyReactiveWebServerFactory(port: int)
+    -addHandlerWrappers(handler: Handler) Handler
+    +addServerCustomizers()
+    -applyWrapper(handler: Handler, wrapper: HandlerWrapper) Handler
+    -createConnector(address: InetSocketAddress, server: Server) AbstractConnector
+    #createJettyServer(servlet: JettyHttpHandlerAdapter) Server
+    -customizeSsl(server: Server, address: InetSocketAddress)
+    #getResourceFactory() JettyResourceFactory
+    +getServerCustomizers() Collection<JettyServerCustomizer>
+    +getThreadPool() ThreadPool
+    +getWebServer(httpHandler: HttpHandler) WebServer
+    +setAcceptors(acceptors: int)
+    +setResourceFactory(resourceFactory: JettyResourceFactory)
+    +setSelectors(selectors: int)
+    +setServerCustomizers(customizers: Collection<? extends JettyServerCustomizer>)
+    +setThreadPool(threadPool: ThreadPool)
+    +setUseForwardHeaders(useForwardHeaders: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyReactiveWebServerFactoryTests["JettyReactiveWebServerFactoryTests"] {
+    ~addNullServerCustomizersShouldThrowException()
+    #getFactory() JettyReactiveWebServerFactory
+    ~jettyCustomizersShouldBeInvoked()
+    #noCompressionForUserAgent()
+    ~setNullServerCustomizersShouldThrowException()
+    ~specificIPAddressNotReverseResolved()
+    ~useForwardedHeaders()
+    ~useServerResources()
+    ~whenServerIsShuttingDownGracefullyThenNewConnectionsCannotBeMade()
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServerCustomizer["JettyServerCustomizer"] {
+    <<interface>>
+    ~customize(server: Server)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory["JettyServletWebServerFactory"] {
+    -acceptors : int
+    -configurations : List<Configuration>
+    -jettyServerCustomizers : Set<JettyServerCustomizer>
+    -resourceLoader : ResourceLoader
+    -selectors : int
+    -threadPool : ThreadPool
+    -useForwardHeaders : boolean
+    +JettyServletWebServerFactory()
+    +JettyServletWebServerFactory(contextPath: String, port: int)
+    +JettyServletWebServerFactory(port: int)
+    +addConfigurations()
+    #addDefaultServlet(context: WebAppContext)
+    -addHandlerWrappers(handler: Handler) Handler
+    -addJettyErrorPages(errorHandler: ErrorHandler, errorPages: Collection<ErrorPage>)
+    #addJspServlet(context: WebAppContext)
+    -addLocaleMappings(context: WebAppContext)
+    +addServerCustomizers()
+    -applyWrapper(handler: Handler, wrapper: HandlerWrapper) Handler
+    -configureDocumentRoot(handler: WebAppContext)
+    -configureSession(context: WebAppContext)
+    #configureWebAppContext(context: WebAppContext)
+    -createConnector(address: InetSocketAddress, server: Server) AbstractConnector
+    -createResource(url: URL) Resource
+    -createServer(address: InetSocketAddress) Server
+    -customizeSsl(server: Server, address: InetSocketAddress)
+    +getConfigurations() Collection<Configuration>
+    -getErrorPageConfiguration() Configuration
+    #getJettyWebServer(server: Server) JettyWebServer
+    -getMimeTypeConfiguration() Configuration
+    +getServerCustomizers() Collection<JettyServerCustomizer>
+    #getServletContextInitializerConfiguration(webAppContext: WebAppContext) Configuration
+    -getTempDirectory() File
+    +getThreadPool() ThreadPool
+    #getWebAppContextConfigurations(webAppContext: WebAppContext) Configuration[]
+    +getWebServer() WebServer
+    -isNegative(sessionTimeout: Duration) boolean
+    #postProcessWebAppContext(webAppContext: WebAppContext)
+    +setAcceptors(acceptors: int)
+    +setConfigurations(configurations: Collection<? extends Configuration>)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+    +setSelectors(selectors: int)
+    +setServerCustomizers(customizers: Collection<? extends JettyServerCustomizer>)
+    +setThreadPool(threadPool: ThreadPool)
+    +setUseForwardHeaders(useForwardHeaders: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory_LoaderHidingResource["JettyServletWebServerFactory.LoaderHidingResource"] {
+    -delegate : Resource
+    -LoaderHidingResource(delegate: Resource)
+    +addPath(path: String) Resource
+    +close()
+    +delete() boolean
+    +exists() boolean
+    +getFile() File
+    +getInputStream() InputStream
+    +getName() String
+    +getReadableByteChannel() ReadableByteChannel
+    +getURI() URI
+    +isContainedIn(resource: Resource) boolean
+    +isDirectory() boolean
+    +lastModified() long
+    +length() long
+    +list() String[]
+    +renameTo(dest: Resource) boolean
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory_SuppliedSameSiteCookieHandlerWrapper["JettyServletWebServerFactory.SuppliedSameSiteCookieHandlerWrapper"] {
+    -suppliers : List<CookieSameSiteSupplier>
+    ~SuppliedSameSiteCookieHandlerWrapper(suppliers: List<CookieSameSiteSupplier>)
+    +handle(target: String, baseRequest: Request, request: HttpServletRequest, response: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory_SuppliedSameSiteCookieHandlerWrapper_ResponseWrapper["JettyServletWebServerFactory.SuppliedSameSiteCookieHandlerWrapper.ResponseWrapper"] {
+    ~ResponseWrapper(response: HttpServletResponse)
+    +addCookie(cookie: Cookie)
+    -getSameSite(cookie: Cookie) SameSite
+    -getSameSiteComment(sameSite: SameSite) String
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory_WebListenersConfiguration["JettyServletWebServerFactory.WebListenersConfiguration"] {
+    -classNames : Set<String>
+    ~WebListenersConfiguration(webListenerClassNames: Set<String>)
+    +configure(context: WebAppContext)
+    -configure(context: WebAppContext, servletHandler: ServletHandler, className: String)
+    -loadClass(context: WebAppContext, className: String) Class<? extends EventListener>
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests["JettyServletWebServerFactoryTests"] {
+    #addConnector(port: int, factory: AbstractServletWebServerFactory)
+    -assertTimeout(factory: JettyServletWebServerFactory, expected: int)
+    ~basicSslClasspathKeyStore()
+    ~contextPathIsLoggedOnStartupWhenCompressionIsEnabled(output: CapturedOutput)
+    ~customThreadPool()
+    ~defaultThreadPool()
+    ~errorHandlerCanBeOverridden()
+    -extractSslContextFactory(connectionFactory: SslConnectionFactory) SslContextFactory
+    ~faultyListenerCausesStartFailure()
+    -findWebAppContext(handler: Handler) WebAppContext
+    -findWebAppContext(webServer: JettyWebServer) WebAppContext
+    #getActualMimeMappings() Map<String, String>
+    #getCharset(locale: Locale) Charset
+    #getFactory() JettyServletWebServerFactory
+    #getJspServlet() JspServlet
+    -getSslSettings() Ssl
+    #handleExceptionCausedByBlockedPortOnPrimaryConnector(ex: RuntimeException, blockedPort: int)
+    #handleExceptionCausedByBlockedPortOnSecondaryConnector(ex: RuntimeException, blockedPort: int)
+    ~jettyConfigurations()
+    ~jettyCustomizations()
+    ~mockConfiguration(type: Class<? extends Configuration>) Configuration
+    #noCompressionForUserAgent()
+    ~sessionTimeout()
+    ~sessionTimeoutInMinutes()
+    ~specificIPAddressNotReverseResolved()
+    ~specificIPAddressWithSslIsNotReverseResolved()
+    ~sslCiphersConfiguration()
+    ~sslEnabledMultiProtocolsConfiguration()
+    ~sslEnabledProtocolsConfiguration()
+    ~startFailsWhenThreadPoolIsTooSmall()
+    ~stopCalledWithoutStart()
+    ~useForwardHeaders()
+    ~whenARequestCompletesAfterGracefulShutdownHasBegunThenItHasAConnectionCloseHeader()
+    ~whenServerIsShuttingDownGracefullyThenNewConnectionsCannotBeMade()
+    ~whenServerIsShuttingDownGracefullyThenResponseToRequestOnIdleConnectionWillHaveAConnectionCloseHeader()
+    ~wrappedHandlers()
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests_Configuration1["JettyServletWebServerFactoryTests.Configuration1"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests_Configuration2["JettyServletWebServerFactoryTests.Configuration2"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests_Configuration3["JettyServletWebServerFactoryTests.Configuration3"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests_Configuration4["JettyServletWebServerFactoryTests.Configuration4"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactoryTests_CustomErrorHandler["JettyServletWebServerFactoryTests.CustomErrorHandler"]
+  class java_org_springframework_boot_web_embedded_jetty_JettyWebServer["JettyWebServer"] {
+    -autoStart : boolean
+    -connectors : Connector[]
+    -gracefulShutdown : GracefulShutdown
+    -logger : Log
+    -monitor : Object
+    -server : Server
+    -started : boolean
+    +JettyWebServer(server: Server)
+    +JettyWebServer(server: Server, autoStart: boolean)
+    -createGracefulShutdown(server: Server) GracefulShutdown
+    -findContextHandler(handler: Handler) ContextHandler
+    -findStatisticsHandler(handler: Handler) StatisticsHandler
+    -findStatisticsHandler(server: Server) StatisticsHandler
+    -getActualPortsDescription() String
+    -getContextPath() String
+    -getLocalPort(connector: Connector) Integer
+    +getPort() int
+    -getProtocols(connector: Connector) String
+    +getServer() Server
+    -handleDeferredInitialize()
+    -initialize()
+    +shutDownGracefully(callback: GracefulShutdownCallback)
+    +start()
+    +stop()
+    -stopSilently()
+  }
+  class java_org_springframework_boot_web_embedded_jetty_ServletContextInitializerConfiguration["ServletContextInitializerConfiguration"] {
+    -initializers : ServletContextInitializer[]
+    +ServletContextInitializerConfiguration()
+    -callInitializers(context: WebAppContext)
+    +configure(context: WebAppContext)
+    -setExtendedListenerTypes(context: WebAppContext, extended: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_jetty_SslServerCustomizer["SslServerCustomizer"] {
+    -address : InetSocketAddress
+    -http2 : Http2
+    -ssl : Ssl
+    -sslStoreProvider : SslStoreProvider
+    ~SslServerCustomizer(address: InetSocketAddress, ssl: Ssl, sslStoreProvider: SslStoreProvider, http2: Http2)
+    #configureSsl(factory: SslContextFactory.Server, ssl: Ssl, sslStoreProvider: SslStoreProvider)
+    -configureSslClientAuth(factory: SslContextFactory.Server, ssl: Ssl)
+    -configureSslKeyStore(factory: SslContextFactory.Server, ssl: Ssl)
+    -configureSslPasswords(factory: SslContextFactory.Server, ssl: Ssl)
+    -configureSslTrustStore(factory: SslContextFactory.Server, ssl: Ssl)
+    -createAlpnServerConnectionFactory() ALPNServerConnectionFactory
+    -createConnector(server: Server, sslContextFactory: SslContextFactory.Server, address: InetSocketAddress) ServerConnector
+    -createHttp11ServerConnector(server: Server, config: HttpConfiguration, sslContextFactory: SslContextFactory.Server) ServerConnector
+    -createHttp2ServerConnector(server: Server, config: HttpConfiguration, sslContextFactory: SslContextFactory.Server) ServerConnector
+    -createServerConnector(server: Server, sslContextFactory: SslContextFactory.Server, config: HttpConfiguration) ServerConnector
+    -createSslConnectionFactory(sslContextFactory: SslContextFactory.Server, protocol: String) SslConnectionFactory
+    +customize(server: Server)
+    -isConscryptPresent() boolean
+    -isJettyAlpnPresent() boolean
+    -isJettyHttp2Present() boolean
+  }
+  class java_org_springframework_boot_web_embedded_jetty_SslServerCustomizer_SslValidatingServerConnector["SslServerCustomizer.SslValidatingServerConnector"] {
+    -keyAlias : String
+    -sslContextFactory : SslContextFactory
+    ~SslValidatingServerConnector(server: Server, sslContextFactory: SslContextFactory, keyAlias: String)
+    ~SslValidatingServerConnector(server: Server, sslContextFactory: SslContextFactory, keyAlias: String, sslConnectionFactory: SslConnectionFactory, connectionFactory: HttpConnectionFactory)
+    #doStart()
+  }
+  class java_org_springframework_boot_web_embedded_jetty_SslServerCustomizerTests["SslServerCustomizerTests"] {
+    ~alpnConnectionFactoryHasNullDefaultProtocolToAllowNegotiationToHttp11()
+    ~configureSslWhenSslIsEnabledWithNoKeyStoreThrowsWebServerException()
+    -createCustomizedServer() Server
+    -createCustomizedServer(http2: Http2) Server
+    -createCustomizedServer(ssl: Ssl, http2: Http2) Server
+    ~whenHttp2IsEnabledServerConnectorsHasSslAlpnH2AndHttpConnectionFactories()
+    ~whenHttp2IsNotEnabledServerConnectorHasSslAndHttpConnectionFactories()
+  }
+  java_org_springframework_boot_web_embedded_jetty_ForwardHeadersCustomizer ..|> java_org_springframework_boot_web_embedded_jetty_JettyServerCustomizer
+  java_org_springframework_boot_web_embedded_jetty_JettyReactiveWebServerFactory --> java_org_springframework_boot_web_embedded_jetty_JettyServerCustomizer : jettyServerCustomizers
+  java_org_springframework_boot_web_embedded_jetty_JettyReactiveWebServerFactory ..|> java_org_springframework_boot_web_embedded_jetty_ConfigurableJettyWebServerFactory
+  java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory --> java_org_springframework_boot_web_embedded_jetty_JettyServerCustomizer : jettyServerCustomizers
+  java_org_springframework_boot_web_embedded_jetty_JettyServletWebServerFactory ..|> java_org_springframework_boot_web_embedded_jetty_ConfigurableJettyWebServerFactory
+  java_org_springframework_boot_web_embedded_jetty_JettyWebServer --> java_org_springframework_boot_web_embedded_jetty_GracefulShutdown : gracefulShutdown
+  java_org_springframework_boot_web_embedded_jetty_SslServerCustomizer ..|> java_org_springframework_boot_web_embedded_jetty_JettyServerCustomizer

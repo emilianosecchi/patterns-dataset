@@ -1,0 +1,33 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_startup_StartupTimeMetricsListener["StartupTimeMetricsListener"] {
+    +APPLICATION_READY_TIME_METRIC_NAME : String
+    +APPLICATION_STARTED_TIME_METRIC_NAME : String
+    -meterRegistry : MeterRegistry
+    -readyTimeMetricName : String
+    -startedTimeMetricName : String
+    -tags : Tags
+    +StartupTimeMetricsListener(meterRegistry: MeterRegistry)
+    +StartupTimeMetricsListener(meterRegistry: MeterRegistry, startedTimeMetricName: String, readyTimeMetricName: String, tags: Iterable<Tag>)
+    -createTagsFrom(springApplication: SpringApplication) Iterable<Tag>
+    +onApplicationEvent(event: ApplicationEvent)
+    -onApplicationReady(event: ApplicationReadyEvent)
+    -onApplicationStarted(event: ApplicationStartedEvent)
+    -registerGauge(name: String, description: String, timeTaken: Duration, springApplication: SpringApplication)
+    +supportsEventType(eventType: Class<? extends ApplicationEvent>) boolean
+  }
+  class java_org_springframework_boot_actuate_metrics_startup_StartupTimeMetricsListenerTests["StartupTimeMetricsListenerTests"] {
+    -listener : StartupTimeMetricsListener
+    -registry : MeterRegistry
+    -applicationReadyEvent(startupTimeMs: Long) ApplicationReadyEvent
+    -applicationStartedEvent(startupTimeMs: Long) ApplicationStartedEvent
+    -assertMetricExistsWithCustomTagsAndValue(metricName: String, expectedCustomTags: Tags, expectedValueInMillis: Long)
+    -assertMetricExistsWithValue(metricName: String, expectedValueInMillis: long)
+    ~metricRecordedWithoutMainAppClassTag()
+    ~metricRecordedWithoutMainAppClassTagAndAdditionalTags()
+    ~metricsNotRecordedWhenStartupTimeNotAvailable()
+    ~metricsRecordedWithCustomTagsAndMetricNames()
+    ~metricsRecordedWithoutCustomTags()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_metrics_startup_StartupTimeMetricsListenerTests_TestMainApplication["StartupTimeMetricsListenerTests.TestMainApplication"]
+  java_org_springframework_boot_actuate_metrics_startup_StartupTimeMetricsListenerTests --> java_org_springframework_boot_actuate_metrics_startup_StartupTimeMetricsListener : listener

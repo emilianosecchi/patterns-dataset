@@ -1,0 +1,750 @@
+classDiagram
+  class java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveIntegrationTests["AbstractBootArchiveIntegrationTests"] {
+    <<abstract>>
+    -classesPath : String
+    ~gradleBuild : GradleBuild
+    -indexPath : String
+    -libPath : String
+    -taskName : String
+    #AbstractBootArchiveIntegrationTests(taskName: String, libPath: String, classesPath: String, indexPath: String)
+    ~applicationPluginMainClassNameIsUsed()
+    -assertExtractedLayers(layerNames: List<String>, indexedLayers: Map<String, List<String>>)
+    ~basicBuild()
+    ~classesFromASecondarySourceSetCanBeIncludedInTheArchive()
+    #copyApplication(name: String)
+    -copyMainClassApplication()
+    -createDependenciesStarterJar(location: File)
+    -createJar(location: File, attributesConfigurer: Consumer<Attributes>)
+    -createStandardJar(location: File)
+    ~customLayers()
+    ~developmentOnlyDependenciesAreNotIncludedInTheArchiveByDefault()
+    ~developmentOnlyDependenciesCanBeIncludedInTheArchive()
+    ~duplicatesAreHandledGracefully()
+    ~getExpectedApplicationLayerContents() String[]
+    ~implicitLayers()
+    -isInIndex(index: List<String>, file: String) boolean
+    ~jarTypeFilteringIsApplied()
+    ~javaVersionIsSetInManifest()
+    ~layersWithCustomSourceSet()
+    ~multiModuleCustomLayers()
+    ~multiModuleImplicitLayers()
+    ~notUpToDateWhenBuiltWithLayerToolsAndThenWithoutLayerTools()
+    ~notUpToDateWhenBuiltWithoutLayersAndThenWithLayers()
+    ~notUpToDateWhenLaunchScriptPropertyChanges()
+    ~notUpToDateWhenLaunchScriptWasIncludedAndThenIsNotIncluded()
+    ~notUpToDateWhenLaunchScriptWasNotIncludedAndThenIsIncluded()
+    -readExtractedLayers(root: File, layerNames: List<String>) Map<String, List<String>>
+    -readLayerIndex(jarFile: JarFile) Map<String, List<String>>
+    ~reproducibleArchive()
+    ~springBootExtensionMainClassNameIsUsed()
+    ~startClassIsSetByResolvingTheMainClass()
+    ~upToDateWhenBuiltTwice()
+    ~upToDateWhenBuiltTwiceWithLaunchScriptIncluded()
+    ~upToDateWhenBuiltWithDefaultLayeredAndThenWithExplicitLayered()
+    -writeMainClass()
+    -writeResource()
+    -writeSettingsGradle()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveTests["AbstractBootArchiveTests"] {
+    <<abstract>>
+    -classesPath : String
+    -indexPath : String
+    -launcherClass : String
+    -libPath : String
+    -project : Project
+    -task : T
+    -taskClass : Class<T>
+    ~temp : File
+    #AbstractBootArchiveTests(taskClass: Class<T>, launcherClass: String, libPath: String, classesPath: String, indexPath: String)
+    ~addContent()
+    ~addContent(addReachabilityProperties: boolean)
+    ~allEntriesUseUnixPlatformAndUtf8NameEncoding()
+    ~applyLayered(action: Action<LayeredSpec>)
+    ~archiveShouldBeLayeredByDefault()
+    ~basicArchiveCreation()
+    ~classpathCanBeSetUsingAFileCollection()
+    ~classpathCanBeSetUsingAnObject()
+    ~classpathDirectoriesArePackagedBeneathClassesPath()
+    ~classpathJarsArePackagedBeneathLibPathAndAreStored()
+    -configure(task: T) T
+    ~constantTimestampMatchesGradleInternalTimestamp()
+    ~createLayeredJar() File
+    ~createLayeredJar(action: Action<LayeredSpec>) File
+    ~createLayeredJar(addReachabilityProperties: boolean) File
+    ~createLayeredJar(addReachabilityProperties: boolean, action: Action<LayeredSpec>) File
+    ~createPopulatedJar() File
+    ~createPopulatedJar(addReachabilityProperties: boolean) File
+    #createReachabilityProperties(directory: File, groupId: String, artifactId: String, version: String, override: String)
+    ~createTask()
+    ~customLaunchScriptCanBePrepended()
+    ~customMainClassInTheManifestIsHonored()
+    ~customStartClassInTheManifestIsHonored()
+    ~devtoolsJarIsExcludedByDefault()
+    ~entryLines(jarFile: JarFile, entryName: String) List<String>
+    #executeTask()
+    ~fileTimestampPreservationCanBeDisabled()
+    ~filesOnTheClasspathThatAreNotZipFilesAreSkipped()
+    #getEntryNames(file: File) List<String>
+    #getEntryNames(jarFile: JarFile) List<String>
+    -getLayerNames(index: List<String>) Set<String>
+    #getTask() T
+    #jarFile(name: String) File
+    ~jarWhenLayersDisabledShouldNotContainLayersIndex()
+    ~launchScriptCanBePrepended()
+    ~launchScriptInitInfoPropertiesCanBeCustomized()
+    ~loaderIsWrittenFirstThenApplicationClassesThenLibraries()
+    ~loaderIsWrittenToTheRootOfTheJarAfterManifest()
+    ~loaderIsWrittenToTheRootOfTheJarWhenUsingThePropertiesLauncher()
+    -mockArtifact(fileName: String, group: String, module: String, version: String) ResolvedArtifact
+    -mockLibraryArtifact(fileName: String, group: String, module: String, version: String) ResolvedArtifact
+    -mockProjectArtifact(fileName: String, group: String, module: String, version: String) ResolvedArtifact
+    ~moduleInfoClassIsPackagedInTheRootOfTheArchive()
+    #newFile(name: String) File
+    ~populateResolvedDependencies(configuration: Configuration)
+    ~reproducibleOrderingCanBeEnabled()
+    ~unpackCommentIsAddedToEntryIdentifiedByAPattern()
+    ~unpackCommentIsAddedToEntryIdentifiedByASpec()
+    ~whenArchiveIsLayeredAndIncludeLayerToolsIsFalseThenLayerToolsAreNotAddedToTheJar()
+    ~whenArchiveIsLayeredThenLayerToolsAreAddedToTheJar()
+    ~whenJarIsLayeredThenLayersIndexIsPresentAndCorrect()
+    ~whenJarIsLayeredThenManifestContainsEntryForLayersIndexInPlaceOfClassesAndLib()
+    ~whenJarIsLayeredWithCustomStrategiesThenLayersIndexIsPresentAndCorrect()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootArchive["BootArchive"] {
+    <<interface>>
+    ~classpath()
+    ~getClasspath() FileCollection
+    ~getLaunchScript() LaunchScriptConfiguration
+    ~getMainClass() Property<String>
+    ~getTargetJavaVersion() Property<JavaVersion>
+    ~launchScript()
+    ~launchScript(action: Action<LaunchScriptConfiguration>)
+    ~requiresUnpack()
+    ~requiresUnpack(spec: Spec<FileTreeElement>)
+    ~setClasspath(classpath: FileCollection)
+    ~setClasspath(classpath: Object)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport["BootArchiveSupport"] {
+    -DEFAULT_LAUNCHER_CLASSES : Set<String>
+    -ZIP_FILE_HEADER : byte[]
+    -compressionResolver : Function<FileCopyDetails, ZipCompression>
+    -exclusions : PatternSet
+    -launchScript : LaunchScriptConfiguration
+    -librarySpec : Spec<FileCopyDetails>
+    -loaderMainClass : String
+    -requiresUnpack : PatternSet
+    ~BootArchiveSupport(loaderMainClass: String, librarySpec: Spec<FileCopyDetails>, compressionResolver: Function<FileCopyDetails, ZipCompression>)
+    ~configureManifest(manifest: Manifest, mainClass: String, classes: String, lib: String, classPathIndex: String, layersIndex: String, jdkVersion: String)
+    ~createCopyAction(jar: Jar, resolvedDependencies: ResolvedDependencies) CopyAction
+    ~createCopyAction(jar: Jar, resolvedDependencies: ResolvedDependencies, layerResolver: LayerResolver, layerToolsLocation: String) CopyAction
+    -determineSpringBootVersion() String
+    ~excludeNonZipFiles(details: FileCopyDetails)
+    ~excludeNonZipLibraryFiles(details: FileCopyDetails)
+    ~getLaunchScript() LaunchScriptConfiguration
+    -isUsingDefaultLoader(jar: Jar) boolean
+    -isZip(file: File) boolean
+    -isZip(inputStream: InputStream) boolean
+    ~moveModuleInfoToRoot(spec: CopySpec)
+    ~moveToRoot(details: FileCopyDetails)
+    ~requiresUnpack()
+    ~requiresUnpack(spec: Spec<FileTreeElement>)
+    ~setLaunchScript(launchScript: LaunchScriptConfiguration)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport_ReproducibleOrderingCopyAction["BootArchiveSupport.ReproducibleOrderingCopyAction"] {
+    -delegate : CopyAction
+    -ReproducibleOrderingCopyAction(delegate: CopyAction)
+    +execute(stream: CopyActionProcessingStream) WorkResult
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootBuildImage["BootBuildImage"] {
+    <<abstract>>
+    -buildCache : CacheSpec
+    -docker : DockerSpec
+    -launchCache : CacheSpec
+    -projectName : String
+    -pullPolicy : Property<PullPolicy>
+    +BootBuildImage()
+    +buildCache(action: Action<CacheSpec>)
+    ~buildImage()
+    ~createRequest() BuildRequest
+    -customize(request: BuildRequest) BuildRequest
+    -customizeBindings(request: BuildRequest) BuildRequest
+    -customizeBuilder(request: BuildRequest) BuildRequest
+    -customizeBuildpacks(request: BuildRequest) BuildRequest
+    -customizeCaches(request: BuildRequest) BuildRequest
+    -customizeCreator(request: BuildRequest) BuildRequest
+    -customizeEnvironment(request: BuildRequest) BuildRequest
+    -customizePublish(request: BuildRequest) BuildRequest
+    -customizePullPolicy(request: BuildRequest) BuildRequest
+    -customizeRunImage(request: BuildRequest) BuildRequest
+    -customizeTags(request: BuildRequest) BuildRequest
+    +docker(action: Action<DockerSpec>)
+    +getArchiveFile() RegularFileProperty
+    +getBindings() ListProperty<String>
+    +getBuildCache() CacheSpec
+    +getBuilder() Property<String>
+    +getBuildpacks() ListProperty<String>
+    +getCleanCache() Property<Boolean>
+    +getDocker() DockerSpec
+    +getEnvironment() MapProperty<String, String>
+    +getImageName() Property<String>
+    +getLaunchCache() CacheSpec
+    +getNetwork() Property<String>
+    +getPublish() Property<Boolean>
+    +getPullPolicy() Property<PullPolicy>
+    +getRunImage() Property<String>
+    +getTags() ListProperty<String>
+    +getVerboseLogging() Property<Boolean>
+    +launchCache(action: Action<CacheSpec>)
+    +setPullPolicy(pullPolicy: String)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootBuildImageIntegrationTests["BootBuildImageIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~buildsImageWithBinding()
+    ~buildsImageWithBuildpackFromBuilder()
+    ~buildsImageWithBuildpackFromDirectory()
+    ~buildsImageWithBuildpackFromTarGzip()
+    ~buildsImageWithBuildpacksFromImages()
+    ~buildsImageWithCommandLineOptions()
+    ~buildsImageWithCustomBuilderAndRunImage()
+    ~buildsImageWithCustomName()
+    ~buildsImageWithDefaultBuilder()
+    ~buildsImageWithLaunchScript()
+    ~buildsImageWithNetworkModeNone()
+    ~buildsImageWithPullPolicy()
+    ~buildsImageWithTag()
+    ~buildsImageWithVolumeCaches()
+    ~buildsImageWithWarPackaging()
+    ~buildsImageWithWarPackagingAndJarConfiguration()
+    -deleteVolumes()
+    ~failsWhenCachesAreConfiguredTwice()
+    ~failsWithBuilderError()
+    ~failsWithBuildpackNotInBuilder()
+    ~failsWithInvalidImageName()
+    ~failsWithInvalidTag()
+    -removeImages()
+    -tarGzipBuildpackContent()
+    -writeBuildpackContent()
+    -writeCertificateBindingFiles()
+    -writeDirectoryToTar(tar: TarArchiveOutputStream, dir: File, baseDirPath: String)
+    -writeLongNameResource()
+    -writeMainClass()
+    -writeTarEntry(tar: TarArchiveOutputStream, file: File, name: String, mode: int)
+    -writeTarEntry(tar: TarArchiveOutputStream, name: String, mode: int)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootBuildImageRegistryIntegrationTests["BootBuildImageRegistryIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~registry : RegistryContainer
+    ~registryAddress : String
+    ~buildsImageAndPublishesToRegistry()
+    ~setUp()
+    -writeMainClass()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootBuildImageRegistryIntegrationTests_RegistryContainer["BootBuildImageRegistryIntegrationTests.RegistryContainer"] {
+    ~RegistryContainer()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootBuildImageTests["BootBuildImageTests"] {
+    -buildImage : BootBuildImage
+    ~project : Project
+    ~setUp(temp: File)
+    ~springBootVersionDefaultValueIsUsed()
+    ~whenBindingsAreConfiguredThenRequestHasBindings()
+    ~whenBuilderIsConfiguredThenRequestUsesSpecifiedBuilder()
+    ~whenBuildpacksAreConfiguredThenRequestHasBuildpacks()
+    ~whenCleanCacheIsEnabledThenRequestHasCleanCacheEnabled()
+    ~whenEntriesAreAddedToBindingsThenRequestHasBindings()
+    ~whenEntriesAreAddedToBuildpacksThenRequestHasBuildpacks()
+    ~whenEntriesAreAddedToTagsThenRequestHasTags()
+    ~whenEntriesAreAddedToTheEnvironmentThenTheyAreIncludedInTheRequest()
+    ~whenImageNameIsSpecifiedThenItIsUsedInRequest()
+    ~whenIndividualEntriesAreAddedToBindingsThenRequestHasBindings()
+    ~whenIndividualEntriesAreAddedToBuildpacksThenRequestHasBuildpacks()
+    ~whenIndividualEntriesAreAddedToTagsThenRequestHasTags()
+    ~whenIndividualEntriesAreAddedToTheEnvironmentThenTheyAreIncludedInTheRequest()
+    ~whenNetworkIsConfiguredThenRequestHasNetwork()
+    ~whenNoBindingsAreConfiguredThenRequestHasNoBindings()
+    ~whenNoBuilderIsConfiguredThenRequestHasDefaultBuilder()
+    ~whenNoBuildpacksAreConfiguredThenRequestUsesDefaultBuildpacks()
+    ~whenNoRunImageIsConfiguredThenRequestUsesDefaultRunImage()
+    ~whenNoTagsAreConfiguredThenRequestHasNoTags()
+    ~whenProjectVersionIsSpecifiedThenItIsUsedInTagOfImageName()
+    ~whenProjectVersionIsUnspecifiedThenItIsIgnoredWhenDerivingImageName()
+    ~whenPullPolicyIsConfiguredThenRequestHasPullPolicy()
+    ~whenRunImageIsConfiguredThenRequestUsesSpecifiedRunImage()
+    ~whenTagsAreConfiguredThenRequestHasTags()
+    ~whenTheEnvironmentIsSetItIsIncludedInTheRequest()
+    ~whenTheEnvironmentIsSetItReplacesAnyExistingEntriesAndIsIncludedInTheRequest()
+    ~whenUsingDefaultConfigurationThenRequestHasAlwaysPullPolicy()
+    ~whenUsingDefaultConfigurationThenRequestHasCleanCacheDisabled()
+    ~whenUsingDefaultConfigurationThenRequestHasPublishDisabled()
+    ~whenUsingDefaultConfigurationThenRequestHasVerboseLoggingDisabled()
+    ~whenVerboseLoggingIsEnabledThenRequestHasVerboseLoggingEnabled()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootJar["BootJar"] {
+    <<abstract>>
+    -CLASSES_DIRECTORY : String
+    -CLASSPATH_INDEX : String
+    -LAUNCHER : String
+    -LAYERS_INDEX : String
+    -LIB_DIRECTORY : String
+    -bootInfSpec : CopySpec
+    -classpath : FileCollection
+    -layered : LayeredSpec
+    -resolvedDependencies : ResolvedDependencies
+    -support : BootArchiveSupport
+    +BootJar()
+    +bootInf(action: Action<CopySpec>) CopySpec
+    -callTo(callable: Callable<T>) Callable<T>
+    +classpath()
+    -classpathDirectories() Iterable<File>
+    -classpathEntries(filter: Spec<File>) Iterable<File>
+    -classpathFiles() Iterable<File>
+    -configureBootInfSpec(bootInfSpec: CopySpec)
+    +copy()
+    #createCopyAction() CopyAction
+    -enableLaunchScriptIfNecessary() LaunchScriptConfiguration
+    -fromCallTo(callable: Callable<T>) Action<CopySpec>
+    +getBootInf() CopySpec
+    +getClasspath() FileCollection
+    +getLaunchScript() LaunchScriptConfiguration
+    +getLayered() LayeredSpec
+    ~getResolvedDependencies() ResolvedDependencies
+    -isLayeredDisabled() boolean
+    #isLibrary(details: FileCopyDetails) boolean
+    +launchScript()
+    +launchScript(action: Action<LaunchScriptConfiguration>)
+    +layered(action: Action<LayeredSpec>)
+    -moveMetaInfToRoot(spec: CopySpec)
+    +requiresUnpack()
+    +requiresUnpack(spec: Spec<FileTreeElement>)
+    #resolveZipCompression(details: FileCopyDetails) ZipCompression
+    +setClasspath(classpath: FileCollection)
+    +setClasspath(classpath: Object)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootJar_LibrarySpec["BootJar.LibrarySpec"] {
+    +isSatisfiedBy(details: FileCopyDetails) boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootJar_ZipCompressionResolver["BootJar.ZipCompressionResolver"] {
+    +apply(details: FileCopyDetails) ZipCompression
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootJarIntegrationTests["BootJarIntegrationTests"] {
+    ~BootJarIntegrationTests()
+    -copyClasspathApplication()
+    ~explodedApplicationClasspath()
+    ~getExpectedApplicationLayerContents() String[]
+    ~packagedApplicationClasspath()
+    ~whenAResolvableCopyOfAnUnresolvableConfigurationIsResolvedThenResolutionSucceeds()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootJarTests["BootJarTests"] {
+    ~BootJarTests()
+    ~aopXmlIsPackagedBeneathClassesDirectory()
+    ~applyLayered(action: Action<LayeredSpec>)
+    ~classpathIndexPointsToBootInfLibs()
+    ~contentCanBeAddedToBootInfUsingCopySpecAction()
+    ~contentCanBeAddedToBootInfUsingCopySpecFromGetter()
+    #executeTask()
+    ~jarsInLibAreStored()
+    ~javaVersionIsWrittenToManifest()
+    ~kotlinModuleIsPackagedBeneathClassesDirectory()
+    ~metaInfEntryIsPackagedInTheRootOfTheArchive()
+    ~metaInfServicesEntryIsPackagedBeneathClassesDirectory()
+    ~nativeImageArgFileWithExcludesIsWritten()
+    ~populateResolvedDependencies(configuration: Configuration)
+    ~setUp()
+    ~whenJarIsLayeredClasspathIndexPointsToLayeredLibs()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootWar["BootWar"] {
+    <<abstract>>
+    -CLASSES_DIRECTORY : String
+    -CLASSPATH_INDEX : String
+    -LAUNCHER : String
+    -LAYERS_INDEX : String
+    -LIB_DIRECTORY : String
+    -LIB_PROVIDED_DIRECTORY : String
+    -layered : LayeredSpec
+    -providedClasspath : FileCollection
+    -resolvedDependencies : ResolvedDependencies
+    -support : BootArchiveSupport
+    +BootWar()
+    -callTo(callable: Callable<T>) Callable<T>
+    +copy()
+    #createCopyAction() CopyAction
+    -enableLaunchScriptIfNecessary() LaunchScriptConfiguration
+    -fromCallTo(callable: Callable<T>) Action<CopySpec>
+    +getLaunchScript() LaunchScriptConfiguration
+    +getLayered() LayeredSpec
+    +getProvidedClasspath() FileCollection
+    -getProvidedLibFiles() Object
+    ~getResolvedDependencies() ResolvedDependencies
+    -isLayeredDisabled() boolean
+    #isLibrary(details: FileCopyDetails) boolean
+    +launchScript()
+    +launchScript(action: Action<LaunchScriptConfiguration>)
+    +layered(action: Action<LayeredSpec>)
+    +providedClasspath()
+    +requiresUnpack()
+    +requiresUnpack(spec: Spec<FileTreeElement>)
+    #resolveZipCompression(details: FileCopyDetails) ZipCompression
+    +setProvidedClasspath(classpath: FileCollection)
+    +setProvidedClasspath(classpath: Object)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootWar_LibrarySpec["BootWar.LibrarySpec"] {
+    +isSatisfiedBy(details: FileCopyDetails) boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootWar_ZipCompressionResolver["BootWar.ZipCompressionResolver"] {
+    +apply(details: FileCopyDetails) ZipCompression
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootWarIntegrationTests["BootWarIntegrationTests"] {
+    ~BootWarIntegrationTests()
+    ~getExpectedApplicationLayerContents() String[]
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootWarTests["BootWarTests"] {
+    ~BootWarTests()
+    ~applyLayered(action: Action<LayeredSpec>)
+    ~classpathIndexPointsToWebInfLibs()
+    ~devtoolsJarIsExcludedByDefaultWhenItsOnTheProvidedClasspath()
+    #executeTask()
+    ~javaVersionIsWrittenToManifest()
+    ~libProvidedEntriesAreWrittenAfterLibEntries()
+    ~populateResolvedDependencies(configuration: Configuration)
+    ~providedClasspathCanBeSetUsingAFileCollection()
+    ~providedClasspathCanBeSetUsingAnObject()
+    ~providedClasspathJarsArePackagedInWebInfLibProvided()
+    ~setUp()
+    ~webappResourcesInDirectoriesThatOverlapWithLoaderCanBePackaged()
+    ~whenWarIsLayeredClasspathIndexPointsToLayeredLibs()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction["BootZipCopyAction"] {
+    ~CONSTANT_TIME_FOR_ZIP_ENTRIES : long
+    -REACHABILITY_METADATA_PROPERTIES_LOCATION : String
+    -REACHABILITY_METADATA_PROPERTIES_LOCATION_PATTERN : Pattern
+    -compressionResolver : Function<FileCopyDetails, ZipCompression>
+    -encoding : String
+    -exclusions : Spec<FileTreeElement>
+    -includeDefaultLoader : boolean
+    -launchScript : LaunchScriptConfiguration
+    -layerResolver : LayerResolver
+    -layerToolsLocation : String
+    -librarySpec : Spec<FileCopyDetails>
+    -manifest : Manifest
+    -output : File
+    -preserveFileTimestamps : boolean
+    -requiresUnpack : Spec<FileTreeElement>
+    -resolvedDependencies : ResolvedDependencies
+    ~BootZipCopyAction(output: File, manifest: Manifest, preserveFileTimestamps: boolean, includeDefaultLoader: boolean, layerToolsLocation: String, requiresUnpack: Spec<FileTreeElement>, exclusions: Spec<FileTreeElement>, launchScript: LaunchScriptConfiguration, librarySpec: Spec<FileCopyDetails>, compressionResolver: Function<FileCopyDetails, ZipCompression>, encoding: String, resolvedDependencies: ResolvedDependencies, layerResolver: LayerResolver)
+    -closeQuietly(outputStream: OutputStream)
+    +execute(copyActions: CopyActionProcessingStream) WorkResult
+    -setEncodingIfNecessary(zipOutputStream: ZipArchiveOutputStream)
+    -writeArchive(copyActions: CopyActionProcessingStream)
+    -writeArchive(copyActions: CopyActionProcessingStream, output: OutputStream)
+    -writeLaunchScriptIfNecessary(outputStream: ZipArchiveOutputStream)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_CrcAndSize["BootZipCopyAction.CrcAndSize"] {
+    -BUFFER_SIZE : int
+    -crc : CRC32
+    -size : long
+    ~CrcAndSize(inputStream: InputStream)
+    -load(inputStream: InputStream)
+    ~setUpStoredEntry(entry: ZipArchiveEntry)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_Processor["BootZipCopyAction.Processor"] {
+    -layerIndex : LayersIndex
+    -out : ZipArchiveOutputStream
+    -reachabilityMetadataProperties : Map<String, FileCopyDetails>
+    -writtenDirectories : Set<String>
+    -writtenLibraries : Map<String, FileCopyDetails>
+    -writtenLoaderEntries : LoaderZipEntries.WrittenEntries
+    ~Processor(out: ZipArchiveOutputStream)
+    ~finish()
+    -getParentDirectory(name: String) String
+    -getTime() Long
+    -getTime(details: FileCopyDetails) Long
+    -isInMetaInf(details: FileCopyDetails) boolean
+    -prepareEntry(entry: ZipArchiveEntry, name: String, time: Long, mode: int)
+    -prepareStoredEntry(details: FileCopyDetails, archiveEntry: ZipArchiveEntry)
+    -prepareStoredEntry(input: InputStream, archiveEntry: ZipArchiveEntry)
+    ~process(details: FileCopyDetails)
+    -processDirectory(details: FileCopyDetails)
+    -processFile(details: FileCopyDetails)
+    -skipProcessing(details: FileCopyDetails) boolean
+    -writeClassPathIndexIfNecessary()
+    -writeEntry(name: String, entryWriter: ZipEntryContentWriter, addToLayerIndex: boolean)
+    -writeEntry(name: String, entryWriter: ZipEntryContentWriter, addToLayerIndex: boolean, entryCustomizer: ZipEntryCustomizer)
+    -writeJarModeLibrary(location: String, library: JarModeLibrary)
+    -writeJarToolsIfNecessary()
+    -writeLayersIndexIfNecessary()
+    -writeLoaderEntriesIfNecessary(details: FileCopyDetails)
+    -writeNativeImageArgFileIfNecessary()
+    -writeParentDirectoriesIfNecessary(name: String, time: Long)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_ZipEntryContentWriter["BootZipCopyAction.ZipEntryContentWriter"] {
+    <<interface>>
+    ~fromInputStream(in: InputStream) ZipEntryContentWriter
+    ~fromLines(encoding: String, lines: Collection<String>) ZipEntryContentWriter
+    ~writeTo(out: ZipArchiveOutputStream)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_ZipEntryCustomizer["BootZipCopyAction.ZipEntryCustomizer"] {
+    <<interface>>
+    ~NONE : ZipEntryCustomizer
+    ~customize(entry: ZipArchiveEntry)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_CacheSpec["CacheSpec"] {
+    -cache : Cache
+    -objectFactory : ObjectFactory
+    +CacheSpec(objectFactory: ObjectFactory)
+    +asCache() Cache
+    +volume(action: Action<VolumeCacheSpec>)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_CacheSpec_VolumeCacheSpec["CacheSpec.VolumeCacheSpec"] {
+    <<abstract>>
+    +getName() Property<String>
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_DockerSpec["DockerSpec"] {
+    <<abstract>>
+    -builderRegistry : DockerRegistrySpec
+    -publishRegistry : DockerRegistrySpec
+    ~DockerSpec(builderRegistry: DockerRegistrySpec, publishRegistry: DockerRegistrySpec)
+    +DockerSpec(objects: ObjectFactory)
+    ~asDockerConfiguration() DockerConfiguration
+    +builderRegistry(action: Action<DockerRegistrySpec>)
+    -customizeBuilderAuthentication(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    -customizeHost(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    -customizePublishAuthentication(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    +getBindHostToBuilder() Property<Boolean>
+    +getBuilderRegistry() DockerRegistrySpec
+    +getCertPath() Property<String>
+    +getHost() Property<String>
+    +getPublishRegistry() DockerRegistrySpec
+    +getTlsVerify() Property<Boolean>
+    +publishRegistry(action: Action<DockerRegistrySpec>)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_DockerSpec_DockerRegistrySpec["DockerSpec.DockerRegistrySpec"] {
+    <<abstract>>
+    -allPresent() boolean
+    +getEmail() Property<String>
+    +getPassword() Property<String>
+    +getToken() Property<String>
+    +getUrl() Property<String>
+    +getUsername() Property<String>
+    ~hasEmptyAuth() boolean
+    ~hasTokenAuth() boolean
+    ~hasUserAuth() boolean
+    -nonePresent() boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_DockerSpecTests["DockerSpecTests"] {
+    -dockerSpec : DockerSpec
+    ~asDockerConfigurationWithBindHostToBuilder()
+    ~asDockerConfigurationWithDefaults()
+    ~asDockerConfigurationWithHostConfiguration()
+    ~asDockerConfigurationWithHostConfigurationNoTlsVerify()
+    ~asDockerConfigurationWithIncompleteBuilderUserAuthFails()
+    ~asDockerConfigurationWithIncompletePublishUserAuthFails()
+    ~asDockerConfigurationWithTokenAuth()
+    ~asDockerConfigurationWithUserAndTokenAuthFails()
+    ~asDockerConfigurationWithUserAuth()
+    ~decoded(value: String) String
+    ~prepareDockerSpec(temp: File)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LaunchScriptConfiguration["LaunchScriptConfiguration"] {
+    -LINE_FEED_PATTERN : Pattern
+    -WHITE_SPACE_PATTERN : Pattern
+    -properties : Map<String, String>
+    -script : File
+    +LaunchScriptConfiguration()
+    ~LaunchScriptConfiguration(archiveTask: AbstractArchiveTask)
+    -augmentLineBreaks(string: String) String
+    +getProperties() Map<String, String>
+    +getScript() File
+    +properties(properties: Map<String, String>)
+    -putIfMissing(properties: Map<String, String>, key: String)
+    -removeLineBreaks(string: String) String
+    +setScript(script: File)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LaunchScriptConfigurationTests["LaunchScriptConfigurationTests"] {
+    -project : Project
+    -task : AbstractArchiveTask
+    ~initInfoDescriptionUsesArchiveBaseNameWhenDescriptionIsNull()
+    ~initInfoDescriptionUsesCorrectlyFormattedMultiLineProjectDescription()
+    ~initInfoDescriptionUsesProjectDescriptionByDefault()
+    ~initInfoProvidesUsesArchiveBaseNameByDefault()
+    ~initInfoShortDescriptionUsesArchiveBaseNameWhenDescriptionIsNull()
+    ~initInfoShortDescriptionUsesDescriptionByDefault()
+    ~initInfoShortDescriptionUsesSingleLineVersionOfMultiLineProjectDescription()
+    ~setUp()
+    -stringProperty(value: String) Property<String>
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayerResolver["LayerResolver"] {
+    -layeredConfiguration : LayeredSpec
+    -librarySpec : Spec<FileCopyDetails>
+    -resolvedDependencies : ResolvedDependencies
+    ~LayerResolver(resolvedDependencies: ResolvedDependencies, layeredConfiguration: LayeredSpec, librarySpec: Spec<FileCopyDetails>)
+    -asLibrary(details: FileCopyDetails) Library
+    ~getLayer(applicationResource: String) Layer
+    ~getLayer(details: FileCopyDetails) Layer
+    ~getLayer(library: Library) Layer
+    ~getLayers() Iterable<Layer>
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec["LayeredSpec"] {
+    <<abstract>>
+    -application : ApplicationSpec
+    -dependencies : DependenciesSpec
+    -layers : Layers
+    +LayeredSpec(objects: ObjectFactory)
+    +application(action: Action<ApplicationSpec>)
+    ~asLayers() Layers
+    -createLayers() Layers
+    +dependencies(action: Action<DependenciesSpec>)
+    +getApplication() ApplicationSpec
+    +getDependencies() DependenciesSpec
+    +getEnabled() Property<Boolean>
+    +getIncludeLayerTools() Property<Boolean>
+    +getLayerOrder() ListProperty<String>
+    +setApplication(spec: ApplicationSpec)
+    +setDependencies(spec: DependenciesSpec)
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_ApplicationSpec["LayeredSpec.ApplicationSpec"] {
+    +ApplicationSpec()
+    ~asSelectors() List<ContentSelector<String>>
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_ApplicationSpec_IntoLayerSpecFactory["LayeredSpec.ApplicationSpec.IntoLayerSpecFactory"] {
+    +apply(layer: String) IntoLayerSpec
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesIntoLayerSpec["LayeredSpec.DependenciesIntoLayerSpec"] {
+    -excludeProjectDependencies : boolean
+    -includeProjectDependencies : boolean
+    +DependenciesIntoLayerSpec(intoLayer: String)
+    ~asLibrarySelector(filterFactory: Function<String, ContentFilter<Library>>) ContentSelector<Library>
+    +excludeProjectDependencies()
+    +includeProjectDependencies()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesSpec["LayeredSpec.DependenciesSpec"] {
+    +DependenciesSpec()
+    ~asSelectors() List<ContentSelector<Library>>
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesSpec_IntoLayerSpecFactory["LayeredSpec.DependenciesSpec.IntoLayerSpecFactory"] {
+    +apply(layer: String) IntoLayerSpec
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayerSpec["LayeredSpec.IntoLayerSpec"] {
+    -excludes : List<String>
+    -includes : List<String>
+    -intoLayer : String
+    +IntoLayerSpec(intoLayer: String)
+    ~asSelector(filterFactory: Function<String, ContentFilter<T>>) ContentSelector<T>
+    +exclude()
+    ~getExcludes() List<String>
+    ~getIncludes() List<String>
+    ~getIntoLayer() String
+    +include()
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayersSpec["LayeredSpec.IntoLayersSpec"] {
+    <<abstract>>
+    -intoLayers : List<IntoLayerSpec>
+    -specFactory : Function<String, IntoLayerSpec>
+    ~IntoLayersSpec(specFactory: Function<String, IntoLayerSpec>)
+    ~asSelectors(selectorFactory: Function<IntoLayerSpec, ContentSelector<T>>) List<ContentSelector<T>>
+    +intoLayer(layer: String)
+    +intoLayer(layer: String, action: Action<IntoLayerSpec>)
+    ~isEmpty() boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LoaderZipEntries["LoaderZipEntries"] {
+    -entryTime : Long
+    ~LoaderZipEntries(entryTime: Long)
+    -copy(in: InputStream, out: OutputStream)
+    -prepareEntry(entry: ZipArchiveEntry, unixMode: int)
+    -writeClass(entry: ZipArchiveEntry, in: ZipInputStream, out: ZipArchiveOutputStream)
+    -writeDirectory(entry: ZipArchiveEntry, out: ZipArchiveOutputStream)
+    ~writeTo(out: ZipArchiveOutputStream) WrittenEntries
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_LoaderZipEntries_WrittenEntries["LoaderZipEntries.WrittenEntries"] {
+    -directories : Set<String>
+    -files : Set<String>
+    -addDirectory(entry: ZipEntry)
+    -addFile(entry: ZipEntry)
+    ~getFiles() Set<String>
+    ~isWrittenDirectory(element: FileTreeElement) boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_MavenPublishingIntegrationTests["MavenPublishingIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    -artifactWithSuffix(suffix: String) File
+    ~bootJarCanBePublished()
+    ~bootWarCanBePublished()
+    -pomWith() PomCondition
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_PomCondition["PomCondition"] {
+    -expectedContents : Set<String>
+    -notExpectedContents : Set<String>
+    ~PomCondition()
+    -PomCondition(expectedContents: Set<String>, notExpectedContents: Set<String>)
+    ~artifactId(artifactId: String) PomCondition
+    +description() Description
+    ~groupId(groupId: String) PomCondition
+    +matches(pom: File) boolean
+    ~noDependencies() PomCondition
+    ~noPackaging() PomCondition
+    ~packaging(packaging: String) PomCondition
+    ~version(version: String) PomCondition
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies["ResolvedDependencies"] {
+    -configurationDependencies : Map<Configuration, ResolvedConfigurationDependencies>
+    ~find(file: File) DependencyDescriptor
+    ~processConfiguration(project: Project, configuration: Configuration)
+    -projectId(project: Project) String
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_DependencyDescriptor["ResolvedDependencies.DependencyDescriptor"] {
+    -coordinates : LibraryCoordinates
+    -projectDependency : boolean
+    -DependencyDescriptor(coordinates: LibraryCoordinates, projectDependency: boolean)
+    ~getCoordinates() LibraryCoordinates
+    ~isProjectDependency() boolean
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_ModuleVersionIdentifierLibraryCoordinates["ResolvedDependencies.ModuleVersionIdentifierLibraryCoordinates"] {
+    -identifier : ModuleVersionIdentifier
+    ~ModuleVersionIdentifierLibraryCoordinates(identifier: ModuleVersionIdentifier)
+    +getArtifactId() String
+    +getGroupId() String
+    +getVersion() String
+    +toString() String
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_ResolvedConfigurationDependencies["ResolvedDependencies.ResolvedConfigurationDependencies"] {
+    -dependencies : Map<File, DependencyDescriptor>
+    ~ResolvedConfigurationDependencies(projectDependencyIds: Set<String>, resolvedConfiguration: ResolvedConfiguration)
+    ~find(file: File) DependencyDescriptor
+  }
+  class java_org_springframework_boot_gradle_tasks_bundling_ZipCompression["ZipCompression"]
+  java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport --> java_org_springframework_boot_gradle_tasks_bundling_LaunchScriptConfiguration : launchScript
+  java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport --> java_org_springframework_boot_gradle_tasks_bundling_ZipCompression : compressionResolver
+  java_org_springframework_boot_gradle_tasks_bundling_BootBuildImage --> java_org_springframework_boot_gradle_tasks_bundling_CacheSpec : buildCache
+  java_org_springframework_boot_gradle_tasks_bundling_BootBuildImage --> java_org_springframework_boot_gradle_tasks_bundling_CacheSpec : launchCache
+  java_org_springframework_boot_gradle_tasks_bundling_BootBuildImage --> java_org_springframework_boot_gradle_tasks_bundling_DockerSpec : docker
+  java_org_springframework_boot_gradle_tasks_bundling_BootBuildImageTests --> java_org_springframework_boot_gradle_tasks_bundling_BootBuildImage : buildImage
+  java_org_springframework_boot_gradle_tasks_bundling_BootJar --> java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport : support
+  java_org_springframework_boot_gradle_tasks_bundling_BootJar --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec : layered
+  java_org_springframework_boot_gradle_tasks_bundling_BootJar --* java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies : resolvedDependencies
+  java_org_springframework_boot_gradle_tasks_bundling_BootJar ..|> java_org_springframework_boot_gradle_tasks_bundling_BootArchive
+  java_org_springframework_boot_gradle_tasks_bundling_BootJarIntegrationTests --|> java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveIntegrationTests
+  java_org_springframework_boot_gradle_tasks_bundling_BootJarTests --|> java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveTests
+  java_org_springframework_boot_gradle_tasks_bundling_BootWar --> java_org_springframework_boot_gradle_tasks_bundling_BootArchiveSupport : support
+  java_org_springframework_boot_gradle_tasks_bundling_BootWar --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec : layered
+  java_org_springframework_boot_gradle_tasks_bundling_BootWar --* java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies : resolvedDependencies
+  java_org_springframework_boot_gradle_tasks_bundling_BootWar ..|> java_org_springframework_boot_gradle_tasks_bundling_BootArchive
+  java_org_springframework_boot_gradle_tasks_bundling_BootWarIntegrationTests --|> java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveIntegrationTests
+  java_org_springframework_boot_gradle_tasks_bundling_BootWarTests --|> java_org_springframework_boot_gradle_tasks_bundling_AbstractBootArchiveTests
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction --> java_org_springframework_boot_gradle_tasks_bundling_LaunchScriptConfiguration : launchScript
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction --> java_org_springframework_boot_gradle_tasks_bundling_LayerResolver : layerResolver
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction --> java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies : resolvedDependencies
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction --> java_org_springframework_boot_gradle_tasks_bundling_ZipCompression : compressionResolver
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_Processor --> java_org_springframework_boot_gradle_tasks_bundling_LoaderZipEntries_WrittenEntries : writtenLoaderEntries
+  java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_ZipEntryCustomizer --> java_org_springframework_boot_gradle_tasks_bundling_BootZipCopyAction_ZipEntryCustomizer : NONE
+  java_org_springframework_boot_gradle_tasks_bundling_DockerSpec --> java_org_springframework_boot_gradle_tasks_bundling_DockerSpec_DockerRegistrySpec : builderRegistry
+  java_org_springframework_boot_gradle_tasks_bundling_DockerSpec --> java_org_springframework_boot_gradle_tasks_bundling_DockerSpec_DockerRegistrySpec : publishRegistry
+  java_org_springframework_boot_gradle_tasks_bundling_DockerSpecTests --> java_org_springframework_boot_gradle_tasks_bundling_DockerSpec : dockerSpec
+  java_org_springframework_boot_gradle_tasks_bundling_LayerResolver --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec : layeredConfiguration
+  java_org_springframework_boot_gradle_tasks_bundling_LayerResolver --> java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies : resolvedDependencies
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_ApplicationSpec : application
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesSpec : dependencies
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_ApplicationSpec --|> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayersSpec
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesIntoLayerSpec --|> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayerSpec
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_DependenciesSpec --|> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayersSpec
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayersSpec --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayerSpec : intoLayers
+  java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayersSpec --> java_org_springframework_boot_gradle_tasks_bundling_LayeredSpec_IntoLayerSpec : specFactory
+  java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies --> java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_ResolvedConfigurationDependencies : configurationDependencies
+  java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_ResolvedConfigurationDependencies --> java_org_springframework_boot_gradle_tasks_bundling_ResolvedDependencies_DependencyDescriptor : dependencies

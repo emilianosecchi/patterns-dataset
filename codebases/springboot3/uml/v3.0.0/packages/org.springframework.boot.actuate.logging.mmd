@@ -1,0 +1,117 @@
+classDiagram
+  class java_org_springframework_boot_actuate_logging_LogFileWebEndpoint["LogFileWebEndpoint"] {
+    -externalFile : File
+    -logFile : LogFile
+    -logger : Log
+    +LogFileWebEndpoint(logFile: LogFile, externalFile: File)
+    -getLogFileResource() Resource
+    +logFile() Resource
+  }
+  class java_org_springframework_boot_actuate_logging_LogFileWebEndpointTests["LogFileWebEndpointTests"] {
+    -environment : MockEnvironment
+    -logFile : File
+    ~before(temp: Path)
+    ~nullResponseWithMissingLogFile()
+    ~nullResponseWithoutLogFile()
+    ~resourceResponseWithExternalLogFile()
+    ~resourceResponseWithLogFile()
+  }
+  class java_org_springframework_boot_actuate_logging_LogFileWebEndpointWebIntegrationTests["LogFileWebEndpointWebIntegrationTests"] {
+    -client : WebTestClient
+    -tempFile : File
+    ~getRequestProducesResponseWithLogFile()
+    ~getRequestThatAcceptsTextPlainProducesResponseWithLogFile()
+    ~setUp(client: WebTestClient)
+    ~setup(temp: File)
+  }
+  class java_org_springframework_boot_actuate_logging_LogFileWebEndpointWebIntegrationTests_TestConfiguration["LogFileWebEndpointWebIntegrationTests.TestConfiguration"] {
+    ~logFileEndpoint() LogFileWebEndpoint
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpoint["LoggersEndpoint"] {
+    -loggerGroups : LoggerGroups
+    -loggingSystem : LoggingSystem
+    +LoggersEndpoint(loggingSystem: LoggingSystem, loggerGroups: LoggerGroups)
+    +configureLogLevel(name: String, configuredLevel: LogLevel)
+    -getGroups() Map<String, GroupLoggerLevelsDescriptor>
+    -getLevels() NavigableSet<LogLevel>
+    -getLoggers(configurations: Collection<LoggerConfiguration>) Map<String, LoggerLevelsDescriptor>
+    +loggerLevels(name: String) LoggerLevelsDescriptor
+    +loggers() LoggersDescriptor
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpoint_GroupLoggerLevelsDescriptor["LoggersEndpoint.GroupLoggerLevelsDescriptor"] {
+    -members : List<String>
+    +GroupLoggerLevelsDescriptor(configuredLevel: LogLevel, members: List<String>)
+    +getMembers() List<String>
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggerLevelsDescriptor["LoggersEndpoint.LoggerLevelsDescriptor"] {
+    -configuredLevel : String
+    +LoggerLevelsDescriptor(configuredLevel: LogLevel)
+    +getConfiguredLevel() String
+    #getName(level: LogLevel) String
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggersDescriptor["LoggersEndpoint.LoggersDescriptor"] {
+    +NONE : LoggersDescriptor
+    -groups : Map<String, GroupLoggerLevelsDescriptor>
+    -levels : NavigableSet<LogLevel>
+    -loggers : Map<String, LoggerLevelsDescriptor>
+    +LoggersDescriptor(levels: NavigableSet<LogLevel>, loggers: Map<String, LoggerLevelsDescriptor>, groups: Map<String, GroupLoggerLevelsDescriptor>)
+    +getGroups() Map<String, GroupLoggerLevelsDescriptor>
+    +getLevels() NavigableSet<LogLevel>
+    +getLoggers() Map<String, LoggerLevelsDescriptor>
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpoint_SingleLoggerLevelsDescriptor["LoggersEndpoint.SingleLoggerLevelsDescriptor"] {
+    -effectiveLevel : String
+    +SingleLoggerLevelsDescriptor(configuration: LoggerConfiguration)
+    +getEffectiveLevel() String
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpointTests["LoggersEndpointTests"] {
+    -loggerGroups : LoggerGroups
+    -loggingSystem : LoggingSystem
+    ~configureLogLevelInLoggerGroupShouldSetLevelOnLoggingSystem()
+    ~configureLogLevelShouldSetLevelOnLoggingSystem()
+    ~configureLogLevelWithNullInLoggerGroupShouldSetLevelOnLoggingSystem()
+    ~configureLogLevelWithNullSetsLevelOnLoggingSystemToNull()
+    ~groupNameSpecifiedShouldReturnConfiguredLevelAndMembers()
+    ~loggerLevelsWhenNameSpecifiedShouldReturnLevels()
+    ~loggersShouldReturnLoggerConfigurationsWithLoggerGroups()
+    ~loggersShouldReturnLoggerConfigurationsWithNoLoggerGroups()
+    ~registersRuntimeHintsForClassesSerializedToJson()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpointWebIntegrationTests["LoggersEndpointWebIntegrationTests"] {
+    -V2_JSON : String
+    -V3_JSON : String
+    -client : WebTestClient
+    -loggerGroups : LoggerGroups
+    -loggingSystem : LoggingSystem
+    ~getLoggerGroupShouldReturnConfiguredLogLevelAndMembers()
+    ~getLoggerShouldReturnAllLoggerConfigurationsWithLoggerGroups()
+    ~getLoggerShouldReturnLogLevels()
+    ~getLoggersWhenLoggerAndLoggerGroupNotFoundShouldReturnNotFound()
+    -jsonArrayOf() JSONArray
+    ~logLevelForLoggerGroupWithNameThatCouldBeMistakenForAPathExtension()
+    ~logLevelForLoggerWithNameThatCouldBeMistakenForAPathExtension()
+    ~resetMocks(context: ConfigurableApplicationContext, client: WebTestClient)
+    -setLogLevelToDebug(name: String)
+    ~setLoggerGroupUsingActuatorV2JsonShouldSetLogLevel()
+    ~setLoggerGroupUsingApplicationJsonShouldSetLogLevel()
+    ~setLoggerGroupWithNoLogLevel()
+    ~setLoggerGroupWithNullLogLevel()
+    ~setLoggerOrLoggerGroupWithWrongLogLevelResultInBadRequestResponse()
+    ~setLoggerUsingActuatorV2JsonShouldSetLogLevel()
+    ~setLoggerUsingActuatorV3JsonShouldSetLogLevel()
+    ~setLoggerUsingApplicationJsonShouldSetLogLevel()
+    ~setLoggerWithNoLogLevel()
+    ~setLoggerWithNullLogLevel()
+  }
+  class java_org_springframework_boot_actuate_logging_LoggersEndpointWebIntegrationTests_TestConfiguration["LoggersEndpointWebIntegrationTests.TestConfiguration"] {
+    ~endpoint(loggingSystem: LoggingSystem, loggingGroupsObjectProvider: ObjectProvider<LoggerGroups>) LoggersEndpoint
+    -getLoggerGroups() LoggerGroups
+    ~loggingGroups() LoggerGroups
+    ~loggingSystem() LoggingSystem
+  }
+  java_org_springframework_boot_actuate_logging_LoggersEndpoint_GroupLoggerLevelsDescriptor --|> java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggerLevelsDescriptor
+  java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggersDescriptor --> java_org_springframework_boot_actuate_logging_LoggersEndpoint_GroupLoggerLevelsDescriptor : groups
+  java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggersDescriptor --> java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggerLevelsDescriptor : loggers
+  java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggersDescriptor --* java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggersDescriptor : NONE
+  java_org_springframework_boot_actuate_logging_LoggersEndpoint_SingleLoggerLevelsDescriptor --|> java_org_springframework_boot_actuate_logging_LoggersEndpoint_LoggerLevelsDescriptor

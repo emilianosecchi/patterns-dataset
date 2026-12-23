@@ -1,0 +1,135 @@
+classDiagram
+  class java_org_springframework_boot_builder_ParentContextApplicationContextInitializer["ParentContextApplicationContextInitializer"] {
+    -order : int
+    -parent : ApplicationContext
+    +ParentContextApplicationContextInitializer(parent: ApplicationContext)
+    +getOrder() int
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_builder_ParentContextApplicationContextInitializer_EventPublisher["ParentContextApplicationContextInitializer.EventPublisher"] {
+    -INSTANCE : EventPublisher
+    +getOrder() int
+    +onApplicationEvent(event: ContextRefreshedEvent)
+  }
+  class java_org_springframework_boot_builder_ParentContextApplicationContextInitializer_ParentContextAvailableEvent["ParentContextApplicationContextInitializer.ParentContextAvailableEvent"] {
+    +ParentContextAvailableEvent(applicationContext: ConfigurableApplicationContext)
+    +getApplicationContext() ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_builder_ParentContextCloserApplicationListener["ParentContextCloserApplicationListener"] {
+    -context : ApplicationContext
+    -order : int
+    #createContextCloserListener(child: ConfigurableApplicationContext) ContextCloserListener
+    +getOrder() int
+    -maybeInstallListenerInParent(child: ConfigurableApplicationContext)
+    +onApplicationEvent(event: ParentContextAvailableEvent)
+    +setApplicationContext(context: ApplicationContext)
+  }
+  class java_org_springframework_boot_builder_ParentContextCloserApplicationListener_ContextCloserListener["ParentContextCloserApplicationListener.ContextCloserListener"] {
+    -childContext : WeakReference<ConfigurableApplicationContext>
+    +ContextCloserListener(childContext: ConfigurableApplicationContext)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +onApplicationEvent(event: ContextClosedEvent)
+  }
+  class java_org_springframework_boot_builder_SpringApplicationBuilder["SpringApplicationBuilder"] {
+    -additionalProfiles : Set<String>
+    -application : SpringApplication
+    -configuredAsChild : boolean
+    -context : ConfigurableApplicationContext
+    -defaultProperties : Map<String, Object>
+    -environment : ConfigurableEnvironment
+    -parent : SpringApplicationBuilder
+    -registerShutdownHookApplied : boolean
+    -running : AtomicBoolean
+    -sources : Set<Class<?>>
+    +SpringApplicationBuilder()
+    +SpringApplicationBuilder(resourceLoader: ResourceLoader)
+    +addBootstrapRegistryInitializer(bootstrapRegistryInitializer: BootstrapRegistryInitializer) SpringApplicationBuilder
+    +addCommandLineProperties(addCommandLineProperties: boolean) SpringApplicationBuilder
+    -additionalProfiles(additionalProfiles: Collection<String>) SpringApplicationBuilder
+    +allowCircularReferences(allowCircularReferences: boolean) SpringApplicationBuilder
+    +application() SpringApplication
+    +applicationStartup(applicationStartup: ApplicationStartup) SpringApplicationBuilder
+    +banner(banner: Banner) SpringApplicationBuilder
+    +bannerMode(bannerMode: Banner.Mode) SpringApplicationBuilder
+    +beanNameGenerator(beanNameGenerator: BeanNameGenerator) SpringApplicationBuilder
+    +build() SpringApplication
+    +child() SpringApplicationBuilder
+    -configureAsChildIfNecessary()
+    +context() ConfigurableApplicationContext
+    +contextFactory(factory: ApplicationContextFactory) SpringApplicationBuilder
+    #createSpringApplication(resourceLoader: ResourceLoader) SpringApplication
+    +environment(environment: ConfigurableEnvironment) SpringApplicationBuilder
+    +environmentPrefix(environmentPrefix: String) SpringApplicationBuilder
+    -getMapFromKeyValuePairs(properties: String[]) Map<String, Object>
+    -getMapFromProperties(properties: Properties) Map<String, Object>
+    +headless(headless: boolean) SpringApplicationBuilder
+    +initializers() SpringApplicationBuilder
+    +lazyInitialization(lazyInitialization: boolean) SpringApplicationBuilder
+    +listeners() SpringApplicationBuilder
+    +logStartupInfo(logStartupInfo: boolean) SpringApplicationBuilder
+    -lowestIndexOf(property: String) int
+    +main(mainApplicationClass: Class<?>) SpringApplicationBuilder
+    +parent() SpringApplicationBuilder
+    +parent(parent: ConfigurableApplicationContext) SpringApplicationBuilder
+    +profiles() SpringApplicationBuilder
+    +properties() SpringApplicationBuilder
+    +properties(defaultProperties: Properties) SpringApplicationBuilder
+    +properties(defaults: Map<String, Object>) SpringApplicationBuilder
+    +registerShutdownHook(registerShutdownHook: boolean) SpringApplicationBuilder
+    +resourceLoader(resourceLoader: ResourceLoader) SpringApplicationBuilder
+    +run() ConfigurableApplicationContext
+    -runAndExtractParent() SpringApplicationBuilder
+    +setAddConversionService(addConversionService: boolean) SpringApplicationBuilder
+    +sibling() SpringApplicationBuilder
+    +sibling(sources: Class<?>[]) SpringApplicationBuilder
+    +sources() SpringApplicationBuilder
+    +web(webApplicationType: WebApplicationType) SpringApplicationBuilder
+  }
+  class java_org_springframework_boot_builder_SpringApplicationBuilderTests["SpringApplicationBuilderTests"] {
+    -context : ConfigurableApplicationContext
+    ~addBootstrapRegistryInitializer()
+    ~close()
+    -close(context: ApplicationContext)
+    ~contextWithClassLoader()
+    ~customApplicationWithResourceLoader()
+    ~initializersCreatedOnce()
+    ~initializersCreatedOnceForChild()
+    ~initializersIncludeDefaults()
+    ~parentContextCreationThatIsBuiltThenRun()
+    ~parentContextCreationThatIsRunDirectly()
+    ~parentContextCreationWithChildShutdown()
+    ~parentContextIdentical()
+    ~parentContextWithClassLoader()
+    ~parentFirstCreation()
+    ~parentFirstCreationWithProfileAndDefaultArgs()
+    ~parentFirstWithDifferentProfile()
+    ~parentFirstWithDifferentProfileAndExplicitEnvironment()
+    ~parentWithDifferentProfile()
+    ~profileAndProperties()
+    ~propertiesAsMap()
+    ~propertiesAsProperties()
+    ~propertiesWithRepeatSeparator()
+    ~setEnvironmentPrefix()
+    ~sourcesWithBoundSources()
+    ~specificApplicationContextFactory()
+  }
+  class java_org_springframework_boot_builder_SpringApplicationBuilderTests_ChildConfig["SpringApplicationBuilderTests.ChildConfig"]
+  class java_org_springframework_boot_builder_SpringApplicationBuilderTests_CustomSpringApplication["SpringApplicationBuilderTests.CustomSpringApplication"] {
+    -resourceLoader : ResourceLoader
+    ~CustomSpringApplication(resourceLoader: ResourceLoader)
+  }
+  class java_org_springframework_boot_builder_SpringApplicationBuilderTests_ExampleConfig["SpringApplicationBuilderTests.ExampleConfig"]
+  class java_org_springframework_boot_builder_SpringApplicationBuilderTests_SpyApplicationContext["SpringApplicationBuilderTests.SpyApplicationContext"] {
+    -applicationContext : ConfigurableApplicationContext
+    -resourceLoader : ResourceLoader
+    +close()
+    ~getApplicationContext() ConfigurableApplicationContext
+    +getParent() ApplicationContext
+    ~getResourceLoader() ResourceLoader
+    +setParent(parent: ApplicationContext)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+  }
+  java_org_springframework_boot_builder_ParentContextApplicationContextInitializer_EventPublisher --* java_org_springframework_boot_builder_ParentContextApplicationContextInitializer_EventPublisher : INSTANCE
+  java_org_springframework_boot_builder_SpringApplicationBuilder --> java_org_springframework_boot_builder_SpringApplicationBuilder : parent

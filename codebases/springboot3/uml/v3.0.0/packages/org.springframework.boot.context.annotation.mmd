@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_springframework_boot_context_annotation_Configurations["Configurations"] {
+    <<abstract>>
+    -COMPARATOR : Comparator<Object>
+    -classes : Set<Class<?>>
+    #Configurations(classes: Collection<Class<?>>)
+    -collate(orderedConfigurations: List<Configurations>) List<Configurations>
+    #getClasses() Set<Class<?>>
+    +getClasses() Class<?>[]
+    +getClasses(configurations: Collection<Configurations>) Class<?>[]
+    #merge(mergedClasses: Set<Class<?>>) Configurations
+    #merge(other: Configurations) Configurations
+    #sort(classes: Collection<Class<?>>) Collection<Class<?>>
+    -streamClasses(configurations: Configurations) Stream<Class<?>>
+  }
+  class java_org_springframework_boot_context_annotation_ConfigurationsTests["ConfigurationsTests"] {
+    ~createShouldSortClasses()
+    ~createWhenClassesIsNullShouldThrowException()
+    ~getClassesShouldMergeByClassAndSort()
+  }
+  class java_org_springframework_boot_context_annotation_ConfigurationsTests_TestConfigurations["ConfigurationsTests.TestConfigurations"] {
+    #TestConfigurations(classes: Collection<Class<?>>)
+    #merge(mergedClasses: Set<Class<?>>) Configurations
+  }
+  class java_org_springframework_boot_context_annotation_ConfigurationsTests_TestSortedConfigurations["ConfigurationsTests.TestSortedConfigurations"] {
+    #TestSortedConfigurations(classes: Collection<Class<?>>)
+    #merge(mergedClasses: Set<Class<?>>) Configurations
+    #sort(classes: Collection<Class<?>>) Collection<Class<?>>
+  }
+  class java_org_springframework_boot_context_annotation_DeterminableImports["DeterminableImports"] {
+    <<interface>>
+    ~determineImports(metadata: AnnotationMetadata) Set<Object>
+  }
+  class java_org_springframework_boot_context_annotation_ImportCandidates["ImportCandidates"] {
+    -COMMENT_START : String
+    -LOCATION : String
+    -candidates : List<String>
+    -ImportCandidates(candidates: List<String>)
+    -decideClassloader(classLoader: ClassLoader) ClassLoader
+    -findUrlsInClasspath(classLoader: ClassLoader, location: String) Enumeration<URL>
+    +getCandidates() List<String>
+    +iterator() Iterator<String>
+    +load(annotation: Class<?>, classLoader: ClassLoader) ImportCandidates
+    -readCandidateConfigurations(url: URL) List<String>
+    -stripComment(line: String) String
+  }
+  class java_org_springframework_boot_context_annotation_ImportCandidatesTest["ImportCandidatesTest"] {
+    ~loadReadsFromClasspathFile()
+  }
+  class java_org_springframework_boot_context_annotation_UserConfigurations["UserConfigurations"] {
+    #UserConfigurations(classes: Collection<Class<?>>)
+    +getOrder() int
+    #merge(mergedClasses: Set<Class<?>>) UserConfigurations
+    +of() UserConfigurations
+  }
+  class java_org_springframework_boot_context_annotation_UserConfigurationsTests["UserConfigurationsTests"] {
+    ~ofShouldCreateUnorderedConfigurations()
+  }
+  java_org_springframework_boot_context_annotation_ConfigurationsTests_TestConfigurations --|> java_org_springframework_boot_context_annotation_Configurations
+  java_org_springframework_boot_context_annotation_ConfigurationsTests_TestSortedConfigurations --|> java_org_springframework_boot_context_annotation_Configurations
+  java_org_springframework_boot_context_annotation_UserConfigurations --|> java_org_springframework_boot_context_annotation_Configurations

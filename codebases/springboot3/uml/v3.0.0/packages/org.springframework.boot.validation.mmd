@@ -1,0 +1,74 @@
+classDiagram
+  class java_org_springframework_boot_validation_MessageInterpolatorFactory["MessageInterpolatorFactory"] {
+    -FALLBACKS : Set<String>
+    -messageSource : MessageSource
+    +MessageInterpolatorFactory()
+    +MessageInterpolatorFactory(messageSource: MessageSource)
+    -getFallback() MessageInterpolator
+    -getFallback(fallback: String) MessageInterpolator
+    -getMessageInterpolator() MessageInterpolator
+    +getObject() MessageInterpolator
+  }
+  class java_org_springframework_boot_validation_MessageInterpolatorFactoryTests["MessageInterpolatorFactoryTests"] {
+    ~getObjectShouldReturnMessageSourceMessageInterpolatorDelegateWithResourceBundleMessageInterpolator()
+    ~getObjectShouldReturnResourceBundleMessageInterpolator()
+  }
+  class java_org_springframework_boot_validation_MessageInterpolatorFactoryWithoutElIntegrationTests["MessageInterpolatorFactoryWithoutElIntegrationTests"] {
+    ~defaultMessageInterpolatorShouldFail()
+    ~getObjectShouldUseFallback()
+    ~getObjectShouldUseMessageSourceMessageInterpolatorDelegateWithFallback()
+  }
+  class java_org_springframework_boot_validation_MessageSourceMessageInterpolator["MessageSourceMessageInterpolator"] {
+    -ESCAPE : char
+    -PREFIX : char
+    -SUFFIX : char
+    -messageInterpolator : MessageInterpolator
+    -messageSource : MessageSource
+    ~MessageSourceMessageInterpolator(messageSource: MessageSource, messageInterpolator: MessageInterpolator)
+    +interpolate(messageTemplate: String, context: Context) String
+    +interpolate(messageTemplate: String, context: Context, locale: Locale) String
+    -isUsingCodeAsDefaultMessage(value: String, parameter: String) boolean
+    -replaceParameter(parameter: String, locale: Locale, visitedParameters: Set<String>) String
+    -replaceParameters(message: String, locale: Locale) String
+    -replaceParameters(message: String, locale: Locale, visitedParameters: Set<String>) String
+  }
+  class java_org_springframework_boot_validation_MessageSourceMessageInterpolatorIntegrationTests["MessageSourceMessageInterpolatorIntegrationTests"] {
+    -blank : String
+    -defaultMessage : String
+    -escapeEscape : String
+    -escapePrefix : String
+    -escapePrefixSuffix : String
+    -escapeSuffix : String
+    -nullable : String
+    -recursion : String
+    -unknown : String
+    ~blank()
+    -buildValidator() Validator
+    ~defaultMessage()
+    ~escapeEscape()
+    ~escapePrefix()
+    ~escapePrefixSuffix()
+    ~escapeSuffix()
+    ~nullable()
+    ~recursion()
+    ~unknown()
+    -validate(property: String) List<String>
+    -withEnglishLocale(supplier: Supplier<T>) T
+  }
+  class java_org_springframework_boot_validation_MessageSourceMessageInterpolatorTests["MessageSourceMessageInterpolatorTests"] {
+    -context : Context
+    -interpolator : MessageSourceMessageInterpolator
+    -messageSource : StaticMessageSource
+    ~interpolateShouldReplaceParameters()
+    ~interpolateWhenBracesAreEscapedShouldIgnore()
+    ~interpolateWhenParameterBracesAreUnbalancedShouldLeaveThemUnchanged()
+    ~interpolateWhenParametersAreNestedShouldFullyReplaceAllParameters()
+    ~interpolateWhenParametersAreUnknownShouldLeaveThemUnchanged()
+    ~interpolateWhenParametersAreUnknownUsingCodeAsDefaultShouldLeaveThemUnchanged()
+    ~interpolateWhenParametersContainACycleShouldThrow()
+  }
+  class java_org_springframework_boot_validation_MessageSourceMessageInterpolatorTests_IdentityMessageInterpolator["MessageSourceMessageInterpolatorTests.IdentityMessageInterpolator"] {
+    +interpolate(messageTemplate: String, context: Context) String
+    +interpolate(messageTemplate: String, context: Context, locale: Locale) String
+  }
+  java_org_springframework_boot_validation_MessageSourceMessageInterpolatorTests --* java_org_springframework_boot_validation_MessageSourceMessageInterpolator : interpolator

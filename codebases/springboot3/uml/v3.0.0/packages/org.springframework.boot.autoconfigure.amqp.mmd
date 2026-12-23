@@ -1,0 +1,647 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_amqp_AbstractConnectionFactoryConfigurer["AbstractConnectionFactoryConfigurer"] {
+    <<abstract>>
+    -connectionNameStrategy : ConnectionNameStrategy
+    -rabbitProperties : RabbitProperties
+    #AbstractConnectionFactoryConfigurer(properties: RabbitProperties)
+    +configure(connectionFactory: T)
+    #configure(connectionFactory: T, rabbitProperties: RabbitProperties)
+    #getConnectionNameStrategy() ConnectionNameStrategy
+    +setConnectionNameStrategy(connectionNameStrategy: ConnectionNameStrategy)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_AbstractRabbitListenerContainerFactoryConfigurer["AbstractRabbitListenerContainerFactoryConfigurer"] {
+    <<abstract>>
+    -messageConverter : MessageConverter
+    -messageRecoverer : MessageRecoverer
+    -rabbitProperties : RabbitProperties
+    -retryTemplateCustomizers : List<RabbitRetryTemplateCustomizer>
+    #AbstractRabbitListenerContainerFactoryConfigurer(rabbitProperties: RabbitProperties)
+    +configure(factory: T, connectionFactory: ConnectionFactory)
+    #configure(factory: T, connectionFactory: ConnectionFactory, configuration: RabbitProperties.AmqpContainer)
+    #getRabbitProperties() RabbitProperties
+    #setMessageConverter(messageConverter: MessageConverter)
+    #setMessageRecoverer(messageRecoverer: MessageRecoverer)
+    #setRetryTemplateCustomizers(retryTemplateCustomizers: List<RabbitRetryTemplateCustomizer>)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_CachingConnectionFactoryConfigurer["CachingConnectionFactoryConfigurer"] {
+    +CachingConnectionFactoryConfigurer(properties: RabbitProperties)
+    +configure(connectionFactory: CachingConnectionFactory, rabbitProperties: RabbitProperties)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_ConnectionFactoryCustomizer["ConnectionFactoryCustomizer"] {
+    <<interface>>
+    ~customize(factory: ConnectionFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_DirectRabbitListenerContainerFactoryConfigurer["DirectRabbitListenerContainerFactoryConfigurer"] {
+    +DirectRabbitListenerContainerFactoryConfigurer(rabbitProperties: RabbitProperties)
+    +configure(factory: DirectRabbitListenerContainerFactory, connectionFactory: ConnectionFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_EnvironmentBuilderCustomizer["EnvironmentBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: EnvironmentBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAnnotationDrivenConfiguration["RabbitAnnotationDrivenConfiguration"] {
+    -messageConverter : ObjectProvider<MessageConverter>
+    -messageRecoverer : ObjectProvider<MessageRecoverer>
+    -properties : RabbitProperties
+    -retryTemplateCustomizers : ObjectProvider<RabbitRetryTemplateCustomizer>
+    ~RabbitAnnotationDrivenConfiguration(messageConverter: ObjectProvider<MessageConverter>, messageRecoverer: ObjectProvider<MessageRecoverer>, retryTemplateCustomizers: ObjectProvider<RabbitRetryTemplateCustomizer>, properties: RabbitProperties)
+    ~directRabbitListenerContainerFactory(configurer: DirectRabbitListenerContainerFactoryConfigurer, connectionFactory: ConnectionFactory, directContainerCustomizer: ObjectProvider<ContainerCustomizer<DirectMessageListenerContainer>>) DirectRabbitListenerContainerFactory
+    ~directRabbitListenerContainerFactoryConfigurer() DirectRabbitListenerContainerFactoryConfigurer
+    ~simpleRabbitListenerContainerFactory(configurer: SimpleRabbitListenerContainerFactoryConfigurer, connectionFactory: ConnectionFactory, simpleContainerCustomizer: ObjectProvider<ContainerCustomizer<SimpleMessageListenerContainer>>) SimpleRabbitListenerContainerFactory
+    ~simpleRabbitListenerContainerFactoryConfigurer() SimpleRabbitListenerContainerFactoryConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAnnotationDrivenConfiguration_EnableRabbitConfiguration["RabbitAnnotationDrivenConfiguration.EnableRabbitConfiguration"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfiguration["RabbitAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfiguration_MessagingTemplateConfiguration["RabbitAutoConfiguration.MessagingTemplateConfiguration"] {
+    +rabbitMessagingTemplate(rabbitTemplate: RabbitTemplate) RabbitMessagingTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfiguration_RabbitConnectionFactoryCreator["RabbitAutoConfiguration.RabbitConnectionFactoryCreator"] {
+    ~rabbitConnectionFactory(rabbitConnectionFactoryBeanConfigurer: RabbitConnectionFactoryBeanConfigurer, rabbitCachingConnectionFactoryConfigurer: CachingConnectionFactoryConfigurer, connectionFactoryCustomizers: ObjectProvider<ConnectionFactoryCustomizer>) CachingConnectionFactory
+    ~rabbitConnectionFactoryBeanConfigurer(properties: RabbitProperties, resourceLoader: ResourceLoader, credentialsProvider: ObjectProvider<CredentialsProvider>, credentialsRefreshService: ObjectProvider<CredentialsRefreshService>) RabbitConnectionFactoryBeanConfigurer
+    ~rabbitConnectionFactoryConfigurer(rabbitProperties: RabbitProperties, connectionNameStrategy: ObjectProvider<ConnectionNameStrategy>) CachingConnectionFactoryConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfiguration_RabbitTemplateConfiguration["RabbitAutoConfiguration.RabbitTemplateConfiguration"] {
+    +amqpAdmin(connectionFactory: ConnectionFactory) AmqpAdmin
+    +rabbitTemplate(configurer: RabbitTemplateConfigurer, connectionFactory: ConnectionFactory) RabbitTemplate
+    +rabbitTemplateConfigurer(properties: RabbitProperties, messageConverter: ObjectProvider<MessageConverter>, retryTemplateCustomizers: ObjectProvider<RabbitRetryTemplateCustomizer>) RabbitTemplateConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests["RabbitAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertListenerRetryTemplate(rabbitListenerContainerFactory: AbstractRabbitListenerContainerFactory<?>, retryPolicy: RetryPolicy)
+    -checkCommonProps(context: AssertableApplicationContext, containerFactory: AbstractRabbitListenerContainerFactory<?>)
+    ~customizeRequestedChannelMax()
+    ~customizeRequestedHeartBeat()
+    ~enableRabbitAutomatically()
+    ~enableSsl()
+    ~enableSslWithInvalidKeyStoreAlgorithmShouldFail()
+    ~enableSslWithInvalidKeystoreTypeShouldFail()
+    ~enableSslWithInvalidTrustStoreAlgorithmShouldFail()
+    ~enableSslWithInvalidTrustStoreTypeShouldFail()
+    ~enableSslWithKeystoreTypeAndTrustStoreTypeShouldWork()
+    ~enableSslWithNonExistingKeystoreShouldFail()
+    ~enableSslWithNonExistingTrustStoreShouldFail()
+    ~enableSslWithValidStoreAlgorithmShouldWork()
+    ~enableSslWithValidateServerCertificateDefault(output: CapturedOutput)
+    ~enableSslWithValidateServerCertificateFalse(output: CapturedOutput)
+    -getMandatory(rabbitTemplate: RabbitTemplate) boolean
+    -getTargetConnectionFactory(context: AssertableApplicationContext) com.rabbitmq.client.ConnectionFactory
+    ~noSslByDefault()
+    ~testConnectionFactoryBackOff()
+    ~testConnectionFactoryCacheSettings()
+    ~testConnectionFactoryDefaultVirtualHost()
+    ~testConnectionFactoryEmptyVirtualHost()
+    ~testConnectionFactoryPublisherConfirmTypeCorrelated()
+    ~testConnectionFactoryPublisherConfirmTypeSimple()
+    ~testConnectionFactoryPublisherReturns()
+    ~testConnectionFactoryVirtualHostMultiLeadingSlashes()
+    ~testConnectionFactoryVirtualHostNoLeadingSlash()
+    ~testConnectionFactoryWithCustomConnectionNameStrategy()
+    ~testConnectionFactoryWithOverrides()
+    ~testDefaultConnectionFactoryConfiguration()
+    ~testDefaultRabbitConfiguration()
+    ~testDefaultRabbitTemplateConfiguration()
+    ~testDirectRabbitListenerContainerFactoryConfigurerUsesConfig()
+    ~testDirectRabbitListenerContainerFactoryRetryWithCustomizer()
+    ~testDirectRabbitListenerContainerFactoryWithCustomSettings()
+    ~testEnableRabbitCreateDefaultContainerFactory()
+    ~testRabbitListenerContainerFactoryBackOff()
+    ~testRabbitListenerContainerFactoryConfigurersAreAvailable()
+    ~testRabbitMessagingTemplateBackOff()
+    ~testRabbitTemplateBackOff()
+    ~testRabbitTemplateConfigurerUsesConfig()
+    ~testRabbitTemplateConfigurersIsAvailable()
+    ~testRabbitTemplateDefaultReceiveQueue()
+    ~testRabbitTemplateExchangeAndRoutingKey()
+    ~testRabbitTemplateMandatory()
+    ~testRabbitTemplateMandatoryDisabledEvenIfPublisherReturnsIsSet()
+    ~testRabbitTemplateMessageConverters()
+    ~testRabbitTemplateRetry()
+    ~testRabbitTemplateRetryWithCustomizer()
+    ~testSimpleRabbitListenerContainerFactoryConfigurerEnableDeBatchingWithConsumerBatchEnabled()
+    ~testSimpleRabbitListenerContainerFactoryConfigurerUsesConfig()
+    ~testSimpleRabbitListenerContainerFactoryRetryWithCustomizer()
+    ~testSimpleRabbitListenerContainerFactoryWithCustomSettings()
+    ~testStaticQueues()
+    ~whenAConnectionFactoryCustomizerIsDefinedThenItCustomizesTheConnectionFactory()
+    ~whenACredentialsProviderIsAvailableThenConnectionFactoryIsConfiguredToUseIt()
+    ~whenACredentialsRefreshServiceIsAvailableThenConnectionFactoryIsConfiguredToUseIt()
+    ~whenADirectContainerCustomizerIsDefinedThenItIsCalledToConfigureTheContainer()
+    ~whenAPrimaryCredentialsProviderIsAvailableThenConnectionFactoryIsConfiguredToUseIt()
+    ~whenAPrimaryCredentialsRefreshServiceIsAvailableThenConnectionFactoryIsConfiguredToUseIt()
+    ~whenASimpleContainerCustomizerIsDefinedThenItIsCalledToConfigureTheContainer()
+    ~whenMultipleConnectionFactoryCustomizersAreDefinedThenTheyAreCalledInOrder()
+    ~whenMultipleCredentialsProvidersAreAvailableThenConnectionFactoryUsesDefaultProvider()
+    ~whenMultipleCredentialsRefreshServiceAreAvailableThenConnectionFactoryHasNoCredentialsRefreshService()
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_ConnectionNameStrategyConfiguration["RabbitAutoConfigurationTests.ConnectionNameStrategyConfiguration"] {
+    -counter : AtomicInteger
+    ~myConnectionNameStrategy() ConnectionNameStrategy
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_CredentialsProviderConfiguration["RabbitAutoConfigurationTests.CredentialsProviderConfiguration"] {
+    -credentialsProvider : CredentialsProvider
+    ~credentialsProvider() CredentialsProvider
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_CredentialsRefreshServiceConfiguration["RabbitAutoConfigurationTests.CredentialsRefreshServiceConfiguration"] {
+    -credentialsRefreshService : CredentialsRefreshService
+    ~credentialsRefreshService() CredentialsRefreshService
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_DirectContainerCustomizerConfiguration["RabbitAutoConfigurationTests.DirectContainerCustomizerConfiguration"] {
+    ~customizer() ContainerCustomizer<DirectMessageListenerContainer>
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_EnableRabbitConfiguration["RabbitAutoConfigurationTests.EnableRabbitConfiguration"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_MessageConvertersConfiguration["RabbitAutoConfigurationTests.MessageConvertersConfiguration"] {
+    ~anotherMessageConverter() MessageConverter
+    ~myMessageConverter() MessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_MessageRecoverersConfiguration["RabbitAutoConfigurationTests.MessageRecoverersConfiguration"] {
+    ~anotherMessageRecoverer() MessageRecoverer
+    ~myMessageRecoverer() MessageRecoverer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_MultipleConnectionFactoryCustomizersConfiguration["RabbitAutoConfigurationTests.MultipleConnectionFactoryCustomizersConfiguration"] {
+    ~firstCustomizer() ConnectionFactoryCustomizer
+    ~secondCustomizer() ConnectionFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_MultipleCredentialsProvidersConfiguration["RabbitAutoConfigurationTests.MultipleCredentialsProvidersConfiguration"] {
+    ~credentialsProvider1() CredentialsProvider
+    ~credentialsProvider2() CredentialsProvider
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_MultipleCredentialsRefreshServicesConfiguration["RabbitAutoConfigurationTests.MultipleCredentialsRefreshServicesConfiguration"] {
+    ~credentialsRefreshService1() CredentialsRefreshService
+    ~credentialsRefreshService2() CredentialsRefreshService
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_NoEnableRabbitConfiguration["RabbitAutoConfigurationTests.NoEnableRabbitConfiguration"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_PrimaryCredentialsProviderConfiguration["RabbitAutoConfigurationTests.PrimaryCredentialsProviderConfiguration"] {
+    -credentialsProvider : CredentialsProvider
+    ~credentialsProvider() CredentialsProvider
+    ~credentialsProvider1() CredentialsProvider
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_PrimaryCredentialsRefreshServiceConfiguration["RabbitAutoConfigurationTests.PrimaryCredentialsRefreshServiceConfiguration"] {
+    -credentialsRefreshService : CredentialsRefreshService
+    ~credentialsRefreshService1() CredentialsRefreshService
+    ~credentialsRefreshService2() CredentialsRefreshService
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_RabbitRetryTemplateCustomizerConfiguration["RabbitAutoConfigurationTests.RabbitRetryTemplateCustomizerConfiguration"] {
+    -backOffPolicy : BackOffPolicy
+    -retryPolicy : RetryPolicy
+    ~rabbitListenerRetryTemplateCustomizer() RabbitRetryTemplateCustomizer
+    ~rabbitTemplateRetryTemplateCustomizer() RabbitRetryTemplateCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_SaslConfigCustomizerConfiguration["RabbitAutoConfigurationTests.SaslConfigCustomizerConfiguration"] {
+    ~connectionFactoryCustomizer() ConnectionFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_SimpleContainerCustomizerConfiguration["RabbitAutoConfigurationTests.SimpleContainerCustomizerConfiguration"] {
+    ~customizer() ContainerCustomizer<SimpleMessageListenerContainer>
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestConfiguration["RabbitAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestConfiguration2["RabbitAutoConfigurationTests.TestConfiguration2"] {
+    ~aDifferentConnectionFactory() ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestConfiguration3["RabbitAutoConfigurationTests.TestConfiguration3"] {
+    ~rabbitTemplate(connectionFactory: ConnectionFactory, messageConverter: MessageConverter) RabbitTemplate
+    ~testMessageConverter() MessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestConfiguration4["RabbitAutoConfigurationTests.TestConfiguration4"] {
+    ~messagingTemplate(rabbitTemplate: RabbitTemplate) RabbitMessagingTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestConfiguration5["RabbitAutoConfigurationTests.TestConfiguration5"] {
+    ~rabbitListenerContainerFactory() RabbitListenerContainerFactory<?>
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitAutoConfigurationTests_TestListener["RabbitAutoConfigurationTests.TestListener"] {
+    ~listen(in: String)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitConnectionFactoryBeanConfigurer["RabbitConnectionFactoryBeanConfigurer"] {
+    -credentialsProvider : CredentialsProvider
+    -credentialsRefreshService : CredentialsRefreshService
+    -rabbitProperties : RabbitProperties
+    -resourceLoader : ResourceLoader
+    +RabbitConnectionFactoryBeanConfigurer(resourceLoader: ResourceLoader, properties: RabbitProperties)
+    +configure(factory: RabbitConnectionFactoryBean)
+    +setCredentialsProvider(credentialsProvider: CredentialsProvider)
+    +setCredentialsRefreshService(credentialsRefreshService: CredentialsRefreshService)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties["RabbitProperties"] {
+    -DEFAULT_PORT : int
+    -DEFAULT_PORT_SECURE : int
+    -DEFAULT_STREAM_PORT : int
+    -addressShuffleMode : AddressShuffleMode
+    -addresses : String
+    -cache : Cache
+    -channelRpcTimeout : Duration
+    -connectionTimeout : Duration
+    -host : String
+    -listener : Listener
+    -parsedAddresses : List<Address>
+    -password : String
+    -port : Integer
+    -publisherConfirmType : ConfirmType
+    -publisherReturns : boolean
+    -requestedChannelMax : int
+    -requestedHeartbeat : Duration
+    -ssl : Ssl
+    -stream : Stream
+    -template : Template
+    -username : String
+    -virtualHost : String
+    +determineAddresses() String
+    +determineHost() String
+    +determinePassword() String
+    +determinePort() int
+    +determineUsername() String
+    +determineVirtualHost() String
+    +getAddressShuffleMode() AddressShuffleMode
+    +getAddresses() String
+    +getCache() Cache
+    +getChannelRpcTimeout() Duration
+    +getConnectionTimeout() Duration
+    +getHost() String
+    +getListener() Listener
+    +getPassword() String
+    +getPort() Integer
+    +getPublisherConfirmType() ConfirmType
+    +getRequestedChannelMax() int
+    +getRequestedHeartbeat() Duration
+    +getSsl() Ssl
+    +getStream() Stream
+    +getTemplate() Template
+    +getUsername() String
+    +getVirtualHost() String
+    +isPublisherReturns() boolean
+    -parseAddresses(addresses: String) List<Address>
+    +setAddressShuffleMode(addressShuffleMode: AddressShuffleMode)
+    +setAddresses(addresses: String)
+    +setChannelRpcTimeout(channelRpcTimeout: Duration)
+    +setConnectionTimeout(connectionTimeout: Duration)
+    +setHost(host: String)
+    +setPassword(password: String)
+    +setPort(port: Integer)
+    +setPublisherConfirmType(publisherConfirmType: ConfirmType)
+    +setPublisherReturns(publisherReturns: boolean)
+    +setRequestedChannelMax(requestedChannelMax: int)
+    +setRequestedHeartbeat(requestedHeartbeat: Duration)
+    +setUsername(username: String)
+    +setVirtualHost(virtualHost: String)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Address["RabbitProperties.Address"] {
+    -PREFIX_AMQP : String
+    -PREFIX_AMQP_SECURE : String
+    -host : String
+    -password : String
+    -port : int
+    -secureConnection : Boolean
+    -username : String
+    -virtualHost : String
+    -Address(input: String, sslEnabled: boolean)
+    -determineSslEnabled(sslEnabled: boolean) boolean
+    -parseHostAndPort(input: String, sslEnabled: boolean)
+    -parseUsernameAndPassword(input: String) String
+    -parseVirtualHost(input: String) String
+    -trimPrefix(input: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_AmqpContainer["RabbitProperties.AmqpContainer"] {
+    <<abstract>>
+    -acknowledgeMode : AcknowledgeMode
+    -deBatchingEnabled : boolean
+    -defaultRequeueRejected : Boolean
+    -idleEventInterval : Duration
+    -prefetch : Integer
+    -retry : ListenerRetry
+    +getAcknowledgeMode() AcknowledgeMode
+    +getDefaultRequeueRejected() Boolean
+    +getIdleEventInterval() Duration
+    +getPrefetch() Integer
+    +getRetry() ListenerRetry
+    +isDeBatchingEnabled() boolean
+    +isMissingQueuesFatal() boolean
+    +setAcknowledgeMode(acknowledgeMode: AcknowledgeMode)
+    +setDeBatchingEnabled(deBatchingEnabled: boolean)
+    +setDefaultRequeueRejected(defaultRequeueRejected: Boolean)
+    +setIdleEventInterval(idleEventInterval: Duration)
+    +setPrefetch(prefetch: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_BaseContainer["RabbitProperties.BaseContainer"] {
+    <<abstract>>
+    -autoStartup : boolean
+    +isAutoStartup() boolean
+    +setAutoStartup(autoStartup: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Cache["RabbitProperties.Cache"] {
+    -channel : Channel
+    -connection : Connection
+    +getChannel() Channel
+    +getConnection() Connection
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Cache_Channel["RabbitProperties.Cache.Channel"] {
+    -checkoutTimeout : Duration
+    -size : Integer
+    +getCheckoutTimeout() Duration
+    +getSize() Integer
+    +setCheckoutTimeout(checkoutTimeout: Duration)
+    +setSize(size: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Cache_Connection["RabbitProperties.Cache.Connection"] {
+    -mode : CacheMode
+    -size : Integer
+    +getMode() CacheMode
+    +getSize() Integer
+    +setMode(mode: CacheMode)
+    +setSize(size: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_ContainerType["RabbitProperties.ContainerType"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_DirectContainer["RabbitProperties.DirectContainer"] {
+    -consumersPerQueue : Integer
+    -missingQueuesFatal : boolean
+    +getConsumersPerQueue() Integer
+    +isMissingQueuesFatal() boolean
+    +setConsumersPerQueue(consumersPerQueue: Integer)
+    +setMissingQueuesFatal(missingQueuesFatal: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Listener["RabbitProperties.Listener"] {
+    -direct : DirectContainer
+    -simple : SimpleContainer
+    -stream : StreamContainer
+    -type : ContainerType
+    +getDirect() DirectContainer
+    +getSimple() SimpleContainer
+    +getStream() StreamContainer
+    +getType() ContainerType
+    +setType(containerType: ContainerType)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_ListenerRetry["RabbitProperties.ListenerRetry"] {
+    -stateless : boolean
+    +isStateless() boolean
+    +setStateless(stateless: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Retry["RabbitProperties.Retry"] {
+    -enabled : boolean
+    -initialInterval : Duration
+    -maxAttempts : int
+    -maxInterval : Duration
+    -multiplier : double
+    +getInitialInterval() Duration
+    +getMaxAttempts() int
+    +getMaxInterval() Duration
+    +getMultiplier() double
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setInitialInterval(initialInterval: Duration)
+    +setMaxAttempts(maxAttempts: int)
+    +setMaxInterval(maxInterval: Duration)
+    +setMultiplier(multiplier: double)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_SimpleContainer["RabbitProperties.SimpleContainer"] {
+    -batchSize : Integer
+    -concurrency : Integer
+    -consumerBatchEnabled : boolean
+    -maxConcurrency : Integer
+    -missingQueuesFatal : boolean
+    +getBatchSize() Integer
+    +getConcurrency() Integer
+    +getMaxConcurrency() Integer
+    +isConsumerBatchEnabled() boolean
+    +isMissingQueuesFatal() boolean
+    +setBatchSize(batchSize: Integer)
+    +setConcurrency(concurrency: Integer)
+    +setConsumerBatchEnabled(consumerBatchEnabled: boolean)
+    +setMaxConcurrency(maxConcurrency: Integer)
+    +setMissingQueuesFatal(missingQueuesFatal: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Ssl["RabbitProperties.Ssl"] {
+    -SUN_X509 : String
+    -algorithm : String
+    -enabled : Boolean
+    -keyStore : String
+    -keyStoreAlgorithm : String
+    -keyStorePassword : String
+    -keyStoreType : String
+    -trustStore : String
+    -trustStoreAlgorithm : String
+    -trustStorePassword : String
+    -trustStoreType : String
+    -validateServerCertificate : boolean
+    -verifyHostname : boolean
+    +determineEnabled() boolean
+    +getAlgorithm() String
+    +getEnabled() Boolean
+    +getKeyStore() String
+    +getKeyStoreAlgorithm() String
+    +getKeyStorePassword() String
+    +getKeyStoreType() String
+    +getTrustStore() String
+    +getTrustStoreAlgorithm() String
+    +getTrustStorePassword() String
+    +getTrustStoreType() String
+    +getVerifyHostname() boolean
+    +isValidateServerCertificate() boolean
+    +setAlgorithm(sslAlgorithm: String)
+    +setEnabled(enabled: Boolean)
+    +setKeyStore(keyStore: String)
+    +setKeyStoreAlgorithm(keyStoreAlgorithm: String)
+    +setKeyStorePassword(keyStorePassword: String)
+    +setKeyStoreType(keyStoreType: String)
+    +setTrustStore(trustStore: String)
+    +setTrustStoreAlgorithm(trustStoreAlgorithm: String)
+    +setTrustStorePassword(trustStorePassword: String)
+    +setTrustStoreType(trustStoreType: String)
+    +setValidateServerCertificate(validateServerCertificate: boolean)
+    +setVerifyHostname(verifyHostname: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Stream["RabbitProperties.Stream"] {
+    -host : String
+    -name : String
+    -password : String
+    -port : int
+    -username : String
+    +getHost() String
+    +getName() String
+    +getPassword() String
+    +getPort() int
+    +getUsername() String
+    +setHost(host: String)
+    +setName(name: String)
+    +setPassword(password: String)
+    +setPort(port: int)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_StreamContainer["RabbitProperties.StreamContainer"] {
+    -nativeListener : boolean
+    +isNativeListener() boolean
+    +setNativeListener(nativeListener: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Template["RabbitProperties.Template"] {
+    -defaultReceiveQueue : String
+    -exchange : String
+    -mandatory : Boolean
+    -receiveTimeout : Duration
+    -replyTimeout : Duration
+    -retry : Retry
+    -routingKey : String
+    +getDefaultReceiveQueue() String
+    +getExchange() String
+    +getMandatory() Boolean
+    +getReceiveTimeout() Duration
+    +getReplyTimeout() Duration
+    +getRetry() Retry
+    +getRoutingKey() String
+    +setDefaultReceiveQueue(defaultReceiveQueue: String)
+    +setExchange(exchange: String)
+    +setMandatory(mandatory: Boolean)
+    +setReceiveTimeout(receiveTimeout: Duration)
+    +setReplyTimeout(replyTimeout: Duration)
+    +setRoutingKey(routingKey: String)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitPropertiesTests["RabbitPropertiesTests"] {
+    -properties : RabbitProperties
+    ~addressesDefaultsToNull()
+    ~customAddresses()
+    ~customHost()
+    ~customPassword()
+    ~customPort()
+    ~customUsername()
+    ~customVirtualHost()
+    ~determineAddressesReturnsAddressesWithJustHostAndPort()
+    ~determineAddressesUsesDefaultWhenNoAddressesSet()
+    ~determineAddressesUsesHostAndPortPropertiesWhenNoAddressesSet()
+    ~determineAddressesWithSslUsesDefaultWhenNoAddressesSet()
+    ~determineHostReturnsHostPropertyWhenNoAddresses()
+    ~determinePasswordReturnsPasswordOfFirstAddress()
+    ~determinePasswordReturnsPropertyWhenFirstAddressHasNoPassword()
+    ~determinePasswordReturnsPropertyWhenNoAddresses()
+    ~determinePortReturnsDefaultAmqpPortWhenFirstAddressHasNoExplicitPort()
+    ~determinePortReturnsDefaultAmqpsPortWhenFirstAddressHasNoExplicitPortButSslEnabled()
+    ~determinePortReturnsDefaultPortWhenNoAddresses()
+    ~determinePortReturnsPortOfFirstAddress()
+    ~determinePortReturnsPortPropertyWhenNoAddresses()
+    ~determinePortUsingAmqpReturnsPortOfFirstAddress()
+    ~determinePortUsingAmqpsReturnsPortOfFirstAddress()
+    ~determinePortWithSslReturnsDefaultSslPortWhenNoAddresses()
+    ~determineSslReturnFlagPropertyWhenNoAddresses()
+    ~determineSslUsingAmqpReturnsStateOfFirstAddress()
+    ~determineSslUsingAmqpsReturnsStateOfFirstAddress()
+    ~determineUsernameReturnsPropertyWhenFirstAddressHasNoUsername()
+    ~determineUsernameReturnsPropertyWhenNoAddresses()
+    ~determineUsernameReturnsUsernameOfFirstAddress()
+    ~determineVirtualHostIsSlashWhenAddressHasTrailingSlash()
+    ~determineVirtualHostReturnsPropertyWhenFirstAddressHasNoVirtualHost()
+    ~determineVirtualHostReturnsPropertyWhenNoAddresses()
+    ~determineVirtualHostReturnsVirtualHostOfFirstAddress()
+    ~directContainerUseConsistentDefaultValues()
+    ~emptyVirtualHostIsCoercedToASlash()
+    ~hostDefaultsToLocalhost()
+    ~hostIsDeterminedFromFirstAddress()
+    ~ipv6Address()
+    ~ipv6AddressDefaultPort()
+    ~passwordDefaultsToGuest()
+    ~portDefaultsToNull()
+    ~simpleContainerUseConsistentDefaultValues()
+    ~sslDetermineEnabledIsFalseWhenAddressHasNoProtocolAndSslIsDisabled()
+    ~sslDetermineEnabledIsTrueWhenAddressHasNoProtocolAndSslIsEnabled()
+    ~usernameDefaultsToGuest()
+    ~virtualHostDefaultsToNull()
+    ~virtualHostRetainsALeadingSlash()
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer["RabbitRetryTemplateCustomizer"] {
+    <<interface>>
+    ~customize(target: Target, retryTemplate: RetryTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer_Target["RabbitRetryTemplateCustomizer.Target"]
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfiguration["RabbitStreamConfiguration"] {
+    ~configure(builder: EnvironmentBuilder, properties: RabbitProperties) EnvironmentBuilder
+    ~rabbitStreamEnvironment(properties: RabbitProperties, customizers: ObjectProvider<EnvironmentBuilderCustomizer>) Environment
+    ~rabbitStreamTemplate(rabbitStreamEnvironment: Environment, properties: RabbitProperties, configurer: RabbitStreamTemplateConfigurer) RabbitStreamTemplate
+    ~rabbitStreamTemplateConfigurer(properties: RabbitProperties, messageConverter: ObjectProvider<MessageConverter>, streamMessageConverter: ObjectProvider<StreamMessageConverter>, producerCustomizer: ObjectProvider<ProducerCustomizer>) RabbitStreamTemplateConfigurer
+    ~streamRabbitListenerContainerFactory(rabbitStreamEnvironment: Environment, properties: RabbitProperties, consumerCustomizer: ObjectProvider<ConsumerCustomizer>, containerCustomizer: ObjectProvider<ContainerCustomizer<StreamListenerContainer>>) StreamRabbitListenerContainerFactory
+    -withFallback(fallback: Supplier<String>) Function<String, String>
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests["RabbitStreamConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~environmentCreatedByBuilderCanBeCustomized()
+    ~environmentIsAutoConfiguredByDefault()
+    ~environmentUsesPropertyDefaultsByDefault()
+    ~testDefaultRabbitStreamTemplateConfiguration()
+    ~testDefaultRabbitStreamTemplateConfigurationWithoutStreamName()
+    ~testRabbitStreamTemplateConfigurationWithCustomMessageConverter()
+    ~testRabbitStreamTemplateConfigurationWithCustomProducerCustomizer()
+    ~testRabbitStreamTemplateConfigurationWithCustomStreamMessageConverter()
+    ~whenCustomEnvironmentIsDefinedThenAutoConfiguredEnvironmentBacksOff()
+    ~whenCustomMessageListenerContainerFactoryIsDefinedThenAutoConfiguredContainerFactoryBacksOff()
+    ~whenListenerTypeIsStreamThenStreamListenerContainerAndEnvironmentAreAutoConfigured()
+    ~whenNativeListenerIsEnabledThenContainerFactoryIsConfiguredToUseNativeListeners()
+    ~whenStreamCredentialsAreNotSetThenEnvironmentUsesRabbitCredentials()
+    ~whenStreamCredentialsAreSetThenEnvironmentUsesStreamCredentials()
+    ~whenStreamHostIsSetThenEnvironmentUsesCustomHost()
+    ~whenStreamPortIsSetThenEnvironmentUsesCustomPort()
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests_CustomEnvironmentConfiguration["RabbitStreamConfigurationTests.CustomEnvironmentConfiguration"] {
+    -environment : Environment
+    ~rabbitStreamEnvironment() Environment
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests_CustomMessageListenerContainerFactoryConfiguration["RabbitStreamConfigurationTests.CustomMessageListenerContainerFactoryConfiguration"] {
+    -listenerContainerFactory : RabbitListenerContainerFactory
+    ~rabbitListenerContainerFactory() RabbitListenerContainerFactory<MessageListenerContainer>
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests_EnvironmentBuilderCustomizers["RabbitStreamConfigurationTests.EnvironmentBuilderCustomizers"] {
+    -codec : Codec
+    -recoveryBackOffDelayPolicy : BackOffDelayPolicy
+    ~customizerA() EnvironmentBuilderCustomizer
+    ~customizerB() EnvironmentBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests_MessageConvertersConfiguration["RabbitStreamConfigurationTests.MessageConvertersConfiguration"] {
+    ~anotherMessageConverter() MessageConverter
+    ~myMessageConverter() MessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamConfigurationTests_TestConfiguration["RabbitStreamConfigurationTests.TestConfiguration"] {
+    ~consumerCustomizer() ConsumerCustomizer
+    ~containerCustomizer() ContainerCustomizer<StreamListenerContainer>
+    ~listen(in: String)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitStreamTemplateConfigurer["RabbitStreamTemplateConfigurer"] {
+    -messageConverter : MessageConverter
+    -producerCustomizer : ProducerCustomizer
+    -streamMessageConverter : StreamMessageConverter
+    +configure(template: RabbitStreamTemplate)
+    +setMessageConverter(messageConverter: MessageConverter)
+    +setProducerCustomizer(producerCustomizer: ProducerCustomizer)
+    +setStreamMessageConverter(streamMessageConverter: StreamMessageConverter)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RabbitTemplateConfigurer["RabbitTemplateConfigurer"] {
+    -messageConverter : MessageConverter
+    -rabbitProperties : RabbitProperties
+    -retryTemplateCustomizers : List<RabbitRetryTemplateCustomizer>
+    +RabbitTemplateConfigurer(rabbitProperties: RabbitProperties)
+    +configure(template: RabbitTemplate, connectionFactory: ConnectionFactory)
+    -determineMandatoryFlag() boolean
+    #getRabbitProperties() RabbitProperties
+    +setMessageConverter(messageConverter: MessageConverter)
+    +setRetryTemplateCustomizers(retryTemplateCustomizers: List<RabbitRetryTemplateCustomizer>)
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_RetryTemplateFactory["RetryTemplateFactory"] {
+    -customizers : List<RabbitRetryTemplateCustomizer>
+    ~RetryTemplateFactory(customizers: List<RabbitRetryTemplateCustomizer>)
+    ~createRetryTemplate(properties: RabbitProperties.Retry, target: RabbitRetryTemplateCustomizer.Target) RetryTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_amqp_SimpleRabbitListenerContainerFactoryConfigurer["SimpleRabbitListenerContainerFactoryConfigurer"] {
+    +SimpleRabbitListenerContainerFactoryConfigurer(rabbitProperties: RabbitProperties)
+    +configure(factory: SimpleRabbitListenerContainerFactory, connectionFactory: ConnectionFactory)
+  }
+  java_org_springframework_boot_autoconfigure_amqp_AbstractConnectionFactoryConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : rabbitProperties
+  java_org_springframework_boot_autoconfigure_amqp_AbstractRabbitListenerContainerFactoryConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : rabbitProperties
+  java_org_springframework_boot_autoconfigure_amqp_AbstractRabbitListenerContainerFactoryConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer : retryTemplateCustomizers
+  java_org_springframework_boot_autoconfigure_amqp_CachingConnectionFactoryConfigurer --|> java_org_springframework_boot_autoconfigure_amqp_AbstractConnectionFactoryConfigurer
+  java_org_springframework_boot_autoconfigure_amqp_DirectRabbitListenerContainerFactoryConfigurer --|> java_org_springframework_boot_autoconfigure_amqp_AbstractRabbitListenerContainerFactoryConfigurer
+  java_org_springframework_boot_autoconfigure_amqp_RabbitAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : properties
+  java_org_springframework_boot_autoconfigure_amqp_RabbitAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer : retryTemplateCustomizers
+  java_org_springframework_boot_autoconfigure_amqp_RabbitConnectionFactoryBeanConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : rabbitProperties
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Stream : stream
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_AmqpContainer --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_ListenerRetry : retry
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_AmqpContainer --|> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_BaseContainer
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_DirectContainer --|> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_AmqpContainer
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Listener --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_DirectContainer : direct
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Listener --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_SimpleContainer : simple
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_Listener --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_StreamContainer : stream
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_SimpleContainer --|> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_AmqpContainer
+  java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_StreamContainer --|> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties_BaseContainer
+  java_org_springframework_boot_autoconfigure_amqp_RabbitPropertiesTests --* java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : properties
+  java_org_springframework_boot_autoconfigure_amqp_RabbitTemplateConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitProperties : rabbitProperties
+  java_org_springframework_boot_autoconfigure_amqp_RabbitTemplateConfigurer --> java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer : retryTemplateCustomizers
+  java_org_springframework_boot_autoconfigure_amqp_RetryTemplateFactory --> java_org_springframework_boot_autoconfigure_amqp_RabbitRetryTemplateCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_amqp_SimpleRabbitListenerContainerFactoryConfigurer --|> java_org_springframework_boot_autoconfigure_amqp_AbstractRabbitListenerContainerFactoryConfigurer

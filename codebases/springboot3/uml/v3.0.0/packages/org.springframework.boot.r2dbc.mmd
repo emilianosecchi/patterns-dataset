@@ -1,0 +1,99 @@
+classDiagram
+  class java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder["ConnectionFactoryBuilder"] {
+    -COLON : String
+    -optionsBuilder : Builder
+    -optionsCapableWrapper : OptionsCapableWrapper
+    -ConnectionFactoryBuilder(optionsBuilder: Builder)
+    +build() ConnectionFactory
+    +buildOptions() ConnectionFactoryOptions
+    +configure(options: Consumer<Builder>) ConnectionFactoryBuilder
+    +database(database: String) ConnectionFactoryBuilder
+    +derivedFrom(connectionFactory: ConnectionFactory) ConnectionFactoryBuilder
+    -extractOptionsIfPossible(connectionFactory: ConnectionFactory) ConnectionFactoryOptions
+    +hostname(host: String) ConnectionFactoryBuilder
+    +password(password: CharSequence) ConnectionFactoryBuilder
+    +port(port: int) ConnectionFactoryBuilder
+    +username(username: String) ConnectionFactoryBuilder
+    +withOptions(options: Builder) ConnectionFactoryBuilder
+    +withUrl(url: String) ConnectionFactoryBuilder
+  }
+  class java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder_OptionsCapableWrapper["ConnectionFactoryBuilder.OptionsCapableWrapper"] {
+    ~buildAndWrap(options: ConnectionFactoryOptions) ConnectionFactory
+  }
+  class java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder_PoolingAwareOptionsCapableWrapper["ConnectionFactoryBuilder.PoolingAwareOptionsCapableWrapper"] {
+    -poolingProvider : PoolingConnectionFactoryProvider
+    ~buildAndWrap(options: ConnectionFactoryOptions) ConnectionFactory
+    ~connectionPoolConfiguration(options: ConnectionFactoryOptions, connectionFactory: ConnectionFactory) ConnectionPoolConfiguration
+    -delegateFactoryOptions(options: ConnectionFactoryOptions) ConnectionFactoryOptions
+    -toBoolean(object: Object) Boolean
+    -toDuration(object: Object) Duration
+    -toInteger(object: Object) Integer
+    -toString(object: Object) String
+    -toType(type: Class<T>, object: Object, converter: Function<String, T>) T
+    -toValidationDepth(object: Object) ValidationDepth
+  }
+  class java_org_springframework_boot_r2dbc_ConnectionFactoryBuilderTests["ConnectionFactoryBuilderTests"] {
+    -assertMatchingOptions(actualOptions: ConnectionFactoryOptions, expectedOptions: ConnectionFactoryOptions)
+    ~buildOptionsWithBasicUrlShouldExposeOptions()
+    ~buildOptionsWithCompleteUrlShouldExposeOptions()
+    ~buildOptionsWithDriverPropertiesShouldExposeOptions()
+    ~buildOptionsWithEmbeddedConnectionH2ShouldExposeOptions()
+    ~buildOptionsWithSpecificSettingsShouldOverrideUrlOptions()
+    ~buildShouldExposeConnectionFactory()
+    ~buildWhenDerivedFromPoolReturnsNewNonPooledConnectionFactory()
+    ~buildWhenDerivedWithNewCredentialsReturnsNewConnectionFactory()
+    ~buildWhenDerivedWithNewDatabaseReturnsNewConnectionFactory()
+    ~createWithEmbeddedConnectionNoneShouldFail()
+    ~createWithEmptyUrlShouldFail()
+    ~createWithNullUrlShouldFail()
+    -extractPoolingConnectionProviderOptions(filter: FieldFilter) Iterable<Arguments>
+    ~optionIsMappedWhenCreatingPoolConfiguration(option: Option)
+    -poolingConnectionProviderOptions() Iterable<Arguments>
+    -primitivePoolingConnectionProviderOptions() Iterable<Arguments>
+    ~stringlyTypedOptionIsMappedWhenCreatingPoolConfiguration(option: Option)
+  }
+  class java_org_springframework_boot_r2dbc_ConnectionFactoryBuilderTests_ExpectedOption["ConnectionFactoryBuilderTests.ExpectedOption"] {
+    -option : Option<?>
+    -property : String
+    -value : Object
+    ~ExpectedOption(option: Option<?>, value: Object, property: String)
+    ~get(option: Option<?>) ExpectedOption
+  }
+  class java_org_springframework_boot_r2dbc_EmbeddedDatabaseConnection["EmbeddedDatabaseConnection"] {
+    -driverClassName : String
+    -embedded : Predicate<ConnectionFactoryOptions>
+    -url : String
+    ~EmbeddedDatabaseConnection(driverClassName: String, url: String, embedded: Predicate<ConnectionFactoryOptions>)
+    +get(classLoader: ClassLoader) EmbeddedDatabaseConnection
+    +getDriverClassName() String
+    +getUrl(databaseName: String) String
+    +isEmbedded(connectionFactory: ConnectionFactory) boolean
+  }
+  class java_org_springframework_boot_r2dbc_EmbeddedDatabaseConnectionTests["EmbeddedDatabaseConnectionTests"] {
+    ~getReturnsH2ByDefault()
+    ~getUrlWithTestDatabase(connection: EmbeddedDatabaseConnection, expectUrl: String)
+    ~getWhenH2IsNotOnTheClasspathReturnsNone()
+    ~urlParameters() Stream<Arguments>
+    ~whenConnectionFactoryIsNotOptionsCapableThenIsEmbeddedThrows()
+    ~whenH2IsInMemoryThenIsEmbeddedReturnsTrue()
+    ~whenH2IsUsingFileStorageThenIsEmbeddedReturnsFalse()
+    ~whenPoolIsBasedByH2InMemoryThenIsEmbeddedReturnsTrue()
+    ~whenPoolIsBasedByH2WithFileStorageThenIsEmbeddedReturnsFalse()
+  }
+  class java_org_springframework_boot_r2dbc_EmbeddedDatabaseConnectionTests_HidePackagesClassLoader["EmbeddedDatabaseConnectionTests.HidePackagesClassLoader"] {
+    -hiddenPackages : String[]
+    ~HidePackagesClassLoader()
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_r2dbc_OptionsCapableConnectionFactory["OptionsCapableConnectionFactory"] {
+    -delegate : ConnectionFactory
+    -options : ConnectionFactoryOptions
+    +OptionsCapableConnectionFactory(options: ConnectionFactoryOptions, delegate: ConnectionFactory)
+    +create() Publisher<? extends Connection>
+    +getMetadata() ConnectionFactoryMetadata
+    +getOptions() ConnectionFactoryOptions
+    +unwrap() ConnectionFactory
+    +unwrapFrom(connectionFactory: ConnectionFactory) OptionsCapableConnectionFactory
+  }
+  java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder --> java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder_OptionsCapableWrapper : optionsCapableWrapper
+  java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder_PoolingAwareOptionsCapableWrapper --|> java_org_springframework_boot_r2dbc_ConnectionFactoryBuilder_OptionsCapableWrapper

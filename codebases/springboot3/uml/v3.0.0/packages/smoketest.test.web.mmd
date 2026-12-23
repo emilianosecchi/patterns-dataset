@@ -1,0 +1,65 @@
+classDiagram
+  class java_smoketest_test_web_UserNameNotFoundException["UserNameNotFoundException"] {
+    -username : String
+    +UserNameNotFoundException(username: String)
+    +getUsername() String
+  }
+  class java_smoketest_test_web_UserVehicleController["UserVehicleController"] {
+    -userVehicleService : UserVehicleService
+    +UserVehicleController(userVehicleService: UserVehicleService)
+    +VehicleDetailsHtml(username: String) String
+    +VehicleDetailsJson(username: String) VehicleDetails
+    +getVehicleDetailsText(username: String) String
+    -handleVinNotFound(ex: VehicleIdentificationNumberNotFoundException)
+  }
+  class java_smoketest_test_web_UserVehicleControllerApplicationTests["UserVehicleControllerApplicationTests"] {
+    -applicationContext : ApplicationContext
+    -mvc : MockMvc
+    -userVehicleService : UserVehicleService
+    ~getVehicleWhenRequestingTextShouldReturnMakeAndModel()
+    ~welcomeCommandLineRunnerShouldBeAvailable()
+  }
+  class java_smoketest_test_web_UserVehicleControllerHtmlUnitTests["UserVehicleControllerHtmlUnitTests"] {
+    -userVehicleService : UserVehicleService
+    -webClient : WebClient
+    ~getVehicleWhenRequestingTextShouldReturnMakeAndModel()
+  }
+  class java_smoketest_test_web_UserVehicleControllerSeleniumTests["UserVehicleControllerSeleniumTests"] {
+    -userVehicleService : UserVehicleService
+    -webDriver : WebDriver
+    ~getVehicleWhenRequestingTextShouldReturnMakeAndModel()
+  }
+  class java_smoketest_test_web_UserVehicleControllerTests["UserVehicleControllerTests"] {
+    -VIN : VehicleIdentificationNumber
+    -applicationContext : ApplicationContext
+    -mvc : MockMvc
+    -userVehicleService : UserVehicleService
+    ~getVehicleWhenRequestingHtmlShouldReturnMakeAndModel()
+    ~getVehicleWhenRequestingJsonShouldReturnMakeAndModel()
+    ~getVehicleWhenRequestingTextShouldReturnMakeAndModel()
+    ~getVehicleWhenUserNotFoundShouldReturnNotFound()
+    ~getVehicleWhenVinNotFoundShouldReturnNotFound()
+    ~welcomeCommandLineRunnerShouldNotBeAvailable()
+  }
+  class java_smoketest_test_web_UserVehicleService["UserVehicleService"] {
+    -userRepository : UserRepository
+    -vehicleDetailsService : VehicleDetailsService
+    +UserVehicleService(userRepository: UserRepository, vehicleDetailsService: VehicleDetailsService)
+    +getVehicleDetails(username: String) VehicleDetails
+  }
+  class java_smoketest_test_web_UserVehicleServiceTests["UserVehicleServiceTests"] {
+    -VIN : VehicleIdentificationNumber
+    -service : UserVehicleService
+    -userRepository : UserRepository
+    -vehicleDetailsService : VehicleDetailsService
+    ~getVehicleDetailsShouldReturnMakeAndModel()
+    ~getVehicleDetailsWhenUsernameIsNullShouldThrowException()
+    ~getVehicleDetailsWhenUsernameNotFoundShouldThrowException()
+    ~setup()
+  }
+  java_smoketest_test_web_UserVehicleController --> java_smoketest_test_web_UserVehicleService : userVehicleService
+  java_smoketest_test_web_UserVehicleControllerApplicationTests --> java_smoketest_test_web_UserVehicleService : userVehicleService
+  java_smoketest_test_web_UserVehicleControllerHtmlUnitTests --> java_smoketest_test_web_UserVehicleService : userVehicleService
+  java_smoketest_test_web_UserVehicleControllerSeleniumTests --> java_smoketest_test_web_UserVehicleService : userVehicleService
+  java_smoketest_test_web_UserVehicleControllerTests --> java_smoketest_test_web_UserVehicleService : userVehicleService
+  java_smoketest_test_web_UserVehicleServiceTests --> java_smoketest_test_web_UserVehicleService : service

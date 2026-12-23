@@ -1,0 +1,597 @@
+classDiagram
+  class java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests["AbstractMetadataGenerationTests"] {
+    <<abstract>>
+    -ADDITIONAL_METADATA_FILE : String
+    #compile() ConfigurationMetadata
+    #compile(additionalMetadata: String, type: Class<?>) ConfigurationMetadata
+    -compile(compiler: TestCompiler) ConfigurationMetadata
+    -sourceFilesOf() List<SourceFile>
+  }
+  class java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessor["ConfigurationMetadataAnnotationProcessor"] {
+    ~ADDITIONAL_METADATA_LOCATIONS_OPTION : String
+    ~AUTOWIRED_ANNOTATION : String
+    ~AUTO_CONFIGURATION_ANNOTATION : String
+    ~CONFIGURATION_PROPERTIES_ANNOTATION : String
+    ~CONSTRUCTOR_BINDING_ANNOTATION : String
+    ~CONTROLLER_ENDPOINT_ANNOTATION : String
+    ~DEFAULT_VALUE_ANNOTATION : String
+    ~DEPRECATED_CONFIGURATION_PROPERTY_ANNOTATION : String
+    ~ENDPOINT_ANNOTATION : String
+    ~JMX_ENDPOINT_ANNOTATION : String
+    ~NAME_ANNOTATION : String
+    ~NESTED_CONFIGURATION_PROPERTY_ANNOTATION : String
+    ~READ_OPERATION_ANNOTATION : String
+    ~REST_CONTROLLER_ENDPOINT_ANNOTATION : String
+    ~SERVLET_ENDPOINT_ANNOTATION : String
+    -SUPPORTED_OPTIONS : Set<String>
+    ~WEB_ENDPOINT_ANNOTATION : String
+    -metadataCollector : MetadataCollector
+    -metadataEnv : MetadataGenerationEnvironment
+    -metadataStore : MetadataStore
+    #autowiredAnnotation() String
+    #configurationPropertiesAnnotation() String
+    #constructorBindingAnnotation() String
+    #defaultValueAnnotation() String
+    #deprecatedConfigurationPropertyAnnotation() String
+    #endpointAnnotations() Set<String>
+    -getElementsAnnotatedOrMetaAnnotatedWith(roundEnv: RoundEnvironment, annotation: TypeElement) Map<Element, List<Element>>
+    -getPrefix(annotation: AnnotationMirror) String
+    -getStackTrace(ex: Exception) String
+    +getSupportedOptions() Set<String>
+    +getSupportedSourceVersion() SourceVersion
+    -hasMainReadOperation(element: TypeElement) boolean
+    -hasNoOrOptionalParameters(method: ExecutableElement) boolean
+    +init(env: ProcessingEnvironment)
+    -log(kind: Kind, msg: String)
+    -logWarning(msg: String)
+    -mergeAdditionalMetadata(metadata: ConfigurationMetadata) ConfigurationMetadata
+    #nameAnnotation() String
+    #nestedConfigurationPropertyAnnotation() String
+    +process(annotations: Set<? extends TypeElement>, roundEnv: RoundEnvironment) boolean
+    -processAnnotatedTypeElement(prefix: String, element: TypeElement, seen: Stack<TypeElement>)
+    -processElement(element: Element)
+    -processEndpoint(annotation: AnnotationMirror, element: TypeElement)
+    -processEndpoint(element: Element, annotations: List<Element>)
+    -processExecutableElement(prefix: String, element: ExecutableElement, seen: Stack<TypeElement>)
+    -processTypeElement(prefix: String, element: TypeElement, source: ExecutableElement, seen: Stack<TypeElement>)
+    #readOperationAnnotation() String
+    #writeMetadata() ConfigurationMetadata
+  }
+  class java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessorTests["ConfigurationMetadataAnnotationProcessorTests"] {
+    ~annotatedGetter()
+    ~builderPojo()
+    ~constructorParameterPropertyWithEmptyDefaultValueOnProperty()
+    ~constructorParameterPropertyWithInvalidDefaultValueOnCharacter()
+    ~constructorParameterPropertyWithInvalidDefaultValueOnFloatingPoint()
+    ~constructorParameterPropertyWithInvalidDefaultValueOnNumber()
+    ~deprecatedOnUnrelatedSetter()
+    ~deprecatedProperties()
+    ~deprecatedWithLessPreciseType()
+    ~descriptionProperties()
+    ~doubleRegistration()
+    ~excludedTypesPojo()
+    ~hierarchicalProperties()
+    ~innerClassAnnotatedGetterConfig()
+    ~innerClassProperties()
+    ~innerClassPropertiesHierarchical()
+    ~innerClassRootConfig()
+    ~innerClassWithPrivateConstructor()
+    ~invalidAccessor()
+    ~invalidDoubleRegistration()
+    ~multiConstructorRecordProperties()
+    ~nestedClassChildProperties()
+    ~notAnnotated()
+    ~parseArrayConfig()
+    ~parseCollectionConfig()
+    ~recordProperties()
+    ~recordPropertiesWithDefaultValues()
+    ~recursivePropertiesDoNotCauseAStackOverflow()
+    ~simplePrefixValueProperties()
+    ~simpleProperties()
+    ~simpleTypeProperties()
+    ~singleDeprecatedFieldProperty()
+    ~singleDeprecatedProperty()
+    ~staticAccessor()
+    ~supportedAnnotations()
+    ~typBoxing()
+  }
+  class java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor["ConstructorParameterPropertyDescriptor"] {
+    ~ConstructorParameterPropertyDescriptor(ownerElement: TypeElement, factoryMethod: ExecutableElement, source: VariableElement, name: String, type: TypeMirror, field: VariableElement, getter: ExecutableElement, setter: ExecutableElement)
+    -coerceValue(type: TypeMirror, value: String) Object
+    -determineSpecificType(environment: MetadataGenerationEnvironment) TypeMirror
+    -getDefaultValue(environment: MetadataGenerationEnvironment, annotation: AnnotationMirror) List<String>
+    -getDefaultValueFromAnnotation(environment: MetadataGenerationEnvironment, element: Element) Object
+    #isProperty(env: MetadataGenerationEnvironment) boolean
+    #resolveDefaultValue(environment: MetadataGenerationEnvironment) Object
+  }
+  class java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultPrimitiveTypeVisitor["ConstructorParameterPropertyDescriptor.DefaultPrimitiveTypeVisitor"] {
+    -INSTANCE : DefaultPrimitiveTypeVisitor
+    +visitPrimitiveAsBoolean(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsByte(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsChar(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsDouble(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsFloat(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsInt(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsLong(t: PrimitiveType, ignore: Void) Object
+    +visitPrimitiveAsShort(t: PrimitiveType, ignore: Void) Object
+  }
+  class java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultValueCoercionTypeVisitor["ConstructorParameterPropertyDescriptor.DefaultValueCoercionTypeVisitor"] {
+    -INSTANCE : DefaultValueCoercionTypeVisitor
+    -parseNumber(value: String, parser: Function<String, T>, primitiveType: PrimitiveType) T
+    +visitPrimitiveAsBoolean(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsByte(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsChar(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsDouble(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsFloat(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsInt(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsLong(t: PrimitiveType, value: String) Object
+    +visitPrimitiveAsShort(t: PrimitiveType, value: String) Object
+  }
+  class java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptorTests["ConstructorParameterPropertyDescriptorTests"] {
+    ~constructorParameterDeprecatedPropertyOnGetter()
+    ~constructorParameterMetadataNestedGroup()
+    ~constructorParameterMetadataSimpleProperty()
+    ~constructorParameterNestedPropertySameClass()
+    ~constructorParameterNestedPropertyWithAnnotation()
+    ~constructorParameterPropertyWithCollectionTypesAndDefaultValues()
+    ~constructorParameterPropertyWithDefaultValue()
+    ~constructorParameterPropertyWithDescription()
+    ~constructorParameterPropertyWithPrimitiveTypes()
+    ~constructorParameterPropertyWithPrimitiveTypesAndDefaultValues()
+    ~constructorParameterPropertyWithPrimitiveWrapperTypesAndDefaultValues()
+    ~constructorParameterSimpleProperty()
+    ~constructorParameterSimplePropertyWithNoAccessorShouldBeExposed()
+    #createPropertyDescriptor(ownerElement: TypeElement, name: String) ConstructorParameterPropertyDescriptor
+    -getConstructorParameter(ownerElement: TypeElement, name: String) VariableElement
+  }
+  class java_org_springframework_boot_configurationprocessor_DeducedImmutablePropertiesMetadataGenerationTests["DeducedImmutablePropertiesMetadataGenerationTests"] {
+    ~immutableSimpleProperties()
+  }
+  class java_org_springframework_boot_configurationprocessor_EndpointMetadataGenerationTests["EndpointMetadataGenerationTests"] {
+    -cacheTtl(endpointId: String) Metadata.MetadataItemCondition
+    ~camelCaseEndpoint()
+    ~customPropertiesEndpoint()
+    ~disableEndpoint()
+    ~enabledEndpoint()
+    -enabledFlag(endpointId: String, defaultValue: Boolean) Metadata.MetadataItemCondition
+    -enabledFlag(endpointId: String, endpointSuffix: String, defaultValue: Boolean) Metadata.MetadataItemCondition
+    ~incrementalEndpointBuildChangeCacheFlag()
+    ~incrementalEndpointBuildChangeGeneralEnabledFlag()
+    ~incrementalEndpointBuildEnableSpecificEndpoint()
+    ~simpleEndpoint()
+    ~specificEndpoint()
+  }
+  class java_org_springframework_boot_configurationprocessor_GenericsMetadataGenerationTests["GenericsMetadataGenerationTests"] {
+    ~builderPatternWithGenericReturnType()
+    ~complexGenericProperties()
+    ~genericTypes()
+    ~simpleGenericProperties()
+    ~unresolvedGenericProperties()
+    ~wildcardTypes()
+  }
+  class java_org_springframework_boot_configurationprocessor_ImmutableNameAnnotationPropertiesTests["ImmutableNameAnnotationPropertiesTests"] {
+    ~immutableNameAnnotationProperties()
+  }
+  class java_org_springframework_boot_configurationprocessor_ImmutablePropertiesMetadataGenerationTests["ImmutablePropertiesMetadataGenerationTests"] {
+    ~immutableSimpleProperties()
+  }
+  class java_org_springframework_boot_configurationprocessor_IncrementalBuildMetadataGenerationTests["IncrementalBuildMetadataGenerationTests"] {
+    ~incrementalBuild()
+    ~incrementalBuildAnnotationRemoved()
+    ~incrementalBuildDoesNotDeleteItems()
+    ~incrementalBuildTypeRenamed()
+  }
+  class java_org_springframework_boot_configurationprocessor_InheritanceMetadataGenerationTests["InheritanceMetadataGenerationTests"] {
+    ~childProperties()
+    ~overrideChildProperties()
+  }
+  class java_org_springframework_boot_configurationprocessor_JavaBeanPropertyDescriptor["JavaBeanPropertyDescriptor"] {
+    ~JavaBeanPropertyDescriptor(ownerElement: TypeElement, factoryMethod: ExecutableElement, getter: ExecutableElement, name: String, type: TypeMirror, field: VariableElement, setter: ExecutableElement)
+    #isProperty(env: MetadataGenerationEnvironment) boolean
+    #resolveDefaultValue(environment: MetadataGenerationEnvironment) Object
+  }
+  class java_org_springframework_boot_configurationprocessor_JavaBeanPropertyDescriptorTests["JavaBeanPropertyDescriptorTests"] {
+    #createPropertyDescriptor(ownerElement: TypeElement, name: String) JavaBeanPropertyDescriptor
+    #createPropertyDescriptor(ownerElement: TypeElement, name: String, getterName: String, setterName: String) JavaBeanPropertyDescriptor
+    ~javaBeanCollectionProperty()
+    ~javaBeanDeprecatedPropertyOnClass()
+    ~javaBeanDeprecatedPropertyOnGetter()
+    ~javaBeanDeprecatedPropertyOnSetter()
+    ~javaBeanMetadataCollectionProperty()
+    ~javaBeanMetadataDeprecatedPropertyWithAnnotation()
+    ~javaBeanMetadataNestedGroup()
+    ~javaBeanMetadataNotACandidatePropertyShouldReturnNull()
+    ~javaBeanMetadataSimpleProperty()
+    ~javaBeanNestedPropertySameClass()
+    ~javaBeanNestedPropertyWithAnnotation()
+    ~javaBeanPropertyWithDefaultValue()
+    ~javaBeanPropertyWithDescription()
+    ~javaBeanSimpleProperty()
+    ~javaBeanSimplePropertyWithOnlyGetterShouldNotBeExposed()
+    ~javaBeanSimplePropertyWithOnlySetterShouldNotBeExposed()
+  }
+  class java_org_springframework_boot_configurationprocessor_LombokMetadataGenerationTests["LombokMetadataGenerationTests"] {
+    -assertAccessLevelLombokProperties(metadata: ConfigurationMetadata, source: Class<?>, prefix: String, countNameFields: int)
+    -assertAccessLevelOverwriteLombokProperties(metadata: ConfigurationMetadata, source: Class<?>, prefix: String)
+    -assertSimpleLombokProperties(metadata: ConfigurationMetadata, source: Class<?>, prefix: String)
+    ~lombokAccessLevelOverwriteDataProperties()
+    ~lombokAccessLevelOverwriteDefaultProperties()
+    ~lombokAccessLevelOverwriteExplicitProperties()
+    ~lombokAccessLevelProperties()
+    ~lombokDataProperties()
+    ~lombokExplicitProperties()
+    ~lombokInnerClassProperties()
+    ~lombokInnerClassWithGetterProperties()
+    ~lombokSimpleProperties()
+    ~lombokValueProperties()
+  }
+  class java_org_springframework_boot_configurationprocessor_LombokPropertyDescriptor["LombokPropertyDescriptor"] {
+    -LOMBOK_ACCESS_LEVEL_PUBLIC : String
+    -LOMBOK_DATA_ANNOTATION : String
+    -LOMBOK_GETTER_ANNOTATION : String
+    -LOMBOK_SETTER_ANNOTATION : String
+    -LOMBOK_VALUE_ANNOTATION : String
+    ~LombokPropertyDescriptor(typeElement: TypeElement, factoryMethod: ExecutableElement, field: VariableElement, name: String, type: TypeMirror, getter: ExecutableElement, setter: ExecutableElement)
+    -hasLombokPublicAccessor(env: MetadataGenerationEnvironment, getter: boolean) boolean
+    -hasSetter(env: MetadataGenerationEnvironment) boolean
+    -isAccessLevelPublic(env: MetadataGenerationEnvironment, lombokAnnotation: AnnotationMirror) boolean
+    #isNested(environment: MetadataGenerationEnvironment) boolean
+    #isProperty(env: MetadataGenerationEnvironment) boolean
+    #resolveDefaultValue(environment: MetadataGenerationEnvironment) Object
+    #resolveItemDeprecation(environment: MetadataGenerationEnvironment) ItemDeprecation
+  }
+  class java_org_springframework_boot_configurationprocessor_LombokPropertyDescriptorTests["LombokPropertyDescriptorTests"] {
+    #createPropertyDescriptor(ownerElement: TypeElement, name: String) LombokPropertyDescriptor
+    ~lombokCollectionProperty()
+    ~lombokDeprecatedPropertyOnClass()
+    ~lombokDeprecatedPropertyOnField()
+    ~lombokMetadataCollectionProperty()
+    ~lombokMetadataNestedGroup()
+    ~lombokMetadataNestedGroupNoGetter()
+    ~lombokMetadataNotACandidatePropertyShouldReturnNull()
+    ~lombokMetadataSimpleProperty()
+    ~lombokNestedPropertyNotCandidate()
+    ~lombokNestedPropertySameClass()
+    ~lombokNestedPropertyWithAnnotation()
+    ~lombokPropertyNotCandidate()
+    ~lombokPropertyWithDefaultValue()
+    ~lombokPropertyWithDescription()
+    ~lombokSimpleProperty()
+    ~lombokSimplePropertyWithOnlyGetterOnClassShouldNotBeExposed()
+    ~lombokSimplePropertyWithOnlyGetterOnDataClassShouldNotBeExposed()
+    ~lombokSimplePropertyWithOnlyGetterOnFieldShouldNotBeExposed()
+    ~lombokSimplePropertyWithOnlyGetterOnValueClassShouldNotBeExposed()
+    ~lombokSimplePropertyWithOnlySetterOnFieldShouldNotBeExposed()
+  }
+  class java_org_springframework_boot_configurationprocessor_MergeMetadataGenerationTests["MergeMetadataGenerationTests"] {
+    -buildAdditionalHints() String
+    -buildAdditionalMetadata() String
+    -buildPropertyDeprecations() String
+    ~mergeExistingPropertyDefaultValue()
+    ~mergeExistingPropertyDeprecation()
+    ~mergeExistingPropertyDeprecationOverride()
+    ~mergeExistingPropertyDeprecationOverrideLevel()
+    ~mergeExistingPropertyDescription()
+    ~mergeExistingPropertyWithSeveralCandidates()
+    ~mergeOfInvalidAdditionalMetadata()
+    ~mergingOfAdditionalDeprecation()
+    ~mergingOfAdditionalMetadata()
+    ~mergingOfAdditionalProperty()
+    ~mergingOfAdditionalPropertyMatchingGroup()
+    ~mergingOfHintWithNonCanonicalName()
+    ~mergingOfHintWithProvider()
+    ~mergingOfSimpleHint()
+  }
+  class java_org_springframework_boot_configurationprocessor_MergeMetadataGenerationTests_AdditionalMetadata["MergeMetadataGenerationTests.AdditionalMetadata"]
+  class java_org_springframework_boot_configurationprocessor_MetadataCollector["MetadataCollector"] {
+    -metadataItems : Set<ItemMetadata>
+    -previousMetadata : ConfigurationMetadata
+    -processedSourceTypes : Set<String>
+    -processingEnvironment : ProcessingEnvironment
+    -typeUtils : TypeUtils
+    +MetadataCollector(processingEnvironment: ProcessingEnvironment, previousMetadata: ConfigurationMetadata)
+    +add(metadata: ItemMetadata)
+    -deletedInCurrentBuild(sourceType: String) boolean
+    +getMetadata() ConfigurationMetadata
+    +hasSimilarGroup(metadata: ItemMetadata) boolean
+    -markAsProcessed(element: Element)
+    -processedInCurrentBuild(sourceType: String) boolean
+    +processing(roundEnv: RoundEnvironment)
+    -shouldBeMerged(itemMetadata: ItemMetadata) boolean
+  }
+  class java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironment["MetadataGenerationEnvironment"] {
+    -NULLABLE_ANNOTATION : String
+    -TYPE_EXCLUDES : Set<String>
+    -autowiredAnnotation : String
+    -configurationPropertiesAnnotation : String
+    -constructorBindingAnnotation : String
+    -defaultValueAnnotation : String
+    -defaultValues : Map<TypeElement, Map<String, Object>>
+    -deprecatedConfigurationPropertyAnnotation : String
+    -elements : Elements
+    -endpointAnnotations : Set<String>
+    -fieldValuesParser : FieldValuesParser
+    -messager : Messager
+    -nameAnnotation : String
+    -nestedConfigurationPropertyAnnotation : String
+    -readOperationAnnotation : String
+    -typeUtils : TypeUtils
+    ~MetadataGenerationEnvironment(environment: ProcessingEnvironment, configurationPropertiesAnnotation: String, nestedConfigurationPropertyAnnotation: String, deprecatedConfigurationPropertyAnnotation: String, constructorBindingAnnotation: String, autowiredAnnotation: String, defaultValueAnnotation: String, endpointAnnotations: Set<String>, readOperationAnnotation: String, nameAnnotation: String)
+    -collectElementsAnnotatedOrMetaAnnotatedWith(annotationType: TypeElement, stack: LinkedList<Element>) boolean
+    ~getAnnotation(element: Element, type: String) AnnotationMirror
+    ~getAnnotationElementValues(annotation: AnnotationMirror) Map<String, Object>
+    -getAnnotationValue(annotationValue: AnnotationValue) Object
+    ~getConfigurationPropertiesAnnotation(element: Element) AnnotationMirror
+    ~getConfigurationPropertiesAnnotationElement() TypeElement
+    ~getDefaultValueAnnotation(element: Element) AnnotationMirror
+    ~getElementsAnnotatedOrMetaAnnotatedWith(element: Element, annotationType: TypeElement) List<Element>
+    ~getEndpointAnnotationElements() Set<TypeElement>
+    ~getFieldDefaultValue(type: TypeElement, name: String) Object
+    ~getMessager() Messager
+    ~getNameAnnotation(element: Element) AnnotationMirror
+    ~getNestedConfigurationPropertyAnnotation(element: Element) AnnotationMirror
+    ~getReadOperationAnnotation(element: Element) AnnotationMirror
+    ~getTypeUtils() TypeUtils
+    ~hasAnnotation(element: Element, type: String) boolean
+    ~hasAnnotation(element: Element, type: String, considerMetaAnnotations: boolean) boolean
+    ~hasAutowiredAnnotation(element: ExecutableElement) boolean
+    ~hasConstructorBindingAnnotation(element: ExecutableElement) boolean
+    -hasMetaAnnotation(annotationElement: Element, type: String, seen: Set<Element>) boolean
+    ~hasNullableAnnotation(element: Element) boolean
+    ~isDeprecated(element: Element) boolean
+    -isElementDeprecated(element: Element) boolean
+    ~isExcluded(type: TypeMirror) boolean
+    -resolveFieldValues(element: TypeElement) Map<String, Object>
+    -resolveFieldValuesFor(values: Map<String, Object>, element: TypeElement)
+    -resolveFieldValuesParser(env: ProcessingEnvironment) FieldValuesParser
+    ~resolveItemDeprecation(element: Element) ItemDeprecation
+  }
+  class java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironmentFactory["MetadataGenerationEnvironmentFactory"] {
+    +apply(environment: ProcessingEnvironment) MetadataGenerationEnvironment
+  }
+  class java_org_springframework_boot_configurationprocessor_MetadataStore["MetadataStore"] {
+    -ADDITIONAL_METADATA_PATH : String
+    -CLASSES_DIRECTORY : String
+    ~METADATA_PATH : String
+    -RESOURCES_DIRECTORY : String
+    -environment : ProcessingEnvironment
+    +MetadataStore(environment: ProcessingEnvironment)
+    -createMetadataResource() FileObject
+    -getAdditionalMetadataStream() InputStream
+    -getMetadataResource() FileObject
+    -getMetadataStream(fileObject: FileObject) InputStream
+    ~locateAdditionalMetadataFile(standardLocation: File) File
+    -locateGradleResourcesDirectory(standardAdditionalMetadataLocation: File) File
+    +readAdditionalMetadata() ConfigurationMetadata
+    +readMetadata() ConfigurationMetadata
+    -readMetadata(in: InputStream) ConfigurationMetadata
+    +writeMetadata(metadata: ConfigurationMetadata)
+  }
+  class java_org_springframework_boot_configurationprocessor_MetadataStoreTests["MetadataStoreTests"] {
+    -environment : ProcessingEnvironment
+    -metadataStore : MetadataStore
+    ~tempDir : File
+    ~additionalMetadataIsLocatedInGradle3Build()
+    ~additionalMetadataIsLocatedInGradle4Build()
+    ~additionalMetadataIsLocatedInMavenBuild()
+    ~additionalMetadataIsLocatedUsingLocationsOption()
+  }
+  class java_org_springframework_boot_configurationprocessor_MethodBasedMetadataGenerationTests["MethodBasedMetadataGenerationTests"] {
+    ~deprecatedMethodConfig()
+    ~deprecatedMethodConfigOnClass()
+    ~emptyTypeMethodConfig()
+    ~invalidMethodConfig()
+    ~methodAndClassConfig()
+    -methodConfig(config: Class<?>, properties: Class<?>)
+    ~packagePrivateMethodConfig()
+    ~privateMethodConfig()
+    ~protectedMethodConfig()
+    ~publicMethodConfig()
+    ~singleConstructorMethodConfig()
+  }
+  class java_org_springframework_boot_configurationprocessor_PropertyDescriptor["PropertyDescriptor"] {
+    <<abstract>>
+    -factoryMethod : ExecutableElement
+    -field : VariableElement
+    -getter : ExecutableElement
+    -name : String
+    -ownerElement : TypeElement
+    -setter : ExecutableElement
+    -source : S
+    -type : TypeMirror
+    #PropertyDescriptor(ownerElement: TypeElement, factoryMethod: ExecutableElement, source: S, name: String, type: TypeMirror, field: VariableElement, getter: ExecutableElement, setter: ExecutableElement)
+    ~getFactoryMethod() ExecutableElement
+    ~getField() VariableElement
+    ~getGetter() ExecutableElement
+    ~getName() String
+    ~getOwnerElement() TypeElement
+    ~getSetter() ExecutableElement
+    ~getSource() S
+    -getTopLevelType(element: Element) Element
+    ~getType() TypeMirror
+    -isCyclePresent(returnType: Element, element: Element) boolean
+    #isNested(environment: MetadataGenerationEnvironment) boolean
+    -isParentTheSame(environment: MetadataGenerationEnvironment, returnType: Element, element: TypeElement) boolean
+    #isProperty(environment: MetadataGenerationEnvironment) boolean
+    #resolveDefaultValue(environment: MetadataGenerationEnvironment) Object
+    -resolveDescription(environment: MetadataGenerationEnvironment) String
+    #resolveItemDeprecation(environment: MetadataGenerationEnvironment) ItemDeprecation
+    ~resolveItemMetadata(prefix: String, environment: MetadataGenerationEnvironment) ItemMetadata
+    -resolveItemMetadataGroup(prefix: String, environment: MetadataGenerationEnvironment) ItemMetadata
+    -resolveItemMetadataProperty(prefix: String, environment: MetadataGenerationEnvironment) ItemMetadata
+    -resolveType(environment: MetadataGenerationEnvironment) String
+  }
+  class java_org_springframework_boot_configurationprocessor_PropertyDescriptorResolver["PropertyDescriptorResolver"] {
+    -environment : MetadataGenerationEnvironment
+    ~PropertyDescriptorResolver(environment: MetadataGenerationEnvironment)
+    -findMatchingGetter(members: TypeElementMembers, candidates: List<ExecutableElement>, field: VariableElement) ExecutableElement
+    -getParameterName(parameter: VariableElement) String
+    -isCandidate(descriptor: PropertyDescriptor<?>) boolean
+    -register(candidates: Map<String, PropertyDescriptor<?>>, descriptor: PropertyDescriptor<?>)
+    -resolve(type: ConfigurationPropertiesTypeElement, factoryMethod: ExecutableElement, members: TypeElementMembers) Stream<PropertyDescriptor<?>>
+    ~resolve(type: TypeElement, factoryMethod: ExecutableElement) Stream<PropertyDescriptor<?>>
+    ~resolveConstructorProperties(type: TypeElement, factoryMethod: ExecutableElement, members: TypeElementMembers, constructor: ExecutableElement) Stream<PropertyDescriptor<?>>
+    ~resolveJavaBeanProperties(type: TypeElement, factoryMethod: ExecutableElement, members: TypeElementMembers) Stream<PropertyDescriptor<?>>
+  }
+  class java_org_springframework_boot_configurationprocessor_PropertyDescriptorResolver_ConfigurationPropertiesTypeElement["PropertyDescriptorResolver.ConfigurationPropertiesTypeElement"] {
+    -boundConstructors : List<ExecutableElement>
+    -constructors : List<ExecutableElement>
+    -type : TypeElement
+    ~ConfigurationPropertiesTypeElement(type: TypeElement, constructors: List<ExecutableElement>, boundConstructors: List<ExecutableElement>)
+    -deduceBindConstructor(type: TypeElement, constructors: List<ExecutableElement>, env: MetadataGenerationEnvironment) ExecutableElement
+    -findBoundConstructor() ExecutableElement
+    ~getBindConstructor() ExecutableElement
+    -getBoundConstructors(type: TypeElement, env: MetadataGenerationEnvironment, constructors: List<ExecutableElement>) List<ExecutableElement>
+    ~getType() TypeElement
+    ~isConstructorBindingEnabled() boolean
+    ~of(type: TypeElement, env: MetadataGenerationEnvironment) ConfigurationPropertiesTypeElement
+  }
+  class java_org_springframework_boot_configurationprocessor_PropertyDescriptorResolverTests["PropertyDescriptorResolverTests"] {
+    -process(target: Class<?>, additionalClasses: Collection<Class<?>>, consumer: BiConsumer<TypeElement, MetadataGenerationEnvironment>)
+    -process(target: Class<?>, consumer: BiConsumer<TypeElement, MetadataGenerationEnvironment>)
+    -properties(stream: Consumer<Stream<PropertyDescriptor<?>>>) BiConsumer<TypeElement, MetadataGenerationEnvironment>
+    ~propertiesWithAutowiredConstructor()
+    ~propertiesWithConstructorAndClassConstructorBinding()
+    ~propertiesWithConstructorWithConstructorBinding()
+    ~propertiesWithDeducedConstructorBinding()
+    ~propertiesWithJavaBeanHierarchicalProperties()
+    ~propertiesWithJavaBeanProperties()
+    ~propertiesWithLombokDataClass()
+    ~propertiesWithLombokGetterSetterAtClassLevel()
+    ~propertiesWithLombokGetterSetterAtFieldLevel()
+    ~propertiesWithLombokValueClass()
+    ~propertiesWithMultiConstructor()
+    ~propertiesWithMultiConstructorAndDeprecatedAnnotation()
+    ~propertiesWithMultiConstructorNoDirective()
+    ~propertiesWithNameAnnotationParameter()
+    -propertyNames(stream: Consumer<Stream<String>>) BiConsumer<TypeElement, MetadataGenerationEnvironment>
+  }
+  class java_org_springframework_boot_configurationprocessor_PropertyDescriptorTests["PropertyDescriptorTests"] {
+    <<abstract>>
+    #assertItemMetadata(metadataEnv: MetadataGenerationEnvironment, property: PropertyDescriptor<?>) ItemMetadataAssert
+    #createAccessorMethodName(prefix: String, name: String) String
+    #getField(element: TypeElement, name: String) VariableElement
+    #getMethod(element: TypeElement, name: String) ExecutableElement
+    #process(target: Class<?>, consumer: BiConsumer<RoundEnvironmentTester, MetadataGenerationEnvironment>)
+  }
+  class java_org_springframework_boot_configurationprocessor_TestProject["TestProject"] {
+    -ALWAYS_INCLUDE : Class<?>[]
+    -sources : SourceFiles
+    +TestProject()
+    +add(type: Class<?>)
+    +addSourceCode(target: Class<?>, snippetStream: InputStream)
+    +compile() ConfigurationMetadata
+    +delete(type: Class<?>)
+    +replaceText(type: Class<?>, find: String, replace: String)
+    +revert(type: Class<?>)
+    -sourceFilesOf() List<SourceFile>
+  }
+  class java_org_springframework_boot_configurationprocessor_TypeElementMembers["TypeElementMembers"] {
+    -OBJECT_CLASS_NAME : String
+    -env : MetadataGenerationEnvironment
+    -fields : Map<String, VariableElement>
+    -publicGetters : Map<String, List<ExecutableElement>>
+    -publicSetters : Map<String, List<ExecutableElement>>
+    -targetType : TypeElement
+    ~TypeElementMembers(env: MetadataGenerationEnvironment, targetType: TypeElement)
+    -getAccessorName(methodName: String) String
+    ~getFields() Map<String, VariableElement>
+    -getMatchingAccessor(candidates: List<ExecutableElement>, type: TypeMirror, typeExtractor: Function<ExecutableElement, TypeMirror>) ExecutableElement
+    ~getMatchingGetter(candidates: List<ExecutableElement>, type: TypeMirror) ExecutableElement
+    -getMatchingSetter(candidates: List<ExecutableElement>, type: TypeMirror) ExecutableElement
+    -getPublicAccessor(candidates: List<ExecutableElement>, type: TypeMirror, matchingAccessorExtractor: Function<TypeMirror, ExecutableElement>) ExecutableElement
+    ~getPublicGetter(name: String, type: TypeMirror) ExecutableElement
+    ~getPublicGetters() Map<String, List<ExecutableElement>>
+    ~getPublicSetter(name: String, type: TypeMirror) ExecutableElement
+    -isGetter(method: ExecutableElement) boolean
+    -isPublic(method: ExecutableElement) boolean
+    -isSetter(method: ExecutableElement) boolean
+    -isSetterReturnType(method: ExecutableElement) boolean
+    -process(element: TypeElement)
+    -processField(field: VariableElement)
+    -processMethod(method: ExecutableElement)
+  }
+  class java_org_springframework_boot_configurationprocessor_TypeUtils["TypeUtils"] {
+    -NEW_LINE_PATTERN : Pattern
+    -PRIMITIVE_WRAPPERS : Map<TypeKind, Class<?>>
+    -WRAPPER_TO_PRIMITIVE : Map<String, TypeKind>
+    -collectionType : TypeMirror
+    -env : ProcessingEnvironment
+    -mapType : TypeMirror
+    -typeDescriptors : Map<TypeElement, TypeDescriptor>
+    -typeExtractor : TypeExtractor
+    -types : Types
+    ~TypeUtils(env: ProcessingEnvironment)
+    ~asElement(type: TypeMirror) Element
+    -createTypeDescriptor(element: TypeElement) TypeDescriptor
+    ~extractElementType(type: TypeMirror) TypeMirror
+    -getCollectionElementType(type: TypeMirror) TypeMirror
+    -getDeclaredType(types: Types, typeClass: Class<?>, numberOfTypeArgs: int) TypeMirror
+    ~getJavaDoc(element: Element) String
+    -getPrimitiveFor(type: TypeMirror) TypeKind
+    ~getPrimitiveType(typeMirror: TypeMirror) PrimitiveType
+    ~getQualifiedName(element: Element) String
+    ~getType(element: TypeElement, type: TypeMirror) String
+    -getWrapperFor(type: TypeMirror) Class<?>
+    ~getWrapperOrPrimitiveFor(typeMirror: TypeMirror) TypeMirror
+    ~isCollectionOrMap(type: TypeMirror) boolean
+    ~isSameType(t1: TypeMirror, t2: TypeMirror) boolean
+    -process(descriptor: TypeDescriptor, type: TypeMirror)
+    ~resolveTypeDescriptor(element: TypeElement) TypeDescriptor
+  }
+  class java_org_springframework_boot_configurationprocessor_TypeUtils_TypeDescriptor["TypeUtils.TypeDescriptor"] {
+    -generics : Map<TypeVariable, TypeMirror>
+    ~getGenerics() Map<TypeVariable, TypeMirror>
+    -getParameterName(typeVariable: TypeVariable) String
+    -registerIfNecessary(variable: TypeMirror, resolution: TypeMirror)
+    ~resolveGeneric(parameterName: String) TypeMirror
+    ~resolveGeneric(typeVariable: TypeVariable) TypeMirror
+  }
+  class java_org_springframework_boot_configurationprocessor_TypeUtils_TypeExtractor["TypeUtils.TypeExtractor"] {
+    -types : Types
+    ~TypeExtractor(types: Types)
+    #defaultAction(t: TypeMirror, descriptor: TypeDescriptor) String
+    -determineQualifiedName(type: DeclaredType, enclosingElement: TypeElement) String
+    -getEnclosingTypeElement(type: TypeMirror) TypeElement
+    ~getQualifiedName(element: Element) String
+    -hasCycle(variable: TypeVariable) boolean
+    +visitArray(t: ArrayType, descriptor: TypeDescriptor) String
+    +visitDeclared(type: DeclaredType, descriptor: TypeDescriptor) String
+    +visitPrimitive(t: PrimitiveType, descriptor: TypeDescriptor) String
+    +visitTypeVariable(t: TypeVariable, descriptor: TypeDescriptor) String
+  }
+  class java_org_springframework_boot_configurationprocessor_TypeUtilsTests["TypeUtilsTests"] {
+    -process(target: Class<?>, consumer: BiConsumer<RoundEnvironmentTester, TypeUtils>)
+    ~resolveTypeDescriptorOnConcreteClass()
+    ~resolveTypeDescriptorOnIntermediateClass()
+    ~resolveTypeDescriptorWithOnlyGenerics()
+  }
+  java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessor --> java_org_springframework_boot_configurationprocessor_MetadataCollector : metadataCollector
+  java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessor --> java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironment : metadataEnv
+  java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessor --> java_org_springframework_boot_configurationprocessor_MetadataStore : metadataStore
+  java_org_springframework_boot_configurationprocessor_ConfigurationMetadataAnnotationProcessorTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptor
+  java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultPrimitiveTypeVisitor --* java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultPrimitiveTypeVisitor : INSTANCE
+  java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultValueCoercionTypeVisitor --* java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptor_DefaultValueCoercionTypeVisitor : INSTANCE
+  java_org_springframework_boot_configurationprocessor_ConstructorParameterPropertyDescriptorTests --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptorTests
+  java_org_springframework_boot_configurationprocessor_DeducedImmutablePropertiesMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_EndpointMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_GenericsMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_ImmutableNameAnnotationPropertiesTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_ImmutablePropertiesMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_IncrementalBuildMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_InheritanceMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_JavaBeanPropertyDescriptor --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptor
+  java_org_springframework_boot_configurationprocessor_JavaBeanPropertyDescriptorTests --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptorTests
+  java_org_springframework_boot_configurationprocessor_LombokMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_LombokPropertyDescriptor --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptor
+  java_org_springframework_boot_configurationprocessor_LombokPropertyDescriptorTests --|> java_org_springframework_boot_configurationprocessor_PropertyDescriptorTests
+  java_org_springframework_boot_configurationprocessor_MergeMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_MetadataCollector --> java_org_springframework_boot_configurationprocessor_TypeUtils : typeUtils
+  java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironment --> java_org_springframework_boot_configurationprocessor_TypeUtils : typeUtils
+  java_org_springframework_boot_configurationprocessor_MetadataStoreTests --* java_org_springframework_boot_configurationprocessor_MetadataStore : metadataStore
+  java_org_springframework_boot_configurationprocessor_MethodBasedMetadataGenerationTests --|> java_org_springframework_boot_configurationprocessor_AbstractMetadataGenerationTests
+  java_org_springframework_boot_configurationprocessor_PropertyDescriptorResolver --> java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironment : environment
+  java_org_springframework_boot_configurationprocessor_TypeElementMembers --> java_org_springframework_boot_configurationprocessor_MetadataGenerationEnvironment : env
+  java_org_springframework_boot_configurationprocessor_TypeUtils --> java_org_springframework_boot_configurationprocessor_TypeUtils_TypeDescriptor : typeDescriptors
+  java_org_springframework_boot_configurationprocessor_TypeUtils --> java_org_springframework_boot_configurationprocessor_TypeUtils_TypeExtractor : typeExtractor

@@ -1,0 +1,137 @@
+classDiagram
+  class java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnection["HttpTunnelConnection"] {
+    -executor : Executor
+    -logger : Log
+    -requestFactory : ClientHttpRequestFactory
+    -uri : URI
+    +HttpTunnelConnection(url: String, requestFactory: ClientHttpRequestFactory)
+    #HttpTunnelConnection(url: String, requestFactory: ClientHttpRequestFactory, executor: Executor)
+    #createRequest(hasPayload: boolean) ClientHttpRequest
+    +open(incomingChannel: WritableByteChannel, closeable: Closeable) TunnelChannel
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnection_TunnelChannel["HttpTunnelConnection.TunnelChannel"] {
+    -closeable : Closeable
+    -forwarder : HttpTunnelPayloadForwarder
+    -open : boolean
+    -requestSeq : AtomicLong
+    +TunnelChannel(incomingChannel: WritableByteChannel, closeable: Closeable)
+    +close()
+    -handleResponse(response: ClientHttpResponse)
+    +isOpen() boolean
+    -openNewConnection(payload: HttpTunnelPayload)
+    -sendAndReceive(payload: HttpTunnelPayload)
+    +write(src: ByteBuffer) int
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnection_TunnelThreadFactory["HttpTunnelConnection.TunnelThreadFactory"] {
+    +newThread(runnable: Runnable) Thread
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnectionTests["HttpTunnelConnectionTests"] {
+    -closeable : Closeable
+    -incomingChannel : WritableByteChannel
+    -incomingData : ByteArrayOutputStream
+    -requestFactory : MockClientHttpRequestFactory
+    -url : String
+    ~closeTunnelCallsCloseableOnce()
+    ~closeTunnelChangesIsOpen()
+    ~connectFailureLogsWarning(output: CapturedOutput)
+    -openTunnel(singleThreaded: boolean) TunnelChannel
+    ~requestFactoryMustNotBeNull()
+    ~setup()
+    ~trafficWithLongPollTimeouts()
+    ~typicalTraffic()
+    ~urlMustNotBeEmpty()
+    ~urlMustNotBeMalformed()
+    ~urlMustNotBeNull()
+    -write(channel: TunnelChannel, string: String)
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnectionTests_CurrentThreadExecutor["HttpTunnelConnectionTests.CurrentThreadExecutor"] {
+    +execute(command: Runnable)
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClient["TunnelClient"] {
+    -BUFFER_SIZE : int
+    -listenPort : int
+    -listeners : TunnelClientListeners
+    -logger : Log
+    -monitor : Object
+    -serverThread : ServerThread
+    -tunnelConnection : TunnelConnection
+    +TunnelClient(listenPort: int, tunnelConnection: TunnelConnection)
+    +addListener(listener: TunnelClientListener)
+    +afterSingletonsInstantiated()
+    #getServerThread() ServerThread
+    +removeListener(listener: TunnelClientListener)
+    +start() int
+    +stop()
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClient_ServerThread["TunnelClient.ServerThread"] {
+    -acceptConnections : boolean
+    -serverSocketChannel : ServerSocketChannel
+    +ServerThread(serverSocketChannel: ServerSocketChannel)
+    +close()
+    -handleConnection(socketChannel: SocketChannel)
+    +run()
+    #stopAcceptingConnections()
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClient_SocketCloseable["TunnelClient.SocketCloseable"] {
+    -closed : boolean
+    -socketChannel : SocketChannel
+    ~SocketCloseable(socketChannel: SocketChannel)
+    +close()
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientListener["TunnelClientListener"] {
+    <<interface>>
+    ~onClose(socket: SocketChannel)
+    ~onOpen(socket: SocketChannel)
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientListeners["TunnelClientListeners"] {
+    -listeners : List<TunnelClientListener>
+    ~addListener(listener: TunnelClientListener)
+    ~fireCloseEvent(socket: SocketChannel)
+    ~fireOpenEvent(socket: SocketChannel)
+    ~removeListener(listener: TunnelClientListener)
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests["TunnelClientTests"] {
+    -tunnelConnection : MockTunnelConnection
+    ~addListener()
+    ~listenPortMustNotBeNegative()
+    -readWithPossibleFailure(channel: SocketChannel) Object
+    ~socketChannelClosedTriggersTunnelClose()
+    ~stopTriggersTunnelClose()
+    ~tunnelConnectionMustNotBeNull()
+    ~typicalTraffic()
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelClientListener["TunnelClientTests.MockTunnelClientListener"] {
+    -onClose : AtomicInteger
+    -onOpen : AtomicInteger
+    +onClose(socket: SocketChannel)
+    +onOpen(socket: SocketChannel)
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelConnection["TunnelClientTests.MockTunnelConnection"] {
+    -open : boolean
+    -openedTimes : int
+    -written : ByteArrayOutputStream
+    ~getOpenedTimes() int
+    ~isOpen() boolean
+    +open(incomingChannel: WritableByteChannel, closeable: Closeable) WritableByteChannel
+    ~verifyWritten(expected: String)
+    ~verifyWritten(expected: byte[])
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelConnection_TunnelChannel["TunnelClientTests.MockTunnelConnection.TunnelChannel"] {
+    -closeable : Closeable
+    -incomingChannel : WritableByteChannel
+    ~TunnelChannel(incomingChannel: WritableByteChannel, closeable: Closeable)
+    +close()
+    +isOpen() boolean
+    +write(src: ByteBuffer) int
+  }
+  class java_org_springframework_boot_devtools_tunnel_client_TunnelConnection["TunnelConnection"] {
+    <<interface>>
+    ~open(incomingChannel: WritableByteChannel, closeable: Closeable) WritableByteChannel
+  }
+  java_org_springframework_boot_devtools_tunnel_client_HttpTunnelConnection ..|> java_org_springframework_boot_devtools_tunnel_client_TunnelConnection
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClient --> java_org_springframework_boot_devtools_tunnel_client_TunnelConnection : tunnelConnection
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClient --* java_org_springframework_boot_devtools_tunnel_client_TunnelClientListeners : listeners
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClientListeners --> java_org_springframework_boot_devtools_tunnel_client_TunnelClientListener : listeners
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests --* java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelConnection : tunnelConnection
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelClientListener ..|> java_org_springframework_boot_devtools_tunnel_client_TunnelClientListener
+  java_org_springframework_boot_devtools_tunnel_client_TunnelClientTests_MockTunnelConnection ..|> java_org_springframework_boot_devtools_tunnel_client_TunnelConnection

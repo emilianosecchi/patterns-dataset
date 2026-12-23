@@ -1,0 +1,63 @@
+classDiagram
+  class java_org_springframework_boot_actuate_security_AbstractAuthenticationAuditListener["AbstractAuthenticationAuditListener"] {
+    <<abstract>>
+    -publisher : ApplicationEventPublisher
+    #getPublisher() ApplicationEventPublisher
+    #publish(event: AuditEvent)
+    +setApplicationEventPublisher(publisher: ApplicationEventPublisher)
+  }
+  class java_org_springframework_boot_actuate_security_AbstractAuthorizationAuditListener["AbstractAuthorizationAuditListener"] {
+    <<abstract>>
+    -publisher : ApplicationEventPublisher
+    #getPublisher() ApplicationEventPublisher
+    #publish(event: AuditEvent)
+    +setApplicationEventPublisher(publisher: ApplicationEventPublisher)
+  }
+  class java_org_springframework_boot_actuate_security_AuthenticationAuditListener["AuthenticationAuditListener"] {
+    +AUTHENTICATION_FAILURE : String
+    +AUTHENTICATION_SUCCESS : String
+    +AUTHENTICATION_SWITCH : String
+    -WEB_LISTENER_CHECK_CLASS : String
+    -webListener : WebAuditListener
+    -maybeCreateWebListener() WebAuditListener
+    +onApplicationEvent(event: AbstractAuthenticationEvent)
+    -onAuthenticationFailureEvent(event: AbstractAuthenticationFailureEvent)
+    -onAuthenticationSuccessEvent(event: AuthenticationSuccessEvent)
+  }
+  class java_org_springframework_boot_actuate_security_AuthenticationAuditListener_WebAuditListener["AuthenticationAuditListener.WebAuditListener"] {
+    ~accepts(event: AbstractAuthenticationEvent) boolean
+    ~process(listener: AuthenticationAuditListener, input: AbstractAuthenticationEvent)
+  }
+  class java_org_springframework_boot_actuate_security_AuthenticationAuditListenerTests["AuthenticationAuditListenerTests"] {
+    -listener : AuthenticationAuditListener
+    -publisher : ApplicationEventPublisher
+    -handleAuthenticationEvent(event: AbstractAuthenticationEvent) AuditApplicationEvent
+    ~init()
+    ~testAuthenticationFailed()
+    ~testAuthenticationSuccess()
+    ~testAuthenticationSwitch()
+    ~testAuthenticationSwitchBackToAnonymous()
+    ~testDetailsAreIncludedInAuditEvent()
+    ~testOtherAuthenticationSuccess()
+  }
+  class java_org_springframework_boot_actuate_security_AuthorizationAuditListener["AuthorizationAuditListener"] {
+    +AUTHORIZATION_FAILURE : String
+    -getDetails(authentication: Supplier<Authentication>) Object
+    -getName(authentication: Supplier<Authentication>) String
+    +onApplicationEvent(event: AuthorizationEvent)
+    -onAuthorizationDeniedEvent(event: AuthorizationDeniedEvent<?>)
+  }
+  class java_org_springframework_boot_actuate_security_AuthorizationAuditListenerTests["AuthorizationAuditListenerTests"] {
+    -listener : AuthorizationAuditListener
+    -publisher : ApplicationEventPublisher
+    ~authorizationDeniedEvent()
+    ~authorizationDeniedEventWhenAuthenticationDoesNotHaveDetails()
+    ~authorizationDeniedEventWhenAuthenticationIsNotAvailable()
+    -handleAuthorizationEvent(event: AuthorizationEvent) AuditApplicationEvent
+    ~init()
+  }
+  java_org_springframework_boot_actuate_security_AuthenticationAuditListener --> java_org_springframework_boot_actuate_security_AuthenticationAuditListener_WebAuditListener : webListener
+  java_org_springframework_boot_actuate_security_AuthenticationAuditListener --|> java_org_springframework_boot_actuate_security_AbstractAuthenticationAuditListener
+  java_org_springframework_boot_actuate_security_AuthenticationAuditListenerTests --* java_org_springframework_boot_actuate_security_AuthenticationAuditListener : listener
+  java_org_springframework_boot_actuate_security_AuthorizationAuditListener --|> java_org_springframework_boot_actuate_security_AbstractAuthorizationAuditListener
+  java_org_springframework_boot_actuate_security_AuthorizationAuditListenerTests --* java_org_springframework_boot_actuate_security_AuthorizationAuditListener : listener

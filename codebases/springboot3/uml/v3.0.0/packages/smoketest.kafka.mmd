@@ -1,0 +1,31 @@
+classDiagram
+  class java_smoketest_kafka_Consumer["Consumer"] {
+    -messages : List<SampleMessage>
+    ~getMessages() List<SampleMessage>
+    ~processMessage(message: SampleMessage)
+  }
+  class java_smoketest_kafka_Producer["Producer"] {
+    -kafkaTemplate : KafkaTemplate<Object, SampleMessage>
+    ~Producer(kafkaTemplate: KafkaTemplate<Object, SampleMessage>)
+    +send(message: SampleMessage)
+  }
+  class java_smoketest_kafka_SampleKafkaApplication["SampleKafkaApplication"] {
+    +kafkaTestTopic() NewTopic
+    +main(args: String[])
+    +runner(producer: Producer) ApplicationRunner
+  }
+  class java_smoketest_kafka_SampleKafkaApplicationTests["SampleKafkaApplicationTests"] {
+    -consumer : Consumer
+    ~testVanillaExchange()
+  }
+  class java_smoketest_kafka_SampleMessage["SampleMessage"] {
+    -id : Integer
+    -message : String
+    +SampleMessage(id: Integer, message: String)
+    +getId() Integer
+    +getMessage() String
+    +toString() String
+  }
+  java_smoketest_kafka_Consumer --> java_smoketest_kafka_SampleMessage : messages
+  java_smoketest_kafka_Producer --> java_smoketest_kafka_SampleMessage : kafkaTemplate
+  java_smoketest_kafka_SampleKafkaApplicationTests --> java_smoketest_kafka_Consumer : consumer

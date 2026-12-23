@@ -1,0 +1,246 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryReactiveHealthEndpointWebExtension["CloudFoundryReactiveHealthEndpointWebExtension"] {
+    -delegate : ReactiveHealthEndpointWebExtension
+    +CloudFoundryReactiveHealthEndpointWebExtension(delegate: ReactiveHealthEndpointWebExtension)
+    +health(apiVersion: ApiVersion) Mono<WebEndpointResponse<? extends HealthComponent>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryReactiveHealthEndpointWebExtensionTests["CloudFoundryReactiveHealthEndpointWebExtensionTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~healthComponentsAlwaysPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryReactiveHealthEndpointWebExtensionTests_TestHealthIndicator["CloudFoundryReactiveHealthEndpointWebExtensionTests.TestHealthIndicator"] {
+    +health() Health
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor["CloudFoundrySecurityInterceptor"] {
+    -SUCCESS : Mono<SecurityResponse>
+    -applicationId : String
+    -cloudFoundrySecurityService : ReactiveCloudFoundrySecurityService
+    -logger : Log
+    -tokenValidator : ReactiveTokenValidator
+    ~CloudFoundrySecurityInterceptor(tokenValidator: ReactiveTokenValidator, cloudFoundrySecurityService: ReactiveCloudFoundrySecurityService, applicationId: String)
+    -check(exchange: ServerWebExchange, id: String) Mono<Void>
+    -getErrorResponse(throwable: Throwable) Mono<SecurityResponse>
+    -getToken(request: ServerHttpRequest) Token
+    -logError(ex: Throwable)
+    ~preHandle(exchange: ServerWebExchange, id: String) Mono<SecurityResponse>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping["CloudFoundryWebFluxEndpointHandlerMapping"] {
+    -linksResolver : EndpointLinksResolver
+    -securityInterceptor : CloudFoundrySecurityInterceptor
+    ~CloudFoundryWebFluxEndpointHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, corsConfiguration: CorsConfiguration, securityInterceptor: CloudFoundrySecurityInterceptor, linksResolver: EndpointLinksResolver)
+    #getLinksHandler() LinksHandler
+    #wrapReactiveWebOperation(endpoint: ExposableWebEndpoint, operation: WebOperation, reactiveWebOperation: ReactiveWebOperation) ReactiveWebOperation
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping_CloudFoundryLinksHandler["CloudFoundryWebFluxEndpointHandlerMapping.CloudFoundryLinksHandler"] {
+    -getAccessibleLinks(accessLevel: AccessLevel, links: Map<String, Link>) Map<String, Link>
+    +links(exchange: ServerWebExchange) Publisher<ResponseEntity<Object>>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping_CloudFoundryWebFluxEndpointHandlerMappingRuntimeHints["CloudFoundryWebFluxEndpointHandlerMapping.CloudFoundryWebFluxEndpointHandlerMappingRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    -reflectiveRegistrar : ReflectiveRuntimeHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping_SecureReactiveWebOperation["CloudFoundryWebFluxEndpointHandlerMapping.SecureReactiveWebOperation"] {
+    -delegate : ReactiveWebOperation
+    -endpointId : EndpointId
+    -securityInterceptor : CloudFoundrySecurityInterceptor
+    ~SecureReactiveWebOperation(delegate: ReactiveWebOperation, securityInterceptor: CloudFoundrySecurityInterceptor, endpointId: EndpointId)
+    -flatMapResponse(exchange: ServerWebExchange, body: Map<String, String>, securityResponse: SecurityResponse) Mono<ResponseEntity<Object>>
+    +handle(exchange: ServerWebExchange, body: Map<String, String>) Mono<ResponseEntity<Object>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMappingTests["CloudFoundryWebFluxEndpointHandlerMappingTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests["CloudFoundryWebFluxEndpointIntegrationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -securityService : ReactiveCloudFoundrySecurityService
+    -tokenValidator : ReactiveTokenValidator
+    ~linksToOtherEndpointsForbidden()
+    ~linksToOtherEndpointsWithFullAccess()
+    ~linksToOtherEndpointsWithRestrictedAccess()
+    -mockAccessToken() String
+    ~operationWithSecurityInterceptorForbidden()
+    ~operationWithSecurityInterceptorSuccess()
+    ~responseToOptionsRequestIncludesCorsHeaders()
+    -withWebTestClient(clientConsumer: Consumer<WebTestClient>) ContextConsumer<AssertableReactiveWebApplicationContext>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_CloudFoundryReactiveConfiguration["CloudFoundryWebFluxEndpointIntegrationTests.CloudFoundryReactiveConfiguration"] {
+    ~EndpointMediaTypes() EndpointMediaTypes
+    ~cloudFoundryWebEndpointServletHandlerMapping(webEndpointDiscoverer: WebEndpointDiscoverer, endpointMediaTypes: EndpointMediaTypes, interceptor: CloudFoundrySecurityInterceptor) CloudFoundryWebFluxEndpointHandlerMapping
+    ~endpointDelegate() EndpointDelegate
+    ~interceptor() CloudFoundrySecurityInterceptor
+    ~webEndpointDiscoverer(applicationContext: ApplicationContext, endpointMediaTypes: EndpointMediaTypes) WebEndpointDiscoverer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_EndpointDelegate["CloudFoundryWebFluxEndpointIntegrationTests.EndpointDelegate"] {
+    <<interface>>
+    ~write()
+    ~write(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_TestEndpoint["CloudFoundryWebFluxEndpointIntegrationTests.TestEndpoint"] {
+    -endpointDelegate : EndpointDelegate
+    ~TestEndpoint(endpointDelegate: EndpointDelegate)
+    ~readAll() Map<String, Object>
+    ~readPart(part: String) Map<String, Object>
+    ~write(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_TestEndpointConfiguration["CloudFoundryWebFluxEndpointIntegrationTests.TestEndpointConfiguration"] {
+    ~testEndpoint(endpointDelegate: EndpointDelegate) TestEndpoint
+    ~testEnvEndpoint() TestEnvEndpoint
+    ~testInfoEnvEndpoint() TestInfoEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_TestEnvEndpoint["CloudFoundryWebFluxEndpointIntegrationTests.TestEnvEndpoint"] {
+    ~readAll() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests_TestInfoEndpoint["CloudFoundryWebFluxEndpointIntegrationTests.TestInfoEndpoint"] {
+    ~readAll() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfiguration["ReactiveCloudFoundryActuatorAutoConfiguration"] {
+    +cloudFoundryInfoEndpointWebExtension(properties: GitProperties, infoContributors: ObjectProvider<InfoContributor>) CloudFoundryInfoEndpointWebExtension
+    +cloudFoundryReactiveHealthEndpointWebExtension(reactiveHealthEndpointWebExtension: ReactiveHealthEndpointWebExtension) CloudFoundryReactiveHealthEndpointWebExtension
+    +cloudFoundryWebFluxEndpointHandlerMapping(parameterMapper: ParameterValueMapper, endpointMediaTypes: EndpointMediaTypes, webClientBuilder: WebClient.Builder, controllerEndpointsSupplier: ControllerEndpointsSupplier, applicationContext: ApplicationContext) CloudFoundryWebFluxEndpointHandlerMapping
+    -getCloudFoundrySecurityService(webClientBuilder: WebClient.Builder, environment: Environment) ReactiveCloudFoundrySecurityService
+    -getCorsConfiguration() CorsConfiguration
+    -getSecurityInterceptor(webClientBuilder: WebClient.Builder, environment: Environment) CloudFoundrySecurityInterceptor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfiguration_IgnoredPathsSecurityConfiguration["ReactiveCloudFoundryActuatorAutoConfiguration.IgnoredPathsSecurityConfiguration"] {
+    ~webFilterChainPostProcessor() WebFilterChainPostProcessor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfiguration_WebFilterChainPostProcessor["ReactiveCloudFoundryActuatorAutoConfiguration.WebFilterChainPostProcessor"] {
+    -postProcess(existing: WebFilterChainProxy) WebFilterChainProxy
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfigurationTests["ReactiveCloudFoundryActuatorAutoConfigurationTests"] {
+    -V2_JSON : String
+    -V3_JSON : String
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~allEndpointsAvailableUnderCloudFoundryWithoutEnablingWebIncludes()
+    ~close()
+    ~cloudFoundryManagementEndpointsDisabled()
+    ~cloudFoundryPathsIgnoredBySpringSecurity()
+    ~cloudFoundryPlatformActive()
+    ~cloudFoundryPlatformActiveAndCloudControllerUrlNotPresent()
+    ~cloudFoundryPlatformActiveSetsApplicationId()
+    ~cloudFoundryPlatformActiveSetsCloudControllerUrl()
+    ~cloudFoundryPlatformInactive()
+    ~cloudfoundryapplicationProducesActuatorMediaType()
+    ~endpointPathCustomizationIsNotApplied()
+    -findOperationWithRequestPath(endpoint: ExposableWebEndpoint, requestPath: String) WebOperation
+    -getHandlerMapping(context: ApplicationContext) CloudFoundryWebFluxEndpointHandlerMapping
+    ~gitFullDetailsAlwaysPresent()
+    ~healthEndpointInvokerShouldBeCloudFoundryWebExtension()
+    ~skipSslValidation()
+    ~sslValidationNotSkippedByDefault()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfigurationTests_TestEndpoint["ReactiveCloudFoundryActuatorAutoConfigurationTests.TestEndpoint"] {
+    ~hello() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundryActuatorAutoConfigurationTests_WebClientCustomizerConfig["ReactiveCloudFoundryActuatorAutoConfigurationTests.WebClientCustomizerConfig"] {
+    ~webClientCustomizer() WebClientCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityInterceptorTests["ReactiveCloudFoundrySecurityInterceptorTests"] {
+    -interceptor : CloudFoundrySecurityInterceptor
+    -securityService : ReactiveCloudFoundrySecurityService
+    -tokenValidator : ReactiveTokenValidator
+    -mockAccessToken() String
+    ~preHandleSuccessfulWithFullAccess()
+    ~preHandleSuccessfulWithRestrictedAccess()
+    ~preHandleWhenAccessIsNotAllowedShouldReturnAccessDenied()
+    ~preHandleWhenApplicationIdIsNullShouldReturnError()
+    ~preHandleWhenCloudFoundrySecurityServiceIsNullShouldReturnError()
+    ~preHandleWhenRequestIsPreFlightShouldBeOk()
+    ~preHandleWhenTokenIsMissingShouldReturnMissingAuthorization()
+    ~preHandleWhenTokenIsNotBearerShouldReturnMissingAuthorization()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService["ReactiveCloudFoundrySecurityService"] {
+    -STRING_OBJECT_MAP : ParameterizedTypeReference<Map<String, Object>>
+    -cloudControllerUrl : String
+    -uaaUrl : Mono<String>
+    -webClient : WebClient
+    ~ReactiveCloudFoundrySecurityService(webClientBuilder: WebClient.Builder, cloudControllerUrl: String, skipSslValidation: boolean)
+    #buildTrustAllSslConnector() ReactorClientHttpConnector
+    -createSslContextSpec() Http11SslContextSpec
+    -extractTokenKeys(response: Map<String, Object>) Map<String, String>
+    ~fetchTokenKeys() Mono<Map<String, String>>
+    -fetchTokenKeys(url: String) Mono<? extends Map<String, String>>
+    -getAccessLevel(body: Map<?, ?>) AccessLevel
+    ~getAccessLevel(token: String, applicationId: String) Mono<AccessLevel>
+    -getPermissionsUri(applicationId: String) String
+    ~getUaaUrl() Mono<String>
+    -mapError(throwable: Throwable) Throwable
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityServiceTests["ReactiveCloudFoundrySecurityServiceTests"] {
+    -CLOUD_CONTROLLER : String
+    -CLOUD_CONTROLLER_PERMISSIONS : String
+    -UAA_URL : String
+    -builder : WebClient.Builder
+    -securityService : ReactiveCloudFoundrySecurityService
+    -server : MockWebServer
+    -expectRequest(consumer: Consumer<RecordedRequest>)
+    -expectRequestCount(count: int)
+    ~fetchTokenKeysWhenNoKeysReturnedFromUAA()
+    ~fetchTokenKeysWhenSuccessfulShouldReturnListOfKeysFromUAA()
+    ~fetchTokenKeysWhenUnsuccessfulShouldThrowException()
+    ~getAccessLevelWhenCloudControllerIsNotReachableThrowsException()
+    ~getAccessLevelWhenForbiddenShouldThrowException()
+    ~getAccessLevelWhenNotSpaceDeveloperShouldReturnRestricted()
+    ~getAccessLevelWhenSpaceDeveloperShouldReturnFull()
+    ~getAccessLevelWhenTokenIsNotValidShouldThrowException()
+    ~getUaaUrlShouldCallCloudControllerInfoOnlyOnce()
+    ~getUaaUrlWhenCloudControllerUrlIsNotReachableShouldThrowException()
+    -prepareResponse(consumer: Consumer<MockResponse>)
+    ~setup()
+    ~shutdown()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator["ReactiveTokenValidator"] {
+    -cachedTokenKeys : ConcurrentMap<String, String>
+    -securityService : ReactiveCloudFoundrySecurityService
+    ~ReactiveTokenValidator(securityService: ReactiveCloudFoundrySecurityService)
+    -cacheTokenKeys(tokenKeys: Map<String, String>)
+    -getPublicKey(key: String) PublicKey
+    -getTokenKey(token: Token) Mono<String>
+    -hasValidSignature(token: Token, key: String) boolean
+    ~validate(token: Token) Mono<Void>
+    -validateAlgorithm(token: Token) Mono<Void>
+    -validateAudience(token: Token) Mono<Void>
+    -validateExpiry(token: Token) Mono<Void>
+    -validateIssuer(token: Token) Mono<Void>
+    -validateKeyIdAndSignature(token: Token) Mono<Void>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidatorTests["ReactiveTokenValidatorTests"] {
+    -DOT : byte[]
+    -INVALID_KEY : String
+    -INVALID_KEYS : Map<String, String>
+    -VALID_KEY : String
+    -VALID_KEYS : Map<String, String>
+    -securityService : ReactiveCloudFoundrySecurityService
+    -tokenValidator : ReactiveTokenValidator
+    -dotConcat() byte[]
+    -getPrivateKey() PrivateKey
+    -getSignedToken(header: byte[], claims: byte[]) String
+    ~setup()
+    ~validateTokenWhenAudienceIsNotValidShouldThrowException()
+    ~validateTokenWhenCacheEmptyAndInvalidKeyShouldThrowException()
+    ~validateTokenWhenCacheIsEmptyShouldFetchTokenKeys()
+    ~validateTokenWhenCacheValidShouldNotFetchTokenKeys()
+    ~validateTokenWhenExpiredShouldThrowException()
+    ~validateTokenWhenIssuerIsNotValidShouldThrowException()
+    ~validateTokenWhenKidValidationFailsTwiceShouldThrowException()
+    ~validateTokenWhenKidValidationSucceedsInTheSecondAttempt()
+    ~validateTokenWhenSignatureInvalidShouldThrowException()
+    ~validateTokenWhenTokenAlgorithmIsNotRS256ShouldThrowException()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : cloudFoundrySecurityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointHandlerMapping_SecureReactiveWebOperation --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundryWebFluxEndpointIntegrationTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_CloudFoundrySecurityInterceptor : interceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityServiceTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidatorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveCloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidatorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_reactive_ReactiveTokenValidator : tokenValidator

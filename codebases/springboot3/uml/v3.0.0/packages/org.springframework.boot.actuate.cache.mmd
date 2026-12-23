@@ -1,0 +1,86 @@
+classDiagram
+  class java_org_springframework_boot_actuate_cache_CachesEndpoint["CachesEndpoint"] {
+    -cacheManagers : Map<String, CacheManager>
+    +CachesEndpoint(cacheManagers: Map<String, CacheManager>)
+    +cache(cache: String, cacheManager: String) CacheEntryDescriptor
+    +caches() CachesDescriptor
+    +clearCache(cache: String, cacheManager: String) boolean
+    -clearCache(entry: CacheEntryDescriptor) boolean
+    +clearCaches()
+    -extractUniqueCacheEntry(cache: String, entries: List<CacheEntryDescriptor>) CacheEntryDescriptor
+    -getCacheEntries(cacheManagerName: String, cacheNamePredicate: Predicate<String>) List<CacheEntryDescriptor>
+    -getCacheEntries(cacheNamePredicate: Predicate<String>, cacheManagerNamePredicate: Predicate<String>) List<CacheEntryDescriptor>
+    -isNameMatch(name: String) Predicate<String>
+    -matchAll() Predicate<String>
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheDescriptor["CachesEndpoint.CacheDescriptor"] {
+    -target : String
+    +CacheDescriptor(target: String)
+    +getTarget() String
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheEntryDescriptor["CachesEndpoint.CacheEntryDescriptor"] {
+    -cacheManager : String
+    -name : String
+    +CacheEntryDescriptor(cache: Cache, cacheManager: String)
+    +getCacheManager() String
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheManagerDescriptor["CachesEndpoint.CacheManagerDescriptor"] {
+    -caches : Map<String, CacheDescriptor>
+    +CacheManagerDescriptor(caches: Map<String, CacheDescriptor>)
+    +getCaches() Map<String, CacheDescriptor>
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpoint_CachesDescriptor["CachesEndpoint.CachesDescriptor"] {
+    -cacheManagers : Map<String, CacheManagerDescriptor>
+    +CachesDescriptor(cacheManagers: Map<String, CacheManagerDescriptor>)
+    +getCacheManagers() Map<String, CacheManagerDescriptor>
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpointTests["CachesEndpointTests"] {
+    ~allCachesWithSeveralCacheManagers()
+    ~allCachesWithSingleCacheManager()
+    -cacheManager() CacheManager
+    ~clearAllCaches()
+    ~clearCache()
+    ~clearCacheWithSeveralCacheManagers()
+    ~clearCacheWithSeveralCacheManagersWithCacheManagerFilter()
+    ~clearCacheWithUnknownCache()
+    ~clearCacheWithUnknownCacheManager()
+    -mockCache(name: String) Cache
+    ~namedCacheWithSeveralCacheManagers()
+    ~namedCacheWithSeveralCacheManagersWithCacheManagerFilter()
+    ~namedCacheWithSingleCacheManager()
+    ~namedCacheWithUnknownCache()
+    ~namedCacheWithWrongCacheManager()
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpointWebExtension["CachesEndpointWebExtension"] {
+    -delegate : CachesEndpoint
+    +CachesEndpointWebExtension(delegate: CachesEndpoint)
+    +cache(cache: String, cacheManager: String) WebEndpointResponse<CacheEntryDescriptor>
+    +clearCache(cache: String, cacheManager: String) WebEndpointResponse<Void>
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpointWebIntegrationTests["CachesEndpointWebIntegrationTests"] {
+    ~allCaches(client: WebTestClient)
+    ~cleanNamedCacheWithUnknownName(client: WebTestClient)
+    ~clearNamedCache(client: WebTestClient, context: ApplicationContext)
+    ~clearNamedCacheWithNonUniqueName(client: WebTestClient)
+    ~namedCache(client: WebTestClient)
+    ~namedCacheWithNonUniqueName(client: WebTestClient)
+    ~namedCacheWithUnknownName(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_cache_CachesEndpointWebIntegrationTests_TestConfiguration["CachesEndpointWebIntegrationTests.TestConfiguration"] {
+    ~cachesEndpointWebExtension(endpoint: CachesEndpoint) CachesEndpointWebExtension
+    ~endpoint(cacheManagers: Map<String, CacheManager>) CachesEndpoint
+    ~one() CacheManager
+    ~two() CacheManager
+  }
+  class java_org_springframework_boot_actuate_cache_NonUniqueCacheException["NonUniqueCacheException"] {
+    -cacheManagerNames : Collection<String>
+    -cacheName : String
+    +NonUniqueCacheException(cacheName: String, cacheManagerNames: Collection<String>)
+    +getCacheManagerNames() Collection<String>
+    +getCacheName() String
+  }
+  java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheEntryDescriptor --|> java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheDescriptor
+  java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheManagerDescriptor --> java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheDescriptor : caches
+  java_org_springframework_boot_actuate_cache_CachesEndpoint_CachesDescriptor --> java_org_springframework_boot_actuate_cache_CachesEndpoint_CacheManagerDescriptor : cacheManagers
+  java_org_springframework_boot_actuate_cache_CachesEndpointWebExtension --> java_org_springframework_boot_actuate_cache_CachesEndpoint : delegate

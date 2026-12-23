@@ -1,0 +1,226 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfiguration["BatchAutoConfiguration"] {
+    +jobExecutionExitCodeGenerator() JobExecutionExitCodeGenerator
+    +jobLauncherApplicationRunner(jobLauncher: JobLauncher, jobExplorer: JobExplorer, jobRepository: JobRepository, properties: BatchProperties) JobLauncherApplicationRunner
+    +jobOperator(jobParametersConverter: ObjectProvider<JobParametersConverter>, jobExplorer: JobExplorer, jobLauncher: JobLauncher, jobRegistry: ListableJobLocator, jobRepository: JobRepository) SimpleJobOperator
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfiguration_DataSourceInitializerConfiguration["BatchAutoConfiguration.DataSourceInitializerConfiguration"] {
+    ~batchDataSourceInitializer(dataSource: DataSource, batchDataSource: ObjectProvider<DataSource>, properties: BatchProperties) BatchDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfiguration_OnBatchDatasourceInitializationCondition["BatchAutoConfiguration.OnBatchDatasourceInitializationCondition"] {
+    ~OnBatchDatasourceInitializationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfiguration_SpringBootBatchConfiguration["BatchAutoConfiguration.SpringBootBatchConfiguration"] {
+    -dataSource : DataSource
+    -properties : BatchProperties
+    -transactionManager : PlatformTransactionManager
+    ~SpringBootBatchConfiguration(dataSource: DataSource, batchDataSource: ObjectProvider<DataSource>, transactionManager: PlatformTransactionManager, properties: BatchProperties)
+    #getDataSource() DataSource
+    #getIsolationLevelForCreate() Isolation
+    #getTablePrefix() String
+    #getTransactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests["BatchAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~autoConfigurationBacksOffWhenUserEnablesBatchProcessing()
+    ~autoConfigurationBacksOffWhenUserProvidesBatchConfiguration()
+    ~autoconfigurationBacksOffEntirelyIfSpringJdbcAbsent()
+    ~jobRepositoryBeansDependOnBatchDataSourceInitializer()
+    ~jobRepositoryBeansDependOnFlyway()
+    ~jobRepositoryBeansDependOnLiquibase()
+    ~testBatchDataSource()
+    ~testCustomizeDataSourceTransactionManagerUsingProperties()
+    ~testCustomizeJpaTransactionManagerUsingProperties()
+    ~testDefaultContext()
+    ~testDefinesAndLaunchesJob()
+    ~testDefinesAndLaunchesJobIgnoreOptionArguments()
+    ~testDefinesAndLaunchesLocalJob()
+    ~testDefinesAndLaunchesNamedRegisteredJob()
+    ~testDisableLaunchesJob()
+    ~testDisableSchemaLoader()
+    ~testMultipleJobsAndJobName()
+    ~testMultipleJobsAndNoJobName()
+    ~testRegisteredAndLocalJob()
+    ~testRenamePrefix()
+    ~testUsingJpa()
+    ~whenTheUserDefinesTheirOwnBatchDatabaseInitializerThenTheAutoConfiguredInitializerBacksOff()
+    ~whenTheUserDefinesTheirOwnDatabaseInitializerThenTheAutoConfiguredBatchInitializerRemains()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_BatchDataSourceConfiguration["BatchAutoConfigurationTests.BatchDataSourceConfiguration"] {
+    +batchDataSource() DataSource
+    +normalDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_CustomBatchConfiguration["BatchAutoConfigurationTests.CustomBatchConfiguration"]
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_CustomBatchDatabaseInitializerConfiguration["BatchAutoConfigurationTests.CustomBatchDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource, properties: BatchProperties) BatchDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_CustomDatabaseInitializerConfiguration["BatchAutoConfigurationTests.CustomDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource) DataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_EmptyConfiguration["BatchAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_EnableBatchProcessingConfiguration["BatchAutoConfigurationTests.EnableBatchProcessingConfiguration"]
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_EntityManagerFactoryConfiguration["BatchAutoConfigurationTests.EntityManagerFactoryConfiguration"] {
+    ~entityManagerFactory() EntityManagerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_JobConfiguration["BatchAutoConfigurationTests.JobConfiguration"] {
+    -jobRepository : JobRepository
+    ~job() Job
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_MultipleJobConfiguration["BatchAutoConfigurationTests.MultipleJobConfiguration"] {
+    -jobRepository : JobRepository
+    ~discreteJob() Job
+    ~job2() Job
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_NamedJobConfigurationWithLocalJob["BatchAutoConfigurationTests.NamedJobConfigurationWithLocalJob"] {
+    -jobRepository : JobRepository
+    ~discreteJob() Job
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_NamedJobConfigurationWithRegisteredAndLocalJob["BatchAutoConfigurationTests.NamedJobConfigurationWithRegisteredAndLocalJob"] {
+    -jobRepository : JobRepository
+    ~discreteJob() Job
+    ~registryProcessor(jobRegistry: JobRegistry) JobRegistryBeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_NamedJobConfigurationWithRegisteredJob["BatchAutoConfigurationTests.NamedJobConfigurationWithRegisteredJob"] {
+    ~registryProcessor(applicationContext: ApplicationContext) BeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_NamedJobJobRegistryBeanPostProcessor["BatchAutoConfigurationTests.NamedJobJobRegistryBeanPostProcessor"] {
+    -applicationContext : ApplicationContext
+    ~NamedJobJobRegistryBeanPostProcessor(applicationContext: ApplicationContext)
+    -getJobFactory() JobFactory
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationTests_TestConfiguration["BatchAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationWithoutJpaTests["BatchAutoConfigurationWithoutJpaTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~jdbcWithCustomIsolationLevel()
+    ~jdbcWithCustomPrefix()
+    ~jdbcWithDefaultSettings()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchAutoConfigurationWithoutJpaTests_DefaultConfiguration["BatchAutoConfigurationWithoutJpaTests.DefaultConfiguration"]
+  class java_org_springframework_boot_autoconfigure_batch_BatchDataSourceScriptDatabaseInitializer["BatchDataSourceScriptDatabaseInitializer"] {
+    +BatchDataSourceScriptDatabaseInitializer(dataSource: DataSource, properties: BatchProperties.Jdbc)
+    +BatchDataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings)
+    +getSettings(dataSource: DataSource, properties: BatchProperties.Jdbc) DatabaseInitializationSettings
+    -resolveSchemaLocations(dataSource: DataSource, properties: BatchProperties.Jdbc) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchDataSourceScriptDatabaseInitializerTests["BatchDataSourceScriptDatabaseInitializerTests"] {
+    ~batchHasExpectedBuiltInSchemas()
+    ~batchSchemaCanBeLocated(driver: DatabaseDriver)
+    ~getSettingsWithPlatformDoesNotTouchDataSource()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchProperties["BatchProperties"] {
+    -jdbc : Jdbc
+    -job : Job
+    +getJdbc() Jdbc
+    +getJob() Job
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchProperties_Jdbc["BatchProperties.Jdbc"] {
+    -DEFAULT_SCHEMA_LOCATION : String
+    -initializeSchema : DatabaseInitializationMode
+    -isolationLevelForCreate : Isolation
+    -platform : String
+    -schema : String
+    -tablePrefix : String
+    +getInitializeSchema() DatabaseInitializationMode
+    +getIsolationLevelForCreate() Isolation
+    +getPlatform() String
+    +getSchema() String
+    +getTablePrefix() String
+    +setInitializeSchema(initializeSchema: DatabaseInitializationMode)
+    +setIsolationLevelForCreate(isolationLevelForCreate: Isolation)
+    +setPlatform(platform: String)
+    +setSchema(schema: String)
+    +setTablePrefix(tablePrefix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_batch_BatchProperties_Job["BatchProperties.Job"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobExecutionEvent["JobExecutionEvent"] {
+    -execution : JobExecution
+    +JobExecutionEvent(execution: JobExecution)
+    +getJobExecution() JobExecution
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobExecutionExitCodeGenerator["JobExecutionExitCodeGenerator"] {
+    -executions : List<JobExecution>
+    +getExitCode() int
+    +onApplicationEvent(event: JobExecutionEvent)
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobExecutionExitCodeGeneratorTests["JobExecutionExitCodeGeneratorTests"] {
+    -generator : JobExecutionExitCodeGenerator
+    ~testExitCodeForCompleted()
+    ~testExitCodeForFailed()
+    ~testExitCodeForRunning()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunner["JobLauncherApplicationRunner"] {
+    +DEFAULT_ORDER : int
+    -converter : JobParametersConverter
+    -jobExplorer : JobExplorer
+    -jobLauncher : JobLauncher
+    -jobName : String
+    -jobRegistry : JobRegistry
+    -jobRepository : JobRepository
+    -jobs : Collection<Job>
+    -logger : Log
+    -order : int
+    -publisher : ApplicationEventPublisher
+    +JobLauncherApplicationRunner(jobLauncher: JobLauncher, jobExplorer: JobExplorer, jobRepository: JobRepository)
+    #execute(job: Job, jobParameters: JobParameters)
+    -executeLocalJobs(jobParameters: JobParameters)
+    -executeRegisteredJobs(jobParameters: JobParameters)
+    -getGetIdentifying(parameters: JobParameters) JobParameters
+    -getNextJobParameters(job: Job, jobParameters: JobParameters) JobParameters
+    -getNextJobParametersForExisting(job: Job, jobParameters: JobParameters) JobParameters
+    +getOrder() int
+    -isStoppedOrFailed(execution: JobExecution) boolean
+    #launchJobFromProperties(properties: Properties)
+    -merge(parameters: JobParameters, additionals: JobParameters) JobParameters
+    +run()
+    +run(args: ApplicationArguments)
+    +setApplicationEventPublisher(publisher: ApplicationEventPublisher)
+    +setJobName(jobName: String)
+    +setJobParametersConverter(converter: JobParametersConverter)
+    +setJobRegistry(jobRegistry: JobRegistry)
+    +setJobs(jobs: Collection<Job>)
+    +setOrder(order: int)
+    +validate()
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunnerTests["JobLauncherApplicationRunnerTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~basicExecution()
+    ~incrementExistingExecution()
+    ~retryFailedExecution()
+    ~retryFailedExecutionOnNonRestartableJob()
+    ~retryFailedExecutionWithNonIdentifyingParameters()
+    ~runDifferentInstances()
+    -throwingTasklet() Tasklet
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunnerTests_BatchConfiguration["JobLauncherApplicationRunnerTests.BatchConfiguration"] {
+    -dataSource : DataSource
+    #BatchConfiguration(dataSource: DataSource)
+    ~batchDataSourceInitializer() DataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunnerTests_JobLauncherApplicationRunnerContext["JobLauncherApplicationRunnerTests.JobLauncherApplicationRunnerContext"] {
+    -job : Job
+    -jobBuilder : JobBuilder
+    -jobExplorer : JobExplorer
+    -runner : JobLauncherApplicationRunner
+    -step : Step
+    -stepBuilder : StepBuilder
+    ~JobLauncherApplicationRunnerContext(context: ApplicationContext)
+    ~configureJob() SimpleJobBuilder
+    ~executeJob(jobParameters: JobParameters)
+    ~jobBuilder() JobBuilder
+    ~jobInstances() List<JobInstance>
+    ~stepBuilder() StepBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_batch_JobRepositoryDependsOnDatabaseInitializationDetector["JobRepositoryDependsOnDatabaseInitializationDetector"] {
+    #getDependsOnDatabaseInitializationBeanTypes() Set<Class<?>>
+  }
+  java_org_springframework_boot_autoconfigure_batch_BatchAutoConfiguration_SpringBootBatchConfiguration --> java_org_springframework_boot_autoconfigure_batch_BatchProperties : properties
+  java_org_springframework_boot_autoconfigure_batch_BatchProperties --* java_org_springframework_boot_autoconfigure_batch_BatchProperties_Job : job
+  java_org_springframework_boot_autoconfigure_batch_JobExecutionExitCodeGeneratorTests --* java_org_springframework_boot_autoconfigure_batch_JobExecutionExitCodeGenerator : generator
+  java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunner --> java_org_springframework_boot_autoconfigure_batch_BatchProperties_Job : jobs
+  java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunnerTests_JobLauncherApplicationRunnerContext --> java_org_springframework_boot_autoconfigure_batch_BatchProperties_Job : job
+  java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunnerTests_JobLauncherApplicationRunnerContext --> java_org_springframework_boot_autoconfigure_batch_JobLauncherApplicationRunner : runner

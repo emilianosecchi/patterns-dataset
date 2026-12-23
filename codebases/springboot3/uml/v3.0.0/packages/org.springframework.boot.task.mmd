@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_task_TaskExecutorBuilder["TaskExecutorBuilder"] {
+    -allowCoreThreadTimeOut : Boolean
+    -awaitTermination : Boolean
+    -awaitTerminationPeriod : Duration
+    -corePoolSize : Integer
+    -customizers : Set<TaskExecutorCustomizer>
+    -keepAlive : Duration
+    -maxPoolSize : Integer
+    -queueCapacity : Integer
+    -taskDecorator : TaskDecorator
+    -threadNamePrefix : String
+    +TaskExecutorBuilder()
+    -TaskExecutorBuilder(queueCapacity: Integer, corePoolSize: Integer, maxPoolSize: Integer, allowCoreThreadTimeOut: Boolean, keepAlive: Duration, awaitTermination: Boolean, awaitTerminationPeriod: Duration, threadNamePrefix: String, taskDecorator: TaskDecorator, customizers: Set<TaskExecutorCustomizer>)
+    +additionalCustomizers() TaskExecutorBuilder
+    +additionalCustomizers(customizers: Iterable<TaskExecutorCustomizer>) TaskExecutorBuilder
+    +allowCoreThreadTimeOut(allowCoreThreadTimeOut: boolean) TaskExecutorBuilder
+    -append(set: Set<T>, additions: Iterable<? extends T>) Set<T>
+    +awaitTermination(awaitTermination: boolean) TaskExecutorBuilder
+    +awaitTerminationPeriod(awaitTerminationPeriod: Duration) TaskExecutorBuilder
+    +build() ThreadPoolTaskExecutor
+    +build(taskExecutorClass: Class<T>) T
+    +configure(taskExecutor: T) T
+    +corePoolSize(corePoolSize: int) TaskExecutorBuilder
+    +customizers() TaskExecutorBuilder
+    +customizers(customizers: Iterable<TaskExecutorCustomizer>) TaskExecutorBuilder
+    +keepAlive(keepAlive: Duration) TaskExecutorBuilder
+    +maxPoolSize(maxPoolSize: int) TaskExecutorBuilder
+    +queueCapacity(queueCapacity: int) TaskExecutorBuilder
+    +taskDecorator(taskDecorator: TaskDecorator) TaskExecutorBuilder
+    +threadNamePrefix(threadNamePrefix: String) TaskExecutorBuilder
+  }
+  class java_org_springframework_boot_task_TaskExecutorBuilderTests["TaskExecutorBuilderTests"] {
+    -builder : TaskExecutorBuilder
+    ~additionalCustomizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~additionalCustomizersShouldAddToExisting()
+    ~additionalCustomizersWhenCustomizersAreNullShouldThrowException()
+    ~awaitTerminationPeriodShouldApplyWithMillisecondPrecision()
+    ~awaitTerminationShouldApply()
+    ~customizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~customizersShouldApply()
+    ~customizersShouldBeAppliedLast()
+    ~customizersShouldReplaceExisting()
+    ~customizersWhenCustomizersAreNullShouldThrowException()
+    ~poolSettingsShouldApply()
+    ~taskDecoratorShouldApply()
+    ~threadNamePrefixShouldApply()
+  }
+  class java_org_springframework_boot_task_TaskExecutorCustomizer["TaskExecutorCustomizer"] {
+    <<interface>>
+    ~customize(taskExecutor: ThreadPoolTaskExecutor)
+  }
+  class java_org_springframework_boot_task_TaskSchedulerBuilder["TaskSchedulerBuilder"] {
+    -awaitTermination : Boolean
+    -awaitTerminationPeriod : Duration
+    -customizers : Set<TaskSchedulerCustomizer>
+    -poolSize : Integer
+    -threadNamePrefix : String
+    +TaskSchedulerBuilder()
+    +TaskSchedulerBuilder(poolSize: Integer, awaitTermination: Boolean, awaitTerminationPeriod: Duration, threadNamePrefix: String, taskSchedulerCustomizers: Set<TaskSchedulerCustomizer>)
+    +additionalCustomizers() TaskSchedulerBuilder
+    +additionalCustomizers(customizers: Iterable<TaskSchedulerCustomizer>) TaskSchedulerBuilder
+    -append(set: Set<T>, additions: Iterable<? extends T>) Set<T>
+    +awaitTermination(awaitTermination: boolean) TaskSchedulerBuilder
+    +awaitTerminationPeriod(awaitTerminationPeriod: Duration) TaskSchedulerBuilder
+    +build() ThreadPoolTaskScheduler
+    +configure(taskScheduler: T) T
+    +customizers() TaskSchedulerBuilder
+    +customizers(customizers: Iterable<TaskSchedulerCustomizer>) TaskSchedulerBuilder
+    +poolSize(poolSize: int) TaskSchedulerBuilder
+    +threadNamePrefix(threadNamePrefix: String) TaskSchedulerBuilder
+  }
+  class java_org_springframework_boot_task_TaskSchedulerBuilderTests["TaskSchedulerBuilderTests"] {
+    -builder : TaskSchedulerBuilder
+    ~additionalCustomizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~additionalCustomizersShouldAddToExisting()
+    ~additionalCustomizersWhenCustomizersAreNullShouldThrowException()
+    ~awaitTerminationPeriodShouldApply()
+    ~awaitTerminationShouldApply()
+    ~customizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~customizersShouldApply()
+    ~customizersShouldBeAppliedLast()
+    ~customizersShouldReplaceExisting()
+    ~customizersWhenCustomizersAreNullShouldThrowException()
+    ~poolSettingsShouldApply()
+    ~threadNamePrefixShouldApply()
+  }
+  class java_org_springframework_boot_task_TaskSchedulerCustomizer["TaskSchedulerCustomizer"] {
+    <<interface>>
+    ~customize(taskScheduler: ThreadPoolTaskScheduler)
+  }
+  java_org_springframework_boot_task_TaskExecutorBuilder --> java_org_springframework_boot_task_TaskExecutorCustomizer : customizers
+  java_org_springframework_boot_task_TaskExecutorBuilderTests --* java_org_springframework_boot_task_TaskExecutorBuilder : builder
+  java_org_springframework_boot_task_TaskSchedulerBuilder --> java_org_springframework_boot_task_TaskSchedulerCustomizer : customizers
+  java_org_springframework_boot_task_TaskSchedulerBuilderTests --* java_org_springframework_boot_task_TaskSchedulerBuilder : builder

@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayload["HttpTunnelPayload"] {
+    -BUFFER_SIZE : int
+    -HEX_FORMAT : HexFormat
+    -SEQ_HEADER : String
+    -data : ByteBuffer
+    -logger : Log
+    -sequence : long
+    +HttpTunnelPayload(sequence: long, data: ByteBuffer)
+    +assignTo(message: HttpOutputMessage)
+    +get(message: HttpInputMessage) HttpTunnelPayload
+    +getPayloadData(channel: ReadableByteChannel) ByteBuffer
+    +getSequence() long
+    -log(prefix: String)
+    +logIncoming()
+    +logOutgoing()
+    +toHexString() String
+    +writeTo(channel: WritableByteChannel)
+  }
+  class java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayloadForwarder["HttpTunnelPayloadForwarder"] {
+    -MAXIMUM_QUEUE_SIZE : int
+    -lastRequestSeq : long
+    -monitor : Object
+    -queue : Map<Long, HttpTunnelPayload>
+    -targetChannel : WritableByteChannel
+    +HttpTunnelPayloadForwarder(targetChannel: WritableByteChannel)
+    +forward(payload: HttpTunnelPayload)
+  }
+  class java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayloadForwarderTests["HttpTunnelPayloadForwarderTests"] {
+    ~forwardInSequence()
+    ~forwardOutOfSequence()
+    ~overflow()
+    -payload(sequence: long, data: String) HttpTunnelPayload
+    ~targetChannelMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayloadTests["HttpTunnelPayloadTests"] {
+    ~assignTo()
+    ~dataMustNotBeNull()
+    ~getData()
+    -getData(payload: HttpTunnelPayload) byte[]
+    ~getNoData()
+    ~getPayloadData()
+    ~getPayloadDataWithTimeout()
+    ~getSequence()
+    ~getWithData()
+    ~getWithMissingHeader()
+    ~sequenceMustBePositive()
+  }
+  java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayloadForwarder --> java_org_springframework_boot_devtools_tunnel_payload_HttpTunnelPayload : queue

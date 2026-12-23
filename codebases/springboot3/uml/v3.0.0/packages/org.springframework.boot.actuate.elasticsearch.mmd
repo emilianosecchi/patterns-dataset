@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_springframework_boot_actuate_elasticsearch_ElasticsearchReactiveHealthIndicatorTests["ElasticsearchReactiveHealthIndicatorTests"] {
+    -TIMEOUT : Duration
+    -healthIndicator : ElasticsearchReactiveHealthIndicator
+    -server : MockWebServer
+    -assertHealthDetailsWithStatus(details: Map<String, Object>, status: String)
+    -createJsonResult(status: String) String
+    ~elasticsearchIsDown()
+    ~elasticsearchIsDownByResponseCode()
+    ~elasticsearchIsOutOfServiceByStatus()
+    ~elasticsearchIsUp()
+    ~elasticsearchWithYellowStatusIsUp()
+    ~setup()
+    -setupMockResponse(responseCode: int, status: String)
+    ~shutdown()
+  }
+  class java_org_springframework_boot_actuate_elasticsearch_ElasticsearchRestClientHealthIndicator["ElasticsearchRestClientHealthIndicator"] {
+    -RED_STATUS : String
+    -client : RestClient
+    -jsonParser : JsonParser
+    +ElasticsearchRestClientHealthIndicator(client: RestClient)
+    #doHealthCheck(builder: Health.Builder)
+    -doHealthCheck(builder: Health.Builder, json: String)
+  }
+  class java_org_springframework_boot_actuate_elasticsearch_ElasticsearchRestClientHealthIndicatorTests["ElasticsearchRestClientHealthIndicatorTests"] {
+    -elasticsearchRestClientHealthIndicator : ElasticsearchRestClientHealthIndicator
+    -restClient : RestClient
+    -assertHealthDetailsWithStatus(details: Map<String, Object>, status: String)
+    -createJsonResult(responseCode: int, status: String) String
+    ~elasticsearchIsDown()
+    ~elasticsearchIsDownByResponseCode()
+    ~elasticsearchIsOutOfServiceByStatus()
+    ~elasticsearchIsUp()
+    ~elasticsearchWithYellowStatusIsUp()
+  }
+  java_org_springframework_boot_actuate_elasticsearch_ElasticsearchRestClientHealthIndicatorTests --* java_org_springframework_boot_actuate_elasticsearch_ElasticsearchRestClientHealthIndicator : elasticsearchRestClientHealthIndicator

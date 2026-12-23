@@ -1,0 +1,80 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfiguration["ClientHttpConnectorAutoConfiguration"] {
+    +clientConnectorCustomizer(clientHttpConnector: ClientHttpConnector) WebClientCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfigurationTests["ClientHttpConnectorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateHttpClientBeans()
+    ~shouldNotOverrideCustomClientConnector()
+    ~shouldUseCustomReactorResourceFactory()
+    ~whenReactorAndJettyAreUnavailableThenHttpClientBeansAreDefined()
+    ~whenReactorIsAvailableThenReactorBeansAreDefined()
+    ~whenReactorIsUnavailableThenJettyBeansAreDefined()
+    ~whenReactorJettyAndHttpClientBeansAreUnavailableThenJdkClientBeansAreDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfigurationTests_CustomClientHttpConnectorConfig["ClientHttpConnectorAutoConfigurationTests.CustomClientHttpConnectorConfig"] {
+    ~customConnector() ClientHttpConnector
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfigurationTests_CustomReactorResourceConfig["ClientHttpConnectorAutoConfigurationTests.CustomReactorResourceConfig"] {
+    ~customReactorResourceFactory() ReactorResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfiguration["ClientHttpConnectorConfiguration"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfiguration_HttpClient5["ClientHttpConnectorConfiguration.HttpClient5"] {
+    ~httpComponentsClientHttpConnector() HttpComponentsClientHttpConnector
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfiguration_JdkClient["ClientHttpConnectorConfiguration.JdkClient"] {
+    ~jdkClientHttpConnector() JdkClientHttpConnector
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfiguration_JettyClient["ClientHttpConnectorConfiguration.JettyClient"] {
+    ~jettyClientHttpConnector(jettyResourceFactory: JettyResourceFactory) JettyClientHttpConnector
+    ~jettyClientResourceFactory() JettyResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfiguration_ReactorNetty["ClientHttpConnectorConfiguration.ReactorNetty"] {
+    ~reactorClientHttpConnector(reactorResourceFactory: ReactorResourceFactory, mapperProvider: ObjectProvider<ReactorNettyHttpClientMapper>) ReactorClientHttpConnector
+    ~reactorClientResourceFactory() ReactorResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfigurationTests["ClientHttpConnectorConfigurationTests"] {
+    ~JettyResourceFactoryHasSslContextFactory()
+    -getClientHttpConnector(jettyResourceFactory: JettyResourceFactory) JettyClientHttpConnector
+    ~jettyClientHttpConnectorAppliesJettyResourceFactory()
+    ~shouldApplyHttpClientMapper()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorConfigurationTests_CustomHttpClientMapper["ClientHttpConnectorConfigurationTests.CustomHttpClientMapper"] {
+    ~called : boolean
+    ~clientMapper() ReactorNettyHttpClientMapper
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ReactorNettyHttpClientMapper["ReactorNettyHttpClientMapper"] {
+    <<interface>>
+    ~configure(httpClient: HttpClient) HttpClient
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfiguration["WebClientAutoConfiguration"] {
+    +webClientBuilder(customizerProvider: ObjectProvider<WebClientCustomizer>) WebClient.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfiguration_WebClientCodecsConfiguration["WebClientAutoConfiguration.WebClientCodecsConfiguration"] {
+    +exchangeStrategiesCustomizer(codecCustomizers: ObjectProvider<CodecCustomizer>) WebClientCodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests["WebClientAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateBuilder()
+    ~shouldCustomizeClientCodecs()
+    ~shouldGetPrototypeScopedBean()
+    ~shouldNotCreateClientBuilderIfAlreadyPresent()
+    ~webClientShouldApplyCustomizers()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_CodecConfiguration["WebClientAutoConfigurationTests.CodecConfiguration"] {
+    ~myCodecCustomizer() CodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_CustomWebClientBuilderConfig["WebClientAutoConfigurationTests.CustomWebClientBuilderConfig"] {
+    ~myWebClientBuilder() MyWebClientBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_MyWebClientBuilder["WebClientAutoConfigurationTests.MyWebClientBuilder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_WebClientCustomizerConfig["WebClientAutoConfigurationTests.WebClientCustomizerConfig"] {
+    ~webClientCustomizer() WebClientCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientCodecCustomizer["WebClientCodecCustomizer"] {
+    -codecCustomizers : List<CodecCustomizer>
+    +WebClientCodecCustomizer(codecCustomizers: List<CodecCustomizer>)
+    +customize(webClientBuilder: WebClient.Builder)
+  }

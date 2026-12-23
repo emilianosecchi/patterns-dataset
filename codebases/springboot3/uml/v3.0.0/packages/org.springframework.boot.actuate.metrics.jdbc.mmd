@@ -1,0 +1,28 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetrics["DataSourcePoolMetrics"] {
+    -dataSource : DataSource
+    -metadataProvider : CachingDataSourcePoolMetadataProvider
+    -tags : Iterable<Tag>
+    +DataSourcePoolMetrics(dataSource: DataSource, metadataProvider: DataSourcePoolMetadataProvider, name: String, tags: Iterable<Tag>)
+    +DataSourcePoolMetrics(dataSource: DataSource, metadataProviders: Collection<DataSourcePoolMetadataProvider>, dataSourceName: String, tags: Iterable<Tag>)
+    -bindDataSource(registry: MeterRegistry, metricName: String, description: String, function: Function<DataSource, N>)
+    -bindPoolMetadata(registry: MeterRegistry, metricName: String, description: String, function: Function<DataSourcePoolMetadata, N>)
+    +bindTo(registry: MeterRegistry)
+  }
+  class java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetrics_CachingDataSourcePoolMetadataProvider["DataSourcePoolMetrics.CachingDataSourcePoolMetadataProvider"] {
+    -cache : Map<DataSource, DataSourcePoolMetadata>
+    -metadataProvider : DataSourcePoolMetadataProvider
+    ~CachingDataSourcePoolMetadataProvider(metadataProvider: DataSourcePoolMetadataProvider)
+    +getDataSourcePoolMetadata(dataSource: DataSource) DataSourcePoolMetadata
+    ~getValueFunction(function: Function<DataSourcePoolMetadata, N>) Function<DataSource, N>
+  }
+  class java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetricsTests["DataSourcePoolMetricsTests"] {
+    ~dataSourceIsInstrumented()
+  }
+  class java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetricsTests_DataSourceConfig["DataSourcePoolMetricsTests.DataSourceConfig"] {
+    ~DataSourceConfig(dataSource: DataSource, metadataProviders: Collection<DataSourcePoolMetadataProvider>, registry: MeterRegistry)
+  }
+  class java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetricsTests_MetricsApp["DataSourcePoolMetricsTests.MetricsApp"] {
+    ~registry() MeterRegistry
+  }
+  java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetrics --> java_org_springframework_boot_actuate_metrics_jdbc_DataSourcePoolMetrics_CachingDataSourcePoolMetadataProvider : metadataProvider

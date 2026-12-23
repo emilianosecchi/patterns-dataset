@@ -1,0 +1,241 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcAutoConfiguration["MockMvcAutoConfiguration"] {
+    -context : WebApplicationContext
+    -webMvcProperties : WebMvcProperties
+    ~MockMvcAutoConfiguration(context: WebApplicationContext, webMvcProperties: WebMvcProperties)
+    +dispatcherServlet(mockMvc: MockMvc) DispatcherServlet
+    +dispatcherServletPath() DispatcherServletPath
+    +mockMvc(builder: MockMvcBuilder) MockMvc
+    +mockMvcBuilder(customizers: List<MockMvcBuilderCustomizer>) DefaultMockMvcBuilder
+    +springBootMockMvcBuilderCustomizer() SpringBootMockMvcBuilderCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcAutoConfiguration_MockMvcDispatcherServletCustomizer["MockMvcAutoConfiguration.MockMvcDispatcherServletCustomizer"] {
+    -webMvcProperties : WebMvcProperties
+    ~MockMvcDispatcherServletCustomizer(webMvcProperties: WebMvcProperties)
+    +customize(dispatcherServlet: DispatcherServlet)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcAutoConfiguration_WebTestClientMockMvcConfiguration["MockMvcAutoConfiguration.WebTestClientMockMvcConfiguration"] {
+    ~webTestClient(mockMvc: MockMvc, customizers: List<WebTestClientBuilderCustomizer>) WebTestClient
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcAutoConfigurationTests["MockMvcAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~registersDispatcherServletFromMockMvc()
+    ~registersWebTestClient()
+    ~shouldApplyWebTestClientCustomizers()
+    ~shouldNotRegisterWebTestClientIfWebFluxMissing()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcAutoConfigurationTests_WebTestClientCustomConfig["MockMvcAutoConfigurationTests.WebTestClientCustomConfig"] {
+    ~myWebTestClientCustomizer() WebTestClientBuilderCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcBuilderCustomizer["MockMvcBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: ConfigurableMockMvcBuilder<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcPrint["MockMvcPrint"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcPrintOnlyOnFailureTestExecutionListener["MockMvcPrintOnlyOnFailureTestExecutionListener"] {
+    +afterTestMethod(testContext: TestContext)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcSecurityConfiguration["MockMvcSecurityConfiguration"] {
+    -DEFAULT_SECURITY_FILTER_NAME : String
+    ~securityMockMvcBuilderCustomizer() SecurityMockMvcBuilderCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcSecurityConfiguration_SecurityMockMvcBuilderCustomizer["MockMvcSecurityConfiguration.SecurityMockMvcBuilderCustomizer"] {
+    +customize(builder: ConfigurableMockMvcBuilder<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcWebClientAutoConfiguration["MockMvcWebClientAutoConfiguration"] {
+    +htmlUnitWebClient(builder: MockMvcWebClientBuilder) WebClient
+    +mockMvcWebClientBuilder(mockMvc: MockMvc, environment: Environment) MockMvcWebClientBuilder
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcWebDriverAutoConfiguration["MockMvcWebDriverAutoConfiguration"] {
+    -SECURITY_CONTEXT_EXECUTOR : String
+    +htmlUnitDriver(builder: MockMvcHtmlUnitDriverBuilder) HtmlUnitDriver
+    +mockMvcHtmlUnitDriverBuilder(mockMvc: MockMvc, environment: Environment) MockMvcHtmlUnitDriverBuilder
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer["SpringBootMockMvcBuilderCustomizer"] {
+    -addFilters : boolean
+    -context : WebApplicationContext
+    -print : MockMvcPrint
+    -printOnlyOnFailure : boolean
+    +SpringBootMockMvcBuilderCustomizer(context: WebApplicationContext)
+    -addFilter(builder: ConfigurableMockMvcBuilder<?>, registration: AbstractFilterRegistrationBean<?>)
+    -addFilters(builder: ConfigurableMockMvcBuilder<?>)
+    +customize(builder: ConfigurableMockMvcBuilder<?>)
+    -getLinesWriter() LinesWriter
+    +getPrint() MockMvcPrint
+    -getPrintHandler() ResultHandler
+    +isAddFilters() boolean
+    +isPrintOnlyOnFailure() boolean
+    +setAddFilters(addFilters: boolean)
+    +setPrint(print: MockMvcPrint)
+    +setPrintOnlyOnFailure(printOnlyOnFailure: boolean)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_DeferredLinesWriter["SpringBootMockMvcBuilderCustomizer.DeferredLinesWriter"] {
+    -BEAN_NAME : String
+    -delegate : LinesWriter
+    -lines : ThreadLocal<List<String>>
+    ~DeferredLinesWriter(context: WebApplicationContext, delegate: LinesWriter)
+    ~clear()
+    ~get(applicationContext: ApplicationContext) DeferredLinesWriter
+    +write(lines: List<String>)
+    ~writeDeferredResult()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_FilterRegistrationBeans["SpringBootMockMvcBuilderCustomizer.FilterRegistrationBeans"] {
+    ~FilterRegistrationBeans(beanFactory: ListableBeanFactory)
+    #addAdaptableBeans(beanFactory: ListableBeanFactory)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_FilterRegistrationBeans_FilterRegistrationBeanAdapter["SpringBootMockMvcBuilderCustomizer.FilterRegistrationBeans.FilterRegistrationBeanAdapter"] {
+    +createRegistrationBean(name: String, source: Filter, totalNumberOfSourceBeans: int) RegistrationBean
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter["SpringBootMockMvcBuilderCustomizer.LinesWriter"] {
+    <<interface>>
+    ~write(lines: List<String>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWritingResultHandler["SpringBootMockMvcBuilderCustomizer.LinesWritingResultHandler"] {
+    -writer : LinesWriter
+    ~LinesWritingResultHandler(writer: LinesWriter)
+    +handle(result: MvcResult)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWritingResultHandler_LinesPrintingResultHandler["SpringBootMockMvcBuilderCustomizer.LinesWritingResultHandler.LinesPrintingResultHandler"] {
+    #LinesPrintingResultHandler()
+    ~write(writer: LinesWriter)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWritingResultHandler_LinesPrintingResultHandler_Printer["SpringBootMockMvcBuilderCustomizer.LinesWritingResultHandler.LinesPrintingResultHandler.Printer"] {
+    -lines : List<String>
+    ~getLines() List<String>
+    +printHeading(heading: String)
+    +printValue(label: String, value: Object)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LoggingLinesWriter["SpringBootMockMvcBuilderCustomizer.LoggingLinesWriter"] {
+    -logger : Log
+    +write(lines: List<String>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_SystemLinesWriter["SpringBootMockMvcBuilderCustomizer.SystemLinesWriter"] {
+    -print : MockMvcPrint
+    ~SystemLinesWriter(print: MockMvcPrint)
+    -getPrintStream() PrintStream
+    +write(lines: List<String>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests["SpringBootMockMvcBuilderCustomizerTests"] {
+    -customizer : SpringBootMockMvcBuilderCustomizer
+    ~customizeShouldAddFilters()
+    ~whenCalledInParallelDeferredLinesWriterSeparatesOutputByThread()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_CapturingLinesWriter["SpringBootMockMvcBuilderCustomizerTests.CapturingLinesWriter"] {
+    ~allWritten : List<List<String>>
+    -monitor : Object
+    +write(lines: List<String>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_FilterConfiguration["SpringBootMockMvcBuilderCustomizerTests.FilterConfiguration"] {
+    ~filterRegistrationBean() FilterRegistrationBean<OtherTestFilter>
+    ~testFilter() TestFilter
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_OtherTestFilter["SpringBootMockMvcBuilderCustomizerTests.OtherTestFilter"] {
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_ServletConfiguration["SpringBootMockMvcBuilderCustomizerTests.ServletConfiguration"] {
+    ~testServlet() TestServlet
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_TestFilter["SpringBootMockMvcBuilderCustomizerTests.TestFilter"] {
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_TestServlet["SpringBootMockMvcBuilderCustomizerTests.TestServlet"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebDriverContextCustomizerFactory["WebDriverContextCustomizerFactory"] {
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebDriverContextCustomizerFactory_Customizer["WebDriverContextCustomizerFactory.Customizer"] {
+    +customizeContext(context: ConfigurableApplicationContext, mergedConfig: MergedContextConfiguration)
+    +equals(obj: Object) boolean
+    +hashCode() int
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebDriverScope["WebDriverScope"] {
+    -BEAN_CLASSES : String[]
+    +NAME : String
+    -WEB_DRIVER_CLASS : String
+    -instances : Map<String, Object>
+    +get(name: String, objectFactory: ObjectFactory<?>) Object
+    +getConversationId() String
+    ~getFrom(context: ApplicationContext) WebDriverScope
+    -postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    +registerDestructionCallback(name: String, callback: Runnable)
+    ~registerWith(context: ConfigurableApplicationContext)
+    +remove(name: String) Object
+    ~reset() boolean
+    +resolveContextualObject(key: String) Object
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebDriverTestExecutionListener["WebDriverTestExecutionListener"] {
+    +afterTestMethod(testContext: TestContext)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTestAutoConfigurationIntegrationTests["WebMvcTestAutoConfigurationIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    ~asyncTaskExecutorWithApplicationTaskExecutor()
+    ~freemarkerAutoConfigurationWasImported()
+    ~groovyTemplatesAutoConfigurationWasImported()
+    ~httpEncodingAutoConfigurationWasImported()
+    ~mustacheAutoConfigurationWasImported()
+    ~oAuth2ClientAutoConfigurationWasImported()
+    ~oAuth2ResourceServerAutoConfigurationWasImported()
+    ~taskExecutionAutoConfigurationWasImported()
+    ~thymeleafAutoConfigurationWasImported()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTestContextBootstrapper["WebMvcTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+    #processMergedContextConfiguration(mergedConfig: MergedContextConfiguration) MergedContextConfiguration
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTestPropertiesIntegrationTests["WebMvcTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilter["WebMvcTypeExcludeFilter"] {
+    -DEFAULT_INCLUDES : Set<Class<?>>
+    -DEFAULT_INCLUDES_AND_CONTROLLER : Set<Class<?>>
+    -NO_CONTROLLERS : Class<?>[]
+    -OPTIONAL_INCLUDES : String[]
+    -controllers : Class<?>[]
+    ~WebMvcTypeExcludeFilter(testClass: Class<?>)
+    #getComponentIncludes() Set<Class<?>>
+    #getDefaultIncludes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests["WebMvcTypeExcludeFilterTests"] {
+    -metadataReaderFactory : MetadataReaderFactory
+    -excludes(filter: WebMvcTypeExcludeFilter, type: Class<?>) boolean
+    ~matchNotUsingDefaultFilters()
+    ~matchWhenHasController()
+    ~matchWhenHasNoControllers()
+    ~matchWithExcludeFilter()
+    ~matchWithIncludeFilter()
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_Controller1["WebMvcTypeExcludeFilterTests.Controller1"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_Controller2["WebMvcTypeExcludeFilterTests.Controller2"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleControllerAdvice["WebMvcTypeExcludeFilterTests.ExampleControllerAdvice"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleDialect["WebMvcTypeExcludeFilterTests.ExampleDialect"] {
+    +getName() String
+  }
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleHandlerInterceptor["WebMvcTypeExcludeFilterTests.ExampleHandlerInterceptor"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleMessageConverter["WebMvcTypeExcludeFilterTests.ExampleMessageConverter"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleModule["WebMvcTypeExcludeFilterTests.ExampleModule"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleRepository["WebMvcTypeExcludeFilterTests.ExampleRepository"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleService["WebMvcTypeExcludeFilterTests.ExampleService"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleWeb["WebMvcTypeExcludeFilterTests.ExampleWeb"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_ExampleWebMvcRegistrations["WebMvcTypeExcludeFilterTests.ExampleWebMvcRegistrations"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_NotUsingDefaultFilters["WebMvcTypeExcludeFilterTests.NotUsingDefaultFilters"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_WithController["WebMvcTypeExcludeFilterTests.WithController"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_WithExcludeFilter["WebMvcTypeExcludeFilterTests.WithExcludeFilter"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_WithIncludeFilter["WebMvcTypeExcludeFilterTests.WithIncludeFilter"]
+  class java_org_springframework_boot_test_autoconfigure_web_servlet_WebMvcTypeExcludeFilterTests_WithNoControllers["WebMvcTypeExcludeFilterTests.WithNoControllers"]
+  java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcSecurityConfiguration_SecurityMockMvcBuilderCustomizer ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcBuilderCustomizer
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer --> java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcPrint : print
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcBuilderCustomizer
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_DeferredLinesWriter --> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter : delegate
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_DeferredLinesWriter ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWritingResultHandler --> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter : writer
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LoggingLinesWriter ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_SystemLinesWriter --> java_org_springframework_boot_test_autoconfigure_web_servlet_MockMvcPrint : print
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_SystemLinesWriter ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests --> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer : customizer
+  java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizerTests_CapturingLinesWriter ..|> java_org_springframework_boot_test_autoconfigure_web_servlet_SpringBootMockMvcBuilderCustomizer_LinesWriter

@@ -1,0 +1,55 @@
+classDiagram
+  class java_org_springframework_boot_web_reactive_error_DefaultErrorAttributes["DefaultErrorAttributes"] {
+    -ERROR_INTERNAL_ATTRIBUTE : String
+    -addStackTrace(errorAttributes: Map<String, Object>, error: Throwable)
+    -determineException(error: Throwable) Throwable
+    -determineHttpStatus(error: Throwable, responseStatusAnnotation: MergedAnnotation<ResponseStatus>) HttpStatus
+    -determineMessage(error: Throwable, responseStatusAnnotation: MergedAnnotation<ResponseStatus>) String
+    +getError(request: ServerRequest) Throwable
+    -getErrorAttributes(request: ServerRequest, includeStackTrace: boolean) Map<String, Object>
+    +getErrorAttributes(request: ServerRequest, options: ErrorAttributeOptions) Map<String, Object>
+    -handleException(errorAttributes: Map<String, Object>, error: Throwable, includeStackTrace: boolean)
+    +storeErrorInformation(error: Throwable, exchange: ServerWebExchange)
+  }
+  class java_org_springframework_boot_web_reactive_error_DefaultErrorAttributesTests["DefaultErrorAttributesTests"] {
+    -NOT_FOUND : ResponseStatusException
+    -errorAttributes : DefaultErrorAttributes
+    -readers : List<HttpMessageReader<?>>
+    ~annotatedResponseStatusCode()
+    ~annotatedResponseStatusCodeWithCustomReasonPhrase()
+    ~annotatedResponseStatusCodeWithExceptionMessage()
+    -buildServerRequest(request: MockServerHttpRequest, error: Throwable) ServerRequest
+    ~defaultStatusCode()
+    ~excludeMessage()
+    ~extractBindingResultErrors()
+    ~extractBindingResultErrorsExcludeMessageAndErrors()
+    ~getError()
+    ~includeException()
+    ~includeLogPrefix()
+    ~includePath()
+    ~includeStatusCode()
+    ~includeTimeStamp()
+    ~includeTrace()
+    ~method(firstParam: String) int
+    ~missingExceptionAttribute()
+    ~notIncludeTrace()
+    ~processResponseStatusException()
+    ~processResponseStatusExceptionWithNoNestedCause()
+  }
+  class java_org_springframework_boot_web_reactive_error_DefaultErrorAttributesTests_Custom2Exception["DefaultErrorAttributesTests.Custom2Exception"]
+  class java_org_springframework_boot_web_reactive_error_DefaultErrorAttributesTests_CustomException["DefaultErrorAttributesTests.CustomException"] {
+    ~CustomException()
+    ~CustomException(message: String)
+  }
+  class java_org_springframework_boot_web_reactive_error_ErrorAttributes["ErrorAttributes"] {
+    <<interface>>
+    ~ERROR_ATTRIBUTE : String
+    ~getError(request: ServerRequest) Throwable
+    ~getErrorAttributes(request: ServerRequest, options: ErrorAttributeOptions) Map<String, Object>
+    ~storeErrorInformation(error: Throwable, exchange: ServerWebExchange)
+  }
+  class java_org_springframework_boot_web_reactive_error_ErrorWebExceptionHandler["ErrorWebExceptionHandler"] {
+    <<interface>>
+  }
+  java_org_springframework_boot_web_reactive_error_DefaultErrorAttributes ..|> java_org_springframework_boot_web_reactive_error_ErrorAttributes
+  java_org_springframework_boot_web_reactive_error_DefaultErrorAttributesTests --* java_org_springframework_boot_web_reactive_error_DefaultErrorAttributes : errorAttributes

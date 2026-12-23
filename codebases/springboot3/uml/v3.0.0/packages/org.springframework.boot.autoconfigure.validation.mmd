@@ -1,0 +1,145 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_validation_PrimaryDefaultValidatorPostProcessor["PrimaryDefaultValidatorPostProcessor"] {
+    -VALIDATOR_BEAN_NAME : String
+    -beanFactory : ConfigurableListableBeanFactory
+    -getAutoConfiguredValidator(registry: BeanDefinitionRegistry) BeanDefinition
+    -hasPrimarySpringValidator() boolean
+    -isTypeMatch(name: String, type: Class<?>) boolean
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfiguration["ValidationAutoConfiguration"] {
+    +defaultValidator(applicationContext: ApplicationContext, customizers: ObjectProvider<ValidationConfigurationCustomizer>) LocalValidatorFactoryBean
+    +methodValidationPostProcessor(environment: Environment, validator: ObjectProvider<Validator>, excludeFilters: ObjectProvider<MethodValidationExcludeFilter>) MethodValidationPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests["ValidationAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~classCanBeExcludedFromValidation()
+    ~configurationCustomizerBeansAreCalledInOrder()
+    -isPrimaryBean(context: AssertableApplicationContext, beanName: String) boolean
+    ~methodValidationPostProcessorValidatorDependencyDoesNotTriggerEarlyInitialization()
+    ~userDefinedMethodValidationPostProcessorTakesPrecedence()
+    ~validationAutoConfigurationShouldConfigureDefaultValidator()
+    ~validationAutoConfigurationWhenUserProvidesDefaultValidatorShouldNotEnablePrimary()
+    ~validationAutoConfigurationWhenUserProvidesJsrValidatorShouldBackOff()
+    ~validationAutoConfigurationWhenUserProvidesPrimarySpringValidatorShouldRemovePrimaryFlag()
+    ~validationAutoConfigurationWhenUserProvidesSpringValidatorShouldCreateJsrValidator()
+    ~validationAutoConfigurationWhenUserProvidesValidatorShouldBackOff()
+    ~validationCanBeConfiguredToUseJdkProxy()
+    ~validationIsEnabled()
+    ~validationIsEnabledInChildContext()
+    ~validationUsesCglibProxy()
+    ~whenUserProvidesPrimarySpringValidatorInParentContextThenAutoConfiguredValidatorIsPrimary()
+    ~whenUserProvidesSpringValidatorInParentContextThenAutoConfiguredValidatorIsPrimary()
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_AnotherSampleService["ValidationAutoConfigurationTests.AnotherSampleService"] {
+    <<interface>>
+    ~doSomething(counter: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_AnotherSampleServiceConfiguration["ValidationAutoConfigurationTests.AnotherSampleServiceConfiguration"] {
+    ~anotherSampleService() AnotherSampleService
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_Config["ValidationAutoConfigurationTests.Config"]
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_ConfigurationCustomizersConfiguration["ValidationAutoConfigurationTests.ConfigurationCustomizersConfiguration"] {
+    ~customizerOne() ValidationConfigurationCustomizer
+    ~customizerTwo() ValidationConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_CustomValidatorConfiguration["ValidationAutoConfigurationTests.CustomValidatorConfiguration"] {
+    ~CustomValidatorConfiguration(someService: SomeService)
+    ~customValidator() Validator
+    ~testBeanPostProcessor() TestBeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_CustomValidatorConfiguration_SomeService["ValidationAutoConfigurationTests.CustomValidatorConfiguration.SomeService"]
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_CustomValidatorConfiguration_SomeServiceConfiguration["ValidationAutoConfigurationTests.CustomValidatorConfiguration.SomeServiceConfiguration"] {
+    ~someService() SomeService
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_CustomValidatorConfiguration_TestBeanPostProcessor["ValidationAutoConfigurationTests.CustomValidatorConfiguration.TestBeanPostProcessor"] {
+    -postProcessed : Set<String>
+    +postProcessAfterInitialization(bean: Object, name: String) Object
+    +postProcessBeforeInitialization(bean: Object, name: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_DefaultAnotherSampleService["ValidationAutoConfigurationTests.DefaultAnotherSampleService"] {
+    +doSomething(counter: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_ExcludedService["ValidationAutoConfigurationTests.ExcludedService"] {
+    ~doSomething(name: String)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_ExcludedServiceConfiguration["ValidationAutoConfigurationTests.ExcludedServiceConfiguration"] {
+    ~excludedService() ExcludedService
+    ~exclusionFilter() MethodValidationExcludeFilter
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_SampleConfiguration["ValidationAutoConfigurationTests.SampleConfiguration"] {
+    ~testMethodValidationPostProcessor() MethodValidationPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_SampleService["ValidationAutoConfigurationTests.SampleService"] {
+    ~doSomething(name: String)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_UserDefinedDefaultValidatorConfig["ValidationAutoConfigurationTests.UserDefinedDefaultValidatorConfig"] {
+    ~defaultValidator() OptionalValidatorFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_UserDefinedJsrValidatorConfig["ValidationAutoConfigurationTests.UserDefinedJsrValidatorConfig"] {
+    ~customValidator() Validator
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_UserDefinedPrimarySpringValidatorConfig["ValidationAutoConfigurationTests.UserDefinedPrimarySpringValidatorConfig"] {
+    ~anotherCustomValidator() org.springframework.validation.Validator
+    ~customValidator() org.springframework.validation.Validator
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_UserDefinedSpringValidatorConfig["ValidationAutoConfigurationTests.UserDefinedSpringValidatorConfig"] {
+    ~anotherCustomValidator() org.springframework.validation.Validator
+    ~customValidator() org.springframework.validation.Validator
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_UserDefinedValidatorConfig["ValidationAutoConfigurationTests.UserDefinedValidatorConfig"] {
+    ~customValidator() OptionalValidatorFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationWithHibernateValidatorMissingElImplTests["ValidationAutoConfigurationWithHibernateValidatorMissingElImplTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~missingElDependencyIsTolerated()
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationWithoutValidatorTests["ValidationAutoConfigurationWithoutValidatorTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~validationIsDisabled()
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidationConfigurationCustomizer["ValidationConfigurationCustomizer"] {
+    <<interface>>
+    ~customize(configuration: Configuration<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapter["ValidatorAdapter"] {
+    -existingBean : boolean
+    -target : SmartValidator
+    ~ValidatorAdapter(target: SmartValidator, existingBean: boolean)
+    +afterPropertiesSet()
+    -create(messageSource: MessageSource) Validator
+    +destroy()
+    +get(applicationContext: ApplicationContext, validator: Validator) Validator
+    -getExisting(applicationContext: ApplicationContext) Validator
+    -getExistingOrCreate(applicationContext: ApplicationContext) Validator
+    +getTarget() Validator
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +supports(clazz: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+    -wrap(validator: Validator, existingBean: boolean) Validator
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapterTests["ValidatorAdapterTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~wrapLocalValidatorFactoryBean()
+    ~wrapperDoesNotInvokeCallbackOnManagedBean()
+    ~wrapperInvokesCallbackOnNonManagedBean()
+    ~wrapperWhenValidationProviderNotPresentShouldNotThrowException()
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapterTests_LocalValidatorFactoryBeanConfig["ValidatorAdapterTests.LocalValidatorFactoryBeanConfig"] {
+    ~validator() LocalValidatorFactoryBean
+    ~wrapper(validator: LocalValidatorFactoryBean) ValidatorAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapterTests_ManagedBeanConfig["ValidatorAdapterTests.ManagedBeanConfig"] {
+    -validator : LocalValidatorFactoryBean
+    ~wrapper() ValidatorAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapterTests_NonManagedBeanConfig["ValidatorAdapterTests.NonManagedBeanConfig"] {
+    -validator : LocalValidatorFactoryBean
+    ~wrapper() ValidatorAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_validation_ValidatorAdapterTests_SampleData["ValidatorAdapterTests.SampleData"] {
+    -counter : int
+    ~SampleData(counter: int)
+  }
+  java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_DefaultAnotherSampleService ..|> java_org_springframework_boot_autoconfigure_validation_ValidationAutoConfigurationTests_AnotherSampleService

@@ -1,0 +1,146 @@
+classDiagram
+  class java_org_springframework_boot_context_embedded_AbstractApplicationLauncher["AbstractApplicationLauncher"] {
+    <<abstract>>
+    -application : Application
+    -httpPort : int
+    -outputLocation : File
+    -process : Process
+    #AbstractApplicationLauncher(application: Application, outputLocation: File)
+    -awaitServerPort(process: Process, serverPortFile: File) int
+    +beforeEach(context: ExtensionContext)
+    ~destroyProcess()
+    #getArguments(archive: File, serverPortFile: File) List<String>
+    #getDescription(packaging: String) String
+    ~getHttpPort() int
+    #getWorkingDirectory() File
+    -startApplication() Process
+  }
+  class java_org_springframework_boot_context_embedded_AbstractApplicationLauncher_ConsoleCopy["AbstractApplicationLauncher.ConsoleCopy"] {
+    -input : InputStream
+    -output : PrintStream
+    ~ConsoleCopy(input: InputStream, output: PrintStream)
+    +run()
+  }
+  class java_org_springframework_boot_context_embedded_Application["Application"] {
+    -container : String
+    -packaging : String
+    ~Application(packaging: String, container: String)
+    ~getArchive() File
+    ~getContainer() String
+    ~getPackaging() String
+  }
+  class java_org_springframework_boot_context_embedded_BootRunApplicationLauncher["BootRunApplicationLauncher"] {
+    -exploded : File
+    ~BootRunApplicationLauncher(application: Application, outputLocation: File)
+    -deleteLauncherClasses()
+    -explodeArchive(archive: File)
+    #getArguments(archive: File, serverPortFile: File) List<String>
+    -getClassesPath(archive: File) String
+    #getDescription(packaging: String) String
+    -getLibPaths(archive: File) List<String>
+    #getWorkingDirectory() File
+    -populateDependencies(archive: File) File
+    -populateSrcMainWebapp()
+    -populateTargetClasses(archive: File) File
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider["EmbeddedServerContainerInvocationContextProvider"] {
+    -CONTAINERS : Set<String>
+    -buildOutput : BuildOutput
+    -launcherCache : Map<String, AbstractApplicationLauncher>
+    -tempDir : Path
+    ~EmbeddedServerContainerInvocationContextProvider()
+    +afterAll(context: ExtensionContext)
+    -cleanupCaches()
+    -getAbstractApplicationLauncher(application: Application, launcherClass: Class<? extends AbstractApplicationLauncher>) AbstractApplicationLauncher
+    -getApplication(annotation: EmbeddedServletContainerTest, container: String) Application
+    -provideTestTemplateInvocationContext(application: Application, launcher: AbstractApplicationLauncher) EmbeddedServletContainerInvocationContext
+    -provideTestTemplateInvocationContexts(annotation: EmbeddedServletContainerTest, application: Application) Stream<EmbeddedServletContainerInvocationContext>
+    +provideTestTemplateInvocationContexts(context: ExtensionContext) Stream<TestTemplateInvocationContext>
+    +supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider_EmbeddedServletContainerInvocationContext["EmbeddedServerContainerInvocationContextProvider.EmbeddedServletContainerInvocationContext"] {
+    -launcher : AbstractApplicationLauncher
+    -name : String
+    ~EmbeddedServletContainerInvocationContext(name: String, launcher: AbstractApplicationLauncher)
+    +getAdditionalExtensions() List<Extension>
+    +getDisplayName(invocationIndex: int) String
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider_RestTemplateParameterResolver["EmbeddedServerContainerInvocationContextProvider.RestTemplateParameterResolver"] {
+    -launcher : AbstractApplicationLauncher
+    -RestTemplateParameterResolver(launcher: AbstractApplicationLauncher)
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServletContainerJarDevelopmentIntegrationTests["EmbeddedServletContainerJarDevelopmentIntegrationTests"] {
+    ~metaInfResourceFromDependencyIsAvailableViaHttp(rest: RestTemplate)
+    ~metaInfResourceFromDependencyIsAvailableViaServletContext(rest: RestTemplate)
+    ~metaInfResourceFromDependencyWithNameThatContainsReservedCharactersIsAvailableViaHttp(rest: RestTemplate)
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServletContainerJarPackagingIntegrationTests["EmbeddedServletContainerJarPackagingIntegrationTests"] {
+    ~applicationClassesAreNotAvailableViaHttp(rest: RestTemplate)
+    ~conditionalOnWarDeploymentBeanIsNotAvailableForEmbeddedServer(rest: RestTemplate)
+    ~launcherIsNotAvailableViaHttp(rest: RestTemplate)
+    ~nestedJarIsNotAvailableViaHttp(rest: RestTemplate)
+    ~nestedMetaInfResourceIsAvailableViaHttp(rest: RestTemplate)
+    ~nestedMetaInfResourceIsAvailableViaServletContext(rest: RestTemplate)
+    ~nestedMetaInfResourceWithNameThatContainsReservedCharactersIsAvailableViaHttp(rest: RestTemplate)
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServletContainerWarDevelopmentIntegrationTests["EmbeddedServletContainerWarDevelopmentIntegrationTests"] {
+    ~loaderClassesAreNotAvailableViaResourcePaths(rest: RestTemplate)
+    ~metaInfResourceFromDependencyIsAvailableViaHttp(rest: RestTemplate)
+    ~metaInfResourceFromDependencyIsAvailableViaServletContext(rest: RestTemplate)
+    ~metaInfResourceFromDependencyWithNameThatContainsReservedCharactersIsAvailableViaHttp(rest: RestTemplate)
+    -readLines(input: String) List<String>
+    ~webappResourcesAreAvailableViaHttp(rest: RestTemplate)
+  }
+  class java_org_springframework_boot_context_embedded_EmbeddedServletContainerWarPackagingIntegrationTests["EmbeddedServletContainerWarPackagingIntegrationTests"] {
+    ~applicationClassesAreNotAvailableViaHttp(rest: RestTemplate)
+    ~conditionalOnWarDeploymentBeanIsNotAvailableForEmbeddedServer(rest: RestTemplate)
+    ~loaderClassesAreNotAvailableViaHttp(rest: RestTemplate)
+    ~loaderClassesAreNotAvailableViaResourcePaths(rest: RestTemplate)
+    ~nestedJarIsNotAvailableViaHttp(rest: RestTemplate)
+    ~nestedMetaInfResourceIsAvailableViaHttp(rest: RestTemplate)
+    ~nestedMetaInfResourceIsAvailableViaServletContext(rest: RestTemplate)
+    ~nestedMetaInfResourceWithNameThatContainsReservedCharactersIsAvailableViaHttp(rest: RestTemplate)
+    -readLines(input: String) List<String>
+    ~webappResourcesAreAvailableViaHttp(rest: RestTemplate)
+  }
+  class java_org_springframework_boot_context_embedded_ExplodedApplicationLauncher["ExplodedApplicationLauncher"] {
+    -exploded : File
+    ~ExplodedApplicationLauncher(application: Application, outputLocation: File)
+    -explodeArchive(archive: File)
+    #getArguments(archive: File, serverPortFile: File) List<String>
+    #getDescription(packaging: String) String
+    #getWorkingDirectory() File
+  }
+  class java_org_springframework_boot_context_embedded_IdeApplicationLauncher["IdeApplicationLauncher"] {
+    -exploded : File
+    ~IdeApplicationLauncher(application: Application, outputLocation: File)
+    -deleteLauncherClasses()
+    -explodeArchive(archive: File, destination: File)
+    -explodedResourcesProject(dependencies: File) File
+    #getArguments(archive: File, serverPortFile: File) List<String>
+    -getClassesPath(archive: File) String
+    #getDescription(packaging: String) String
+    -getLibPaths(archive: File) List<String>
+    #getWorkingDirectory() File
+    -populateBuiltClasses(archive: File) File
+    -populateDependencies(archive: File) File
+    -populateSrcMainWebapp()
+  }
+  class java_org_springframework_boot_context_embedded_PackagedApplicationLauncher["PackagedApplicationLauncher"] {
+    ~PackagedApplicationLauncher(application: Application, outputLocation: File)
+    #getArguments(archive: File, serverPortFile: File) List<String>
+    #getDescription(packaging: String) String
+    #getWorkingDirectory() File
+  }
+  java_org_springframework_boot_context_embedded_AbstractApplicationLauncher --> java_org_springframework_boot_context_embedded_Application : application
+  java_org_springframework_boot_context_embedded_BootRunApplicationLauncher --|> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher
+  java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider --> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher : launcherCache
+  java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider_EmbeddedServletContainerInvocationContext --> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher : launcher
+  java_org_springframework_boot_context_embedded_EmbeddedServerContainerInvocationContextProvider_RestTemplateParameterResolver --> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher : launcher
+  java_org_springframework_boot_context_embedded_ExplodedApplicationLauncher --|> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher
+  java_org_springframework_boot_context_embedded_IdeApplicationLauncher --|> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher
+  java_org_springframework_boot_context_embedded_PackagedApplicationLauncher --|> java_org_springframework_boot_context_embedded_AbstractApplicationLauncher

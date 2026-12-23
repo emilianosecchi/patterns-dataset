@@ -1,0 +1,56 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestContextBootstrapper["DataCassandraTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestIntegrationTests["DataCassandraTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    ~cassandra : CassandraContainer
+    -cassandraTemplate : CassandraTemplate
+    -exampleRepository : ExampleRepository
+    ~cassandraProperties(registry: DynamicPropertyRegistry)
+    ~didNotInjectExampleService()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestIntegrationTests_KeyspaceTestConfiguration["DataCassandraTestIntegrationTests.KeyspaceTestConfiguration"] {
+    ~cqlSession(cqlSessionBuilder: CqlSessionBuilder) CqlSession
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestPropertiesIntegrationTests["DataCassandraTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestPropertiesIntegrationTests_CassandraMockConfiguration["DataCassandraTestPropertiesIntegrationTests.CassandraMockConfiguration"] {
+    ~cqlSession() CqlSession
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestWithIncludeFilterIntegrationTests["DataCassandraTestWithIncludeFilterIntegrationTests"] {
+    ~cassandra : CassandraContainer
+    -exampleRepository : ExampleRepository
+    -service : ExampleService
+    ~cassandraProperties(registry: DynamicPropertyRegistry)
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestWithIncludeFilterIntegrationTests_KeyspaceTestConfiguration["DataCassandraTestWithIncludeFilterIntegrationTests.KeyspaceTestConfiguration"] {
+    ~cqlSession(cqlSessionBuilder: CqlSessionBuilder) CqlSession
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTypeExcludeFilter["DataCassandraTypeExcludeFilter"] {
+    ~DataCassandraTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleCassandraApplication["ExampleCassandraApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleEntity["ExampleEntity"] {
+    -description : String
+    -id : String
+    +getDescription() String
+    +getId() String
+    +setDescription(description: String)
+    +setId(id: String)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleService["ExampleService"] {
+    -cassandraTemplate : CassandraTemplate
+    +ExampleService(cassandraTemplate: CassandraTemplate)
+    +hasRecord(entity: ExampleEntity) boolean
+  }
+  java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_cassandra_DataCassandraTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_cassandra_ExampleService : service

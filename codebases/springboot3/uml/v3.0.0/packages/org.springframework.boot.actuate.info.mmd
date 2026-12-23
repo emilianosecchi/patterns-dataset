@@ -1,0 +1,155 @@
+classDiagram
+  class java_org_springframework_boot_actuate_info_BuildInfoContributor["BuildInfoContributor"] {
+    +BuildInfoContributor(properties: BuildProperties)
+    +contribute(builder: Info.Builder)
+    #postProcessContent(content: Map<String, Object>)
+    #toSimplePropertySource() PropertySource<?>
+  }
+  class java_org_springframework_boot_actuate_info_BuildInfoContributor_BuildInfoContributorRuntimeHints["BuildInfoContributor.BuildInfoContributorRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_info_BuildInfoContributorTests["BuildInfoContributorTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_info_EnvironmentInfoContributor["EnvironmentInfoContributor"] {
+    -STRING_OBJECT_MAP : Bindable<Map<String, Object>>
+    -environment : ConfigurableEnvironment
+    +EnvironmentInfoContributor(environment: ConfigurableEnvironment)
+    +contribute(builder: Info.Builder)
+  }
+  class java_org_springframework_boot_actuate_info_EnvironmentInfoContributorTests["EnvironmentInfoContributorTests"] {
+    -environment : StandardEnvironment
+    -contributeFrom(environment: ConfigurableEnvironment) Info
+    ~extractNoEntry()
+    ~extractOnlyInfoProperty()
+    ~propertiesFromEnvironmentShouldBindCorrectly()
+  }
+  class java_org_springframework_boot_actuate_info_GitInfoContributor["GitInfoContributor"] {
+    +GitInfoContributor(properties: GitProperties)
+    +GitInfoContributor(properties: GitProperties, mode: Mode)
+    +contribute(builder: Info.Builder)
+    #postProcessContent(content: Map<String, Object>)
+    #toSimplePropertySource() PropertySource<?>
+  }
+  class java_org_springframework_boot_actuate_info_GitInfoContributor_GitInfoContributorRuntimeHints["GitInfoContributor.GitInfoContributorRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_info_GitInfoContributorTests["GitInfoContributorTests"] {
+    ~coerceDate()
+    ~shortenCommitId()
+    ~shouldRegisterHints()
+    ~withGitIdAndAbbrev()
+  }
+  class java_org_springframework_boot_actuate_info_Info["Info"] {
+    -details : Map<String, Object>
+    -Info(builder: Builder)
+    +equals(obj: Object) boolean
+    +get(id: String) Object
+    +get(id: String, type: Class<T>) T
+    +getDetails() Map<String, Object>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_info_Info_Builder["Info.Builder"] {
+    -content : Map<String, Object>
+    +Builder()
+    +build() Info
+    +withDetail(key: String, value: Object) Builder
+    +withDetails(details: Map<String, Object>) Builder
+  }
+  class java_org_springframework_boot_actuate_info_InfoContributor["InfoContributor"] {
+    <<interface>>
+    ~contribute(builder: Info.Builder)
+  }
+  class java_org_springframework_boot_actuate_info_InfoEndpoint["InfoEndpoint"] {
+    -infoContributors : List<InfoContributor>
+    +InfoEndpoint(infoContributors: List<InfoContributor>)
+    +info() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_info_InfoEndpointTests["InfoEndpointTests"] {
+    ~info()
+    ~infoWithNoContributorsProducesEmptyMap()
+  }
+  class java_org_springframework_boot_actuate_info_InfoEndpointWebIntegrationTests["InfoEndpointWebIntegrationTests"] {
+    ~info(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_info_InfoEndpointWebIntegrationTests_TestConfiguration["InfoEndpointWebIntegrationTests.TestConfiguration"] {
+    ~beanName1() InfoContributor
+    ~beanName2() InfoContributor
+    ~endpoint(infoContributors: ObjectProvider<InfoContributor>) InfoEndpoint
+  }
+  class java_org_springframework_boot_actuate_info_InfoPropertiesInfoContributor["InfoPropertiesInfoContributor"] {
+    <<abstract>>
+    -STRING_OBJECT_MAP : Bindable<Map<String, Object>>
+    -mode : Mode
+    -properties : T
+    #InfoPropertiesInfoContributor(properties: T, mode: Mode)
+    #copyIfSet(target: Properties, key: String)
+    #extractContent(propertySource: PropertySource<?>) Map<String, Object>
+    #generateContent() Map<String, Object>
+    #getMode() Mode
+    #getNestedMap(map: Map<String, Object>, key: String) Map<String, Object>
+    #getProperties() T
+    #postProcessContent(content: Map<String, Object>)
+    #replaceValue(content: Map<String, Object>, key: String, value: Object)
+    #toPropertySource() PropertySource<?>
+    #toSimplePropertySource() PropertySource<?>
+  }
+  class java_org_springframework_boot_actuate_info_InfoPropertiesInfoContributor_Mode["InfoPropertiesInfoContributor.Mode"]
+  class java_org_springframework_boot_actuate_info_InfoTests["InfoTests"] {
+    ~infoIsImmutable()
+    ~infoTakesCopyOfMap()
+  }
+  class java_org_springframework_boot_actuate_info_JavaInfoContributor["JavaInfoContributor"] {
+    -javaInfo : JavaInfo
+    +JavaInfoContributor()
+    +contribute(builder: Builder)
+  }
+  class java_org_springframework_boot_actuate_info_JavaInfoContributor_JavaInfoContributorRuntimeHints["JavaInfoContributor.JavaInfoContributorRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_info_JavaInfoContributorTests["JavaInfoContributorTests"] {
+    ~javaInfoShouldBeAdded()
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_info_MapInfoContributor["MapInfoContributor"] {
+    -info : Map<String, Object>
+    +MapInfoContributor(info: Map<String, Object>)
+    +contribute(builder: Info.Builder)
+  }
+  class java_org_springframework_boot_actuate_info_OsInfoContributor["OsInfoContributor"] {
+    -osInfo : OsInfo
+    +OsInfoContributor()
+    +contribute(builder: Info.Builder)
+  }
+  class java_org_springframework_boot_actuate_info_OsInfoContributor_OsInfoContributorRuntimeHints["OsInfoContributor.OsInfoContributorRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_info_OsInfoContributorTests["OsInfoContributorTests"] {
+    ~osInfoShouldBeAdded()
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_info_SimpleInfoContributor["SimpleInfoContributor"] {
+    -detail : Object
+    -prefix : String
+    +SimpleInfoContributor(prefix: String, detail: Object)
+    +contribute(builder: Info.Builder)
+  }
+  class java_org_springframework_boot_actuate_info_SimpleInfoContributorTests["SimpleInfoContributorTests"] {
+    -contributeFrom(prefix: String, detail: Object) Info
+    ~mapSimpleObject()
+    ~prefixIsMandatory()
+  }
+  java_org_springframework_boot_actuate_info_BuildInfoContributor --|> java_org_springframework_boot_actuate_info_InfoPropertiesInfoContributor
+  java_org_springframework_boot_actuate_info_EnvironmentInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor
+  java_org_springframework_boot_actuate_info_GitInfoContributor --|> java_org_springframework_boot_actuate_info_InfoPropertiesInfoContributor
+  java_org_springframework_boot_actuate_info_InfoEndpoint --> java_org_springframework_boot_actuate_info_InfoContributor : infoContributors
+  java_org_springframework_boot_actuate_info_InfoPropertiesInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor
+  java_org_springframework_boot_actuate_info_JavaInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor
+  java_org_springframework_boot_actuate_info_MapInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor
+  java_org_springframework_boot_actuate_info_OsInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor
+  java_org_springframework_boot_actuate_info_SimpleInfoContributor ..|> java_org_springframework_boot_actuate_info_InfoContributor

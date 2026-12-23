@@ -1,0 +1,39 @@
+classDiagram
+  class java_io_spring_concourse_releasescripts_command_Command["Command"] {
+    <<interface>>
+    ~getName() String
+    ~run(args: ApplicationArguments)
+  }
+  class java_io_spring_concourse_releasescripts_command_CommandProcessor["CommandProcessor"] {
+    -commands : List<Command>
+    -logger : Logger
+    +CommandProcessor(commands: List<Command>)
+    +run(args: ApplicationArguments)
+  }
+  class java_io_spring_concourse_releasescripts_command_PromoteCommand["PromoteCommand"] {
+    -logger : Logger
+    -objectMapper : ObjectMapper
+    -service : ArtifactoryService
+    +PromoteCommand(service: ArtifactoryService, objectMapper: ObjectMapper)
+    +run(args: ApplicationArguments)
+  }
+  class java_io_spring_concourse_releasescripts_command_PublishToCentralCommand["PublishToCentralCommand"] {
+    -logger : Logger
+    -objectMapper : ObjectMapper
+    -sonatype : SonatypeService
+    +PublishToCentralCommand(sonatype: SonatypeService, objectMapper: ObjectMapper)
+    +getName() String
+    +run(args: ApplicationArguments)
+  }
+  class java_io_spring_concourse_releasescripts_command_PublishToSdkmanCommand["PublishToSdkmanCommand"] {
+    -PUBLISH_TO_SDKMAN_COMMAND : String
+    -logger : Logger
+    -service : SdkmanService
+    +PublishToSdkmanCommand(service: SdkmanService)
+    +getName() String
+    +run(args: ApplicationArguments)
+  }
+  java_io_spring_concourse_releasescripts_command_CommandProcessor --> java_io_spring_concourse_releasescripts_command_Command : commands
+  java_io_spring_concourse_releasescripts_command_PromoteCommand ..|> java_io_spring_concourse_releasescripts_command_Command
+  java_io_spring_concourse_releasescripts_command_PublishToCentralCommand ..|> java_io_spring_concourse_releasescripts_command_Command
+  java_io_spring_concourse_releasescripts_command_PublishToSdkmanCommand ..|> java_io_spring_concourse_releasescripts_command_Command

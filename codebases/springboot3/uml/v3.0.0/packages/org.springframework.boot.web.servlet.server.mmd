@@ -1,0 +1,435 @@
+classDiagram
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory["AbstractServletWebServerFactory"] {
+    <<abstract>>
+    -contextPath : String
+    -cookieSameSiteSuppliers : List<CookieSameSiteSupplier>
+    -displayName : String
+    -documentRoot : DocumentRoot
+    -initParameters : Map<String, String>
+    -initializers : List<ServletContextInitializer>
+    -jsp : Jsp
+    -localeCharsetMappings : Map<Locale, Charset>
+    #logger : Log
+    -mimeMappings : MimeMappings
+    -registerDefaultServlet : boolean
+    -session : Session
+    -staticResourceJars : StaticResourceJars
+    -webListenerClassNames : Set<String>
+    +AbstractServletWebServerFactory()
+    +AbstractServletWebServerFactory(contextPath: String, port: int)
+    +AbstractServletWebServerFactory(port: int)
+    +addCookieSameSiteSuppliers()
+    +addInitializers()
+    +addWebListeners()
+    -checkContextPath(contextPath: String)
+    +getContextPath() String
+    +getCookieSameSiteSuppliers() List<CookieSameSiteSupplier>
+    +getDisplayName() String
+    +getDocumentRoot() File
+    +getInitParameters() Map<String, String>
+    +getJsp() Jsp
+    +getLocaleCharsetMappings() Map<Locale, Charset>
+    +getMimeMappings() MimeMappings
+    +getSession() Session
+    #getUrlsOfJarsWithMetaInfResources() List<URL>
+    #getValidDocumentRoot() File
+    #getValidSessionStoreDir() File
+    #getValidSessionStoreDir(mkdirs: boolean) File
+    #getWebListenerClassNames() Set<String>
+    +isRegisterDefaultServlet() boolean
+    #mergeInitializers() ServletContextInitializer[]
+    +setContextPath(contextPath: String)
+    +setCookieSameSiteSuppliers(cookieSameSiteSuppliers: List<? extends CookieSameSiteSupplier>)
+    +setDisplayName(displayName: String)
+    +setDocumentRoot(documentRoot: File)
+    +setInitParameters(initParameters: Map<String, String>)
+    +setInitializers(initializers: List<? extends ServletContextInitializer>)
+    +setJsp(jsp: Jsp)
+    +setLocaleCharsetMappings(localeCharsetMappings: Map<Locale, Charset>)
+    +setMimeMappings(mimeMappings: MimeMappings)
+    +setRegisterDefaultServlet(registerDefaultServlet: boolean)
+    +setSession(session: Session)
+    #shouldRegisterJspServlet() boolean
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory_SessionConfiguringInitializer["AbstractServletWebServerFactory.SessionConfiguringInitializer"] {
+    -session : Session
+    ~SessionConfiguringInitializer(session: Session)
+    -configureSessionCookie(config: SessionCookieConfig)
+    +onStartup(servletContext: ServletContext)
+    -unwrap(modes: Set<Session.SessionTrackingMode>) Set<jakarta.servlet.SessionTrackingMode>
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests["AbstractServletWebServerFactoryTests"] {
+    <<abstract>>
+    -httpClientBuilder : Supplier<HttpClientBuilder>
+    -httpClientContext : HttpClientContext
+    #tempDir : File
+    #webServer : WebServer
+    #addConnector(port: int, factory: AbstractServletWebServerFactory)
+    -addTestTxtFile(factory: AbstractServletWebServerFactory)
+    #assertForwardHeaderIsUsed(factory: ServletWebServerFactory)
+    #assertThatSslWithInvalidAliasCallFails(call: ThrowingCallable)
+    ~basicSslFromClassPath()
+    ~basicSslFromFileSystem()
+    ~cannotReadClassPathFiles()
+    ~compressionOfResponseToGetRequest()
+    ~compressionOfResponseToPostRequest()
+    ~compressionWithoutContentSizeHeader()
+    ~contextPathIsLoggedOnStartup(output: CapturedOutput)
+    ~contextPathMustNotEndWithSlash()
+    ~contextPathMustStartWithSlash()
+    ~contextRootPathMustNotBeSlash()
+    ~cookieSameSiteSuppliers()
+    -createHttpComponentsRequestFactory(socketFactory: SSLConnectionSocketFactory) HttpComponentsClientHttpRequestFactory
+    ~customServerHeader()
+    ~defaultSessionTimeout()
+    ~disableJspServletRegistration()
+    -doTestCompression(contentSize: int, mimeTypes: String[], excludedUserAgents: String[]) boolean
+    -doTestCompression(contentSize: int, mimeTypes: String[], excludedUserAgents: String[], method: HttpMethod) boolean
+    #doWithBlockedPort(action: BlockedPortAction)
+    -doWithRetry(action: Callable<T>) T
+    ~documentRoot()
+    ~emptyServerWhenPortIsMinusOne()
+    ~errorPage()
+    ~errorPageFromPutRequest()
+    -errorServletRegistration() ServletContextInitializer
+    #exampleServletRegistration() ServletContextInitializer
+    ~exceptionThrownOnLoadFailureIsRethrown()
+    ~faultyFilterCausesStartFailure()
+    #getActualMimeMappings() Map<String, String>
+    #getCharset(locale: Locale) Charset
+    #getClientResponse(url: String) ClientHttpResponse
+    #getClientResponse(url: String, method: HttpMethod) ClientHttpResponse
+    #getClientResponse(url: String, method: HttpMethod, requestFactory: HttpComponentsClientHttpRequestFactory) ClientHttpResponse
+    #getFactory() AbstractServletWebServerFactory
+    #getJspServlet() org.apache.jasper.servlet.JspServlet
+    #getLocalUrl(port: int, resourcePath: String) String
+    #getLocalUrl(resourcePath: String) String
+    #getLocalUrl(scheme: String, resourcePath: String) String
+    #getResponse(url: String) String
+    #getResponse(url: String, method: HttpMethod) String
+    #getResponse(url: String, method: HttpMethod, requestFactory: HttpComponentsClientHttpRequestFactory) String
+    #getResponse(url: String, requestFactory: HttpComponentsClientHttpRequestFactory) String
+    -getSsl(cert: String, privateKey: String) Ssl
+    #getSsl(clientAuth: ClientAuth, keyPassword: String, keyAlias: String, keyStore: String) Ssl
+    -getSsl(clientAuth: ClientAuth, keyPassword: String, keyAlias: String, keyStore: String, trustStore: String, supportedProtocols: String[], ciphers: String[]) Ssl
+    #getSsl(clientAuth: ClientAuth, keyPassword: String, keyStore: String) Ssl
+    -getSsl(clientAuth: ClientAuth, keyPassword: String, keyStore: String, trustStore: String, supportedProtocols: String[], ciphers: String[]) Ssl
+    -getStoreType(keyStore: String) String
+    ~getValidSessionStoreWhenSessionStoreIsRelative()
+    ~getValidSessionStoreWhenSessionStoreNotSet()
+    ~getValidSessionStoreWhenSessionStoreReferencesFile()
+    #handleExceptionCausedByBlockedPortOnPrimaryConnector(ex: RuntimeException, blockedPort: int)
+    #handleExceptionCausedByBlockedPortOnSecondaryConnector(ex: RuntimeException, blockedPort: int)
+    #initiateGetRequest(httpClient: HttpClient, port: int, path: String) Future<Object>
+    #initiateGetRequest(port: int, path: String) Future<Object>
+    #isCookieCommentSupported() boolean
+    ~jspServletInitParameters()
+    ~jspServletIsNotInDevelopmentModeByDefault()
+    ~loadOnStartAfterContextIsInitialized()
+    -loadStore() KeyStore
+    -loadStore(keyStore: KeyStore, resource: Resource)
+    ~localeCharsetMappingsAreConfigured()
+    ~malformedAddress()
+    ~mimeMappingsAreCorrectlyConfigured()
+    ~mimeType()
+    ~multipleConfigurations()
+    ~noCompressionForMimeType()
+    ~noCompressionForSmallResponse()
+    #noCompressionForUserAgent()
+    ~pemKeyStoreAndTrustStore()
+    ~persistSession()
+    ~persistSessionInSpecificSessionStoreDir()
+    ~pkcs12KeyStoreAndTrustStore()
+    #portClashOfPrimaryConnectorResultsInPortInUseException()
+    ~portClashOfSecondaryConnectorResultsInPortInUseException()
+    ~portIsMinusOneWhenConnectionIsClosed()
+    ~rootServletContextResource()
+    ~serverHeaderCanBeCustomizedWhenUsingSsl()
+    ~serverHeaderIsDisabledByDefault()
+    ~serverHeaderIsDisabledByDefaultWhenUsingSsl()
+    ~servletContextListenerContextDestroyedIsCalledWhenContainerIsStopped()
+    ~sessionConfiguration()
+    ~sessionCookieConfiguration()
+    ~sessionCookieSameSiteAttributeCanBeConfiguredAndOnlyAffectsSessionCookies(sameSite: SameSite)
+    ~sessionCookieSameSiteAttributeCanBeConfiguredAndOnlyAffectsSessionCookiesWhenUsingCustomName(sameSite: SameSite)
+    #sessionServletRegistration() ServletContextInitializer
+    -setUpFactoryForCompression(contentSize: int, mimeTypes: String[], excludedUserAgents: String[]) String
+    ~specificContextRoot()
+    ~specificPort()
+    ~sslDisabled()
+    ~sslGetScheme()
+    ~sslKeyAlias()
+    ~sslNeedsClientAuthenticationFailsWithoutClientCertificate()
+    ~sslNeedsClientAuthenticationSucceedsWithClientCertificate()
+    ~sslSessionTracking()
+    ~sslWantsClientAuthenticationSucceedsWithClientCertificate()
+    ~sslWantsClientAuthenticationSucceedsWithoutClientCertificate()
+    ~sslWithCustomSslStoreProvider()
+    ~sslWithInvalidAliasFailsDuringStartup()
+    ~startBlocksUntilReadyToServe()
+    ~startCalledTwice(output: CapturedOutput)
+    ~startServlet()
+    ~startServletAndFilter()
+    ~stopCalledTwice()
+    ~stopServlet()
+    ~tearDown()
+    #testBasicSslWithKeyStore(keyStore: String)
+    #testRestrictedSSLProtocolsAndCipherSuites(protocols: String[], ciphers: String[])
+    ~whenARequestIsActiveAfterGracefulShutdownEndsThenStopWillComplete()
+    ~whenARequestIsActiveThenStopWillComplete()
+    ~whenARequestRemainsInFlightThenShutDownGracefullyDoesNotInvokeCallbackUntilTheRequestCompletes()
+    ~whenAnAsyncRequestRemainsInFlightThenShutDownGracefullyDoesNotInvokeCallbackUntilRequestCompletes()
+    #whenHttp2IsEnabledAndSslIsDisabledThenH2cCanBeUsed()
+    #whenHttp2IsEnabledAndSslIsDisabledThenHttp11CanStillBeUsed()
+    ~whenThereAreNoInFlightRequestsShutDownGracefullyInvokesCallbackWithIdle()
+    -wrapsFailingServletException(ex: WebServerException)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_BlockedPortAction["AbstractServletWebServerFactoryTests.BlockedPortAction"] {
+    <<interface>>
+    ~run(port: int)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_Blocker["AbstractServletWebServerFactoryTests.Blocker"] {
+    -block : boolean
+    -monitor : Object
+    -await()
+    -clear()
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_BlockingAsyncServlet["AbstractServletWebServerFactoryTests.BlockingAsyncServlet"] {
+    -blockers : BlockingQueue<Blocker>
+    -admitOne()
+    -awaitQueue()
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_BlockingServlet["AbstractServletWebServerFactoryTests.BlockingServlet"] {
+    -blockers : BlockingQueue<Blocker>
+    +BlockingServlet()
+    +admitOne()
+    +awaitQueue()
+    +awaitQueue(size: int)
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_CookieServlet["AbstractServletWebServerFactoryTests.CookieServlet"] {
+    -addSupplierTestCookies : boolean
+    ~CookieServlet(addSupplierTestCookies: boolean)
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_FailingServlet["AbstractServletWebServerFactoryTests.FailingServlet"] {
+    +init()
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_FailingServletContextListener["AbstractServletWebServerFactoryTests.FailingServletContextListener"] {
+    +contextInitialized(sce: ServletContextEvent)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_FailingServletException["AbstractServletWebServerFactoryTests.FailingServletException"] {
+    ~FailingServletException()
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_InitCountingServlet["AbstractServletWebServerFactoryTests.InitCountingServlet"] {
+    -initCount : int
+    ~getInitCount() int
+    +init()
+    +service(req: ServletRequest, res: ServletResponse)
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_SerialNumberValidatingTrustSelfSignedStrategy["AbstractServletWebServerFactoryTests.SerialNumberValidatingTrustSelfSignedStrategy"] {
+    -serialNumber : String
+    -SerialNumberValidatingTrustSelfSignedStrategy(serialNumber: String)
+    +isTrusted(chain: X509Certificate[], authType: String) boolean
+  }
+  class java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_TestGzipInputStreamFactory["AbstractServletWebServerFactoryTests.TestGzipInputStreamFactory"] {
+    -requested : AtomicBoolean
+    +create(in: InputStream) InputStream
+    ~wasCompressionUsed() boolean
+  }
+  class java_org_springframework_boot_web_servlet_server_ConfigurableServletWebServerFactory["ConfigurableServletWebServerFactory"] {
+    <<interface>>
+    ~addCookieSameSiteSuppliers()
+    ~addInitializers()
+    ~setContextPath(contextPath: String)
+    ~setCookieSameSiteSuppliers(cookieSameSiteSuppliers: List<? extends CookieSameSiteSupplier>)
+    ~setDisplayName(displayName: String)
+    ~setDocumentRoot(documentRoot: File)
+    ~setInitParameters(initParameters: Map<String, String>)
+    ~setInitializers(initializers: List<? extends ServletContextInitializer>)
+    ~setJsp(jsp: Jsp)
+    ~setLocaleCharsetMappings(localeCharsetMappings: Map<Locale, Charset>)
+    ~setMimeMappings(mimeMappings: MimeMappings)
+    ~setRegisterDefaultServlet(registerDefaultServlet: boolean)
+    ~setSession(session: Session)
+  }
+  class java_org_springframework_boot_web_servlet_server_CookieSameSiteSupplier["CookieSameSiteSupplier"] {
+    <<interface>>
+    ~getSameSite(cookie: Cookie) SameSite
+    ~of(sameSite: SameSite) CookieSameSiteSupplier
+    ~ofLax() CookieSameSiteSupplier
+    ~ofNone() CookieSameSiteSupplier
+    ~ofStrict() CookieSameSiteSupplier
+    ~when(predicate: Predicate<Cookie>) CookieSameSiteSupplier
+    ~whenHasName(name: String) CookieSameSiteSupplier
+    ~whenHasName(nameSupplier: Supplier<String>) CookieSameSiteSupplier
+    ~whenHasNameMatching(pattern: Pattern) CookieSameSiteSupplier
+    ~whenHasNameMatching(regex: String) CookieSameSiteSupplier
+  }
+  class java_org_springframework_boot_web_servlet_server_CookieSameSiteSupplierTests["CookieSameSiteSupplierTests"] {
+    ~ofLaxSuppliesLax()
+    ~ofNoneSuppliesNone()
+    ~ofStrictSuppliesStrict()
+    ~ofSuppliesValue()
+    ~ofWhenNullThrowsException()
+    ~whenHasNameMatchingPatternWhenNameDoesNotMatchDoesNotCallGetSameSite()
+    ~whenHasNameMatchingPatternWhenNameMatchesCallsGetSameSite()
+    ~whenHasNameMatchingPatternWhenPatternIsNullThrowsException()
+    ~whenHasNameMatchingRegexWhenNameDoesNotMatchDoesNotCallGetSameSite()
+    ~whenHasNameMatchingRegexWhenNameMatchesCallsGetSameSite()
+    ~whenHasNameMatchingRegexWhenRegexIsEmptyThrowsException()
+    ~whenHasNameMatchingRegexWhenRegexIsNullThrowsException()
+    ~whenHasNameWhenNameDoesNotMatchDoesNotCallGetSameSite()
+    ~whenHasNameWhenNameIsEmptyThrowsException()
+    ~whenHasNameWhenNameIsNullThrowsException()
+    ~whenHasNameWhenNameMatchesCallsGetSameSite()
+    ~whenHasSuppliedNameWhenNameDoesNotMatchDoesNotCallGetSameSite()
+    ~whenHasSuppliedNameWhenNameIsNullThrowsException()
+    ~whenHasSuppliedNameWhenNameMatchesCallsGetSameSite()
+    ~whenWhenPredicateDoesNotMatchDoesNotCallGetSameSite()
+    ~whenWhenPredicateIsNullThrowsException()
+    ~whenWhenPredicateMatchesCallsGetSameSite()
+  }
+  class java_org_springframework_boot_web_servlet_server_DocumentRoot["DocumentRoot"] {
+    -COMMON_DOC_ROOTS : String[]
+    -directory : File
+    -logger : Log
+    ~DocumentRoot(logger: Log)
+    -getArchiveFileDocumentRoot(extension: String) File
+    -getCodeSourceArchive() File
+    ~getCodeSourceArchive(codeSource: CodeSource) File
+    -getCommonDocumentRoot() File
+    ~getDirectory() File
+    -getExplodedWarFileDocumentRoot() File
+    ~getExplodedWarFileDocumentRoot(codeSourceFile: File) File
+    ~getValidDirectory() File
+    -getWarFileDocumentRoot() File
+    -logNoDocumentRoots()
+    ~setDirectory(directory: File)
+  }
+  class java_org_springframework_boot_web_servlet_server_DocumentRootTests["DocumentRootTests"] {
+    -documentRoot : DocumentRoot
+    ~tempDir : File
+    ~codeSourceArchivePath()
+    ~codeSourceArchivePathContainingSpaces()
+    ~explodedWarFileDocumentRootWhenRunningFromExplodedWar()
+    ~explodedWarFileDocumentRootWhenRunningFromPackagedWar()
+  }
+  class java_org_springframework_boot_web_servlet_server_Encoding["Encoding"] {
+    +DEFAULT_CHARSET : Charset
+    -charset : Charset
+    -force : Boolean
+    -forceRequest : Boolean
+    -forceResponse : Boolean
+    -mapping : Map<Locale, Charset>
+    +getCharset() Charset
+    +getMapping() Map<Locale, Charset>
+    +isForce() boolean
+    +isForceRequest() boolean
+    +isForceResponse() boolean
+    +setCharset(charset: Charset)
+    +setForce(force: boolean)
+    +setForceRequest(forceRequest: boolean)
+    +setForceResponse(forceResponse: boolean)
+    +setMapping(mapping: Map<Locale, Charset>)
+    +shouldForce(type: Type) boolean
+  }
+  class java_org_springframework_boot_web_servlet_server_Encoding_Type["Encoding.Type"]
+  class java_org_springframework_boot_web_servlet_server_Jsp["Jsp"] {
+    -className : String
+    -initParameters : Map<String, String>
+    -registered : boolean
+    +Jsp()
+    +getClassName() String
+    +getInitParameters() Map<String, String>
+    +getRegistered() boolean
+    +setClassName(className: String)
+    +setInitParameters(initParameters: Map<String, String>)
+    +setRegistered(registered: boolean)
+  }
+  class java_org_springframework_boot_web_servlet_server_MockServletWebServerFactory["MockServletWebServerFactory"] {
+    -webServer : MockServletWebServer
+    +getRegisteredFilter(index: int) RegisteredFilter
+    +getRegisteredServlet(index: int) RegisteredServlet
+    +getServletContext() ServletContext
+    +getWebServer() WebServer
+    +getWebServer() MockServletWebServer
+  }
+  class java_org_springframework_boot_web_servlet_server_MockServletWebServerFactory_MockServletWebServer["MockServletWebServerFactory.MockServletWebServer"] {
+    ~MockServletWebServer(initializers: ServletContextInitializer[], port: int)
+    +start()
+  }
+  class java_org_springframework_boot_web_servlet_server_ServletWebServerFactory["ServletWebServerFactory"] {
+    <<interface>>
+    ~getWebServer() WebServer
+  }
+  class java_org_springframework_boot_web_servlet_server_Session["Session"] {
+    -cookie : Cookie
+    -persistent : boolean
+    -sessionStoreDirectory : SessionStoreDirectory
+    -storeDir : File
+    -timeout : Duration
+    -trackingModes : Set<Session.SessionTrackingMode>
+    +getCookie() Cookie
+    ~getSessionStoreDirectory() SessionStoreDirectory
+    +getStoreDir() File
+    +getTimeout() Duration
+    +getTrackingModes() Set<Session.SessionTrackingMode>
+    +isPersistent() boolean
+    +setPersistent(persistent: boolean)
+    +setStoreDir(storeDir: File)
+    +setTimeout(timeout: Duration)
+    +setTrackingModes(trackingModes: Set<Session.SessionTrackingMode>)
+  }
+  class java_org_springframework_boot_web_servlet_server_Session_Cookie["Session.Cookie"] {
+    -comment : String
+    +getComment() String
+    +setComment(comment: String)
+  }
+  class java_org_springframework_boot_web_servlet_server_Session_SessionTrackingMode["Session.SessionTrackingMode"]
+  class java_org_springframework_boot_web_servlet_server_SessionStoreDirectory["SessionStoreDirectory"] {
+    -directory : File
+    -assertDirectory(mkdirs: boolean, dir: File)
+    ~getDirectory() File
+    ~getValidDirectory(mkdirs: boolean) File
+    ~setDirectory(directory: File)
+  }
+  class java_org_springframework_boot_web_servlet_server_StaticResourceJars["StaticResourceJars"] {
+    -addUrl(urls: List<URL>, url: URL)
+    -addUrlConnection(urls: List<URL>, url: URL, connection: URLConnection)
+    -addUrlFile(urls: List<URL>, url: URL, file: File)
+    ~getUrls() List<URL>
+    ~getUrlsFrom() List<URL>
+    -isResourcesJar(connection: JarURLConnection) boolean
+    -isResourcesJar(file: File) boolean
+    -isResourcesJar(jar: JarFile) boolean
+    -toFile(url: URL) File
+    -toUrl(classPathEntry: String) URL
+  }
+  class java_org_springframework_boot_web_servlet_server_StaticResourceJarsTests["StaticResourceJarsTests"] {
+    ~tempDir : File
+    -createJar(name: String) File
+    -createJar(name: String, customizer: Consumer<JarOutputStream>) File
+    -createResourcesJar(name: String) File
+    ~excludeJarWithoutStaticResources()
+    ~ignoreWildcardUrls()
+    ~includeJarWithStaticResources()
+    ~includeJarWithStaticResourcesWithPlusInItsPath()
+    ~includeJarWithStaticResourcesWithUrlEncodedSpaces()
+    ~uncPathsAreTolerated()
+  }
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory --> java_org_springframework_boot_web_servlet_server_CookieSameSiteSupplier : cookieSameSiteSuppliers
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory --* java_org_springframework_boot_web_servlet_server_DocumentRoot : documentRoot
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory --* java_org_springframework_boot_web_servlet_server_Jsp : jsp
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory --* java_org_springframework_boot_web_servlet_server_Session : session
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory --* java_org_springframework_boot_web_servlet_server_StaticResourceJars : staticResourceJars
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory ..|> java_org_springframework_boot_web_servlet_server_ConfigurableServletWebServerFactory
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory_SessionConfiguringInitializer --> java_org_springframework_boot_web_servlet_server_Session : session
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_BlockingAsyncServlet --> java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_Blocker : blockers
+  java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_BlockingServlet --> java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactoryTests_Blocker : blockers
+  java_org_springframework_boot_web_servlet_server_ConfigurableServletWebServerFactory --|> java_org_springframework_boot_web_servlet_server_ServletWebServerFactory
+  java_org_springframework_boot_web_servlet_server_DocumentRootTests --* java_org_springframework_boot_web_servlet_server_DocumentRoot : documentRoot
+  java_org_springframework_boot_web_servlet_server_MockServletWebServerFactory --|> java_org_springframework_boot_web_servlet_server_AbstractServletWebServerFactory
+  java_org_springframework_boot_web_servlet_server_Session --> java_org_springframework_boot_web_servlet_server_Session_SessionTrackingMode : trackingModes
+  java_org_springframework_boot_web_servlet_server_Session --* java_org_springframework_boot_web_servlet_server_SessionStoreDirectory : sessionStoreDirectory

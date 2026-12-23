@@ -1,0 +1,408 @@
+classDiagram
+  class java_org_springframework_boot_devtools_restart_AgentReloader["AgentReloader"] {
+    <<abstract>>
+    -AGENT_CLASSES : Set<String>
+    -AgentReloader()
+    +isActive() boolean
+    -isActive(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_devtools_restart_ChangeableUrls["ChangeableUrls"] {
+    -logger : Log
+    -urls : List<URL>
+    -ChangeableUrls()
+    ~fromClassLoader(classLoader: ClassLoader) ChangeableUrls
+    ~fromUrls() ChangeableUrls
+    ~fromUrls(urls: Collection<URL>) ChangeableUrls
+    -getUrlsFromClassPathOfJarManifestIfPossible(url: URL) List<URL>
+    -getUrlsFromManifestClassPathAttribute(jarUrl: URL, jarFile: JarFile) List<URL>
+    -isDirectoryUrl(urlString: String) boolean
+    +iterator() Iterator<URL>
+    ~size() int
+    ~toArray() URL[]
+    ~toList() List<URL>
+    +toString() String
+    -toURL(classPathEntry: String) URL
+    -urlsFromClassLoader(classLoader: ClassLoader) URL[]
+  }
+  class java_org_springframework_boot_devtools_restart_ChangeableUrlsTests["ChangeableUrlsTests"] {
+    ~tempDir : File
+    ~directoryUrl()
+    ~fileUrl()
+    ~httpUrl()
+    ~httpsUrl()
+    -makeJarFileWithNoManifest() URL
+    -makeJarFileWithUrlsInManifestClassPath() File
+    -makeUrl(name: String) URL
+    ~skipsUrls()
+    ~urlsFromJarClassPathAreConsidered()
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver["ClassLoaderFilesResourcePatternResolver"] {
+    -LOCATION_PATTERN_PREFIXES : String[]
+    -WEB_CONTEXT_CLASS : String
+    -antPathMatcher : PathMatcher
+    -classLoaderFiles : ClassLoaderFiles
+    -patternResolverDelegate : ResourcePatternResolver
+    ~ClassLoaderFilesResourcePatternResolver(applicationContext: AbstractApplicationContext, classLoaderFiles: ClassLoaderFiles)
+    -getAdditionalResources(locationPattern: String) List<Resource>
+    +getClassLoader() ClassLoader
+    +getResource(location: String) Resource
+    -getResourcePatternResolverFactory() ResourcePatternResolverFactory
+    +getResources(locationPattern: String) Resource[]
+    -isDeleted(resource: Resource) boolean
+    -retrieveResourceLoader(applicationContext: ApplicationContext) ResourceLoader
+    -trimLocationPattern(pattern: String) String
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_ApplicationContextResourceLoader["ClassLoaderFilesResourcePatternResolver.ApplicationContextResourceLoader"] {
+    -protocolResolvers : Supplier<Collection<ProtocolResolver>>
+    ~ApplicationContextResourceLoader(protocolResolvers: Supplier<Collection<ProtocolResolver>>)
+    +getProtocolResolvers() Collection<ProtocolResolver>
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_DeletedClassLoaderFileResource["ClassLoaderFilesResourcePatternResolver.DeletedClassLoaderFileResource"] {
+    -name : String
+    -DeletedClassLoaderFileResource(name: String)
+    +exists() boolean
+    +getDescription() String
+    +getInputStream() InputStream
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_ResourcePatternResolverFactory["ClassLoaderFilesResourcePatternResolver.ResourcePatternResolverFactory"] {
+    ~getResourcePatternResolver(applicationContext: AbstractApplicationContext, resourceLoader: ResourceLoader) ResourcePatternResolver
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_WebApplicationContextResourceLoader["ClassLoaderFilesResourcePatternResolver.WebApplicationContextResourceLoader"] {
+    -applicationContext : WebApplicationContext
+    ~WebApplicationContextResourceLoader(protocolResolvers: Supplier<Collection<ProtocolResolver>>, applicationContext: WebApplicationContext)
+    #getResourceByPath(path: String) Resource
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_WebResourcePatternResolverFactory["ClassLoaderFilesResourcePatternResolver.WebResourcePatternResolverFactory"] {
+    +getResourcePatternResolver(applicationContext: AbstractApplicationContext, resourceLoader: ResourceLoader) ResourcePatternResolver
+    -getServletContextResourcePatternResolver(applicationContext: AbstractApplicationContext, resourceLoader: ResourceLoader) ResourcePatternResolver
+  }
+  class java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolverTests["ClassLoaderFilesResourcePatternResolverTests"] {
+    -files : ClassLoaderFiles
+    -resolver : ClassLoaderFilesResourcePatternResolver
+    -createFile(directory: File, name: String) File
+    ~customProtocolResolverIsUsedInNonWebApplication()
+    ~customProtocolResolverIsUsedInWebApplication()
+    ~customProtocolResolverRegisteredAfterCreationIsUsedInNonWebApplication()
+    ~customProtocolResolverRegisteredAfterCreationIsUsedInWebApplication()
+    ~customResourceLoaderIsUsedInNonWebApplication()
+    ~customResourceLoaderIsUsedInWebApplication()
+    ~getClassLoaderShouldReturnClassLoader()
+    ~getResourceShouldReturnResource()
+    ~getResourceWhenDeletedShouldReturnDeletedResource(directory: File)
+    ~getResourceWhenHasServletContextShouldReturnServletResource()
+    ~getResourcesShouldReturnResources(directory: File)
+    ~getResourcesWhenDeletedShouldFilterDeleted(directory: File)
+    -mockProtocolResolver(path: String, resource: Resource) ProtocolResolver
+    ~setup()
+  }
+  class java_org_springframework_boot_devtools_restart_DefaultRestartInitializer["DefaultRestartInitializer"] {
+    +getInitialUrls(thread: Thread) URL[]
+    #getUrls(thread: Thread) URL[]
+    #isDevelopmentClassLoader(classLoader: ClassLoader) boolean
+    #isMain(thread: Thread) boolean
+    #isMainThread(thread: Thread) boolean
+  }
+  class java_org_springframework_boot_devtools_restart_DefaultRestartInitializerTests["DefaultRestartInitializerTests"] {
+    ~cucumberStackShouldReturnNull()
+    ~jUnit5StackShouldReturnNull()
+    ~jUnitStackShouldReturnNull()
+    ~springTestStackShouldReturnNull()
+    #testSkippedStacks(s: String)
+    ~threadNotNamedMainShouldReturnNull()
+    ~threadNotUsingAppClassLoader()
+    ~urlsCanBeRetrieved()
+    ~validMainThreadShouldReturnUrls()
+  }
+  class java_org_springframework_boot_devtools_restart_DefaultRestartInitializerTests_MockAppClassLoader["DefaultRestartInitializerTests.MockAppClassLoader"] {
+    ~MockAppClassLoader(parent: ClassLoader)
+  }
+  class java_org_springframework_boot_devtools_restart_DefaultRestartInitializerTests_MockLauncherClassLoader["DefaultRestartInitializerTests.MockLauncherClassLoader"] {
+    ~MockLauncherClassLoader(parent: ClassLoader)
+  }
+  class java_org_springframework_boot_devtools_restart_FailureHandler["FailureHandler"] {
+    <<interface>>
+    ~NONE : FailureHandler
+    ~handle(failure: Throwable) Outcome
+  }
+  class java_org_springframework_boot_devtools_restart_FailureHandler_Outcome["FailureHandler.Outcome"]
+  class java_org_springframework_boot_devtools_restart_MainMethod["MainMethod"] {
+    -method : Method
+    ~MainMethod()
+    ~MainMethod(thread: Thread)
+    ~getDeclaringClassName() String
+    -getMainMethod(element: StackTraceElement) Method
+    -getMainMethod(thread: Thread) Method
+    ~getMethod() Method
+  }
+  class java_org_springframework_boot_devtools_restart_MainMethodTests["MainMethodTests"] {
+    -actualMain : Method
+    -mainMethod : ThreadLocal<MainMethod>
+    ~missingArgsMainMethod()
+    ~nonStatic()
+    ~setup()
+    ~threadMustNotBeNull()
+    ~validMainMethod()
+  }
+  class java_org_springframework_boot_devtools_restart_MainMethodTests_MissingArgs["MainMethodTests.MissingArgs"] {
+    +main()
+  }
+  class java_org_springframework_boot_devtools_restart_MainMethodTests_NonStaticMain["MainMethodTests.NonStaticMain"] {
+    ~main()
+  }
+  class java_org_springframework_boot_devtools_restart_MainMethodTests_TestThread["MainMethodTests.TestThread"] {
+    -exception : Exception
+    -mainMethod : MainMethod
+    -runnable : Runnable
+    ~TestThread(runnable: Runnable)
+    +run()
+    ~test() MainMethod
+  }
+  class java_org_springframework_boot_devtools_restart_MainMethodTests_Valid["MainMethodTests.Valid"] {
+    +main()
+    -someOtherMethod()
+  }
+  class java_org_springframework_boot_devtools_restart_MockRestartInitializer["MockRestartInitializer"] {
+    +getInitialUrls(thread: Thread) URL[]
+  }
+  class java_org_springframework_boot_devtools_restart_MockRestarter["MockRestarter"] {
+    -attributes : Map<String, Object>
+    -mock : Restarter
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    +getMock() Restarter
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_devtools_restart_OnInitializedRestarterCondition["OnInitializedRestarterCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getRestarter() Restarter
+  }
+  class java_org_springframework_boot_devtools_restart_OnInitializedRestarterConditionTests["OnInitializedRestarterConditionTests"] {
+    ~cleanup()
+    ~initialized()
+    ~noInitialization()
+    ~noInstance()
+  }
+  class java_org_springframework_boot_devtools_restart_OnInitializedRestarterConditionTests_Config["OnInitializedRestarterConditionTests.Config"] {
+    ~bean() String
+  }
+  class java_org_springframework_boot_devtools_restart_OnInitializedRestarterConditionTests_TestInitialized["OnInitializedRestarterConditionTests.TestInitialized"] {
+    ~main()
+  }
+  class java_org_springframework_boot_devtools_restart_RestartApplicationListener["RestartApplicationListener"] {
+    -ENABLED_PROPERTY : String
+    -logger : Log
+    -order : int
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEvent)
+    -onApplicationFailedEvent(event: ApplicationFailedEvent)
+    -onApplicationPreparedEvent(event: ApplicationPreparedEvent)
+    -onApplicationStartingEvent(event: ApplicationStartingEvent)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_devtools_restart_RestartApplicationListenerTests["RestartApplicationListenerTests"] {
+    -ARGS : String[]
+    -ENABLED_PROPERTY : String
+    ~cleanup()
+    ~disableWithSystemProperty(output: CapturedOutput)
+    ~enableWithSystemProperty(output: CapturedOutput)
+    ~initializeWithFail()
+    ~initializeWithReady()
+    ~isHighestPriority()
+    -testInitialize(failed: boolean)
+  }
+  class java_org_springframework_boot_devtools_restart_RestartInitializer["RestartInitializer"] {
+    <<interface>>
+    ~NONE : RestartInitializer
+    ~getInitialUrls(thread: Thread) URL[]
+  }
+  class java_org_springframework_boot_devtools_restart_RestartLauncher["RestartLauncher"] {
+    -args : String[]
+    -error : Throwable
+    -mainClassName : String
+    ~RestartLauncher(classLoader: ClassLoader, mainClassName: String, args: String[], exceptionHandler: UncaughtExceptionHandler)
+    ~getError() Throwable
+    +run()
+  }
+  class java_org_springframework_boot_devtools_restart_RestartListener["RestartListener"] {
+    <<interface>>
+    ~beforeRestart()
+  }
+  class java_org_springframework_boot_devtools_restart_RestartScopeInitializer["RestartScopeInitializer"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_devtools_restart_RestartScopeInitializer_RestartScope["RestartScopeInitializer.RestartScope"] {
+    +get(name: String, objectFactory: ObjectFactory<?>) Object
+    +getConversationId() String
+    +registerDestructionCallback(name: String, callback: Runnable)
+    +remove(name: String) Object
+    +resolveContextualObject(key: String) Object
+  }
+  class java_org_springframework_boot_devtools_restart_RestartScopeInitializerTests["RestartScopeInitializerTests"] {
+    -createCount : AtomicInteger
+    -refreshCount : AtomicInteger
+    ~restartScope()
+    -runApplication() ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_devtools_restart_RestartScopeInitializerTests_Config["RestartScopeInitializerTests.Config"] {
+    ~scopeTestBean() ScopeTestBean
+  }
+  class java_org_springframework_boot_devtools_restart_RestartScopeInitializerTests_ScopeTestBean["RestartScopeInitializerTests.ScopeTestBean"] {
+    ~ScopeTestBean()
+    +onApplicationEvent(event: ContextRefreshedEvent)
+  }
+  class java_org_springframework_boot_devtools_restart_Restarter["Restarter"] {
+    -INSTANCE_MONITOR : Object
+    -NO_ARGS : String[]
+    -applicationClassLoader : ClassLoader
+    -args : String[]
+    -attributes : Map<String, Object>
+    -classLoaderFiles : ClassLoaderFiles
+    -enabled : boolean
+    -exceptionHandler : UncaughtExceptionHandler
+    -finished : boolean
+    -forceReferenceCleanup : boolean
+    -initialUrls : URL[]
+    -instance : Restarter
+    -leakSafeThreads : BlockingDeque<LeakSafeThread>
+    -logger : Log
+    -mainClassName : String
+    -monitor : Object
+    -rootContexts : List<ConfigurableApplicationContext>
+    -stopLock : Lock
+    -urls : Set<URL>
+    #Restarter(thread: Thread, args: String[], forceReferenceCleanup: boolean, initializer: RestartInitializer)
+    +addClassLoaderFiles(classLoaderFiles: ClassLoaderFiles)
+    +addUrls(urls: Collection<URL>)
+    -cleanCachedIntrospectionResultsCache()
+    -cleanupCaches()
+    -cleanupKnownCaches()
+    -clear(type: Class<?>, fieldName: String)
+    -clearAnnotationUtilsCache()
+    +clearInstance()
+    +disable()
+    -doStart() Throwable
+    ~finish()
+    -forceReferenceCleanup()
+    +getInitialUrls() URL[]
+    +getInstance() Restarter
+    -getLeakSafeThread() LeakSafeThread
+    -getMainClassName(thread: Thread) String
+    +getOrAddAttribute(name: String, objectFactory: ObjectFactory<?>) Object
+    +getThreadFactory() ThreadFactory
+    -immediateRestart()
+    +initialize(args: String[])
+    +initialize(args: String[], forceReferenceCleanup: boolean)
+    +initialize(args: String[], forceReferenceCleanup: boolean, initializer: RestartInitializer)
+    +initialize(args: String[], forceReferenceCleanup: boolean, initializer: RestartInitializer, restartOnInitialize: boolean)
+    +initialize(args: String[], initializer: RestartInitializer)
+    #initialize(restartOnInitialize: boolean)
+    ~isFinished() boolean
+    -isFromRestartClassLoader(object: Object) boolean
+    -preInitializeLeakyClasses()
+    ~prepare(applicationContext: ConfigurableApplicationContext)
+    -prepare(applicationContext: GenericApplicationContext)
+    #relaunch(classLoader: ClassLoader) Throwable
+    ~remove(applicationContext: ConfigurableApplicationContext)
+    +removeAttribute(name: String) Object
+    +restart()
+    +restart(failureHandler: FailureHandler)
+    -setEnabled(enabled: boolean)
+    ~setInstance(instance: Restarter)
+    #start(failureHandler: FailureHandler)
+    #stop()
+  }
+  class java_org_springframework_boot_devtools_restart_Restarter_LeakSafeThread["Restarter.LeakSafeThread"] {
+    -callable : Callable<?>
+    -result : Object
+    ~LeakSafeThread()
+    ~call(callable: Callable<?>)
+    ~callAndWait(callable: Callable<V>) V
+    +run()
+  }
+  class java_org_springframework_boot_devtools_restart_Restarter_LeakSafeThreadFactory["Restarter.LeakSafeThreadFactory"] {
+    +newThread(runnable: Runnable) Thread
+  }
+  class java_org_springframework_boot_devtools_restart_RestarterTests["RestarterTests"] {
+    ~addClassLoaderFiles()
+    ~addClassLoaderFilesMustNotBeNull()
+    ~addUrls()
+    ~addUrlsMustNotBeNull()
+    ~cantGetInstanceBeforeInitialize()
+    ~cleanup()
+    ~getInitialUrls()
+    ~getOrAddAttributeWithExistingAttribute()
+    ~getOrAddAttributeWithNewAttribute()
+    ~getThreadFactory()
+    ~setup()
+    ~testRestart(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_devtools_restart_RestarterTests_CloseCountingApplicationListener["RestarterTests.CloseCountingApplicationListener"] {
+    ~closed : int
+    +onApplicationEvent(event: ContextClosedEvent)
+  }
+  class java_org_springframework_boot_devtools_restart_RestarterTests_RestarterInitializer["RestarterTests.RestarterInitializer"] {
+    ~main(args: String[])
+    ~setRestarterInstance()
+  }
+  class java_org_springframework_boot_devtools_restart_RestarterTests_SampleApplication["RestarterTests.SampleApplication"] {
+    -count : int
+    -restart : AtomicBoolean
+    ~main()
+    ~restart()
+    ~tickBean()
+  }
+  class java_org_springframework_boot_devtools_restart_RestarterTests_TestableRestarter["RestarterTests.TestableRestarter"] {
+    -relaunchClassLoader : ClassLoader
+    ~TestableRestarter()
+    #TestableRestarter(thread: Thread, args: String[], forceReferenceCleanup: boolean, initializer: RestartInitializer)
+    ~getRelaunchClassLoader() ClassLoader
+    #relaunch(classLoader: ClassLoader) Throwable
+    +restart(failureHandler: FailureHandler)
+    #stop()
+  }
+  class java_org_springframework_boot_devtools_restart_SilentExitExceptionHandler["SilentExitExceptionHandler"] {
+    -delegate : UncaughtExceptionHandler
+    ~SilentExitExceptionHandler(delegate: UncaughtExceptionHandler)
+    ~exitCurrentThread()
+    #getAllThreads() Thread[]
+    -getRootThreadGroup() ThreadGroup
+    -isJvmExiting(exceptionThread: Thread) boolean
+    #preventNonZeroExitCode()
+    ~setup(thread: Thread)
+    +uncaughtException(thread: Thread, exception: Throwable)
+  }
+  class java_org_springframework_boot_devtools_restart_SilentExitExceptionHandler_SilentExitException["SilentExitExceptionHandler.SilentExitException"]
+  class java_org_springframework_boot_devtools_restart_SilentExitExceptionHandlerTests["SilentExitExceptionHandlerTests"] {
+    ~doesntInterfereWithOtherExceptions()
+    ~preventsNonZeroExitCodeWhenAllOtherThreadsAreDaemonThreads()
+    ~setupAndExit()
+  }
+  class java_org_springframework_boot_devtools_restart_SilentExitExceptionHandlerTests_TestSilentExitExceptionHandler["SilentExitExceptionHandlerTests.TestSilentExitExceptionHandler"] {
+    -monitor : Object
+    -nonZeroExitCodePrevented : boolean
+    ~TestSilentExitExceptionHandler()
+    -cleanUp()
+    #getAllThreads() Thread[]
+    #preventNonZeroExitCode()
+  }
+  class java_org_springframework_boot_devtools_restart_SilentExitExceptionHandlerTests_TestThread["SilentExitExceptionHandlerTests.TestThread"] {
+    -thrown : Throwable
+    ~TestThread()
+    ~getThrown() Throwable
+    ~startAndJoin()
+  }
+  java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_WebApplicationContextResourceLoader --|> java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_ApplicationContextResourceLoader
+  java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_WebResourcePatternResolverFactory --|> java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver_ResourcePatternResolverFactory
+  java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolverTests --> java_org_springframework_boot_devtools_restart_ClassLoaderFilesResourcePatternResolver : resolver
+  java_org_springframework_boot_devtools_restart_DefaultRestartInitializer ..|> java_org_springframework_boot_devtools_restart_RestartInitializer
+  java_org_springframework_boot_devtools_restart_FailureHandler --> java_org_springframework_boot_devtools_restart_FailureHandler : NONE
+  java_org_springframework_boot_devtools_restart_MainMethodTests --> java_org_springframework_boot_devtools_restart_MainMethod : mainMethod
+  java_org_springframework_boot_devtools_restart_MainMethodTests_TestThread --> java_org_springframework_boot_devtools_restart_MainMethod : mainMethod
+  java_org_springframework_boot_devtools_restart_MockRestartInitializer ..|> java_org_springframework_boot_devtools_restart_RestartInitializer
+  java_org_springframework_boot_devtools_restart_MockRestarter --> java_org_springframework_boot_devtools_restart_Restarter : mock
+  java_org_springframework_boot_devtools_restart_RestartInitializer --> java_org_springframework_boot_devtools_restart_RestartInitializer : NONE
+  java_org_springframework_boot_devtools_restart_Restarter --> java_org_springframework_boot_devtools_restart_Restarter : instance
+  java_org_springframework_boot_devtools_restart_Restarter --> java_org_springframework_boot_devtools_restart_Restarter_LeakSafeThread : leakSafeThreads
+  java_org_springframework_boot_devtools_restart_RestarterTests_TestableRestarter --|> java_org_springframework_boot_devtools_restart_Restarter
+  java_org_springframework_boot_devtools_restart_SilentExitExceptionHandlerTests_TestSilentExitExceptionHandler --|> java_org_springframework_boot_devtools_restart_SilentExitExceptionHandler

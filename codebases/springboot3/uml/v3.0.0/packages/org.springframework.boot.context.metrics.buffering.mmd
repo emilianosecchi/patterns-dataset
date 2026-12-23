@@ -1,0 +1,81 @@
+classDiagram
+  class java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep["BufferedStartupStep"] {
+    -ended : AtomicBoolean
+    -id : long
+    -name : String
+    -parent : BufferedStartupStep
+    -recorder : Consumer<BufferedStartupStep>
+    -startTime : Instant
+    -tags : List<Tag>
+    ~BufferedStartupStep(parent: BufferedStartupStep, name: String, id: long, startTime: Instant, recorder: Consumer<BufferedStartupStep>)
+    +end()
+    +getId() long
+    +getName() String
+    ~getParent() BufferedStartupStep
+    +getParentId() Long
+    ~getStartTime() Instant
+    +getTags() Tags
+    ~isEnded() boolean
+    +tag(key: String, value: String) StartupStep
+    +tag(key: String, value: Supplier<String>) StartupStep
+  }
+  class java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep_DefaultTag["BufferedStartupStep.DefaultTag"] {
+    -key : String
+    -value : String
+    ~DefaultTag(key: String, value: String)
+    +getKey() String
+    +getValue() String
+  }
+  class java_org_springframework_boot_context_metrics_buffering_BufferingApplicationStartup["BufferingApplicationStartup"] {
+    -capacity : int
+    -clock : Clock
+    -current : AtomicReference<BufferedStartupStep>
+    -estimatedSize : AtomicInteger
+    -events : ConcurrentLinkedQueue<TimelineEvent>
+    -filter : Predicate<StartupStep>
+    -idSeq : AtomicInteger
+    -startTime : Instant
+    +BufferingApplicationStartup(capacity: int)
+    ~BufferingApplicationStartup(capacity: int, clock: Clock)
+    +addFilter(filter: Predicate<StartupStep>)
+    +drainBufferedTimeline() StartupTimeline
+    +getBufferedTimeline() StartupTimeline
+    -getLatestActive(step: BufferedStartupStep) BufferedStartupStep
+    -record(step: BufferedStartupStep)
+    +start(name: String) StartupStep
+    +startRecording()
+  }
+  class java_org_springframework_boot_context_metrics_buffering_BufferingApplicationStartupTests["BufferingApplicationStartupTests"] {
+    ~bufferShouldBeEmptyWhenDraining()
+    ~bufferShouldNotBeEmptyWhenGettingSnapshot()
+    ~multiThreadedAccessShouldWork()
+    ~outOfOrderWithMultipleEndCallsShouldNotFail()
+    ~shouldNotRecordEventsWhenFiltered()
+    ~shouldNotRecordEventsWhenOverCapacity()
+    ~startRecordingShouldFailIfEventsWereRecorded()
+    ~taggingShouldFailWhenEventAlreadyRecorded()
+    ~taggingShouldFailWhenRemovingEntry()
+  }
+  class java_org_springframework_boot_context_metrics_buffering_StartupTimeline["StartupTimeline"] {
+    -events : List<TimelineEvent>
+    -startTime : Instant
+    ~StartupTimeline(startTime: Instant, events: List<TimelineEvent>)
+    +getEvents() List<TimelineEvent>
+    +getStartTime() Instant
+  }
+  class java_org_springframework_boot_context_metrics_buffering_StartupTimeline_TimelineEvent["StartupTimeline.TimelineEvent"] {
+    -duration : Duration
+    -endTime : Instant
+    -step : BufferedStartupStep
+    ~TimelineEvent(step: BufferedStartupStep, endTime: Instant)
+    +getDuration() Duration
+    +getEndTime() Instant
+    +getStartTime() Instant
+    +getStartupStep() StartupStep
+  }
+  java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep --> java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep : parent
+  java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep --> java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep : recorder
+  java_org_springframework_boot_context_metrics_buffering_BufferingApplicationStartup --> java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep : current
+  java_org_springframework_boot_context_metrics_buffering_BufferingApplicationStartup --> java_org_springframework_boot_context_metrics_buffering_StartupTimeline_TimelineEvent : events
+  java_org_springframework_boot_context_metrics_buffering_StartupTimeline --> java_org_springframework_boot_context_metrics_buffering_StartupTimeline_TimelineEvent : events
+  java_org_springframework_boot_context_metrics_buffering_StartupTimeline_TimelineEvent --> java_org_springframework_boot_context_metrics_buffering_BufferedStartupStep : step

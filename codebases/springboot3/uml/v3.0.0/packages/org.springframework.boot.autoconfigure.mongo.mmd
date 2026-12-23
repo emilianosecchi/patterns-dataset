@@ -1,0 +1,208 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfiguration["MongoAutoConfiguration"] {
+    +mongo(builderCustomizers: ObjectProvider<MongoClientSettingsBuilderCustomizer>, settings: MongoClientSettings) MongoClient
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfiguration_MongoClientSettingsConfiguration["MongoAutoConfiguration.MongoClientSettingsConfiguration"] {
+    ~mongoClientSettings() MongoClientSettings
+    ~mongoPropertiesCustomizer(properties: MongoProperties) MongoPropertiesClientSettingsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests["MongoAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~clientExists()
+    ~configuresSingleClient()
+    ~customizerOverridesAutoConfig()
+    -getSettings(context: AssertableApplicationContext) MongoClientSettings
+    ~settingsAdded()
+    ~settingsAddedButNoHost()
+    ~settingsSslConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_FallbackMongoClientConfig["MongoAutoConfigurationTests.FallbackMongoClientConfig"] {
+    ~fallbackMongoClient() MongoClient
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_SettingsConfig["MongoAutoConfigurationTests.SettingsConfig"] {
+    ~mongoClientSettings() MongoClientSettings
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_SimpleCustomizerConfig["MongoAutoConfigurationTests.SimpleCustomizerConfig"] {
+    ~customizer() MongoClientSettingsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoAutoConfigurationTests_SslSettingsConfig["MongoAutoConfigurationTests.SslSettingsConfig"] {
+    ~mongoClientSettings() MongoClientSettings
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientFactory["MongoClientFactory"] {
+    +MongoClientFactory(builderCustomizers: List<MongoClientSettingsBuilderCustomizer>)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupport["MongoClientFactorySupport"] {
+    <<abstract>>
+    -builderCustomizers : List<MongoClientSettingsBuilderCustomizer>
+    -clientCreator : BiFunction<MongoClientSettings, MongoDriverInformation, T>
+    #MongoClientFactorySupport(builderCustomizers: List<MongoClientSettingsBuilderCustomizer>, clientCreator: BiFunction<MongoClientSettings, MongoDriverInformation, T>)
+    +createMongoClient(settings: MongoClientSettings) T
+    -customize(builder: Builder)
+    -driverInformation() MongoDriverInformation
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupportTests["MongoClientFactorySupportTests"] {
+    <<abstract>>
+    ~allMongoClientSettingsCanBeSet()
+    ~canBindAutoIndexCreation()
+    ~canBindCharArrayPassword()
+    #createMongoClient() T
+    #createMongoClient()
+    #createMongoClient(customizers: List<MongoClientSettingsBuilderCustomizer>, settings: MongoClientSettings) T
+    #createMongoClient(settings: MongoClientSettings) T
+    ~customizerIsInvoked()
+    #getClientSettings(client: T) MongoClientSettings
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupportTests_Config["MongoClientFactorySupportTests.Config"]
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientFactoryTests["MongoClientFactoryTests"] {
+    #createMongoClient(customizers: List<MongoClientSettingsBuilderCustomizer>, settings: MongoClientSettings) MongoClient
+    #getClientSettings(client: MongoClient) MongoClientSettings
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoClientSettingsBuilderCustomizer["MongoClientSettingsBuilderCustomizer"] {
+    <<interface>>
+    ~customize(clientSettingsBuilder: Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoProperties["MongoProperties"] {
+    +DEFAULT_PORT : int
+    +DEFAULT_URI : String
+    -additionalHosts : List<String>
+    -authenticationDatabase : String
+    -autoIndexCreation : Boolean
+    -database : String
+    -fieldNamingStrategy : Class<?>
+    -gridfs : Gridfs
+    -host : String
+    -password : char[]
+    -port : Integer
+    -replicaSetName : String
+    -uri : String
+    -username : String
+    -uuidRepresentation : UuidRepresentation
+    +determineUri() String
+    +getAdditionalHosts() List<String>
+    +getAuthenticationDatabase() String
+    +getDatabase() String
+    +getFieldNamingStrategy() Class<?>
+    +getGridfs() Gridfs
+    +getHost() String
+    +getMongoClientDatabase() String
+    +getPassword() char[]
+    +getPort() Integer
+    +getReplicaSetName() String
+    +getUri() String
+    +getUsername() String
+    +getUuidRepresentation() UuidRepresentation
+    +isAutoIndexCreation() Boolean
+    +setAdditionalHosts(additionalHosts: List<String>)
+    +setAuthenticationDatabase(authenticationDatabase: String)
+    +setAutoIndexCreation(autoIndexCreation: Boolean)
+    +setDatabase(database: String)
+    +setFieldNamingStrategy(fieldNamingStrategy: Class<?>)
+    +setHost(host: String)
+    +setPassword(password: char[])
+    +setPort(port: Integer)
+    +setReplicaSetName(replicaSetName: String)
+    +setUri(uri: String)
+    +setUsername(username: String)
+    +setUuidRepresentation(uuidRepresentation: UuidRepresentation)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoProperties_Gridfs["MongoProperties.Gridfs"] {
+    -bucket : String
+    -database : String
+    +getBucket() String
+    +getDatabase() String
+    +setBucket(bucket: String)
+    +setDatabase(database: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesClientSettingsBuilderCustomizer["MongoPropertiesClientSettingsBuilderCustomizer"] {
+    -order : int
+    -properties : MongoProperties
+    +MongoPropertiesClientSettingsBuilderCustomizer(properties: MongoProperties)
+    -applyCredentials(builder: MongoClientSettings.Builder)
+    -applyHostAndPort(settings: MongoClientSettings.Builder)
+    -applyReplicaSet(builder: MongoClientSettings.Builder)
+    -applyUuidRepresentation(settingsBuilder: MongoClientSettings.Builder)
+    +customize(settingsBuilder: MongoClientSettings.Builder)
+    -getOrDefault(value: V, defaultValue: V) V
+    +getOrder() int
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesClientSettingsBuilderCustomizerTests["MongoPropertiesClientSettingsBuilderCustomizerTests"] {
+    -properties : MongoProperties
+    ~additionalHostCanBeAdded()
+    #assertMongoCredential(credentials: MongoCredential, expectedUsername: String, expectedPassword: String, expectedSource: String)
+    #assertServerAddress(serverAddress: ServerAddress, expectedHost: String, expectedPort: int)
+    ~authenticationDatabaseCanBeCustomized()
+    ~credentialsCanBeCustomized()
+    -customizeSettings() MongoClientSettings
+    ~databaseCanBeCustomized()
+    -getAllAddresses(settings: MongoClientSettings) List<ServerAddress>
+    ~hostCanBeCustomized()
+    ~noCustomAddressAndNoUriUsesDefaultUri()
+    ~onlyHostAndPortSetShouldUseThat()
+    ~onlyUriSetShouldUseThat()
+    ~portCanBeCustomized()
+    ~replicaSetCanBeCustomized()
+    ~retryWritesIsPropagatedFromUri()
+    ~uriCanBeCustomized()
+    ~uriOverridesDatabase()
+    ~uriOverridesHostAndPort()
+    ~uriOverridesUsernameAndPassword()
+    ~uuidRepresentationCanBeCustomized()
+    ~uuidRepresentationDefaultToJavaLegacy()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfiguration["MongoReactiveAutoConfiguration"] {
+    +reactiveStreamsMongoClient(builderCustomizers: ObjectProvider<MongoClientSettingsBuilderCustomizer>, settings: MongoClientSettings) MongoClient
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfiguration_MongoClientSettingsConfiguration["MongoReactiveAutoConfiguration.MongoClientSettingsConfiguration"] {
+    ~mongoClientSettings() MongoClientSettings
+    ~mongoPropertiesCustomizer(properties: MongoProperties) MongoPropertiesClientSettingsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfiguration_NettyDriverConfiguration["MongoReactiveAutoConfiguration.NettyDriverConfiguration"] {
+    ~nettyDriverCustomizer(settings: ObjectProvider<MongoClientSettings>) NettyDriverMongoClientSettingsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfiguration_NettyDriverMongoClientSettingsBuilderCustomizer["MongoReactiveAutoConfiguration.NettyDriverMongoClientSettingsBuilderCustomizer"] {
+    -eventLoopGroup : EventLoopGroup
+    -settings : ObjectProvider<MongoClientSettings>
+    ~NettyDriverMongoClientSettingsBuilderCustomizer(settings: ObjectProvider<MongoClientSettings>)
+    +customize(builder: Builder)
+    +destroy()
+    -isStreamFactoryFactoryDefined(settings: MongoClientSettings) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfigurationTests["MongoReactiveAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~clientExists()
+    ~customizerOverridesAutoConfig()
+    -getSettings(context: ApplicationContext) MongoClientSettings
+    ~nettyStreamFactoryFactoryIsConfiguredAutomatically()
+    ~settingsAdded()
+    ~settingsAddedButNoHost()
+    ~settingsSslConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfigurationTests_SettingsConfig["MongoReactiveAutoConfigurationTests.SettingsConfig"] {
+    ~mongoClientSettings() MongoClientSettings
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfigurationTests_SimpleCustomizerConfig["MongoReactiveAutoConfigurationTests.SimpleCustomizerConfig"] {
+    -streamFactoryFactory : StreamFactoryFactory
+    ~customizer() MongoClientSettingsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfigurationTests_SslSettingsConfig["MongoReactiveAutoConfigurationTests.SslSettingsConfig"] {
+    ~mongoClientSettings(streamFactoryFactory: StreamFactoryFactory) MongoClientSettings
+    ~myStreamFactoryFactory() StreamFactoryFactory
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_ReactiveMongoClientFactory["ReactiveMongoClientFactory"] {
+    +ReactiveMongoClientFactory(builderCustomizers: List<MongoClientSettingsBuilderCustomizer>)
+  }
+  class java_org_springframework_boot_autoconfigure_mongo_ReactiveMongoClientFactoryTests["ReactiveMongoClientFactoryTests"] {
+    #createMongoClient(customizers: List<MongoClientSettingsBuilderCustomizer>, settings: MongoClientSettings) MongoClient
+    #getClientSettings(client: MongoClient) MongoClientSettings
+  }
+  java_org_springframework_boot_autoconfigure_mongo_MongoClientFactory --|> java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupport
+  java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupport --> java_org_springframework_boot_autoconfigure_mongo_MongoClientSettingsBuilderCustomizer : builderCustomizers
+  java_org_springframework_boot_autoconfigure_mongo_MongoClientFactoryTests --|> java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupportTests
+  java_org_springframework_boot_autoconfigure_mongo_MongoProperties --* java_org_springframework_boot_autoconfigure_mongo_MongoProperties_Gridfs : gridfs
+  java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesClientSettingsBuilderCustomizer --> java_org_springframework_boot_autoconfigure_mongo_MongoProperties : properties
+  java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesClientSettingsBuilderCustomizer ..|> java_org_springframework_boot_autoconfigure_mongo_MongoClientSettingsBuilderCustomizer
+  java_org_springframework_boot_autoconfigure_mongo_MongoPropertiesClientSettingsBuilderCustomizerTests --* java_org_springframework_boot_autoconfigure_mongo_MongoProperties : properties
+  java_org_springframework_boot_autoconfigure_mongo_MongoReactiveAutoConfiguration_NettyDriverMongoClientSettingsBuilderCustomizer ..|> java_org_springframework_boot_autoconfigure_mongo_MongoClientSettingsBuilderCustomizer
+  java_org_springframework_boot_autoconfigure_mongo_ReactiveMongoClientFactory --|> java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupport
+  java_org_springframework_boot_autoconfigure_mongo_ReactiveMongoClientFactoryTests --|> java_org_springframework_boot_autoconfigure_mongo_MongoClientFactorySupportTests

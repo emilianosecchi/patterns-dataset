@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackages["EntityScanPackages"] {
+    -BEAN : String
+    -NONE : EntityScanPackages
+    -packageNames : List<String>
+    ~EntityScanPackages()
+    +get(beanFactory: BeanFactory) EntityScanPackages
+    +getPackageNames() List<String>
+    +register(registry: BeanDefinitionRegistry)
+    +register(registry: BeanDefinitionRegistry, packageNames: Collection<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackages_EntityScanPackagesBeanDefinition["EntityScanPackages.EntityScanPackagesBeanDefinition"] {
+    -packageNames : Set<String>
+    ~EntityScanPackagesBeanDefinition(packageNames: Collection<String>)
+    -addPackageNames(additionalPackageNames: Collection<String>)
+    +getInstanceSupplier() Supplier<?>
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackages_Registrar["EntityScanPackages.Registrar"] {
+    -environment : Environment
+    ~Registrar(environment: Environment)
+    -getPackagesToScan(metadata: AnnotationMetadata) Set<String>
+    +registerBeanDefinitions(metadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests["EntityScanPackagesTests"] {
+    -context : AnnotationConfigApplicationContext
+    ~cleanup()
+    ~entityScanAnnotationWhenHasBasePackageClassesAttributeShouldSetupPackages()
+    ~entityScanAnnotationWhenHasBasePackagesAttributeShouldSetupPackages()
+    ~entityScanAnnotationWhenHasValueAndBasePackagesAttributeShouldThrow()
+    ~entityScanAnnotationWhenHasValueAttributeShouldSetupPackages()
+    ~entityScanAnnotationWhenHasValueAttributeShouldSetupPackagesAsm()
+    ~entityScanAnnotationWhenLoadingFromMultipleConfigsShouldCombinePackages()
+    ~entityScanAnnotationWhenNoAttributesShouldSetupPackages()
+    ~getShouldReturnRegisterPackages()
+    ~getWhenNoneRegisteredShouldReturnNone()
+    ~registerFromArrayWhenPackageNamesIsNullShouldThrowException()
+    ~registerFromArrayWhenRegistryIsNullShouldThrowException()
+    ~registerFromCollectionWhenPackageNamesIsNullShouldThrowException()
+    ~registerFromCollectionWhenRegistryIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests_EntityScanBasePackageClassesConfig["EntityScanPackagesTests.EntityScanBasePackageClassesConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests_EntityScanBasePackagesConfig["EntityScanPackagesTests.EntityScanBasePackagesConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests_EntityScanNoAttributesConfig["EntityScanPackagesTests.EntityScanNoAttributesConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests_EntityScanValueAndBasePackagesConfig["EntityScanPackagesTests.EntityScanValueAndBasePackagesConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanPackagesTests_EntityScanValueConfig["EntityScanPackagesTests.EntityScanValueConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScanner["EntityScanner"] {
+    -context : ApplicationContext
+    +EntityScanner(context: ApplicationContext)
+    #createClassPathScanningCandidateComponentProvider(context: ApplicationContext) ClassPathScanningCandidateComponentProvider
+    -getPackages() List<String>
+    +scan() Set<Class<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests["EntityScannerTests"] {
+    ~createWhenContextIsNullShouldThrowException()
+    ~scanShouldFilterOnAnnotation()
+    ~scanShouldScanCommaSeparatedPackagesInPlaceholderPackage()
+    ~scanShouldScanFromMultiplePackages()
+    ~scanShouldScanFromResolvedPlaceholderPackage()
+    ~scanShouldScanFromSinglePackage()
+    ~scanShouldUseCustomCandidateComponentProvider()
+  }
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_ScanAConfig["EntityScannerTests.ScanAConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_ScanBConfig["EntityScannerTests.ScanBConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_ScanConfig["EntityScannerTests.ScanConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_ScanPlaceholderConfig["EntityScannerTests.ScanPlaceholderConfig"]
+  class java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_TestEntityScanner["EntityScannerTests.TestEntityScanner"] {
+    -candidateComponentProvider : ClassPathScanningCandidateComponentProvider
+    ~TestEntityScanner(context: ApplicationContext, candidateComponentProvider: ClassPathScanningCandidateComponentProvider)
+    #createClassPathScanningCandidateComponentProvider(context: ApplicationContext) ClassPathScanningCandidateComponentProvider
+  }
+  java_org_springframework_boot_autoconfigure_domain_EntityScanPackages --* java_org_springframework_boot_autoconfigure_domain_EntityScanPackages : NONE
+  java_org_springframework_boot_autoconfigure_domain_EntityScannerTests_TestEntityScanner --|> java_org_springframework_boot_autoconfigure_domain_EntityScanner

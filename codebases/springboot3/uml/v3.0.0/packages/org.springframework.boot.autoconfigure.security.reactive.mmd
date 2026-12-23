@@ -1,0 +1,109 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_reactive_PathRequest["PathRequest"] {
+    -PathRequest()
+    +toStaticResources() StaticResourceRequest
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_PathRequestTests["PathRequestTests"] {
+    ~toStaticResourcesShouldReturnStaticResourceRequest()
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveSecurityAutoConfiguration["ReactiveSecurityAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveSecurityAutoConfiguration_EnableWebFluxSecurityConfiguration["ReactiveSecurityAutoConfiguration.EnableWebFluxSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveSecurityAutoConfigurationTests["ReactiveSecurityAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~autoConfigurationIsConditionalOnClass()
+    ~backsOffWhenWebFilterChainProxyBeanPresent()
+    ~enablesWebFluxSecurity()
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveSecurityAutoConfigurationTests_WebFilterChainProxyConfiguration["ReactiveSecurityAutoConfigurationTests.WebFilterChainProxyConfiguration"] {
+    ~webFilterChainProxy() WebFilterChainProxy
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfiguration["ReactiveUserDetailsServiceAutoConfiguration"] {
+    -NOOP_PASSWORD_PREFIX : String
+    -PASSWORD_ALGORITHM_PATTERN : Pattern
+    -logger : Log
+    -getOrDeducePassword(user: SecurityProperties.User, encoder: PasswordEncoder) String
+    -getUserDetails(user: SecurityProperties.User, password: String) UserDetails
+    +reactiveUserDetailsService(properties: SecurityProperties, passwordEncoder: ObjectProvider<PasswordEncoder>) MapReactiveUserDetailsService
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfiguration_ReactiveUserDetailsServiceCondition["ReactiveUserDetailsServiceAutoConfiguration.ReactiveUserDetailsServiceCondition"] {
+    ~ReactiveUserDetailsServiceCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfiguration_ReactiveUserDetailsServiceCondition_RSocketSecurityEnabledCondition["ReactiveUserDetailsServiceAutoConfiguration.ReactiveUserDetailsServiceCondition.RSocketSecurityEnabledCondition"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfiguration_ReactiveUserDetailsServiceCondition_ReactiveWebApplicationCondition["ReactiveUserDetailsServiceAutoConfiguration.ReactiveUserDetailsServiceCondition.ReactiveWebApplicationCondition"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests["ReactiveUserDetailsServiceAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~configuresADefaultUser()
+    ~doesNotConfigureDefaultUserIfAuthenticationManagerAvailable()
+    ~doesNotConfigureDefaultUserIfAuthenticationManagerResolverAvailable()
+    ~doesNotConfigureDefaultUserIfResourceServerWithJWTIsUsed()
+    ~doesNotConfigureDefaultUserIfResourceServerWithOpaqueIsUsed()
+    ~doesNotConfigureDefaultUserIfUserDetailsServiceAvailable()
+    -testPasswordEncoding(configClass: Class<?>, providedPassword: String, expectedPassword: String)
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndDefaultPassword()
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndEncodedPassword()
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndRawPassword()
+    ~userDetailsServiceWhenPasswordEncoderBeanPresent()
+    ~userDetailsServiceWhenRSocketConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_AuthenticationManagerConfig["ReactiveUserDetailsServiceAutoConfigurationTests.AuthenticationManagerConfig"] {
+    ~reactiveAuthenticationManager() ReactiveAuthenticationManager
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_AuthenticationManagerResolverConfig["ReactiveUserDetailsServiceAutoConfigurationTests.AuthenticationManagerResolverConfig"] {
+    ~reactiveAuthenticationManagerResolver() ReactiveAuthenticationManagerResolver<?>
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_JwtDecoderConfiguration["ReactiveUserDetailsServiceAutoConfigurationTests.JwtDecoderConfiguration"] {
+    ~jwtDecoder() ReactiveJwtDecoder
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_ReactiveOpaqueTokenIntrospectorConfiguration["ReactiveUserDetailsServiceAutoConfigurationTests.ReactiveOpaqueTokenIntrospectorConfiguration"] {
+    ~introspectionClient() ReactiveOpaqueTokenIntrospector
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_TestConfigWithPasswordEncoder["ReactiveUserDetailsServiceAutoConfigurationTests.TestConfigWithPasswordEncoder"] {
+    ~passwordEncoder() PasswordEncoder
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_TestRSocketSecurityConfiguration["ReactiveUserDetailsServiceAutoConfigurationTests.TestRSocketSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_TestSecurityConfiguration["ReactiveUserDetailsServiceAutoConfigurationTests.TestSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_reactive_ReactiveUserDetailsServiceAutoConfigurationTests_UserConfig["ReactiveUserDetailsServiceAutoConfigurationTests.UserConfig"] {
+    ~userDetailsService() MapReactiveUserDetailsService
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequest["StaticResourceRequest"] {
+    ~INSTANCE : StaticResourceRequest
+    -StaticResourceRequest()
+    +at(first: StaticResourceLocation) StaticResourceServerWebExchange
+    +at(locations: Set<StaticResourceLocation>) StaticResourceServerWebExchange
+    +atCommonLocations() StaticResourceServerWebExchange
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequest_StaticResourceServerWebExchange["StaticResourceRequest.StaticResourceServerWebExchange"] {
+    -locations : Set<StaticResourceLocation>
+    -StaticResourceServerWebExchange(locations: Set<StaticResourceLocation>)
+    +excluding(first: StaticResourceLocation) StaticResourceServerWebExchange
+    +excluding(locations: Set<StaticResourceLocation>) StaticResourceServerWebExchange
+    -getDelegateMatchers() Stream<ServerWebExchangeMatcher>
+    -getPatterns() Stream<String>
+    +matches(exchange: ServerWebExchange) Mono<MatchResult>
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequestTests["StaticResourceRequestTests"] {
+    -resourceRequest : StaticResourceRequest
+    -assertMatcher(matcher: ServerWebExchangeMatcher) RequestMatcherAssert
+    ~atCommonLocationsShouldMatchCommonLocations()
+    ~atCommonLocationsWithExcludeShouldNotMatchExcluded()
+    ~atLocationShouldMatchLocation()
+    ~atLocationsFromSetWhenSetIsNullShouldThrowException()
+    ~excludeFromSetWhenSetIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequestTests_RequestMatcherAssert["StaticResourceRequestTests.RequestMatcherAssert"] {
+    -context : StaticApplicationContext
+    -matcher : ServerWebExchangeMatcher
+    ~RequestMatcherAssert(context: StaticApplicationContext, matcher: ServerWebExchangeMatcher)
+    -doesNotMatch(exchange: ServerWebExchange)
+    ~doesNotMatch(path: String)
+    -getRequestPath(exchange: ServerWebExchange) String
+    -matches(exchange: ServerWebExchange)
+    ~matches(path: String)
+    -webHandler() TestHttpWebHandlerAdapter
+  }
+  class java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequestTests_TestHttpWebHandlerAdapter["StaticResourceRequestTests.TestHttpWebHandlerAdapter"] {
+    ~TestHttpWebHandlerAdapter(delegate: WebHandler)
+    #createExchange(request: ServerHttpRequest, response: ServerHttpResponse) ServerWebExchange
+  }
+  java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequest --* java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequest : INSTANCE
+  java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequestTests --> java_org_springframework_boot_autoconfigure_security_reactive_StaticResourceRequest : resourceRequest

@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_json_AbstractJsonTests["AbstractJsonTests"] {
+    <<abstract>>
+    #getContent(name: String) InputStream
+    #getContentAsString(name: String) String
+    #getObjectMapper() ObjectMapper
+  }
+  class java_org_springframework_boot_buildpack_platform_json_JsonStream["JsonStream"] {
+    -objectMapper : ObjectMapper
+    +JsonStream(objectMapper: ObjectMapper)
+    +get(content: InputStream, consumer: Consumer<ObjectNode>)
+    +get(content: InputStream, type: Class<T>, consumer: Consumer<T>)
+    -read(parser: JsonParser, type: Class<T>) T
+  }
+  class java_org_springframework_boot_buildpack_platform_json_JsonStreamTests["JsonStreamTests"] {
+    -jsonStream : JsonStream
+    ~JsonStreamTests()
+    ~getWhenReadTypesReturnsTypes()
+    ~getWhenReadingObjectNodeReturnsNodes()
+  }
+  class java_org_springframework_boot_buildpack_platform_json_JsonStreamTests_TestEvent["JsonStreamTests.TestEvent"] {
+    -id : String
+    -status : String
+    ~TestEvent(id: String, status: String)
+    ~getId() String
+    ~getStatus() String
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObject["MappedObject"] {
+    -lookup : Lookup
+    -node : JsonNode
+    #MappedObject(node: JsonNode, lookup: Lookup)
+    #getNode() JsonNode
+    #getRoot(proxy: Object) T
+    #of(content: C, reader: ContentReader<C>, factory: Function<JsonNode, T>) T
+    #of(content: InputStream, factory: Function<JsonNode, T>) T
+    #of(content: String, factory: Function<JsonNode, T>) T
+    #valueAt(expression: String, type: Class<T>) T
+    #valueAt(proxy: Object, expression: String, type: Class<T>) T
+    -valueAt(root: MappedObject, node: JsonNode, lookup: Lookup, expression: String, type: Class<T>) T
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObject_ContentReader["MappedObject.ContentReader"] {
+    <<interface>>
+    ~read(objectMapper: ObjectMapper, content: C) JsonNode
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObject_MappedInvocationHandler["MappedObject.MappedInvocationHandler"] {
+    -GET : String
+    -IS : String
+    -lookup : Lookup
+    -node : JsonNode
+    -root : MappedObject
+    ~MappedInvocationHandler(root: MappedObject, node: JsonNode, lookup: Lookup)
+    -getName(name: String) String
+    +invoke(proxy: Object, method: Method, args: Object[]) Object
+    -valueForProperty(name: String, type: Class<?>) Object
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObjectTests["MappedObjectTests"] {
+    -mapped : TestMappedObject
+    ~MappedObjectTests()
+    ~ofReadsJson()
+    ~valueAtWhenActualPropertyStartsWithUppercaseReturnsValue()
+    ~valueAtWhenDefaultMethodReturnsValue()
+    ~valueAtWhenInterfaceAndMissingReturnsProxy()
+    ~valueAtWhenInterfaceReturnsProxy()
+    ~valueAtWhenMissingReturnsNull()
+    ~valueAtWhenStringArrayReturnsValue()
+    ~valueAtWhenStringReturnsValue()
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObjectTests_TestMappedObject["MappedObjectTests.TestMappedObject"] {
+    ~TestMappedObject(node: JsonNode)
+    ~of(content: InputStream) TestMappedObject
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObjectTests_TestMappedObject_Person["MappedObjectTests.TestMappedObject.Person"] {
+    <<interface>>
+    ~getName() Name
+  }
+  class java_org_springframework_boot_buildpack_platform_json_MappedObjectTests_TestMappedObject_Person_Name["MappedObjectTests.TestMappedObject.Person.Name"] {
+    <<interface>>
+    ~getFirst() String
+    ~getFullName() String
+    ~getLast() String
+  }
+  class java_org_springframework_boot_buildpack_platform_json_SharedObjectMapper["SharedObjectMapper"] {
+    -INSTANCE : ObjectMapper
+    -SharedObjectMapper()
+    +get() ObjectMapper
+  }
+  class java_org_springframework_boot_buildpack_platform_json_SharedObjectMapperTests["SharedObjectMapperTests"] {
+    ~getReturnsConfiguredObjectMapper()
+  }
+  java_org_springframework_boot_buildpack_platform_json_JsonStreamTests --> java_org_springframework_boot_buildpack_platform_json_JsonStream : jsonStream
+  java_org_springframework_boot_buildpack_platform_json_JsonStreamTests --|> java_org_springframework_boot_buildpack_platform_json_AbstractJsonTests
+  java_org_springframework_boot_buildpack_platform_json_MappedObject_MappedInvocationHandler --> java_org_springframework_boot_buildpack_platform_json_MappedObject : root
+  java_org_springframework_boot_buildpack_platform_json_MappedObjectTests --> java_org_springframework_boot_buildpack_platform_json_MappedObjectTests_TestMappedObject : mapped
+  java_org_springframework_boot_buildpack_platform_json_MappedObjectTests --|> java_org_springframework_boot_buildpack_platform_json_AbstractJsonTests
+  java_org_springframework_boot_buildpack_platform_json_MappedObjectTests_TestMappedObject --|> java_org_springframework_boot_buildpack_platform_json_MappedObject

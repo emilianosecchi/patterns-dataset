@@ -1,0 +1,264 @@
+classDiagram
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint["QuartzEndpoint"] {
+    -TRIGGER_COMPARATOR : Comparator<Trigger>
+    -sanitizer : Sanitizer
+    -scheduler : Scheduler
+    +QuartzEndpoint(scheduler: Scheduler, sanitizingFunctions: Iterable<SanitizingFunction>)
+    -extractTriggersSummary(triggers: List<? extends Trigger>) List<Map<String, Object>>
+    -findJobsByGroup(group: String) List<JobDetail>
+    -findTriggersByGroup(group: String) List<Trigger>
+    -getIntervalDuration(amount: long, unit: IntervalUnit) Duration
+    -getLocalTime(timeOfDay: TimeOfDay) LocalTime
+    -getSanitizedValue(showUnsanitized: boolean, key: String, value: Object) Object
+    +quartzJob(groupName: String, jobName: String, showUnsanitized: boolean) QuartzJobDetailsDescriptor
+    +quartzJobGroupSummary(group: String) QuartzJobGroupSummaryDescriptor
+    +quartzJobGroups() QuartzGroupsDescriptor
+    +quartzReport() QuartzDescriptor
+    ~quartzTrigger(groupName: String, triggerName: String, showUnsanitized: boolean) Map<String, Object>
+    +quartzTriggerGroupSummary(group: String) QuartzTriggerGroupSummaryDescriptor
+    +quartzTriggerGroups() QuartzGroupsDescriptor
+    -sanitizeJobDataMap(dataMap: JobDataMap, showUnsanitized: boolean) Map<String, Object>
+    -temporalUnit(unit: IntervalUnit) TemporalUnit
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CalendarIntervalTriggerDescriptor["QuartzEndpoint.CalendarIntervalTriggerDescriptor"] {
+    -trigger : CalendarIntervalTrigger
+    +CalendarIntervalTriggerDescriptor(trigger: CalendarIntervalTrigger)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CronTriggerDescriptor["QuartzEndpoint.CronTriggerDescriptor"] {
+    -trigger : CronTrigger
+    +CronTriggerDescriptor(trigger: CronTrigger)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CustomTriggerDescriptor["QuartzEndpoint.CustomTriggerDescriptor"] {
+    +CustomTriggerDescriptor(trigger: Trigger)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_DailyTimeIntervalTriggerDescriptor["QuartzEndpoint.DailyTimeIntervalTriggerDescriptor"] {
+    -trigger : DailyTimeIntervalTrigger
+    +DailyTimeIntervalTriggerDescriptor(trigger: DailyTimeIntervalTrigger)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_GroupNamesDescriptor["QuartzEndpoint.GroupNamesDescriptor"] {
+    -groups : Set<String>
+    +GroupNamesDescriptor(groups: List<String>)
+    +getGroups() Set<String>
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzDescriptor["QuartzEndpoint.QuartzDescriptor"] {
+    -jobs : GroupNamesDescriptor
+    -triggers : GroupNamesDescriptor
+    ~QuartzDescriptor(jobs: GroupNamesDescriptor, triggers: GroupNamesDescriptor)
+    +getJobs() GroupNamesDescriptor
+    +getTriggers() GroupNamesDescriptor
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzGroupsDescriptor["QuartzEndpoint.QuartzGroupsDescriptor"] {
+    -groups : Map<String, Object>
+    +QuartzGroupsDescriptor(groups: Map<String, Object>)
+    +getGroups() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzJobDetailsDescriptor["QuartzEndpoint.QuartzJobDetailsDescriptor"] {
+    -className : String
+    -data : Map<String, Object>
+    -description : String
+    -durable : boolean
+    -group : String
+    -name : String
+    -requestRecovery : boolean
+    -triggers : List<Map<String, Object>>
+    ~QuartzJobDetailsDescriptor(group: String, name: String, description: String, className: String, durable: boolean, requestRecovery: boolean, data: Map<String, Object>, triggers: List<Map<String, Object>>)
+    +getClassName() String
+    +getData() Map<String, Object>
+    +getDescription() String
+    +getGroup() String
+    +getName() String
+    +getTriggers() List<Map<String, Object>>
+    +isDurable() boolean
+    +isRequestRecovery() boolean
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzJobGroupSummaryDescriptor["QuartzEndpoint.QuartzJobGroupSummaryDescriptor"] {
+    -group : String
+    -jobs : Map<String, QuartzJobSummaryDescriptor>
+    -QuartzJobGroupSummaryDescriptor(group: String, jobs: Map<String, QuartzJobSummaryDescriptor>)
+    +getGroup() String
+    +getJobs() Map<String, QuartzJobSummaryDescriptor>
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzJobSummaryDescriptor["QuartzEndpoint.QuartzJobSummaryDescriptor"] {
+    -className : String
+    -QuartzJobSummaryDescriptor(job: JobDetail)
+    +getClassName() String
+    -of(job: JobDetail) QuartzJobSummaryDescriptor
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzTriggerGroupSummaryDescriptor["QuartzEndpoint.QuartzTriggerGroupSummaryDescriptor"] {
+    -group : String
+    -paused : boolean
+    -triggers : Triggers
+    -QuartzTriggerGroupSummaryDescriptor(group: String, paused: boolean, descriptionsByType: Map<TriggerType, Map<String, Object>>)
+    +getGroup() String
+    +getTriggers() Triggers
+    +isPaused() boolean
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzTriggerGroupSummaryDescriptor_Triggers["QuartzEndpoint.QuartzTriggerGroupSummaryDescriptor.Triggers"] {
+    -calendarInterval : Map<String, Object>
+    -cron : Map<String, Object>
+    -custom : Map<String, Object>
+    -dailyTimeInterval : Map<String, Object>
+    -simple : Map<String, Object>
+    -Triggers(descriptionsByType: Map<TriggerType, Map<String, Object>>)
+    +getCalendarInterval() Map<String, Object>
+    +getCron() Map<String, Object>
+    +getCustom() Map<String, Object>
+    +getDailyTimeInterval() Map<String, Object>
+    +getSimple() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_SimpleTriggerDescriptor["QuartzEndpoint.SimpleTriggerDescriptor"] {
+    -trigger : SimpleTrigger
+    +SimpleTriggerDescriptor(trigger: SimpleTrigger)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor["QuartzEndpoint.TriggerDescriptor"] {
+    <<abstract>>
+    -DESCRIBERS : Map<Class<? extends Trigger>, Function<Trigger, TriggerDescriptor>>
+    -trigger : Trigger
+    -type : TriggerType
+    #TriggerDescriptor(trigger: Trigger, type: TriggerType)
+    #appendDetails(content: Map<String, Object>)
+    #appendSummary(content: Map<String, Object>)
+    +buildDetails(triggerState: TriggerState, sanitizedDataMap: Map<String, Object>) Map<String, Object>
+    +buildSummary(addTriggerSpecificSummary: boolean) Map<String, Object>
+    #getTrigger() Trigger
+    #getType() TriggerType
+    -of(trigger: Trigger) TriggerDescriptor
+    #putIfNoNull(content: Map<String, Object>, key: String, value: Object)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerType["QuartzEndpoint.TriggerType"] {
+    -id : String
+    ~TriggerType(id: String)
+    +getId() String
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointTests["QuartzEndpointTests"] {
+    -endpoint : QuartzEndpoint
+    -jobOne : JobDetail
+    -jobThree : JobDetail
+    -jobTwo : JobDetail
+    -scheduler : Scheduler
+    -triggerOne : Trigger
+    -triggerThree : Trigger
+    -triggerTwo : Trigger
+    ~QuartzEndpointTests()
+    ~canConvertIntervalUnit(amount: int, unit: IntervalUnit, expectedDuration: Duration)
+    ~intervalUnitParameters() Stream<Arguments>
+    -mockJobs()
+    -mockTriggers()
+    -nestedMap() InstanceOfAssertFactory<Map, MapAssert<String, Object>>
+    ~quartzJobGroupSummaryWithEmptyGroup()
+    ~quartzJobGroupSummaryWithInvalidGroup()
+    ~quartzJobGroupSummaryWithJobs()
+    ~quartzJobGroupsWithExistingGroups()
+    ~quartzJobGroupsWithNoGroup()
+    ~quartzJobOrdersTriggersAccordingNextFireTimeAndPriority()
+    ~quartzJobOrdersTriggersAccordingToNextFireTime()
+    ~quartzJobWithDataMap()
+    ~quartzJobWithDataMapAndShowUnsanitizedFalse()
+    ~quartzJobWithTrigger()
+    ~quartzJobWithoutTrigger()
+    ~quartzReport()
+    ~quartzReportWithNoJob()
+    ~quartzReportWithNoTrigger()
+    ~quartzTriggerGroupSummaryWithCalendarIntervalTrigger()
+    ~quartzTriggerGroupSummaryWithCalendarIntervalTriggerDetails()
+    ~quartzTriggerGroupSummaryWithCronTrigger()
+    ~quartzTriggerGroupSummaryWithCronTriggerDetails()
+    ~quartzTriggerGroupSummaryWithCustomTrigger()
+    ~quartzTriggerGroupSummaryWithCustomTriggerDetails()
+    ~quartzTriggerGroupSummaryWithDailyIntervalTrigger()
+    ~quartzTriggerGroupSummaryWithDailyIntervalTriggerDetails()
+    ~quartzTriggerGroupSummaryWithEmptyGroup()
+    ~quartzTriggerGroupSummaryWithInvalidGroup()
+    ~quartzTriggerGroupSummaryWithSimpleTrigger()
+    ~quartzTriggerGroupSummaryWithSimpleTriggerDetails()
+    ~quartzTriggerGroupsWithExistingGroups()
+    ~quartzTriggerGroupsWithNoGroup()
+    ~quartzTriggerWithCalendarTimeIntervalTrigger()
+    ~quartzTriggerWithCronTrigger()
+    ~quartzTriggerWithCustomTrigger()
+    ~quartzTriggerWithDailyTimeIntervalTrigger()
+    ~quartzTriggerWithDataMap()
+    ~quartzTriggerWithDataMapAndShowUnsanitizedFalse()
+    ~quartzTriggerWithSimpleTrigger()
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtension["QuartzEndpointWebExtension"] {
+    -delegate : QuartzEndpoint
+    -roles : Set<String>
+    -showValues : Show
+    +QuartzEndpointWebExtension(delegate: QuartzEndpoint, showValues: Show, roles: Set<String>)
+    -handle(jobsOrTriggers: String, jobAction: ResponseSupplier<T>, triggerAction: ResponseSupplier<T>) WebEndpointResponse<T>
+    -handleNull(value: T) WebEndpointResponse<T>
+    +quartzJobOrTrigger(securityContext: SecurityContext, jobsOrTriggers: String, group: String, name: String) WebEndpointResponse<Object>
+    +quartzJobOrTriggerGroup(jobsOrTriggers: String, group: String) WebEndpointResponse<Object>
+    +quartzJobOrTriggerGroups(jobsOrTriggers: String) WebEndpointResponse<QuartzGroupsDescriptor>
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtension_QuartzEndpointWebExtensionRuntimeHints["QuartzEndpointWebExtension.QuartzEndpointWebExtensionRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtension_ResponseSupplier["QuartzEndpointWebExtension.ResponseSupplier"] {
+    <<interface>>
+    ~get() T
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtensionTests["QuartzEndpointWebExtensionTests"] {
+    -delegate : QuartzEndpoint
+    -webExtension : QuartzEndpointWebExtension
+    ~setup()
+    ~shouldRegisterHints()
+    ~whenShowValuesIsAlways()
+    ~whenShowValuesIsNever()
+    ~whenShowValuesIsWhenAuthorizedAndSecurityContextIsAuthorized()
+    ~whenShowValuesIsWhenAuthorizedAndSecurityContextIsNotAuthorized()
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebIntegrationTests["QuartzEndpointWebIntegrationTests"] {
+    -jobOne : JobDetail
+    -jobThree : JobDetail
+    -jobTwo : JobDetail
+    -triggerOne : CronTrigger
+    -triggerThree : CalendarIntervalTrigger
+    -triggerTwo : SimpleTrigger
+    ~quartzJobDetail(client: WebTestClient)
+    ~quartzJobDetailWithUnknownKey(client: WebTestClient)
+    ~quartzJobGroupSummary(client: WebTestClient)
+    ~quartzJobGroupSummaryWithUnknownGroup(client: WebTestClient)
+    ~quartzJobNames(client: WebTestClient)
+    ~quartzReport(client: WebTestClient)
+    ~quartzTriggerDetail(client: WebTestClient)
+    ~quartzTriggerDetailWithUnknownKey(client: WebTestClient)
+    ~quartzTriggerGroupSummary(client: WebTestClient)
+    ~quartzTriggerGroupSummaryWithUnknownGroup(client: WebTestClient)
+    ~quartzTriggerNames(client: WebTestClient)
+    ~quartzTriggersOrJobsAreAllowed(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_quartz_QuartzEndpointWebIntegrationTests_TestConfiguration["QuartzEndpointWebIntegrationTests.TestConfiguration"] {
+    ~endpoint(scheduler: Scheduler) QuartzEndpoint
+    -mockJobs(scheduler: Scheduler)
+    ~mockTriggers(scheduler: Scheduler)
+    ~quartzEndpointWebExtension(endpoint: QuartzEndpoint) QuartzEndpointWebExtension
+    ~scheduler() Scheduler
+  }
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CalendarIntervalTriggerDescriptor --|> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CronTriggerDescriptor --|> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_CustomTriggerDescriptor --|> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_DailyTimeIntervalTriggerDescriptor --|> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_GroupNamesDescriptor : jobs
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_GroupNamesDescriptor : triggers
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzJobGroupSummaryDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzJobSummaryDescriptor : jobs
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzTriggerGroupSummaryDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_QuartzTriggerGroupSummaryDescriptor_Triggers : triggers
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_SimpleTriggerDescriptor --|> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor : DESCRIBERS
+  java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerDescriptor --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint_TriggerType : type
+  java_org_springframework_boot_actuate_quartz_QuartzEndpointTests --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint : endpoint
+  java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtension --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint : delegate
+  java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtensionTests --> java_org_springframework_boot_actuate_quartz_QuartzEndpoint : delegate
+  java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtensionTests --> java_org_springframework_boot_actuate_quartz_QuartzEndpointWebExtension : webExtension

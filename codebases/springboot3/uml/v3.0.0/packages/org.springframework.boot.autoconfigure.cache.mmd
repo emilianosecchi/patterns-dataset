@@ -1,0 +1,360 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests["AbstractCacheAutoConfigurationTests"] {
+    <<abstract>>
+    #contextRunner : ApplicationContextRunner
+    #getCacheManager(loaded: AssertableApplicationContext, type: Class<T>) T
+    #verifyCustomizers() ContextConsumer<AssertableApplicationContext>
+  }
+  class java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests_CacheManagerCustomizersConfiguration["AbstractCacheAutoConfigurationTests.CacheManagerCustomizersConfiguration"] {
+    ~allCacheManagerCustomizer() CacheManagerCustomizer<CacheManager>
+    ~cache2kCacheManagerCustomizer() CacheManagerCustomizer<SpringCache2kCacheManager>
+    ~caffeineCacheManagerCustomizer() CacheManagerCustomizer<CaffeineCacheManager>
+    ~couchbaseCacheManagerCustomizer() CacheManagerCustomizer<CouchbaseCacheManager>
+    ~genericCacheManagerCustomizer() CacheManagerCustomizer<SimpleCacheManager>
+    ~hazelcastCacheManagerCustomizer() CacheManagerCustomizer<HazelcastCacheManager>
+    ~infinispanCacheManagerCustomizer() CacheManagerCustomizer<SpringEmbeddedCacheManager>
+    ~redisCacheManagerCustomizer() CacheManagerCustomizer<RedisCacheManager>
+    ~simpleCacheManagerCustomizer() CacheManagerCustomizer<ConcurrentMapCacheManager>
+  }
+  class java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests_CacheManagerTestCustomizer["AbstractCacheAutoConfigurationTests.CacheManagerTestCustomizer"] {
+    <<abstract>>
+    ~cacheManager : T
+    +customize(cacheManager: T)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_Cache2kBuilderCustomizer["Cache2kBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: Cache2kBuilder<?, ?>)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_Cache2kCacheConfiguration["Cache2kCacheConfiguration"] {
+    ~cacheManager(cacheProperties: CacheProperties, customizers: CacheManagerCustomizers, cache2kBuilderCustomizers: ObjectProvider<Cache2kBuilderCustomizer>) SpringCache2kCacheManager
+    -configureDefaults(cache2kBuilderCustomizers: ObjectProvider<Cache2kBuilderCustomizer>) Function<Cache2kBuilder<?, ?>, Cache2kBuilder<?, ?>>
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfiguration["CacheAutoConfiguration"] {
+    +cacheAutoConfigurationValidator(cacheProperties: CacheProperties, cacheManager: ObjectProvider<CacheManager>) CacheManagerValidator
+    +cacheManagerCustomizers(customizers: ObjectProvider<CacheManagerCustomizer<?>>) CacheManagerCustomizers
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfiguration_CacheConfigurationImportSelector["CacheAutoConfiguration.CacheConfigurationImportSelector"] {
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfiguration_CacheManagerEntityManagerFactoryDependsOnPostProcessor["CacheAutoConfiguration.CacheManagerEntityManagerFactoryDependsOnPostProcessor"] {
+    ~CacheManagerEntityManagerFactoryDependsOnPostProcessor()
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfiguration_CacheManagerValidator["CacheAutoConfiguration.CacheManagerValidator"] {
+    -cacheManager : ObjectProvider<CacheManager>
+    -cacheProperties : CacheProperties
+    ~CacheManagerValidator(cacheProperties: CacheProperties, cacheManager: ObjectProvider<CacheManager>)
+    +afterPropertiesSet()
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests["CacheAutoConfigurationTests"] {
+    ~autoConfiguredCacheManagerCanBeSwapped()
+    -cache2kCacheManagerCustomizer(cacheManager: Consumer<SpringCache2kCacheManager>) CacheManagerCustomizer<SpringCache2kCacheManager>
+    ~cache2kCacheWithCacheManagerCustomizer()
+    ~cache2kCacheWithCustomizedDefaults()
+    ~cache2kCacheWithCustomizedDefaultsAndExplicitCaches()
+    ~cache2kCacheWithCustomizers()
+    ~cache2kCacheWithExplicitCaches()
+    ~cacheManagerBackOff()
+    ~cacheManagerFromSupportBackOff()
+    ~cacheResolverFromSupportBackOff()
+    ~caffeineCacheExplicitWithSpec()
+    ~caffeineCacheExplicitWithSpecString()
+    ~caffeineCacheWithCustomizers()
+    ~caffeineCacheWithExplicitCacheBuilder()
+    ~caffeineCacheWithExplicitCaches()
+    ~couchbaseCacheExplicit()
+    ~couchbaseCacheExplicitWithCaches()
+    ~couchbaseCacheExplicitWithTtl()
+    ~couchbaseCacheWithCouchbaseCacheManagerBuilderCustomizer()
+    ~couchbaseCacheWithCustomizers()
+    ~customCacheResolverCanBeDefined()
+    ~genericCacheExplicit()
+    ~genericCacheExplicitWithCaches()
+    ~genericCacheWithCaches()
+    ~genericCacheWithCustomizers()
+    -getDefaultCouchbaseCacheConfiguration(cacheManager: CouchbaseCacheManager) CouchbaseCacheConfiguration
+    -getDefaultRedisCacheConfiguration(cacheManager: RedisCacheManager) RedisCacheConfiguration
+    -hasEntry(value: Object) Consumer<ValueWrapper>
+    ~hazelcastAsJCacheWithCaches()
+    ~hazelcastAsJCacheWithConfig()
+    ~hazelcastAsJCacheWithExistingHazelcastInstance()
+    ~hazelcastCacheExplicit()
+    ~hazelcastCacheWithCustomizers()
+    ~hazelcastCacheWithExistingHazelcastInstance()
+    ~hazelcastCacheWithHazelcastAutoConfiguration()
+    ~infinispanAsJCacheWithCaches()
+    ~infinispanAsJCacheWithConfig()
+    ~infinispanCacheWithCaches()
+    ~infinispanCacheWithCachesAndCustomConfig()
+    ~infinispanCacheWithConfig()
+    ~infinispanCacheWithCustomizers()
+    ~jCacheCacheNoProviderExplicit()
+    ~jCacheCacheUseBeanClassLoader()
+    ~jCacheCacheWithCaches()
+    ~jCacheCacheWithCachesAndCustomConfig()
+    ~jCacheCacheWithCachesAndCustomizer()
+    ~jCacheCacheWithConfig()
+    ~jCacheCacheWithExistingJCacheManager()
+    ~jCacheCacheWithProvider()
+    ~jCacheCacheWithUnknownProvider()
+    ~jCacheCacheWithWrongConfig()
+    ~noEnableCaching()
+    ~noOpCacheExplicit()
+    ~notSupportedCachingMode()
+    ~redisCacheExplicit()
+    ~redisCacheExplicitWithCaches()
+    ~redisCacheWithCustomizers()
+    ~redisCacheWithRedisCacheConfiguration()
+    ~redisCacheWithRedisCacheManagerBuilderCustomizer()
+    ~simpleCacheExplicit()
+    ~simpleCacheExplicitWithCacheNames()
+    ~simpleCacheWithCustomizers()
+    -validateCaffeineCacheWithStats(context: AssertableApplicationContext)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CacheManagerPostProcessor["CacheAutoConfigurationTests.CacheManagerPostProcessor"] {
+    -cacheManagers : List<CacheManager>
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CacheManagerPostProcessorConfiguration["CacheAutoConfigurationTests.CacheManagerPostProcessorConfiguration"] {
+    ~cacheManagerBeanPostProcessor() BeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CaffeineCacheBuilderConfiguration["CacheAutoConfigurationTests.CaffeineCacheBuilderConfiguration"] {
+    ~cacheBuilder() Caffeine<Object, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CaffeineCacheSpecConfiguration["CacheAutoConfigurationTests.CaffeineCacheSpecConfiguration"] {
+    ~caffeineSpec() CaffeineSpec
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CouchbaseConfiguration["CacheAutoConfigurationTests.CouchbaseConfiguration"] {
+    ~couchbaseClientFactory() CouchbaseClientFactory
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CouchbaseWithCustomizersConfiguration["CacheAutoConfigurationTests.CouchbaseWithCustomizersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CustomCacheManagerConfiguration["CacheAutoConfigurationTests.CustomCacheManagerConfiguration"] {
+    ~cacheManager() CacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CustomCacheManagerFromSupportConfiguration["CacheAutoConfigurationTests.CustomCacheManagerFromSupportConfiguration"] {
+    +cacheManager() CacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_CustomCacheResolverFromSupportConfiguration["CacheAutoConfigurationTests.CustomCacheResolverFromSupportConfiguration"] {
+    +cacheResolver() CacheResolver
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_DefaultCacheAndCustomizersConfiguration["CacheAutoConfigurationTests.DefaultCacheAndCustomizersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_DefaultCacheConfiguration["CacheAutoConfigurationTests.DefaultCacheConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_EmptyConfiguration["CacheAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_GenericCacheAndCustomizersConfiguration["CacheAutoConfigurationTests.GenericCacheAndCustomizersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_GenericCacheConfiguration["CacheAutoConfigurationTests.GenericCacheConfiguration"] {
+    ~firstCache() Cache
+    ~secondCache() Cache
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_HazelcastCacheAndCustomizersConfiguration["CacheAutoConfigurationTests.HazelcastCacheAndCustomizersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_HazelcastCustomHazelcastInstance["CacheAutoConfigurationTests.HazelcastCustomHazelcastInstance"] {
+    ~customHazelcastInstance() HazelcastInstance
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_InfinispanCustomConfiguration["CacheAutoConfigurationTests.InfinispanCustomConfiguration"] {
+    ~configurationBuilder() ConfigurationBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_JCacheCustomCacheManager["CacheAutoConfigurationTests.JCacheCustomCacheManager"] {
+    ~customJCacheCacheManager() javax.cache.CacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_JCacheCustomConfiguration["CacheAutoConfigurationTests.JCacheCustomConfiguration"] {
+    ~defaultCacheConfiguration() CompleteConfiguration<?, ?>
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_JCacheWithCustomizerConfiguration["CacheAutoConfigurationTests.JCacheWithCustomizerConfiguration"] {
+    ~myCustomizer() JCacheManagerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_RedisConfiguration["CacheAutoConfigurationTests.RedisConfiguration"] {
+    ~redisConnectionFactory() RedisConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_RedisWithCacheConfigurationConfiguration["CacheAutoConfigurationTests.RedisWithCacheConfigurationConfiguration"] {
+    ~customRedisCacheConfiguration() org.springframework.data.redis.cache.RedisCacheConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_RedisWithCustomizersConfiguration["CacheAutoConfigurationTests.RedisWithCustomizersConfiguration"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_RedisWithRedisCacheManagerBuilderCustomizerConfiguration["CacheAutoConfigurationTests.RedisWithRedisCacheManagerBuilderCustomizerConfiguration"] {
+    ~ttlRedisCacheManagerBuilderCustomizer() RedisCacheManagerBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests_SpecificCacheResolverConfiguration["CacheAutoConfigurationTests.SpecificCacheResolverConfiguration"] {
+    ~myCacheResolver() CacheResolver
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheCondition["CacheCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheConfigurations["CacheConfigurations"] {
+    -MAPPINGS : Map<CacheType, String>
+    -CacheConfigurations()
+    ~getConfigurationClass(cacheType: CacheType) String
+    ~getType(configurationClassName: String) CacheType
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizer["CacheManagerCustomizer"] {
+    <<interface>>
+    ~customize(cacheManager: T)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizers["CacheManagerCustomizers"] {
+    -customizers : List<CacheManagerCustomizer<?>>
+    +CacheManagerCustomizers(customizers: List<? extends CacheManagerCustomizer<?>>)
+    +customize(cacheManager: T) T
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests["CacheManagerCustomizersTests"] {
+    ~customizeShouldCheckGeneric()
+    ~customizeSimpleCacheManager()
+    ~customizeWithNullCustomizersShouldDoNothing()
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests_CacheNamesCacheManagerCustomizer["CacheManagerCustomizersTests.CacheNamesCacheManagerCustomizer"] {
+    +customize(cacheManager: ConcurrentMapCacheManager)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests_TestConcurrentMapCacheManagerCustomizer["CacheManagerCustomizersTests.TestConcurrentMapCacheManagerCustomizer"]
+  class java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests_TestCustomizer["CacheManagerCustomizersTests.TestCustomizer"] {
+    -count : int
+    +customize(cacheManager: T)
+    ~getCount() int
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties["CacheProperties"] {
+    -cacheNames : List<String>
+    -caffeine : Caffeine
+    -couchbase : Couchbase
+    -infinispan : Infinispan
+    -jcache : JCache
+    -redis : Redis
+    -type : CacheType
+    +getCacheNames() List<String>
+    +getCaffeine() Caffeine
+    +getCouchbase() Couchbase
+    +getInfinispan() Infinispan
+    +getJcache() JCache
+    +getRedis() Redis
+    +getType() CacheType
+    +resolveConfigLocation(config: Resource) Resource
+    +setCacheNames(cacheNames: List<String>)
+    +setType(mode: CacheType)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties_Caffeine["CacheProperties.Caffeine"] {
+    -spec : String
+    +getSpec() String
+    +setSpec(spec: String)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties_Couchbase["CacheProperties.Couchbase"] {
+    -expiration : Duration
+    +getExpiration() Duration
+    +setExpiration(expiration: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties_Infinispan["CacheProperties.Infinispan"] {
+    -config : Resource
+    +getConfig() Resource
+    +setConfig(config: Resource)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties_JCache["CacheProperties.JCache"] {
+    -config : Resource
+    -provider : String
+    +getConfig() Resource
+    +getProvider() String
+    +setConfig(config: Resource)
+    +setProvider(provider: String)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheProperties_Redis["CacheProperties.Redis"] {
+    -cacheNullValues : boolean
+    -enableStatistics : boolean
+    -keyPrefix : String
+    -timeToLive : Duration
+    -useKeyPrefix : boolean
+    +getKeyPrefix() String
+    +getTimeToLive() Duration
+    +isCacheNullValues() boolean
+    +isEnableStatistics() boolean
+    +isUseKeyPrefix() boolean
+    +setCacheNullValues(cacheNullValues: boolean)
+    +setEnableStatistics(enableStatistics: boolean)
+    +setKeyPrefix(keyPrefix: String)
+    +setTimeToLive(timeToLive: Duration)
+    +setUseKeyPrefix(useKeyPrefix: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CacheType["CacheType"]
+  class java_org_springframework_boot_autoconfigure_cache_CaffeineCacheConfiguration["CaffeineCacheConfiguration"] {
+    ~cacheManager(cacheProperties: CacheProperties, customizers: CacheManagerCustomizers, caffeine: ObjectProvider<Caffeine<Object, Object>>, caffeineSpec: ObjectProvider<CaffeineSpec>, cacheLoader: ObjectProvider<CacheLoader<Object, Object>>) CaffeineCacheManager
+    -createCacheManager(cacheProperties: CacheProperties, caffeine: ObjectProvider<Caffeine<Object, Object>>, caffeineSpec: ObjectProvider<CaffeineSpec>, cacheLoader: ObjectProvider<CacheLoader<Object, Object>>) CaffeineCacheManager
+    -setCacheBuilder(cacheProperties: CacheProperties, caffeineSpec: CaffeineSpec, caffeine: Caffeine<Object, Object>, cacheManager: CaffeineCacheManager)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CouchbaseCacheConfiguration["CouchbaseCacheConfiguration"] {
+    ~cacheManager(cacheProperties: CacheProperties, customizers: CacheManagerCustomizers, couchbaseCacheManagerBuilderCustomizers: ObjectProvider<CouchbaseCacheManagerBuilderCustomizer>, clientFactory: CouchbaseClientFactory) CouchbaseCacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_CouchbaseCacheManagerBuilderCustomizer["CouchbaseCacheManagerBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: CouchbaseCacheManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_EhCache3CacheAutoConfigurationTests["EhCache3CacheAutoConfigurationTests"] {
+    ~ehcache3AsJCacheWithCaches()
+    ~ehcache3AsJCacheWithConfig()
+  }
+  class java_org_springframework_boot_autoconfigure_cache_GenericCacheConfiguration["GenericCacheConfiguration"] {
+    ~cacheManager(customizers: CacheManagerCustomizers, caches: Collection<Cache>) SimpleCacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_HazelcastCacheConfiguration["HazelcastCacheConfiguration"] {
+    ~cacheManager(customizers: CacheManagerCustomizers, existingHazelcastInstance: HazelcastInstance) HazelcastCacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_HazelcastJCacheCustomizationConfiguration["HazelcastJCacheCustomizationConfiguration"] {
+    ~hazelcastPropertiesCustomizer(hazelcastInstance: ObjectProvider<HazelcastInstance>) HazelcastPropertiesCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_cache_HazelcastJCacheCustomizationConfiguration_HazelcastPropertiesCustomizer["HazelcastJCacheCustomizationConfiguration.HazelcastPropertiesCustomizer"] {
+    -hazelcastInstance : HazelcastInstance
+    ~HazelcastPropertiesCustomizer(hazelcastInstance: HazelcastInstance)
+    +customize(cacheProperties: CacheProperties, properties: Properties)
+    -toUri(config: Resource) URI
+  }
+  class java_org_springframework_boot_autoconfigure_cache_InfinispanCacheConfiguration["InfinispanCacheConfiguration"] {
+    +cacheManager(customizers: CacheManagerCustomizers, embeddedCacheManager: EmbeddedCacheManager) SpringEmbeddedCacheManager
+    -createEmbeddedCacheManager(cacheProperties: CacheProperties) EmbeddedCacheManager
+    -getDefaultCacheConfiguration(defaultConfigurationBuilder: ConfigurationBuilder) org.infinispan.configuration.cache.Configuration
+    +infinispanCacheManager(cacheProperties: CacheProperties, defaultConfigurationBuilder: ObjectProvider<ConfigurationBuilder>) EmbeddedCacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_JCacheCacheConfiguration["JCacheCacheConfiguration"] {
+    -beanClassLoader : ClassLoader
+    ~cacheManager(customizers: CacheManagerCustomizers, jCacheCacheManager: CacheManager) JCacheCacheManager
+    -createCacheManager(cacheProperties: CacheProperties, cachePropertiesCustomizers: ObjectProvider<JCachePropertiesCustomizer>) CacheManager
+    -createCacheManagerProperties(cachePropertiesCustomizers: ObjectProvider<JCachePropertiesCustomizer>, cacheProperties: CacheProperties) Properties
+    -getCachingProvider(cachingProviderFqn: String) CachingProvider
+    ~jCacheCacheManager(cacheProperties: CacheProperties, defaultCacheConfiguration: ObjectProvider<javax.cache.configuration.Configuration<?, ?>>, cacheManagerCustomizers: ObjectProvider<JCacheManagerCustomizer>, cachePropertiesCustomizers: ObjectProvider<JCachePropertiesCustomizer>) CacheManager
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_JCacheCacheConfiguration_JCacheAvailableCondition["JCacheCacheConfiguration.JCacheAvailableCondition"] {
+    ~JCacheAvailableCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_cache_JCacheCacheConfiguration_JCacheAvailableCondition_CustomJCacheCacheManager["JCacheCacheConfiguration.JCacheAvailableCondition.CustomJCacheCacheManager"]
+  class java_org_springframework_boot_autoconfigure_cache_JCacheCacheConfiguration_JCacheAvailableCondition_JCacheProvider["JCacheCacheConfiguration.JCacheAvailableCondition.JCacheProvider"]
+  class java_org_springframework_boot_autoconfigure_cache_JCacheCacheConfiguration_JCacheProviderAvailableCondition["JCacheCacheConfiguration.JCacheProviderAvailableCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_cache_JCacheManagerCustomizer["JCacheManagerCustomizer"] {
+    <<interface>>
+    ~customize(cacheManager: CacheManager)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_JCachePropertiesCustomizer["JCachePropertiesCustomizer"] {
+    <<interface>>
+    ~customize(cacheProperties: CacheProperties, properties: Properties)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_NoOpCacheConfiguration["NoOpCacheConfiguration"] {
+    ~cacheManager() NoOpCacheManager
+  }
+  class java_org_springframework_boot_autoconfigure_cache_RedisCacheConfiguration["RedisCacheConfiguration"] {
+    ~cacheManager(cacheProperties: CacheProperties, cacheManagerCustomizers: CacheManagerCustomizers, redisCacheConfiguration: ObjectProvider<org.springframework.data.redis.cache.RedisCacheConfiguration>, redisCacheManagerBuilderCustomizers: ObjectProvider<RedisCacheManagerBuilderCustomizer>, redisConnectionFactory: RedisConnectionFactory, resourceLoader: ResourceLoader) RedisCacheManager
+    -createConfiguration(cacheProperties: CacheProperties, classLoader: ClassLoader) org.springframework.data.redis.cache.RedisCacheConfiguration
+    -determineConfiguration(cacheProperties: CacheProperties, redisCacheConfiguration: ObjectProvider<org.springframework.data.redis.cache.RedisCacheConfiguration>, classLoader: ClassLoader) org.springframework.data.redis.cache.RedisCacheConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_cache_RedisCacheManagerBuilderCustomizer["RedisCacheManagerBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: RedisCacheManagerBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_cache_SimpleCacheConfiguration["SimpleCacheConfiguration"] {
+    ~cacheManager(cacheProperties: CacheProperties, cacheManagerCustomizers: CacheManagerCustomizers) ConcurrentMapCacheManager
+  }
+  java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests_CacheManagerTestCustomizer ..|> java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizer
+  java_org_springframework_boot_autoconfigure_cache_CacheAutoConfiguration_CacheManagerValidator --> java_org_springframework_boot_autoconfigure_cache_CacheProperties : cacheProperties
+  java_org_springframework_boot_autoconfigure_cache_CacheAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_cache_CacheConfigurations --> java_org_springframework_boot_autoconfigure_cache_CacheType : MAPPINGS
+  java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizers --> java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests_CacheNamesCacheManagerCustomizer ..|> java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizer
+  java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizersTests_TestCustomizer ..|> java_org_springframework_boot_autoconfigure_cache_CacheManagerCustomizer
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --> java_org_springframework_boot_autoconfigure_cache_CacheType : type
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --* java_org_springframework_boot_autoconfigure_cache_CacheProperties_Caffeine : caffeine
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --* java_org_springframework_boot_autoconfigure_cache_CacheProperties_Couchbase : couchbase
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --* java_org_springframework_boot_autoconfigure_cache_CacheProperties_Infinispan : infinispan
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --* java_org_springframework_boot_autoconfigure_cache_CacheProperties_JCache : jcache
+  java_org_springframework_boot_autoconfigure_cache_CacheProperties --* java_org_springframework_boot_autoconfigure_cache_CacheProperties_Redis : redis
+  java_org_springframework_boot_autoconfigure_cache_EhCache3CacheAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_cache_AbstractCacheAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_cache_HazelcastJCacheCustomizationConfiguration_HazelcastPropertiesCustomizer ..|> java_org_springframework_boot_autoconfigure_cache_JCachePropertiesCustomizer

@@ -1,0 +1,1248 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition["AbstractNestedCondition"] {
+    <<abstract>>
+    -configurationPhase : ConfigurationPhase
+    ~AbstractNestedCondition(configurationPhase: ConfigurationPhase)
+    +getConfigurationPhase() ConfigurationPhase
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberConditions["AbstractNestedCondition.MemberConditions"] {
+    -context : ConditionContext
+    -memberConditions : Map<AnnotationMetadata, List<Condition>>
+    -readerFactory : MetadataReaderFactory
+    ~MemberConditions(context: ConditionContext, phase: ConfigurationPhase, className: String)
+    -getCondition(conditionClassName: String) Condition
+    -getConditionClasses(metadata: AnnotatedTypeMetadata) List<String[]>
+    ~getMatchOutcomes() List<ConditionOutcome>
+    -getMemberConditions(members: String[], phase: ConfigurationPhase, className: String) Map<AnnotationMetadata, List<Condition>>
+    -getMetadata(className: String) AnnotationMetadata
+    -validateMemberCondition(condition: Condition, nestedPhase: ConfigurationPhase, nestedClassName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberMatchOutcomes["AbstractNestedCondition.MemberMatchOutcomes"] {
+    -all : List<ConditionOutcome>
+    -matches : List<ConditionOutcome>
+    -nonMatches : List<ConditionOutcome>
+    +MemberMatchOutcomes(memberConditions: MemberConditions)
+    +getAll() List<ConditionOutcome>
+    +getMatches() List<ConditionOutcome>
+    +getNonMatches() List<ConditionOutcome>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberOutcomes["AbstractNestedCondition.MemberOutcomes"] {
+    -context : ConditionContext
+    -metadata : AnnotationMetadata
+    -outcomes : List<ConditionOutcome>
+    ~MemberOutcomes(context: ConditionContext, metadata: AnnotationMetadata, conditions: List<Condition>)
+    -getConditionOutcome(metadata: AnnotationMetadata, condition: Condition) ConditionOutcome
+    ~getUltimateOutcome() ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests["AbstractNestedConditionTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~invalidMemberPhase()
+    ~invalidNestedMemberPhase()
+    ~validPhase()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_DoubleNestedCondition["AbstractNestedConditionTests.DoubleNestedCondition"] {
+    ~DoubleNestedCondition()
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_DoubleNestedCondition_NestedConditionThatIsValid["AbstractNestedConditionTests.DoubleNestedCondition.NestedConditionThatIsValid"]
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_DoubleNestedConfig["AbstractNestedConditionTests.DoubleNestedConfig"]
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_InvalidConfig["AbstractNestedConditionTests.InvalidConfig"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_InvalidNestedCondition["AbstractNestedConditionTests.InvalidNestedCondition"] {
+    ~InvalidNestedCondition()
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_InvalidNestedCondition_MissingMyBean["AbstractNestedConditionTests.InvalidNestedCondition.MissingMyBean"]
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_ValidConfig["AbstractNestedConditionTests.ValidConfig"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_ValidNestedCondition["AbstractNestedConditionTests.ValidNestedCondition"] {
+    ~ValidNestedCondition()
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_ValidNestedCondition_MissingMyBean["AbstractNestedConditionTests.ValidNestedCondition.MissingMyBean"]
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditions["AllNestedConditions"] {
+    <<abstract>>
+    +AllNestedConditions(configurationPhase: ConfigurationPhase)
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+    -hasSameSize(list1: List<?>, list2: List<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests["AllNestedConditionsTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~both()
+    -match(expected: boolean) ContextConsumer<AssertableApplicationContext>
+    ~neither()
+    ~propertyA()
+    ~propertyB()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_Config["AllNestedConditionsTests.Config"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_NonSpringBootCondition["AllNestedConditionsTests.NonSpringBootCondition"] {
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_OnPropertyAAndBCondition["AllNestedConditionsTests.OnPropertyAAndBCondition"] {
+    ~OnPropertyAAndBCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_OnPropertyAAndBCondition_HasPropertyA["AllNestedConditionsTests.OnPropertyAAndBCondition.HasPropertyA"]
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_OnPropertyAAndBCondition_HasPropertyB["AllNestedConditionsTests.OnPropertyAAndBCondition.HasPropertyB"]
+  class java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_OnPropertyAAndBCondition_SubclassC["AllNestedConditionsTests.OnPropertyAAndBCondition.SubclassC"]
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedCondition["AnyNestedCondition"] {
+    <<abstract>>
+    +AnyNestedCondition(configurationPhase: ConfigurationPhase)
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests["AnyNestedConditionTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~both()
+    -match(expected: boolean) ContextConsumer<AssertableApplicationContext>
+    ~neither()
+    ~propertyA()
+    ~propertyB()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_Config["AnyNestedConditionTests.Config"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_NonSpringBootCondition["AnyNestedConditionTests.NonSpringBootCondition"] {
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_OnPropertyAorBCondition["AnyNestedConditionTests.OnPropertyAorBCondition"] {
+    ~OnPropertyAorBCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_OnPropertyAorBCondition_HasPropertyA["AnyNestedConditionTests.OnPropertyAorBCondition.HasPropertyA"]
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_OnPropertyAorBCondition_HasPropertyB["AnyNestedConditionTests.OnPropertyAorBCondition.HasPropertyB"]
+  class java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_OnPropertyAorBCondition_SubclassC["AnyNestedConditionTests.OnPropertyAorBCondition.SubclassC"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport["ConditionEvaluationReport"] {
+    -ANCESTOR_CONDITION : AncestorsMatchedCondition
+    -BEAN_NAME : String
+    -addedAncestorOutcomes : boolean
+    -exclusions : List<String>
+    -outcomes : SortedMap<String, ConditionAndOutcomes>
+    -parent : ConditionEvaluationReport
+    -unconditionalClasses : Set<String>
+    -ConditionEvaluationReport()
+    -addNoMatchOutcomeToAncestors(source: String)
+    +find(beanFactory: BeanFactory) ConditionEvaluationReport
+    +get(beanFactory: ConfigurableListableBeanFactory) ConditionEvaluationReport
+    +getConditionAndOutcomesBySource() Map<String, ConditionAndOutcomes>
+    +getDelta(previousReport: ConditionEvaluationReport) ConditionEvaluationReport
+    +getExclusions() List<String>
+    +getParent() ConditionEvaluationReport
+    +getUnconditionalClasses() Set<String>
+    -locateParent(beanFactory: BeanFactory, report: ConditionEvaluationReport)
+    +recordConditionEvaluation(source: String, condition: Condition, outcome: ConditionOutcome)
+    +recordEvaluationCandidates(evaluationCandidates: List<String>)
+    +recordExclusions(exclusions: Collection<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_AncestorsMatchedCondition["ConditionEvaluationReport.AncestorsMatchedCondition"] {
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcome["ConditionEvaluationReport.ConditionAndOutcome"] {
+    -condition : Condition
+    -outcome : ConditionOutcome
+    +ConditionAndOutcome(condition: Condition, outcome: ConditionOutcome)
+    +equals(obj: Object) boolean
+    +getCondition() Condition
+    +getOutcome() ConditionOutcome
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcomes["ConditionEvaluationReport.ConditionAndOutcomes"] {
+    -outcomes : Set<ConditionAndOutcome>
+    +add(condition: Condition, outcome: ConditionOutcome)
+    +isFullMatch() boolean
+    +iterator() Iterator<ConditionAndOutcome>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportAutoConfigurationImportListener["ConditionEvaluationReportAutoConfigurationImportListener"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    +onAutoConfigurationImportEvent(event: AutoConfigurationImportEvent)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportAutoConfigurationImportListenerTests["ConditionEvaluationReportAutoConfigurationImportListenerTests"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    -listener : ConditionEvaluationReportAutoConfigurationImportListener
+    ~onAutoConfigurationImportEventShouldApplyExclusionsGlobally()
+    ~onAutoConfigurationImportEventShouldApplyExclusionsGloballyWhenExclusionIsAlreadyApplied()
+    ~onAutoConfigurationImportEventShouldRecordCandidates()
+    ~onAutoConfigurationImportEventShouldRecordExclusions()
+    ~setup()
+    ~shouldBeInSpringFactories()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests["ConditionEvaluationReportTests"] {
+    -beanFactory : DefaultListableBeanFactory
+    -condition1 : Condition
+    -condition2 : Condition
+    -condition3 : Condition
+    -outcome1 : ConditionOutcome
+    -outcome2 : ConditionOutcome
+    -outcome3 : ConditionOutcome
+    -report : ConditionEvaluationReport
+    ~duplicateOutcomes()
+    ~fullMatch()
+    ~get()
+    ~negativeOuterPositiveInnerBean()
+    ~notFullMatch()
+    ~parent()
+    ~parentBottomUp()
+    -prepareMatches(m1: boolean, m2: boolean, m3: boolean)
+    ~recordConditionEvaluations()
+    ~reportMessageWhenSameShortNamePresentMoreThanOnceShouldUseFullyQualifiedName()
+    ~reportWhenSameShortNamePresentMoreThanOnceShouldUseFullyQualifiedName()
+    ~setup()
+    ~springBootConditionPopulatesReport()
+    ~testDuplicateConditionAndOutcomes()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_Config["ConditionEvaluationReportTests.Config"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_DuplicateConfig["ConditionEvaluationReportTests.DuplicateConfig"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_MatchBeanCondition["ConditionEvaluationReportTests.MatchBeanCondition"] {
+    ~MatchBeanCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_MatchParseCondition["ConditionEvaluationReportTests.MatchParseCondition"] {
+    ~MatchParseCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NegativeOuterConfig["ConditionEvaluationReportTests.NegativeOuterConfig"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NegativeOuterConfig_PositiveInnerConfig["ConditionEvaluationReportTests.NegativeOuterConfig.PositiveInnerConfig"] {
+    ~negativeOuterPositiveInnerBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NoMatchBeanCondition["ConditionEvaluationReportTests.NoMatchBeanCondition"] {
+    ~NoMatchBeanCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NoMatchParseCondition["ConditionEvaluationReportTests.NoMatchParseCondition"] {
+    ~NoMatchParseCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition["ConditionEvaluationReportTests.TestMatchCondition"] {
+    -match : boolean
+    -phase : ConfigurationPhase
+    ~TestMatchCondition(phase: ConfigurationPhase, match: boolean)
+    +getConfigurationPhase() ConfigurationPhase
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionMessage["ConditionMessage"] {
+    -message : String
+    -ConditionMessage()
+    -ConditionMessage(message: String)
+    -ConditionMessage(prior: ConditionMessage, message: String)
+    +andCondition(condition: Class<? extends Annotation>) Builder
+    +andCondition(condition: String) Builder
+    +append(message: String) ConditionMessage
+    +empty() ConditionMessage
+    +equals(obj: Object) boolean
+    +forCondition(condition: Class<? extends Annotation>) Builder
+    +forCondition(condition: String) Builder
+    +hashCode() int
+    +isEmpty() boolean
+    +of(message: String) ConditionMessage
+    +of(messages: Collection<? extends ConditionMessage>) ConditionMessage
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionMessage_Builder["ConditionMessage.Builder"] {
+    -condition : String
+    -Builder(condition: String)
+    +available(item: String) ConditionMessage
+    +because(reason: String) ConditionMessage
+    +didNotFind(article: String) ItemsBuilder
+    +didNotFind(singular: String, plural: String) ItemsBuilder
+    +found(article: String) ItemsBuilder
+    +found(singular: String, plural: String) ItemsBuilder
+    +foundExactly(result: Object) ConditionMessage
+    +notAvailable(item: String) ConditionMessage
+    +resultedIn(result: Object) ConditionMessage
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionMessage_ItemsBuilder["ConditionMessage.ItemsBuilder"] {
+    -condition : Builder
+    -plural : String
+    -reason : String
+    -singular : String
+    -ItemsBuilder(condition: Builder, reason: String, singular: String, plural: String)
+    +atAll() ConditionMessage
+    +items() ConditionMessage
+    +items(items: Collection<?>) ConditionMessage
+    +items(style: Style) ConditionMessage
+    +items(style: Style, items: Collection<?>) ConditionMessage
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionMessage_Style["ConditionMessage.Style"] {
+    +applyTo(items: Collection<?>) Collection<?>
+    #applyToItem(item: Object) Object
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionMessageTests["ConditionMessageTests"] {
+    ~andConditionWhenIncludingDetailsShouldIncludeCondition()
+    ~andConditionWhenUsingClassShouldIncludeCondition()
+    ~andConditionWhenUsingStringShouldIncludeCondition()
+    ~appendWhenAppendingNullShouldDoNothing()
+    ~appendWhenHasExistingMessageShouldAddSpace()
+    ~appendWhenNoMessageShouldNotAddSpace()
+    ~availableShouldConstructMessage()
+    ~didNotFindWhenMultipleElementsShouldUsePlural()
+    ~didNotFindWhenSingleElementShouldUseSingular()
+    ~forConditionShouldIncludeCondition()
+    ~forConditionShouldNotAddExtraSpaceWithEmptyCondition()
+    ~forConditionWhenClassShouldIncludeCondition()
+    ~foundExactlyShouldConstructMessage()
+    ~foundNoneAtAllShouldConstructMessage()
+    ~foundWhenMultipleElementsShouldUsePlural()
+    ~foundWhenQuoteStyleShouldQuote()
+    ~foundWhenSingleElementShouldUseSingular()
+    ~isEmptyWhenEmptyShouldReturnTrue()
+    ~isEmptyWhenNotEmptyShouldReturnFalse()
+    ~itemsTolerateNullInput()
+    ~notAvailableShouldConstructMessage()
+    ~ofCollectionShouldCombine()
+    ~ofCollectionWhenNullShouldReturnEmpty()
+    ~quotedItemsTolerateNullInput()
+    ~resultedInShouldConstructMessage()
+    ~toStringWhenEmptyShouldReturnEmptyString()
+    ~toStringWhenHasMessageShouldReturnMessage()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionOutcome["ConditionOutcome"] {
+    -match : boolean
+    -message : ConditionMessage
+    +ConditionOutcome(match: boolean, message: ConditionMessage)
+    +ConditionOutcome(match: boolean, message: String)
+    +equals(obj: Object) boolean
+    +getConditionMessage() ConditionMessage
+    +getMessage() String
+    +hashCode() int
+    +inverse(outcome: ConditionOutcome) ConditionOutcome
+    +isMatch() boolean
+    +match() ConditionOutcome
+    +match(message: ConditionMessage) ConditionOutcome
+    +match(message: String) ConditionOutcome
+    +noMatch(message: ConditionMessage) ConditionOutcome
+    +noMatch(message: String) ConditionOutcome
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests["ConditionalOnBeanTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~beanProducedByFactoryBeanIsConsideredWhenMatchingOnAnnotation()
+    ~conditionEvaluationConsidersChangeInTypeWhenBeanIsOverridden()
+    -exampleBeanRequirement() Consumer<ConfigurableApplicationContext>
+    -hasBarBean(context: AssertableApplicationContext)
+    ~onBeanConditionOutputShouldNotContainConditionalOnMissingBeanClassInMessage()
+    ~parameterizedContainerWhenReturnRegistrationTypeIsOfExistingBeanMatches()
+    ~parameterizedContainerWhenReturnRegistrationTypeIsOfExistingBeanRegistrationMatches()
+    ~parameterizedContainerWhenReturnTypeIsOfExistingBeanMatches()
+    ~parameterizedContainerWhenReturnTypeIsOfExistingBeanRegistrationMatches()
+    ~parameterizedContainerWhenValueIsOfExistingBeanMatches()
+    ~parameterizedContainerWhenValueIsOfExistingBeanRegistrationMatches()
+    ~parameterizedContainerWhenValueIsOfMissingBeanDoesNotMatch()
+    ~parameterizedContainerWhenValueIsOfMissingBeanRegistrationDoesNotMatch()
+    ~testAnnotationOnBeanCondition()
+    ~testClassOnBeanClassNameCondition()
+    ~testClassOnBeanCondition()
+    ~testNameAndTypeOnBeanCondition()
+    ~testNameOnBeanCondition()
+    ~testNameOnBeanConditionReverseOrder()
+    ~testOnBeanConditionWithCombinedXml()
+    ~testOnBeanConditionWithXml()
+    ~testOnMissingBeanType()
+    ~withPropertyPlaceholderClassName()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_CombinedXmlConfiguration["ConditionalOnBeanTests.CombinedXmlConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ConsumingConfiguration["ConditionalOnBeanTests.ConsumingConfiguration"] {
+    ~ConsumingConfiguration(testBean: String)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_CustomExampleBean["ConditionalOnBeanTests.CustomExampleBean"] {
+    ~CustomExampleBean()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ExampleBean["ConditionalOnBeanTests.ExampleBean"] {
+    -value : String
+    ~ExampleBean(value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ExampleFactoryBean["ConditionalOnBeanTests.ExampleFactoryBean"] {
+    +getObject() ExampleBean
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_FactoryBeanConfiguration["ConditionalOnBeanTests.FactoryBeanConfiguration"] {
+    ~exampleBeanFactoryBean() ExampleFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_FooConfiguration["ConditionalOnBeanTests.FooConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnAnnotationConfiguration["ConditionalOnBeanTests.OnAnnotationConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnAnnotationWithFactoryBeanConfiguration["ConditionalOnBeanTests.OnAnnotationWithFactoryBeanConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnBeanClassConfiguration["ConditionalOnBeanTests.OnBeanClassConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnBeanClassNameConfiguration["ConditionalOnBeanTests.OnBeanClassNameConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnBeanMissingClassConfiguration["ConditionalOnBeanTests.OnBeanMissingClassConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnBeanNameAndTypeConfiguration["ConditionalOnBeanTests.OnBeanNameAndTypeConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OnBeanNameConfiguration["ConditionalOnBeanTests.OnBeanNameConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OriginalDefinition["ConditionalOnBeanTests.OriginalDefinition"] {
+    ~testBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OtherExampleBean["ConditionalOnBeanTests.OtherExampleBean"] {
+    ~OtherExampleBean()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_OverridingDefinition["ConditionalOnBeanTests.OverridingDefinition"] {
+    ~testBean() Integer
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedConditionWithReturnRegistrationTypeConfig["ConditionalOnBeanTests.ParameterizedConditionWithReturnRegistrationTypeConfig"] {
+    ~conditionalCustomExampleBean() TestParameterizedContainer<CustomExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedConditionWithReturnTypeConfig["ConditionalOnBeanTests.ParameterizedConditionWithReturnTypeConfig"] {
+    ~conditionalCustomExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedConditionWithValueConfig["ConditionalOnBeanTests.ParameterizedConditionWithValueConfig"] {
+    ~conditionalCustomExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedWithCustomConfig["ConditionalOnBeanTests.ParameterizedWithCustomConfig"] {
+    ~customExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedWithCustomContainerConfig["ConditionalOnBeanTests.ParameterizedWithCustomContainerConfig"] {
+    ~customExampleBean() TestParameterizedContainer<CustomExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedWithoutCustomConfig["ConditionalOnBeanTests.ParameterizedWithoutCustomConfig"] {
+    ~otherExampleBean() OtherExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_ParameterizedWithoutCustomContainerConfig["ConditionalOnBeanTests.ParameterizedWithoutCustomContainerConfig"] {
+    ~otherExampleBean() TestParameterizedContainer<OtherExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_WithPropertyPlaceholderClassName["ConditionalOnBeanTests.WithPropertyPlaceholderClassName"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_WithPropertyPlaceholderClassNameRegistrar["ConditionalOnBeanTests.WithPropertyPlaceholderClassNameRegistrar"] {
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnBeanTests_XmlConfiguration["ConditionalOnBeanTests.XmlConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests["ConditionalOnClassTests"] {
+    -contextRunner : ApplicationContextRunner
+    -hasBarBean(context: AssertableApplicationContext)
+    ~onClassConditionOutputShouldNotContainConditionalOnMissingClassInMessage()
+    ~testMissingOnClassCondition()
+    ~testOnClassConditionWithCombinedXml()
+    ~testOnClassConditionWithXml()
+    ~testVanillaOnClassCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests_BasicConfiguration["ConditionalOnClassTests.BasicConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests_CombinedXmlConfiguration["ConditionalOnClassTests.CombinedXmlConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests_FooConfiguration["ConditionalOnClassTests.FooConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests_MissingConfiguration["ConditionalOnClassTests.MissingConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnClassTests_XmlConfiguration["ConditionalOnClassTests.XmlConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnCloudPlatformTests["ConditionalOnCloudPlatformTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~outcomeWhenCloudfoundryPlatformNotPresentShouldNotMatch()
+    ~outcomeWhenCloudfoundryPlatformPresentAndMethodTargetShouldMatch()
+    ~outcomeWhenCloudfoundryPlatformPresentShouldMatch()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnCloudPlatformTests_CloudFoundryPlatformConfig["ConditionalOnCloudPlatformTests.CloudFoundryPlatformConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnCloudPlatformTests_CloudFoundryPlatformOnMethodConfig["ConditionalOnCloudPlatformTests.CloudFoundryPlatformOnMethodConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnExpressionTests["ConditionalOnExpressionTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~expressionEvaluatesToFalseDoesNotRegisterBean()
+    ~expressionEvaluatesToTrueRegistersBean()
+    ~expressionEvaluationWithNoBeanFactoryDoesNotMatch()
+    ~expressionIsTrue()
+    -mockMetaData(value: String) AnnotatedTypeMetadata
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnExpressionTests_BasicConfiguration["ConditionalOnExpressionTests.BasicConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnExpressionTests_MissingConfiguration["ConditionalOnExpressionTests.MissingConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnExpressionTests_NullConfiguration["ConditionalOnExpressionTests.NullConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJavaTests["ConditionalOnJavaTests"] {
+    -condition : OnJavaCondition
+    -contextRunner : ApplicationContextRunner
+    ~boundsTests()
+    ~doesNotMatchIfBetterVersionIsRequired()
+    ~doesNotMatchIfLowerIsRequired()
+    ~equalOrNewerMessage()
+    -getJavaVersion() String
+    ~java17IsDetected()
+    ~java17IsTheFallback()
+    ~matchesIfVersionIsInRange()
+    ~olderThanMessage()
+    -testBounds(range: Range, runningVersion: JavaVersion, version: JavaVersion, expected: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJavaTests_Java17Required["ConditionalOnJavaTests.Java17Required"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJavaTests_Java18Required["ConditionalOnJavaTests.Java18Required"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJavaTests_OlderThan18Required["ConditionalOnJavaTests.OlderThan18Required"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests["ConditionalOnJndiTests"] {
+    -condition : MockableOnJndi
+    -contextRunner : ApplicationContextRunner
+    -initialContextFactory : String
+    -threadContextClassLoader : ClassLoader
+    ~close()
+    ~jndiAvailable()
+    ~jndiLocationBound()
+    ~jndiLocationFound()
+    ~jndiLocationNotBound()
+    ~jndiLocationNotFound()
+    ~jndiNotAvailable()
+    -mockMetaData() AnnotatedTypeMetadata
+    -setupJndi()
+    ~setupThreadContextClassLoader()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests_JndiAvailableConfiguration["ConditionalOnJndiTests.JndiAvailableConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests_JndiConditionConfiguration["ConditionalOnJndiTests.JndiConditionConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests_MockableOnJndi["ConditionalOnJndiTests.MockableOnJndi"] {
+    -foundLocation : String
+    -jndiAvailable : boolean
+    #getJndiLocator(locations: String[]) JndiLocator
+    #isJndiAvailable() boolean
+    ~setFoundLocation(foundLocation: String)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests["ConditionalOnMissingBeanTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~beanProducedByFactoryBeanIsConsideredWhenMatchingOnAnnotation()
+    ~currentContextIsIgnoredWhenUsingAncestorsStrategy()
+    -exampleBeanRequirement() Consumer<ConfigurableApplicationContext>
+    ~grandparentIsConsideredWhenUsingAncestorsStrategy()
+    ~hierarchyConsidered()
+    ~hierarchyNotConsidered()
+    ~impliedOnBeanMethod()
+    ~parameterizedContainerWhenReturnRegistrationTypeIsOfExistingBeanDoesNotMatch()
+    ~parameterizedContainerWhenReturnRegistrationTypeIsOfExistingBeanRegistrationDoesNotMatch()
+    ~parameterizedContainerWhenReturnTypeIsOfExistingBeanDoesNotMatch()
+    ~parameterizedContainerWhenReturnTypeIsOfExistingBeanRegistrationDoesNotMatch()
+    ~parameterizedContainerWhenValueIsOfExistingBeanDoesNotMatch()
+    ~parameterizedContainerWhenValueIsOfExistingBeanRegistrationDoesNotMatch()
+    ~parameterizedContainerWhenValueIsOfMissingBeanMatches()
+    ~parameterizedContainerWhenValueIsOfMissingBeanRegistrationMatches()
+    ~testAnnotationOnMissingBeanCondition()
+    ~testAnnotationOnMissingBeanConditionWithEagerFactoryBean()
+    ~testNameAndTypeOnMissingBeanCondition()
+    ~testNameOnMissingBeanCondition()
+    ~testNameOnMissingBeanConditionReverseOrder()
+    ~testOnMissingBeanConditionOutputShouldNotContainConditionalOnBeanClassInMessage()
+    ~testOnMissingBeanConditionWithComponentScannedFactoryBean()
+    ~testOnMissingBeanConditionWithComponentScannedFactoryBeanWithBeanMethodArguments()
+    ~testOnMissingBeanConditionWithConcreteFactoryBean()
+    ~testOnMissingBeanConditionWithFactoryBean()
+    ~testOnMissingBeanConditionWithFactoryBeanInXml()
+    ~testOnMissingBeanConditionWithFactoryBeanWithBeanMethodArguments()
+    ~testOnMissingBeanConditionWithIgnoredSubclass()
+    ~testOnMissingBeanConditionWithIgnoredSubclassByName()
+    ~testOnMissingBeanConditionWithNonspecificFactoryBeanWithClassAttribute()
+    ~testOnMissingBeanConditionWithNonspecificFactoryBeanWithStringAttribute()
+    ~testOnMissingBeanConditionWithRegisteredFactoryBean()
+    ~testOnMissingBeanConditionWithUnhelpfulFactoryBean()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ComponentScannedFactoryBeanBeanMethodConfiguration["ConditionalOnMissingBeanTests.ComponentScannedFactoryBeanBeanMethodConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ComponentScannedFactoryBeanBeanMethodWithArgumentsConfiguration["ConditionalOnMissingBeanTests.ComponentScannedFactoryBeanBeanMethodWithArgumentsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ConcreteFactoryBeanConfiguration["ConditionalOnMissingBeanTests.ConcreteFactoryBeanConfiguration"] {
+    ~exampleBeanFactoryBean() ExampleFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ConditionalOnFactoryBean["ConditionalOnMissingBeanTests.ConditionalOnFactoryBean"] {
+    ~createExampleBean() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ConditionalOnIgnoredSubclass["ConditionalOnMissingBeanTests.ConditionalOnIgnoredSubclass"] {
+    ~exampleBean() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ConditionalOnIgnoredSubclassByName["ConditionalOnMissingBeanTests.ConditionalOnIgnoredSubclassByName"] {
+    ~exampleBean() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_CustomExampleBean["ConditionalOnMissingBeanTests.CustomExampleBean"] {
+    ~CustomExampleBean()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_CustomExampleBeanConfiguration["ConditionalOnMissingBeanTests.CustomExampleBeanConfiguration"] {
+    ~customExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ExampleBean["ConditionalOnMissingBeanTests.ExampleBean"] {
+    -value : String
+    ~ExampleBean(value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ExampleBeanConfiguration["ConditionalOnMissingBeanTests.ExampleBeanConfiguration"] {
+    ~exampleBean() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ExampleFactoryBean["ConditionalOnMissingBeanTests.ExampleFactoryBean"] {
+    ~ExampleFactoryBean(value: String)
+    +getObject() ExampleBean
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_FactoryBeanConfiguration["ConditionalOnMissingBeanTests.FactoryBeanConfiguration"] {
+    ~exampleBeanFactoryBean() FactoryBean<ExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_FactoryBeanRegistrar["ConditionalOnMissingBeanTests.FactoryBeanRegistrar"] {
+    +registerBeanDefinitions(meta: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_FactoryBeanWithBeanMethodArgumentsConfiguration["ConditionalOnMissingBeanTests.FactoryBeanWithBeanMethodArgumentsConfiguration"] {
+    ~exampleBeanFactoryBean(value: String) FactoryBean<ExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_FactoryBeanXmlConfiguration["ConditionalOnMissingBeanTests.FactoryBeanXmlConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_FooConfiguration["ConditionalOnMissingBeanTests.FooConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_HierarchyConsidered["ConditionalOnMissingBeanTests.HierarchyConsidered"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_HierarchyNotConsidered["ConditionalOnMissingBeanTests.HierarchyNotConsidered"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ImpliedOnBeanMethod["ConditionalOnMissingBeanTests.ImpliedOnBeanMethod"] {
+    ~exampleBean2() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_NonspecificFactoryBean["ConditionalOnMissingBeanTests.NonspecificFactoryBean"] {
+    ~NonspecificFactoryBean(value: String)
+    +getObject() ExampleBean
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_NonspecificFactoryBeanClassAttributeConfiguration["ConditionalOnMissingBeanTests.NonspecificFactoryBeanClassAttributeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_NonspecificFactoryBeanClassAttributeRegistrar["ConditionalOnMissingBeanTests.NonspecificFactoryBeanClassAttributeRegistrar"] {
+    +registerBeanDefinitions(meta: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_NonspecificFactoryBeanStringAttributeConfiguration["ConditionalOnMissingBeanTests.NonspecificFactoryBeanStringAttributeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_NonspecificFactoryBeanStringAttributeRegistrar["ConditionalOnMissingBeanTests.NonspecificFactoryBeanStringAttributeRegistrar"] {
+    +registerBeanDefinitions(meta: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OnAnnotationConfiguration["ConditionalOnMissingBeanTests.OnAnnotationConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OnAnnotationWithFactoryBeanConfiguration["ConditionalOnMissingBeanTests.OnAnnotationWithFactoryBeanConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OnBeanInAncestorsConfiguration["ConditionalOnMissingBeanTests.OnBeanInAncestorsConfiguration"] {
+    ~exampleBean2() ExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OnBeanNameAndTypeConfiguration["ConditionalOnMissingBeanTests.OnBeanNameAndTypeConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OnBeanNameConfiguration["ConditionalOnMissingBeanTests.OnBeanNameConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_OtherExampleBean["ConditionalOnMissingBeanTests.OtherExampleBean"] {
+    ~OtherExampleBean()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedConditionWithReturnRegistrationTypeConfig["ConditionalOnMissingBeanTests.ParameterizedConditionWithReturnRegistrationTypeConfig"] {
+    ~conditionalCustomExampleBean() TestParameterizedContainer<CustomExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedConditionWithReturnTypeConfig["ConditionalOnMissingBeanTests.ParameterizedConditionWithReturnTypeConfig"] {
+    ~conditionalCustomExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedConditionWithValueConfig["ConditionalOnMissingBeanTests.ParameterizedConditionWithValueConfig"] {
+    ~conditionalCustomExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedWithCustomConfig["ConditionalOnMissingBeanTests.ParameterizedWithCustomConfig"] {
+    ~customExampleBean() CustomExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedWithCustomContainerConfig["ConditionalOnMissingBeanTests.ParameterizedWithCustomContainerConfig"] {
+    ~customExampleBean() TestParameterizedContainer<CustomExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedWithoutCustomConfig["ConditionalOnMissingBeanTests.ParameterizedWithoutCustomConfig"] {
+    ~otherExampleBean() OtherExampleBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_ParameterizedWithoutCustomContainerConfig["ConditionalOnMissingBeanTests.ParameterizedWithoutCustomContainerConfig"] {
+    ~otherExampleBean() TestParameterizedContainer<OtherExampleBean>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_RegisteredFactoryBeanConfiguration["ConditionalOnMissingBeanTests.RegisteredFactoryBeanConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanTests_UnhelpfulFactoryBeanConfiguration["ConditionalOnMissingBeanTests.UnhelpfulFactoryBeanConfiguration"] {
+    ~exampleBeanFactoryBean() FactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanWithFilteredClasspathTests["ConditionalOnMissingBeanWithFilteredClasspathTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~testNameOnMissingBeanTypeWithMissingImport()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanWithFilteredClasspathTests_OnBeanTypeConfiguration["ConditionalOnMissingBeanWithFilteredClasspathTests.OnBeanTypeConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingBeanWithFilteredClasspathTests_TestCacheManager["ConditionalOnMissingBeanWithFilteredClasspathTests.TestCacheManager"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingClassTests["ConditionalOnMissingClassTests"] {
+    -context : AnnotationConfigApplicationContext
+    ~testMissingOnClassCondition()
+    ~testVanillaOnClassCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingClassTests_BasicConfiguration["ConditionalOnMissingClassTests.BasicConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingClassTests_FooConfiguration["ConditionalOnMissingClassTests.FooConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnMissingClassTests_MissingConfiguration["ConditionalOnMissingClassTests.MissingConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnNotWebApplicationTests["ConditionalOnNotWebApplicationTests"] {
+    ~testNotWebApplication()
+    ~testNotWebApplicationWithReactiveContext()
+    ~testNotWebApplicationWithServletContext()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnNotWebApplicationTests_NotWebApplicationConfiguration["ConditionalOnNotWebApplicationTests.NotWebApplicationConfiguration"] {
+    ~none() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnNotWebApplicationTests_ReactiveApplicationConfig["ConditionalOnNotWebApplicationTests.ReactiveApplicationConfig"] {
+    ~httpHandler() HttpHandler
+    ~reactiveWebServerFactory() ReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests["ConditionalOnPropertyTests"] {
+    -context : ConfigurableApplicationContext
+    -environment : ConfigurableEnvironment
+    ~allPropertiesAreDefined()
+    ~caseInsensitive()
+    -causeMessageContaining(message: String) Consumer<T>
+    ~defaultValueIsNotSet()
+    ~defaultValueIsSet()
+    ~defaultValueIsSetDifferentValue()
+    ~disableIfNotConfiguredOtherwise()
+    ~disableIfNotConfiguredOtherwiseWithConfig()
+    ~disableIfNotConfiguredOtherwiseWithConfigDifferentCase()
+    ~enabledIfNotConfiguredOtherwise()
+    ~enabledIfNotConfiguredOtherwiseWithConfig()
+    ~enabledIfNotConfiguredOtherwiseWithConfigDifferentCase()
+    -load(config: Class<?>)
+    ~metaAndDirectAnnotationConditionDoesNotMatchWhenNeitherPropertyIsSet()
+    ~metaAndDirectAnnotationConditionDoesNotMatchWhenOnlyDirectPropertyIsSet()
+    ~metaAndDirectAnnotationConditionDoesNotMatchWhenOnlyMetaPropertyIsSet()
+    ~metaAndDirectAnnotationConditionMatchesWhenBothPropertiesAreSet()
+    ~metaAndDirectAnnotationWithAliasConditionDoesNotMatchWhenOnlyDirectPropertyIsSet()
+    ~metaAndDirectAnnotationWithAliasConditionDoesNotMatchWhenOnlyMetaPropertyIsSet()
+    ~metaAndDirectAnnotationWithAliasConditionMatchesWhenBothPropertiesAreSet()
+    ~metaAnnotationConditionDoesNotMatchWhenPropertyIsNotSet()
+    ~metaAnnotationConditionMatchesWhenPropertyIsSet()
+    ~metaAnnotationWithAliasConditionMatchesWhenPropertyIsSet()
+    ~multiValuesAllSet()
+    ~multiValuesOnlyOneSet()
+    ~nameAndValueMustNotBeSpecified()
+    ~nameOrValueMustBeSpecified()
+    ~notAllPropertiesAreDefined()
+    ~prefix()
+    ~prefixWithoutPeriod()
+    ~propertyValueEqualsFALSE()
+    ~propertyValueEqualsFalse()
+    ~relaxedEnabledByDefault()
+    ~relaxedName()
+    ~simpleValueIsSet()
+    ~tearDown()
+    ~usingValueAttribute()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_DefaultValueConfig["ConditionalOnPropertyTests.DefaultValueConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_DisabledIfNotConfiguredOtherwiseConfig["ConditionalOnPropertyTests.DisabledIfNotConfiguredOtherwiseConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_EnabledIfNotConfiguredOtherwiseConfig["ConditionalOnPropertyTests.EnabledIfNotConfiguredOtherwiseConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MetaAnnotation["ConditionalOnPropertyTests.MetaAnnotation"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MetaAnnotationAndDirectAnnotation["ConditionalOnPropertyTests.MetaAnnotationAndDirectAnnotation"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MetaAnnotationAndDirectAnnotationWithAlias["ConditionalOnPropertyTests.MetaAnnotationAndDirectAnnotationWithAlias"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MetaAnnotationWithAlias["ConditionalOnPropertyTests.MetaAnnotationWithAlias"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MultiValuesConfig["ConditionalOnPropertyTests.MultiValuesConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_MultiplePropertiesRequiredConfiguration["ConditionalOnPropertyTests.MultiplePropertiesRequiredConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_NameAndValueAttribute["ConditionalOnPropertyTests.NameAndValueAttribute"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_NoNameOrValueAttribute["ConditionalOnPropertyTests.NoNameOrValueAttribute"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_PrefixValueConfig["ConditionalOnPropertyTests.PrefixValueConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_RelaxedPropertiesRequiredConfiguration["ConditionalOnPropertyTests.RelaxedPropertiesRequiredConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_RelaxedPropertiesRequiredConfigurationWithShortPrefix["ConditionalOnPropertyTests.RelaxedPropertiesRequiredConfigurationWithShortPrefix"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_SimpleValueConfig["ConditionalOnPropertyTests.SimpleValueConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnPropertyTests_ValueAttribute["ConditionalOnPropertyTests.ValueAttribute"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnResourceTests["ConditionalOnResourceTests"] {
+    -context : AnnotationConfigApplicationContext
+    ~testResourceExists()
+    ~testResourceExistsWithPlaceholder()
+    ~testResourceNotExists()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnResourceTests_BasicConfiguration["ConditionalOnResourceTests.BasicConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnResourceTests_MissingConfiguration["ConditionalOnResourceTests.MissingConfiguration"] {
+    ~bar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnResourceTests_PlaceholderConfiguration["ConditionalOnResourceTests.PlaceholderConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests["ConditionalOnSingleCandidateTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~invalidAnnotationNoType()
+    ~invalidAnnotationTwoTypes()
+    ~singleCandidateInAncestorsOneCandidateInCurrent()
+    ~singleCandidateInAncestorsOneCandidateInGrandparent()
+    ~singleCandidateInAncestorsOneCandidateInParent()
+    ~singleCandidateMultipleCandidates()
+    ~singleCandidateMultipleCandidatesInContextHierarchy()
+    ~singleCandidateMultipleCandidatesMultiplePrimary()
+    ~singleCandidateMultipleCandidatesOnePrimary()
+    ~singleCandidateNoCandidate()
+    ~singleCandidateOneCandidate()
+    ~singleCandidateOneScopedProxyCandidate()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_AlphaConfiguration["ConditionalOnSingleCandidateTests.AlphaConfiguration"] {
+    ~alpha() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_AlphaPrimaryConfiguration["ConditionalOnSingleCandidateTests.AlphaPrimaryConfiguration"] {
+    ~alpha() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_AlphaScopedProxyConfiguration["ConditionalOnSingleCandidateTests.AlphaScopedProxyConfiguration"] {
+    ~alpha() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_BravoConfiguration["ConditionalOnSingleCandidateTests.BravoConfiguration"] {
+    ~bravo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_BravoPrimaryConfiguration["ConditionalOnSingleCandidateTests.BravoPrimaryConfiguration"] {
+    ~bravo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_OnBeanSingleCandidateConfiguration["ConditionalOnSingleCandidateTests.OnBeanSingleCandidateConfiguration"] {
+    ~consumer(s: CharSequence) CharSequence
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_OnBeanSingleCandidateInAncestorsConfiguration["ConditionalOnSingleCandidateTests.OnBeanSingleCandidateInAncestorsConfiguration"] {
+    ~consumer(s: CharSequence) CharSequence
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_OnBeanSingleCandidateNoTypeConfiguration["ConditionalOnSingleCandidateTests.OnBeanSingleCandidateNoTypeConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnSingleCandidateTests_OnBeanSingleCandidateTwoTypesConfiguration["ConditionalOnSingleCandidateTests.OnBeanSingleCandidateTwoTypesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWarDeploymentTests["ConditionalOnWarDeploymentTests"] {
+    ~embeddedServletWebApplicationShouldNotMatch()
+    ~nonWebApplicationShouldNotMatch()
+    ~reactiveWebApplicationShouldNotMatch()
+    ~warDeployedServletWebApplicationShouldMatch()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWarDeploymentTests_TestConfiguration["ConditionalOnWarDeploymentTests.TestConfiguration"] {
+    ~forWar() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWebApplicationTests["ConditionalOnWebApplicationTests"] {
+    -context : ConfigurableApplicationContext
+    ~closeContext()
+    ~testNonWebApplication()
+    ~testWebApplicationWithReactiveContext()
+    ~testWebApplicationWithServletContext()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWebApplicationTests_AnyWebApplicationConfiguration["ConditionalOnWebApplicationTests.AnyWebApplicationConfiguration"] {
+    ~any() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWebApplicationTests_ReactiveWebApplicationConfiguration["ConditionalOnWebApplicationTests.ReactiveWebApplicationConfiguration"] {
+    ~httpHandler() HttpHandler
+    ~reactive() String
+    ~reactiveWebServerFactory() ReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ConditionalOnWebApplicationTests_ServletWebApplicationConfiguration["ConditionalOnWebApplicationTests.ServletWebApplicationConfiguration"] {
+    ~servlet() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition["FilteringSpringBootCondition"] {
+    <<abstract>>
+    -beanClassLoader : ClassLoader
+    -beanFactory : BeanFactory
+    #filter(classNames: Collection<String>, classNameFilter: ClassNameFilter, classLoader: ClassLoader) List<String>
+    #getBeanClassLoader() ClassLoader
+    #getBeanFactory() BeanFactory
+    #getOutcomes(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+    +match(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) boolean[]
+    #resolve(className: String, classLoader: ClassLoader) Class<?>
+    +setBeanClassLoader(classLoader: ClassLoader)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition_ClassNameFilter["FilteringSpringBootCondition.ClassNameFilter"] {
+    ~isPresent(className: String, classLoader: ClassLoader) boolean
+    ~matches(className: String, classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditions["NoneNestedConditions"] {
+    <<abstract>>
+    +NoneNestedConditions(configurationPhase: ConfigurationPhase)
+    #getFinalMatchOutcome(memberOutcomes: MemberMatchOutcomes) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests["NoneNestedConditionsTests"] {
+    ~both()
+    -load(config: Class<?>) AnnotationConfigApplicationContext
+    ~neither()
+    ~propertyA()
+    ~propertyB()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_Config["NoneNestedConditionsTests.Config"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NeitherPropertyANorPropertyBCondition["NoneNestedConditionsTests.NeitherPropertyANorPropertyBCondition"] {
+    ~NeitherPropertyANorPropertyBCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NeitherPropertyANorPropertyBCondition_HasPropertyA["NoneNestedConditionsTests.NeitherPropertyANorPropertyBCondition.HasPropertyA"]
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NeitherPropertyANorPropertyBCondition_HasPropertyB["NoneNestedConditionsTests.NeitherPropertyANorPropertyBCondition.HasPropertyB"]
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NeitherPropertyANorPropertyBCondition_SubClassC["NoneNestedConditionsTests.NeitherPropertyANorPropertyBCondition.SubClassC"]
+  class java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NonSpringBootCondition["NoneNestedConditionsTests.NonSpringBootCondition"] {
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanCondition["OnBeanCondition"] {
+    -addAll(result: Set<String>, additional: Collection<String>) Set<String>
+    -addAll(result: Set<String>, additional: String[]) Set<String>
+    -appendMessageForMatches(reason: StringBuilder, matches: Map<String, Collection<String>>, description: String)
+    -appendMessageForNoMatches(reason: StringBuilder, unmatched: Collection<String>, description: String)
+    -collectBeanNamesForAnnotation(beanFactory: ListableBeanFactory, annotationType: Class<? extends Annotation>, considerHierarchy: boolean, result: Set<String>) Set<String>
+    -collectBeanNamesForType(beanFactory: ListableBeanFactory, considerHierarchy: boolean, type: Class<?>, parameterizedContainers: Set<Class<?>>, result: Set<String>) Set<String>
+    -containsBean(beanFactory: ConfigurableListableBeanFactory, beanName: String, considerHierarchy: boolean) boolean
+    -createOnBeanNoMatchReason(matchResult: MatchResult) String
+    -createOnMissingBeanNoMatchReason(matchResult: MatchResult) String
+    -findBeanDefinition(beanFactory: ConfigurableListableBeanFactory, beanName: String, considerHierarchy: boolean) BeanDefinition
+    -getBeanNamesForAnnotation(classLoader: ClassLoader, beanFactory: ConfigurableListableBeanFactory, type: String, considerHierarchy: boolean) Set<String>
+    -getBeanNamesForType(beanFactory: ListableBeanFactory, considerHierarchy: boolean, type: Class<?>, parameterizedContainers: Set<Class<?>>) Set<String>
+    -getBeanNamesForType(classLoader: ClassLoader, considerHierarchy: boolean, beanFactory: ListableBeanFactory, type: String, parameterizedContainers: Set<Class<?>>) Set<String>
+    +getConfigurationPhase() ConfigurationPhase
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    #getMatchingBeans(context: ConditionContext, spec: Spec<?>) MatchResult
+    -getNamesOfBeansIgnoredByType(classLoader: ClassLoader, beanFactory: ListableBeanFactory, considerHierarchy: boolean, ignoredTypes: Set<String>, parameterizedContainers: Set<Class<?>>) Set<String>
+    -getOutcome(requiredBeanTypes: Set<String>, annotation: Class<? extends Annotation>) ConditionOutcome
+    #getOutcomes(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+    -getPrimaryBeans(beanFactory: ConfigurableListableBeanFactory, beanNames: Set<String>, considerHierarchy: boolean) List<String>
+    -resolveAnnotationType(classLoader: ClassLoader, type: String) Class<? extends Annotation>
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanCondition_BeanTypeDeductionException["OnBeanCondition.BeanTypeDeductionException"] {
+    -BeanTypeDeductionException(className: String, beanMethodName: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanCondition_MatchResult["OnBeanCondition.MatchResult"] {
+    -matchedAnnotations : Map<String, Collection<String>>
+    -matchedNames : List<String>
+    -matchedTypes : Map<String, Collection<String>>
+    -namesOfAllMatches : Set<String>
+    -unmatchedAnnotations : List<String>
+    -unmatchedNames : List<String>
+    -unmatchedTypes : List<String>
+    ~getMatchedAnnotations() Map<String, Collection<String>>
+    ~getMatchedNames() List<String>
+    ~getMatchedTypes() Map<String, Collection<String>>
+    ~getNamesOfAllMatches() Set<String>
+    ~getUnmatchedAnnotations() List<String>
+    ~getUnmatchedNames() List<String>
+    ~getUnmatchedTypes() List<String>
+    ~isAllMatched() boolean
+    ~isAnyMatched() boolean
+    -recordMatchedAnnotation(annotation: String, matchingNames: Collection<String>)
+    -recordMatchedName(name: String)
+    -recordMatchedType(type: String, matchingNames: Collection<String>)
+    -recordUnmatchedAnnotation(annotation: String)
+    -recordUnmatchedName(name: String)
+    -recordUnmatchedType(type: String)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanCondition_SingleCandidateSpec["OnBeanCondition.SingleCandidateSpec"] {
+    -FILTERED_TYPES : Collection<String>
+    ~SingleCandidateSpec(context: ConditionContext, metadata: AnnotatedTypeMetadata, annotations: MergedAnnotations)
+    #extractTypes(attributes: MultiValueMap<String, Object>) Set<String>
+    #validate(ex: BeanTypeDeductionException)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanCondition_Spec["OnBeanCondition.Spec"] {
+    -annotationType : Class<? extends Annotation>
+    -annotations : Set<String>
+    -classLoader : ClassLoader
+    -ignoredTypes : Set<String>
+    -names : Set<String>
+    -parameterizedContainers : Set<Class<?>>
+    -strategy : SearchStrategy
+    -types : Set<String>
+    ~Spec(context: ConditionContext, metadata: AnnotatedTypeMetadata, annotations: MergedAnnotations, annotationType: Class<A>)
+    -deducedBeanType(context: ConditionContext, metadata: AnnotatedTypeMetadata) Set<String>
+    -deducedBeanTypeForBeanMethod(context: ConditionContext, metadata: MethodMetadata) Set<String>
+    -extract(attributes: MultiValueMap<String, Object>) Set<String>
+    #extractTypes(attributes: MultiValueMap<String, Object>) Set<String>
+    -findBeanMethod(declaringClass: Class<?>, methodName: String) Method
+    #getAnnotationName() String
+    ~getAnnotations() Set<String>
+    ~getIgnoredTypes() Set<String>
+    ~getNames() Set<String>
+    ~getParameterizedContainers() Set<Class<?>>
+    -getReturnType(context: ConditionContext, metadata: MethodMetadata) Class<?>
+    -getReturnTypeGeneric(metadata: MethodMetadata, classLoader: ClassLoader) Class<?>
+    -getStrategy() SearchStrategy
+    ~getTypes() Set<String>
+    -hasAtLeastOneElement() boolean
+    -isBeanMethod(method: Method) boolean
+    -isParameterizedContainer(type: Class<?>) boolean
+    -merge(result: Set<String>)
+    ~message() ConditionMessage.Builder
+    ~message(message: ConditionMessage) ConditionMessage.Builder
+    -resolveWhenPossible(classNames: Set<String>) Set<Class<?>>
+    +toString() String
+    #validate(ex: BeanTypeDeductionException)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanConditionTypeDeductionFailureTests["OnBeanConditionTypeDeductionFailureTests"] {
+    ~conditionalOnMissingBeanWithDeducedTypeThatIsPartiallyMissingFromClassPath()
+    -findNestedCause(ex: Throwable, target: Class<? extends Throwable>) Throwable
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanConditionTypeDeductionFailureTests_ImportingConfiguration["OnBeanConditionTypeDeductionFailureTests.ImportingConfiguration"]
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanConditionTypeDeductionFailureTests_OnMissingBeanConfiguration["OnBeanConditionTypeDeductionFailureTests.OnMissingBeanConfiguration"] {
+    ~objectMapper() ObjectMapper
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnBeanConditionTypeDeductionFailureTests_OnMissingBeanImportSelector["OnBeanConditionTypeDeductionFailureTests.OnMissingBeanImportSelector"] {
+    +selectImports(importingClassMetadata: AnnotationMetadata) String[]
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnClassCondition["OnClassCondition"] {
+    -addAll(list: List<String>, itemsToAdd: List<Object>)
+    -createOutcomesResolver(autoConfigurationClasses: String[], start: int, end: int, autoConfigurationMetadata: AutoConfigurationMetadata) OutcomesResolver
+    -getCandidates(metadata: AnnotatedTypeMetadata, annotationType: Class<?>) List<String>
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    #getOutcomes(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+    -resolveOutcomesThreaded(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnClassCondition_OutcomesResolver["OnClassCondition.OutcomesResolver"] {
+    <<interface>>
+    ~resolveOutcomes() ConditionOutcome[]
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnClassCondition_StandardOutcomesResolver["OnClassCondition.StandardOutcomesResolver"] {
+    -autoConfigurationClasses : String[]
+    -autoConfigurationMetadata : AutoConfigurationMetadata
+    -beanClassLoader : ClassLoader
+    -end : int
+    -start : int
+    -StandardOutcomesResolver(autoConfigurationClasses: String[], start: int, end: int, autoConfigurationMetadata: AutoConfigurationMetadata, beanClassLoader: ClassLoader)
+    -getOutcome(candidates: String) ConditionOutcome
+    -getOutcome(className: String, classLoader: ClassLoader) ConditionOutcome
+    -getOutcomes(autoConfigurationClasses: String[], start: int, end: int, autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+    +resolveOutcomes() ConditionOutcome[]
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnClassCondition_ThreadedOutcomesResolver["OnClassCondition.ThreadedOutcomesResolver"] {
+    -outcomes : ConditionOutcome[]
+    -thread : Thread
+    -ThreadedOutcomesResolver(outcomesResolver: OutcomesResolver)
+    +resolveOutcomes() ConditionOutcome[]
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnClassConditionAutoConfigurationImportFilterTests["OnClassConditionAutoConfigurationImportFilterTests"] {
+    -beanFactory : DefaultListableBeanFactory
+    -filter : OnClassCondition
+    -getAutoConfigurationMetadata() AutoConfigurationMetadata
+    ~matchShouldMatchClasses()
+    ~matchShouldRecordOutcome()
+    ~setup()
+    ~shouldBeRegistered()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnCloudPlatformCondition["OnCloudPlatformCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getMatchOutcome(environment: Environment, cloudPlatform: CloudPlatform) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnExpressionCondition["OnExpressionCondition"] {
+    -evaluateExpression(beanFactory: ConfigurableListableBeanFactory, expression: String) boolean
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -wrapIfNecessary(expression: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnJavaCondition["OnJavaCondition"] {
+    -JVM_VERSION : JavaVersion
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    #getMatchOutcome(range: Range, runningVersion: JavaVersion, version: JavaVersion) ConditionOutcome
+    -isWithin(runningVersion: JavaVersion, range: Range, version: JavaVersion) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnJndiCondition["OnJndiCondition"] {
+    #getJndiLocator(locations: String[]) JndiLocator
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getMatchOutcome(locations: String[]) ConditionOutcome
+    #isJndiAvailable() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnJndiCondition_JndiLocator["OnJndiCondition.JndiLocator"] {
+    -locations : String[]
+    +JndiLocator(locations: String[])
+    +lookupFirstLocation() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyCondition["OnPropertyCondition"] {
+    -determineOutcome(annotationAttributes: AnnotationAttributes, resolver: PropertyResolver) ConditionOutcome
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyCondition_Spec["OnPropertyCondition.Spec"] {
+    -havingValue : String
+    -matchIfMissing : boolean
+    -names : String[]
+    -prefix : String
+    ~Spec(annotationAttributes: AnnotationAttributes)
+    -collectProperties(resolver: PropertyResolver, missing: List<String>, nonMatching: List<String>)
+    -getNames(annotationAttributes: Map<String, Object>) String[]
+    -isMatch(value: String, requiredValue: String) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyListCondition["OnPropertyListCondition"] {
+    -STRING_LIST : Bindable<List<String>>
+    -messageBuilder : Supplier<ConditionMessage.Builder>
+    -propertyName : String
+    #OnPropertyListCondition(propertyName: String, messageBuilder: Supplier<ConditionMessage.Builder>)
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyListConditionTests["OnPropertyListConditionTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~propertyDefinedAsCommaSeparated()
+    ~propertyDefinedAsCommaSeparatedRelaxed()
+    ~propertyDefinedAsList()
+    ~propertyDefinedAsListRelaxed()
+    ~propertyNotDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyListConditionTests_TestConfig["OnPropertyListConditionTests.TestConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnPropertyListConditionTests_TestPropertyListCondition["OnPropertyListConditionTests.TestPropertyListCondition"] {
+    ~TestPropertyListCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnResourceCondition["OnResourceCondition"] {
+    -collectValues(names: List<String>, values: List<Object>)
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnWarDeploymentCondition["OnWarDeploymentCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_OnWebApplicationCondition["OnWebApplicationCondition"] {
+    -REACTIVE_WEB_APPLICATION_CLASS : String
+    -SERVLET_WEB_APPLICATION_CLASS : String
+    -deduceType(metadata: AnnotatedTypeMetadata) Type
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getOutcome(type: String) ConditionOutcome
+    #getOutcomes(autoConfigurationClasses: String[], autoConfigurationMetadata: AutoConfigurationMetadata) ConditionOutcome[]
+    -isAnyWebApplication(context: ConditionContext, required: boolean) ConditionOutcome
+    -isReactiveWebApplication(context: ConditionContext) ConditionOutcome
+    -isServletWebApplication(context: ConditionContext) ConditionOutcome
+    -isWebApplication(context: ConditionContext, metadata: AnnotatedTypeMetadata, required: boolean) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceCondition["ResourceCondition"] {
+    <<abstract>>
+    -name : String
+    -property : String
+    -resourceLocations : String[]
+    #ResourceCondition(name: String, property: String)
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    #getResourceOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    #startConditionMessage() Builder
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests["ResourceConditionTests"] {
+    -context : ConfigurableApplicationContext
+    ~defaultResourceAndNoExplicitKey()
+    -load(config: Class<?>)
+    ~tearDown()
+    ~unknownDefaultLocationAndExplicitKeyToResource()
+    ~unknownDefaultLocationAndNoExplicitKey()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_DefaultLocationConfiguration["ResourceConditionTests.DefaultLocationConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_DefaultLocationResourceCondition["ResourceConditionTests.DefaultLocationResourceCondition"] {
+    ~DefaultLocationResourceCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_UnknownDefaultLocationConfiguration["ResourceConditionTests.UnknownDefaultLocationConfiguration"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_UnknownDefaultLocationResourceCondition["ResourceConditionTests.UnknownDefaultLocationResourceCondition"] {
+    ~UnknownDefaultLocationResourceCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_SearchStrategy["SearchStrategy"]
+  class java_org_springframework_boot_autoconfigure_condition_SpringBootCondition["SpringBootCondition"] {
+    <<abstract>>
+    -logger : Log
+    #anyMatches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+    -getClassOrMethodName(metadata: AnnotatedTypeMetadata) String
+    -getLogMessage(classOrMethodName: String, outcome: ConditionOutcome) StringBuilder
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getName(metadata: AnnotatedTypeMetadata) String
+    #logOutcome(classOrMethodName: String, outcome: ConditionOutcome)
+    +matches(context: ConditionContext, metadata: AnnotatedTypeMetadata) boolean
+    #matches(context: ConditionContext, metadata: AnnotatedTypeMetadata, condition: Condition) boolean
+    -recordEvaluation(context: ConditionContext, classOrMethodName: String, outcome: ConditionOutcome)
+  }
+  class java_org_springframework_boot_autoconfigure_condition_SpringBootConditionTests["SpringBootConditionTests"] {
+    ~sensibleClassException()
+    ~sensibleMethodException()
+  }
+  class java_org_springframework_boot_autoconfigure_condition_SpringBootConditionTests_AlwaysThrowsCondition["SpringBootConditionTests.AlwaysThrowsCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_condition_SpringBootConditionTests_ErrorOnClass["SpringBootConditionTests.ErrorOnClass"]
+  class java_org_springframework_boot_autoconfigure_condition_SpringBootConditionTests_ErrorOnMethod["SpringBootConditionTests.ErrorOnMethod"] {
+    ~myBean() String
+  }
+  class java_org_springframework_boot_autoconfigure_condition_TestParameterizedContainer["TestParameterizedContainer"]
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberMatchOutcomes --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : all
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberMatchOutcomes --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : matches
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberMatchOutcomes --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : nonMatches
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition_MemberOutcomes --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcomes
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_DoubleNestedCondition --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_InvalidNestedCondition --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_AbstractNestedConditionTests_ValidNestedCondition --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_AllNestedConditions --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_AllNestedConditionsTests_OnPropertyAAndBCondition --|> java_org_springframework_boot_autoconfigure_condition_AllNestedConditions
+  java_org_springframework_boot_autoconfigure_condition_AnyNestedCondition --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_AnyNestedConditionTests_OnPropertyAorBCondition --|> java_org_springframework_boot_autoconfigure_condition_AnyNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport --> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport : parent
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport --> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcomes : outcomes
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport --* java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_AncestorsMatchedCondition : ANCESTOR_CONDITION
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcome --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcome
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcomes --> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport_ConditionAndOutcome : outcomes
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportAutoConfigurationImportListenerTests --> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportAutoConfigurationImportListener : listener
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests --> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReport : report
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcome1
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcome2
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcome3
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_MatchBeanCondition --|> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_MatchParseCondition --|> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NoMatchBeanCondition --|> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_NoMatchParseCondition --|> java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionEvaluationReportTests_TestMatchCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_ConditionOutcome --> java_org_springframework_boot_autoconfigure_condition_ConditionMessage : message
+  java_org_springframework_boot_autoconfigure_condition_ConditionalOnJavaTests --* java_org_springframework_boot_autoconfigure_condition_OnJavaCondition : condition
+  java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests --* java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests_MockableOnJndi : condition
+  java_org_springframework_boot_autoconfigure_condition_ConditionalOnJndiTests_MockableOnJndi --|> java_org_springframework_boot_autoconfigure_condition_OnJndiCondition
+  java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_NoneNestedConditions --|> java_org_springframework_boot_autoconfigure_condition_AbstractNestedCondition
+  java_org_springframework_boot_autoconfigure_condition_NoneNestedConditionsTests_NeitherPropertyANorPropertyBCondition --|> java_org_springframework_boot_autoconfigure_condition_NoneNestedConditions
+  java_org_springframework_boot_autoconfigure_condition_OnBeanCondition --|> java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnBeanCondition_Spec --> java_org_springframework_boot_autoconfigure_condition_SearchStrategy : strategy
+  java_org_springframework_boot_autoconfigure_condition_OnClassCondition --|> java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnClassCondition_StandardOutcomesResolver ..|> java_org_springframework_boot_autoconfigure_condition_OnClassCondition_OutcomesResolver
+  java_org_springframework_boot_autoconfigure_condition_OnClassCondition_ThreadedOutcomesResolver --> java_org_springframework_boot_autoconfigure_condition_ConditionOutcome : outcomes
+  java_org_springframework_boot_autoconfigure_condition_OnClassCondition_ThreadedOutcomesResolver ..|> java_org_springframework_boot_autoconfigure_condition_OnClassCondition_OutcomesResolver
+  java_org_springframework_boot_autoconfigure_condition_OnClassConditionAutoConfigurationImportFilterTests --* java_org_springframework_boot_autoconfigure_condition_OnClassCondition : filter
+  java_org_springframework_boot_autoconfigure_condition_OnCloudPlatformCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnExpressionCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnJavaCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnJndiCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnPropertyCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnPropertyListCondition --> java_org_springframework_boot_autoconfigure_condition_ConditionMessage_Builder : messageBuilder
+  java_org_springframework_boot_autoconfigure_condition_OnPropertyListCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnPropertyListConditionTests_TestPropertyListCondition --|> java_org_springframework_boot_autoconfigure_condition_OnPropertyListCondition
+  java_org_springframework_boot_autoconfigure_condition_OnResourceCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnWarDeploymentCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_OnWebApplicationCondition --|> java_org_springframework_boot_autoconfigure_condition_FilteringSpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_ResourceCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition
+  java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_DefaultLocationResourceCondition --|> java_org_springframework_boot_autoconfigure_condition_ResourceCondition
+  java_org_springframework_boot_autoconfigure_condition_ResourceConditionTests_UnknownDefaultLocationResourceCondition --|> java_org_springframework_boot_autoconfigure_condition_ResourceCondition
+  java_org_springframework_boot_autoconfigure_condition_SpringBootConditionTests_AlwaysThrowsCondition --|> java_org_springframework_boot_autoconfigure_condition_SpringBootCondition

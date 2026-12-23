@@ -1,0 +1,84 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapter["ServerRequestObservationConventionAdapter"] {
+    -observationName : String
+    -tagsProvider : WebMvcTagsProvider
+    ~ServerRequestObservationConventionAdapter(observationName: String, tagsProvider: WebMvcTagsProvider, contributors: List<WebMvcTagsContributor>)
+    -getHandler(context: ServerRequestObservationContext) Object
+    +getLowCardinalityKeyValues(context: ServerRequestObservationContext) KeyValues
+    +getName() String
+    +supportsContext(context: Observation.Context) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapterTests["ServerRequestObservationConventionAdapterTests"] {
+    -TEST_METRIC_NAME : String
+    -context : ServerRequestObservationContext
+    -convention : ServerRequestObservationConventionAdapter
+    -request : MockHttpServletRequest
+    -response : MockHttpServletResponse
+    ~customNameIsUsed()
+    ~doesNotPushAnyHighCardinalityKeyValue()
+    ~onlySupportServerRequestObservationContext()
+    ~pushTagsAsLowCardinalityKeyValues()
+    ~pushTagsFromContributors()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapterTests_CustomWebMvcContributor["ServerRequestObservationConventionAdapterTests.CustomWebMvcContributor"] {
+    +getLongRequestTags(request: HttpServletRequest, handler: Object) Iterable<Tag>
+    +getTags(request: HttpServletRequest, response: HttpServletResponse, handler: Object, exception: Throwable) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapterTests_OtherContext["ServerRequestObservationConventionAdapterTests.OtherContext"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfiguration["WebMvcObservationAutoConfiguration"] {
+    -metricsProperties : MetricsProperties
+    -observationProperties : ObservationProperties
+    +WebMvcObservationAutoConfiguration(observationProperties: ObservationProperties, metricsProperties: MetricsProperties)
+    -createConvention(customConvention: ServerRequestObservationConvention, name: String, tagsProvider: WebMvcTagsProvider, contributors: List<WebMvcTagsContributor>) ServerRequestObservationConvention
+    -httpRequestsMetricName(observationProperties: ObservationProperties, metricsProperties: MetricsProperties) String
+    +webMvcObservationFilter(registry: ObservationRegistry, customConvention: ObjectProvider<ServerRequestObservationConvention>, customTagsProvider: ObjectProvider<WebMvcTagsProvider>, contributorsProvider: ObjectProvider<WebMvcTagsContributor>) FilterRegistrationBean<ServerHttpObservationFilter>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfiguration_MeterFilterConfiguration["WebMvcObservationAutoConfiguration.MeterFilterConfiguration"] {
+    ~metricsHttpServerUriTagFilter(metricsProperties: MetricsProperties, observationProperties: ObservationProperties) MeterFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests["WebMvcObservationAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~adapterConventionWhenTagsProviderPresent()
+    ~afterMaxUrisReachedFurtherUrisAreDenied(output: CapturedOutput)
+    ~afterMaxUrisReachedFurtherUrisAreDeniedWhenUsingCustomMetricName(output: CapturedOutput)
+    ~afterMaxUrisReachedFurtherUrisAreDeniedWhenUsingCustomObservationName(output: CapturedOutput)
+    ~backsOffWhenMeterRegistryIsMissing()
+    ~customConventionWhenPresent()
+    ~definesFilterWhenRegistryIsPresent()
+    ~filterRegistrationBacksOffWithAnotherServerHttpObservationFilter()
+    ~filterRegistrationBacksOffWithAnotherServerHttpObservationFilterRegistration()
+    ~filterRegistrationDoesNotBackOffWithOtherFilter()
+    ~filterRegistrationDoesNotBackOffWithOtherFilterRegistration()
+    ~filterRegistrationHasExpectedDispatcherTypesAndOrder()
+    -getInitializedMeterRegistry(context: AssertableWebApplicationContext) MeterRegistry
+    ~shouldNotDenyNorLogIfMaxUrisIsNotReached(output: CapturedOutput)
+    ~whenTagContributorsAreDefinedThenTagsProviderUsesThem()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_CustomConvention["WebMvcObservationAutoConfigurationTests.CustomConvention"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_CustomConventionConfiguration["WebMvcObservationAutoConfigurationTests.CustomConventionConfiguration"] {
+    ~customConvention() CustomConvention
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TagsContributorsConfiguration["WebMvcObservationAutoConfigurationTests.TagsContributorsConfiguration"] {
+    ~tagContributorOne() WebMvcTagsContributor
+    ~tagContributorTwo() WebMvcTagsContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TagsProviderConfiguration["WebMvcObservationAutoConfigurationTests.TagsProviderConfiguration"] {
+    ~tagsProvider() TestWebMvcTagsProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TestFilterConfiguration["WebMvcObservationAutoConfigurationTests.TestFilterConfiguration"] {
+    ~testFilter() Filter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TestFilterRegistrationConfiguration["WebMvcObservationAutoConfigurationTests.TestFilterRegistrationConfiguration"] {
+    ~testFilter() FilterRegistrationBean<Filter>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TestServerHttpObservationFilterConfiguration["WebMvcObservationAutoConfigurationTests.TestServerHttpObservationFilterConfiguration"] {
+    ~testServerHttpObservationFilter() ServerHttpObservationFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TestServerHttpObservationFilterRegistrationConfiguration["WebMvcObservationAutoConfigurationTests.TestServerHttpObservationFilterRegistrationConfiguration"] {
+    ~testServerHttpObservationFilter() FilterRegistrationBean<ServerHttpObservationFilter>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_WebMvcObservationAutoConfigurationTests_TestWebMvcTagsProvider["WebMvcObservationAutoConfigurationTests.TestWebMvcTagsProvider"] {
+    +getLongRequestTags(request: HttpServletRequest, handler: Object) Iterable<Tag>
+    +getTags(request: HttpServletRequest, response: HttpServletResponse, handler: Object, exception: Throwable) Iterable<Tag>
+  }
+  java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapterTests --* java_org_springframework_boot_actuate_autoconfigure_observation_web_servlet_ServerRequestObservationConventionAdapter : convention

@@ -1,0 +1,112 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfiguration["PrometheusMetricsExportAutoConfiguration"] {
+    +collectorRegistry() CollectorRegistry
+    +exemplarSampler(spanContextSupplier: SpanContextSupplier) DefaultExemplarSampler
+    +prometheusConfig(prometheusProperties: PrometheusProperties) PrometheusConfig
+    +prometheusMeterRegistry(prometheusConfig: PrometheusConfig, collectorRegistry: CollectorRegistry, clock: Clock, exemplarSamplerProvider: ObjectProvider<ExemplarSampler>) PrometheusMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfiguration_PrometheusPushGatewayConfiguration["PrometheusMetricsExportAutoConfiguration.PrometheusPushGatewayConfiguration"] {
+    -FALLBACK_JOB : String
+    -getJob(properties: PrometheusProperties.Pushgateway, environment: Environment) String
+    -initializePushGateway(url: String) PushGateway
+    +prometheusPushGatewayManager(collectorRegistry: CollectorRegistry, prometheusProperties: PrometheusProperties, environment: Environment) PrometheusPushGatewayManager
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfiguration_PrometheusScrapeEndpointConfiguration["PrometheusMetricsExportAutoConfiguration.PrometheusScrapeEndpointConfiguration"] {
+    +prometheusEndpoint(collectorRegistry: CollectorRegistry) PrometheusScrapeEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests["PrometheusMetricsExportAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~addsScrapeEndpointToManagementContext()
+    ~allowsCustomCollectorRegistryToBeUsed()
+    ~allowsCustomConfigToBeUsed()
+    ~allowsCustomRegistryToBeUsed()
+    ~allowsCustomScrapeEndpointToBeUsed()
+    ~autoConfigurationCanBeDisabledWithDefaultsEnabledProperty()
+    ~autoConfigurationCanBeDisabledWithSpecificEnabledProperty()
+    ~autoConfiguresExemplarSamplerIfSpanContextSupplierIsPresent()
+    ~autoConfiguresItsConfigCollectorRegistryAndMeterRegistry()
+    ~backsOffWithoutAClock()
+    ~exemplarSamplerIsNotAutoConfiguredIfSpanContextSupplierIsMissing()
+    -getPushGateway(context: AssertableApplicationContext) PushGateway
+    -hasGatewayURL(context: AssertableApplicationContext, url: String)
+    -hasHttpConnectionFactory(httpConnectionFactory: ThrowingConsumer<HttpConnectionFactory>) ContextConsumer<AssertableApplicationContext>
+    ~pushGatewayIsNotConfiguredWhenEnabledFlagIsNotSet()
+    ~scrapeEndpointCanBeDisabled()
+    ~scrapeEndpointNotAddedToManagementContextWhenNotExposed()
+    ~withCustomPushGatewayURL()
+    ~withPushGatewayBasicAuth()
+    ~withPushGatewayEnabled(output: CapturedOutput)
+    ~withPushGatewayNoBasicAuth()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_BaseConfiguration["PrometheusMetricsExportAutoConfigurationTests.BaseConfiguration"] {
+    ~clock() Clock
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_CustomCollectorRegistryConfiguration["PrometheusMetricsExportAutoConfigurationTests.CustomCollectorRegistryConfiguration"] {
+    ~customCollectorRegistry() CollectorRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_CustomConfigConfiguration["PrometheusMetricsExportAutoConfigurationTests.CustomConfigConfiguration"] {
+    ~customConfig() PrometheusConfig
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_CustomEndpointConfiguration["PrometheusMetricsExportAutoConfigurationTests.CustomEndpointConfiguration"] {
+    ~customEndpoint(collectorRegistry: CollectorRegistry) PrometheusScrapeEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_CustomRegistryConfiguration["PrometheusMetricsExportAutoConfigurationTests.CustomRegistryConfiguration"] {
+    ~customRegistry(config: PrometheusConfig, collectorRegistry: CollectorRegistry, clock: Clock) PrometheusMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusMetricsExportAutoConfigurationTests_ExemplarsConfiguration["PrometheusMetricsExportAutoConfigurationTests.ExemplarsConfiguration"] {
+    ~spanContextSupplier() SpanContextSupplier
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusProperties["PrometheusProperties"] {
+    -descriptions : boolean
+    -enabled : boolean
+    -histogramFlavor : HistogramFlavor
+    -pushgateway : Pushgateway
+    -step : Duration
+    +getHistogramFlavor() HistogramFlavor
+    +getPushgateway() Pushgateway
+    +getStep() Duration
+    +isDescriptions() boolean
+    +isEnabled() boolean
+    +setDescriptions(descriptions: boolean)
+    +setEnabled(enabled: boolean)
+    +setHistogramFlavor(histogramFlavor: HistogramFlavor)
+    +setStep(step: Duration)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusProperties_Pushgateway["PrometheusProperties.Pushgateway"] {
+    -baseUrl : String
+    -enabled : Boolean
+    -groupingKey : Map<String, String>
+    -job : String
+    -password : String
+    -pushRate : Duration
+    -shutdownOperation : ShutdownOperation
+    -username : String
+    +getBaseUrl() String
+    +getEnabled() Boolean
+    +getGroupingKey() Map<String, String>
+    +getJob() String
+    +getPassword() String
+    +getPushRate() Duration
+    +getShutdownOperation() ShutdownOperation
+    +getUsername() String
+    +setBaseUrl(baseUrl: String)
+    +setEnabled(enabled: Boolean)
+    +setGroupingKey(groupingKey: Map<String, String>)
+    +setJob(job: String)
+    +setPassword(password: String)
+    +setPushRate(pushRate: Duration)
+    +setShutdownOperation(shutdownOperation: ShutdownOperation)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusPropertiesConfigAdapter["PrometheusPropertiesConfigAdapter"] {
+    ~PrometheusPropertiesConfigAdapter(properties: PrometheusProperties)
+    +descriptions() boolean
+    +get(key: String) String
+    +histogramFlavor() HistogramFlavor
+    +prefix() String
+    +step() Duration
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusPropertiesTests["PrometheusPropertiesTests"] {
+    ~defaultValuesAreConsistent()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusProperties --* java_org_springframework_boot_actuate_autoconfigure_metrics_export_prometheus_PrometheusProperties_Pushgateway : pushgateway

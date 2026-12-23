@@ -1,0 +1,290 @@
+classDiagram
+  class java_org_springframework_boot_jarmode_layertools_Command["Command"] {
+    <<abstract>>
+    -description : String
+    -name : String
+    -options : Options
+    -parameters : Parameters
+    ~Command(name: String, description: String, options: Options, parameters: Parameters)
+    ~find(commands: Collection<? extends Command>, name: String) Command
+    ~getDescription() String
+    ~getName() String
+    ~getOptions() Options
+    ~getParameters() Parameters
+    ~run(args: Deque<String>)
+    #run(options: Map<Option, String>, parameters: List<String>)
+  }
+  class java_org_springframework_boot_jarmode_layertools_Command_Option["Command.Option"] {
+    -description : String
+    -name : String
+    -valueDescription : String
+    -Option(name: String, valueDescription: String, description: String)
+    -claimArg(args: Deque<String>) String
+    +equals(obj: Object) boolean
+    #flag(name: String, description: String) Option
+    ~getDescription() String
+    ~getName() String
+    ~getNameAndValueDescription() String
+    ~getValueDescription() String
+    +hashCode() int
+    #of(name: String, valueDescription: String, description: String) Option
+    +toString() String
+  }
+  class java_org_springframework_boot_jarmode_layertools_Command_Options["Command.Options"] {
+    -values : Option[]
+    -Options(values: Option[])
+    -find(arg: String) Option
+    ~isEmpty() boolean
+    #none() Options
+    #of() Options
+    ~stream() Stream<Option>
+  }
+  class java_org_springframework_boot_jarmode_layertools_Command_Parameters["Command.Parameters"] {
+    -descriptions : List<String>
+    -Parameters(descriptions: String[])
+    ~getDescriptions() List<String>
+    #none() Parameters
+    #of() Parameters
+    +toString() String
+  }
+  class java_org_springframework_boot_jarmode_layertools_CommandTests["CommandTests"] {
+    -LOG_LEVEL_OPTION : Option
+    -VERBOSE_FLAG : Option
+    ~findWhenNameDoesNotMatchReturnsNull()
+    ~findWhenNameMatchesReturnsCommand()
+    ~getDescriptionReturnsDescription()
+    ~getNameReturnsName()
+    ~getOptionsReturnsOptions()
+    ~getParametersReturnsParameters()
+    ~optionFlagCreatesFlagOption()
+    ~optionOfCreatesValueOption()
+    ~optionsNoneReturnsEmptyOptions()
+    ~optionsOfReturnsOptions()
+    ~parametersOfCreatesParametersInstance()
+    -run(command: TestCommand)
+    ~runWithOptionMissingRequiredValueThrowsException()
+    ~runWithOptionsAndParametersParsesOptionsAndParameters()
+    ~runWithUnknownOptionThrowsException()
+  }
+  class java_org_springframework_boot_jarmode_layertools_CommandTests_TestCommand["CommandTests.TestCommand"] {
+    -runOptions : Map<Option, String>
+    -runParameters : List<String>
+    ~TestCommand(name: String)
+    ~TestCommand(name: String, description: String, options: Options, parameters: Parameters)
+    ~getRunOptions() Map<Option, String>
+    ~getRunParameters() List<String>
+    #run(options: Map<Option, String>, parameters: List<String>)
+  }
+  class java_org_springframework_boot_jarmode_layertools_Context["Context"] {
+    -archiveFile : File
+    -relativeDir : String
+    -workingDir : File
+    ~Context()
+    ~Context(archiveFile: File, workingDir: File)
+    -deduceRelativeDir(sourceDirectory: File, workingDir: File) String
+    -findSource(location: URL) File
+    ~getArchiveFile() File
+    ~getRelativeArchiveDir() String
+    -getRootJarFile(jarFile: JarFile) File
+    -getSourceArchiveFile() File
+    ~getWorkingDir() File
+    -isExistingFile(archiveFile: File) boolean
+    -isJarOrWar(jarFile: File) boolean
+  }
+  class java_org_springframework_boot_jarmode_layertools_ContextTests["ContextTests"] {
+    ~temp : File
+    ~createWhenSourceIsDirectoryThrowsException()
+    ~createWhenSourceIsNotJarOrWarThrowsException()
+    ~createWhenSourceIsNullThrowsException()
+    ~getJarFileReturnsJar()
+    ~getRelativePathReturnsRelativePath()
+    ~getRelativePathWhenCannotBeDeducedReturnsNull()
+    ~getRelativePathWhenWorkingDirReturnsNull()
+    ~getWorkingDirectoryReturnsWorkingDir()
+  }
+  class java_org_springframework_boot_jarmode_layertools_ExtractCommand["ExtractCommand"] {
+    ~DESTINATION_OPTION : Option
+    -context : Context
+    -layers : Layers
+    ~ExtractCommand(context: Context)
+    ~ExtractCommand(context: Context, layers: Layers)
+    -mkDirs(file: File)
+    -mkParentDirs(file: File)
+    #run(options: Map<Option, String>, parameters: List<String>)
+    -write(zip: ZipInputStream, entry: ZipEntry, destination: File)
+  }
+  class java_org_springframework_boot_jarmode_layertools_ExtractCommandTests["ExtractCommandTests"] {
+    -CREATION_TIME : FileTime
+    -LAST_ACCESS_TIME : FileTime
+    -LAST_MODIFIED_TIME : FileTime
+    -command : ExtractCommand
+    -context : Context
+    -extract : File
+    -jarFile : File
+    -layers : Layers
+    ~temp : File
+    -createJarFile(name: String) File
+    -createJarFile(name: String, streamHandler: Consumer<ZipOutputStream>) File
+    -entry(path: String) ZipEntry
+    -getFile(fileName: String) String
+    ~runExtractsLayers()
+    ~runWhenHasDestinationOptionExtractsLayers()
+    ~runWhenHasLayerParamsExtractsLimitedLayers()
+    ~runWithJarFileContainingNoEntriesFails()
+    ~runWithJarFileThatWouldWriteEntriesOutsideDestinationFails()
+    ~setup()
+    -timeAttributes(file: File)
+  }
+  class java_org_springframework_boot_jarmode_layertools_ExtractCommandTests_TestLayers["ExtractCommandTests.TestLayers"] {
+    +getLayer(entry: ZipEntry) String
+    +iterator() Iterator<String>
+  }
+  class java_org_springframework_boot_jarmode_layertools_HelpCommand["HelpCommand"] {
+    -commands : List<Command>
+    -context : Context
+    ~HelpCommand(context: Context, commands: List<Command>)
+    -getJavaCommand() String
+    -getMaxLength(minimum: int, strings: Stream<String>) int
+    -getUsage(command: Command) String
+    -printCommandHelp(out: PrintStream, command: Command)
+    -printCommandSummary(out: PrintStream, command: Command, padding: int)
+    -printOptionSummary(out: PrintStream, option: Option, padding: int)
+    -printUsageAndCommands(out: PrintStream)
+    #run(options: Map<Option, String>, parameters: List<String>)
+    ~run(out: PrintStream, options: Map<Option, String>, parameters: List<String>)
+  }
+  class java_org_springframework_boot_jarmode_layertools_HelpCommandTests["HelpCommandTests"] {
+    -command : HelpCommand
+    -out : TestPrintStream
+    ~temp : File
+    -createJarFile(name: String) File
+    -getFile(fileName: String) String
+    ~runWhenHasNoCommandParameterPrintsUsage()
+    ~runWhenHasNoParametersPrintsUsage()
+    ~setup()
+  }
+  class java_org_springframework_boot_jarmode_layertools_IndexedLayers["IndexedLayers"] {
+    -layers : Map<String, List<String>>
+    ~IndexedLayers(indexFile: String)
+    ~get(context: Context) IndexedLayers
+    +getLayer(entry: ZipEntry) String
+    -getLayer(name: String) String
+    +iterator() Iterator<String>
+  }
+  class java_org_springframework_boot_jarmode_layertools_IndexedLayersTests["IndexedLayersTests"] {
+    ~temp : File
+    -createWarFile(name: String) File
+    ~createWhenIndexFileIsEmptyThrowsException()
+    ~createWhenIndexFileIsMalformedThrowsException()
+    -getFile(fileName: String) String
+    -getIndex() String
+    ~getLayerWhenFileHasSpaceReturnsLayer()
+    ~getLayerWhenMatchesDirectoryReturnsLayer()
+    ~getLayerWhenMatchesNameForMissingLayerThrowsException()
+    ~getLayerWhenMatchesNameReturnsLayer()
+    ~getShouldReturnIndexedLayersFromContext()
+    ~iteratorReturnsLayers()
+    -mockEntry(name: String) ZipEntry
+  }
+  class java_org_springframework_boot_jarmode_layertools_LayerToolsJarMode["LayerToolsJarMode"] {
+    +accepts(mode: String) boolean
+    +run(mode: String, args: String[])
+  }
+  class java_org_springframework_boot_jarmode_layertools_LayerToolsJarMode_Runner["LayerToolsJarMode.Runner"] {
+    -commands : List<Command>
+    ~contextOverride : Context
+    -help : HelpCommand
+    ~Runner()
+    -dequeOf() Deque<String>
+    ~getCommands(context: Context) List<Command>
+    -printError(errorMessage: String)
+    -run(args: Deque<String>)
+    -run(args: String[])
+    -runCommand(command: Command, args: Deque<String>)
+  }
+  class java_org_springframework_boot_jarmode_layertools_LayerToolsJarModeTests["LayerToolsJarModeTests"] {
+    -NO_ARGS : String[]
+    -out : TestPrintStream
+    -systemOut : PrintStream
+    ~temp : File
+    -createJarFile(name: String) File
+    -getFile(fileName: String) String
+    ~mainWithArgRunsCommand()
+    ~mainWithNoParametersShowsHelp()
+    ~mainWithOptionMissingRequiredValueShowsErrorAndCommandHelp()
+    ~mainWithUnknownCommandShowsErrorAndHelp()
+    ~mainWithUnknownOptionShowsErrorAndCommandHelp()
+    ~restore()
+    ~setup()
+  }
+  class java_org_springframework_boot_jarmode_layertools_Layers["Layers"] {
+    <<interface>>
+    ~get(context: Context) Layers
+    ~getLayer(entry: ZipEntry) String
+    ~iterator() Iterator<String>
+  }
+  class java_org_springframework_boot_jarmode_layertools_ListCommand["ListCommand"] {
+    -context : Context
+    ~ListCommand(context: Context)
+    ~printLayers(layers: Layers, out: PrintStream)
+    #run(options: Map<Option, String>, parameters: List<String>)
+  }
+  class java_org_springframework_boot_jarmode_layertools_ListCommandTests["ListCommandTests"] {
+    -command : ListCommand
+    -context : Context
+    -jarFile : File
+    -out : TestPrintStream
+    ~temp : File
+    -createJarFile(name: String) File
+    -getFile(fileName: String) String
+    ~listLayersShouldListLayers()
+    ~setup()
+    -writeLayersIndex(out: ZipOutputStream)
+  }
+  class java_org_springframework_boot_jarmode_layertools_MissingValueException["MissingValueException"] {
+    -optionName : String
+    ~MissingValueException(optionName: String)
+    +getMessage() String
+  }
+  class java_org_springframework_boot_jarmode_layertools_TestPrintStream["TestPrintStream"] {
+    -testClass : Class<? extends Object>
+    ~TestPrintStream(testInstance: Object)
+    +assertThat() PrintStreamAssert
+    +toString() String
+  }
+  class java_org_springframework_boot_jarmode_layertools_TestPrintStream_PrintStreamAssert["TestPrintStream.PrintStreamAssert"] {
+    -PrintStreamAssert(actual: TestPrintStream)
+    ~hasSameContentAsResource(resource: String)
+  }
+  class java_org_springframework_boot_jarmode_layertools_UnknownOptionException["UnknownOptionException"] {
+    -optionName : String
+    ~UnknownOptionException(optionName: String)
+    +getMessage() String
+  }
+  java_org_springframework_boot_jarmode_layertools_Command --> java_org_springframework_boot_jarmode_layertools_Command_Parameters : parameters
+  java_org_springframework_boot_jarmode_layertools_CommandTests --> java_org_springframework_boot_jarmode_layertools_Command_Option : LOG_LEVEL_OPTION
+  java_org_springframework_boot_jarmode_layertools_CommandTests --> java_org_springframework_boot_jarmode_layertools_Command_Option : VERBOSE_FLAG
+  java_org_springframework_boot_jarmode_layertools_CommandTests_TestCommand --> java_org_springframework_boot_jarmode_layertools_Command_Option : runOptions
+  java_org_springframework_boot_jarmode_layertools_CommandTests_TestCommand --|> java_org_springframework_boot_jarmode_layertools_Command
+  java_org_springframework_boot_jarmode_layertools_ExtractCommand --> java_org_springframework_boot_jarmode_layertools_Context : context
+  java_org_springframework_boot_jarmode_layertools_ExtractCommand --> java_org_springframework_boot_jarmode_layertools_Layers : layers
+  java_org_springframework_boot_jarmode_layertools_ExtractCommand --|> java_org_springframework_boot_jarmode_layertools_Command
+  java_org_springframework_boot_jarmode_layertools_ExtractCommandTests --> java_org_springframework_boot_jarmode_layertools_Context : context
+  java_org_springframework_boot_jarmode_layertools_ExtractCommandTests --> java_org_springframework_boot_jarmode_layertools_ExtractCommand : command
+  java_org_springframework_boot_jarmode_layertools_ExtractCommandTests --> java_org_springframework_boot_jarmode_layertools_Layers : layers
+  java_org_springframework_boot_jarmode_layertools_ExtractCommandTests_TestLayers ..|> java_org_springframework_boot_jarmode_layertools_Layers
+  java_org_springframework_boot_jarmode_layertools_HelpCommand --> java_org_springframework_boot_jarmode_layertools_Command : commands
+  java_org_springframework_boot_jarmode_layertools_HelpCommand --> java_org_springframework_boot_jarmode_layertools_Context : context
+  java_org_springframework_boot_jarmode_layertools_HelpCommand --|> java_org_springframework_boot_jarmode_layertools_Command
+  java_org_springframework_boot_jarmode_layertools_HelpCommandTests --> java_org_springframework_boot_jarmode_layertools_HelpCommand : command
+  java_org_springframework_boot_jarmode_layertools_HelpCommandTests --> java_org_springframework_boot_jarmode_layertools_TestPrintStream : out
+  java_org_springframework_boot_jarmode_layertools_IndexedLayers ..|> java_org_springframework_boot_jarmode_layertools_Layers
+  java_org_springframework_boot_jarmode_layertools_LayerToolsJarMode_Runner --> java_org_springframework_boot_jarmode_layertools_Command : commands
+  java_org_springframework_boot_jarmode_layertools_LayerToolsJarMode_Runner --> java_org_springframework_boot_jarmode_layertools_Context : contextOverride
+  java_org_springframework_boot_jarmode_layertools_LayerToolsJarMode_Runner --> java_org_springframework_boot_jarmode_layertools_HelpCommand : help
+  java_org_springframework_boot_jarmode_layertools_LayerToolsJarModeTests --> java_org_springframework_boot_jarmode_layertools_TestPrintStream : out
+  java_org_springframework_boot_jarmode_layertools_ListCommand --> java_org_springframework_boot_jarmode_layertools_Context : context
+  java_org_springframework_boot_jarmode_layertools_ListCommand --|> java_org_springframework_boot_jarmode_layertools_Command
+  java_org_springframework_boot_jarmode_layertools_ListCommandTests --> java_org_springframework_boot_jarmode_layertools_Context : context
+  java_org_springframework_boot_jarmode_layertools_ListCommandTests --> java_org_springframework_boot_jarmode_layertools_ListCommand : command
+  java_org_springframework_boot_jarmode_layertools_ListCommandTests --> java_org_springframework_boot_jarmode_layertools_TestPrintStream : out

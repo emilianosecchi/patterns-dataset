@@ -1,0 +1,151 @@
+classDiagram
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletHandlerMappings["DispatcherServletHandlerMappings"] {
+    -applicationContext : WebApplicationContext
+    -dispatcherServlet : DispatcherServlet
+    -name : String
+    ~DispatcherServletHandlerMappings(name: String, dispatcherServlet: DispatcherServlet, applicationContext: WebApplicationContext)
+    ~getHandlerMappings() List<HandlerMapping>
+    ~getName() String
+    -initializeDispatcherServletIfPossible()
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletHandlerMappings_TomcatServletInitializer["DispatcherServletHandlerMappings.TomcatServletInitializer"] {
+    -webServer : TomcatWebServer
+    -TomcatServletInitializer(webServer: TomcatWebServer)
+    -findContext() Optional<Context>
+    -initializeServlet(context: Context, name: String)
+    ~initializeServlet(name: String)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletHandlerMappings_UndertowServletInitializer["DispatcherServletHandlerMappings.UndertowServletInitializer"] {
+    -webServer : UndertowServletWebServer
+    -UndertowServletInitializer(webServer: UndertowServletWebServer)
+    ~initializeServlet(name: String)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletMappingDescription["DispatcherServletMappingDescription"] {
+    -details : DispatcherServletMappingDetails
+    -handler : String
+    -predicate : String
+    ~DispatcherServletMappingDescription(predicate: String, handler: String, details: DispatcherServletMappingDetails)
+    +getDetails() DispatcherServletMappingDetails
+    +getHandler() String
+    +getPredicate() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletMappingDetails["DispatcherServletMappingDetails"] {
+    -handlerMethod : HandlerMethodDescription
+    -requestMappingConditions : RequestMappingConditionsDescription
+    +getHandlerMethod() HandlerMethodDescription
+    +getRequestMappingConditions() RequestMappingConditionsDescription
+    ~setHandlerMethod(handlerMethod: HandlerMethodDescription)
+    ~setRequestMappingConditions(requestMappingConditions: RequestMappingConditionsDescription)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider["DispatcherServletsMappingDescriptionProvider"] {
+    -descriptionProviders : List<HandlerMappingDescriptionProvider<?>>
+    -describe(handlerMapping: T) Stream<DispatcherServletMappingDescription>
+    -describe(handlerMapping: T, descriptionProviders: List<HandlerMappingDescriptionProvider<?>>) List<DispatcherServletMappingDescription>
+    +describeMappings(context: ApplicationContext) Map<String, List<DispatcherServletMappingDescription>>
+    -describeMappings(context: WebApplicationContext) Map<String, List<DispatcherServletMappingDescription>>
+    -describeMappings(mappings: DispatcherServletHandlerMappings) List<DispatcherServletMappingDescription>
+    -determineDispatcherServlets(context: WebApplicationContext) Map<String, DispatcherServlet>
+    +getMappingName() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider_DispatcherServletsMappingDescriptionProviderRuntimeHints["DispatcherServletsMappingDescriptionProvider.DispatcherServletsMappingDescriptionProviderRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider_HandlerMappingDescriptionProvider["DispatcherServletsMappingDescriptionProvider.HandlerMappingDescriptionProvider"] {
+    <<interface>>
+    ~describe(handlerMapping: T) List<DispatcherServletMappingDescription>
+    ~getMappingClass() Class<T>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider_IterableDelegatesHandlerMappingDescriptionProvider["DispatcherServletsMappingDescriptionProvider.IterableDelegatesHandlerMappingDescriptionProvider"] {
+    -descriptionProviders : List<HandlerMappingDescriptionProvider<?>>
+    -IterableDelegatesHandlerMappingDescriptionProvider(descriptionProviders: List<HandlerMappingDescriptionProvider<?>>)
+    +describe(handlerMapping: Iterable) List<DispatcherServletMappingDescription>
+    +getMappingClass() Class<Iterable>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider_RequestMappingInfoHandlerMappingDescriptionProvider["DispatcherServletsMappingDescriptionProvider.RequestMappingInfoHandlerMappingDescriptionProvider"] {
+    +describe(handlerMapping: RequestMappingInfoHandlerMapping) List<DispatcherServletMappingDescription>
+    -describe(mapping: Entry<RequestMappingInfo, HandlerMethod>) DispatcherServletMappingDescription
+    +getMappingClass() Class<RequestMappingInfoHandlerMapping>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProvider_UrlHandlerMappingDescriptionProvider["DispatcherServletsMappingDescriptionProvider.UrlHandlerMappingDescriptionProvider"] {
+    +describe(handlerMapping: AbstractUrlHandlerMapping) List<DispatcherServletMappingDescription>
+    -describe(mapping: Entry<String, Object>) DispatcherServletMappingDescription
+    +getMappingClass() Class<AbstractUrlHandlerMapping>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletsMappingDescriptionProviderTests["DispatcherServletsMappingDescriptionProviderTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_FilterRegistrationMappingDescription["FilterRegistrationMappingDescription"] {
+    +FilterRegistrationMappingDescription(filterRegistration: FilterRegistration)
+    +getServletNameMappings() Collection<String>
+    +getUrlPatternMappings() Collection<String>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_FiltersMappingDescriptionProvider["FiltersMappingDescriptionProvider"] {
+    +describeMappings(context: ApplicationContext) List<FilterRegistrationMappingDescription>
+    +getMappingName() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_FiltersMappingDescriptionProvider_FiltersMappingDescriptionProviderRuntimeHints["FiltersMappingDescriptionProvider.FiltersMappingDescriptionProviderRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_FiltersMappingDescriptionProviderTests["FiltersMappingDescriptionProviderTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_RegistrationMappingDescription["RegistrationMappingDescription"] {
+    -registration : T
+    +RegistrationMappingDescription(registration: T)
+    +getClassName() String
+    +getName() String
+    #getRegistration() T
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_RequestMappingConditionsDescription["RequestMappingConditionsDescription"] {
+    -consumes : List<MediaTypeExpressionDescription>
+    -headers : List<NameValueExpressionDescription>
+    -methods : Set<RequestMethod>
+    -params : List<NameValueExpressionDescription>
+    -patterns : Set<String>
+    -produces : List<MediaTypeExpressionDescription>
+    ~RequestMappingConditionsDescription(requestMapping: RequestMappingInfo)
+    -extractPathPatterns(requestMapping: RequestMappingInfo) Set<String>
+    +getConsumes() List<MediaTypeExpressionDescription>
+    +getHeaders() List<NameValueExpressionDescription>
+    +getMethods() Set<RequestMethod>
+    +getParams() List<NameValueExpressionDescription>
+    +getPatterns() Set<String>
+    +getProduces() List<MediaTypeExpressionDescription>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_RequestMappingConditionsDescription_MediaTypeExpressionDescription["RequestMappingConditionsDescription.MediaTypeExpressionDescription"] {
+    -mediaType : String
+    -negated : boolean
+    ~MediaTypeExpressionDescription(expression: MediaTypeExpression)
+    +getMediaType() String
+    +isNegated() boolean
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_RequestMappingConditionsDescription_NameValueExpressionDescription["RequestMappingConditionsDescription.NameValueExpressionDescription"] {
+    -name : String
+    -negated : boolean
+    -value : Object
+    ~NameValueExpressionDescription(expression: NameValueExpression<?>)
+    +getName() String
+    +getValue() Object
+    +isNegated() boolean
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_ServletRegistrationMappingDescription["ServletRegistrationMappingDescription"] {
+    +ServletRegistrationMappingDescription(servletRegistration: ServletRegistration)
+    +getMappings() Collection<String>
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_ServletsMappingDescriptionProvider["ServletsMappingDescriptionProvider"] {
+    +describeMappings(context: ApplicationContext) List<ServletRegistrationMappingDescription>
+    +getMappingName() String
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_ServletsMappingDescriptionProvider_ServletsMappingDescriptionProviderRuntimeHints["ServletsMappingDescriptionProvider.ServletsMappingDescriptionProviderRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_web_mappings_servlet_ServletsMappingDescriptionProviderTests["ServletsMappingDescriptionProviderTests"] {
+    ~shouldRegisterHints()
+  }
+  java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletMappingDescription --> java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletMappingDetails : details
+  java_org_springframework_boot_actuate_web_mappings_servlet_DispatcherServletMappingDetails --> java_org_springframework_boot_actuate_web_mappings_servlet_RequestMappingConditionsDescription : requestMappingConditions
+  java_org_springframework_boot_actuate_web_mappings_servlet_FilterRegistrationMappingDescription --|> java_org_springframework_boot_actuate_web_mappings_servlet_RegistrationMappingDescription
+  java_org_springframework_boot_actuate_web_mappings_servlet_ServletRegistrationMappingDescription --|> java_org_springframework_boot_actuate_web_mappings_servlet_RegistrationMappingDescription

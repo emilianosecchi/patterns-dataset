@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_webservices_OnWsdlLocationsCondition["OnWsdlLocationsCondition"] {
+    ~OnWsdlLocationsCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_OnWsdlLocationsConditionTests["OnWsdlLocationsConditionTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~wsdlLocationsDefinedAsCommaSeparated()
+    ~wsdlLocationsDefinedAsList()
+    ~wsdlLocationsNotDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_OnWsdlLocationsConditionTests_TestConfig["OnWsdlLocationsConditionTests.TestConfig"] {
+    ~foo() String
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesAutoConfiguration["WebServicesAutoConfiguration"] {
+    +messageDispatcherServlet(applicationContext: ApplicationContext, properties: WebServicesProperties) ServletRegistrationBean<MessageDispatcherServlet>
+    +wsdlDefinitionBeanFactoryPostProcessor() WsdlDefinitionBeanFactoryPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesAutoConfiguration_WsConfiguration["WebServicesAutoConfiguration.WsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesAutoConfiguration_WsdlDefinitionBeanFactoryPostProcessor["WebServicesAutoConfiguration.WsdlDefinitionBeanFactoryPostProcessor"] {
+    -applicationContext : ApplicationContext
+    -ensureTrailingSlash(path: String) String
+    -getResources(location: String, pattern: String) Resource[]
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -registerBeans(location: String, pattern: String, type: Class<T>, beanSupplier: Function<Resource, T>, registry: BeanDefinitionRegistry)
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesAutoConfigurationTests["WebServicesAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~customInitParameters()
+    ~customLoadOnStartup()
+    ~customPath()
+    ~customPathMustBeginWithASlash()
+    ~customPathWithTrailingSlash()
+    ~defaultConfiguration()
+    -getServletRegistrationBean(loaded: ApplicationContext) ServletRegistrationBean<?>
+    -getUrlMappings(context: ApplicationContext) Collection<String>
+    ~withWsdlBeans()
+    ~withWsdlBeansAsList()
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesProperties["WebServicesProperties"] {
+    -path : String
+    -servlet : Servlet
+    +getPath() String
+    +getServlet() Servlet
+    +setPath(path: String)
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesProperties_Servlet["WebServicesProperties.Servlet"] {
+    -init : Map<String, String>
+    -loadOnStartup : int
+    +getInit() Map<String, String>
+    +getLoadOnStartup() int
+    +setInit(init: Map<String, String>)
+    +setLoadOnStartup(loadOnStartup: int)
+  }
+  class java_org_springframework_boot_autoconfigure_webservices_WebServicesPropertiesTests["WebServicesPropertiesTests"] {
+    -properties : WebServicesProperties
+    ~customPathMustBeginWithASlash()
+    ~pathMustHaveLengthGreaterThanOne()
+    ~pathMustNotBeEmpty()
+  }
+  java_org_springframework_boot_autoconfigure_webservices_WebServicesPropertiesTests --> java_org_springframework_boot_autoconfigure_webservices_WebServicesProperties : properties

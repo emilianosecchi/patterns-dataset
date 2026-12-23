@@ -1,0 +1,163 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessageHandlerCustomizer["RSocketMessageHandlerCustomizer"] {
+    <<interface>>
+    ~customize(messageHandler: RSocketMessageHandler)
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessagingAutoConfiguration["RSocketMessagingAutoConfiguration"] {
+    +messageHandler(rSocketStrategies: RSocketStrategies, customizers: ObjectProvider<RSocketMessageHandlerCustomizer>) RSocketMessageHandler
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessagingAutoConfigurationTests["RSocketMessagingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldApplyMessageHandlerCustomizers()
+    ~shouldCreateDefaultBeans()
+    ~shouldFailOnMissingStrategies()
+    ~shouldUseCustomSocketAcceptor()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessagingAutoConfigurationTests_BaseConfiguration["RSocketMessagingAutoConfigurationTests.BaseConfiguration"] {
+    ~rSocketStrategies() RSocketStrategies
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessagingAutoConfigurationTests_CustomMessageHandler["RSocketMessagingAutoConfigurationTests.CustomMessageHandler"] {
+    ~customMessageHandler() RSocketMessageHandler
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketMessagingAutoConfigurationTests_CustomizerConfiguration["RSocketMessagingAutoConfigurationTests.CustomizerConfiguration"] {
+    ~customizer() RSocketMessageHandlerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketProperties["RSocketProperties"] {
+    -server : Server
+    +getServer() Server
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketProperties_Server["RSocketProperties.Server"] {
+    -address : InetAddress
+    -fragmentSize : DataSize
+    -mappingPath : String
+    -port : Integer
+    -ssl : Ssl
+    -transport : RSocketServer.Transport
+    +getAddress() InetAddress
+    +getFragmentSize() DataSize
+    +getMappingPath() String
+    +getPort() Integer
+    +getSsl() Ssl
+    +getTransport() RSocketServer.Transport
+    +setAddress(address: InetAddress)
+    +setFragmentSize(fragmentSize: DataSize)
+    +setMappingPath(mappingPath: String)
+    +setPort(port: Integer)
+    +setSsl(ssl: Ssl)
+    +setTransport(transport: RSocketServer.Transport)
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketRequesterAutoConfiguration["RSocketRequesterAutoConfiguration"] {
+    +rSocketRequesterBuilder(strategies: RSocketStrategies, connectorConfigurers: ObjectProvider<RSocketConnectorConfigurer>) RSocketRequester.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketRequesterAutoConfigurationTests["RSocketRequesterAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateBuilder()
+    ~shouldCreateBuilderWithAvailableRSocketConnectorConfigurers()
+    ~shouldGetPrototypeScopedBean()
+    ~shouldNotCreateBuilderIfAlreadyPresent()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketRequesterAutoConfigurationTests_CustomRSocketRequesterBuilder["RSocketRequesterAutoConfigurationTests.CustomRSocketRequesterBuilder"] {
+    ~myRSocketRequesterBuilder() MyRSocketRequesterBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketRequesterAutoConfigurationTests_MyRSocketRequesterBuilder["RSocketRequesterAutoConfigurationTests.MyRSocketRequesterBuilder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration["RSocketServerAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_EmbeddedServerConfiguration["RSocketServerAutoConfiguration.EmbeddedServerConfiguration"] {
+    ~frameDecoderRSocketServerCustomizer(rSocketMessageHandler: RSocketMessageHandler) RSocketServerCustomizer
+    ~rSocketServerBootstrap(rSocketServerFactory: RSocketServerFactory, rSocketMessageHandler: RSocketMessageHandler) RSocketServerBootstrap
+    ~rSocketServerFactory(properties: RSocketProperties, resourceFactory: ReactorResourceFactory, customizers: ObjectProvider<RSocketServerCustomizer>) RSocketServerFactory
+    ~reactorResourceFactory() ReactorResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_OnRSocketWebServerCondition["RSocketServerAutoConfiguration.OnRSocketWebServerCondition"] {
+    ~OnRSocketWebServerCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_OnRSocketWebServerCondition_HasMappingPathConfigured["RSocketServerAutoConfiguration.OnRSocketWebServerCondition.HasMappingPathConfigured"]
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_OnRSocketWebServerCondition_HasNoPortConfigured["RSocketServerAutoConfiguration.OnRSocketWebServerCondition.HasNoPortConfigured"]
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_OnRSocketWebServerCondition_HasWebsocketTransportConfigured["RSocketServerAutoConfiguration.OnRSocketWebServerCondition.HasWebsocketTransportConfigured"]
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_OnRSocketWebServerCondition_IsReactiveWebApplication["RSocketServerAutoConfiguration.OnRSocketWebServerCondition.IsReactiveWebApplication"]
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfiguration_WebFluxServerConfiguration["RSocketServerAutoConfiguration.WebFluxServerConfiguration"] {
+    ~rSocketWebsocketRouteProvider(properties: RSocketProperties, messageHandler: RSocketMessageHandler, customizers: ObjectProvider<RSocketServerCustomizer>) RSocketWebSocketNettyRouteProvider
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfigurationTests["RSocketServerAutoConfigurationTests"] {
+    -contextRunner() ApplicationContextRunner
+    -reactiveWebContextRunner() ReactiveWebApplicationContextRunner
+    ~shouldCreateDefaultBeansForRSocketServerWhenPortIsSet()
+    ~shouldCreateDefaultBeansForReactiveWebApp()
+    ~shouldFailToSetFragmentWhenRSocketServerFragmentSizeIsBelow64()
+    ~shouldNotCreateBeansByDefault()
+    ~shouldNotCreateDefaultBeansForReactiveWebAppWithWrongTransport()
+    ~shouldNotCreateDefaultBeansForReactiveWebAppWithoutMapping()
+    ~shouldSetFragmentWhenRSocketServerFragmentSizeIsSet()
+    ~shouldSetLocalServerPortWhenRSocketServerPortIsSet()
+    ~shouldUseCustomNettyRouteProvider()
+    ~shouldUseCustomServerBootstrap()
+    ~shouldUseSslWhenRocketServerSslIsConfigured()
+    ~whenSpringWebIsNotPresentThenEmbeddedServerConfigurationBacksOff()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfigurationTests_BaseConfiguration["RSocketServerAutoConfigurationTests.BaseConfiguration"] {
+    ~messageHandler() RSocketMessageHandler
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfigurationTests_CustomNettyRouteProviderConfig["RSocketServerAutoConfigurationTests.CustomNettyRouteProviderConfig"] {
+    ~customNettyRouteProvider() RSocketWebSocketNettyRouteProvider
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketServerAutoConfigurationTests_CustomServerBootstrapConfig["RSocketServerAutoConfigurationTests.CustomServerBootstrapConfig"] {
+    ~customServerBootstrap() RSocketServerBootstrap
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfiguration["RSocketStrategiesAutoConfiguration"] {
+    -PATHPATTERN_ROUTEMATCHER_CLASS : String
+    +rSocketStrategies(customizers: ObjectProvider<RSocketStrategiesCustomizer>) RSocketStrategies
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfiguration_JacksonCborStrategyConfiguration["RSocketStrategiesAutoConfiguration.JacksonCborStrategyConfiguration"] {
+    -SUPPORTED_TYPES : MediaType[]
+    +jacksonCborRSocketStrategyCustomizer(builder: Jackson2ObjectMapperBuilder) RSocketStrategiesCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfiguration_JacksonJsonStrategyConfiguration["RSocketStrategiesAutoConfiguration.JacksonJsonStrategyConfiguration"] {
+    -SUPPORTED_TYPES : MediaType[]
+    +jacksonJsonRSocketStrategyCustomizer(objectMapper: ObjectMapper) RSocketStrategiesCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfigurationTests["RSocketStrategiesAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateDefaultBeans()
+    ~shouldUseCustomStrategies()
+    ~shouldUseStrategiesCustomizer()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfigurationTests_CustomDecoder["RSocketStrategiesAutoConfigurationTests.CustomDecoder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfigurationTests_CustomEncoder["RSocketStrategiesAutoConfigurationTests.CustomEncoder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfigurationTests_StrategiesCustomizer["RSocketStrategiesAutoConfigurationTests.StrategiesCustomizer"] {
+    ~myCustomizer() RSocketStrategiesCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketStrategiesAutoConfigurationTests_UserStrategies["RSocketStrategiesAutoConfigurationTests.UserStrategies"] {
+    ~customRSocketStrategies() RSocketStrategies
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketWebSocketNettyRouteProvider["RSocketWebSocketNettyRouteProvider"] {
+    -customizers : List<RSocketServerCustomizer>
+    -mappingPath : String
+    -socketAcceptor : SocketAcceptor
+    ~RSocketWebSocketNettyRouteProvider(mappingPath: String, socketAcceptor: SocketAcceptor, customizers: Stream<RSocketServerCustomizer>)
+    +apply(httpServerRoutes: HttpServerRoutes) HttpServerRoutes
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketWebSocketNettyRouteProviderTests["RSocketWebSocketNettyRouteProviderTests"] {
+    -createRSocketRequester(context: ApplicationContext, server: WebServer) RSocketRequester
+    -createWebTestClient(server: WebServer) WebTestClient
+    ~webEndpointsShouldWork()
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketWebSocketNettyRouteProviderTests_TestProtocol["RSocketWebSocketNettyRouteProviderTests.TestProtocol"] {
+    -name : String
+    ~TestProtocol()
+    ~TestProtocol(name: String)
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketWebSocketNettyRouteProviderTests_WebConfiguration["RSocketWebSocketNettyRouteProviderTests.WebConfiguration"] {
+    ~customServerFactory(routeProvider: RSocketWebSocketNettyRouteProvider) NettyReactiveWebServerFactory
+    ~webController() WebController
+  }
+  class java_org_springframework_boot_autoconfigure_rsocket_RSocketWebSocketNettyRouteProviderTests_WebController["RSocketWebSocketNettyRouteProviderTests.WebController"] {
+    ~testRSocketEndpoint() TestProtocol
+    ~testWebEndpoint() TestProtocol
+  }

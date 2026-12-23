@@ -1,0 +1,121 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_CertificateParser["CertificateParser"] {
+    -BASE64_TEXT : String
+    -FOOTER : String
+    -HEADER : String
+    -PATTERN : Pattern
+    -CertificateParser()
+    -decodeBase64(content: String) byte[]
+    -getCertificateFactory() CertificateFactory
+    ~parse() X509Certificate[]
+    -readCertificates(path: Path, factory: CertificateFactory, consumer: Consumer<X509Certificate>)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_CertificateParserTests["CertificateParserTests"] {
+    -fileWriter : PemFileWriter
+    ~parseCertificateChain()
+    ~parseCertificates()
+    ~parseWithInvalidPathWillThrowException()
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactory["KeyStoreFactory"] {
+    -NO_PASSWORD : char[]
+    -KeyStoreFactory()
+    -addCertificates(keyStore: KeyStore, certificates: X509Certificate[], privateKey: PrivateKey, alias: String)
+    ~create(certPath: Path, keyPath: Path, alias: String) KeyStore
+    -getKeyStore() KeyStore
+    -getPrivateKey(path: Path) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactoryTests["KeyStoreFactoryTests"] {
+    -fileWriter : PemFileWriter
+    ~createKeyStoreWithCertChain()
+    ~createKeyStoreWithCertChainAndRsaPrivateKey()
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter["PemFileWriter"] {
+    +CA_CERTIFICATE : String
+    +CA_PRIVATE_KEY : String
+    +CERTIFICATE : String
+    -EXAMPLE_SECRET_QUALIFIER : String
+    +PRIVATE_EC_KEY : String
+    +PRIVATE_RSA_KEY : String
+    -tempDir : Path
+    +PemFileWriter()
+    ~cleanup()
+    +getTempDir() Path
+    ~writeFile(name: String) Path
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParser["PrivateKeyParser"] {
+    -BASE64_TEXT : String
+    -EC_ALGORITHM : int[]
+    -EC_FOOTER : String
+    -EC_HEADER : String
+    -EC_PARAMETERS : int[]
+    -PEM_PARSERS : List<PemParser>
+    -PKCS1_FOOTER : String
+    -PKCS1_HEADER : String
+    -PKCS8_FOOTER : String
+    -PKCS8_HEADER : String
+    -RSA_ALGORITHM : int[]
+    -PrivateKeyParser()
+    -createKeySpecForAlgorithm(bytes: byte[], algorithm: int[], parameters: int[]) PKCS8EncodedKeySpec
+    -createKeySpecForEc(bytes: byte[]) PKCS8EncodedKeySpec
+    -createKeySpecForPkcs1(bytes: byte[]) PKCS8EncodedKeySpec
+    ~parse(path: Path) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParser_DerEncoder["PrivateKeyParser.DerEncoder"] {
+    -stream : ByteArrayOutputStream
+    -bytes() byte[]
+    ~codeLengthBytes(code: int, bytes: byte[])
+    ~integer()
+    ~objectIdentifier()
+    ~octetString(bytes: byte[])
+    ~sequence()
+    ~sequence(bytes: byte[])
+    ~toByteArray() byte[]
+    ~toSequence() byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParser_PemParser["PrivateKeyParser.PemParser"] {
+    -algorithm : String
+    -keySpecFactory : Function<byte[], PKCS8EncodedKeySpec>
+    -pattern : Pattern
+    ~PemParser(header: String, footer: String, algorithm: String, keySpecFactory: Function<byte[], PKCS8EncodedKeySpec>)
+    -decodeBase64(content: String) byte[]
+    -parse(bytes: byte[]) PrivateKey
+    ~parse(text: String) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParserTests["PrivateKeyParserTests"] {
+    -fileWriter : PemFileWriter
+    ~parsePkcs1EcKeyFile()
+    ~parsePkcs1RsaKeyFile()
+    ~parsePkcs8KeyFile()
+    ~parseWithInvalidPathWillThrowException()
+    ~parseWithNonKeyFileWillThrowException()
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParserTests_DerEncoderTests["PrivateKeyParserTests.DerEncoderTests"] {
+    ~codeLengthBytesLong()
+    ~codeLengthBytesMedium()
+    ~codeLengthBytesShort()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactory["SslContextFactory"] {
+    -KEY_STORE_ALIAS : String
+    -NO_PASSWORD : char[]
+    +SslContextFactory()
+    +forDirectory(directory: String) SSLContext
+    -getKeyManagerFactory(keyPath: Path, certPath: Path) KeyManagerFactory
+    -getTrustManagerFactory(caPath: Path, caKeyPath: Path) TrustManagerFactory
+    -verifyCertificateFiles()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactoryTests["SslContextFactoryTests"] {
+    -fileWriter : PemFileWriter
+    ~createKeyStoreWithCertChain()
+    ~setUp()
+    ~tearDown()
+  }
+  java_org_springframework_boot_buildpack_platform_docker_ssl_CertificateParserTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter
+  java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactoryTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter
+  java_org_springframework_boot_buildpack_platform_docker_ssl_PrivateKeyParserTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter
+  java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactoryTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter

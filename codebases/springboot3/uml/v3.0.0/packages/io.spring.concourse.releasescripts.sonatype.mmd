@@ -1,0 +1,103 @@
+classDiagram
+  class java_io_spring_concourse_releasescripts_sonatype_ArtifactCollector["ArtifactCollector"] {
+    -excludeFilter : Predicate<Path>
+    ~ArtifactCollector(exclude: List<String>)
+    ~collectArtifacts(root: Path) Collection<DeployableArtifact>
+    -deployableArtifact(artifact: Path, root: Path) DeployableArtifact
+    -excludeFilter(exclude: List<String>) Predicate<Path>
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_DeployableArtifact["DeployableArtifact"] {
+    -path : String
+    -resource : Resource
+    ~DeployableArtifact(resource: Resource, path: String)
+    ~getPath() String
+    ~getResource() Resource
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeProperties["SonatypeProperties"] {
+    -exclude : List<String>
+    -passwordToken : String
+    -pollingInterval : Duration
+    -stagingProfileId : String
+    -uploadThreads : int
+    -url : String
+    -userToken : String
+    +getExclude() List<String>
+    +getPasswordToken() String
+    +getPollingInterval() Duration
+    +getStagingProfileId() String
+    +getUploadThreads() int
+    +getUrl() String
+    +getUserToken() String
+    +setExclude(exclude: List<String>)
+    +setPasswordToken(passwordToken: String)
+    +setPollingInterval(pollingInterval: Duration)
+    +setStagingProfileId(stagingProfileId: String)
+    +setUploadThreads(uploadThreads: int)
+    +setUrl(url: String)
+    +setUserToken(userToken: String)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService["SonatypeService"] {
+    -NEXUS_REPOSITORY_PATH : String
+    -NEXUS_STAGING_PATH : String
+    -artifactCollector : ArtifactCollector
+    -logger : Logger
+    -pollingInterval : Duration
+    -restTemplate : RestTemplate
+    -stagingProfileId : String
+    -threads : int
+    +SonatypeService(builder: RestTemplateBuilder, sonatypeProperties: SonatypeProperties)
+    -artifactsPublished(releaseInfo: ReleaseInfo) boolean
+    -close(stagedRepositoryId: String)
+    -createStagingRepository(buildId: String) String
+    -deploy(artifacts: Collection<DeployableArtifact>, repositoryId: String)
+    -deploy(deployableArtifact: DeployableArtifact, repositoryId: String)
+    -logFailures(stagedRepositoryId: String)
+    +publish(releaseInfo: ReleaseInfo, artifactsRoot: Path)
+    -release(stagedRepositoryId: String, buildId: String)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_PromoteResponse["SonatypeService.PromoteResponse"] {
+    -data : Data
+    -PromoteResponse(data: Data)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_PromoteResponse_Data["SonatypeService.PromoteResponse.Data"] {
+    -stagedRepositoryId : String
+    ~Data(stagedRepositoryId: String)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepository["SonatypeService.StagingRepository"] {
+    -transitioning : boolean
+    -type : String
+    -StagingRepository(type: String, transitioning: boolean)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepositoryActivity["SonatypeService.StagingRepositoryActivity"] {
+    -events : List<Event>
+    -StagingRepositoryActivity(events: List<Event>)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepositoryActivity_Event["SonatypeService.StagingRepositoryActivity.Event"] {
+    -properties : List<Property>
+    -severity : int
+    +Event(name: String, properties: List<Property>, severity: int)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepositoryActivity_Event_Property["SonatypeService.StagingRepositoryActivity.Event.Property"] {
+    -name : String
+    -value : String
+    -Property(name: String, value: String)
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeServiceTests["SonatypeServiceTests"] {
+    -server : MockRestServiceServer
+    -service : SonatypeService
+    -anyOf(candidates: Set<RequestMatcher>) AnyOfRequestMatcher
+    -getReleaseInfo() ReleaseInfo
+    ~publishWhenAlreadyPublishedShouldNotPublish()
+    ~publishWithCloseFailureDueToRuleViolations()
+    ~publishWithSuccessfulClose()
+    ~tearDown()
+  }
+  class java_io_spring_concourse_releasescripts_sonatype_SonatypeServiceTests_AnyOfRequestMatcher["SonatypeServiceTests.AnyOfRequestMatcher"] {
+    -candidates : Set<RequestMatcher>
+    -monitor : Object
+    -AnyOfRequestMatcher(candidates: Set<RequestMatcher>)
+    +match(request: ClientHttpRequest)
+  }
+  java_io_spring_concourse_releasescripts_sonatype_SonatypeService --> java_io_spring_concourse_releasescripts_sonatype_ArtifactCollector : artifactCollector
+  java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepositoryActivity --> java_io_spring_concourse_releasescripts_sonatype_SonatypeService_StagingRepositoryActivity_Event : events
+  java_io_spring_concourse_releasescripts_sonatype_SonatypeServiceTests --> java_io_spring_concourse_releasescripts_sonatype_SonatypeService : service

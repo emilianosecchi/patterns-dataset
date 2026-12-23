@@ -1,0 +1,324 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_data_redis_ClientResourcesBuilderCustomizer["ClientResourcesBuilderCustomizer"] {
+    <<interface>>
+    ~customize(clientResourcesBuilder: Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_JedisClientConfigurationBuilderCustomizer["JedisClientConfigurationBuilderCustomizer"] {
+    <<interface>>
+    ~customize(clientConfigurationBuilder: JedisClientConfigurationBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_JedisConnectionConfiguration["JedisConnectionConfiguration"] {
+    ~JedisConnectionConfiguration(properties: RedisProperties, standaloneConfigurationProvider: ObjectProvider<RedisStandaloneConfiguration>, sentinelConfiguration: ObjectProvider<RedisSentinelConfiguration>, clusterConfiguration: ObjectProvider<RedisClusterConfiguration>)
+    -applyPooling(pool: RedisProperties.Pool, builder: JedisClientConfiguration.JedisClientConfigurationBuilder)
+    -applyProperties(builder: JedisClientConfigurationBuilder) JedisClientConfigurationBuilder
+    -createJedisConnectionFactory(builderCustomizers: ObjectProvider<JedisClientConfigurationBuilderCustomizer>) JedisConnectionFactory
+    -customizeConfigurationFromUrl(builder: JedisClientConfiguration.JedisClientConfigurationBuilder)
+    -getJedisClientConfiguration(builderCustomizers: ObjectProvider<JedisClientConfigurationBuilderCustomizer>) JedisClientConfiguration
+    -jedisPoolConfig(pool: RedisProperties.Pool) JedisPoolConfig
+    ~redisConnectionFactory(builderCustomizers: ObjectProvider<JedisClientConfigurationBuilderCustomizer>) JedisConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_LettuceClientConfigurationBuilderCustomizer["LettuceClientConfigurationBuilderCustomizer"] {
+    <<interface>>
+    ~customize(clientConfigurationBuilder: LettuceClientConfigurationBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_LettuceConnectionConfiguration["LettuceConnectionConfiguration"] {
+    ~LettuceConnectionConfiguration(properties: RedisProperties, standaloneConfigurationProvider: ObjectProvider<RedisStandaloneConfiguration>, sentinelConfigurationProvider: ObjectProvider<RedisSentinelConfiguration>, clusterConfigurationProvider: ObjectProvider<RedisClusterConfiguration>)
+    -applyProperties(builder: LettuceClientConfiguration.LettuceClientConfigurationBuilder) LettuceClientConfigurationBuilder
+    -createBuilder(pool: Pool) LettuceClientConfigurationBuilder
+    -createClientOptions() ClientOptions
+    -createLettuceConnectionFactory(clientConfiguration: LettuceClientConfiguration) LettuceConnectionFactory
+    -customizeConfigurationFromUrl(builder: LettuceClientConfiguration.LettuceClientConfigurationBuilder)
+    -getLettuceClientConfiguration(builderCustomizers: ObjectProvider<LettuceClientConfigurationBuilderCustomizer>, clientResources: ClientResources, pool: Pool) LettuceClientConfiguration
+    -initializeClientOptionsBuilder() ClientOptions.Builder
+    ~lettuceClientResources(customizers: ObjectProvider<ClientResourcesBuilderCustomizer>) DefaultClientResources
+    ~redisConnectionFactory(builderCustomizers: ObjectProvider<LettuceClientConfigurationBuilderCustomizer>, clientResources: ClientResources) LettuceConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_LettuceConnectionConfiguration_PoolBuilderFactory["LettuceConnectionConfiguration.PoolBuilderFactory"] {
+    ~createBuilder(properties: Pool) LettuceClientConfigurationBuilder
+    -getPoolConfig(properties: Pool) GenericObjectPoolConfig<?>
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfiguration["RedisAutoConfiguration"] {
+    +redisTemplate(redisConnectionFactory: RedisConnectionFactory) RedisTemplate<Object, Object>
+    +stringRedisTemplate(redisConnectionFactory: RedisConnectionFactory) StringRedisTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationJedisTests["RedisAutoConfigurationJedisTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~connectionFactoryDefaultsToJedis()
+    ~connectionFactoryIsNotCreatedWhenLettuceIsSelected()
+    -getUserName(factory: JedisConnectionFactory) String
+    ~testCustomizeRedisConfiguration()
+    ~testOverrideRedisConfiguration()
+    ~testOverrideUrlRedisConfiguration()
+    ~testPasswordInUrlStartsWithColon()
+    ~testPasswordInUrlWithColon()
+    ~testRedisConfigurationDisabledPool()
+    ~testRedisConfigurationWithClientName()
+    ~testRedisConfigurationWithCluster()
+    ~testRedisConfigurationWithDefaultTimeouts()
+    ~testRedisConfigurationWithPool()
+    ~testRedisConfigurationWithSentinel()
+    ~testRedisConfigurationWithSentinelAndAuthentication()
+    ~testRedisConfigurationWithTimeoutAndConnectTimeout()
+    ~testRedisUrlConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationJedisTests_CustomConfiguration["RedisAutoConfigurationJedisTests.CustomConfiguration"] {
+    ~customizer() JedisClientConfigurationBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationJedisTests_JedisConnectionFactoryCaptor["RedisAutoConfigurationJedisTests.JedisConnectionFactoryCaptor"] {
+    ~connectionFactory : JedisConnectionFactory
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationJedisTests_JedisConnectionFactoryCaptorConfiguration["RedisAutoConfigurationJedisTests.JedisConnectionFactoryCaptorConfiguration"] {
+    ~jedisConnectionFactoryCaptor() JedisConnectionFactoryCaptor
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationLettuceWithoutCommonsPool2Tests["RedisAutoConfigurationLettuceWithoutCommonsPool2Tests"] {
+    -contextRunner : ApplicationContextRunner
+    ~poolWithoutCommonsPool2IsDisabledByDefault()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationTests["RedisAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertClientOptions(expectedType: Class<T>, options: Consumer<T>) ContextConsumer<AssertableApplicationContext>
+    -assertSentinelConfiguration(userName: String, password: String, sentinelConfiguration: Consumer<RedisSentinelConfiguration>) ContextConsumer<AssertableApplicationContext>
+    ~connectionFactoryWithJedisClientType()
+    ~connectionFactoryWithLettuceClientType()
+    -getPoolingClientConfiguration(factory: LettuceConnectionFactory) LettucePoolingClientConfiguration
+    -getUserName(factory: LettuceConnectionFactory) String
+    ~testCustomizeClientResources()
+    ~testCustomizeRedisConfiguration()
+    ~testDefaultRedisConfiguration()
+    ~testOverrideRedisConfiguration()
+    ~testOverrideUrlRedisConfiguration()
+    ~testPasswordInUrlStartsWithColon()
+    ~testPasswordInUrlWithColon()
+    ~testRedisConfigurationCreateClientOptionsByDefault()
+    ~testRedisConfigurationDisabledPool()
+    ~testRedisConfigurationUsePoolByDefault()
+    ~testRedisConfigurationWithClientName()
+    ~testRedisConfigurationWithCluster()
+    ~testRedisConfigurationWithClusterAdaptiveRefresh()
+    ~testRedisConfigurationWithClusterAndAuthentication()
+    ~testRedisConfigurationWithClusterCreateClusterClientOptions()
+    ~testRedisConfigurationWithClusterDynamicRefreshSourcesDisabled()
+    ~testRedisConfigurationWithClusterDynamicRefreshSourcesEnabled()
+    ~testRedisConfigurationWithClusterDynamicSourcesUnspecifiedUsesDefault()
+    ~testRedisConfigurationWithClusterRefreshPeriod()
+    ~testRedisConfigurationWithClusterRefreshPeriodHasNoEffectWithNonClusteredConfiguration()
+    ~testRedisConfigurationWithCustomBean()
+    ~testRedisConfigurationWithCustomPoolSettings()
+    ~testRedisConfigurationWithDefaultTimeouts()
+    ~testRedisConfigurationWithIpv6Sentinel()
+    ~testRedisConfigurationWithSentinel()
+    ~testRedisConfigurationWithSentinelAndAuthentication()
+    ~testRedisConfigurationWithSentinelAndDatabase()
+    ~testRedisConfigurationWithSentinelAuthenticationAndDataNodeAuthentication()
+    ~testRedisConfigurationWithSentinelPasswordAndDataNodePassword()
+    ~testRedisConfigurationWithTimeoutAndConnectTimeout()
+    ~testRedisSentinelUrlConfiguration()
+    ~testRedisUrlConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationTests_CustomConfiguration["RedisAutoConfigurationTests.CustomConfiguration"] {
+    ~customizer() LettuceClientConfigurationBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisAutoConfigurationTests_RedisStandaloneConfig["RedisAutoConfigurationTests.RedisStandaloneConfig"] {
+    ~standaloneConfiguration() RedisStandaloneConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisConnectionConfiguration["RedisConnectionConfiguration"] {
+    <<abstract>>
+    -COMMONS_POOL2_AVAILABLE : boolean
+    -clusterConfiguration : RedisClusterConfiguration
+    -properties : RedisProperties
+    -sentinelConfiguration : RedisSentinelConfiguration
+    -standaloneConfiguration : RedisStandaloneConfiguration
+    #RedisConnectionConfiguration(properties: RedisProperties, standaloneConfigurationProvider: ObjectProvider<RedisStandaloneConfiguration>, sentinelConfigurationProvider: ObjectProvider<RedisSentinelConfiguration>, clusterConfigurationProvider: ObjectProvider<RedisClusterConfiguration>)
+    -createSentinels(sentinel: RedisProperties.Sentinel) List<RedisNode>
+    #getClusterConfiguration() RedisClusterConfiguration
+    #getProperties() RedisProperties
+    #getSentinelConfig() RedisSentinelConfiguration
+    #getStandaloneConfig() RedisStandaloneConfiguration
+    #isPoolEnabled(pool: Pool) boolean
+    #parseUrl(url: String) ConnectionInfo
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisConnectionConfiguration_ConnectionInfo["RedisConnectionConfiguration.ConnectionInfo"] {
+    -password : String
+    -uri : URI
+    -useSsl : boolean
+    -username : String
+    ~ConnectionInfo(uri: URI, useSsl: boolean, username: String, password: String)
+    ~getHostName() String
+    ~getPassword() String
+    ~getPort() int
+    ~getUsername() String
+    ~isUseSsl() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties["RedisProperties"] {
+    -clientName : String
+    -clientType : ClientType
+    -cluster : Cluster
+    -connectTimeout : Duration
+    -database : int
+    -host : String
+    -jedis : Jedis
+    -lettuce : Lettuce
+    -password : String
+    -port : int
+    -sentinel : Sentinel
+    -ssl : boolean
+    -timeout : Duration
+    -url : String
+    -username : String
+    +getClientName() String
+    +getClientType() ClientType
+    +getCluster() Cluster
+    +getConnectTimeout() Duration
+    +getDatabase() int
+    +getHost() String
+    +getJedis() Jedis
+    +getLettuce() Lettuce
+    +getPassword() String
+    +getPort() int
+    +getSentinel() Sentinel
+    +getTimeout() Duration
+    +getUrl() String
+    +getUsername() String
+    +isSsl() boolean
+    +setClientName(clientName: String)
+    +setClientType(clientType: ClientType)
+    +setCluster(cluster: Cluster)
+    +setConnectTimeout(connectTimeout: Duration)
+    +setDatabase(database: int)
+    +setHost(host: String)
+    +setPassword(password: String)
+    +setPort(port: int)
+    +setSentinel(sentinel: Sentinel)
+    +setSsl(ssl: boolean)
+    +setTimeout(timeout: Duration)
+    +setUrl(url: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_ClientType["RedisProperties.ClientType"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Cluster["RedisProperties.Cluster"] {
+    -maxRedirects : Integer
+    -nodes : List<String>
+    +getMaxRedirects() Integer
+    +getNodes() List<String>
+    +setMaxRedirects(maxRedirects: Integer)
+    +setNodes(nodes: List<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Jedis["RedisProperties.Jedis"] {
+    -pool : Pool
+    +getPool() Pool
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce["RedisProperties.Lettuce"] {
+    -cluster : Cluster
+    -pool : Pool
+    -shutdownTimeout : Duration
+    +getCluster() Cluster
+    +getPool() Pool
+    +getShutdownTimeout() Duration
+    +setShutdownTimeout(shutdownTimeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce_Cluster["RedisProperties.Lettuce.Cluster"] {
+    -refresh : Refresh
+    +getRefresh() Refresh
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce_Cluster_Refresh["RedisProperties.Lettuce.Cluster.Refresh"] {
+    -adaptive : boolean
+    -dynamicRefreshSources : boolean
+    -period : Duration
+    +getPeriod() Duration
+    +isAdaptive() boolean
+    +isDynamicRefreshSources() boolean
+    +setAdaptive(adaptive: boolean)
+    +setDynamicRefreshSources(dynamicRefreshSources: boolean)
+    +setPeriod(period: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Pool["RedisProperties.Pool"] {
+    -enabled : Boolean
+    -maxActive : int
+    -maxIdle : int
+    -maxWait : Duration
+    -minIdle : int
+    -timeBetweenEvictionRuns : Duration
+    +getEnabled() Boolean
+    +getMaxActive() int
+    +getMaxIdle() int
+    +getMaxWait() Duration
+    +getMinIdle() int
+    +getTimeBetweenEvictionRuns() Duration
+    +setEnabled(enabled: Boolean)
+    +setMaxActive(maxActive: int)
+    +setMaxIdle(maxIdle: int)
+    +setMaxWait(maxWait: Duration)
+    +setMinIdle(minIdle: int)
+    +setTimeBetweenEvictionRuns(timeBetweenEvictionRuns: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Sentinel["RedisProperties.Sentinel"] {
+    -master : String
+    -nodes : List<String>
+    -password : String
+    -username : String
+    +getMaster() String
+    +getNodes() List<String>
+    +getPassword() String
+    +getUsername() String
+    +setMaster(master: String)
+    +setNodes(nodes: List<String>)
+    +setPassword(password: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisPropertiesTests["RedisPropertiesTests"] {
+    ~lettuceDefaultsAreConsistent()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisReactiveAutoConfiguration["RedisReactiveAutoConfiguration"] {
+    +reactiveRedisTemplate(reactiveRedisConnectionFactory: ReactiveRedisConnectionFactory, resourceLoader: ResourceLoader) ReactiveRedisTemplate<Object, Object>
+    +reactiveStringRedisTemplate(reactiveRedisConnectionFactory: ReactiveRedisConnectionFactory) ReactiveStringRedisTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisReactiveAutoConfigurationTests["RedisReactiveAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~testDefaultRedisConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesAutoConfiguration["RedisRepositoriesAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesAutoConfigurationTests["RedisRepositoriesAutoConfigurationTests"] {
+    -context : AnnotationConfigApplicationContext
+    +redis : RedisContainer
+    ~close()
+    ~doesNotTriggerDefaultRepositoryDetectionIfCustomized()
+    ~setUp()
+    ~testDefaultRepositoryConfiguration()
+    ~testNoRepositoryConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesAutoConfigurationTests_CustomizedConfiguration["RedisRepositoriesAutoConfigurationTests.CustomizedConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesAutoConfigurationTests_EmptyConfiguration["RedisRepositoriesAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesAutoConfigurationTests_TestConfiguration["RedisRepositoriesAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesRegistrar["RedisRepositoriesRegistrar"] {
+    #getAnnotation() Class<? extends Annotation>
+    #getConfiguration() Class<?>
+    #getRepositoryConfigurationExtension() RepositoryConfigurationExtension
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisRepositoriesRegistrar_EnableRedisRepositoriesConfiguration["RedisRepositoriesRegistrar.EnableRedisRepositoriesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisUrlSyntaxException["RedisUrlSyntaxException"] {
+    -url : String
+    ~RedisUrlSyntaxException(url: String)
+    ~RedisUrlSyntaxException(url: String, cause: Exception)
+    -buildMessage(url: String) String
+    ~getUrl() String
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisUrlSyntaxFailureAnalyzer["RedisUrlSyntaxFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: RedisUrlSyntaxException) FailureAnalysis
+    -getDefaultDescription(url: String) String
+    -getUnsupportedSchemeDescription(url: String, scheme: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_data_redis_RedisUrlSyntaxFailureAnalyzerTests["RedisUrlSyntaxFailureAnalyzerTests"] {
+    ~analyzeInvalidUrlSyntax()
+    ~analyzeRedisHttpUrl()
+    ~analyzeRedisSentinelUrl()
+    ~analyzeRedisSocketUrl()
+  }
+  java_org_springframework_boot_autoconfigure_data_redis_JedisConnectionConfiguration --|> java_org_springframework_boot_autoconfigure_data_redis_RedisConnectionConfiguration
+  java_org_springframework_boot_autoconfigure_data_redis_LettuceConnectionConfiguration --|> java_org_springframework_boot_autoconfigure_data_redis_RedisConnectionConfiguration
+  java_org_springframework_boot_autoconfigure_data_redis_RedisConnectionConfiguration --> java_org_springframework_boot_autoconfigure_data_redis_RedisProperties : properties
+  java_org_springframework_boot_autoconfigure_data_redis_RedisProperties --> java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_ClientType : clientType
+  java_org_springframework_boot_autoconfigure_data_redis_RedisProperties --> java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Sentinel : sentinel
+  java_org_springframework_boot_autoconfigure_data_redis_RedisProperties --* java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Jedis : jedis
+  java_org_springframework_boot_autoconfigure_data_redis_RedisProperties --* java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce : lettuce
+  java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce_Cluster --* java_org_springframework_boot_autoconfigure_data_redis_RedisProperties_Lettuce_Cluster_Refresh : refresh

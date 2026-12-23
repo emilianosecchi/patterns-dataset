@@ -1,0 +1,80 @@
+classDiagram
+  class java_smoketest_secure_jersey_AbstractJerseySecureTests["AbstractJerseySecureTests"] {
+    <<abstract>>
+    -testRestTemplate : TestRestTemplate
+    ~actuatorExcludedFromEndpointRequestMatcher()
+    ~actuatorInsecureEndpoint()
+    ~actuatorLinksWithAnonymous()
+    ~actuatorLinksWithAuthorizedUser()
+    ~actuatorLinksWithUnauthorizedUser()
+    ~actuatorSecureEndpointWithAnonymous()
+    ~actuatorSecureEndpointWithAuthorizedUser()
+    ~actuatorSecureEndpointWithUnauthorizedUser()
+    ~adminRestTemplate() TestRestTemplate
+    ~getManagementPath() String
+    ~getPath() String
+    ~helloEndpointIsSecure()
+    ~restTemplate() TestRestTemplate
+    ~secureServletEndpointWithAnonymous()
+    ~secureServletEndpointWithAuthorizedUser()
+    ~secureServletEndpointWithUnauthorizedUser()
+    ~userRestTemplate() TestRestTemplate
+  }
+  class java_smoketest_secure_jersey_CustomApplicationPathActuatorTests["CustomApplicationPathActuatorTests"] {
+    -port : int
+    ~getManagementPath() String
+    ~getPath() String
+  }
+  class java_smoketest_secure_jersey_Endpoint["Endpoint"] {
+    -service : Service
+    +Endpoint(service: Service)
+    +message() String
+  }
+  class java_smoketest_secure_jersey_JerseyConfig["JerseyConfig"] {
+    +JerseyConfig()
+  }
+  class java_smoketest_secure_jersey_JerseySecureApplicationTests["JerseySecureApplicationTests"] {
+    -port : int
+    ~getManagementPath() String
+    ~getPath() String
+  }
+  class java_smoketest_secure_jersey_ManagementPortAndPathJerseyApplicationTests["ManagementPortAndPathJerseyApplicationTests"] {
+    -managementPort : int
+    -port : int
+    ~getManagementPath() String
+    ~getPath() String
+    ~testMissing()
+  }
+  class java_smoketest_secure_jersey_ManagementPortCustomApplicationPathJerseyTests["ManagementPortCustomApplicationPathJerseyTests"] {
+    -managementPort : int
+    -port : int
+    ~actuatorPathOnMainPortShouldNotMatch()
+    ~getManagementPath() String
+    ~getPath() String
+  }
+  class java_smoketest_secure_jersey_ReverseEndpoint["ReverseEndpoint"] {
+    +reverse(input: String) String
+  }
+  class java_smoketest_secure_jersey_SampleSecureJerseyApplication["SampleSecureJerseyApplication"] {
+    +main(args: String[])
+    ~servletEndpoint() TestServletEndpoint
+  }
+  class java_smoketest_secure_jersey_SampleSecureJerseyApplication_ExampleServlet["SampleSecureJerseyApplication.ExampleServlet"] {
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_smoketest_secure_jersey_SampleSecureJerseyApplication_TestServletEndpoint["SampleSecureJerseyApplication.TestServletEndpoint"] {
+    +get() EndpointServlet
+  }
+  class java_smoketest_secure_jersey_SecurityConfiguration["SecurityConfiguration"] {
+    ~configure(http: HttpSecurity) SecurityFilterChain
+    +inMemoryUserDetailsManager() InMemoryUserDetailsManager
+  }
+  class java_smoketest_secure_jersey_Service["Service"] {
+    -msg : String
+    +message() String
+  }
+  java_smoketest_secure_jersey_CustomApplicationPathActuatorTests --|> java_smoketest_secure_jersey_AbstractJerseySecureTests
+  java_smoketest_secure_jersey_Endpoint --> java_smoketest_secure_jersey_Service : service
+  java_smoketest_secure_jersey_JerseySecureApplicationTests --|> java_smoketest_secure_jersey_AbstractJerseySecureTests
+  java_smoketest_secure_jersey_ManagementPortAndPathJerseyApplicationTests --|> java_smoketest_secure_jersey_AbstractJerseySecureTests
+  java_smoketest_secure_jersey_ManagementPortCustomApplicationPathJerseyTests --|> java_smoketest_secure_jersey_AbstractJerseySecureTests

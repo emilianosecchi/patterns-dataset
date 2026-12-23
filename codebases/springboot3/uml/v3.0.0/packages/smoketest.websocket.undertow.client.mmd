@@ -1,0 +1,19 @@
+classDiagram
+  class java_smoketest_websocket_undertow_client_GreetingService["GreetingService"] {
+    <<interface>>
+    ~getGreeting() String
+  }
+  class java_smoketest_websocket_undertow_client_SimpleClientWebSocketHandler["SimpleClientWebSocketHandler"] {
+    -greetingService : GreetingService
+    -latch : CountDownLatch
+    #logger : Log
+    -messagePayload : AtomicReference<String>
+    +SimpleClientWebSocketHandler(greetingService: GreetingService, latch: CountDownLatch, message: AtomicReference<String>)
+    +afterConnectionEstablished(session: WebSocketSession)
+    +handleTextMessage(session: WebSocketSession, message: TextMessage)
+  }
+  class java_smoketest_websocket_undertow_client_SimpleGreetingService["SimpleGreetingService"] {
+    +getGreeting() String
+  }
+  java_smoketest_websocket_undertow_client_SimpleClientWebSocketHandler --> java_smoketest_websocket_undertow_client_GreetingService : greetingService
+  java_smoketest_websocket_undertow_client_SimpleGreetingService ..|> java_smoketest_websocket_undertow_client_GreetingService

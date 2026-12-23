@@ -1,0 +1,197 @@
+classDiagram
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer["HttpTunnelServer"] {
+    -DEFAULT_DISCONNECT_TIMEOUT : long
+    -DEFAULT_LONG_POLL_TIMEOUT : long
+    -DISCONNECT_MEDIA_TYPE : MediaType
+    -disconnectTimeout : long
+    -logger : Log
+    -longPollTimeout : int
+    -serverConnection : TargetServerConnection
+    -serverThread : ServerThread
+    +HttpTunnelServer(serverConnection: TargetServerConnection)
+    ~clearServerThread()
+    #getServerThread() ServerThread
+    #handle(httpConnection: HttpConnection)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+    +setDisconnectTimeout(disconnectTimeout: long)
+    +setLongPollTimeout(longPollTimeout: int)
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer_HttpConnection["HttpTunnelServer.HttpConnection"] {
+    -async : ServerHttpAsyncRequestControl
+    -complete : boolean
+    -createTime : long
+    -request : ServerHttpRequest
+    -response : ServerHttpResponse
+    +HttpConnection(request: ServerHttpRequest, response: ServerHttpResponse)
+    #complete()
+    +getRequest() ServerHttpRequest
+    #getResponse() ServerHttpResponse
+    +isDisconnectRequest() boolean
+    +isOlderThan(time: int) boolean
+    +respond(payload: HttpTunnelPayload)
+    +respond(status: HttpStatus)
+    #startAsync() ServerHttpAsyncRequestControl
+    +waitForResponse()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer_ServerThread["HttpTunnelServer.ServerThread"] {
+    -closed : boolean
+    -httpConnections : Deque<HttpConnection>
+    -lastHttpRequestTime : long
+    -payloadForwarder : HttpTunnelPayloadForwarder
+    -responseSeq : AtomicLong
+    -targetServer : ByteChannel
+    +ServerThread(targetServer: ByteChannel)
+    -checkNotDisconnected()
+    -closeHttpConnections()
+    -closeStaleHttpConnections()
+    -closeTargetServer()
+    -forwardToTargetServer(httpConnection: HttpConnection)
+    -getOrWaitForHttpConnection() HttpConnection
+    +handleIncomingHttp(httpConnection: HttpConnection)
+    -readAndForwardTargetServerData()
+    +run()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerHandler["HttpTunnelServerHandler"] {
+    -server : HttpTunnelServer
+    +HttpTunnelServerHandler(server: HttpTunnelServer)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerHandlerTests["HttpTunnelServerHandlerTests"] {
+    ~handleDelegatesToServer()
+    ~serverMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests["HttpTunnelServerTests"] {
+    -DEFAULT_LONG_POLL_TIMEOUT : int
+    -JOIN_TIMEOUT : int
+    -NO_DATA : byte[]
+    -SEQ_HEADER : String
+    -request : ServerHttpRequest
+    -response : ServerHttpResponse
+    -server : HttpTunnelServer
+    -serverChannel : MockServerChannel
+    -serverConnection : TargetServerConnection
+    -servletRequest : MockHttpServletRequest
+    -servletResponse : MockHttpServletResponse
+    ~clientCanCloseServer()
+    ~clientIsAwareOfServerClose()
+    ~disconnectTimeout()
+    ~disconnectTimeoutMustBePositive()
+    -givenServerConnectionOpenWillAnswerWithServerChannel()
+    ~httpConnectionAsync()
+    ~httpConnectionNonAsync()
+    ~httpConnectionRespondWithPayload()
+    ~httpConnectionRespondWithStatus()
+    ~httpConnectionRunning()
+    ~httpConnectionsAreClosedAfterLongPollTimeout()
+    ~initialRequestHasNoPayload()
+    ~initialRequestIsSentToServer()
+    ~initialRequestIsUsedForFirstServerResponse()
+    ~longPollTimeout()
+    ~longPollTimeoutMustBePositiveValue()
+    ~neverMoreThanTwoHttpConnections()
+    ~requestReceivedOutOfOrder()
+    ~serverConnectedOnFirstRequest()
+    ~serverConnectionIsRequired()
+    ~setup()
+    -testHttpConnectionNonAsync(sleepBeforeResponse: long)
+    ~typicalRequestResponseTraffic()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests_MockHttpConnection["HttpTunnelServerTests.MockHttpConnection"] {
+    ~MockHttpConnection()
+    ~MockHttpConnection(content: String, seq: int)
+    #complete()
+    ~getServletRequest() MockHttpServletRequest
+    ~getServletResponse() MockHttpServletResponse
+    #startAsync() ServerHttpAsyncRequestControl
+    ~verifyReceived(expectedContent: String, expectedSeq: int)
+    ~waitForServletResponse()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests_MockServerChannel["HttpTunnelServerTests.MockServerChannel"] {
+    -DISCONNECT : ByteBuffer
+    -open : AtomicBoolean
+    -outgoing : BlockingDeque<ByteBuffer>
+    -timeout : int
+    -written : ByteArrayOutputStream
+    +close()
+    ~disconnect()
+    +isOpen() boolean
+    +read(dst: ByteBuffer) int
+    ~send(bytes: byte[])
+    ~send(content: String)
+    ~setTimeout(timeout: int)
+    ~verifyReceived(expected: String)
+    ~verifyReceived(expected: byte[])
+    +write(src: ByteBuffer) int
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_PortProvider["PortProvider"] {
+    <<interface>>
+    ~getPort() int
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnection["SocketTargetServerConnection"] {
+    -logger : Log
+    -portProvider : PortProvider
+    +SocketTargetServerConnection(portProvider: PortProvider)
+    +open(socketTimeout: int) ByteChannel
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnection_TimeoutAwareChannel["SocketTargetServerConnection.TimeoutAwareChannel"] {
+    -readChannel : ReadableByteChannel
+    -socketChannel : SocketChannel
+    ~TimeoutAwareChannel(socketChannel: SocketChannel)
+    +close()
+    +isOpen() boolean
+    +read(dst: ByteBuffer) int
+    +write(src: ByteBuffer) int
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests["SocketTargetServerConnectionTests"] {
+    -DEFAULT_TIMEOUT : int
+    -connection : SocketTargetServerConnection
+    -server : MockServer
+    ~readData()
+    ~setup()
+    ~timeout()
+    ~writeData()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests_MockServer["SocketTargetServerConnectionTests.MockServer"] {
+    -actualRead : ByteBuffer
+    -delay : int
+    -expect : byte[]
+    -send : byte[]
+    -serverSocket : ServerSocketChannel
+    -thread : ServerThread
+    ~MockServer()
+    ~close()
+    ~closeAndVerify()
+    ~delay(delay: int)
+    ~expect(expect: byte[])
+    ~getPort() int
+    ~start()
+    ~willSend(send: byte[])
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests_MockServer_ServerThread["SocketTargetServerConnectionTests.MockServer.ServerThread"] {
+    +run()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_StaticPortProvider["StaticPortProvider"] {
+    -port : int
+    +StaticPortProvider(port: int)
+    +getPort() int
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_StaticPortProviderTests["StaticPortProviderTests"] {
+    ~getPort()
+    ~portMustBePositive()
+  }
+  class java_org_springframework_boot_devtools_tunnel_server_TargetServerConnection["TargetServerConnection"] {
+    <<interface>>
+    ~open(timeout: int) ByteChannel
+  }
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer --> java_org_springframework_boot_devtools_tunnel_server_TargetServerConnection : serverConnection
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer_ServerThread --> java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer_HttpConnection : httpConnections
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerHandler --> java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer : server
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests --> java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer : server
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests --> java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests_MockServerChannel : serverChannel
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests --> java_org_springframework_boot_devtools_tunnel_server_TargetServerConnection : serverConnection
+  java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServerTests_MockHttpConnection --|> java_org_springframework_boot_devtools_tunnel_server_HttpTunnelServer_HttpConnection
+  java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnection --> java_org_springframework_boot_devtools_tunnel_server_PortProvider : portProvider
+  java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnection ..|> java_org_springframework_boot_devtools_tunnel_server_TargetServerConnection
+  java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests --> java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnection : connection
+  java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests --> java_org_springframework_boot_devtools_tunnel_server_SocketTargetServerConnectionTests_MockServer : server
+  java_org_springframework_boot_devtools_tunnel_server_StaticPortProvider ..|> java_org_springframework_boot_devtools_tunnel_server_PortProvider

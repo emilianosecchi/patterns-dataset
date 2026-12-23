@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLogger["ConditionEvaluationReportLogger"] {
+    -logLevel : LogLevel
+    -logger : Log
+    -reportSupplier : Supplier<ConditionEvaluationReport>
+    ~ConditionEvaluationReportLogger(logLevel: LogLevel, reportSupplier: Supplier<ConditionEvaluationReport>)
+    -isInfoOrDebug(logLevelForReport: LogLevel) boolean
+    -logMessage(logLevel: String)
+    ~logReport(isCrashReport: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggerTests["ConditionEvaluationReportLoggerTests"] {
+    ~loggerWithDebugLevelShouldLogAtDebug(output: CapturedOutput)
+    ~loggerWithInfoLevelShouldLogAtInfo(output: CapturedOutput)
+    ~logsInfoOnErrorIfDebugDisabled(output: CapturedOutput)
+    ~logsOutput(output: CapturedOutput)
+    ~noErrorIfNotInitialized(output: CapturedOutput)
+    ~supportsOnlyInfoAndDebugLogLevels()
+    -withDebugLogging(runnable: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListener["ConditionEvaluationReportLoggingListener"] {
+    -logLevelForReport : LogLevel
+    +ConditionEvaluationReportLoggingListener()
+    -ConditionEvaluationReportLoggingListener(logLevelForReport: LogLevel)
+    +forLogLevel(logLevelForReport: LogLevel) ConditionEvaluationReportLoggingListener
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    -isInfoOrDebug(logLevelForReport: LogLevel) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListener_ConditionEvaluationReportListener["ConditionEvaluationReportLoggingListener.ConditionEvaluationReportListener"] {
+    -context : ConfigurableApplicationContext
+    -logger : ConditionEvaluationReportLogger
+    -ConditionEvaluationReportListener(context: ConfigurableApplicationContext)
+    +getOrder() int
+    -getReport() ConditionEvaluationReport
+    +onApplicationEvent(event: ApplicationEvent)
+    +supportsEventType(resolvableType: ResolvableType) boolean
+    +supportsSourceType(sourceType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListenerTests["ConditionEvaluationReportLoggingListenerTests"] {
+    -initializer : ConditionEvaluationReportLoggingListener
+    ~canBeUsedInApplicationContext()
+    ~canBeUsedInNonGenericApplicationContext()
+    ~logsDebugOnApplicationFailedEvent(output: CapturedOutput)
+    ~logsDebugOnContextRefresh(output: CapturedOutput)
+    ~logsInfoGuidanceToEnableDebugLoggingOnApplicationFailedEvent(output: CapturedOutput)
+    -withDebugLogging(runnable: Runnable)
+    -withInfoLogging(runnable: Runnable)
+    -withLoggingLevel(logLevel: Level, runnable: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListenerTests_Config["ConditionEvaluationReportLoggingListenerTests.Config"]
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListenerTests_ErrorConfig["ConditionEvaluationReportLoggingListenerTests.ErrorConfig"] {
+    ~iBreak() String
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingProcessor["ConditionEvaluationReportLoggingProcessor"] {
+    -logConditionEvaluationReport(beanFactory: ConfigurableListableBeanFactory)
+    +processAheadOfTime(beanFactory: ConfigurableListableBeanFactory) BeanFactoryInitializationAotContribution
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingProcessorTests["ConditionEvaluationReportLoggingProcessorTests"] {
+    ~logsDebugOnProcessAheadOfTime(output: CapturedOutput)
+    -withDebugLogging(runnable: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportMessage["ConditionEvaluationReportMessage"] {
+    -message : StringBuilder
+    +ConditionEvaluationReportMessage(report: ConditionEvaluationReport)
+    +ConditionEvaluationReportMessage(report: ConditionEvaluationReport, title: String)
+    -addMatchLogMessage(message: StringBuilder, source: String, matches: ConditionAndOutcomes)
+    -addNonMatchLogMessage(message: StringBuilder, source: String, conditionAndOutcomes: ConditionAndOutcomes)
+    -getLogMessage(report: ConditionEvaluationReport, title: String) StringBuilder
+    -logConditionAndOutcome(message: StringBuilder, indent: String, conditionAndOutcome: ConditionAndOutcome)
+    -logExclusions(report: ConditionEvaluationReport, message: StringBuilder)
+    -logNegativeMatches(message: StringBuilder, shortOutcomes: Map<String, ConditionAndOutcomes>)
+    -logPositiveMatches(message: StringBuilder, shortOutcomes: Map<String, ConditionAndOutcomes>)
+    -logUnconditionalClasses(report: ConditionEvaluationReport, message: StringBuilder)
+    -mapToFullyQualifiedNames(keySet: Set<String>) MultiValueMap<String, String>
+    -orderByName(outcomes: Map<String, ConditionAndOutcomes>) Map<String, ConditionAndOutcomes>
+    +toString() String
+  }
+  java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListener_ConditionEvaluationReportListener --> java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLogger : logger
+  java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListenerTests --* java_org_springframework_boot_autoconfigure_logging_ConditionEvaluationReportLoggingListener : initializer

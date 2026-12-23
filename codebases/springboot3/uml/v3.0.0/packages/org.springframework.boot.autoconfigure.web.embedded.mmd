@@ -1,0 +1,263 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_embedded_EmbeddedWebServerFactoryCustomizerAutoConfiguration["EmbeddedWebServerFactoryCustomizerAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_web_embedded_EmbeddedWebServerFactoryCustomizerAutoConfiguration_JettyWebServerFactoryCustomizerConfiguration["EmbeddedWebServerFactoryCustomizerAutoConfiguration.JettyWebServerFactoryCustomizerConfiguration"] {
+    +jettyWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties) JettyWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_EmbeddedWebServerFactoryCustomizerAutoConfiguration_NettyWebServerFactoryCustomizerConfiguration["EmbeddedWebServerFactoryCustomizerAutoConfiguration.NettyWebServerFactoryCustomizerConfiguration"] {
+    +nettyWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties) NettyWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_EmbeddedWebServerFactoryCustomizerAutoConfiguration_TomcatWebServerFactoryCustomizerConfiguration["EmbeddedWebServerFactoryCustomizerAutoConfiguration.TomcatWebServerFactoryCustomizerConfiguration"] {
+    +tomcatWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties) TomcatWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_EmbeddedWebServerFactoryCustomizerAutoConfiguration_UndertowWebServerFactoryCustomizerConfiguration["EmbeddedWebServerFactoryCustomizerAutoConfiguration.UndertowWebServerFactoryCustomizerConfiguration"] {
+    +undertowWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties) UndertowWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_JettyWebServerFactoryCustomizer["JettyWebServerFactoryCustomizer"] {
+    -environment : Environment
+    -serverProperties : ServerProperties
+    +JettyWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties)
+    +customize(factory: ConfigurableJettyWebServerFactory)
+    -customizeAccessLog(factory: ConfigurableJettyWebServerFactory, properties: ServerProperties.Jetty.Accesslog)
+    -customizeIdleTimeout(factory: ConfigurableJettyWebServerFactory, connectionTimeout: Duration)
+    -customizeMaxHttpFormPostSize(factory: ConfigurableJettyWebServerFactory, maxHttpFormPostSize: int)
+    -determineBlockingQueue(maxQueueCapacity: Integer) BlockingQueue<Runnable>
+    -determineThreadPool(properties: ServerProperties.Jetty.Threads) ThreadPool
+    -getLogFormat(properties: ServerProperties.Jetty.Accesslog) String
+    -getOrDeduceUseForwardHeaders() boolean
+    +getOrder() int
+    -isPositive(value: Integer) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_JettyWebServerFactoryCustomizer_MaxHttpRequestHeaderSizeCustomizer["JettyWebServerFactoryCustomizer.MaxHttpRequestHeaderSizeCustomizer"] {
+    -maxRequestHeaderSize : int
+    ~MaxHttpRequestHeaderSizeCustomizer(maxRequestHeaderSize: int)
+    -customize(connector: org.eclipse.jetty.server.Connector)
+    -customize(factory: ConnectionFactory)
+    +customize(server: Server)
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_JettyWebServerFactoryCustomizerTests["JettyWebServerFactoryCustomizerTests"] {
+    -customizer : JettyWebServerFactoryCustomizer
+    -environment : MockEnvironment
+    -serverProperties : ServerProperties
+    ~accessLogCanBeCustomized()
+    ~accessLogCanBeEnabled()
+    -assertDefaultThreadPoolSettings(threadPool: ThreadPool)
+    -bind()
+    -connectorsIdleTimeouts(server: JettyWebServer) List<Long>
+    ~customIdleTimeout()
+    ~customMaxHttpHeaderSizeIgnoredIfNegative()
+    ~customMaxHttpHeaderSizeIgnoredIfZero()
+    -customizeAndGetFactory() JettyServletWebServerFactory
+    -customizeAndGetServer() JettyWebServer
+    ~customizeMaxHttpHeaderSize()
+    ~deduceUseForwardHeaders()
+    ~defaultUseForwardHeaders()
+    ~forwardHeadersWhenStrategyIsNativeShouldConfigureValve()
+    ~forwardHeadersWhenStrategyIsNoneShouldNotConfigureValve()
+    -getLogWriter(requestLog: CustomRequestLog) RequestLogWriter
+    -getQueue(threadPool: ThreadPool) BlockingQueue<?>
+    -getRequestHeaderSizes(server: JettyWebServer) List<Integer>
+    -getRequestLog(server: JettyWebServer) CustomRequestLog
+    ~setUseForwardHeaders()
+    ~setup()
+    ~threadPoolIdleTimeoutCanBeCustomized()
+    ~threadPoolMatchesJettyDefaults()
+    ~threadPoolMaxThreadsCanBeCustomized()
+    ~threadPoolMinThreadsCanBeCustomized()
+    ~threadPoolWithMaxQueueCapacityEqualToZeroCreateSynchronousQueue()
+    ~threadPoolWithMaxQueueCapacityEqualToZeroCustomizesThreadPool()
+    ~threadPoolWithMaxQueueCapacityPositiveCreateBlockingArrayQueue()
+    ~threadPoolWithMaxQueueCapacityPositiveCustomizesThreadPool()
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_NettyWebServerFactoryCustomizer["NettyWebServerFactoryCustomizer"] {
+    -environment : Environment
+    -serverProperties : ServerProperties
+    +NettyWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties)
+    +customize(factory: NettyReactiveWebServerFactory)
+    -customizeConnectionTimeout(factory: NettyReactiveWebServerFactory, connectionTimeout: Duration)
+    -customizeIdleTimeout(factory: NettyReactiveWebServerFactory, idleTimeout: Duration)
+    -customizeMaxKeepAliveRequests(factory: NettyReactiveWebServerFactory, maxKeepAliveRequests: int)
+    -customizeRequestDecoder(factory: NettyReactiveWebServerFactory, propertyMapper: PropertyMapper)
+    -getOrDeduceUseForwardHeaders() boolean
+    +getOrder() int
+    -maxChunkSize(propertyMapper: PropertyMapper, httpRequestDecoderSpec: HttpRequestDecoderSpec, nettyProperties: ServerProperties.Netty)
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_NettyWebServerFactoryCustomizerTests["NettyWebServerFactoryCustomizerTests"] {
+    -customizer : NettyWebServerFactoryCustomizer
+    -customizerCaptor : ArgumentCaptor<NettyServerCustomizer>
+    -environment : MockEnvironment
+    -serverProperties : ServerProperties
+    -assertMaxChunkSize(nettyProperties: ServerProperties.Netty, decoder: HttpRequestDecoderSpec)
+    ~configureHttpRequestDecoder()
+    ~deduceUseForwardHeaders()
+    ~defaultUseForwardHeaders()
+    ~forwardHeadersWhenStrategyIsNativeShouldConfigureValve()
+    ~forwardHeadersWhenStrategyIsNoneShouldNotConfigureValve()
+    ~setConnectionTimeout()
+    ~setIdleTimeout()
+    -setMaxChunkSize(nettyProperties: ServerProperties.Netty)
+    ~setMaxKeepAliveRequests()
+    ~setup()
+    -verifyConnectionTimeout(factory: NettyReactiveWebServerFactory, expected: Integer)
+    -verifyIdleTimeout(factory: NettyReactiveWebServerFactory, expected: Duration)
+    -verifyMaxKeepAliveRequests(factory: NettyReactiveWebServerFactory, expected: int)
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_TomcatWebServerFactoryCustomizer["TomcatWebServerFactoryCustomizer"] {
+    -environment : Environment
+    -serverProperties : ServerProperties
+    +TomcatWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties)
+    +customize(factory: ConfigurableTomcatWebServerFactory)
+    -customizeAcceptCount(factory: ConfigurableTomcatWebServerFactory, acceptCount: int)
+    -customizeAccessLog(factory: ConfigurableTomcatWebServerFactory)
+    -customizeConnectionTimeout(factory: ConfigurableTomcatWebServerFactory, connectionTimeout: Duration)
+    -customizeErrorReportValve(error: ErrorProperties, factory: ConfigurableTomcatWebServerFactory)
+    -customizeKeepAliveTimeout(factory: ConfigurableTomcatWebServerFactory, keepAliveTimeout: Duration)
+    -customizeMaxConnections(factory: ConfigurableTomcatWebServerFactory, maxConnections: int)
+    -customizeMaxHttpFormPostSize(factory: ConfigurableTomcatWebServerFactory, maxHttpFormPostSize: int)
+    -customizeMaxHttpRequestHeaderSize(factory: ConfigurableTomcatWebServerFactory, maxHttpRequestHeaderSize: int)
+    -customizeMaxKeepAliveRequests(factory: ConfigurableTomcatWebServerFactory, maxKeepAliveRequests: int)
+    -customizeMaxSwallowSize(factory: ConfigurableTomcatWebServerFactory, maxSwallowSize: int)
+    -customizeMaxThreads(factory: ConfigurableTomcatWebServerFactory, maxThreads: int)
+    -customizeMinThreads(factory: ConfigurableTomcatWebServerFactory, minSpareThreads: int)
+    -customizeProcessorCache(factory: ConfigurableTomcatWebServerFactory, processorCache: int)
+    -customizeRejectIllegalHeader(factory: ConfigurableTomcatWebServerFactory, rejectIllegalHeader: boolean)
+    -customizeRelaxedPathChars(factory: ConfigurableTomcatWebServerFactory, relaxedChars: String)
+    -customizeRelaxedQueryChars(factory: ConfigurableTomcatWebServerFactory, relaxedChars: String)
+    -customizeRemoteIpValve(factory: ConfigurableTomcatWebServerFactory)
+    -customizeStaticResources(factory: ConfigurableTomcatWebServerFactory)
+    -getOrDeduceUseForwardHeaders() boolean
+    +getOrder() int
+    -isPositive(value: int) boolean
+    -joinCharacters(content: List<Character>) String
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_TomcatWebServerFactoryCustomizerTests["TomcatWebServerFactoryCustomizerTests"] {
+    -customizer : TomcatWebServerFactoryCustomizer
+    -environment : MockEnvironment
+    -serverProperties : ServerProperties
+    ~accessLogBufferingCanBeDisabled()
+    ~accessLogCanBeEnabled()
+    ~accessLogCheckExistsDefault()
+    ~accessLogCheckExistsSpecified()
+    ~accessLogConditionCanBeSpecified()
+    ~accessLogDoesNotUseIpv6CanonicalFormatByDefault()
+    ~accessLogEncodingCanBeSpecified()
+    ~accessLogEncodingIsNullWhenNotSpecified()
+    ~accessLogFileDateFormatByDefault()
+    ~accessLogFileDateFormatCanBeRedefined()
+    ~accessLogIsBufferedByDefault()
+    ~accessLogIsDisabledByDefault()
+    ~accessLogLocaleCanBeSpecified()
+    ~accessLogMaxDaysCanBeRedefined()
+    ~accessLogMaxDaysDefault()
+    ~accessLogWithDefaultLocale()
+    ~accessLogWithIpv6CanonicalSet()
+    ~ajpConnectorCanBeCustomized()
+    -bind()
+    ~customAcceptCount()
+    ~customBackgroundProcessorDelay()
+    ~customConnectionTimeout()
+    ~customDisableMaxHttpFormPostSize()
+    ~customKeepAliveTimeout()
+    ~customKeepAliveTimeoutWithHttp2()
+    ~customMaxConnections()
+    ~customMaxHttpFormPostSize()
+    ~customMaxHttpHeaderSize()
+    ~customMaxHttpHeaderSizeIgnoredIfNegative()
+    ~customMaxHttpHeaderSizeIgnoredIfZero()
+    ~customMaxHttpHeaderSizeWithHttp2()
+    ~customMaxKeepAliveRequests()
+    ~customMaxSwallowSize()
+    ~customProcessorCache()
+    ~customRelaxedPathChars()
+    ~customRelaxedQueryChars()
+    ~customRemoteIpValve()
+    ~customStaticResourceAllowCaching()
+    ~customStaticResourceCacheTtl()
+    -customizeAndGetFactory() TomcatServletWebServerFactory
+    -customizeAndGetServer() TomcatWebServer
+    -customizeAndRunServer(consumer: Consumer<TomcatWebServer>)
+    ~deduceUseForwardHeaders()
+    ~defaultBackgroundProcessorDelay()
+    ~defaultKeepAliveTimeoutWithHttp2()
+    ~defaultMaxKeepAliveRequests()
+    ~defaultRemoteIpValve()
+    ~defaultUseForwardHeaders()
+    ~defaultsAreConsistent()
+    ~disableRemoteIpValve()
+    ~errorReportValveIsConfiguredToNotReportStackTraces()
+    ~forwardHeadersWhenStrategyIsNativeShouldConfigureValve()
+    ~forwardHeadersWhenStrategyIsNoneShouldNotConfigureValve()
+    ~setUseNativeForwardHeadersStrategy()
+    ~setup()
+    ~testCustomizeMinSpareThreads()
+    ~testCustomizeRejectIllegalHeader()
+    -testRemoteIpValveConfigured()
+    ~unlimitedProcessorCache()
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer["UndertowWebServerFactoryCustomizer"] {
+    -environment : Environment
+    -serverProperties : ServerProperties
+    +UndertowWebServerFactoryCustomizer(environment: Environment, serverProperties: ServerProperties)
+    +customize(factory: ConfigurableUndertowWebServerFactory)
+    -getOrDeduceUseForwardHeaders() boolean
+    +getOrder() int
+    -isPositive(value: Number) boolean
+    -mapAccessLogProperties(factory: ConfigurableUndertowWebServerFactory)
+    -mapUndertowProperties(factory: ConfigurableUndertowWebServerFactory, serverOptions: ServerOptions)
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_AbstractOptions["UndertowWebServerFactoryCustomizer.AbstractOptions"] {
+    <<abstract>>
+    -factory : ConfigurableUndertowWebServerFactory
+    -nameLookup : Map<String, Option<?>>
+    -source : Class<?>
+    ~AbstractOptions(source: Class<?>, factory: ConfigurableUndertowWebServerFactory)
+    ~forEach(function: Function<Option<T>, Consumer<T>>) Consumer<Map<String, String>>
+    -getCanonicalName(name: String) String
+    #getFactory() ConfigurableUndertowWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_ServerOptions["UndertowWebServerFactoryCustomizer.ServerOptions"] {
+    ~ServerOptions(factory: ConfigurableUndertowWebServerFactory)
+    ~option(option: Option<T>) Consumer<T>
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_SocketOptions["UndertowWebServerFactoryCustomizer.SocketOptions"] {
+    ~SocketOptions(factory: ConfigurableUndertowWebServerFactory)
+    ~option(option: Option<T>) Consumer<T>
+  }
+  class java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizerTests["UndertowWebServerFactoryCustomizerTests"] {
+    -customizer : UndertowWebServerFactoryCustomizer
+    -environment : MockEnvironment
+    -serverProperties : ServerProperties
+    ~allowEncodedSlashes()
+    -bind()
+    -boundServerOption(option: Option<T>) T
+    -boundSocketOption(option: Option<T>) T
+    ~customConnectionTimeout()
+    ~customMaxCookies()
+    ~customMaxHeaders()
+    ~customMaxHttpHeaderSize()
+    ~customMaxHttpHeaderSizeIgnoredIfNegative()
+    ~customMaxHttpHeaderSizeIgnoredIfZero()
+    ~customMaxHttpPostSize()
+    ~customMaxParameters()
+    ~customServerOption()
+    ~customServerOptionShouldBeRelaxed()
+    ~customSocketOption()
+    ~customSocketOptionShouldBeRelaxed()
+    ~customUrlCharset()
+    ~customizeIoThreads()
+    ~customizeUndertowAccessLog()
+    ~customizeWorkerThreads()
+    ~deduceUseForwardHeaders()
+    ~defaultUseForwardHeaders()
+    ~disableAlwaysSetKeepAlive()
+    ~disableUrlDecoding()
+    ~forwardHeadersWhenStrategyIsNativeShouldConfigureValve()
+    ~forwardHeadersWhenStrategyIsNoneShouldNotConfigureValve()
+    -mockFactory(builder: Builder) ConfigurableUndertowWebServerFactory
+    ~setup()
+  }
+  java_org_springframework_boot_autoconfigure_web_embedded_JettyWebServerFactoryCustomizerTests --> java_org_springframework_boot_autoconfigure_web_embedded_JettyWebServerFactoryCustomizer : customizer
+  java_org_springframework_boot_autoconfigure_web_embedded_NettyWebServerFactoryCustomizerTests --> java_org_springframework_boot_autoconfigure_web_embedded_NettyWebServerFactoryCustomizer : customizer
+  java_org_springframework_boot_autoconfigure_web_embedded_TomcatWebServerFactoryCustomizerTests --> java_org_springframework_boot_autoconfigure_web_embedded_TomcatWebServerFactoryCustomizer : customizer
+  java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_ServerOptions --|> java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_AbstractOptions
+  java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_SocketOptions --|> java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer_AbstractOptions
+  java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizerTests --> java_org_springframework_boot_autoconfigure_web_embedded_UndertowWebServerFactoryCustomizer : customizer

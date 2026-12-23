@@ -1,0 +1,898 @@
+classDiagram
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter["AbstractJarWriter"] {
+    <<abstract>>
+    -BUFFER_SIZE : int
+    -NESTED_LOADER_JAR : String
+    -UNIX_DIR_MODE : int
+    -UNIX_FILE_MODE : int
+    -layers : Layers
+    -layersIndex : LayersIndex
+    -writtenEntries : Set<String>
+    -addUnpackCommentIfNecessary(entry: JarArchiveEntry, entryWriter: EntryWriter, unpackHandler: UnpackHandler) EntryWriter
+    -getNestedLibraryTime(library: Library) long
+    -isClassEntry(entry: JarEntry) boolean
+    -isDirectoryEntry(entry: JarEntry) boolean
+    -setUpEntry(jarFile: JarFile, entry: JarArchiveEntry)
+    -updateLayerIndex(entry: JarArchiveEntry, library: Library)
+    ~useLayers(layers: Layers, layersIndex: LayersIndex)
+    ~writeEntries(jarFile: JarFile, entryTransformer: EntryTransformer, unpackHandler: UnpackHandler, libraryLookup: Function<JarEntry, Library>)
+    -writeEntry(entry: JarArchiveEntry, entryWriter: EntryWriter)
+    -writeEntry(entry: JarArchiveEntry, library: Library, entryWriter: EntryWriter, unpackHandler: UnpackHandler)
+    +writeEntry(entryName: String, entryWriter: EntryWriter)
+    +writeEntry(entryName: String, inputStream: InputStream)
+    -writeEntry(jarFile: JarFile, entryTransformer: EntryTransformer, unpackHandler: UnpackHandler, entry: JarArchiveEntry, library: Library)
+    +writeIndexFile(location: String, lines: Collection<String>)
+    +writeLoaderClasses()
+    +writeLoaderClasses(loaderJarResourceName: String)
+    +writeManifest(manifest: Manifest)
+    +writeNestedLibrary(location: String, library: Library)
+    -writeParentDirectoryEntries(name: String)
+    #writeToArchive(entry: ZipEntry, entryWriter: EntryWriter)
+  }
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter_CrcAndSize["AbstractJarWriter.CrcAndSize"] {
+    -crc : CRC32
+    -size : long
+    ~CrcAndSize(inputStream: InputStream)
+    ~CrcAndSize(supplier: InputStreamSupplier)
+    -load(inputStream: InputStream)
+    ~setupStoredEntry(entry: JarArchiveEntry)
+  }
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter_EntryTransformer["AbstractJarWriter.EntryTransformer"] {
+    <<interface>>
+    ~NONE : EntryTransformer
+    ~transform(jarEntry: JarArchiveEntry) JarArchiveEntry
+  }
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter_InputStreamEntryWriter["AbstractJarWriter.InputStreamEntryWriter"] {
+    -inputStream : InputStream
+    ~InputStreamEntryWriter(inputStream: InputStream)
+    +write(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter_LibraryUnpackHandler["AbstractJarWriter.LibraryUnpackHandler"] {
+    -library : Library
+    -LibraryUnpackHandler(library: Library)
+    +requiresUnpack(name: String) boolean
+    +sha1Hash(name: String) String
+  }
+  class java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler["AbstractJarWriter.UnpackHandler"] {
+    <<interface>>
+    ~NEVER : UnpackHandler
+    ~requiresUnpack(name: String) boolean
+    ~sha1Hash(name: String) String
+  }
+  class java_org_springframework_boot_loader_tools_AbstractPackagerTests["AbstractPackagerTests"] {
+    <<abstract>>
+    -JAN_1_1980 : long
+    -JAN_1_1985 : long
+    #NO_LIBRARIES : Libraries
+    ~tempDir : File
+    #testJarFile : TestJarFile
+    ~allEntriesUseUnixPlatformAndUtf8NameEncoding()
+    ~classPathIndex()
+    -createLibraryJar() File
+    #createPackager() P
+    #createPackager(source: File) P
+    ~customLayout()
+    ~customLayoutFactoryWithLayout()
+    ~customLayoutFactoryWithoutLayout()
+    ~customLayoutNoBootLib()
+    ~dontRecompressZips()
+    ~duplicateLibraries()
+    ~entryFiltering()
+    ~executableJarLayoutAttributes()
+    ~executableWarLayoutAttributes()
+    #execute(packager: P, libraries: Libraries)
+    ~existingEntryThatMatchesUnpackLibraryIsMarkedForUnpack()
+    ~existingSourceEntriesTakePrecedenceOverStandardLibraries()
+    #getAllPackagedEntries() Collection<ZipArchiveEntry>
+    #getPackagedEntry(name: String) ZipEntry
+    #getPackagedEntryContent(name: String) String
+    #getPackagedEntryNames() Collection<String>
+    #getPackagedManifest() Manifest
+    -hasPackagedEntry(name: String) boolean
+    #hasPackagedLauncherClasses() boolean
+    ~jarThatUsesCustomCompressionConfigurationCanBeRepackaged()
+    ~kotlinModuleMetadataMovesBeneathBootInfClassesWhenRepackaged()
+    ~layersEnabledAddJarModeJar()
+    ~layersIndex()
+    ~layoutCanOmitLibraries()
+    ~libraries()
+    ~loaderIsWrittenFirstThenApplicationClassesThenLibraries()
+    ~mainClassFound()
+    ~mainClassFromManifest()
+    ~metaInfAopXmlIsMovedBeneathBootInfClassesWhenRepackaged()
+    ~metaInfIndexListIsRemovedFromRepackagedJar()
+    ~metaInfServicesFilesAreMovedBeneathBootInfClassesWhenRepackaged()
+    ~moduleInfoClassRemainsInRootOfJarWhenRepackaged()
+    ~multipleMainClassFound()
+    ~nativeImageArgFileWithExcludesIsWritten()
+    -newLibrary(file: File, scope: LibraryScope, unpackRequired: boolean) Library
+    -newLibrary(file: File, scope: LibraryScope, unpackRequired: boolean, included: boolean) Library
+    ~noMainClass()
+    ~noMainClassAndLayoutIsNone()
+    ~noMainClassAndLayoutIsNoneWithNoMain()
+    ~nullCustomLayout()
+    ~nullLibraries()
+    ~setup()
+    ~specificMainClass()
+    ~springBootVersion()
+    ~unpackLibrariesTakePrecedenceOverExistingSourceEntries()
+  }
+  class java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayers["AbstractPackagerTests.TestLayers"] {
+    -DEFAULT_LAYER : Layer
+    -layers : Set<Layer>
+    -libraries : Map<String, Layer>
+    ~TestLayers()
+    ~addLibrary(jarFile: File, layerName: String)
+    +getLayer(library: Library) Layer
+    +getLayer(name: String) Layer
+    +iterator() Iterator<Layer>
+    +stream() Stream<Layer>
+  }
+  class java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayout["AbstractPackagerTests.TestLayout"] {
+    +writeLoadedClasses(writer: LoaderClassesWriter)
+  }
+  class java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayoutFactory["AbstractPackagerTests.TestLayoutFactory"] {
+    +getLayout(source: File) Layout
+  }
+  class java_org_springframework_boot_loader_tools_BuildPropertiesWriter["BuildPropertiesWriter"] {
+    -outputFile : File
+    +BuildPropertiesWriter(outputFile: File)
+    -addIfHasValue(properties: Properties, name: String, value: String)
+    #createBuildInfo(project: ProjectDetails) Properties
+    -createFileIfNecessary(file: File)
+    +writeBuildProperties(projectDetails: ProjectDetails)
+  }
+  class java_org_springframework_boot_loader_tools_BuildPropertiesWriter_NullAdditionalPropertyValueException["BuildPropertiesWriter.NullAdditionalPropertyValueException"] {
+    +NullAdditionalPropertyValueException(name: String)
+  }
+  class java_org_springframework_boot_loader_tools_BuildPropertiesWriter_ProjectDetails["BuildPropertiesWriter.ProjectDetails"] {
+    -additionalProperties : Map<String, String>
+    -artifact : String
+    -group : String
+    -name : String
+    -time : Instant
+    -version : String
+    +ProjectDetails(group: String, artifact: String, version: String, name: String, time: Instant, additionalProperties: Map<String, String>)
+    +getAdditionalProperties() Map<String, String>
+    +getArtifact() String
+    +getGroup() String
+    +getName() String
+    +getTime() Instant
+    +getVersion() String
+    -validateAdditionalProperties(additionalProperties: Map<String, String>)
+  }
+  class java_org_springframework_boot_loader_tools_CustomLoaderLayout["CustomLoaderLayout"] {
+    <<interface>>
+    ~writeLoadedClasses(writer: LoaderClassesWriter)
+  }
+  class java_org_springframework_boot_loader_tools_DefaultLaunchScript["DefaultLaunchScript"] {
+    -BUFFER_SIZE : int
+    -FILE_PATH_KEYS : Set<String>
+    -PLACEHOLDER_PATTERN : Pattern
+    -content : String
+    +DefaultLaunchScript(file: File, properties: Map<?, ?>)
+    -copy(inputStream: InputStream, outputStream: OutputStream)
+    -expandPlaceholders(content: String, properties: Map<?, ?>) String
+    -loadContent(file: File) String
+    -loadContent(inputStream: InputStream) String
+    -parseFilePropertyValue(propertyValue: Object) String
+    +toByteArray() byte[]
+  }
+  class java_org_springframework_boot_loader_tools_DefaultLaunchScriptTests["DefaultLaunchScriptTests"] {
+    ~tempDir : File
+    -assertThatPlaceholderCanBeReplaced(placeholder: String)
+    ~confFolderCanBeReplaced()
+    -createProperties() Map<?, ?>
+    ~defaultForModeIsAuto()
+    ~defaultForStopWaitTimeIs60()
+    ~defaultForUseStartStopDaemonIsTrue()
+    ~expandVariables()
+    ~expandVariablesCanDefaultToBlank()
+    ~expandVariablesMissingAreUnchanged()
+    ~expandVariablesMultiLine()
+    ~expandVariablesWithDefaults()
+    ~expandVariablesWithDefaultsOverride()
+    ~initInfoChkconfigCanBeReplaced()
+    ~initInfoDefaultStartCanBeReplaced()
+    ~initInfoDefaultStopCanBeReplaced()
+    ~initInfoDescriptionCanBeReplaced()
+    ~initInfoProvidesCanBeReplaced()
+    ~initInfoRequiredStartCanBeReplaced()
+    ~initInfoRequiredStopCanBeReplaced()
+    ~initInfoShortDescriptionCanBeReplaced()
+    ~inlinedConfScriptFileLoad()
+    ~loadFromFile()
+    ~loadsDefaultScript()
+    ~logFilenameCanBeReplaced()
+    ~logFolderCanBeReplaced()
+    ~modeCanBeReplaced()
+    ~pidFilenameCanBeReplaced()
+    ~pidFolderCanBeReplaced()
+    ~stopWaitTimeCanBeReplaced()
+    ~useStartStopDaemonCanBeReplaced()
+  }
+  class java_org_springframework_boot_loader_tools_DefaultLayoutFactory["DefaultLayoutFactory"] {
+    +getLayout(source: File) Layout
+  }
+  class java_org_springframework_boot_loader_tools_DefaultLibraryCoordinates["DefaultLibraryCoordinates"] {
+    -artifactId : String
+    -groupId : String
+    -version : String
+    ~DefaultLibraryCoordinates(groupId: String, artifactId: String, version: String)
+    +getArtifactId() String
+    +getGroupId() String
+    +getVersion() String
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_tools_Digest["Digest"] {
+    -Digest()
+    ~sha1(supplier: InputStreamSupplier) String
+  }
+  class java_org_springframework_boot_loader_tools_EntryWriter["EntryWriter"] {
+    <<interface>>
+    ~size() int
+    ~write(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_loader_tools_FileUtils["FileUtils"] {
+    <<abstract>>
+    +removeDuplicatesFromOutputDirectory(outputDirectory: File, originDirectory: File)
+    +sha1Hash(file: File) String
+  }
+  class java_org_springframework_boot_loader_tools_FileUtilsTests["FileUtilsTests"] {
+    -originDirectory : File
+    -outputDirectory : File
+    ~tempDir : File
+    ~hash()
+    ~init()
+    ~nestedDuplicateFile()
+    ~nestedNonDuplicateFile()
+    ~nonDuplicateFile()
+    ~simpleDuplicateFile()
+  }
+  class java_org_springframework_boot_loader_tools_ImagePackager["ImagePackager"] {
+    +ImagePackager(source: File, backupFile: File)
+    +packageImage(libraries: Libraries, exporter: BiConsumer<ZipEntry, EntryWriter>)
+    -packageImage(libraries: Libraries, writer: AbstractJarWriter)
+  }
+  class java_org_springframework_boot_loader_tools_ImagePackager_DelegatingJarWriter["ImagePackager.DelegatingJarWriter"] {
+    -exporter : BiConsumer<ZipEntry, EntryWriter>
+    ~DelegatingJarWriter(exporter: BiConsumer<ZipEntry, EntryWriter>)
+    #writeToArchive(entry: ZipEntry, entryWriter: EntryWriter)
+  }
+  class java_org_springframework_boot_loader_tools_ImagePackagerTests["ImagePackagerTests"] {
+    -entries : Map<ZipArchiveEntry, byte[]>
+    #createPackager(source: File) ImagePackager
+    #execute(packager: ImagePackager, libraries: Libraries)
+    #getAllPackagedEntries() Collection<ZipArchiveEntry>
+    -getContent(writer: EntryWriter) byte[]
+    -getEntryBytes(name: String) byte[]
+    #getPackagedEntryContent(name: String) String
+    #getPackagedManifest() Manifest
+    -save(entry: ZipEntry, writer: EntryWriter)
+  }
+  class java_org_springframework_boot_loader_tools_ImplicitLayerResolver["ImplicitLayerResolver"] {
+    -SPRING_BOOT_LOADER_PREFIX : String
+    +getLayer(library: Library) Layer
+    +getLayer(name: String) Layer
+  }
+  class java_org_springframework_boot_loader_tools_ImplicitLayerResolverTests["ImplicitLayerResolverTests"] {
+    -layers : Layers
+    ~getLayerWhenLibraryIsNotSnapshotReturnsDependenciesLayer()
+    ~getLayerWhenLibraryIsSnapshotReturnsSnapshotLayer()
+    ~getLayerWhenLoaderClassReturnsLoaderLayer()
+    ~getLayerWhenNameInResourceLocationReturnsApplicationLayer()
+    ~getLayerWhenNameIsClassInResourceLocationReturnsApplicationLayer()
+    ~getLayerWhenNameNotInResourceLocationReturnsApplicationLayer()
+    ~iteratorReturnsLayers()
+    -mockLibrary(name: String) Library
+  }
+  class java_org_springframework_boot_loader_tools_InputStreamSupplier["InputStreamSupplier"] {
+    <<interface>>
+    ~forFile(file: File) InputStreamSupplier
+    ~openStream() InputStream
+  }
+  class java_org_springframework_boot_loader_tools_JarModeLibrary["JarModeLibrary"] {
+    +LAYER_TOOLS : JarModeLibrary
+    ~JarModeLibrary(artifactId: String)
+    +JarModeLibrary(coordinates: LibraryCoordinates)
+    -createCoordinates(artifactId: String) LibraryCoordinates
+    +getFile() File
+    -getJarName(coordinates: LibraryCoordinates) String
+    ~getLastModified() long
+    +openStream() InputStream
+  }
+  class java_org_springframework_boot_loader_tools_JarWriter["JarWriter"] {
+    -jarOutputStream : JarArchiveOutputStream
+    -lastModifiedTime : FileTime
+    +JarWriter(file: File)
+    +JarWriter(file: File, launchScript: LaunchScript)
+    +JarWriter(file: File, launchScript: LaunchScript, lastModifiedTime: FileTime)
+    -asJarArchiveEntry(entry: ZipEntry) JarArchiveEntry
+    +close()
+    #writeToArchive(entry: ZipEntry, entryWriter: EntryWriter)
+  }
+  class java_org_springframework_boot_loader_tools_JavaExecutable["JavaExecutable"] {
+    -file : File
+    +JavaExecutable()
+    -findInJavaHome(javaHome: String) File
+    +processBuilder() ProcessBuilder
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_tools_LaunchScript["LaunchScript"] {
+    <<interface>>
+    ~toByteArray() byte[]
+  }
+  class java_org_springframework_boot_loader_tools_Layer["Layer"] {
+    -PATTERN : Pattern
+    -name : String
+    +Layer(name: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_tools_LayerTests["LayerTests"] {
+    ~createWhenNameContainsBadCharsThrowsException()
+    ~createWhenNameIsEmptyThrowsException()
+    ~createWhenNameIsNullThrowsException()
+    ~createWhenUsingReservedNameThrowsException()
+    ~equalsAndHashCode()
+    ~toStringReturnsName()
+  }
+  class java_org_springframework_boot_loader_tools_Layers["Layers"] {
+    <<interface>>
+    ~IMPLICIT : Layers
+    ~getLayer(applicationResource: String) Layer
+    ~getLayer(library: Library) Layer
+    ~iterator() Iterator<Layer>
+    ~stream() Stream<Layer>
+  }
+  class java_org_springframework_boot_loader_tools_LayersIndex["LayersIndex"] {
+    -layers : Iterable<Layer>
+    -root : Node
+    +LayersIndex()
+    +LayersIndex(layers: Iterable<Layer>)
+    +add(layer: Layer, name: String)
+    +writeTo(out: OutputStream)
+  }
+  class java_org_springframework_boot_loader_tools_LayersIndex_Node["LayersIndex.Node"] {
+    -children : List<Node>
+    -layers : Set<Layer>
+    -name : String
+    ~Node()
+    ~Node(name: String, layer: Layer)
+    ~buildIndex(path: String, index: MultiValueMap<Layer, String>)
+    ~updateOrAddNode(segment: String, isDirectory: boolean, layer: Layer) Node
+  }
+  class java_org_springframework_boot_loader_tools_LayersIndexTests["LayersIndexTests"] {
+    -LAYER_A : Layer
+    -LAYER_B : Layer
+    -LAYER_C : Layer
+    -testMethodName : String
+    -assertThatIndex(index: LayersIndex) LayersIndexAssert
+    ~setup(testInfo: TestInfo)
+    ~writeToWhenAllFilesInDirectoryAreInNotInSameLayerUsesFiles()
+    ~writeToWhenAllFilesInDirectoryAreInSameLayerUsesDirectory()
+    ~writeToWhenLayerNotUsedDoesNotSkipLayer()
+    ~writeToWhenSimpleNamesSortsAlphabetically()
+    ~writeToWhenSpaceInFileName()
+    ~writeToWritesLayersInIteratorOrder()
+  }
+  class java_org_springframework_boot_loader_tools_LayersIndexTests_LayersIndexAssert["LayersIndexTests.LayersIndexAssert"] {
+    ~LayersIndexAssert(actual: LayersIndex)
+    -getContent() String
+    ~writesExpectedContent()
+  }
+  class java_org_springframework_boot_loader_tools_Layout["Layout"] {
+    <<interface>>
+    ~getClassesLocation() String
+    ~getClasspathIndexFileLocation() String
+    ~getLauncherClassName() String
+    ~getLayersIndexFileLocation() String
+    ~getLibraryLocation(libraryName: String, scope: LibraryScope) String
+    ~isExecutable() boolean
+  }
+  class java_org_springframework_boot_loader_tools_LayoutFactory["LayoutFactory"] {
+    <<interface>>
+    ~getLayout(source: File) Layout
+  }
+  class java_org_springframework_boot_loader_tools_Layouts["Layouts"] {
+    -Layouts()
+    +forFile(file: File) Layout
+  }
+  class java_org_springframework_boot_loader_tools_Layouts_Expanded["Layouts.Expanded"] {
+    +getLauncherClassName() String
+  }
+  class java_org_springframework_boot_loader_tools_Layouts_Jar["Layouts.Jar"] {
+    +getClassesLocation() String
+    +getClasspathIndexFileLocation() String
+    +getLauncherClassName() String
+    +getLayersIndexFileLocation() String
+    +getLibraryLocation(libraryName: String, scope: LibraryScope) String
+    +getRepackagedClassesLocation() String
+    +isExecutable() boolean
+  }
+  class java_org_springframework_boot_loader_tools_Layouts_None["Layouts.None"] {
+    +getLauncherClassName() String
+    +isExecutable() boolean
+  }
+  class java_org_springframework_boot_loader_tools_Layouts_War["Layouts.War"] {
+    -SCOPE_LOCATION : Map<LibraryScope, String>
+    +getClassesLocation() String
+    +getClasspathIndexFileLocation() String
+    +getLauncherClassName() String
+    +getLayersIndexFileLocation() String
+    +getLibraryLocation(libraryName: String, scope: LibraryScope) String
+    +isExecutable() boolean
+  }
+  class java_org_springframework_boot_loader_tools_LayoutsTests["LayoutsTests"] {
+    ~jarFile()
+    ~jarLayout()
+    ~unknownFile()
+    ~warFile()
+    ~warLayout()
+  }
+  class java_org_springframework_boot_loader_tools_Libraries["Libraries"] {
+    <<interface>>
+    ~NONE : Libraries
+    ~doWithLibraries(callback: LibraryCallback)
+  }
+  class java_org_springframework_boot_loader_tools_Library["Library"] {
+    -coordinates : LibraryCoordinates
+    -file : File
+    -included : boolean
+    -local : boolean
+    -name : String
+    -scope : LibraryScope
+    -unpackRequired : boolean
+    +Library(file: File, scope: LibraryScope)
+    +Library(name: String, file: File, scope: LibraryScope, coordinates: LibraryCoordinates, unpackRequired: boolean, local: boolean, included: boolean)
+    +getCoordinates() LibraryCoordinates
+    +getFile() File
+    ~getLastModified() long
+    +getName() String
+    +getScope() LibraryScope
+    +isIncluded() boolean
+    +isLocal() boolean
+    +isUnpackRequired() boolean
+    ~openStream() InputStream
+  }
+  class java_org_springframework_boot_loader_tools_LibraryCallback["LibraryCallback"] {
+    <<interface>>
+    ~library(library: Library)
+  }
+  class java_org_springframework_boot_loader_tools_LibraryCoordinates["LibraryCoordinates"] {
+    <<interface>>
+    ~getArtifactId() String
+    ~getGroupId() String
+    ~getVersion() String
+    ~of(groupId: String, artifactId: String, version: String) LibraryCoordinates
+    ~toStandardNotationString(coordinates: LibraryCoordinates) String
+  }
+  class java_org_springframework_boot_loader_tools_LibraryCoordinatesTests["LibraryCoordinatesTests"] {
+    ~ofCreateLibraryCoordinates()
+    ~toStandardNotationString()
+    ~toStandardNotationStringWhenCoordinatesAreNull()
+    ~toStandardNotationStringWhenCoordinatesElementsNull()
+  }
+  class java_org_springframework_boot_loader_tools_LibraryScope["LibraryScope"] {
+    <<interface>>
+    ~COMPILE : LibraryScope
+    ~CUSTOM : LibraryScope
+    ~PROVIDED : LibraryScope
+    ~RUNTIME : LibraryScope
+    ~toString() String
+  }
+  class java_org_springframework_boot_loader_tools_LoaderClassesWriter["LoaderClassesWriter"] {
+    <<interface>>
+    ~writeEntry(name: String, inputStream: InputStream)
+    ~writeLoaderClasses()
+    ~writeLoaderClasses(loaderJarResourceName: String)
+  }
+  class java_org_springframework_boot_loader_tools_LogbackInitializer["LogbackInitializer"] {
+    <<abstract>>
+    +initialize()
+  }
+  class java_org_springframework_boot_loader_tools_LogbackInitializer_Initializer["LogbackInitializer.Initializer"] {
+    ~setRootLogLevel()
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder["MainClassFinder"] {
+    <<abstract>>
+    -CLASS_FILE_FILTER : FileFilter
+    -DOT_CLASS : String
+    -MAIN_METHOD_NAME : String
+    -MAIN_METHOD_TYPE : Type
+    -PACKAGE_DIRECTORY_FILTER : FileFilter
+    -STRING_ARRAY_TYPE : Type
+    -convertToClassName(name: String, prefix: String) String
+    -createClassDescriptor(inputStream: InputStream) ClassDescriptor
+    ~doWithMainClasses(jarFile: JarFile, classesLocation: String, callback: MainClassCallback<T>) T
+    ~doWithMainClasses(rootDirectory: File, callback: MainClassCallback<T>) T
+    +findMainClass(jarFile: JarFile, classesLocation: String) String
+    +findMainClass(rootDirectory: File) String
+    +findSingleMainClass(jarFile: JarFile, classesLocation: String) String
+    +findSingleMainClass(jarFile: JarFile, classesLocation: String, annotationName: String) String
+    +findSingleMainClass(rootDirectory: File) String
+    +findSingleMainClass(rootDirectory: File, annotationName: String) String
+    -getClassEntries(source: JarFile, classesLocation: String) List<JarEntry>
+    -isClassFile(file: File) boolean
+    -isPackageDirectory(file: File) boolean
+    -pushAllSorted(stack: Deque<File>, files: File[])
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder_ClassDescriptor["MainClassFinder.ClassDescriptor"] {
+    -annotationNames : Set<String>
+    -mainMethodFound : boolean
+    ~ClassDescriptor()
+    ~getAnnotationNames() Set<String>
+    -isAccess(access: int) boolean
+    ~isMainMethodFound() boolean
+    +visitAnnotation(desc: String, visible: boolean) AnnotationVisitor
+    +visitMethod(access: int, name: String, desc: String, signature: String, exceptions: String[]) MethodVisitor
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder_ClassEntryComparator["MainClassFinder.ClassEntryComparator"] {
+    +compare(o1: JarEntry, o2: JarEntry) int
+    -getDepth(entry: JarEntry) int
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder_MainClass["MainClassFinder.MainClass"] {
+    -annotationNames : Set<String>
+    -name : String
+    ~MainClass(name: String, annotationNames: Set<String>)
+    +equals(obj: Object) boolean
+    ~getAnnotationNames() Set<String>
+    ~getName() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder_MainClassCallback["MainClassFinder.MainClassCallback"] {
+    <<interface>>
+    ~doWith(mainClass: MainClass) T
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinder_SingleMainClassCallback["MainClassFinder.SingleMainClassCallback"] {
+    -annotationName : String
+    -mainClasses : Set<MainClass>
+    -SingleMainClassCallback(annotationName: String)
+    +doWith(mainClass: MainClass) Object
+    -getMainClassName() String
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinderTests["MainClassFinderTests"] {
+    -testJarFile : TestJarFile
+    ~doWithDirectoryMainMethods()
+    ~doWithJarMainMethods()
+    ~findMainClassInDirectory()
+    ~findMainClassInJar()
+    ~findMainClassInJarSubDirectory()
+    ~findMainClassInJarSubLocation()
+    ~findMainClassInSubDirectory()
+    ~findSingleDirectorySearch()
+    ~findSingleDirectorySearchPrefersAnnotatedMainClass()
+    ~findSingleJarSearch()
+    ~findSingleJarSearchPrefersAnnotatedMainClass()
+    ~setup(tempDir: File)
+    ~usesBreadthFirstDirectorySearch()
+    ~usesBreadthFirstJarSearch()
+  }
+  class java_org_springframework_boot_loader_tools_MainClassFinderTests_ClassNameCollector["MainClassFinderTests.ClassNameCollector"] {
+    -classNames : List<String>
+    +doWith(mainClass: MainClass) Object
+    ~getClassNames() List<String>
+  }
+  class java_org_springframework_boot_loader_tools_Packager["Packager"] {
+    <<abstract>>
+    -BOOT_CLASSES_ATTRIBUTE : String
+    -BOOT_CLASSPATH_INDEX_ATTRIBUTE : String
+    -BOOT_LAYERS_INDEX_ATTRIBUTE : String
+    -BOOT_LIB_ATTRIBUTE : String
+    -BOOT_VERSION_ATTRIBUTE : String
+    -FIND_WARNING_TIMEOUT : long
+    -MAIN_CLASS_ATTRIBUTE : String
+    -REACHABILITY_METADATA_PROPERTIES_LOCATION : String
+    -SPRING_BOOT_APPLICATION_CLASS_NAME : String
+    -START_CLASS_ATTRIBUTE : String
+    -ZIP_FILE_HEADER : byte[]
+    -backupFile : File
+    -includeRelevantJarModeJars : boolean
+    -layers : Layers
+    -layersIndex : LayersIndex
+    -layout : Layout
+    -layoutFactory : LayoutFactory
+    -mainClass : String
+    -mainClassTimeoutListeners : List<MainClassTimeoutWarningListener>
+    -source : File
+    #Packager(source: File)
+    -addBootAttributes(attributes: Attributes)
+    -addBootAttributesForLayout(attributes: Attributes)
+    -addMainAndStartAttributes(source: JarFile, manifest: Manifest)
+    +addMainClassTimeoutWarningListener(listener: MainClassTimeoutWarningListener)
+    -buildManifest(source: JarFile) Manifest
+    -createInitialManifest(source: JarFile) Manifest
+    #findMainMethod(source: JarFile) String
+    -findMainMethodWithTimeoutWarning(source: JarFile) String
+    +getBackupFile() File
+    -getEntityTransformer() EntryTransformer
+    #getLayout() Layout
+    -getLayoutFactory() LayoutFactory
+    -getMainClass(source: JarFile, manifest: Manifest) String
+    #getSource() File
+    #isAlreadyPackaged() boolean
+    #isAlreadyPackaged(file: File) boolean
+    -isLayered() boolean
+    -isZip(inputStream: InputStream) boolean
+    -isZip(supplier: InputStreamSupplier) boolean
+    -putIfHasLength(attributes: Attributes, name: String, value: String)
+    #setBackupFile(backupFile: File)
+    +setIncludeRelevantJarModeJars(includeRelevantJarModeJars: boolean)
+    +setLayers(layers: Layers)
+    +setLayout(layout: Layout)
+    +setLayoutFactory(layoutFactory: LayoutFactory)
+    +setMainClass(mainClass: String)
+    #write(sourceJar: JarFile, libraries: Libraries, writer: AbstractJarWriter)
+    #write(sourceJar: JarFile, libraries: Libraries, writer: AbstractJarWriter, ensureReproducibleBuild: boolean)
+    -write(sourceJar: JarFile, writer: AbstractJarWriter, libraries: PackagedLibraries)
+    -writeLayerIndex(writer: AbstractJarWriter)
+    -writeLoaderClasses(writer: AbstractJarWriter)
+    -writeNativeImageArgFile(writer: AbstractJarWriter, sourceJar: JarFile, writtenLibraries: Map<String, Library>)
+  }
+  class java_org_springframework_boot_loader_tools_Packager_MainClassTimeoutWarningListener["Packager.MainClassTimeoutWarningListener"] {
+    <<interface>>
+    ~handleTimeoutWarning(duration: long, mainMethod: String)
+  }
+  class java_org_springframework_boot_loader_tools_Packager_PackagedLibraries["Packager.PackagedLibraries"] {
+    -libraries : Map<String, Library>
+    -libraryLookup : Function<JarEntry, Library>
+    -unpackHandler : UnpackHandler
+    ~PackagedLibraries(libraries: Libraries, ensureReproducibleBuild: boolean)
+    -addLibrary(library: Library)
+    ~getLibraryLookup() Function<JarEntry, Library>
+    ~getUnpackHandler() UnpackHandler
+    -lookup(entry: JarEntry) Library
+    ~write(writer: AbstractJarWriter) Map<String, Library>
+    -writeClasspathIndexIfNecessary(paths: Collection<String>, layout: Layout, writer: AbstractJarWriter)
+  }
+  class java_org_springframework_boot_loader_tools_Packager_PackagedLibraries_PackagedLibrariesUnpackHandler["Packager.PackagedLibraries.PackagedLibrariesUnpackHandler"] {
+    +requiresUnpack(name: String) boolean
+    +sha1Hash(name: String) String
+  }
+  class java_org_springframework_boot_loader_tools_Packager_RepackagingEntryTransformer["Packager.RepackagingEntryTransformer"] {
+    -layout : RepackagingLayout
+    -RepackagingEntryTransformer(layout: RepackagingLayout)
+    -isTransformable(entry: JarArchiveEntry) boolean
+    +transform(entry: JarArchiveEntry) JarArchiveEntry
+    -transformName(name: String) String
+  }
+  class java_org_springframework_boot_loader_tools_Repackager["Repackager"] {
+    -backupSource : boolean
+    +Repackager(source: File)
+    -deleteFile(file: File)
+    -renameFile(file: File, dest: File)
+    +repackage(destination: File, libraries: Libraries)
+    +repackage(destination: File, libraries: Libraries, launchScript: LaunchScript)
+    +repackage(destination: File, libraries: Libraries, launchScript: LaunchScript, lastModifiedTime: FileTime)
+    +repackage(libraries: Libraries)
+    -repackage(sourceJar: JarFile, destination: File, libraries: Libraries, launchScript: LaunchScript, lastModifiedTime: FileTime)
+    +setBackupSource(backupSource: boolean)
+  }
+  class java_org_springframework_boot_loader_tools_RepackagerTests["RepackagerTests"] {
+    -destination : File
+    ~addLauncherScript()
+    ~allEntriesUseProvidedTimestamp()
+    ~allLoaderDirectoriesAndFilesUseSameTimestamp()
+    #createPackager(source: File) Repackager
+    -createRepackager(source: File, differentDest: boolean) Repackager
+    ~destinationIsDirectory()
+    ~differentDestination()
+    ~directorySource()
+    #execute(packager: Repackager, libraries: Libraries)
+    #getAllPackagedEntries() Collection<ZipArchiveEntry>
+    -getEntry(file: File, name: String) JarEntry
+    #getPackagedEntryContent(name: String) String
+    #getPackagedManifest() Manifest
+    -hasEntry(file: File, name: String) boolean
+    -hasLauncherClasses(file: File) boolean
+    ~jarIsOnlyRepackagedOnce()
+    ~layoutFactoryGetsOriginalFile()
+    ~missingSource()
+    ~nullDestination()
+    ~nullSource()
+    ~overwriteDestination()
+    ~repackagingDeeplyNestedPackageIsNotProhibitivelySlow()
+    ~sameSourceAndDestinationWithBackup()
+    ~sameSourceAndDestinationWithoutBackup()
+  }
+  class java_org_springframework_boot_loader_tools_RepackagerTests_MockLauncherScript["RepackagerTests.MockLauncherScript"] {
+    -bytes : byte[]
+    ~MockLauncherScript(script: String)
+    +toByteArray() byte[]
+  }
+  class java_org_springframework_boot_loader_tools_RepackagerTests_TestLayoutFactory["RepackagerTests.TestLayoutFactory"] {
+    +getLayout(source: File) Layout
+  }
+  class java_org_springframework_boot_loader_tools_RepackagingLayout["RepackagingLayout"] {
+    <<interface>>
+    ~getRepackagedClassesLocation() String
+  }
+  class java_org_springframework_boot_loader_tools_RunProcess["RunProcess"] {
+    -JUST_ENDED_LIMIT : long
+    -command : String[]
+    -endTime : long
+    -process : Process
+    -workingDirectory : File
+    +RunProcess()
+    +RunProcess(workingDirectory: File)
+    -allowChildToHandleSigInt() boolean
+    -doKill() boolean
+    +getRunningProcess() Process
+    +handleSigInt() boolean
+    +hasJustEnded() boolean
+    +kill()
+    +run(waitForProcess: boolean) int
+    +run(waitForProcess: boolean, args: Collection<String>, environmentVariables: Map<String, String>) int
+  }
+  class java_org_springframework_boot_loader_tools_SignalUtils["SignalUtils"] {
+    -SIG_INT : Signal
+    -SignalUtils()
+    +attachSignalHandler(runnable: Runnable)
+  }
+  class java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriter["SizeCalculatingEntryWriter"] {
+    ~THRESHOLD : int
+    -content : Object
+    -size : int
+    -SizeCalculatingEntryWriter(entryWriter: EntryWriter)
+    -copy(inputStream: InputStream, outputStream: OutputStream)
+    ~get(entryWriter: EntryWriter) EntryWriter
+    -getContentInputStream() InputStream
+    +size() int
+    +write(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriter_SizeCalculatingOutputStream["SizeCalculatingEntryWriter.SizeCalculatingOutputStream"] {
+    -outputStream : OutputStream
+    -size : int
+    -tempFile : File
+    ~SizeCalculatingOutputStream()
+    +close()
+    -convertToFileOutputStream(byteArrayOutputStream: ByteArrayOutputStream) OutputStream
+    ~getContent() Object
+    ~getSize() int
+    -initializeTempFile()
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriterTests["SizeCalculatingEntryWriterTests"] {
+    ~getWhenExceedingThreshold()
+    ~getWhenWithinThreshold()
+    -writeBytes(writer: EntryWriter) byte[]
+  }
+  class java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriterTests_TestEntryWriter["SizeCalculatingEntryWriterTests.TestEntryWriter"] {
+    -bytes : byte[]
+    ~TestEntryWriter(size: int)
+    ~getBytes() byte[]
+    +write(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_loader_tools_StandardLayers["StandardLayers"] {
+    <<abstract>>
+    +APPLICATION : Layer
+    +DEPENDENCIES : Layer
+    -LAYERS : List<Layer>
+    +SNAPSHOT_DEPENDENCIES : Layer
+    +SPRING_BOOT_LOADER : Layer
+    +iterator() Iterator<Layer>
+    +stream() Stream<Layer>
+  }
+  class java_org_springframework_boot_loader_tools_TestJarFile["TestJarFile"] {
+    -buffer : byte[]
+    -entries : List<ZipEntrySource>
+    -jarSource : File
+    -temporaryDirectory : File
+    +TestJarFile(temporaryDirectory: File)
+    +addClass(filename: String, classToCopy: Class<?>)
+    +addClass(filename: String, classToCopy: Class<?>, time: Long)
+    +addFile(filename: String, fileToCopy: File)
+    +addFile(filename: String, inputStream: InputStream)
+    +addManifest(manifest: Manifest)
+    -copy(in: InputStream, out: OutputStream)
+    -copyToFile(inputStream: InputStream, file: File)
+    +getFile() File
+    +getFile(extension: String) File
+    -getFilePath(filename: String) File
+    +getJarFile() JarFile
+    +getJarSource() File
+  }
+  class java_org_springframework_boot_loader_tools_ZipHeaderPeekInputStream["ZipHeaderPeekInputStream"] {
+    -ZIP_HEADER : byte[]
+    -header : byte[]
+    -headerLength : int
+    -headerStream : ByteArrayInputStream
+    -position : int
+    #ZipHeaderPeekInputStream(in: InputStream)
+    ~hasZipHeader() boolean
+    +read() int
+    +read(b: byte[]) int
+    +read(b: byte[], off: int, len: int) int
+    -readRemainder(b: byte[], off: int, len: int) int
+  }
+  class java_org_springframework_boot_loader_tools_ZipHeaderPeekInputStreamTests["ZipHeaderPeekInputStreamTests"] {
+    ~hasZipHeaderReturnsFalseWhenStreamDoesNotStartWithZipHeader()
+    ~hasZipHeaderReturnsTrueWhenStreamStartsWithZipHeader()
+    ~readIndividualBytes()
+    ~readMoreThanEntireStreamWhenStreamLengthIsLessThanZipHeaderLength()
+    ~readMoreThanEntireStreamWhenStreamLengthIsSameAsHeaderLength()
+    ~readMoreThanEntireStreamWhenStreamLengthIsZero()
+    ~readMultipleBytes()
+    ~readOfSomeOfTheHeaderThenMoreThanEntireStreamReadsToEndOfStream()
+    ~readingMoreThanEntireStreamReadsToEndOfStream()
+  }
+  java_org_springframework_boot_loader_tools_AbstractJarWriter --> java_org_springframework_boot_loader_tools_Layers : layers
+  java_org_springframework_boot_loader_tools_AbstractJarWriter --> java_org_springframework_boot_loader_tools_LayersIndex : layersIndex
+  java_org_springframework_boot_loader_tools_AbstractJarWriter ..|> java_org_springframework_boot_loader_tools_LoaderClassesWriter
+  java_org_springframework_boot_loader_tools_AbstractJarWriter_EntryTransformer --> java_org_springframework_boot_loader_tools_AbstractJarWriter_EntryTransformer : NONE
+  java_org_springframework_boot_loader_tools_AbstractJarWriter_InputStreamEntryWriter ..|> java_org_springframework_boot_loader_tools_EntryWriter
+  java_org_springframework_boot_loader_tools_AbstractJarWriter_LibraryUnpackHandler --> java_org_springframework_boot_loader_tools_Library : library
+  java_org_springframework_boot_loader_tools_AbstractJarWriter_LibraryUnpackHandler ..|> java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler
+  java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler --* java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler : NEVER
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests --> java_org_springframework_boot_loader_tools_Libraries : NO_LIBRARIES
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests --> java_org_springframework_boot_loader_tools_TestJarFile : testJarFile
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayers --> java_org_springframework_boot_loader_tools_Layer : layers
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayers --> java_org_springframework_boot_loader_tools_Layer : libraries
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayers --* java_org_springframework_boot_loader_tools_Layer : DEFAULT_LAYER
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayers ..|> java_org_springframework_boot_loader_tools_Layers
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayout ..|> java_org_springframework_boot_loader_tools_CustomLoaderLayout
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayout --|> java_org_springframework_boot_loader_tools_Layouts_Jar
+  java_org_springframework_boot_loader_tools_AbstractPackagerTests_TestLayoutFactory ..|> java_org_springframework_boot_loader_tools_LayoutFactory
+  java_org_springframework_boot_loader_tools_DefaultLaunchScript ..|> java_org_springframework_boot_loader_tools_LaunchScript
+  java_org_springframework_boot_loader_tools_DefaultLayoutFactory ..|> java_org_springframework_boot_loader_tools_LayoutFactory
+  java_org_springframework_boot_loader_tools_DefaultLibraryCoordinates ..|> java_org_springframework_boot_loader_tools_LibraryCoordinates
+  java_org_springframework_boot_loader_tools_ImagePackager --|> java_org_springframework_boot_loader_tools_Packager
+  java_org_springframework_boot_loader_tools_ImagePackager_DelegatingJarWriter --> java_org_springframework_boot_loader_tools_EntryWriter : exporter
+  java_org_springframework_boot_loader_tools_ImagePackager_DelegatingJarWriter --|> java_org_springframework_boot_loader_tools_AbstractJarWriter
+  java_org_springframework_boot_loader_tools_ImagePackagerTests --|> java_org_springframework_boot_loader_tools_AbstractPackagerTests
+  java_org_springframework_boot_loader_tools_ImplicitLayerResolver --|> java_org_springframework_boot_loader_tools_StandardLayers
+  java_org_springframework_boot_loader_tools_ImplicitLayerResolverTests --> java_org_springframework_boot_loader_tools_Layers : layers
+  java_org_springframework_boot_loader_tools_JarModeLibrary --* java_org_springframework_boot_loader_tools_JarModeLibrary : LAYER_TOOLS
+  java_org_springframework_boot_loader_tools_JarModeLibrary --|> java_org_springframework_boot_loader_tools_Library
+  java_org_springframework_boot_loader_tools_JarWriter --|> java_org_springframework_boot_loader_tools_AbstractJarWriter
+  java_org_springframework_boot_loader_tools_Layers --> java_org_springframework_boot_loader_tools_Layers : IMPLICIT
+  java_org_springframework_boot_loader_tools_LayersIndex --> java_org_springframework_boot_loader_tools_Layer : layers
+  java_org_springframework_boot_loader_tools_LayersIndex --* java_org_springframework_boot_loader_tools_LayersIndex_Node : root
+  java_org_springframework_boot_loader_tools_LayersIndex_Node --> java_org_springframework_boot_loader_tools_Layer : layers
+  java_org_springframework_boot_loader_tools_LayersIndex_Node --> java_org_springframework_boot_loader_tools_LayersIndex_Node : children
+  java_org_springframework_boot_loader_tools_LayersIndexTests --* java_org_springframework_boot_loader_tools_Layer : LAYER_A
+  java_org_springframework_boot_loader_tools_LayersIndexTests --* java_org_springframework_boot_loader_tools_Layer : LAYER_B
+  java_org_springframework_boot_loader_tools_LayersIndexTests --* java_org_springframework_boot_loader_tools_Layer : LAYER_C
+  java_org_springframework_boot_loader_tools_Layouts_Expanded --|> java_org_springframework_boot_loader_tools_Layouts_Jar
+  java_org_springframework_boot_loader_tools_Layouts_Jar ..|> java_org_springframework_boot_loader_tools_RepackagingLayout
+  java_org_springframework_boot_loader_tools_Layouts_None --|> java_org_springframework_boot_loader_tools_Layouts_Jar
+  java_org_springframework_boot_loader_tools_Layouts_War --> java_org_springframework_boot_loader_tools_LibraryScope : SCOPE_LOCATION
+  java_org_springframework_boot_loader_tools_Layouts_War ..|> java_org_springframework_boot_loader_tools_Layout
+  java_org_springframework_boot_loader_tools_Libraries --> java_org_springframework_boot_loader_tools_Libraries : NONE
+  java_org_springframework_boot_loader_tools_Library --> java_org_springframework_boot_loader_tools_LibraryCoordinates : coordinates
+  java_org_springframework_boot_loader_tools_Library --> java_org_springframework_boot_loader_tools_LibraryScope : scope
+  java_org_springframework_boot_loader_tools_LibraryScope --* java_org_springframework_boot_loader_tools_LibraryScope : COMPILE
+  java_org_springframework_boot_loader_tools_LibraryScope --* java_org_springframework_boot_loader_tools_LibraryScope : CUSTOM
+  java_org_springframework_boot_loader_tools_LibraryScope --* java_org_springframework_boot_loader_tools_LibraryScope : PROVIDED
+  java_org_springframework_boot_loader_tools_LibraryScope --* java_org_springframework_boot_loader_tools_LibraryScope : RUNTIME
+  java_org_springframework_boot_loader_tools_MainClassFinder_SingleMainClassCallback --> java_org_springframework_boot_loader_tools_MainClassFinder_MainClass : mainClasses
+  java_org_springframework_boot_loader_tools_MainClassFinder_SingleMainClassCallback ..|> java_org_springframework_boot_loader_tools_MainClassFinder_MainClassCallback
+  java_org_springframework_boot_loader_tools_MainClassFinderTests --> java_org_springframework_boot_loader_tools_TestJarFile : testJarFile
+  java_org_springframework_boot_loader_tools_MainClassFinderTests_ClassNameCollector ..|> java_org_springframework_boot_loader_tools_MainClassFinder_MainClassCallback
+  java_org_springframework_boot_loader_tools_Packager --> java_org_springframework_boot_loader_tools_Layers : layers
+  java_org_springframework_boot_loader_tools_Packager --> java_org_springframework_boot_loader_tools_LayersIndex : layersIndex
+  java_org_springframework_boot_loader_tools_Packager --> java_org_springframework_boot_loader_tools_Layout : layout
+  java_org_springframework_boot_loader_tools_Packager --> java_org_springframework_boot_loader_tools_LayoutFactory : layoutFactory
+  java_org_springframework_boot_loader_tools_Packager --> java_org_springframework_boot_loader_tools_Packager_MainClassTimeoutWarningListener : mainClassTimeoutListeners
+  java_org_springframework_boot_loader_tools_Packager_PackagedLibraries --> java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler : unpackHandler
+  java_org_springframework_boot_loader_tools_Packager_PackagedLibraries --> java_org_springframework_boot_loader_tools_Library : libraries
+  java_org_springframework_boot_loader_tools_Packager_PackagedLibraries --> java_org_springframework_boot_loader_tools_Library : libraryLookup
+  java_org_springframework_boot_loader_tools_Packager_PackagedLibraries_PackagedLibrariesUnpackHandler ..|> java_org_springframework_boot_loader_tools_AbstractJarWriter_UnpackHandler
+  java_org_springframework_boot_loader_tools_Packager_RepackagingEntryTransformer --> java_org_springframework_boot_loader_tools_RepackagingLayout : layout
+  java_org_springframework_boot_loader_tools_Packager_RepackagingEntryTransformer ..|> java_org_springframework_boot_loader_tools_AbstractJarWriter_EntryTransformer
+  java_org_springframework_boot_loader_tools_Repackager --|> java_org_springframework_boot_loader_tools_Packager
+  java_org_springframework_boot_loader_tools_RepackagerTests --|> java_org_springframework_boot_loader_tools_AbstractPackagerTests
+  java_org_springframework_boot_loader_tools_RepackagerTests_MockLauncherScript ..|> java_org_springframework_boot_loader_tools_LaunchScript
+  java_org_springframework_boot_loader_tools_RepackagerTests_TestLayoutFactory ..|> java_org_springframework_boot_loader_tools_LayoutFactory
+  java_org_springframework_boot_loader_tools_RepackagingLayout --|> java_org_springframework_boot_loader_tools_Layout
+  java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriter ..|> java_org_springframework_boot_loader_tools_EntryWriter
+  java_org_springframework_boot_loader_tools_SizeCalculatingEntryWriterTests_TestEntryWriter ..|> java_org_springframework_boot_loader_tools_EntryWriter
+  java_org_springframework_boot_loader_tools_StandardLayers --> java_org_springframework_boot_loader_tools_Layer : LAYERS
+  java_org_springframework_boot_loader_tools_StandardLayers --* java_org_springframework_boot_loader_tools_Layer : APPLICATION
+  java_org_springframework_boot_loader_tools_StandardLayers --* java_org_springframework_boot_loader_tools_Layer : DEPENDENCIES
+  java_org_springframework_boot_loader_tools_StandardLayers --* java_org_springframework_boot_loader_tools_Layer : SNAPSHOT_DEPENDENCIES
+  java_org_springframework_boot_loader_tools_StandardLayers --* java_org_springframework_boot_loader_tools_Layer : SPRING_BOOT_LOADER
+  java_org_springframework_boot_loader_tools_StandardLayers ..|> java_org_springframework_boot_loader_tools_Layers

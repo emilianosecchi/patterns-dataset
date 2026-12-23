@@ -1,0 +1,142 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_socket_AbstractSocket["AbstractSocket"] {
+    +connect(endpoint: SocketAddress)
+    +connect(endpoint: SocketAddress, timeout: int)
+    +getInetAddress() InetAddress
+    +getLocalAddress() InetAddress
+    +getLocalSocketAddress() SocketAddress
+    +getRemoteSocketAddress() SocketAddress
+    +isBound() boolean
+    +isConnected() boolean
+    +shutdownInput()
+    +shutdownOutput()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_AbstractSocket_UnsupportedSocketOperationException["AbstractSocket.UnsupportedSocketOperationException"] {
+    ~UnsupportedSocketOperationException()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_BsdDomainSocket["BsdDomainSocket"] {
+    -MAX_PATH_LENGTH : int
+    ~BsdDomainSocket(path: String)
+    -connect(fd: int, address: SockaddrUn, addressLen: int) int
+    #connect(path: String, handle: int)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_BsdDomainSocket_SockaddrUn["BsdDomainSocket.SockaddrUn"] {
+    +sunFamily : byte
+    +sunLen : byte
+    +sunPath : byte[]
+    -SockaddrUn(sunFamily: byte, path: byte[])
+    #getFieldOrder() List<String>
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_DomainSocket["DomainSocket"] {
+    <<abstract>>
+    #AF_LOCAL : byte
+    #PF_LOCAL : int
+    -SHUT_RD : int
+    -SHUT_WR : int
+    #SOCK_STREAM : int
+    -fileDescriptor : FileDescriptor
+    -inputStream : InputStream
+    -outputStream : OutputStream
+    ~DomainSocket(path: String)
+    +close()
+    -close(fd: int) int
+    #connect(path: String, handle: int)
+    +get(path: String) DomainSocket
+    +getInputStream() InputStream
+    +getOutputStream() OutputStream
+    -isBsdPlatform() boolean
+    -open(path: String) FileDescriptor
+    -read(buffer: ByteBuffer) int
+    -read(fd: int, buffer: ByteBuffer, count: int) int
+    -socket(domain: int, type: int, protocol: int) int
+    +write(buffer: ByteBuffer)
+    -write(fd: int, buffer: ByteBuffer, count: int) int
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_DomainSocket_DomainSocketInputStream["DomainSocket.DomainSocketInputStream"] {
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_DomainSocket_DomainSocketOutputStream["DomainSocket.DomainSocketOutputStream"] {
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor["FileDescriptor"] {
+    -closedHandler : Handle
+    -closer : IntConsumer
+    -openHandle : Handle
+    -referenceCount : int
+    -status : Status
+    ~FileDescriptor(handle: int, closer: IntConsumer)
+    ~acquire() Handle
+    ~close()
+    -release()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle["FileDescriptor.Handle"] {
+    -value : int
+    -Handle(value: int)
+    +close()
+    ~intValue() int
+    ~isClosed() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Status["FileDescriptor.Status"]
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptorTests["FileDescriptorTests"] {
+    -closedHandle : int
+    -sourceHandle : int
+    ~acquireReturnsHandle()
+    ~acquireWhenClosedReturnsClosedHandle()
+    ~acquireWhenPendingCloseReturnsClosedHandle()
+    -close(handle: int)
+    ~closeWhenHandleAcquiredClosesOnRelease()
+    ~closeWhenHandleNotAcquiredClosesImmediately()
+    ~finalizeTriggersClose()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_LinuxDomainSocket["LinuxDomainSocket"] {
+    -MAX_PATH_LENGTH : int
+    ~LinuxDomainSocket(path: String)
+    -connect(fd: int, address: SockaddrUn, addressLen: int) int
+    #connect(path: String, handle: int)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_LinuxDomainSocket_SockaddrUn["LinuxDomainSocket.SockaddrUn"] {
+    +sunFamily : short
+    +sunPath : byte[]
+    -SockaddrUn(sunFamily: byte, path: byte[])
+    #getFieldOrder() List<String>
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket["NamedPipeSocket"] {
+    -TIMEOUT : long
+    -WAIT_INTERVAL : int
+    -channel : AsynchronousFileByteChannel
+    ~NamedPipeSocket(path: String)
+    +close()
+    +get(path: String) NamedPipeSocket
+    +getInputStream() InputStream
+    +getOutputStream() OutputStream
+    -open(path: String) AsynchronousFileByteChannel
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel["NamedPipeSocket.AsynchronousFileByteChannel"] {
+    -fileChannel : AsynchronousFileChannel
+    ~AsynchronousFileByteChannel(fileChannel: AsynchronousFileChannel)
+    +close()
+    +isOpen() boolean
+    +read(dst: ByteBuffer) Future<Integer>
+    +read(dst: ByteBuffer, attachment: A, handler: CompletionHandler<Integer, ? super A>)
+    +write(src: ByteBuffer) Future<Integer>
+    +write(src: ByteBuffer, attachment: A, handler: CompletionHandler<Integer, ? super A>)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel_CompletableFutureHandler["NamedPipeSocket.AsynchronousFileByteChannel.CompletableFutureHandler"] {
+    +completed(read: Integer, attachment: Object)
+    +failed(exc: Throwable, attachment: Object)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_SleepAwaiter["NamedPipeSocket.SleepAwaiter"] {
+    +accept(path: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_WindowsAwaiter["NamedPipeSocket.WindowsAwaiter"] {
+    +accept(path: String)
+  }
+  java_org_springframework_boot_buildpack_platform_socket_BsdDomainSocket --|> java_org_springframework_boot_buildpack_platform_socket_DomainSocket
+  java_org_springframework_boot_buildpack_platform_socket_DomainSocket --> java_org_springframework_boot_buildpack_platform_socket_FileDescriptor : fileDescriptor
+  java_org_springframework_boot_buildpack_platform_socket_DomainSocket --|> java_org_springframework_boot_buildpack_platform_socket_AbstractSocket
+  java_org_springframework_boot_buildpack_platform_socket_FileDescriptor --> java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle : closedHandler
+  java_org_springframework_boot_buildpack_platform_socket_FileDescriptor --> java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle : openHandle
+  java_org_springframework_boot_buildpack_platform_socket_LinuxDomainSocket --|> java_org_springframework_boot_buildpack_platform_socket_DomainSocket
+  java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket --> java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel : channel

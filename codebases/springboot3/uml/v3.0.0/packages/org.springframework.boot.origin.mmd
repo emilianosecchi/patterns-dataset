@@ -1,0 +1,245 @@
+classDiagram
+  class java_org_springframework_boot_origin_JarUri["JarUri"] {
+    -JAR_EXTENSION : String
+    -JAR_SCHEME : String
+    -description : String
+    -uri : String
+    -JarUri(uri: String)
+    -extractDescription(uri: String) String
+    ~from(uri: String) JarUri
+    ~from(uri: URI) JarUri
+    ~getDescription() String
+    ~getDescription(existing: String) String
+    -getFilename(string: String) String
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_JarUriTests["JarUriTests"] {
+    ~describeBootInfClassesUri()
+    ~describeBootInfLibUri()
+    ~describeRegularJar()
+    ~getDescriptionMergedWithExisting()
+  }
+  class java_org_springframework_boot_origin_MockOrigin["MockOrigin"] {
+    -parent : Origin
+    -value : String
+    -MockOrigin(value: String, parent: Origin)
+    +equals(obj: Object) boolean
+    +getParent() Origin
+    +hashCode() int
+    +of(value: String) Origin
+    +of(value: String, parent: Origin) Origin
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_Origin["Origin"] {
+    <<interface>>
+    ~from(source: Object) Origin
+    ~getParent() Origin
+    ~parentsFrom(source: Object) List<Origin>
+  }
+  class java_org_springframework_boot_origin_OriginLookup["OriginLookup"] {
+    <<interface>>
+    ~getOrigin(key: K) Origin
+    ~getOrigin(source: Object, key: K) Origin
+    ~getPrefix() String
+    ~isImmutable() boolean
+  }
+  class java_org_springframework_boot_origin_OriginLookupTests["OriginLookupTests"] {
+    ~getOriginWhenSourceIsLookupShouldReturnLookupOrigin()
+    ~getOriginWhenSourceIsNotLookupShouldReturnLookupOrigin()
+    ~getOriginWhenSourceIsNullShouldReturnNull()
+    ~getOriginWhenSourceLookupThrowsAndErrorShouldReturnNull()
+  }
+  class java_org_springframework_boot_origin_OriginProvider["OriginProvider"] {
+    <<interface>>
+    ~getOrigin() Origin
+  }
+  class java_org_springframework_boot_origin_OriginTests["OriginTests"] {
+    ~fromWhenSourceIsNullReturnsNull()
+    ~fromWhenSourceIsOriginProviderReturnsProvidedOrigin()
+    ~fromWhenSourceIsOriginReturnsSource()
+    ~fromWhenSourceIsRegularObjectReturnsNull()
+    ~fromWhenSourceIsThrowableAndOriginProviderThatReturnsNullUsesCause()
+    ~fromWhenSourceIsThrowableUsesCause()
+    ~getParentWhenDefaultIsNull()
+    ~parentsFromReturnsParents()
+    ~parentsFromWhenSourceIsNullReturnsEmptyList()
+  }
+  class java_org_springframework_boot_origin_OriginTests_TestException["OriginTests.TestException"] {
+    -origin : Origin
+    ~TestException(origin: Origin, cause: Throwable)
+    +getOrigin() Origin
+  }
+  class java_org_springframework_boot_origin_OriginTrackedResource["OriginTrackedResource"] {
+    -origin : Origin
+    -resource : Resource
+    ~OriginTrackedResource(resource: Resource, origin: Origin)
+    +contentLength() long
+    +createRelative(relativePath: String) Resource
+    +equals(obj: Object) boolean
+    +exists() boolean
+    +getDescription() String
+    +getFile() File
+    +getFilename() String
+    +getInputStream() InputStream
+    +getOrigin() Origin
+    +getResource() Resource
+    +getURI() URI
+    +getURL() URL
+    +hashCode() int
+    +isFile() boolean
+    +isOpen() boolean
+    +isReadable() boolean
+    +lastModified() long
+    +of(resource: Resource, origin: Origin) OriginTrackedResource
+    +of(resource: WritableResource, origin: Origin) OriginTrackedWritableResource
+    +readableChannel() ReadableByteChannel
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_OriginTrackedResource_OriginTrackedWritableResource["OriginTrackedResource.OriginTrackedWritableResource"] {
+    ~OriginTrackedWritableResource(resource: WritableResource, origin: Origin)
+    +getOutputStream() OutputStream
+    +getResource() WritableResource
+  }
+  class java_org_springframework_boot_origin_OriginTrackedResourceTests["OriginTrackedResourceTests"] {
+    -origin : Origin
+    -resource : WritableResource
+    -tracked : OriginTrackedWritableResource
+    ~contentLengthDelegatesToResource()
+    ~createRelativeDelegatesToResource()
+    ~equalsAndHashCode()
+    ~existsDelegatesToResource()
+    ~getDescriptionDelegatesToResource()
+    ~getFileDelegatesToResource()
+    ~getFilenameDelegatesToResource()
+    ~getInputStreamDelegatesToResource()
+    ~getOriginReturnsOrigin()
+    ~getOutputStreamDelegatesToResource()
+    ~getResourceReturnsResource()
+    ~getURIDelegatesToResource()
+    ~getURLDelegatesToResource()
+    ~isFileDelegatesToResource()
+    ~isOpenDelegatesToResource()
+    ~isReadableDelegatesToResource()
+    ~lastModifiedDelegatesToResource()
+    ~ofReturnsOriginTrackedResource()
+    ~ofWhenWritableReturnsOriginTrackedWritableResource()
+    ~readableChannelDelegatesToResource()
+    ~setup()
+    ~toStringDelegatesToResource()
+  }
+  class java_org_springframework_boot_origin_OriginTrackedValue["OriginTrackedValue"] {
+    -origin : Origin
+    -value : Object
+    -OriginTrackedValue(value: Object, origin: Origin)
+    +equals(obj: Object) boolean
+    +getOrigin() Origin
+    +getValue() Object
+    +hashCode() int
+    +of(value: Object) OriginTrackedValue
+    +of(value: Object, origin: Origin) OriginTrackedValue
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_OriginTrackedValue_OriginTrackedCharSequence["OriginTrackedValue.OriginTrackedCharSequence"] {
+    ~OriginTrackedCharSequence(value: CharSequence, origin: Origin)
+    +charAt(index: int) char
+    +getValue() CharSequence
+    +length() int
+    +subSequence(start: int, end: int) CharSequence
+  }
+  class java_org_springframework_boot_origin_OriginTrackedValueTests["OriginTrackedValueTests"] {
+    ~getOriginShouldReturnOrigin()
+    ~getValueShouldReturnValue()
+    ~hashCodeAndEqualsShouldIgnoreOrigin()
+    ~ofWhenValueIsCharSequenceShouldReturnCharSequence()
+    ~ofWhenValueIsNullShouldReturnNull()
+    ~toStringShouldReturnValueToString()
+  }
+  class java_org_springframework_boot_origin_PropertySourceOrigin["PropertySourceOrigin"] {
+    -propertyName : String
+    -propertySource : PropertySource<?>
+    +PropertySourceOrigin(propertySource: PropertySource<?>, propertyName: String)
+    +get(propertySource: PropertySource<?>, name: String) Origin
+    +getPropertyName() String
+    +getPropertySource() PropertySource<?>
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_PropertySourceOriginTests["PropertySourceOriginTests"] {
+    ~createWhenPropertyNameIsEmptyShouldThrowException()
+    ~createWhenPropertyNameIsNullShouldThrowException()
+    ~createWhenPropertySourceIsNullShouldThrowException()
+    ~getPropertyNameShouldReturnPropertyName()
+    ~getPropertySourceShouldReturnPropertySource()
+    ~getWhenPropertySourceIsNotOriginAwareShouldWrap()
+    ~getWhenPropertySourceSupportsOriginLookupButNoOriginShouldWrap()
+    ~getWhenPropertySourceSupportsOriginLookupShouldReturnOrigin()
+    ~toStringShouldShowDetails()
+  }
+  class java_org_springframework_boot_origin_SystemEnvironmentOrigin["SystemEnvironmentOrigin"] {
+    -property : String
+    +SystemEnvironmentOrigin(property: String)
+    +equals(obj: Object) boolean
+    +getProperty() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_SystemEnvironmentOriginTests["SystemEnvironmentOriginTests"] {
+    ~createWhenPropertyIsNullShouldThrowException()
+    ~createWhenPropertyNameIsEmptyShouldThrowException()
+    ~getPropertyShouldReturnProperty()
+    ~toStringShouldReturnStringWithDetails()
+  }
+  class java_org_springframework_boot_origin_TextResourceOrigin["TextResourceOrigin"] {
+    -location : Location
+    -resource : Resource
+    +TextResourceOrigin(resource: Resource, location: Location)
+    +equals(obj: Object) boolean
+    +getLocation() Location
+    +getParent() Origin
+    +getResource() Resource
+    -getResourceDescription(resource: ClassPathResource) String
+    -getResourceDescription(resource: Resource) String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_TextResourceOrigin_Location["TextResourceOrigin.Location"] {
+    -column : int
+    -line : int
+    +Location(line: int, column: int)
+    +equals(obj: Object) boolean
+    +getColumn() int
+    +getLine() int
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_origin_TextResourceOriginTests["TextResourceOriginTests"] {
+    ~createWithNullLocationSetsNullLocation()
+    ~createWithNullResourceSetsNullResource()
+    ~equalsAndHashCodeUsesResourceAndLocation()
+    ~getLocationColumnReturnsColumn()
+    ~getLocationLineReturnsLine()
+    ~getLocationReturnsLocation()
+    ~getParentWhenResourceIsNotOriginTrackedReturnsNull()
+    ~getParentWhenResourceIsOriginTrackedReturnsResourceOrigin()
+    ~getResourceReturnResource()
+    ~locationEqualsAndHashCodeUsesLineAndColumn()
+    ~locationToStringReturnsNiceString()
+    ~toStringReturnsNiceString()
+    ~toStringWhenLocationIsNullReturnsNiceString()
+    ~toStringWhenResourceIsClasspathResourceReturnsToStringWithJar()
+    ~toStringWhenResourceIsNullReturnsNiceString()
+  }
+  java_org_springframework_boot_origin_MockOrigin --> java_org_springframework_boot_origin_Origin : parent
+  java_org_springframework_boot_origin_MockOrigin ..|> java_org_springframework_boot_origin_Origin
+  java_org_springframework_boot_origin_OriginTests_TestException --> java_org_springframework_boot_origin_Origin : origin
+  java_org_springframework_boot_origin_OriginTests_TestException ..|> java_org_springframework_boot_origin_OriginProvider
+  java_org_springframework_boot_origin_OriginTrackedResource --> java_org_springframework_boot_origin_Origin : origin
+  java_org_springframework_boot_origin_OriginTrackedResource ..|> java_org_springframework_boot_origin_OriginProvider
+  java_org_springframework_boot_origin_OriginTrackedResource_OriginTrackedWritableResource --|> java_org_springframework_boot_origin_OriginTrackedResource
+  java_org_springframework_boot_origin_OriginTrackedResourceTests --> java_org_springframework_boot_origin_Origin : origin
+  java_org_springframework_boot_origin_OriginTrackedResourceTests --> java_org_springframework_boot_origin_OriginTrackedResource_OriginTrackedWritableResource : tracked
+  java_org_springframework_boot_origin_OriginTrackedValue --> java_org_springframework_boot_origin_Origin : origin
+  java_org_springframework_boot_origin_OriginTrackedValue ..|> java_org_springframework_boot_origin_OriginProvider
+  java_org_springframework_boot_origin_OriginTrackedValue_OriginTrackedCharSequence --|> java_org_springframework_boot_origin_OriginTrackedValue
+  java_org_springframework_boot_origin_PropertySourceOrigin ..|> java_org_springframework_boot_origin_Origin
+  java_org_springframework_boot_origin_SystemEnvironmentOrigin ..|> java_org_springframework_boot_origin_Origin
+  java_org_springframework_boot_origin_TextResourceOrigin ..|> java_org_springframework_boot_origin_Origin

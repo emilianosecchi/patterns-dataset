@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_springframework_boot_testsupport_web_servlet_DirtiesUrlFactoriesExtension["DirtiesUrlFactoriesExtension"] {
+    -TOMCAT_URL_STREAM_HANDLER_FACTORY : String
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    -reset()
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_ExampleFilter["ExampleFilter"] {
+    +destroy()
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_ExampleServlet["ExampleServlet"] {
+    -echoRequestInfo : boolean
+    -writeWithoutContentLength : boolean
+    +ExampleServlet()
+    +ExampleServlet(echoRequestInfo: boolean, writeWithoutContentLength: boolean)
+    +service(request: ServletRequest, response: ServletResponse)
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer["MockServletWebServer"] {
+    <<abstract>>
+    -initializers : Initializer[]
+    -port : int
+    -registeredFilters : List<RegisteredFilter>
+    -registeredServlets : List<RegisteredServlet>
+    -servletContext : ServletContext
+    +MockServletWebServer(initializers: Initializer[], port: int)
+    +getPort() int
+    +getRegisteredFilters() List<RegisteredFilter>
+    +getRegisteredFilters(index: int) RegisteredFilter
+    +getRegisteredServlet(index: int) RegisteredServlet
+    +getRegisteredServlets() List<RegisteredServlet>
+    +getServletContext() ServletContext
+    +getServlets() Servlet[]
+    -initialize()
+    +stop()
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer_Initializer["MockServletWebServer.Initializer"] {
+    <<interface>>
+    ~onStartup(context: ServletContext)
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer_RegisteredFilter["MockServletWebServer.RegisteredFilter"] {
+    -filter : Filter
+    -registration : FilterRegistration.Dynamic
+    +RegisteredFilter(filter: Filter)
+    +getFilter() Filter
+    +getRegistration() FilterRegistration.Dynamic
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer_RegisteredServlet["MockServletWebServer.RegisteredServlet"] {
+    -registration : ServletRegistration.Dynamic
+    -servlet : Servlet
+    +RegisteredServlet(servlet: Servlet)
+    +getRegistration() ServletRegistration.Dynamic
+    +getServlet() Servlet
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServerTests["MockServletWebServerTests"] {
+    ~servletContextHasSessionCookieConfigConfigured()
+    ~servletContextIsConfigured()
+  }
+  class java_org_springframework_boot_testsupport_web_servlet_MockServletWebServerTests_TestMockServletWebServer["MockServletWebServerTests.TestMockServletWebServer"] {
+    -TestMockServletWebServer(initializers: Initializer[], port: int)
+    ~create() MockServletWebServer
+  }
+  java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer --> java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer_RegisteredFilter : registeredFilters
+  java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer --> java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer_RegisteredServlet : registeredServlets
+  java_org_springframework_boot_testsupport_web_servlet_MockServletWebServerTests_TestMockServletWebServer --|> java_org_springframework_boot_testsupport_web_servlet_MockServletWebServer

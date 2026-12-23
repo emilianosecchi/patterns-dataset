@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfiguration["ConnectionPoolMetricsAutoConfiguration"] {
+    +bindConnectionPoolsToRegistry(connectionFactories: Map<String, ConnectionFactory>, registry: MeterRegistry)
+    -extractPool(candidate: Object) ConnectionPool
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests["ConnectionPoolMetricsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allConnectionPoolsCanBeInstrumented()
+    ~autoConfiguredDataSourceExposedAsConnectionFactoryTypeIsInstrumented()
+    ~autoConfiguredDataSourceIsInstrumented()
+    ~connectionPoolExposedAsConnectionFactoryTypeIsInstrumented()
+    ~connectionPoolInstrumentationCanBeDisabled()
+    ~wrappedConnectionPoolExposedAsConnectionFactoryTypeIsInstrumented()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests_BaseConfiguration["ConnectionPoolMetricsAutoConfigurationTests.BaseConfiguration"] {
+    ~registry() SimpleMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests_ConnectionFactoryConfiguration["ConnectionPoolMetricsAutoConfigurationTests.ConnectionFactoryConfiguration"] {
+    ~testConnectionPool() ConnectionFactory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests_TwoConnectionPoolsConfiguration["ConnectionPoolMetricsAutoConfigurationTests.TwoConnectionPoolsConfiguration"] {
+    ~connectionFactory() CloseableConnectionFactory
+    ~firstPool(connectionFactory: ConnectionFactory) ConnectionPool
+    ~secondPool(connectionFactory: ConnectionFactory) ConnectionPool
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests_WrappedConnectionPoolConfiguration["ConnectionPoolMetricsAutoConfigurationTests.WrappedConnectionPoolConfiguration"] {
+    ~wrappedConnectionPool() ConnectionFactory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_r2dbc_ConnectionPoolMetricsAutoConfigurationTests_WrappedConnectionPoolConfiguration_Wrapper["ConnectionPoolMetricsAutoConfigurationTests.WrappedConnectionPoolConfiguration.Wrapper"] {
+    -delegate : ConnectionFactory
+    ~Wrapper(delegate: ConnectionFactory)
+    +create() Publisher<? extends Connection>
+    +getMetadata() ConnectionFactoryMetadata
+    +unwrap() ConnectionFactory
+  }

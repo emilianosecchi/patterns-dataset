@@ -1,0 +1,267 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jms_DefaultJmsListenerContainerFactoryConfigurer["DefaultJmsListenerContainerFactoryConfigurer"] {
+    -destinationResolver : DestinationResolver
+    -exceptionListener : ExceptionListener
+    -jmsProperties : JmsProperties
+    -messageConverter : MessageConverter
+    -transactionManager : JtaTransactionManager
+    +configure(factory: DefaultJmsListenerContainerFactory, connectionFactory: ConnectionFactory)
+    ~setDestinationResolver(destinationResolver: DestinationResolver)
+    ~setExceptionListener(exceptionListener: ExceptionListener)
+    ~setJmsProperties(jmsProperties: JmsProperties)
+    ~setMessageConverter(messageConverter: MessageConverter)
+    ~setTransactionManager(transactionManager: JtaTransactionManager)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAnnotationDrivenConfiguration["JmsAnnotationDrivenConfiguration"] {
+    -destinationResolver : ObjectProvider<DestinationResolver>
+    -exceptionListener : ObjectProvider<ExceptionListener>
+    -messageConverter : ObjectProvider<MessageConverter>
+    -properties : JmsProperties
+    -transactionManager : ObjectProvider<JtaTransactionManager>
+    ~JmsAnnotationDrivenConfiguration(destinationResolver: ObjectProvider<DestinationResolver>, transactionManager: ObjectProvider<JtaTransactionManager>, messageConverter: ObjectProvider<MessageConverter>, exceptionListener: ObjectProvider<ExceptionListener>, properties: JmsProperties)
+    ~jmsListenerContainerFactory(configurer: DefaultJmsListenerContainerFactoryConfigurer, connectionFactory: ConnectionFactory) DefaultJmsListenerContainerFactory
+    ~jmsListenerContainerFactoryConfigurer() DefaultJmsListenerContainerFactoryConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAnnotationDrivenConfiguration_EnableJmsConfiguration["JmsAnnotationDrivenConfiguration.EnableJmsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_JmsAnnotationDrivenConfiguration_JndiConfiguration["JmsAnnotationDrivenConfiguration.JndiConfiguration"] {
+    ~destinationResolver() JndiDestinationResolver
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfiguration["JmsAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfiguration_JmsTemplateConfiguration["JmsAutoConfiguration.JmsTemplateConfiguration"] {
+    -destinationResolver : ObjectProvider<DestinationResolver>
+    -messageConverter : ObjectProvider<MessageConverter>
+    -properties : JmsProperties
+    +JmsTemplateConfiguration(properties: JmsProperties, destinationResolver: ObjectProvider<DestinationResolver>, messageConverter: ObjectProvider<MessageConverter>)
+    +jmsTemplate(connectionFactory: ConnectionFactory) JmsTemplate
+    -mapTemplateProperties(properties: Template, template: JmsTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfiguration_MessagingTemplateConfiguration["JmsAutoConfiguration.MessagingTemplateConfiguration"] {
+    +jmsMessagingTemplate(properties: JmsProperties, jmsTemplate: JmsTemplate) JmsMessagingTemplate
+    -mapTemplateProperties(properties: Template, messagingTemplate: JmsMessagingTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests["JmsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~enableJmsAutomatically()
+    -getBrokerUrl(connectionFactory: CachingConnectionFactory) String
+    -getContainer(loaded: AssertableApplicationContext, name: String) DefaultMessageListenerContainer
+    ~jmsListenerContainerFactoryWhenMultipleConnectionFactoryBeansShouldBackOff()
+    ~testConnectionFactoryBackOff()
+    ~testCustomContainerFactoryWithConfigurer()
+    ~testDefaultContainerFactoryNoTransactionManager()
+    ~testDefaultContainerFactoryNonJtaTransactionManager()
+    ~testDefaultContainerFactoryWithExceptionListener()
+    ~testDefaultContainerFactoryWithJtaTransactionManager()
+    ~testDefaultContainerFactoryWithMessageConverters()
+    ~testDefaultJmsConfiguration()
+    -testDefaultJmsConfiguration(loaded: AssertableApplicationContext)
+    ~testEnableJmsCreateDefaultContainerFactory()
+    ~testJmsListenerContainerFactoryBackOff()
+    ~testJmsListenerContainerFactoryWithCustomSettings()
+    -testJmsListenerContainerFactoryWithCustomSettings(loaded: AssertableApplicationContext)
+    ~testJmsListenerContainerFactoryWithDefaultSettings()
+    -testJmsListenerContainerFactoryWithDefaultSettings(loaded: AssertableApplicationContext)
+    ~testJmsMessagingTemplateBackOff()
+    ~testJmsMessagingTemplateUseConfiguredDefaultDestination()
+    ~testJmsTemplateBackOff()
+    ~testJmsTemplateBackOffEverything()
+    -testJmsTemplateBackOffEverything(loaded: AssertableApplicationContext)
+    ~testJmsTemplateFullCustomization()
+    ~testJmsTemplatePostProcessedSoThatPubSubIsTrue()
+    ~testJmsTemplateWithDestinationResolver()
+    ~testJmsTemplateWithMessageConverter()
+    ~testPubSubDisabledByDefault()
+    ~testPubSubDomainActive()
+    ~testPubSubDomainOverride()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_DestinationResolversConfiguration["JmsAutoConfigurationTests.DestinationResolversConfiguration"] {
+    ~anotherDestinationResolver() DestinationResolver
+    ~myDestinationResolver() DestinationResolver
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_EnableJmsConfiguration["JmsAutoConfigurationTests.EnableJmsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_MessageConvertersConfiguration["JmsAutoConfigurationTests.MessageConvertersConfiguration"] {
+    ~anotherMessageConverter() MessageConverter
+    ~myMessageConverter() MessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_NoEnableJmsConfiguration["JmsAutoConfigurationTests.NoEnableJmsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration["JmsAutoConfigurationTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration10["JmsAutoConfigurationTests.TestConfiguration10"] {
+    ~connectionFactory1() ConnectionFactory
+    ~connectionFactory2() ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration2["JmsAutoConfigurationTests.TestConfiguration2"] {
+    ~customConnectionFactory() ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration3["JmsAutoConfigurationTests.TestConfiguration3"] {
+    ~jmsTemplate(connectionFactory: ConnectionFactory) JmsTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration4["JmsAutoConfigurationTests.TestConfiguration4"] {
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration5["JmsAutoConfigurationTests.TestConfiguration5"] {
+    ~jmsMessagingTemplate(jmsTemplate: JmsTemplate) JmsMessagingTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration6["JmsAutoConfigurationTests.TestConfiguration6"] {
+    ~jmsListenerContainerFactory(connectionFactory: ConnectionFactory) JmsListenerContainerFactory<?>
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration7["JmsAutoConfigurationTests.TestConfiguration7"] {
+    ~transactionManager() JtaTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration8["JmsAutoConfigurationTests.TestConfiguration8"] {
+    ~transactionManager() DataSourceTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsAutoConfigurationTests_TestConfiguration9["JmsAutoConfigurationTests.TestConfiguration9"] {
+    ~customListenerContainerFactory(configurer: DefaultJmsListenerContainerFactoryConfigurer, connectionFactory: ConnectionFactory) JmsListenerContainerFactory<?>
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsPoolConnectionFactoryFactory["JmsPoolConnectionFactoryFactory"] {
+    -properties : JmsPoolConnectionFactoryProperties
+    +JmsPoolConnectionFactoryFactory(properties: JmsPoolConnectionFactoryProperties)
+    +createPooledConnectionFactory(connectionFactory: ConnectionFactory) JmsPoolConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsPoolConnectionFactoryProperties["JmsPoolConnectionFactoryProperties"] {
+    -blockIfFull : boolean
+    -blockIfFullTimeout : Duration
+    -enabled : boolean
+    -idleTimeout : Duration
+    -maxConnections : int
+    -maxSessionsPerConnection : int
+    -timeBetweenExpirationCheck : Duration
+    -useAnonymousProducers : boolean
+    +getBlockIfFullTimeout() Duration
+    +getIdleTimeout() Duration
+    +getMaxConnections() int
+    +getMaxSessionsPerConnection() int
+    +getTimeBetweenExpirationCheck() Duration
+    +isBlockIfFull() boolean
+    +isEnabled() boolean
+    +isUseAnonymousProducers() boolean
+    +setBlockIfFull(blockIfFull: boolean)
+    +setBlockIfFullTimeout(blockIfFullTimeout: Duration)
+    +setEnabled(enabled: boolean)
+    +setIdleTimeout(idleTimeout: Duration)
+    +setMaxConnections(maxConnections: int)
+    +setMaxSessionsPerConnection(maxSessionsPerConnection: int)
+    +setTimeBetweenExpirationCheck(timeBetweenExpirationCheck: Duration)
+    +setUseAnonymousProducers(useAnonymousProducers: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties["JmsProperties"] {
+    -cache : Cache
+    -jndiName : String
+    -listener : Listener
+    -pubSubDomain : boolean
+    -template : Template
+    +getCache() Cache
+    +getJndiName() String
+    +getListener() Listener
+    +getTemplate() Template
+    +isPubSubDomain() boolean
+    +setJndiName(jndiName: String)
+    +setPubSubDomain(pubSubDomain: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties_AcknowledgeMode["JmsProperties.AcknowledgeMode"] {
+    -mode : int
+    ~AcknowledgeMode(mode: int)
+    +getMode() int
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties_Cache["JmsProperties.Cache"] {
+    -consumers : boolean
+    -enabled : boolean
+    -producers : boolean
+    -sessionCacheSize : int
+    +getSessionCacheSize() int
+    +isConsumers() boolean
+    +isEnabled() boolean
+    +isProducers() boolean
+    +setConsumers(consumers: boolean)
+    +setEnabled(enabled: boolean)
+    +setProducers(producers: boolean)
+    +setSessionCacheSize(sessionCacheSize: int)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties_DeliveryMode["JmsProperties.DeliveryMode"] {
+    -value : int
+    ~DeliveryMode(value: int)
+    +getValue() int
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties_Listener["JmsProperties.Listener"] {
+    -acknowledgeMode : AcknowledgeMode
+    -autoStartup : boolean
+    -concurrency : Integer
+    -maxConcurrency : Integer
+    -receiveTimeout : Duration
+    +formatConcurrency() String
+    +getAcknowledgeMode() AcknowledgeMode
+    +getConcurrency() Integer
+    +getMaxConcurrency() Integer
+    +getReceiveTimeout() Duration
+    +isAutoStartup() boolean
+    +setAcknowledgeMode(acknowledgeMode: AcknowledgeMode)
+    +setAutoStartup(autoStartup: boolean)
+    +setConcurrency(concurrency: Integer)
+    +setMaxConcurrency(maxConcurrency: Integer)
+    +setReceiveTimeout(receiveTimeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsProperties_Template["JmsProperties.Template"] {
+    -defaultDestination : String
+    -deliveryDelay : Duration
+    -deliveryMode : DeliveryMode
+    -priority : Integer
+    -qosEnabled : Boolean
+    -receiveTimeout : Duration
+    -timeToLive : Duration
+    +determineQosEnabled() boolean
+    +getDefaultDestination() String
+    +getDeliveryDelay() Duration
+    +getDeliveryMode() DeliveryMode
+    +getPriority() Integer
+    +getQosEnabled() Boolean
+    +getReceiveTimeout() Duration
+    +getTimeToLive() Duration
+    +setDefaultDestination(defaultDestination: String)
+    +setDeliveryDelay(deliveryDelay: Duration)
+    +setDeliveryMode(deliveryMode: DeliveryMode)
+    +setPriority(priority: Integer)
+    +setQosEnabled(qosEnabled: Boolean)
+    +setReceiveTimeout(receiveTimeout: Duration)
+    +setTimeToLive(timeToLive: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JmsPropertiesTests["JmsPropertiesTests"] {
+    ~defaultReceiveTimeoutMatchesListenerContainersDefault()
+    ~formatConcurrencyBothBounds()
+    ~formatConcurrencyNull()
+    ~formatConcurrencyOnlyHigherBound()
+    ~formatConcurrencyOnlyLowerBound()
+    ~setDeliveryModeEnablesQoS()
+    ~setPriorityEnablesQoS()
+    ~setTimeToLiveEnablesQoS()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JndiConnectionFactoryAutoConfiguration["JndiConnectionFactoryAutoConfiguration"] {
+    -JNDI_LOCATIONS : String[]
+    -findJndiConnectionFactory(jndiLocatorDelegate: JndiLocatorDelegate) ConnectionFactory
+    +jmsConnectionFactory(properties: JmsProperties) ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JndiConnectionFactoryAutoConfiguration_JndiOrPropertyCondition["JndiConnectionFactoryAutoConfiguration.JndiOrPropertyCondition"] {
+    ~JndiOrPropertyCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_JndiConnectionFactoryAutoConfiguration_JndiOrPropertyCondition_Jndi["JndiConnectionFactoryAutoConfiguration.JndiOrPropertyCondition.Jndi"]
+  class java_org_springframework_boot_autoconfigure_jms_JndiConnectionFactoryAutoConfiguration_JndiOrPropertyCondition_Property["JndiConnectionFactoryAutoConfiguration.JndiOrPropertyCondition.Property"]
+  class java_org_springframework_boot_autoconfigure_jms_JndiConnectionFactoryAutoConfigurationTests["JndiConnectionFactoryAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -initialContextFactory : String
+    -threadContextClassLoader : ClassLoader
+    -assertConnectionFactory(connectionFactory: ConnectionFactory) ContextConsumer<AssertableApplicationContext>
+    ~cleanUp()
+    -configureConnectionFactory(name: String) ConnectionFactory
+    ~detectNoAvailableCandidates()
+    ~detectWithJmsXAConnectionFactory()
+    ~detectWithXAConnectionFactory()
+    ~jndiNamePropertySet()
+    ~jndiNamePropertySetWithResourceRef()
+    ~jndiNamePropertySetWithWrongValue()
+    ~setupJndi()
+  }
+  java_org_springframework_boot_autoconfigure_jms_DefaultJmsListenerContainerFactoryConfigurer --> java_org_springframework_boot_autoconfigure_jms_JmsProperties : jmsProperties
+  java_org_springframework_boot_autoconfigure_jms_JmsAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_jms_JmsProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_JmsAutoConfiguration_JmsTemplateConfiguration --> java_org_springframework_boot_autoconfigure_jms_JmsProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_JmsPoolConnectionFactoryFactory --> java_org_springframework_boot_autoconfigure_jms_JmsPoolConnectionFactoryProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_JmsProperties_Listener --> java_org_springframework_boot_autoconfigure_jms_JmsProperties_AcknowledgeMode : acknowledgeMode
+  java_org_springframework_boot_autoconfigure_jms_JmsProperties_Template --> java_org_springframework_boot_autoconfigure_jms_JmsProperties_DeliveryMode : deliveryMode

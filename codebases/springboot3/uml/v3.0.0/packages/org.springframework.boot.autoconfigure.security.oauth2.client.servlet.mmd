@@ -1,0 +1,48 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2ClientAutoConfiguration["OAuth2ClientAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2ClientRegistrationRepositoryConfiguration["OAuth2ClientRegistrationRepositoryConfiguration"] {
+    ~clientRegistrationRepository(properties: OAuth2ClientProperties) InMemoryClientRegistrationRepository
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2ClientRegistrationRepositoryConfigurationTests["OAuth2ClientRegistrationRepositoryConfigurationTests"] {
+    -REGISTRATION_PREFIX : String
+    -contextRunner : ApplicationContextRunner
+    ~clientRegistrationRepositoryBeanShouldBeCreatedWhenPropertiesPresent()
+    ~clientRegistrationRepositoryBeanShouldNotBeCreatedWhenPropertiesAbsent()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfiguration["OAuth2WebSecurityConfiguration"] {
+    ~authorizedClientRepository(authorizedClientService: OAuth2AuthorizedClientService) OAuth2AuthorizedClientRepository
+    ~authorizedClientService(clientRegistrationRepository: ClientRegistrationRepository) OAuth2AuthorizedClientService
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfiguration_OAuth2SecurityFilterChainConfiguration["OAuth2WebSecurityConfiguration.OAuth2SecurityFilterChainConfiguration"] {
+    ~oauth2SecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests["OAuth2WebSecurityConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~authorizedClientRepositoryBeanIsConditionalOnMissingBean()
+    ~authorizedClientServiceBeanIsConditionalOnMissingBean()
+    ~configurationRegistersAuthorizedClientRepositoryBean()
+    ~configurationRegistersAuthorizedClientServiceBean()
+    -getFilters(context: AssertableWebApplicationContext, filter: Class<? extends Filter>) List<Filter>
+    -isEqual(reg1: ClientRegistration, reg2: ClientRegistration) boolean
+    ~securityConfigurerBacksOffWhenClientRegistrationBeanAbsent()
+    ~securityConfigurerConfiguresAuthorizationCode()
+    ~securityConfigurerConfiguresOAuth2Login()
+    ~securityFilterChainConfigBacksOffWhenOtherSecurityFilterChainBeanPresent()
+    ~securityFilterChainConfigConditionalOnSecurityFilterChainClass()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests_ClientRegistrationRepositoryConfiguration["OAuth2WebSecurityConfigurationTests.ClientRegistrationRepositoryConfiguration"] {
+    ~clientRegistrationRepository() ClientRegistrationRepository
+    -getClientRegistration(id: String, userInfoUri: String) ClientRegistration
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests_OAuth2AuthorizedClientRepositoryConfiguration["OAuth2WebSecurityConfigurationTests.OAuth2AuthorizedClientRepositoryConfiguration"] {
+    ~testAuthorizedClientRepository(authorizedClientService: OAuth2AuthorizedClientService) OAuth2AuthorizedClientRepository
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests_OAuth2AuthorizedClientServiceConfiguration["OAuth2WebSecurityConfigurationTests.OAuth2AuthorizedClientServiceConfiguration"] {
+    ~testAuthorizedClientService(clientRegistrationRepository: ClientRegistrationRepository) OAuth2AuthorizedClientService
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests_TestConfig["OAuth2WebSecurityConfigurationTests.TestConfig"] {
+    ~tomcat() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_servlet_OAuth2WebSecurityConfigurationTests_TestSecurityFilterChainConfiguration["OAuth2WebSecurityConfigurationTests.TestSecurityFilterChainConfiguration"] {
+    ~testSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }

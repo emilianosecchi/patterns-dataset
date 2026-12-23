@@ -1,0 +1,109 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_sql_init_DataSourceInitializationConfiguration["DataSourceInitializationConfiguration"] {
+    ~dataSourceScriptDatabaseInitializer(dataSource: DataSource, properties: SqlInitializationProperties) SqlDataSourceScriptDatabaseInitializer
+    -determineDataSource(dataSource: DataSource, username: String, password: String) DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_OnDatabaseInitializationCondition["OnDatabaseInitializationCondition"] {
+    -name : String
+    -propertyNames : String[]
+    +OnDatabaseInitializationCondition(name: String)
+    -getConfiguredProperty(environment: Environment) String
+    -getDatabaseInitializationMode(environment: Environment, propertyName: String) DatabaseInitializationMode
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -match(mode: DatabaseInitializationMode) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_OnDatabaseInitializationConditionTests["OnDatabaseInitializationConditionTests"] {
+    ~getMatchOutcomeHasDedicatedDescription()
+    ~getMatchOutcomeHasWhenPropertyIsNotSetHasDefaultDescription()
+    ~getMatchOutcomeWithMultiplePropertiesUsesFirstSet()
+    ~getMatchOutcomeWithPropertyNoSetMatches()
+    ~getMatchOutcomeWithPropertySetToAlwaysMatches()
+    ~getMatchOutcomeWithPropertySetToEmbeddedMatches()
+    ~getMatchOutcomeWithPropertySetToEmptyStringIsIgnored()
+    ~getMatchOutcomeWithPropertySetToNeverDoesNotMatch()
+    -mockConditionContext(propertyValues: TestPropertyValues) ConditionContext
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_R2dbcInitializationConfiguration["R2dbcInitializationConfiguration"] {
+    -determineConnectionFactory(connectionFactory: ConnectionFactory, username: String, password: String) ConnectionFactory
+    ~r2dbcScriptDatabaseInitializer(connectionFactory: ConnectionFactory, properties: SqlInitializationProperties) SqlR2dbcScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SettingsCreator["SettingsCreator"] {
+    -SettingsCreator()
+    ~createFrom(properties: SqlInitializationProperties) DatabaseInitializationSettings
+    -scriptLocations(locations: List<String>, fallback: String, platform: String) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlDataSourceScriptDatabaseInitializer["SqlDataSourceScriptDatabaseInitializer"] {
+    +SqlDataSourceScriptDatabaseInitializer(dataSource: DataSource, properties: SqlInitializationProperties)
+    +SqlDataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings)
+    +getSettings(properties: SqlInitializationProperties) DatabaseInitializationSettings
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfiguration["SqlInitializationAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfiguration_SqlInitializationModeCondition["SqlInitializationAutoConfiguration.SqlInitializationModeCondition"] {
+    ~SqlInitializationModeCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfiguration_SqlInitializationModeCondition_ModeIsNever["SqlInitializationAutoConfiguration.SqlInitializationModeCondition.ModeIsNever"]
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfigurationTests["SqlInitializationAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenAConnectionFactoryIsAvailableAndSpringR2dbcIsNotThenAutoConfigurationBacksOff()
+    ~whenADataSourceIsAvailableAndSpringJdbcIsNotThenAutoConfigurationBacksOff()
+    ~whenAnInitializerIsDefinedThenSqlInitializerIsStillAutoConfigured()
+    ~whenAnSqlInitializerIsDefinedThenInitializerIsNotAutoConfigured()
+    ~whenBeanIsAnnotatedAsDependingOnDatabaseInitializationThenItDependsOnDataSourceScriptDatabaseInitializer()
+    ~whenBeanIsAnnotatedAsDependingOnDatabaseInitializationThenItDependsOnR2dbcScriptDatabaseInitializer()
+    ~whenConnectionFactoryIsAvailableAndModeIsNeverThenInitializerIsNotAutoConfigured()
+    ~whenConnectionFactoryIsAvailableThenR2dbcInitializerIsAutoConfigured()
+    ~whenDataSourceAndConnectionFactoryAreAvailableThenOnlyR2dbcInitializerIsAutoConfigured()
+    ~whenDataSourceIsAvailableAndModeIsNeverThenThenInitializerIsNotAutoConfigured()
+    ~whenDataSourceIsAvailableThenDataSourceInitializerIsAutoConfigured()
+    ~whenNoDataSourceOrConnectionFactoryIsAvailableThenAutoConfigurationBacksOff()
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfigurationTests_DatabaseInitializerConfiguration["SqlInitializationAutoConfigurationTests.DatabaseInitializerConfiguration"] {
+    ~customInitializer() DataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfigurationTests_DependsOnInitializedDatabaseConfiguration["SqlInitializationAutoConfigurationTests.DependsOnInitializedDatabaseConfiguration"] {
+    ~DependsOnInitializedDatabaseConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationAutoConfigurationTests_SqlDatabaseInitializerConfiguration["SqlInitializationAutoConfigurationTests.SqlDatabaseInitializerConfiguration"] {
+    ~customInitializer() SqlDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationProperties["SqlInitializationProperties"] {
+    -continueOnError : boolean
+    -dataLocations : List<String>
+    -encoding : Charset
+    -mode : DatabaseInitializationMode
+    -password : String
+    -platform : String
+    -schemaLocations : List<String>
+    -separator : String
+    -username : String
+    +getDataLocations() List<String>
+    +getEncoding() Charset
+    +getMode() DatabaseInitializationMode
+    +getPassword() String
+    +getPlatform() String
+    +getSchemaLocations() List<String>
+    +getSeparator() String
+    +getUsername() String
+    +isContinueOnError() boolean
+    +setContinueOnError(continueOnError: boolean)
+    +setDataLocations(dataLocations: List<String>)
+    +setEncoding(encoding: Charset)
+    +setMode(mode: DatabaseInitializationMode)
+    +setPassword(password: String)
+    +setPlatform(platform: String)
+    +setSchemaLocations(schemaLocations: List<String>)
+    +setSeparator(separator: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationScriptsRuntimeHints["SqlInitializationScriptsRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlInitializationScriptsRuntimeHintsTests["SqlInitializationScriptsRuntimeHintsTests"] {
+    ~shouldRegisterDataHints()
+    ~shouldRegisterSchemaHints()
+  }
+  class java_org_springframework_boot_autoconfigure_sql_init_SqlR2dbcScriptDatabaseInitializer["SqlR2dbcScriptDatabaseInitializer"] {
+    +SqlR2dbcScriptDatabaseInitializer(connectionFactory: ConnectionFactory, properties: SqlInitializationProperties)
+    +SqlR2dbcScriptDatabaseInitializer(connectionFactory: ConnectionFactory, settings: DatabaseInitializationSettings)
+    +getSettings(properties: SqlInitializationProperties) DatabaseInitializationSettings
+  }

@@ -1,0 +1,104 @@
+classDiagram
+  class java_org_springframework_boot_devtools_classpath_ClassPathChangedEvent["ClassPathChangedEvent"] {
+    -changeSet : Set<ChangedFiles>
+    -restartRequired : boolean
+    +ClassPathChangedEvent(source: Object, changeSet: Set<ChangedFiles>, restartRequired: boolean)
+    +getChangeSet() Set<ChangedFiles>
+    +isRestartRequired() boolean
+    +overview() String
+    -quantityOfUnit(quantity: int, unit: String) String
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathChangedEventTests["ClassPathChangedEventTests"] {
+    -source : Object
+    ~changeSetMustNotBeNull()
+    ~getChangeSet()
+    ~getRestartRequired()
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathDirectories["ClassPathDirectories"] {
+    -directories : List<File>
+    -logger : Log
+    +ClassPathDirectories(urls: URL[])
+    -addUrl(url: URL)
+    -addUrls(urls: URL[])
+    +iterator() Iterator<File>
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileChangeListener["ClassPathFileChangeListener"] {
+    -eventPublisher : ApplicationEventPublisher
+    -fileSystemWatcherToStop : FileSystemWatcher
+    -restartStrategy : ClassPathRestartStrategy
+    ~ClassPathFileChangeListener(eventPublisher: ApplicationEventPublisher, restartStrategy: ClassPathRestartStrategy, fileSystemWatcherToStop: FileSystemWatcher)
+    -isRestartRequired(changeSet: Set<ChangedFiles>) boolean
+    +onChange(changeSet: Set<ChangedFiles>)
+    -publishEvent(event: ClassPathChangedEvent)
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileChangeListenerTests["ClassPathFileChangeListenerTests"] {
+    -eventCaptor : ArgumentCaptor<ApplicationEvent>
+    -eventPublisher : ApplicationEventPublisher
+    -fileSystemWatcher : FileSystemWatcher
+    -restartStrategy : ClassPathRestartStrategy
+    ~eventPublisherMustNotBeNull()
+    ~restartStrategyMustNotBeNull()
+    ~sendsEventWithRestart()
+    ~sendsEventWithoutRestart()
+    -testSendsEvent(restart: boolean)
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcher["ClassPathFileSystemWatcher"] {
+    -applicationContext : ApplicationContext
+    -fileSystemWatcher : FileSystemWatcher
+    -restartStrategy : ClassPathRestartStrategy
+    -stopWatcherOnRestart : boolean
+    +ClassPathFileSystemWatcher(fileSystemWatcherFactory: FileSystemWatcherFactory, restartStrategy: ClassPathRestartStrategy, urls: URL[])
+    +afterPropertiesSet()
+    +destroy()
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setStopWatcherOnRestart(stopWatcherOnRestart: boolean)
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcherTests["ClassPathFileSystemWatcherTests"] {
+    ~configuredWithRestartStrategy(directory: File)
+    ~urlsMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcherTests_Config["ClassPathFileSystemWatcherTests.Config"] {
+    +environment : Environment
+    ~Config(environment: Environment)
+    ~listener() Listener
+    ~restartStrategy() ClassPathRestartStrategy
+    ~watcher(restartStrategy: ClassPathRestartStrategy) ClassPathFileSystemWatcher
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcherTests_Listener["ClassPathFileSystemWatcherTests.Listener"] {
+    -events : List<ClassPathChangedEvent>
+    ~getEvents() List<ClassPathChangedEvent>
+    +onApplicationEvent(event: ClassPathChangedEvent)
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcherTests_MockFileSystemWatcherFactory["ClassPathFileSystemWatcherTests.MockFileSystemWatcherFactory"] {
+    -watcher : FileSystemWatcher
+    ~MockFileSystemWatcherFactory(watcher: FileSystemWatcher)
+    +getFileSystemWatcher() FileSystemWatcher
+  }
+  class java_org_springframework_boot_devtools_classpath_ClassPathRestartStrategy["ClassPathRestartStrategy"] {
+    <<interface>>
+    ~isRestartRequired(file: ChangedFile) boolean
+  }
+  class java_org_springframework_boot_devtools_classpath_PatternClassPathRestartStrategy["PatternClassPathRestartStrategy"] {
+    -excludePatterns : String[]
+    -matcher : AntPathMatcher
+    +PatternClassPathRestartStrategy(excludePatterns: String)
+    +PatternClassPathRestartStrategy(excludePatterns: String[])
+    +isRestartRequired(file: ChangedFile) boolean
+  }
+  class java_org_springframework_boot_devtools_classpath_PatternClassPathRestartStrategyTests["PatternClassPathRestartStrategyTests"] {
+    -assertRestartRequired(strategy: ClassPathRestartStrategy, relativeName: String, expected: boolean)
+    -createStrategy(pattern: String) ClassPathRestartStrategy
+    ~emptyPattern()
+    -mockFile(relativeName: String) ChangedFile
+    ~multiplePatterns()
+    ~nullPattern()
+    ~pomChange()
+    ~singlePattern()
+    ~testChange()
+  }
+  java_org_springframework_boot_devtools_classpath_ClassPathFileChangeListener --> java_org_springframework_boot_devtools_classpath_ClassPathRestartStrategy : restartStrategy
+  java_org_springframework_boot_devtools_classpath_ClassPathFileChangeListenerTests --> java_org_springframework_boot_devtools_classpath_ClassPathRestartStrategy : restartStrategy
+  java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcher --> java_org_springframework_boot_devtools_classpath_ClassPathRestartStrategy : restartStrategy
+  java_org_springframework_boot_devtools_classpath_ClassPathFileSystemWatcherTests_Listener --> java_org_springframework_boot_devtools_classpath_ClassPathChangedEvent : events
+  java_org_springframework_boot_devtools_classpath_PatternClassPathRestartStrategy ..|> java_org_springframework_boot_devtools_classpath_ClassPathRestartStrategy

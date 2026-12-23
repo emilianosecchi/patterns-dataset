@@ -1,0 +1,999 @@
+classDiagram
+  class java_org_springframework_boot_maven_AbstractAotMojo["AbstractAotMojo"] {
+    <<abstract>>
+    -compilerArguments : String
+    -jvmArguments : String
+    -session : MavenSession
+    -skip : boolean
+    -systemPropertyVariables : Map<String, String>
+    -toolchainManager : ToolchainManager
+    #compileSourceFiles(classPath: URL[], sourcesDirectory: File, outputDirectory: File)
+    #copyAll(from: Path, to: Path)
+    +execute()
+    #executeAot()
+    #generateAotAssets(classPath: URL[], processorClassName: String)
+    #getClassPath(directories: File[]) URL[]
+  }
+  class java_org_springframework_boot_maven_AbstractAotMojo_Errors["AbstractAotMojo.Errors"] {
+    -message : StringBuilder
+    ~hasReportedErrors() boolean
+    +report(diagnostic: Diagnostic<? extends JavaFileObject>)
+    +toString() String
+  }
+  class java_org_springframework_boot_maven_AbstractArchiveIntegrationTests["AbstractArchiveIntegrationTests"] {
+    <<abstract>>
+    #buildLog(project: File) String
+    #getLayersIndexLocation() String
+    #jar(file: File) AssertProvider<JarAssert>
+    #launchScript(jar: File) String
+    #readClasspathIndex(jarFile: JarFile, location: String) List<String>
+    #readLayerIndex(jarFile: JarFile) Map<String, List<String>>
+  }
+  class java_org_springframework_boot_maven_AbstractArchiveIntegrationTests_JarAssert["AbstractArchiveIntegrationTests.JarAssert"] {
+    -JarAssert(actual: File)
+    ~doesNotHaveEntryWithName(name: String) JarAssert
+    ~doesNotHaveEntryWithNameStartingWith(prefix: String) JarAssert
+    ~entryNamesInPath(path: String) ListAssert<String>
+    ~hasEntryWithName(name: String) JarAssert
+    ~hasEntryWithNameStartingWith(prefix: String) JarAssert
+    ~hasUnpackEntryWithNameStartingWith(prefix: String) JarAssert
+    ~manifest(consumer: Consumer<ManifestAssert>) JarAssert
+    ~withEntries(jarFile: JarFile, entries: Consumer<Stream<JarEntry>>)
+    ~withJarFile(consumer: Consumer<JarFile>)
+  }
+  class java_org_springframework_boot_maven_AbstractArchiveIntegrationTests_JarAssert_ManifestAssert["AbstractArchiveIntegrationTests.JarAssert.ManifestAssert"] {
+    -ManifestAssert(actual: Manifest)
+    ~doesNotHaveAttribute(name: String) ManifestAssert
+    ~hasAttribute(name: String, value: String) ManifestAssert
+    ~hasMainClass(expected: String) ManifestAssert
+    ~hasStartClass(expected: String) ManifestAssert
+  }
+  class java_org_springframework_boot_maven_AbstractDependencyFilterMojo["AbstractDependencyFilterMojo"] {
+    <<abstract>>
+    -excludeGroupIds : String
+    -excludes : List<Exclude>
+    -includes : List<Include>
+    #project : MavenProject
+    -cleanFilterConfig(content: String) String
+    #filterDependencies(dependencies: Set<Artifact>) Set<Artifact>
+    #getDependencyURLs() List<URL>
+    -getFilters() FilterArtifacts
+    #setExcludeGroupIds(excludeGroupIds: String)
+    #setExcludes(excludes: List<Exclude>)
+    #setIncludes(includes: List<Include>)
+    #toURL(file: File) URL
+  }
+  class java_org_springframework_boot_maven_AbstractDependencyFilterMojo_ExcludeTestScopeArtifactFilter["AbstractDependencyFilterMojo.ExcludeTestScopeArtifactFilter"] {
+    ~ExcludeTestScopeArtifactFilter()
+    #getArtifactFeature(artifact: Artifact) String
+  }
+  class java_org_springframework_boot_maven_AbstractDependencyFilterMojo_RuntimeArtifactFilter["AbstractDependencyFilterMojo.RuntimeArtifactFilter"] {
+    -SCOPES : Collection<String>
+    +include(artifact: Artifact) boolean
+  }
+  class java_org_springframework_boot_maven_AbstractPackagerMojo["AbstractPackagerMojo"] {
+    <<abstract>>
+    -IMPLICIT_LAYERS : org.springframework.boot.loader.tools.Layers
+    -excludeDevtools : boolean
+    +includeSystemScope : boolean
+    -layers : Layers
+    -mainClass : String
+    #project : MavenProject
+    #projectHelper : MavenProjectHelper
+    #session : MavenSession
+    -getAdditionalFilters() ArtifactsFilter[]
+    -getArtifact(classifier: String) Artifact
+    #getConfiguredPackager(supplier: Supplier<P>) P
+    -getCustomLayers(configuration: File) CustomLayers
+    -getDocumentIfAvailable(xmlFile: File) Document
+    #getLayout() LayoutType
+    #getLayoutFactory() LayoutFactory
+    #getLibraries(unpacks: Collection<Dependency>) Libraries
+    #getSourceArtifact(classifier: String) Artifact
+    #getTargetFile(finalName: String, classifier: String, targetDirectory: File) File
+  }
+  class java_org_springframework_boot_maven_AbstractPackagerMojo_LayoutType["AbstractPackagerMojo.LayoutType"] {
+    -layout : Layout
+    ~LayoutType(layout: Layout)
+    +layout() Layout
+  }
+  class java_org_springframework_boot_maven_AbstractRunMojo["AbstractRunMojo"] {
+    <<abstract>>
+    -addResources : boolean
+    -agents : File[]
+    -arguments : String[]
+    -classesDirectory : File
+    -commandlineArguments : String
+    -directories : String[]
+    -environmentVariables : Map<String, String>
+    -jvmArguments : String
+    -mainClass : String
+    -noverify : boolean
+    -profiles : String[]
+    -project : MavenProject
+    -session : MavenSession
+    -skip : boolean
+    -systemPropertyVariables : Map<String, String>
+    -toolchainManager : ToolchainManager
+    -useTestClasspath : Boolean
+    -workingDirectory : File
+    -addActiveProfileArgument(arguments: RunArguments)
+    -addAgents(args: List<String>)
+    -addArgs(args: List<String>)
+    -addClasspath(args: List<String>)
+    -addDependencies(urls: List<URL>)
+    -addJvmArgs(args: List<String>)
+    -addProjectClasses(urls: List<URL>)
+    -addResources(urls: List<URL>)
+    -addUserDefinedDirectories(urls: List<URL>)
+    -determineEnvironmentVariables() Map<String, String>
+    +execute()
+    #getClassPathUrls() URL[]
+    -logArguments(message: String, args: String[])
+    #resolveApplicationArguments() RunArguments
+    #resolveEnvVariables() EnvVariables
+    #resolveJvmArguments() RunArguments
+    #run(processExecutor: JavaProcessExecutor, workingDirectory: File, args: List<String>, environmentVariables: Map<String, String>)
+    -run(startClassName: String)
+  }
+  class java_org_springframework_boot_maven_AbstractRunMojo_SystemPropertyFormatter["AbstractRunMojo.SystemPropertyFormatter"] {
+    ~format(key: String, value: String) String
+  }
+  class java_org_springframework_boot_maven_AotTests["AotTests"] {
+    #buildLog(project: File) String
+    ~collectRelativePaths(sourceDirectory: Path) Stream<Path>
+    ~whenAotRunsResourcesAreCopiedToTargetClasses(mavenBuild: MavenBuild)
+    ~whenAotRunsResourcesAreGeneratedAndCopiedToTargetClasses(mavenBuild: MavenBuild)
+    ~whenAotRunsSourcesAreCompiled(mavenBuild: MavenBuild)
+    ~whenAotRunsSourcesAreGenerated(mavenBuild: MavenBuild)
+    ~whenAotRunsWithArgumentsSourcesAreGenerated(mavenBuild: MavenBuild)
+    ~whenAotRunsWithClassProxyClassesAreCopiedToTargetClasses(mavenBuild: MavenBuild)
+    ~whenAotRunsWithClassProxyClassesAreGenerated(mavenBuild: MavenBuild)
+    ~whenAotRunsWithInvalidCompilerArgumentsCompileFails(mavenBuild: MavenBuild)
+    ~whenAotRunsWithJdkProxyResourcesIncludeProxyConfig(mavenBuild: MavenBuild)
+    ~whenAotRunsWithJvmArgumentsSourcesAreGenerated(mavenBuild: MavenBuild)
+    ~whenAotRunsWithProfilesSourcesAreGenerated(mavenBuild: MavenBuild)
+    ~whenAotTestRunsSourcesAndResourcesAreGenerated(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_ArtifactsLibraries["ArtifactsLibraries"] {
+    -SCOPES : Map<String, LibraryScope>
+    -artifacts : Set<Artifact>
+    -includedArtifacts : Set<Artifact>
+    -localProjects : Collection<MavenProject>
+    -log : Log
+    -unpacks : Collection<Dependency>
+    +ArtifactsLibraries(artifacts: Set<Artifact>, includedArtifacts: Set<Artifact>, localProjects: Collection<MavenProject>, unpacks: Collection<Dependency>, log: Log)
+    +ArtifactsLibraries(artifacts: Set<Artifact>, localProjects: Collection<MavenProject>, unpacks: Collection<Dependency>, log: Log)
+    +doWithLibraries(callback: LibraryCallback)
+    -getDuplicates(artifacts: Set<Artifact>) Set<String>
+    -getFileName(artifact: Artifact) String
+    -isLocal(artifact: Artifact) boolean
+    -isUnpackRequired(artifact: Artifact) boolean
+  }
+  class java_org_springframework_boot_maven_ArtifactsLibraries_ArtifactLibraryCoordinates["ArtifactsLibraries.ArtifactLibraryCoordinates"] {
+    -artifact : Artifact
+    ~ArtifactLibraryCoordinates(artifact: Artifact)
+    +getArtifactId() String
+    +getGroupId() String
+    +getVersion() String
+    +toString() String
+  }
+  class java_org_springframework_boot_maven_ArtifactsLibrariesTests["ArtifactsLibrariesTests"] {
+    -artifact : Artifact
+    -artifactHandler : ArtifactHandler
+    -artifacts : Set<Artifact>
+    -callback : LibraryCallback
+    -file : File
+    -libraryCaptor : ArgumentCaptor<Library>
+    -libs : ArtifactsLibraries
+    ~artifactForLocalProjectProducesLocalLibrary()
+    ~attachedArtifactForLocalProjectProducesLocalLibrary()
+    ~callbackForJars()
+    ~callbackWithUnpack()
+    ~libraryCoordinatesVersionUsesBaseVersionOfArtifact()
+    ~nonIncludedArtifact()
+    ~renamesDuplicates()
+    ~setup()
+  }
+  class java_org_springframework_boot_maven_BuildImageForkMojo["BuildImageForkMojo"]
+  class java_org_springframework_boot_maven_BuildImageMojo["BuildImageMojo"] {
+    <<abstract>>
+    -classifier : String
+    ~cleanCache : Boolean
+    -docker : Docker
+    -finalName : String
+    -image : Image
+    ~imageBuilder : String
+    ~imageName : String
+    -layout : LayoutType
+    -layoutFactory : LayoutFactory
+    ~network : String
+    ~publish : Boolean
+    ~pullPolicy : PullPolicy
+    ~runImage : String
+    -skip : boolean
+    -sourceDirectory : File
+    -buildImage()
+    -customize(request: BuildRequest) BuildRequest
+    -customizeCreator(request: BuildRequest) BuildRequest
+    +execute()
+    -getApplicationContent(owner: Owner, libraries: Libraries, imagePackager: ImagePackager) TarArchive
+    -getArchiveFile() File
+    -getBackupFile() File
+    -getBuildRequest(libraries: Libraries) BuildRequest
+    #getLayout() LayoutType
+    #getLayoutFactory() LayoutFactory
+  }
+  class java_org_springframework_boot_maven_BuildImageMojo_MojoBuildLog["BuildImageMojo.MojoBuildLog"] {
+    -THRESHOLD : long
+    -log : Supplier<Log>
+    ~MojoBuildLog(log: Supplier<Log>)
+    #getProgressConsumer(message: String) Consumer<TotalProgressEvent>
+    #log(message: String)
+  }
+  class java_org_springframework_boot_maven_BuildImageMojo_MojoBuildLog_ProgressLog["BuildImageMojo.MojoBuildLog.ProgressLog"] {
+    -last : long
+    -message : String
+    ~ProgressLog(message: String)
+    +accept(progress: TotalProgressEvent)
+    -log(percent: int)
+  }
+  class java_org_springframework_boot_maven_BuildImageMojo_PackagedTarArchive["BuildImageMojo.PackagedTarArchive"] {
+    ~NORMALIZED_MOD_TIME : long
+    -libraries : Libraries
+    -owner : Owner
+    -packager : ImagePackager
+    ~PackagedTarArchive(owner: Owner, libraries: Libraries, packager: ImagePackager)
+    -convert(entry: ZipEntry) TarArchiveEntry
+    -write(jarEntry: ZipEntry, entryWriter: EntryWriter, tar: TarArchiveOutputStream)
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_maven_BuildImageNoForkMojo["BuildImageNoForkMojo"]
+  class java_org_springframework_boot_maven_BuildImageRegistryIntegrationTests["BuildImageRegistryIntegrationTests"] {
+    ~dockerClient : DockerClient
+    ~registry : RegistryContainer
+    ~registryAddress : String
+    ~setUp()
+    ~whenBuildImageIsInvokedWithPublish(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_BuildImageRegistryIntegrationTests_RegistryContainer["BuildImageRegistryIntegrationTests.RegistryContainer"] {
+    ~RegistryContainer()
+  }
+  class java_org_springframework_boot_maven_BuildImageTests["BuildImageTests"] {
+    -deleteVolumes()
+    ~failsWhenBuildImageIsInvokedOnMultiModuleProjectWithBuildImageGoal(mavenBuild: MavenBuild)
+    ~failsWhenBuilderFails(mavenBuild: MavenBuild)
+    ~failsWhenCachesAreConfiguredTwice(mavenBuild: MavenBuild)
+    ~failsWhenFinalNameIsMisconfigured(mavenBuild: MavenBuild)
+    ~failsWithBuildpackNotInBuilder(mavenBuild: MavenBuild)
+    -randomString() String
+    -removeImage(name: String, version: String)
+    ~whenBuildImageIsInvokedOnMultiModuleProjectWithPackageGoal(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedOnTheCommandLineWithoutRepackageTheArchiveIsRepackagedOnTheFly(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithBinding(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithBuildpacks(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithClassifierAndRepackageTheExistingArchiveIsUsed(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithClassifierSourceAndRepackageTheExistingArchiveIsUsed(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithClassifierSourceWithoutRepackageTheArchiveIsRepackagedOnTheFly(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithClassifierWithoutRepackageTheArchiveIsRepackagedOnTheFly(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithCommandLineParameters(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithCustomBuilderImageAndRunImage(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithCustomImageName(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithEmptyEnvEntry(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithNetworkModeNone(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithRepackageTheExistingArchiveIsUsed(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithTags(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithVolumeCaches(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithWarPackaging(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithZipPackaging(mavenBuild: MavenBuild)
+    ~whenBuildImageIsInvokedWithoutRepackageTheArchiveIsRepackagedOnTheFly(mavenBuild: MavenBuild)
+    -writeLongNameResource(project: File)
+  }
+  class java_org_springframework_boot_maven_BuildInfoIntegrationTests["BuildInfoIntegrationTests"] {
+    -buildInfo(buildInfo: Consumer<AssertProvider<BuildInfoAssert>>) ProjectCallback
+    -buildInfo(location: String, buildInfo: Consumer<AssertProvider<BuildInfoAssert>>) ProjectCallback
+    -buildInfo(project: File, buildInfo: String) AssertProvider<BuildInfoAssert>
+    ~buildInfoPropertiesAreGenerated(mavenBuild: MavenBuild)
+    ~buildInfoPropertiesAreGeneratedToCustomOutputLocation(mavenBuild: MavenBuild)
+    ~generatedBuildInfoIncludesAdditionalProperties(mavenBuild: MavenBuild)
+    ~generatedBuildInfoReproducible(mavenBuild: MavenBuild)
+    ~generatedBuildInfoUsesCustomBuildTime(mavenBuild: MavenBuild)
+    ~whenBuildPropertiesAreExcludedTheyDoNotAppearInGeneratedBuildInfo(mavenBuild: MavenBuild)
+    ~whenBuildTimeIsDisabledIfDoesNotAppearInGeneratedBuildInfo(mavenBuild: MavenBuild)
+    ~whenBuildTimeIsExcludedIfDoesNotAppearInGeneratedBuildInfo(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_BuildInfoIntegrationTests_BuildInfoAssert["BuildInfoIntegrationTests.BuildInfoAssert"] {
+    -BuildInfoAssert(actual: File)
+    ~containsBuildTime() BuildInfoAssert
+    ~doesNotContainBuildArtifact() BuildInfoAssert
+    ~doesNotContainBuildGroup() BuildInfoAssert
+    ~doesNotContainBuildName() BuildInfoAssert
+    ~doesNotContainBuildTime() BuildInfoAssert
+    ~doesNotContainBuildVersion() BuildInfoAssert
+    ~hasBuildArtifact(expected: String) BuildInfoAssert
+    ~hasBuildGroup(expected: String) BuildInfoAssert
+    ~hasBuildName(expected: String) BuildInfoAssert
+    ~hasBuildTime(expected: String) BuildInfoAssert
+    ~hasBuildVersion(expected: String) BuildInfoAssert
+    -loadProperties(file: File) Properties
+  }
+  class java_org_springframework_boot_maven_BuildInfoMojo["BuildInfoMojo"] {
+    -additionalProperties : Map<String, String>
+    -buildContext : BuildContext
+    -excludeInfoProperties : List<String>
+    -outputFile : File
+    -project : MavenProject
+    -session : MavenSession
+    -time : String
+    -applyExclusions(source: Map<String, String>) Map<String, String>
+    +execute()
+    -getBuildTime() Instant
+    -getIfNotExcluded(name: String, value: T) T
+    -getProjectDetails() ProjectDetails
+  }
+  class java_org_springframework_boot_maven_CacheInfo["CacheInfo"] {
+    -cache : Cache
+    +CacheInfo()
+    ~CacheInfo(volumeCacheInfo: VolumeCacheInfo)
+    ~asCache() Cache
+    +setVolume(info: VolumeCacheInfo)
+  }
+  class java_org_springframework_boot_maven_CacheInfo_VolumeCacheInfo["CacheInfo.VolumeCacheInfo"] {
+    -name : String
+    +VolumeCacheInfo()
+    ~VolumeCacheInfo(name: String)
+    +getName() String
+    ~setName(name: String)
+  }
+  class java_org_springframework_boot_maven_CommandLineBuilder["CommandLineBuilder"] {
+    -arguments : List<String>
+    -classpathElements : List<URL>
+    -mainClass : String
+    -options : List<String>
+    -CommandLineBuilder(mainClass: String)
+    ~build() List<String>
+    ~forMainClass(mainClass: String) CommandLineBuilder
+    ~withArguments() CommandLineBuilder
+    ~withClasspath() CommandLineBuilder
+    ~withJvmArguments() CommandLineBuilder
+    ~withSystemProperties(systemProperties: Map<String, String>) CommandLineBuilder
+  }
+  class java_org_springframework_boot_maven_CommandLineBuilder_ClasspathBuilder["CommandLineBuilder.ClasspathBuilder"] {
+    ~build(classpathElements: List<URL>) String
+    -toFile(element: URL) File
+  }
+  class java_org_springframework_boot_maven_CommandLineBuilder_SystemPropertyFormatter["CommandLineBuilder.SystemPropertyFormatter"] {
+    ~format(key: String, value: String) String
+  }
+  class java_org_springframework_boot_maven_CommandLineBuilderTests["CommandLineBuilderTests"] {
+    +CLASS_NAME : String
+    ~buildWithJvmArgument()
+    ~buildWithNullArgumentsIsIgnored()
+    ~buildWithNullIntermediateArgumentIsIgnored()
+    ~buildWithNullIntermediateJvmArgumentIsIgnored()
+    ~buildWithNullJvmArgumentsIsIgnored()
+    ~buildWithNullSystemPropertyIsIgnored()
+    ~buildWithSystemProperty()
+  }
+  class java_org_springframework_boot_maven_CustomLayersProvider["CustomLayersProvider"] {
+    -getApplicationSelectors(root: Element) List<ContentSelector<String>>
+    -getChildElement(element: Element, tagName: String) Element
+    -getChildNodeTextContent(element: Element, tagName: String) List<String>
+    ~getLayers(document: Document) CustomLayers
+    -getLayers(root: Element) List<Layer>
+    -getLibrarySelector(element: Element, filterFactory: Function<String, ContentFilter<Library>>) ContentSelector<Library>
+    -getLibrarySelectors(root: Element) List<ContentSelector<Library>>
+    -getSelector(element: Element, filterFactory: Function<String, ContentFilter<T>>) ContentSelector<T>
+    -getSelectors(root: Element, elementName: String, selectorFactory: Function<Element, ContentSelector<T>>) List<ContentSelector<T>>
+    -loadSchema() Schema
+    -validate(document: Document)
+  }
+  class java_org_springframework_boot_maven_CustomLayersProviderTests["CustomLayersProviderTests"] {
+    -customLayersProvider : CustomLayersProvider
+    -getDocument(resourceName: String) Document
+    ~getLayerResolverWhenDocumentContainsLibraryLayerWithNoFilters()
+    ~getLayerResolverWhenDocumentContainsResourceLayerWithNoFilters()
+    ~getLayerResolverWhenDocumentValid()
+    -mockLibrary(name: String, groupId: String, version: String) Library
+    ~setup()
+  }
+  class java_org_springframework_boot_maven_DependencyFilter["DependencyFilter"] {
+    <<abstract>>
+    -filters : List<? extends FilterableDependency>
+    +DependencyFilter(dependencies: List<? extends FilterableDependency>)
+    #equals(artifact: Artifact, dependency: FilterableDependency) boolean
+    #filter(artifact: Artifact) boolean
+    +filter(artifacts: Set<Artifact>) Set<Artifact>
+    #getFilters() List<? extends FilterableDependency>
+  }
+  class java_org_springframework_boot_maven_DependencyFilterMojoTests["DependencyFilterMojoTests"] {
+    ~temp : Path
+    -createArtifact(groupId: String, artifactId: String) Artifact
+    -createArtifact(groupId: String, artifactId: String, scope: String) Artifact
+    -createArtifact(groupId: String, artifactId: String, scope: String, jarType: String) Artifact
+    -createArtifactFile(jarType: String) File
+    ~excludeByJarType()
+    ~filterDependencies()
+    ~filterExcludeKeepOrder()
+    ~filterGroupIdExactMatch()
+    ~filterGroupIdKeepOrder()
+    ~filterScopeKeepOrder()
+  }
+  class java_org_springframework_boot_maven_DependencyFilterMojoTests_TestableDependencyFilterMojo["DependencyFilterMojoTests.TestableDependencyFilterMojo"] {
+    -additionalFilters : ArtifactsFilter[]
+    -TestableDependencyFilterMojo(excludes: List<Exclude>, excludeGroupIds: String)
+    +execute()
+    ~filterDependencies() Set<Artifact>
+  }
+  class java_org_springframework_boot_maven_Docker["Docker"] {
+    -bindHostToBuilder : boolean
+    -builderRegistry : DockerRegistry
+    -certPath : String
+    -host : String
+    -publishRegistry : DockerRegistry
+    -tlsVerify : boolean
+    ~asDockerConfiguration() DockerConfiguration
+    -customizeBuilderAuthentication(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    -customizeHost(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    -customizePublishAuthentication(dockerConfiguration: DockerConfiguration) DockerConfiguration
+    ~getBuilderRegistry() DockerRegistry
+    +getCertPath() String
+    +getHost() String
+    ~getPublishRegistry() DockerRegistry
+    +isBindHostToBuilder() boolean
+    +isTlsVerify() boolean
+    ~setBindHostToBuilder(bindHostToBuilder: boolean)
+    ~setBuilderRegistry(builderRegistry: DockerRegistry)
+    ~setCertPath(certPath: String)
+    ~setHost(host: String)
+    ~setPublishRegistry(builderRegistry: DockerRegistry)
+    ~setTlsVerify(tlsVerify: boolean)
+  }
+  class java_org_springframework_boot_maven_Docker_DockerRegistry["Docker.DockerRegistry"] {
+    -email : String
+    -password : String
+    -token : String
+    -url : String
+    -username : String
+    +DockerRegistry()
+    +DockerRegistry(token: String)
+    +DockerRegistry(username: String, password: String, url: String, email: String)
+    +getEmail() String
+    +getPassword() String
+    +getToken() String
+    ~getUrl() String
+    +getUsername() String
+    ~hasTokenAuth() boolean
+    ~hasUserAuth() boolean
+    ~isEmpty() boolean
+    ~setEmail(email: String)
+    ~setPassword(password: String)
+    ~setToken(token: String)
+    ~setUrl(url: String)
+    ~setUsername(username: String)
+  }
+  class java_org_springframework_boot_maven_DockerTests["DockerTests"] {
+    ~asDockerConfigurationWithBindHostToBuilder()
+    ~asDockerConfigurationWithDefaults()
+    ~asDockerConfigurationWithHostConfiguration()
+    ~asDockerConfigurationWithIncompleteBuilderUserAuthFails()
+    ~asDockerConfigurationWithIncompletePublishUserAuthFails()
+    ~asDockerConfigurationWithTokenAuth()
+    ~asDockerConfigurationWithUserAndTokenAuthFails()
+    ~asDockerConfigurationWithUserAuth()
+    ~decoded(value: String) String
+  }
+  class java_org_springframework_boot_maven_EclipseM2eIntegrationTests["EclipseM2eIntegrationTests"] {
+    -isPomFile(file: File) boolean
+    ~pluginPomIncludesOptionalShadeDependency()
+  }
+  class java_org_springframework_boot_maven_EnvVariables["EnvVariables"] {
+    -variables : Map<String, String>
+    ~EnvVariables(variables: Map<String, String>)
+    ~asArray() String[]
+    ~asMap() Map<String, String>
+    -getValue(value: String) String
+    -parseEnvVariables(args: Map<String, String>) Map<String, String>
+  }
+  class java_org_springframework_boot_maven_EnvVariablesTests["EnvVariablesTests"] {
+    ~asArray()
+    ~asMap()
+    ~asNull()
+    -getTestArgs() Map<String, String>
+  }
+  class java_org_springframework_boot_maven_Exclude["Exclude"]
+  class java_org_springframework_boot_maven_ExcludeFilter["ExcludeFilter"] {
+    +ExcludeFilter()
+    +ExcludeFilter(excludes: List<Exclude>)
+    #filter(artifact: Artifact) boolean
+  }
+  class java_org_springframework_boot_maven_ExcludeFilterTests["ExcludeFilterTests"] {
+    -createArtifact(groupId: String, artifactId: String) Artifact
+    -createArtifact(groupId: String, artifactId: String, classifier: String) Artifact
+    -createExclude(groupId: String, artifactId: String) Exclude
+    -createExclude(groupId: String, artifactId: String, classifier: String) Exclude
+    ~excludeArtifactIdNoMatch()
+    ~excludeClassifier()
+    ~excludeClassifierNoMatch()
+    ~excludeClassifierNoTargetClassifier()
+    ~excludeGroupIdNoMatch()
+    ~excludeMulti()
+    ~excludeSimple()
+  }
+  class java_org_springframework_boot_maven_FilterableDependency["FilterableDependency"] {
+    <<abstract>>
+    -artifactId : String
+    -classifier : String
+    -groupId : String
+    ~getArtifactId() String
+    ~getClassifier() String
+    ~getGroupId() String
+    ~setArtifactId(artifactId: String)
+    ~setClassifier(classifier: String)
+    ~setGroupId(groupId: String)
+  }
+  class java_org_springframework_boot_maven_Image["Image"] {
+    ~bindings : List<String>
+    ~buildCache : CacheInfo
+    ~builder : String
+    ~buildpacks : List<String>
+    ~cleanCache : Boolean
+    ~env : Map<String, String>
+    ~launchCache : CacheInfo
+    ~name : String
+    ~network : String
+    ~publish : Boolean
+    ~pullPolicy : PullPolicy
+    ~runImage : String
+    ~tags : List<String>
+    ~verboseLogging : boolean
+    -customize(request: BuildRequest) BuildRequest
+    ~getBuildRequest(artifact: Artifact, applicationContent: Function<Owner, TarArchive>) BuildRequest
+    +getBuilder() String
+    +getCleanCache() Boolean
+    +getEnv() Map<String, String>
+    +getName() String
+    +getNetwork() String
+    -getOrDeduceName(artifact: Artifact) ImageReference
+    +getPublish() Boolean
+    +getPullPolicy() PullPolicy
+    +getRunImage() String
+    +isVerboseLogging() boolean
+    ~setBuilder(builder: String)
+    ~setCleanCache(cleanCache: Boolean)
+    ~setName(name: String)
+    +setNetwork(network: String)
+    ~setPublish(publish: Boolean)
+    ~setPullPolicy(pullPolicy: PullPolicy)
+    ~setRunImage(runImage: String)
+  }
+  class java_org_springframework_boot_maven_ImageTests["ImageTests"] {
+    -createArtifact() Artifact
+    ~getBuildRequestWhenHasBindingsUsesBindings()
+    ~getBuildRequestWhenHasBuildVolumeCacheUsesCache()
+    ~getBuildRequestWhenHasBuilderUsesBuilder()
+    ~getBuildRequestWhenHasBuildpacksUsesBuildpacks()
+    ~getBuildRequestWhenHasCleanCacheUsesCleanCache()
+    ~getBuildRequestWhenHasEnvUsesEnv()
+    ~getBuildRequestWhenHasLaunchVolumeCacheUsesCache()
+    ~getBuildRequestWhenHasPublishUsesPublish()
+    ~getBuildRequestWhenHasPullPolicyUsesPullPolicy()
+    ~getBuildRequestWhenHasRunImageUsesRunImage()
+    ~getBuildRequestWhenHasTagsUsesTags()
+    ~getBuildRequestWhenHasVerboseLoggingUsesVerboseLogging()
+    ~getBuildRequestWhenNameIsNullDeducesName()
+    ~getBuildRequestWhenNameIsSetUsesName()
+    ~getBuildRequestWhenNetworkUsesNetwork()
+    ~getBuildRequestWhenNoCustomizationsUsesDefaults()
+    -mockApplicationContent() Function<Owner, TarArchive>
+  }
+  class java_org_springframework_boot_maven_Include["Include"]
+  class java_org_springframework_boot_maven_IncludeFilter["IncludeFilter"] {
+    +IncludeFilter(includes: List<Include>)
+    #filter(artifact: Artifact) boolean
+  }
+  class java_org_springframework_boot_maven_IncludeFilterTests["IncludeFilterTests"] {
+    -createArtifact(groupId: String, artifactId: String) Artifact
+    -createArtifact(groupId: String, artifactId: String, classifier: String) Artifact
+    -createInclude(groupId: String, artifactId: String) Include
+    -createInclude(groupId: String, artifactId: String, classifier: String) Include
+    ~includeArtifactIdNoMatch()
+    ~includeClassifier()
+    ~includeClassifierNoMatch()
+    ~includeClassifierNoTargetClassifier()
+    ~includeGroupIdNoMatch()
+    ~includeMulti()
+    ~includeSimple()
+  }
+  class java_org_springframework_boot_maven_JarIntegrationTests["JarIntegrationTests"] {
+    -buildJarWithOutputTimestamp(mavenBuild: MavenBuild) String
+    #getLayersIndexLocation() String
+    ~repackagedJarContainsClasspathIndex(mavenBuild: MavenBuild)
+    ~repackagedJarContainsTheLayersIndexByDefault(mavenBuild: MavenBuild)
+    ~whenAClassifierAndAnOutputDirectoryAreConfiguredTheRepackagedJarHasAClassifierAndIsWrittenToTheOutputDirectory(mavenBuild: MavenBuild)
+    ~whenAClassifierIsConfiguredTheRepackagedJarHasAClassifierAndBothItAndTheOriginalAreInstalled(mavenBuild: MavenBuild)
+    ~whenACustomLaunchScriptIsConfiguredItAppearsInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenADependencyHasSystemScopeAndInclusionOfSystemScopeDependenciesIsEnabledItIsIncludedInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenADependencyHasSystemScopeItIsNotIncludedInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenADependencyHasTestScopeItIsNotIncludedInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenAGroupIsExcludedNoEntriesInThatGroupAppearInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenAJarIsBuiltWithLibrariesWithConflictingNamesTheyAreMadeUniqueUsingTheirGroupIds(mavenBuild: MavenBuild)
+    ~whenAJarIsExecutableItBeginsWithTheDefaultLaunchScript(mavenBuild: MavenBuild)
+    ~whenALayoutIsConfiguredTheSpecifiedLayoutIsUsed(mavenBuild: MavenBuild)
+    ~whenAProjectIsBuiltWithALayoutPropertyTheSpecifiedLayoutIsUsed(mavenBuild: MavenBuild)
+    ~whenAProjectUsesKotlinItsModuleMetadataIsRepackagedIntoBootInfClasses(mavenBuild: MavenBuild)
+    ~whenAProjectUsesPomPackagingRepackagingIsSkipped(mavenBuild: MavenBuild)
+    ~whenAnEntryIsExcludedItDoesNotAppearInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenAnOutputDirectoryIsConfiguredTheRepackagedJarIsWrittenToIt(mavenBuild: MavenBuild)
+    ~whenAttachIsDisabledOnlyTheOriginalJarIsInstalled(mavenBuild: MavenBuild)
+    ~whenBothJarsHaveTheSameClassifierAndAttachIsDisabledOnlyTheOriginalJarIsInstalled(mavenBuild: MavenBuild)
+    ~whenBothJarsHaveTheSameClassifierRepackagingIsDoneInPlaceAndOnlyRepackagedJarIsInstalled(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedInPlaceOnlyRepackagedJarIsInstalled(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithACustomLayoutTheJarUsesTheLayout(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithOutputTimestampConfiguredThenJarIsReproducible(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithOutputTimestampConfiguredThenLibrariesAreSorted(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithTheCustomLayers(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithTheLayersDisabledDoesNotContainLayersIndex(mavenBuild: MavenBuild)
+    ~whenJarIsRepackagedWithTheLayersEnabledAndLayerToolsExcluded(mavenBuild: MavenBuild)
+    ~whenRepackagingIsSkippedTheJarIsNotRepackaged(mavenBuild: MavenBuild)
+    ~whenRequiresUnpackConfigurationIsProvidedItIsReflectedInTheRepackagedJar(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_JarTypeFilter["JarTypeFilter"] {
+    -EXCLUDED_JAR_TYPES : Set<String>
+    ~JarTypeFilter()
+    #filter(artifact: Artifact) boolean
+  }
+  class java_org_springframework_boot_maven_JarTypeFilterTests["JarTypeFilterTests"] {
+    ~temp : Path
+    -createArtifact(springBootJarType: String) Artifact
+    -createArtifactWithNoManifest() Artifact
+    -mockArtifact(jarPath: Path) Artifact
+    ~whenArtifactHasAnnotationProcessorJarTypeThenItIsExcluded()
+    ~whenArtifactHasDependenciesStarterJarTypeThenItIsExcluded()
+    ~whenArtifactHasJarTypeThatIsNotExcludedThenItIsIncluded()
+    ~whenArtifactHasNoJarTypeThenItIsIncluded()
+    ~whenArtifactHasNoManifestFileThenItIsIncluded()
+  }
+  class java_org_springframework_boot_maven_JavaCompilerPluginConfiguration["JavaCompilerPluginConfiguration"] {
+    -project : MavenProject
+    ~JavaCompilerPluginConfiguration(project: MavenProject)
+    -getConfigurationValue(propertyName: String) String
+    -getNodeValue(dom: Xpp3Dom) String
+    -getPropertyValue(propertyName: String) String
+    ~getReleaseVersion() String
+    ~getSourceMajorVersion() String
+    ~getTargetMajorVersion() String
+    -majorVersionFor(version: String) String
+  }
+  class java_org_springframework_boot_maven_JavaCompilerPluginConfigurationTests["JavaCompilerPluginConfigurationTests"] {
+    -plugin : Plugin
+    -project : MavenProject
+    -buildConfigurationDom() Xpp3Dom
+    ~setUp()
+    ~versionsAreNullWithNoConfiguration()
+    ~versionsAreReturnedFromConfiguration()
+    ~versionsAreReturnedFromProperties()
+  }
+  class java_org_springframework_boot_maven_JavaProcessExecutor["JavaProcessExecutor"] {
+    -EXIT_CODE_SIGINT : int
+    -mavenSession : MavenSession
+    -runProcessCustomizer : Consumer<RunProcess>
+    -toolchainManager : ToolchainManager
+    ~JavaProcessExecutor(mavenSession: MavenSession, toolchainManager: ToolchainManager)
+    -JavaProcessExecutor(mavenSession: MavenSession, toolchainManager: ToolchainManager, runProcessCustomizer: Consumer<RunProcess>)
+    -getJavaExecutable() String
+    -hasTerminatedSuccessfully(exitCode: int) boolean
+    ~run(workingDirectory: File, args: List<String>, environmentVariables: Map<String, String>) int
+    ~runAsync(workingDirectory: File, args: List<String>, environmentVariables: Map<String, String>) RunProcess
+    ~withRunProcessCustomizer(customizer: Consumer<RunProcess>) JavaProcessExecutor
+  }
+  class java_org_springframework_boot_maven_Layers["Layers"] {
+    -configuration : File
+    -enabled : boolean
+    -includeLayerTools : boolean
+    +getConfiguration() File
+    +isEnabled() boolean
+    +isIncludeLayerTools() boolean
+    +setConfiguration(configuration: File)
+  }
+  class java_org_springframework_boot_maven_LoggingMainClassTimeoutWarningListener["LoggingMainClassTimeoutWarningListener"] {
+    -log : Supplier<Log>
+    ~LoggingMainClassTimeoutWarningListener(log: Supplier<Log>)
+    +handleTimeoutWarning(duration: long, mainMethod: String)
+  }
+  class java_org_springframework_boot_maven_MatchingGroupIdFilter["MatchingGroupIdFilter"] {
+    +MatchingGroupIdFilter(exclude: String)
+    #getArtifactFeature(artifact: Artifact) String
+  }
+  class java_org_springframework_boot_maven_MavenBuild["MavenBuild"] {
+    -goals : List<String>
+    -home : File
+    -pomReplacements : Map<String, String>
+    -preparation : ProjectCallback
+    -projectDir : File
+    -properties : Properties
+    -temp : File
+    ~MavenBuild(home: File)
+    -createTempDirectory() File
+    ~execute(callback: ProjectCallback)
+    -execute(callback: ProjectCallback, expectedExitCode: int)
+    ~executeAndFail(callback: ProjectCallback)
+    -getPomReplacements() Map<String, String>
+    ~goals() MavenBuild
+    ~prepare(callback: ProjectCallback) MavenBuild
+    ~project(project: String) MavenBuild
+    ~systemProperty(name: String, value: String) MavenBuild
+  }
+  class java_org_springframework_boot_maven_MavenBuild_ProjectCallback["MavenBuild.ProjectCallback"] {
+    <<interface>>
+    ~doWith(project: File)
+  }
+  class java_org_springframework_boot_maven_MavenBuildExtension["MavenBuildExtension"] {
+    +provideTestTemplateInvocationContexts(context: ExtensionContext) Stream<TestTemplateInvocationContext>
+    +supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_maven_MavenBuildExtension_MavenBuildParameterResolver["MavenBuildExtension.MavenBuildParameterResolver"] {
+    -mavenHome : Path
+    -MavenBuildParameterResolver(mavenHome: Path)
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_maven_MavenBuildExtension_MavenVersionTestTemplateInvocationContext["MavenBuildExtension.MavenVersionTestTemplateInvocationContext"] {
+    -mavenHome : Path
+    -MavenVersionTestTemplateInvocationContext(mavenHome: Path)
+    +getAdditionalExtensions() List<Extension>
+    +getDisplayName(invocationIndex: int) String
+  }
+  class java_org_springframework_boot_maven_ProcessAotMojo["ProcessAotMojo"] {
+    -AOT_PROCESSOR_CLASS_NAME : String
+    -arguments : String[]
+    -classesDirectory : File
+    -generatedClasses : File
+    -generatedResources : File
+    -generatedSources : File
+    -mainClass : String
+    -profiles : String[]
+    #executeAot()
+    -getAotArguments(applicationClass: String) String[]
+    -getClassPath() URL[]
+    -resolveArguments() RunArguments
+  }
+  class java_org_springframework_boot_maven_ProcessTestAotMojo["ProcessTestAotMojo"] {
+    -AOT_PROCESSOR_CLASS_NAME : String
+    -JUNIT_PLATFORM_COMMONS_ARTIFACT_ID : String
+    -JUNIT_PLATFORM_GROUP_ID : String
+    -JUNIT_PLATFORM_LAUNCHER_ARTIFACT_ID : String
+    -classesDirectory : File
+    -generatedClasses : File
+    -generatedResources : File
+    -generatedSources : File
+    -generatedTestClasses : File
+    -localRepository : ArtifactRepository
+    -remoteRepositories : List<ArtifactRepository>
+    -repositorySystem : RepositorySystem
+    -resolutionErrorHandler : ResolutionErrorHandler
+    -testClassesDirectory : File
+    -addJUnitPlatformLauncher(classPath: URL[]) URL[]
+    #executeAot()
+    -getAotArguments() String[]
+    #getClassPath(includeJUnitPlatformLauncher: boolean) URL[]
+    -getJUnitPlatformVersion() String
+    -resolveArtifact(artifact: Artifact) ArtifactResolutionResult
+  }
+  class java_org_springframework_boot_maven_PropertiesMergingResourceTransformer["PropertiesMergingResourceTransformer"] {
+    -data : Properties
+    -resource : String
+    -time : long
+    +canTransformResource(resource: String) boolean
+    +getData() Properties
+    +getResource() String
+    +hasTransformedResource() boolean
+    +modifyOutputStream(os: JarOutputStream)
+    -process(name: String, value: String)
+    +processResource(resource: String, inputStream: InputStream, relocators: List<Relocator>)
+    +processResource(resource: String, inputStream: InputStream, relocators: List<Relocator>, time: long)
+    +setResource(resource: String)
+  }
+  class java_org_springframework_boot_maven_PropertiesMergingResourceTransformerTests["PropertiesMergingResourceTransformerTests"] {
+    -transformer : PropertiesMergingResourceTransformer
+    ~testMerge()
+    ~testOutput()
+    ~testProcess()
+  }
+  class java_org_springframework_boot_maven_RepackageMojo["RepackageMojo"] {
+    -WHITE_SPACE_PATTERN : Pattern
+    -attach : boolean
+    -classifier : String
+    -embeddedLaunchScript : File
+    -embeddedLaunchScriptProperties : Properties
+    -executable : boolean
+    -finalName : String
+    -layout : LayoutType
+    -layoutFactory : LayoutFactory
+    -outputDirectory : File
+    -outputTimestamp : String
+    -requiresUnpack : List<Dependency>
+    -skip : boolean
+    -attachArtifact(source: Artifact, target: File)
+    -buildLaunchScriptProperties() Properties
+    +execute()
+    -getLaunchScript() LaunchScript
+    #getLayout() LayoutType
+    #getLayoutFactory() LayoutFactory
+    -getOutputTimestampEpochSeconds() long
+    -getRepackager(source: File) Repackager
+    -parseOutputTimestamp() FileTime
+    -putIfMissing(properties: Properties, key: String)
+    -removeLineBreaks(description: String) String
+    -repackage()
+    -updateArtifact(source: Artifact, target: File, original: File)
+  }
+  class java_org_springframework_boot_maven_RunArguments["RunArguments"] {
+    -NO_ARGS : String[]
+    -args : Deque<String>
+    ~RunArguments(args: String[])
+    ~RunArguments(arguments: String)
+    ~asArray() String[]
+    ~getArgs() Deque<String>
+    -parseArgs(arguments: String) String[]
+  }
+  class java_org_springframework_boot_maven_RunArgumentsTests["RunArgumentsTests"] {
+    -parseArgs(args: String) String[]
+    ~parseArrayContainingEmptyValue()
+    ~parseArrayContainingNullValue()
+    ~parseDebugFlags()
+    ~parseEmpty()
+    ~parseNull()
+    ~parseNullArray()
+    ~parseWithExtraSpaces()
+    ~parseWithNewLinesAndTabs()
+    ~quoteHandledProperly()
+  }
+  class java_org_springframework_boot_maven_RunIntegrationTests["RunIntegrationTests"] {
+    -buildLog(project: File) String
+    ~whenAToolchainIsConfiguredItIsUsedToRunTheApplication(mavenBuild: MavenBuild)
+    ~whenAWorkingDirectoryIsConfiguredTheApplicationIsRunFromThatDirectory(mavenBuild: MavenBuild)
+    ~whenCommandLineSpecifiesJvmArgumentsTheyAreAvailableToTheApplication(mavenBuild: MavenBuild)
+    ~whenCommandLineSpecifiesRunArgumentsContainingCommasTheyArePassedToTheApplicationCorrectly(mavenBuild: MavenBuild)
+    ~whenEnvironmentVariablesAreConfiguredTheyAreAvailableToTheApplication(mavenBuild: MavenBuild)
+    ~whenExclusionsAreConfiguredExcludedDependenciesDoNotAppearOnTheClasspath(mavenBuild: MavenBuild)
+    ~whenJvmArgumentsAreConfiguredTheyAreAvailableToTheApplication(mavenBuild: MavenBuild)
+    ~whenPomAndCommandLineSpecifyJvmArgumentsThenPomOverrides(mavenBuild: MavenBuild)
+    ~whenPomAndCommandLineSpecifyRunArgumentsThenPomOverrides(mavenBuild: MavenBuild)
+    ~whenPomSpecifiesRunArgumentsContainingCommasTheyArePassedToTheApplicationCorrectly(mavenBuild: MavenBuild)
+    ~whenProfilesAreConfiguredTheyArePassedToTheApplication(mavenBuild: MavenBuild)
+    ~whenSystemPropertiesAndJvmArgumentsAreConfiguredTheyAreAvailableToTheApplication(mavenBuild: MavenBuild)
+    ~whenTheRunGoalIsExecutedTheApplicationIsForkedWithOptimizedJvmArguments(mavenBuild: MavenBuild)
+    ~whenUseTestClasspathIsEnabledTheApplicationHasTestDependenciesOnItsClasspath(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_RunMojo["RunMojo"] {
+    -optimizedLaunch : boolean
+    #resolveJvmArguments() RunArguments
+    #run(processExecutor: JavaProcessExecutor, workingDirectory: File, args: List<String>, environmentVariables: Map<String, String>)
+  }
+  class java_org_springframework_boot_maven_RunMojo_RunProcessKiller["RunMojo.RunProcessKiller"] {
+    -runProcess : RunProcess
+    -RunProcessKiller(runProcess: RunProcess)
+    +run()
+  }
+  class java_org_springframework_boot_maven_SpringApplicationAdminClient["SpringApplicationAdminClient"] {
+    ~DEFAULT_OBJECT_NAME : String
+    -connection : MBeanServerConnection
+    -objectName : ObjectName
+    ~SpringApplicationAdminClient(connection: MBeanServerConnection, jmxName: String)
+    ~connect(port: int) JMXConnector
+    ~isReady() boolean
+    ~stop()
+    -toObjectName(name: String) ObjectName
+  }
+  class java_org_springframework_boot_maven_SpringBootApplicationClassFinder["SpringBootApplicationClassFinder"] {
+    <<abstract>>
+    -SPRING_BOOT_APPLICATION_CLASS_NAME : String
+    ~findSingleClass(classesDirectory: File) String
+  }
+  class java_org_springframework_boot_maven_StartMojo["StartMojo"] {
+    -ENABLE_MBEAN_PROPERTY : String
+    -JMX_NAME_PROPERTY_PREFIX : String
+    -jmxName : String
+    -jmxPort : int
+    -lock : Object
+    -maxAttempts : int
+    -wait : long
+    -doWaitForSpringApplication(connection: MBeanServerConnection)
+    +execute(wait: long, maxAttempts: int, callback: Callable<T>) T
+    #resolveApplicationArguments() RunArguments
+    #resolveJvmArguments() RunArguments
+    #run(processExecutor: JavaProcessExecutor, workingDirectory: File, args: List<String>, environmentVariables: Map<String, String>)
+    -waitForSpringApplication()
+  }
+  class java_org_springframework_boot_maven_StartMojo_CreateJmxConnector["StartMojo.CreateJmxConnector"] {
+    -port : int
+    ~CreateJmxConnector(port: int)
+    +call() JMXConnector
+    -hasCauseWithType(t: Throwable, type: Class<? extends Exception>) boolean
+  }
+  class java_org_springframework_boot_maven_StartStopIntegrationTests["StartStopIntegrationTests"] {
+    -buildLog(project: File) String
+    ~startStopWaitsForApplicationToBeReadyAndThenRequestsShutdown(mavenBuild: MavenBuild)
+    ~whenSkipIsTrueStartAndStopAreSkipped(mavenBuild: MavenBuild)
+  }
+  class java_org_springframework_boot_maven_StopMojo["StopMojo"] {
+    -jmxName : String
+    -jmxPort : int
+    -project : MavenProject
+    -skip : boolean
+    +execute()
+    -stop(connection: MBeanServerConnection)
+  }
+  class java_org_springframework_boot_maven_SystemPropertyFormatterTests["SystemPropertyFormatterTests"] {
+    ~parseEmpty()
+    ~parseKeyWithEmptyValue()
+    ~parseKeyWithOnlySpaces()
+    ~parseKeyWithValue()
+    ~parseOnlyKey()
+  }
+  class java_org_springframework_boot_maven_VersionExtractor["VersionExtractor"] {
+    -VersionExtractor()
+    ~forClass(cls: Class<?>) String
+    -getImplementationVersion(jarFile: JarFile) String
+  }
+  class java_org_springframework_boot_maven_Versions["Versions"] {
+    -versions : Map<String, String>
+    ~Versions()
+    ~asMap() Map<String, String>
+    ~get(name: String) String
+    -loadVersions() Map<String, String>
+  }
+  class java_org_springframework_boot_maven_WarIntegrationTests["WarIntegrationTests"] {
+    -buildWarWithOutputTimestamp(mavenBuild: MavenBuild) String
+    #getLayersIndexLocation() String
+    ~jarDependencyWithCustomFinalNameBuiltInSameReactorIsPackagedUsingArtifactIdAndVersion(mavenBuild: MavenBuild)
+    ~repackagedWarContainsClasspathIndex(mavenBuild: MavenBuild)
+    ~repackagedWarContainsTheLayersIndexByDefault(mavenBuild: MavenBuild)
+    ~warRepackaging(mavenBuild: MavenBuild)
+    ~whenADependencyHasSystemScopeAndInclusionOfSystemScopeDependenciesIsEnabledItIsIncludedInTheRepackagedJar(mavenBuild: MavenBuild)
+    ~whenEntryIsExcludedItShouldNotBePresentInTheRepackagedWar(mavenBuild: MavenBuild)
+    ~whenRequiresUnpackConfigurationIsProvidedItIsReflectedInTheRepackagedWar(mavenBuild: MavenBuild)
+    ~whenWarIsRepackagedWithOutputTimestampConfiguredThenLibrariesAreSorted(mavenBuild: MavenBuild)
+    ~whenWarIsRepackagedWithOutputTimestampConfiguredThenWarIsReproducible(mavenBuild: MavenBuild)
+    ~whenWarIsRepackagedWithTheCustomLayers(mavenBuild: MavenBuild)
+    ~whenWarIsRepackagedWithTheLayersDisabledDoesNotContainLayersIndex(mavenBuild: MavenBuild)
+    ~whenWarIsRepackagedWithTheLayersEnabledAndLayerToolsExcluded(mavenBuild: MavenBuild)
+  }
+  java_org_springframework_boot_maven_AbstractAotMojo --|> java_org_springframework_boot_maven_AbstractDependencyFilterMojo
+  java_org_springframework_boot_maven_AbstractDependencyFilterMojo --> java_org_springframework_boot_maven_Exclude : excludes
+  java_org_springframework_boot_maven_AbstractDependencyFilterMojo --> java_org_springframework_boot_maven_Include : includes
+  java_org_springframework_boot_maven_AbstractPackagerMojo --> java_org_springframework_boot_maven_Layers : layers
+  java_org_springframework_boot_maven_AbstractPackagerMojo --|> java_org_springframework_boot_maven_AbstractDependencyFilterMojo
+  java_org_springframework_boot_maven_AbstractRunMojo --|> java_org_springframework_boot_maven_AbstractDependencyFilterMojo
+  java_org_springframework_boot_maven_ArtifactsLibrariesTests --> java_org_springframework_boot_maven_ArtifactsLibraries : libs
+  java_org_springframework_boot_maven_BuildImageForkMojo --|> java_org_springframework_boot_maven_BuildImageMojo
+  java_org_springframework_boot_maven_BuildImageMojo --> java_org_springframework_boot_maven_AbstractPackagerMojo_LayoutType : layout
+  java_org_springframework_boot_maven_BuildImageMojo --> java_org_springframework_boot_maven_Docker : docker
+  java_org_springframework_boot_maven_BuildImageMojo --> java_org_springframework_boot_maven_Image : image
+  java_org_springframework_boot_maven_BuildImageMojo --|> java_org_springframework_boot_maven_AbstractPackagerMojo
+  java_org_springframework_boot_maven_BuildImageNoForkMojo --|> java_org_springframework_boot_maven_BuildImageMojo
+  java_org_springframework_boot_maven_BuildImageRegistryIntegrationTests --|> java_org_springframework_boot_maven_AbstractArchiveIntegrationTests
+  java_org_springframework_boot_maven_BuildImageTests --|> java_org_springframework_boot_maven_AbstractArchiveIntegrationTests
+  java_org_springframework_boot_maven_CustomLayersProviderTests --> java_org_springframework_boot_maven_CustomLayersProvider : customLayersProvider
+  java_org_springframework_boot_maven_DependencyFilter --> java_org_springframework_boot_maven_FilterableDependency : filters
+  java_org_springframework_boot_maven_DependencyFilterMojoTests_TestableDependencyFilterMojo --|> java_org_springframework_boot_maven_AbstractDependencyFilterMojo
+  java_org_springframework_boot_maven_Docker --> java_org_springframework_boot_maven_Docker_DockerRegistry : builderRegistry
+  java_org_springframework_boot_maven_Docker --> java_org_springframework_boot_maven_Docker_DockerRegistry : publishRegistry
+  java_org_springframework_boot_maven_Exclude --|> java_org_springframework_boot_maven_FilterableDependency
+  java_org_springframework_boot_maven_ExcludeFilter --|> java_org_springframework_boot_maven_DependencyFilter
+  java_org_springframework_boot_maven_Image --> java_org_springframework_boot_maven_CacheInfo : buildCache
+  java_org_springframework_boot_maven_Image --> java_org_springframework_boot_maven_CacheInfo : launchCache
+  java_org_springframework_boot_maven_Include --|> java_org_springframework_boot_maven_FilterableDependency
+  java_org_springframework_boot_maven_IncludeFilter --|> java_org_springframework_boot_maven_DependencyFilter
+  java_org_springframework_boot_maven_JarIntegrationTests --|> java_org_springframework_boot_maven_AbstractArchiveIntegrationTests
+  java_org_springframework_boot_maven_JarTypeFilter --|> java_org_springframework_boot_maven_DependencyFilter
+  java_org_springframework_boot_maven_MavenBuild --> java_org_springframework_boot_maven_MavenBuild_ProjectCallback : preparation
+  java_org_springframework_boot_maven_ProcessAotMojo --|> java_org_springframework_boot_maven_AbstractAotMojo
+  java_org_springframework_boot_maven_ProcessTestAotMojo --|> java_org_springframework_boot_maven_AbstractAotMojo
+  java_org_springframework_boot_maven_PropertiesMergingResourceTransformerTests --* java_org_springframework_boot_maven_PropertiesMergingResourceTransformer : transformer
+  java_org_springframework_boot_maven_RepackageMojo --> java_org_springframework_boot_maven_AbstractPackagerMojo_LayoutType : layout
+  java_org_springframework_boot_maven_RepackageMojo --|> java_org_springframework_boot_maven_AbstractPackagerMojo
+  java_org_springframework_boot_maven_RunMojo --|> java_org_springframework_boot_maven_AbstractRunMojo
+  java_org_springframework_boot_maven_StartMojo --|> java_org_springframework_boot_maven_AbstractRunMojo
+  java_org_springframework_boot_maven_WarIntegrationTests --|> java_org_springframework_boot_maven_AbstractArchiveIntegrationTests

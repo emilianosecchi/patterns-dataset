@@ -1,0 +1,236 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BaggagePropagationIntegrationTests["BaggagePropagationIntegrationTests"] {
+    ~BUSINESS_PROCESS : String
+    ~COUNTRY_CODE : String
+    -assertThatMdcContainsUnsetTraceId()
+    -assertThatTracingContextIsInitialized(autoConfig: AutoConfig)
+    -createSpan(tracer: Tracer) Span
+    -isInvalidBraveTraceId() boolean
+    -isInvalidOtelTraceId() boolean
+    ~setup()
+    ~shouldRemoveEntriesFromMdcForNullSpan(autoConfig: AutoConfig)
+    ~shouldSetEntriesToMdcFromSpanWithBaggage(autoConfig: AutoConfig)
+    -tracer(context: ApplicationContext) Tracer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BaggagePropagationIntegrationTests_AutoConfig["BaggagePropagationIntegrationTests.AutoConfig"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfiguration["BraveAutoConfiguration"] {
+    -BRAVE_BAGGAGE_MANAGER : BraveBaggageManager
+    -DEFAULT_APPLICATION_NAME : String
+    +braveCurrentTraceContext(scopeDecorators: List<CurrentTraceContext.ScopeDecorator>, currentTraceContextCustomizers: List<CurrentTraceContextCustomizer>) CurrentTraceContext
+    ~bravePropagator(tracing: Tracing) BravePropagator
+    +braveSampler(properties: TracingProperties) Sampler
+    ~braveSpanCustomizer(spanCustomizer: SpanCustomizer) BraveSpanCustomizer
+    +braveTracer(tracing: Tracing) brave.Tracer
+    ~braveTracerBridge(tracer: brave.Tracer, currentTraceContext: CurrentTraceContext) BraveTracer
+    +braveTracing(environment: Environment, spanHandlers: List<SpanHandler>, tracingCustomizers: List<TracingCustomizer>, currentTraceContext: CurrentTraceContext, propagationFactory: Factory, sampler: Sampler) Tracing
+    ~compositeSpanHandler(predicates: ObjectProvider<SpanExportingPredicate>, reporters: ObjectProvider<SpanReporter>, filters: ObjectProvider<SpanFilter>) CompositeSpanHandler
+    ~currentSpanCustomizer(tracing: Tracing) CurrentSpanCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfiguration_BraveBaggageConfiguration["BraveAutoConfiguration.BraveBaggageConfiguration"] {
+    -tracingProperties : TracingProperties
+    ~BraveBaggageConfiguration(tracingProperties: TracingProperties)
+    ~correlationFieldsCorrelationScopeCustomizer() CorrelationScopeCustomizer
+    ~correlationScopeDecorator(builder: CorrelationScopeDecorator.Builder) ScopeDecorator
+    ~mdcCorrelationScopeDecoratorBuilder(correlationScopeCustomizers: ObjectProvider<CorrelationScopeCustomizer>) CorrelationScopeDecorator.Builder
+    ~propagationFactory(factoryBuilder: BaggagePropagation.FactoryBuilder) Factory
+    ~propagationFactoryBuilder(baggagePropagationCustomizers: ObjectProvider<BaggagePropagationCustomizer>) BaggagePropagation.FactoryBuilder
+    ~remoteFieldsBaggagePropagationCustomizer() BaggagePropagationCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfiguration_BraveNoBaggageConfiguration["BraveAutoConfiguration.BraveNoBaggageConfiguration"] {
+    ~propagationFactory(tracing: TracingProperties) Factory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfigurationTests["BraveAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~compositeSpanHandlerShouldBeFirstSpanHandler()
+    ~compositeSpanHandlerUsesFilterPredicateAndReportersInOrder()
+    ~shouldApplyCorrelationFieldsIfBaggageCorrelationEnabled()
+    ~shouldBackOffOnCustomBeans()
+    ~shouldHave128BitTraceId()
+    ~shouldNotApplyCorrelationFieldsIfBaggageCorrelationDisabled()
+    ~shouldNotSupplyBeansIfBraveIsMissing()
+    ~shouldNotSupplyBeansIfMicrometerIsMissing()
+    ~shouldNotSupplyBeansIfTracingIsDisabled()
+    ~shouldNotSupplyCorrelationScopeDecoratorIfBaggageDisabled()
+    ~shouldNotSupportJoinedSpans()
+    ~shouldSupplyB3PropagationFactoryViaProperty()
+    ~shouldSupplyB3WithoutBaggageIfBaggageDisabledAndB3Picked()
+    ~shouldSupplyDefaultBeans()
+    ~shouldSupplyMdcCorrelationScopeDecoratorIfBaggageCorrelationDisabled()
+    ~shouldSupplyMicrometerBeans()
+    ~shouldSupplyW3CPropagationFactoryByDefault()
+    ~shouldSupplyW3CWithoutBaggageByDefaultIfBaggageDisabled()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfigurationTests_CompositeSpanHandlerComponentsConfiguration["BraveAutoConfigurationTests.CompositeSpanHandlerComponentsConfiguration"] {
+    -filter1 : SpanFilter
+    -filter2 : SpanFilter
+    -predicate1 : SpanExportingPredicate
+    -predicate2 : SpanExportingPredicate
+    -reporter1 : SpanReporter
+    -reporter2 : SpanReporter
+    -reporter3 : SpanReporter
+    ~filter1() SpanFilter
+    ~filter2() SpanFilter
+    ~predicate1() SpanExportingPredicate
+    ~predicate2() SpanExportingPredicate
+    ~reporter1() SpanReporter
+    ~reporter2() SpanReporter
+    ~reporter3() SpanReporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfigurationTests_CustomConfiguration["BraveAutoConfigurationTests.CustomConfiguration"] {
+    ~customBraveBaggageManager() BraveBaggageManager
+    ~customCompositeSpanHandler() CompositeSpanHandler
+    ~customCurrentTraceContext() CurrentTraceContext
+    ~customFactory() Factory
+    ~customMicrometerSpanCustomizer() io.micrometer.tracing.SpanCustomizer
+    ~customMicrometerTracer() io.micrometer.tracing.Tracer
+    ~customSampler() Sampler
+    ~customSpanCustomizer() SpanCustomizer
+    ~customTracer() Tracer
+    ~customTracing() Tracing
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfigurationTests_SpanHandlerConfiguration["BraveAutoConfigurationTests.SpanHandlerConfiguration"] {
+    ~additionalSpanHandler() SpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfigurationTests_SpanHandlerConfiguration_AdditionalSpanHandler["BraveAutoConfigurationTests.SpanHandlerConfiguration.AdditionalSpanHandler"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_MicrometerTracingAutoConfiguration["MicrometerTracingAutoConfiguration"] {
+    +DEFAULT_TRACING_OBSERVATION_HANDLER_ORDER : int
+    +RECEIVER_TRACING_OBSERVATION_HANDLER_ORDER : int
+    +SENDER_TRACING_OBSERVATION_HANDLER_ORDER : int
+    +defaultTracingObservationHandler(tracer: Tracer) DefaultTracingObservationHandler
+    +propagatingReceiverTracingObservationHandler(tracer: Tracer, propagator: Propagator) PropagatingReceiverTracingObservationHandler<?>
+    +propagatingSenderTracingObservationHandler(tracer: Tracer, propagator: Propagator) PropagatingSenderTracingObservationHandler<?>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_MicrometerTracingAutoConfigurationTests["MicrometerTracingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyBeansIfMicrometerIsMissing()
+    ~shouldNotSupplyBeansIfPropagatorIsMissing()
+    ~shouldNotSupplyBeansIfTracerIsMissing()
+    ~shouldNotSupplyBeansIfTracingIsDisabled()
+    ~shouldSupplyBeans()
+    ~shouldSupplyBeansInCorrectOrder()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_MicrometerTracingAutoConfigurationTests_CustomConfiguration["MicrometerTracingAutoConfigurationTests.CustomConfiguration"] {
+    ~customDefaultTracingObservationHandler() DefaultTracingObservationHandler
+    ~customPropagatingReceiverTracingObservationHandler() PropagatingReceiverTracingObservationHandler<?>
+    ~customPropagatingSenderTracingObservationHandler() PropagatingSenderTracingObservationHandler<?>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_MicrometerTracingAutoConfigurationTests_PropagatorConfiguration["MicrometerTracingAutoConfigurationTests.PropagatorConfiguration"] {
+    ~propagator() Propagator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_MicrometerTracingAutoConfigurationTests_TracerConfiguration["MicrometerTracingAutoConfigurationTests.TracerConfiguration"] {
+    ~tracer() Tracer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration["OpenTelemetryAutoConfiguration"] {
+    -DEFAULT_APPLICATION_NAME : String
+    -tracingProperties : TracingProperties
+    ~OpenTelemetryAutoConfiguration(tracingProperties: TracingProperties)
+    -buildBatchSpanProcessor(exporter: SpanExporter) SpanProcessor
+    ~micrometerOtelTracer(tracer: Tracer, eventPublisher: EventPublisher, otelCurrentTraceContext: OtelCurrentTraceContext) OtelTracer
+    ~openTelemetry(sdkTracerProvider: SdkTracerProvider, contextPropagators: ContextPropagators) OpenTelemetry
+    ~otelContextPropagators(textMapPropagators: ObjectProvider<TextMapPropagator>) ContextPropagators
+    ~otelCurrentTraceContext(publisher: EventPublisher) OtelCurrentTraceContext
+    ~otelPropagator(contextPropagators: ContextPropagators, tracer: Tracer) OtelPropagator
+    ~otelSampler() Sampler
+    ~otelSdkTracerProvider(environment: Environment, spanProcessors: ObjectProvider<SpanProcessor>, sampler: Sampler) SdkTracerProvider
+    ~otelSlf4JEventListener() Slf4JEventListener
+    ~otelSpanCustomizer() OtelSpanCustomizer
+    ~otelSpanProcessor(spanExporters: ObjectProvider<SpanExporter>) SpanProcessor
+    ~otelTracer(openTelemetry: OpenTelemetry) Tracer
+    ~otelTracerEventPublisher(eventListeners: List<EventListener>) EventPublisher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration_BaggageConfiguration["OpenTelemetryAutoConfiguration.BaggageConfiguration"] {
+    -tracingProperties : TracingProperties
+    ~BaggageConfiguration(tracingProperties: TracingProperties)
+    ~b3BaggageTextMapPropagator(otelCurrentTraceContext: OtelCurrentTraceContext) TextMapPropagator
+    ~otelSlf4JBaggageEventListener() Slf4JBaggageEventListener
+    ~w3cTextMapPropagatorWithBaggage(otelCurrentTraceContext: OtelCurrentTraceContext) TextMapPropagator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration_NoBaggageConfiguration["OpenTelemetryAutoConfiguration.NoBaggageConfiguration"] {
+    ~b3TextMapPropagator() B3Propagator
+    ~w3cTextMapPropagatorWithoutBaggage() W3CTraceContextPropagator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration_OTelEventPublisher["OpenTelemetryAutoConfiguration.OTelEventPublisher"] {
+    -listeners : List<EventListener>
+    ~OTelEventPublisher(listeners: List<EventListener>)
+    +publishEvent(event: Object)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfigurationTests["OpenTelemetryAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldAllowMultipleSpanProcessors()
+    ~shouldAllowMultipleTextMapPropagators()
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyBeansIfDependencyIsMissing(packageName: String)
+    ~shouldNotSupplySlf4JBaggageEventListenerWhenBaggageDisabled()
+    ~shouldNotSupplySlf4jBaggageEventListenerWhenBaggageCorrelationDisabled()
+    ~shouldSupplyB3PropagationIfPropagationPropertySet()
+    ~shouldSupplyB3PropagationIfPropagationPropertySetAndBaggageDisabled()
+    ~shouldSupplyBeans()
+    ~shouldSupplyW3CPropagationWithBaggageByDefault()
+    ~shouldSupplyW3CPropagationWithoutBaggageWhenDisabled()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfigurationTests_CustomConfiguration["OpenTelemetryAutoConfigurationTests.CustomConfiguration"] {
+    ~customContextPropagators() ContextPropagators
+    ~customEventPublisher() EventPublisher
+    ~customMicrometerTracer() io.micrometer.tracing.Tracer
+    ~customOpenTelemetry() OpenTelemetry
+    ~customOtelCurrentTraceContext() OtelCurrentTraceContext
+    ~customOtelPropagator(propagators: ContextPropagators, tracer: Tracer) OtelPropagator
+    ~customSampler() Sampler
+    ~customSdkTracerProvider() SdkTracerProvider
+    ~customSlf4jBaggageEventListener() Slf4JBaggageEventListener
+    ~customSlf4jEventListener() Slf4JEventListener
+    ~customSpanCustomizer() SpanCustomizer
+    ~customSpanProcessor() SpanProcessor
+    ~customTextMapPropagator() TextMapPropagator
+    ~customTracer() Tracer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties["TracingProperties"] {
+    -baggage : Baggage
+    -enabled : boolean
+    -propagation : Propagation
+    -sampling : Sampling
+    +getBaggage() Baggage
+    +getPropagation() Propagation
+    +getSampling() Sampling
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Baggage["TracingProperties.Baggage"] {
+    -correlation : Correlation
+    -enabled : boolean
+    -remoteFields : List<String>
+    +getCorrelation() Correlation
+    +getRemoteFields() List<String>
+    +isEnabled() boolean
+    +setCorrelation(correlation: Correlation)
+    +setEnabled(enabled: boolean)
+    +setRemoteFields(remoteFields: List<String>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Baggage_Correlation["TracingProperties.Baggage.Correlation"] {
+    -enabled : boolean
+    -fields : List<String>
+    +getFields() List<String>
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setFields(fields: List<String>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Propagation["TracingProperties.Propagation"] {
+    -type : PropagationType
+    +getType() PropagationType
+    +setType(type: PropagationType)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Propagation_PropagationType["TracingProperties.Propagation.PropagationType"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Sampling["TracingProperties.Sampling"] {
+    -probability : float
+    +getProbability() float
+    +setProbability(probability: float)
+  }
+  java_org_springframework_boot_actuate_autoconfigure_tracing_BraveAutoConfiguration_BraveBaggageConfiguration --> java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties : tracingProperties
+  java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration --> java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties : tracingProperties
+  java_org_springframework_boot_actuate_autoconfigure_tracing_OpenTelemetryAutoConfiguration_BaggageConfiguration --> java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties : tracingProperties
+  java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties --* java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Baggage : baggage
+  java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties --* java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Propagation : propagation
+  java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties --* java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Sampling : sampling
+  java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Baggage --* java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Baggage_Correlation : correlation
+  java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Propagation --> java_org_springframework_boot_actuate_autoconfigure_tracing_TracingProperties_Propagation_PropagationType : type

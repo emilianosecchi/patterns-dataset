@@ -1,0 +1,505 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_reactive_HttpHandlerAutoConfiguration["HttpHandlerAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_HttpHandlerAutoConfiguration_AnnotationConfig["HttpHandlerAutoConfiguration.AnnotationConfig"] {
+    -applicationContext : ApplicationContext
+    +AnnotationConfig(applicationContext: ApplicationContext)
+    +httpHandler(propsProvider: ObjectProvider<WebFluxProperties>) HttpHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_HttpHandlerAutoConfigurationTests["HttpHandlerAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~shouldConfigureBasePathCompositeHandler()
+    ~shouldConfigureHttpHandlerAnnotation()
+    ~shouldConfigureHttpHandlerWithoutWebFluxAutoConfiguration()
+    ~shouldNotProcessIfExistingHttpHandler()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_HttpHandlerAutoConfigurationTests_CustomHttpHandler["HttpHandlerAutoConfigurationTests.CustomHttpHandler"] {
+    ~customHttpHandler() HttpHandler
+    ~routerFunction() RouterFunction<ServerResponse>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_HttpHandlerAutoConfigurationTests_CustomWebHandler["HttpHandlerAutoConfigurationTests.CustomWebHandler"] {
+    ~webHandler() WebHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_MockReactiveWebServerFactory["MockReactiveWebServerFactory"] {
+    -webServer : MockReactiveWebServer
+    +getWebServer() MockReactiveWebServer
+    +getWebServer(httpHandler: HttpHandler) WebServer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_MockReactiveWebServerFactory_MockReactiveWebServer["MockReactiveWebServerFactory.MockReactiveWebServer"] {
+    -httpHandler : HttpHandler
+    -httpHandlerMap : Map<String, HttpHandler>
+    -port : int
+    ~MockReactiveWebServer(httpHandler: HttpHandler, port: int)
+    ~MockReactiveWebServer(httpHandlerMap: Map<String, HttpHandler>, port: int)
+    ~getHttpHandler() HttpHandler
+    ~getHttpHandlerMap() Map<String, HttpHandler>
+    +getPort() int
+    +start()
+    +stop()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ProblemDetailsExceptionHandler["ProblemDetailsExceptionHandler"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveMultipartAutoConfiguration["ReactiveMultipartAutoConfiguration"] {
+    -configureFileStorageDirectory(defaultPartHttpMessageReader: DefaultPartHttpMessageReader, fileStorageDirectory: Path)
+    ~defaultPartHttpMessageReaderCustomizer(multipartProperties: ReactiveMultipartProperties) CodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveMultipartAutoConfigurationTests["ReactiveMultipartAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -getDefaultPartReader(codecConfigurer: DefaultServerCodecConfigurer) DefaultPartHttpMessageReader
+    -getPartEventReader(codecConfigurer: DefaultServerCodecConfigurer) PartEventHttpMessageReader
+    ~shouldConfigureMultipartPropertiesForDefaultReader()
+    ~shouldConfigureMultipartPropertiesForPartEventReader()
+    ~shouldNotProvideCustomizerForNonReactiveApp()
+    ~shouldNotProvideCustomizerWhenWebFluxNotAvailable()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveMultipartProperties["ReactiveMultipartProperties"] {
+    -fileStorageDirectory : String
+    -headersCharset : Charset
+    -maxDiskUsagePerPart : DataSize
+    -maxHeadersSize : DataSize
+    -maxInMemorySize : DataSize
+    -maxParts : Integer
+    +getFileStorageDirectory() String
+    +getHeadersCharset() Charset
+    +getMaxDiskUsagePerPart() DataSize
+    +getMaxHeadersSize() DataSize
+    +getMaxInMemorySize() DataSize
+    +getMaxParts() Integer
+    +setFileStorageDirectory(fileStorageDirectory: String)
+    +setHeadersCharset(headersCharset: Charset)
+    +setMaxDiskUsagePerPart(maxDiskUsagePerPart: DataSize)
+    +setMaxHeadersSize(maxHeadersSize: DataSize)
+    +setMaxInMemorySize(maxInMemorySize: DataSize)
+    +setMaxParts(maxParts: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveMultipartPropertiesTests["ReactiveMultipartPropertiesTests"] {
+    ~defaultValuesAreConsistent()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfiguration["ReactiveWebServerFactoryAutoConfiguration"] {
+    +forwardedHeaderTransformer() ForwardedHeaderTransformer
+    +reactiveWebServerFactoryCustomizer(serverProperties: ServerProperties) ReactiveWebServerFactoryCustomizer
+    +tomcatReactiveWebServerFactoryCustomizer(serverProperties: ServerProperties) TomcatReactiveWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfiguration_BeanPostProcessorsRegistrar["ReactiveWebServerFactoryAutoConfiguration.BeanPostProcessorsRegistrar"] {
+    -beanFactory : ConfigurableListableBeanFactory
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+    -registerSyntheticBeanIfMissing(registry: BeanDefinitionRegistry, name: String, beanClass: Class<T>, instanceSupplier: Supplier<T>)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests["ReactiveWebServerFactoryAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~createFromConfigClass()
+    ~customizeReactiveWebServer()
+    ~defaultWebServerIsTomcat()
+    ~forwardedHeaderTransformerShouldBeConfigured()
+    ~forwardedHeaderTransformerWhenAlreadyRegisteredShouldBackOff()
+    ~forwardedHeaderTransformerWhenStrategyNotFilterShouldNotBeConfigured()
+    ~jettyServerCustomizerBeanIsAddedToFactory()
+    ~jettyServerCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+    ~missingHttpHandler()
+    ~multipleHttpHandler()
+    ~nettyServerCustomizerBeanIsAddedToFactory()
+    ~nettyServerCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+    ~tomcatConnectorCustomizerBeanIsAddedToFactory()
+    ~tomcatConnectorCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+    ~tomcatContextCustomizerBeanIsAddedToFactory()
+    ~tomcatContextCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+    ~tomcatProtocolHandlerCustomizerBeanIsAddedToFactory()
+    ~tomcatProtocolHandlerCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+    ~undertowBuilderCustomizerBeanIsAddedToFactory()
+    ~undertowBuilderCustomizerRegisteredAsBeanAndViaFactoryIsOnlyCalledOnce()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationJettyServerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationJettyServerCustomizerConfiguration"] {
+    -customizer : JettyServerCustomizer
+    ~jettyCustomizer() WebServerFactoryCustomizer<JettyReactiveWebServerFactory>
+    ~serverCustomizer() JettyServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationNettyServerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationNettyServerCustomizerConfiguration"] {
+    -customizer : NettyServerCustomizer
+    ~DoubleRegistrationNettyServerCustomizerConfiguration()
+    ~nettyCustomizer() WebServerFactoryCustomizer<NettyReactiveWebServerFactory>
+    ~serverCustomizer() NettyServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationTomcatConnectorCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationTomcatConnectorCustomizerConfiguration"] {
+    -customizer : TomcatConnectorCustomizer
+    ~connectorCustomizer() TomcatConnectorCustomizer
+    ~tomcatCustomizer() WebServerFactoryCustomizer<TomcatReactiveWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationTomcatContextCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationTomcatContextCustomizerConfiguration"] {
+    -customizer : TomcatContextCustomizer
+    ~contextCustomizer() TomcatContextCustomizer
+    ~tomcatCustomizer() WebServerFactoryCustomizer<TomcatReactiveWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationTomcatProtocolHandlerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationTomcatProtocolHandlerCustomizerConfiguration"] {
+    -customizer : TomcatProtocolHandlerCustomizer<?>
+    ~protocolHandlerCustomizer() TomcatProtocolHandlerCustomizer<?>
+    ~tomcatCustomizer() WebServerFactoryCustomizer<TomcatReactiveWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_DoubleRegistrationUndertowBuilderCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.DoubleRegistrationUndertowBuilderCustomizerConfiguration"] {
+    -customizer : UndertowBuilderCustomizer
+    ~builderCustomizer() UndertowBuilderCustomizer
+    ~undertowCustomizer() WebServerFactoryCustomizer<UndertowReactiveWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_ForwardedHeaderTransformerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.ForwardedHeaderTransformerConfiguration"] {
+    ~testForwardedHeaderTransformer() ForwardedHeaderTransformer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_HttpHandlerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.HttpHandlerConfiguration"] {
+    ~httpHandler() HttpHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_JettyServerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.JettyServerCustomizerConfiguration"] {
+    ~serverCustomizer() JettyServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_MockWebServerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.MockWebServerConfiguration"] {
+    ~mockReactiveWebServerFactory() MockReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_NettyServerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.NettyServerCustomizerConfiguration"] {
+    ~serverCustomizer() NettyServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_ReactiveWebServerCustomization["ReactiveWebServerFactoryAutoConfigurationTests.ReactiveWebServerCustomization"] {
+    ~reactiveWebServerCustomizer() WebServerFactoryCustomizer<ConfigurableReactiveWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_TomcatConnectorCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.TomcatConnectorCustomizerConfiguration"] {
+    ~connectorCustomizer() TomcatConnectorCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_TomcatContextCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.TomcatContextCustomizerConfiguration"] {
+    ~contextCustomizer() TomcatContextCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_TomcatProtocolHandlerCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.TomcatProtocolHandlerCustomizerConfiguration"] {
+    ~protocolHandlerCustomizer() TomcatProtocolHandlerCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_TooManyHttpHandlers["ReactiveWebServerFactoryAutoConfigurationTests.TooManyHttpHandlers"] {
+    ~additionalHttpHandler() HttpHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_UndertowBuilderCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.UndertowBuilderCustomizerConfiguration"] {
+    ~builderCustomizer() UndertowBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryAutoConfigurationTests_UndertowDeploymentInfoCustomizerConfiguration["ReactiveWebServerFactoryAutoConfigurationTests.UndertowDeploymentInfoCustomizerConfiguration"] {
+    ~deploymentInfoCustomizer() UndertowDeploymentInfoCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryConfiguration["ReactiveWebServerFactoryConfiguration"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryConfiguration_EmbeddedJetty["ReactiveWebServerFactoryConfiguration.EmbeddedJetty"] {
+    ~jettyReactiveWebServerFactory(resourceFactory: JettyResourceFactory, serverCustomizers: ObjectProvider<JettyServerCustomizer>) JettyReactiveWebServerFactory
+    ~jettyServerResourceFactory() JettyResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryConfiguration_EmbeddedNetty["ReactiveWebServerFactoryConfiguration.EmbeddedNetty"] {
+    ~nettyReactiveWebServerFactory(resourceFactory: ReactorResourceFactory, routes: ObjectProvider<NettyRouteProvider>, serverCustomizers: ObjectProvider<NettyServerCustomizer>) NettyReactiveWebServerFactory
+    ~reactorServerResourceFactory() ReactorResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryConfiguration_EmbeddedTomcat["ReactiveWebServerFactoryConfiguration.EmbeddedTomcat"] {
+    ~tomcatReactiveWebServerFactory(connectorCustomizers: ObjectProvider<TomcatConnectorCustomizer>, contextCustomizers: ObjectProvider<TomcatContextCustomizer>, protocolHandlerCustomizers: ObjectProvider<TomcatProtocolHandlerCustomizer<?>>) TomcatReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryConfiguration_EmbeddedUndertow["ReactiveWebServerFactoryConfiguration.EmbeddedUndertow"] {
+    ~undertowReactiveWebServerFactory(builderCustomizers: ObjectProvider<UndertowBuilderCustomizer>) UndertowReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryCustomizer["ReactiveWebServerFactoryCustomizer"] {
+    -serverProperties : ServerProperties
+    +ReactiveWebServerFactoryCustomizer(serverProperties: ServerProperties)
+    +customize(factory: ConfigurableReactiveWebServerFactory)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryCustomizerTests["ReactiveWebServerFactoryCustomizerTests"] {
+    -customizer : ReactiveWebServerFactoryCustomizer
+    -properties : ServerProperties
+    ~setup()
+    ~testCustomizeServerAddress()
+    ~testCustomizeServerPort()
+    ~testCustomizeServerSsl()
+    ~whenShutdownPropertyIsSetThenShutdownIsCustomized()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ResourceChainResourceHandlerRegistrationCustomizer["ResourceChainResourceHandlerRegistrationCustomizer"] {
+    -resourceProperties : Resources
+    ~ResourceChainResourceHandlerRegistrationCustomizer(resources: Resources)
+    -configureResourceChain(properties: Resources.Chain, chain: ResourceChainRegistration)
+    +customize(registration: ResourceHandlerRegistration)
+    -getVersionResourceResolver(properties: Resources.Chain.Strategy) ResourceResolver
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_ResourceHandlerRegistrationCustomizer["ResourceHandlerRegistrationCustomizer"] {
+    <<interface>>
+    ~customize(registration: ResourceHandlerRegistration)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_TomcatReactiveWebServerFactoryCustomizer["TomcatReactiveWebServerFactoryCustomizer"] {
+    -serverProperties : ServerProperties
+    +TomcatReactiveWebServerFactoryCustomizer(serverProperties: ServerProperties)
+    +customize(factory: TomcatReactiveWebServerFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration["WebFluxAutoConfiguration"] {
+    +hiddenHttpMethodFilter() OrderedHiddenHttpMethodFilter
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_EnableWebFluxConfiguration["WebFluxAutoConfiguration.EnableWebFluxConfiguration"] {
+    -serverProperties : ServerProperties
+    -webFluxProperties : WebFluxProperties
+    -webFluxRegistrations : WebFluxRegistrations
+    -webProperties : WebProperties
+    +EnableWebFluxConfiguration(webFluxProperties: WebFluxProperties, webProperties: WebProperties, serverProperties: ServerProperties, webFluxRegistrations: ObjectProvider<WebFluxRegistrations>)
+    #createRequestMappingHandlerAdapter() RequestMappingHandlerAdapter
+    #createRequestMappingHandlerMapping() RequestMappingHandlerMapping
+    +localeContextResolver() LocaleContextResolver
+    +webFluxConversionService() FormattingConversionService
+    +webFluxValidator() Validator
+    +webSessionManager(webSessionIdResolver: ObjectProvider<WebSessionIdResolver>) WebSessionManager
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_MaxIdleTimeInMemoryWebSessionStore["WebFluxAutoConfiguration.MaxIdleTimeInMemoryWebSessionStore"] {
+    -timeout : Duration
+    -MaxIdleTimeInMemoryWebSessionStore(timeout: Duration)
+    +createWebSession() Mono<WebSession>
+    -setMaxIdleTime(session: WebSession)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_ProblemDetailsErrorHandlingConfiguration["WebFluxAutoConfiguration.ProblemDetailsErrorHandlingConfiguration"] {
+    ~problemDetailsExceptionHandler() ProblemDetailsExceptionHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_ResourceChainCustomizerConfiguration["WebFluxAutoConfiguration.ResourceChainCustomizerConfiguration"] {
+    ~resourceHandlerRegistrationCustomizer(webProperties: WebProperties) ResourceChainResourceHandlerRegistrationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_WebFluxConfig["WebFluxAutoConfiguration.WebFluxConfig"] {
+    -argumentResolvers : ObjectProvider<HandlerMethodArgumentResolver>
+    -beanFactory : ListableBeanFactory
+    -codecCustomizers : ObjectProvider<CodecCustomizer>
+    -logger : Log
+    -resourceHandlerRegistrationCustomizer : ResourceHandlerRegistrationCustomizer
+    -resourceProperties : Resources
+    -viewResolvers : ObjectProvider<ViewResolver>
+    -webFluxProperties : WebFluxProperties
+    +WebFluxConfig(webProperties: WebProperties, webFluxProperties: WebFluxProperties, beanFactory: ListableBeanFactory, resolvers: ObjectProvider<HandlerMethodArgumentResolver>, codecCustomizers: ObjectProvider<CodecCustomizer>, resourceHandlerRegistrationCustomizer: ObjectProvider<ResourceHandlerRegistrationCustomizer>, viewResolvers: ObjectProvider<ViewResolver>)
+    +addFormatters(registry: FormatterRegistry)
+    +addResourceHandlers(registry: ResourceHandlerRegistry)
+    +configureArgumentResolvers(configurer: ArgumentResolverConfigurer)
+    +configureHttpMessageCodecs(configurer: ServerCodecConfigurer)
+    -configureResourceCaching(registration: ResourceHandlerRegistration)
+    +configureViewResolvers(registry: ViewResolverRegistry)
+    -customizeResourceHandlerRegistration(registration: ResourceHandlerRegistration)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_WelcomePageConfiguration["WebFluxAutoConfiguration.WelcomePageConfiguration"] {
+    +welcomePageRouterFunctionMapping(applicationContext: ApplicationContext, webFluxProperties: WebFluxProperties, webProperties: WebProperties) RouterFunctionMapping
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests["WebFluxAutoConfigurationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -mockReactiveWebServerFactory : MockReactiveWebServerFactory
+    -assertExchangeWithSession(exchange: Consumer<MockServerWebExchange>) ContextConsumer<ReactiveWebApplicationContext>
+    -assertSessionTimeoutWithWebSession(session: Consumer<WebSession>) ContextConsumer<ReactiveWebApplicationContext>
+    ~cacheControl()
+    ~cachePeriod()
+    ~customDateFormat()
+    ~customDateTimeTimeFormat()
+    ~customLocaleContextResolverWithDifferentNameDoesNotReplaceAutoConfiguredLocaleContextResolver()
+    ~customLocaleContextResolverWithMatchingNameReplacedAutoConfiguredLocaleContextResolver()
+    ~customPrinterAndParserShouldBeRegisteredAsConverters()
+    ~customRequestMappingHandlerAdapter()
+    ~customRequestMappingHandlerMapping()
+    ~customSessionCookieConfigurationShouldBeApplied()
+    ~customSessionTimeoutConfigurationShouldBeApplied()
+    ~customTimeFormat()
+    ~customWebSessionIdResolverShouldBeApplied()
+    ~defaultDateFormat()
+    ~defaultDateTimeFormat()
+    ~defaultLocaleContextResolver()
+    ~defaultTimeFormat()
+    -getHandlerMap(context: ApplicationContext) Map<PathPattern, Object>
+    ~hiddenHttpMethodFilterCanBeEnabled()
+    ~hiddenHttpMethodFilterCanBeOverridden()
+    ~hiddenHttpMethodFilterIsDisabledByDefault()
+    ~multipleWebFluxRegistrations()
+    ~problemDetailsBacksOffWhenExceptionHandler()
+    ~problemDetailsDisabledByDefault()
+    ~problemDetailsEnabledAddsExceptionHandler()
+    ~propertiesAreNotEnabledInNonWebApplication(propertiesClass: Class<?>)
+    ~resourceHandlerChainEnabled()
+    ~shouldCreateDefaultBeans()
+    ~shouldCustomizeCodecs()
+    ~shouldMapResourcesToCustomPath()
+    ~shouldMapWebjarsToCustomPath()
+    ~shouldNotMapResourcesWhenDisabled()
+    ~shouldNotProcessIfExistingWebReactiveConfiguration()
+    ~shouldRegisterCustomHandlerMethodArgumentResolver()
+    ~shouldRegisterResourceHandlerMapping()
+    ~shouldRegisterViewResolvers()
+    ~useLastModified()
+    ~userConfigurersCanBeOrderedBeforeOrAfterTheAutoConfiguredConfigurer()
+    ~validationCustomConfigurerTakesPrecedence()
+    ~validatorWhenNoCustomizationShouldUseAutoConfigured()
+    ~validatorWhenNoValidatorShouldUseDefault()
+    ~validatorWithConfigurerDoesNotExposeJsr303()
+    ~validatorWithConfigurerShouldUseSpringValidator()
+    ~validatorWithCustomJsr303ValidatorExposedAsSpringValidator()
+    ~validatorWithCustomSpringValidatorIgnored()
+    ~welcomePageHandlerMapping()
+    ~whenAcceptHeaderLocaleContextResolverIsUsedAndHeaderIsAbsentThenConfiguredLocaleIsUsed()
+    ~whenAcceptHeaderLocaleContextResolverIsUsedThenAcceptLanguagesHeaderIsHonoured()
+    ~whenFixedLocalContextResolverIsUsedThenAcceptLanguagesHeaderIsIgnored()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_Config["WebFluxAutoConfigurationTests.Config"] {
+    ~mockReactiveWebServerFactory() MockReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomArgumentResolvers["WebFluxAutoConfigurationTests.CustomArgumentResolvers"] {
+    ~firstResolver() HandlerMethodArgumentResolver
+    ~secondResolver() HandlerMethodArgumentResolver
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomCodecCustomizers["WebFluxAutoConfigurationTests.CustomCodecCustomizers"] {
+    ~firstCodecCustomizer() CodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomExceptionHandler["WebFluxAutoConfigurationTests.CustomExceptionHandler"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomExceptionHandlerConfiguration["WebFluxAutoConfigurationTests.CustomExceptionHandlerConfiguration"] {
+    ~customExceptionHandler() CustomExceptionHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomHiddenHttpMethodFilter["WebFluxAutoConfigurationTests.CustomHiddenHttpMethodFilter"] {
+    ~customHiddenHttpMethodFilter() HiddenHttpMethodFilter
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomHttpHandler["WebFluxAutoConfigurationTests.CustomHttpHandler"] {
+    ~httpHandler() HttpHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomJsr303Validator["WebFluxAutoConfigurationTests.CustomJsr303Validator"] {
+    ~customValidator() jakarta.validation.Validator
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomLocaleContextResolver["WebFluxAutoConfigurationTests.CustomLocaleContextResolver"] {
+    +resolveLocaleContext(exchange: ServerWebExchange) LocaleContext
+    +setLocaleContext(exchange: ServerWebExchange, localeContext: LocaleContext)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomRequestMappingHandlerAdapter["WebFluxAutoConfigurationTests.CustomRequestMappingHandlerAdapter"] {
+    -handlerAdapters : int
+    ~webFluxRegistrationsHandlerAdapter() WebFluxRegistrations
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomRequestMappingHandlerMapping["WebFluxAutoConfigurationTests.CustomRequestMappingHandlerMapping"] {
+    -handlerMappings : int
+    ~webFluxRegistrationsHandlerMapping() WebFluxRegistrations
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomSpringValidator["WebFluxAutoConfigurationTests.CustomSpringValidator"] {
+    ~customValidator() Validator
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_CustomWebSessionIdResolver["WebFluxAutoConfigurationTests.CustomWebSessionIdResolver"] {
+    ~webSessionIdResolver() WebSessionIdResolver
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_Example["WebFluxAutoConfigurationTests.Example"] {
+    -name : String
+    -Example(name: String, date: Date)
+    ~getName() String
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ExampleParser["WebFluxAutoConfigurationTests.ExampleParser"] {
+    +parse(source: String, locale: Locale) Example
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ExamplePrinter["WebFluxAutoConfigurationTests.ExamplePrinter"] {
+    +print(example: Example, locale: Locale) String
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_HighPrecedenceConfigurer["WebFluxAutoConfigurationTests.HighPrecedenceConfigurer"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_LowPrecedenceConfigurer["WebFluxAutoConfigurationTests.LowPrecedenceConfigurer"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_MultipleWebFluxRegistrations["WebFluxAutoConfigurationTests.MultipleWebFluxRegistrations"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_MyRequestMappingHandlerAdapter["WebFluxAutoConfigurationTests.MyRequestMappingHandlerAdapter"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_MyRequestMappingHandlerMapping["WebFluxAutoConfigurationTests.MyRequestMappingHandlerMapping"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ParserConfiguration["WebFluxAutoConfigurationTests.ParserConfiguration"] {
+    ~exampleParser() Parser<Example>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_PrinterConfiguration["WebFluxAutoConfigurationTests.PrinterConfiguration"] {
+    ~examplePrinter() Printer<Example>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ValidatorJsr303WebFluxConfigurer["WebFluxAutoConfigurationTests.ValidatorJsr303WebFluxConfigurer"] {
+    -validator : LocalValidatorFactoryBean
+    +getValidator() Validator
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ValidatorWebFluxConfigurer["WebFluxAutoConfigurationTests.ValidatorWebFluxConfigurer"] {
+    -validator : Validator
+    +getValidator() Validator
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests_ViewResolvers["WebFluxAutoConfigurationTests.ViewResolvers"] {
+    ~aViewResolver() ViewResolver
+    ~anotherViewResolver() ViewResolver
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties["WebFluxProperties"] {
+    -basePath : String
+    -format : Format
+    -problemdetails : Problemdetails
+    -staticPathPattern : String
+    -webjarsPathPattern : String
+    -cleanBasePath(basePath: String) String
+    +getBasePath() String
+    +getFormat() Format
+    +getProblemdetails() Problemdetails
+    +getStaticPathPattern() String
+    +getWebjarsPathPattern() String
+    +setBasePath(basePath: String)
+    +setStaticPathPattern(staticPathPattern: String)
+    +setWebjarsPathPattern(webjarsPathPattern: String)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties_Format["WebFluxProperties.Format"] {
+    -date : String
+    -dateTime : String
+    -time : String
+    +getDate() String
+    +getDateTime() String
+    +getTime() String
+    +setDate(date: String)
+    +setDateTime(dateTime: String)
+    +setTime(time: String)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties_Problemdetails["WebFluxProperties.Problemdetails"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxPropertiesTests["WebFluxPropertiesTests"] {
+    -properties : WebFluxProperties
+    -bind(map: Map<String, String>)
+    -bind(name: String, value: String)
+    ~shouldPrefixBasePathWithMissingSlash()
+    ~shouldRemoveTrailingSlashFromBasePath()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebFluxRegistrations["WebFluxRegistrations"] {
+    <<interface>>
+    ~getRequestMappingHandlerAdapter() RequestMappingHandlerAdapter
+    ~getRequestMappingHandlerMapping() RequestMappingHandlerMapping
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WebSessionIdResolverAutoConfiguration["WebSessionIdResolverAutoConfiguration"] {
+    -serverProperties : ServerProperties
+    +WebSessionIdResolverAutoConfiguration(serverProperties: ServerProperties, webFluxProperties: WebFluxProperties)
+    -getSameSite(properties: Cookie) String
+    -initializeCookie(builder: ResponseCookieBuilder)
+    +webSessionIdResolver() WebSessionIdResolver
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WelcomePageRouterFunctionFactory["WelcomePageRouterFunctionFactory"] {
+    -staticPathPattern : String
+    -welcomePage : Resource
+    -welcomePageTemplateExists : boolean
+    ~WelcomePageRouterFunctionFactory(templateAvailabilityProviders: TemplateAvailabilityProviders, applicationContext: ApplicationContext, staticLocations: String[], staticPathPattern: String)
+    ~createRouterFunction() RouterFunction<ServerResponse>
+    -getIndexHtml(resourceLoader: ResourceLoader, location: String) Resource
+    -getWelcomePage(resourceLoader: ResourceLoader, staticLocations: String[]) Resource
+    -isReadable(resource: Resource) boolean
+    -welcomeTemplateExists(templateAvailabilityProviders: TemplateAvailabilityProviders, applicationContext: ApplicationContext) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WelcomePageRouterFunctionFactoryTests["WelcomePageRouterFunctionFactoryTests"] {
+    -applicationContext : StaticApplicationContext
+    -indexLocations : String[]
+    -noIndexLocations : String[]
+    ~doesNotHandleRequestThatDoesNotAcceptTextHtml()
+    -factoryWithTemplateSupport(locations: String[]) WelcomePageRouterFunctionFactory
+    -factoryWithoutTemplateSupport(locations: String[], staticPathPattern: String) WelcomePageRouterFunctionFactory
+    ~handlesRequestForStaticPageThatAcceptsAll()
+    ~handlesRequestForStaticPageThatAcceptsTextHtml()
+    ~handlesRequestForTemplateThatAcceptsAll()
+    ~handlesRequestForTemplateThatAcceptsTextHtml()
+    ~handlesRequestWithEmptyAcceptHeader()
+    ~handlesRequestWithNoAcceptHeader()
+    ~prefersAStaticResourceToATemplate()
+    ~producesNotFoundResponseWhenThereIsNoWelcomePage()
+    ~setup()
+    -withStaticAndTemplateIndex() WebTestClient
+    -withStaticIndex() WebTestClient
+    -withTemplateIndex() WebTestClient
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WelcomePageRouterFunctionFactoryTests_TestTemplateAvailabilityProviders["WelcomePageRouterFunctionFactoryTests.TestTemplateAvailabilityProviders"] {
+    ~TestTemplateAvailabilityProviders()
+    ~TestTemplateAvailabilityProviders(provider: TemplateAvailabilityProvider)
+    ~TestTemplateAvailabilityProviders(viewName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WelcomePageRouterFunctionFactoryTests_TestView["WelcomePageRouterFunctionFactoryTests.TestView"] {
+    -bufferFactory : DataBufferFactory
+    +render(model: Map<String, ?>, contentType: MediaType, exchange: ServerWebExchange) Mono<Void>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_WelcomePageRouterFunctionFactoryTests_TestViewResolver["WelcomePageRouterFunctionFactoryTests.TestViewResolver"] {
+    +resolveViewName(viewName: String, locale: Locale) Mono<View>
+  }
+  java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryCustomizerTests --> java_org_springframework_boot_autoconfigure_web_reactive_ReactiveWebServerFactoryCustomizer : customizer
+  java_org_springframework_boot_autoconfigure_web_reactive_ResourceChainResourceHandlerRegistrationCustomizer ..|> java_org_springframework_boot_autoconfigure_web_reactive_ResourceHandlerRegistrationCustomizer
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_EnableWebFluxConfiguration --> java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties : webFluxProperties
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_EnableWebFluxConfiguration --> java_org_springframework_boot_autoconfigure_web_reactive_WebFluxRegistrations : webFluxRegistrations
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_WebFluxConfig --> java_org_springframework_boot_autoconfigure_web_reactive_ResourceHandlerRegistrationCustomizer : resourceHandlerRegistrationCustomizer
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfiguration_WebFluxConfig --> java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties : webFluxProperties
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxAutoConfigurationTests --* java_org_springframework_boot_autoconfigure_web_reactive_MockReactiveWebServerFactory : mockReactiveWebServerFactory
+  java_org_springframework_boot_autoconfigure_web_reactive_WebFluxPropertiesTests --* java_org_springframework_boot_autoconfigure_web_reactive_WebFluxProperties : properties

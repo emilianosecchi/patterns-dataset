@@ -1,0 +1,165 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfiguration["ArtemisAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests["ArtemisAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertInVmConnectionFactory(connectionFactory: ActiveMQConnectionFactory) TransportConfiguration
+    -assertNettyConnectionFactory(connectionFactory: ActiveMQConnectionFactory, host: String, port: int) TransportConfiguration
+    ~connectToASpecificEmbeddedBroker()
+    ~connectionFactoryCachingCanBeCustomized()
+    ~connectionFactoryCachingCanBeDisabled()
+    ~connectionFactoryIsCachedByDefault()
+    ~customPoolConnectionFactoryIsApplied()
+    ~defaultPoolConnectionFactoryIsApplied()
+    ~embeddedConnectionFactory()
+    ~embeddedConnectionFactoryByDefault()
+    ~embeddedConnectionFactoryEvenIfEmbeddedServiceDisabled()
+    ~embeddedServerWithDestinationConfig()
+    ~embeddedServerWithDestinations()
+    ~embeddedServiceWithCustomArtemisConfiguration()
+    ~embeddedServiceWithCustomJmsConfiguration()
+    ~embeddedWithPersistentMode(temp: Path)
+    -getActiveMQConnectionFactory(connectionFactory: ConnectionFactory) ActiveMQConnectionFactory
+    -getConnectionFactory(context: AssertableApplicationContext) ConnectionFactory
+    -getSingleTransportConfiguration(connectionFactory: ActiveMQConnectionFactory) TransportConfiguration
+    ~nativeConnectionFactory()
+    ~nativeConnectionFactoryCredentials()
+    ~nativeConnectionFactoryCustomBrokerUrl()
+    ~nativeConnectionFactoryIfEmbeddedServiceDisabledExplicitly()
+    ~poolConnectionFactoryConfiguration()
+    ~severalEmbeddedBrokers()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests_CustomArtemisConfiguration["ArtemisAutoConfigurationTests.CustomArtemisConfiguration"] {
+    ~myArtemisCustomize() ArtemisConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests_CustomJmsConfiguration["ArtemisAutoConfigurationTests.CustomJmsConfiguration"] {
+    ~myJmsConfiguration() JMSConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests_DestinationChecker["ArtemisAutoConfigurationTests.DestinationChecker"] {
+    -server : ActiveMQServer
+    -DestinationChecker(applicationContext: ApplicationContext)
+    ~checkDestination(name: String, routingType: RoutingType, shouldExist: boolean)
+    ~checkQueue(name: String, shouldExist: boolean)
+    ~checkTopic(name: String, shouldExist: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests_DestinationConfiguration["ArtemisAutoConfigurationTests.DestinationConfiguration"] {
+    ~sampleQueueConfiguration() JMSQueueConfiguration
+    ~sampleTopicConfiguration() TopicConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisAutoConfigurationTests_EmptyConfiguration["ArtemisAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConfigurationCustomizer["ArtemisConfigurationCustomizer"] {
+    <<interface>>
+    ~customize(configuration: Configuration)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryConfiguration["ArtemisConnectionFactoryConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryConfiguration_PooledConnectionFactoryConfiguration["ArtemisConnectionFactoryConfiguration.PooledConnectionFactoryConfiguration"] {
+    ~jmsConnectionFactory(beanFactory: ListableBeanFactory, properties: ArtemisProperties) JmsPoolConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryConfiguration_SimpleConnectionFactoryConfiguration["ArtemisConnectionFactoryConfiguration.SimpleConnectionFactoryConfiguration"] {
+    -beanFactory : ListableBeanFactory
+    -properties : ArtemisProperties
+    ~SimpleConnectionFactoryConfiguration(properties: ArtemisProperties, beanFactory: ListableBeanFactory)
+    ~cachingJmsConnectionFactory(jmsProperties: JmsProperties) CachingConnectionFactory
+    -createConnectionFactory() ActiveMQConnectionFactory
+    ~jmsConnectionFactory() ActiveMQConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryFactory["ArtemisConnectionFactoryFactory"] {
+    -DEFAULT_BROKER_URL : String
+    ~EMBEDDED_JMS_CLASSES : String[]
+    -beanFactory : ListableBeanFactory
+    -properties : ArtemisProperties
+    ~ArtemisConnectionFactoryFactory(beanFactory: ListableBeanFactory, properties: ArtemisProperties)
+    ~createConnectionFactory(factoryClass: Class<T>) T
+    -createEmbeddedConnectionFactory(factoryClass: Class<T>) T
+    -createNativeConnectionFactory(factoryClass: Class<T>) T
+    -deduceMode() ArtemisMode
+    -doCreateConnectionFactory(factoryClass: Class<T>) T
+    -isEmbeddedJmsClassPresent() boolean
+    -newNativeConnectionFactory(factoryClass: Class<T>) T
+    -startEmbeddedJms()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisEmbeddedConfigurationFactory["ArtemisEmbeddedConfigurationFactory"] {
+    -logger : Log
+    -properties : ArtemisProperties.Embedded
+    ~ArtemisEmbeddedConfigurationFactory(properties: ArtemisProperties)
+    -createAddressConfiguration(name: String) CoreAddressConfiguration
+    ~createConfiguration() Configuration
+    -getDataDir() String
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisEmbeddedConfigurationFactoryTests["ArtemisEmbeddedConfigurationFactoryTests"] {
+    ~defaultDataDir()
+    ~generatedClusterPassword()
+    ~hasDlqExpiryQueueAddressSettingsConfigured()
+    ~hasDlqExpiryQueueConfigured()
+    ~persistenceSetup()
+    ~specificClusterPassword()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisEmbeddedServerConfiguration["ArtemisEmbeddedServerConfiguration"] {
+    -properties : ArtemisProperties
+    ~ArtemisEmbeddedServerConfiguration(properties: ArtemisProperties)
+    -addQueues(configuration: JMSConfiguration, queues: String[])
+    -addTopics(configuration: JMSConfiguration, topics: String[])
+    ~artemisConfiguration() org.apache.activemq.artemis.core.config.Configuration
+    ~artemisJmsConfiguration(queuesConfiguration: ObjectProvider<JMSQueueConfiguration>, topicsConfiguration: ObjectProvider<TopicConfiguration>) JMSConfiguration
+    ~embeddedActiveMq(configuration: org.apache.activemq.artemis.core.config.Configuration, jmsConfiguration: JMSConfiguration, configurationCustomizers: ObjectProvider<ArtemisConfigurationCustomizer>) EmbeddedActiveMQ
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisMode["ArtemisMode"]
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisNoOpBindingRegistry["ArtemisNoOpBindingRegistry"] {
+    +bind(s: String, o: Object) boolean
+    +close()
+    +lookup(s: String) Object
+    +unbind(s: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties["ArtemisProperties"] {
+    -brokerUrl : String
+    -embedded : Embedded
+    -mode : ArtemisMode
+    -password : String
+    -pool : JmsPoolConnectionFactoryProperties
+    -user : String
+    +getBrokerUrl() String
+    +getEmbedded() Embedded
+    +getMode() ArtemisMode
+    +getPassword() String
+    +getPool() JmsPoolConnectionFactoryProperties
+    +getUser() String
+    +setBrokerUrl(brokerUrl: String)
+    +setMode(mode: ArtemisMode)
+    +setPassword(password: String)
+    +setUser(user: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties_Embedded["ArtemisProperties.Embedded"] {
+    -clusterPassword : String
+    -dataDirectory : String
+    -defaultClusterPassword : boolean
+    -enabled : boolean
+    -persistent : boolean
+    -queues : String[]
+    -serverId : int
+    -serverIdCounter : AtomicInteger
+    -topics : String[]
+    +generateTransportParameters() Map<String, Object>
+    +getClusterPassword() String
+    +getDataDirectory() String
+    +getQueues() String[]
+    +getServerId() int
+    +getTopics() String[]
+    +isDefaultClusterPassword() boolean
+    +isEnabled() boolean
+    +isPersistent() boolean
+    +setClusterPassword(clusterPassword: String)
+    +setDataDirectory(dataDirectory: String)
+    +setEnabled(enabled: boolean)
+    +setPersistent(persistent: boolean)
+    +setQueues(queues: String[])
+    +setServerId(serverId: int)
+    +setTopics(topics: String[])
+  }
+  class java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisXAConnectionFactoryConfiguration["ArtemisXAConnectionFactoryConfiguration"] {
+    ~jmsConnectionFactory(beanFactory: ListableBeanFactory, properties: ArtemisProperties, wrapper: XAConnectionFactoryWrapper) ConnectionFactory
+    ~nonXaJmsConnectionFactory(beanFactory: ListableBeanFactory, properties: ArtemisProperties) ActiveMQXAConnectionFactory
+  }
+  java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryConfiguration_SimpleConnectionFactoryConfiguration --> java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisConnectionFactoryFactory --> java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisEmbeddedConfigurationFactory --> java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties_Embedded : properties
+  java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisEmbeddedServerConfiguration --> java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisProperties --> java_org_springframework_boot_autoconfigure_jms_artemis_ArtemisMode : mode

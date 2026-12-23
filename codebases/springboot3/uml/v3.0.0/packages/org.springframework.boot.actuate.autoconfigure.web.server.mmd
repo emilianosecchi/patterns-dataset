@@ -1,0 +1,137 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ChildManagementContextInitializer["ChildManagementContextInitializer"] {
+    -applicationContextInitializer : ApplicationContextInitializer<ConfigurableApplicationContext>
+    -managementContextFactory : ManagementContextFactory
+    -parentContext : ApplicationContext
+    ~ChildManagementContextInitializer(managementContextFactory: ManagementContextFactory, parentContext: ApplicationContext)
+    -ChildManagementContextInitializer(managementContextFactory: ManagementContextFactory, parentContext: ApplicationContext, applicationContextInitializer: ApplicationContextInitializer<? extends ConfigurableApplicationContext>)
+    #createManagementContext() ConfigurableApplicationContext
+    +isBeanExcludedFromAotProcessing() boolean
+    -isLazyInitialization() boolean
+    +onApplicationEvent(event: WebServerInitializedEvent)
+    +processAheadOfTime(registeredBean: RegisteredBean) BeanRegistrationAotContribution
+    -registerBeans(managementContext: ConfigurableApplicationContext)
+    ~withApplicationContextInitializer(applicationContextInitializer: ApplicationContextInitializer<? extends ConfigurableApplicationContext>) ChildManagementContextInitializer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ChildManagementContextInitializer_AotContribution["ChildManagementContextInitializer.AotContribution"] {
+    -managementContext : GenericApplicationContext
+    ~AotContribution(managementContext: ConfigurableApplicationContext)
+    +applyTo(generationContext: GenerationContext, beanRegistrationCode: BeanRegistrationCode)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ChildManagementContextInitializer_CloseManagementContextListener["ChildManagementContextInitializer.CloseManagementContextListener"] {
+    -childContext : ConfigurableApplicationContext
+    -parentContext : ApplicationContext
+    ~CloseManagementContextListener(parentContext: ApplicationContext, childContext: ConfigurableApplicationContext)
+    -add(parentContext: ConfigurableApplicationContext, childContext: ConfigurableApplicationContext)
+    ~addIfPossible(parentContext: ApplicationContext, childContext: ConfigurableApplicationContext)
+    +onApplicationEvent(event: ApplicationEvent)
+    -onApplicationFailedEvent(event: ApplicationFailedEvent)
+    -onContextClosedEvent(event: ContextClosedEvent)
+    -propagateCloseIfNecessary(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ChildManagementContextInitializerAotTests["ChildManagementContextInitializerAotTests"] {
+    ~aotContributedInitializerStartsManagementContext(output: CapturedOutput)
+    -numberOfOccurrences(substring: String, expectedCount: int) Consumer<T>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ChildManagementContextInitializerAotTests_TestTarget["ChildManagementContextInitializerAotTests.TestTarget"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_EnableChildManagementContextConfiguration["EnableChildManagementContextConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextAutoConfiguration["ManagementContextAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextAutoConfiguration_DifferentManagementContextConfiguration["ManagementContextAutoConfiguration.DifferentManagementContextConfiguration"] {
+    ~childManagementContextInitializer(managementContextFactory: ManagementContextFactory, parentContext: ApplicationContext) ChildManagementContextInitializer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextAutoConfiguration_SameManagementContextConfiguration["ManagementContextAutoConfiguration.SameManagementContextConfiguration"] {
+    -environment : Environment
+    ~SameManagementContextConfiguration(environment: Environment)
+    -addLocalManagementPortPropertyAlias(environment: ConfigurableEnvironment)
+    +afterSingletonsInstantiated()
+    -verifyAddressConfiguration()
+    -verifySslConfiguration()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextAutoConfiguration_SameManagementContextConfiguration_EnableSameManagementContextConfiguration["ManagementContextAutoConfiguration.SameManagementContextConfiguration.EnableSameManagementContextConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextAutoConfigurationTests["ManagementContextAutoConfigurationTests"] {
+    ~childManagementContextShouldStartForEmbeddedServer(output: CapturedOutput)
+    ~givenSamePortManagementServerWhenManagementServerAddressIsConfiguredThenContextRefreshFails()
+    -numberOfOccurrences(substring: String, expectedCount: int) Consumer<T>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelector["ManagementContextConfigurationImportSelector"] {
+    -classLoader : ClassLoader
+    -addConfiguration(readerFactory: SimpleMetadataReaderFactory, configurations: List<ManagementConfiguration>, className: String)
+    -getConfigurations() List<ManagementConfiguration>
+    #loadFactoryNames() List<String>
+    +selectImports(metadata: AnnotationMetadata) String[]
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelector_ManagementConfiguration["ManagementContextConfigurationImportSelector.ManagementConfiguration"] {
+    -className : String
+    -contextType : ManagementContextType
+    -order : int
+    ~ManagementConfiguration(metadataReader: MetadataReader)
+    ~getClassName() String
+    ~getContextType() ManagementContextType
+    +getOrder() int
+    -readContextType(annotationMetadata: AnnotationMetadata) ManagementContextType
+    -readOrder(annotationMetadata: AnnotationMetadata) int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests["ManagementContextConfigurationImportSelectorTests"] {
+    ~selectImportsFiltersChildOnlyConfigurationWhenUsingSameContext()
+    ~selectImportsFiltersSameOnlyConfigurationWhenUsingChildContext()
+    ~selectImportsLoadsFromResources()
+    ~selectImportsShouldOrderResult()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_A["ManagementContextConfigurationImportSelectorTests.A"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_B["ManagementContextConfigurationImportSelectorTests.B"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_C["ManagementContextConfigurationImportSelectorTests.C"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_ChildOnly["ManagementContextConfigurationImportSelectorTests.ChildOnly"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_D["ManagementContextConfigurationImportSelectorTests.D"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_EnableChildContext["ManagementContextConfigurationImportSelectorTests.EnableChildContext"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_EnableSameContext["ManagementContextConfigurationImportSelectorTests.EnableSameContext"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_SameOnly["ManagementContextConfigurationImportSelectorTests.SameOnly"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_TestManagementContextConfigurationsImportSelector["ManagementContextConfigurationImportSelectorTests.TestManagementContextConfigurationsImportSelector"] {
+    -factoryNames : List<String>
+    -TestManagementContextConfigurationsImportSelector()
+    #loadFactoryNames() List<String>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementPortType["ManagementPortType"] {
+    +get(environment: Environment) ManagementPortType
+    -getPortProperty(environment: Environment, prefix: String) Integer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementServerProperties["ManagementServerProperties"] {
+    -address : InetAddress
+    -basePath : String
+    -port : Integer
+    -ssl : Ssl
+    -cleanBasePath(basePath: String) String
+    +getAddress() InetAddress
+    +getBasePath() String
+    +getPort() Integer
+    +getSsl() Ssl
+    +setAddress(address: InetAddress)
+    +setBasePath(basePath: String)
+    +setPort(port: Integer)
+    +setSsl(ssl: Ssl)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementServerPropertiesTests["ManagementServerPropertiesTests"] {
+    ~defaultBasePathIsEmptyString()
+    ~defaultPortIsNull()
+    ~definedBasePath()
+    ~definedPort()
+    ~slashOfBasePathIsDefaultValue()
+    ~trailingSlashOfBasePathIsRemoved()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementWebServerFactoryCustomizer["ManagementWebServerFactoryCustomizer"] {
+    <<abstract>>
+    -beanFactory : ListableBeanFactory
+    -customizerClasses : Class<? extends WebServerFactoryCustomizer<?>>[]
+    #ManagementWebServerFactoryCustomizer(beanFactory: ListableBeanFactory)
+    +customize(factory: T)
+    #customize(factory: T, managementServerProperties: ManagementServerProperties, serverProperties: ServerProperties)
+    -customizeSameAsParentContext(factory: T)
+    +getOrder() int
+    -invokeCustomizers(factory: T, customizers: List<WebServerFactoryCustomizer<?>>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_server_OnManagementPortCondition["OnManagementPortCondition"] {
+    -CLASS_NAME_WEB_APPLICATION_CONTEXT : String
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -isWebApplicationContext(context: ConditionContext) boolean
+  }
+  java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelectorTests_TestManagementContextConfigurationsImportSelector --|> java_org_springframework_boot_actuate_autoconfigure_web_server_ManagementContextConfigurationImportSelector

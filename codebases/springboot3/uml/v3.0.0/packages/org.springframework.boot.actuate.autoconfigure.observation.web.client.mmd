@@ -1,0 +1,112 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientHttpObservationConventionAdapter["ClientHttpObservationConventionAdapter"] {
+    -metricName : String
+    -tagsProvider : RestTemplateExchangeTagsProvider
+    ~ClientHttpObservationConventionAdapter(metricName: String, tagsProvider: RestTemplateExchangeTagsProvider)
+    +getHighCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+    +getLowCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientHttpObservationConventionAdapterTests["ClientHttpObservationConventionAdapterTests"] {
+    -TEST_METRIC_NAME : String
+    -context : ClientRequestObservationContext
+    -convention : ClientHttpObservationConventionAdapter
+    -request : ClientHttpRequest
+    -response : ClientHttpResponse
+    ~setup()
+    ~shouldNotPushAnyHighCardinalityKeyValue()
+    ~shouldOnlySupportClientHttpObservationContext()
+    ~shouldPushTagsAsLowCardinalityKeyValues()
+    ~shouldUseConfiguredName()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientHttpObservationConventionAdapterTests_OtherContext["ClientHttpObservationConventionAdapterTests.OtherContext"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientObservationConventionAdapter["ClientObservationConventionAdapter"] {
+    -URI_TEMPLATE_ATTRIBUTE : String
+    -metricName : String
+    -tagsProvider : WebClientExchangeTagsProvider
+    ~ClientObservationConventionAdapter(metricName: String, tagsProvider: WebClientExchangeTagsProvider)
+    +getHighCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+    +getLowCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+    +getName() String
+    -mutateClientRequest(context: ClientRequestObservationContext)
+    +supportsContext(context: Observation.Context) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientObservationConventionAdapterTests["ClientObservationConventionAdapterTests"] {
+    -TEST_METRIC_NAME : String
+    -context : ClientRequestObservationContext
+    -convention : ClientObservationConventionAdapter
+    -requestBuilder : ClientRequest.Builder
+    -response : ClientResponse
+    ~setup()
+    ~shouldNotPushAnyHighCardinalityKeyValue()
+    ~shouldOnlySupportClientObservationContext()
+    ~shouldPushTagsAsLowCardinalityKeyValues()
+    ~shouldUseConfiguredName()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientObservationConventionAdapterTests_OtherContext["ClientObservationConventionAdapterTests.OtherContext"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_HttpClientObservationsAutoConfiguration["HttpClientObservationsAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_HttpClientObservationsAutoConfiguration_MeterFilterConfiguration["HttpClientObservationsAutoConfiguration.MeterFilterConfiguration"] {
+    ~metricsHttpClientUriTagFilter(observationProperties: ObservationProperties, metricsProperties: MetricsProperties) MeterFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfiguration["RestTemplateObservationConfiguration"] {
+    -createConvention(customConvention: ClientRequestObservationConvention, name: String, tagsProvider: RestTemplateExchangeTagsProvider) ClientRequestObservationConvention
+    -observationName(observationProperties: ObservationProperties, metricsProperties: MetricsProperties) String
+    ~observationRestTemplateCustomizer(observationRegistry: ObservationRegistry, customConvention: ObjectProvider<ClientRequestObservationConvention>, observationProperties: ObservationProperties, metricsProperties: MetricsProperties, optionalTagsProvider: ObjectProvider<RestTemplateExchangeTagsProvider>) ObservationRestTemplateCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationTests["RestTemplateObservationConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~afterMaxUrisReachedFurtherUrisAreDenied(output: CapturedOutput)
+    ~backsOffWhenRestTemplateBuilderIsMissing()
+    -buildRestTemplate(context: AssertableApplicationContext) RestTemplate
+    ~contributesCustomizerBean()
+    ~restTemplateCreatedWithBuilderIsInstrumented()
+    ~restTemplateCreatedWithBuilderUsesCustomConvention()
+    ~restTemplateCreatedWithBuilderUsesCustomConventionName()
+    ~restTemplateCreatedWithBuilderUsesCustomMetricName()
+    ~restTemplateCreatedWithBuilderUsesCustomTagsProvider()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationTests_CustomConvention["RestTemplateObservationConfigurationTests.CustomConvention"] {
+    +getLowCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationTests_CustomConventionConfiguration["RestTemplateObservationConfigurationTests.CustomConventionConfiguration"] {
+    ~customConvention() CustomConvention
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationTests_CustomTagsConfiguration["RestTemplateObservationConfigurationTests.CustomTagsConfiguration"] {
+    ~customTagsProvider() CustomTagsProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationTests_CustomTagsProvider["RestTemplateObservationConfigurationTests.CustomTagsProvider"] {
+    +getTags(urlTemplate: String, request: HttpRequest, response: ClientHttpResponse) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_RestTemplateObservationConfigurationWithoutMetricsTests["RestTemplateObservationConfigurationWithoutMetricsTests"] {
+    -contextRunner : ApplicationContextRunner
+    -buildRestTemplate(context: AssertableApplicationContext) RestTemplate
+    ~restTemplateCreatedWithBuilderIsInstrumented()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_WebClientObservationConfiguration["WebClientObservationConfiguration"] {
+    -createConvention(customConvention: ClientRequestObservationConvention, tagsProvider: WebClientExchangeTagsProvider, name: String) ClientRequestObservationConvention
+    -observationName(observationProperties: ObservationProperties, metricsProperties: MetricsProperties) String
+    ~observationWebClientCustomizer(observationRegistry: ObservationRegistry, customConvention: ObjectProvider<ClientRequestObservationConvention>, observationProperties: ObservationProperties, tagsProvider: ObjectProvider<WebClientExchangeTagsProvider>, metricsProperties: MetricsProperties) ObservationWebClientCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_WebClientObservationConfigurationTests["WebClientObservationConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~afterMaxUrisReachedFurtherUrisAreDenied(output: CapturedOutput)
+    ~contributesCustomizerBean()
+    -getInitializedRegistry(context: AssertableApplicationContext) TestObservationRegistry
+    -mockWebClient(builder: WebClient.Builder) WebClient
+    ~shouldNotDenyNorLogIfMaxUrisIsNotReached(output: CapturedOutput)
+    ~shouldNotOverrideCustomTagsProvider()
+    ~shouldUseCustomConventionIfAvailable()
+    -validateWebClient(builder: WebClient.Builder, registry: TestObservationRegistry)
+    ~webClientCreatedWithBuilderIsInstrumented()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_WebClientObservationConfigurationTests_CustomConvention["WebClientObservationConfigurationTests.CustomConvention"] {
+    +getLowCardinalityKeyValues(context: ClientRequestObservationContext) KeyValues
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_WebClientObservationConfigurationTests_CustomConventionConfig["WebClientObservationConfigurationTests.CustomConventionConfig"] {
+    ~customConvention() CustomConvention
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_observation_web_client_WebClientObservationConfigurationTests_CustomTagsProviderConfig["WebClientObservationConfigurationTests.CustomTagsProviderConfig"] {
+    ~customTagsProvider() WebClientExchangeTagsProvider
+  }
+  java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientHttpObservationConventionAdapterTests --* java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientHttpObservationConventionAdapter : convention
+  java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientObservationConventionAdapterTests --* java_org_springframework_boot_actuate_autoconfigure_observation_web_client_ClientObservationConventionAdapter : convention

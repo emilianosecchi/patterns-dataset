@@ -1,0 +1,260 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryActuatorAutoConfiguration["CloudFoundryActuatorAutoConfiguration"] {
+    +cloudFoundryHealthEndpointWebExtension(healthEndpointWebExtension: HealthEndpointWebExtension) CloudFoundryHealthEndpointWebExtension
+    +cloudFoundryInfoEndpointWebExtension(properties: GitProperties, infoContributors: ObjectProvider<InfoContributor>) CloudFoundryInfoEndpointWebExtension
+    +cloudFoundryWebEndpointServletHandlerMapping(parameterMapper: ParameterValueMapper, endpointMediaTypes: EndpointMediaTypes, restTemplateBuilder: RestTemplateBuilder, servletEndpointsSupplier: ServletEndpointsSupplier, controllerEndpointsSupplier: ControllerEndpointsSupplier, applicationContext: ApplicationContext) CloudFoundryWebEndpointServletHandlerMapping
+    -getCloudFoundrySecurityService(restTemplateBuilder: RestTemplateBuilder, environment: Environment) CloudFoundrySecurityService
+    -getCorsConfiguration() CorsConfiguration
+    -getSecurityInterceptor(restTemplateBuilder: RestTemplateBuilder, environment: Environment) CloudFoundrySecurityInterceptor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryActuatorAutoConfiguration_IgnoredCloudFoundryPathsWebSecurityConfiguration["CloudFoundryActuatorAutoConfiguration.IgnoredCloudFoundryPathsWebSecurityConfiguration"] {
+    ~ignoreCloudFoundryPathsWebSecurityCustomizer() IgnoredCloudFoundryPathsWebSecurityCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryActuatorAutoConfiguration_IgnoredCloudFoundryPathsWebSecurityCustomizer["CloudFoundryActuatorAutoConfiguration.IgnoredCloudFoundryPathsWebSecurityCustomizer"] {
+    +customize(web: WebSecurity)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryActuatorAutoConfigurationTests["CloudFoundryActuatorAutoConfigurationTests"] {
+    -V3_JSON : String
+    -contextRunner : WebApplicationContextRunner
+    ~allEndpointsAvailableUnderCloudFoundryWithoutExposeAllOnWeb()
+    ~cloudFoundryManagementEndpointsDisabled()
+    ~cloudFoundryPathsIgnoredBySpringSecurity()
+    ~cloudFoundryPlatformActive()
+    ~cloudFoundryPlatformActiveAndCloudControllerUrlNotPresent()
+    ~cloudFoundryPlatformActiveSetsApplicationId()
+    ~cloudFoundryPlatformActiveSetsCloudControllerUrl()
+    ~cloudFoundryPlatformInactive()
+    ~cloudfoundryapplicationProducesActuatorMediaType()
+    ~endpointPathCustomizationIsNotApplied()
+    -findOperationWithRequestPath(endpoint: ExposableWebEndpoint, requestPath: String) WebOperation
+    -getHandlerMapping(context: ApplicationContext) CloudFoundryWebEndpointServletHandlerMapping
+    ~healthEndpointInvokerShouldBeCloudFoundryWebExtension()
+    ~skipSslValidation()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryActuatorAutoConfigurationTests_TestEndpoint["CloudFoundryActuatorAutoConfigurationTests.TestEndpoint"] {
+    ~hello() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryHealthEndpointWebExtension["CloudFoundryHealthEndpointWebExtension"] {
+    -delegate : HealthEndpointWebExtension
+    +CloudFoundryHealthEndpointWebExtension(delegate: HealthEndpointWebExtension)
+    +health(apiVersion: ApiVersion) WebEndpointResponse<HealthComponent>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryHealthEndpointWebExtensionTests["CloudFoundryHealthEndpointWebExtensionTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~healthComponentsAlwaysPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryHealthEndpointWebExtensionTests_TestHealthIndicator["CloudFoundryHealthEndpointWebExtensionTests.TestHealthIndicator"] {
+    +health() Health
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryInfoEndpointWebExtension["CloudFoundryInfoEndpointWebExtension"] {
+    -delegate : InfoEndpoint
+    +CloudFoundryInfoEndpointWebExtension(delegate: InfoEndpoint)
+    +info() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryInfoEndpointWebExtensionTests["CloudFoundryInfoEndpointWebExtensionTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~gitFullDetailsAlwaysPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests["CloudFoundryMvcWebEndpointIntegrationTests"] {
+    -securityService : CloudFoundrySecurityService
+    -tokenValidator : TokenValidator
+    -createApplicationContext() AnnotationConfigServletWebServerApplicationContext
+    -getPort(context: AnnotationConfigServletWebServerApplicationContext) int
+    ~linksToOtherEndpointsForbidden()
+    ~linksToOtherEndpointsWithFullAccess()
+    ~linksToOtherEndpointsWithRestrictedAccess()
+    -load(configuration: Class<?>, clientConsumer: Consumer<WebTestClient>)
+    -mockAccessToken() String
+    ~operationWithSecurityInterceptorForbidden()
+    ~operationWithSecurityInterceptorSuccess()
+    ~responseToOptionsRequestIncludesCorsHeaders()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_CloudFoundryMvcConfiguration["CloudFoundryMvcWebEndpointIntegrationTests.CloudFoundryMvcConfiguration"] {
+    ~EndpointMediaTypes() EndpointMediaTypes
+    ~cloudFoundryWebEndpointServletHandlerMapping(webEndpointDiscoverer: WebEndpointDiscoverer, endpointMediaTypes: EndpointMediaTypes, interceptor: CloudFoundrySecurityInterceptor) CloudFoundryWebEndpointServletHandlerMapping
+    ~dispatcherServlet() DispatcherServlet
+    ~endpointDelegate() EndpointDelegate
+    ~interceptor() CloudFoundrySecurityInterceptor
+    ~tomcat() TomcatServletWebServerFactory
+    ~webEndpointDiscoverer(applicationContext: ApplicationContext, endpointMediaTypes: EndpointMediaTypes) WebEndpointDiscoverer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_EndpointDelegate["CloudFoundryMvcWebEndpointIntegrationTests.EndpointDelegate"] {
+    <<interface>>
+    ~write()
+    ~write(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_TestEndpoint["CloudFoundryMvcWebEndpointIntegrationTests.TestEndpoint"] {
+    -endpointDelegate : EndpointDelegate
+    ~TestEndpoint(endpointDelegate: EndpointDelegate)
+    ~readAll() Map<String, Object>
+    ~readPart(part: String) Map<String, Object>
+    ~write(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_TestEndpointConfiguration["CloudFoundryMvcWebEndpointIntegrationTests.TestEndpointConfiguration"] {
+    ~testEndpoint(endpointDelegate: EndpointDelegate) TestEndpoint
+    ~testEnvEndpoint() TestEnvEndpoint
+    ~testInfoEnvEndpoint() TestInfoEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_TestEnvEndpoint["CloudFoundryMvcWebEndpointIntegrationTests.TestEnvEndpoint"] {
+    ~readAll() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests_TestInfoEndpoint["CloudFoundryMvcWebEndpointIntegrationTests.TestInfoEndpoint"] {
+    ~readAll() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor["CloudFoundrySecurityInterceptor"] {
+    -SUCCESS : SecurityResponse
+    -applicationId : String
+    -cloudFoundrySecurityService : CloudFoundrySecurityService
+    -logger : Log
+    -tokenValidator : TokenValidator
+    ~CloudFoundrySecurityInterceptor(tokenValidator: TokenValidator, cloudFoundrySecurityService: CloudFoundrySecurityService, applicationId: String)
+    -check(request: HttpServletRequest, endpointId: EndpointId)
+    -getToken(request: HttpServletRequest) Token
+    ~preHandle(request: HttpServletRequest, endpointId: EndpointId) SecurityResponse
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptorTests["CloudFoundrySecurityInterceptorTests"] {
+    -interceptor : CloudFoundrySecurityInterceptor
+    -request : MockHttpServletRequest
+    -securityService : CloudFoundrySecurityService
+    -tokenValidator : TokenValidator
+    -mockAccessToken() String
+    ~preHandleSuccessfulWithFullAccess()
+    ~preHandleSuccessfulWithRestrictedAccess()
+    ~preHandleWhenAccessIsNotAllowedShouldReturnFalse()
+    ~preHandleWhenApplicationIdIsNullShouldReturnFalse()
+    ~preHandleWhenCloudFoundrySecurityServiceIsNullShouldReturnFalse()
+    ~preHandleWhenRequestIsPreFlightShouldReturnTrue()
+    ~preHandleWhenTokenIsMissingShouldReturnFalse()
+    ~preHandleWhenTokenIsNotBearerShouldReturnFalse()
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService["CloudFoundrySecurityService"] {
+    -cloudControllerUrl : String
+    -restTemplate : RestTemplate
+    -uaaUrl : String
+    ~CloudFoundrySecurityService(restTemplateBuilder: RestTemplateBuilder, cloudControllerUrl: String, skipSslValidation: boolean)
+    -extractTokenKeys(response: Map<?, ?>) Map<String, String>
+    ~fetchTokenKeys() Map<String, String>
+    ~getAccessLevel(token: String, applicationId: String) AccessLevel
+    -getPermissionsUri(applicationId: String) URI
+    ~getUaaUrl() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityServiceTests["CloudFoundrySecurityServiceTests"] {
+    -CLOUD_CONTROLLER : String
+    -CLOUD_CONTROLLER_PERMISSIONS : String
+    -UAA_URL : String
+    -securityService : CloudFoundrySecurityService
+    -server : MockRestServiceServer
+    ~doNotSkipSslValidationWhenFalse()
+    ~fetchTokenKeysWhenNoKeysReturnedFromUAA()
+    ~fetchTokenKeysWhenSuccessfulShouldReturnListOfKeysFromUAA()
+    ~fetchTokenKeysWhenUnsuccessfulShouldThrowException()
+    ~getAccessLevelWhenCloudControllerIsNotReachableThrowsException()
+    ~getAccessLevelWhenForbiddenShouldThrowException()
+    ~getAccessLevelWhenNotSpaceDeveloperShouldReturnRestricted()
+    ~getAccessLevelWhenSpaceDeveloperShouldReturnFull()
+    ~getAccessLevelWhenTokenIsNotValidShouldThrowException()
+    ~getUaaUrlShouldCallCloudControllerInfoOnlyOnce()
+    ~getUaaUrlWhenCloudControllerUrlIsNotReachableShouldThrowException()
+    -reasonRequirement(reason: Reason) Consumer<CloudFoundryAuthorizationException>
+    ~setup()
+    ~skipSslValidationWhenTrue()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping["CloudFoundryWebEndpointServletHandlerMapping"] {
+    -linksResolver : EndpointLinksResolver
+    -logger : Log
+    -securityInterceptor : CloudFoundrySecurityInterceptor
+    ~CloudFoundryWebEndpointServletHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, corsConfiguration: CorsConfiguration, securityInterceptor: CloudFoundrySecurityInterceptor, linksResolver: EndpointLinksResolver)
+    #getLinksHandler() LinksHandler
+    #wrapServletWebOperation(endpoint: ExposableWebEndpoint, operation: WebOperation, servletWebOperation: ServletWebOperation) ServletWebOperation
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping_CloudFoundryLinksHandler["CloudFoundryWebEndpointServletHandlerMapping.CloudFoundryLinksHandler"] {
+    +links(request: HttpServletRequest, response: HttpServletResponse) Map<String, Map<String, Link>>
+    -sendFailureResponse(response: HttpServletResponse, securityResponse: SecurityResponse)
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping_CloudFoundryWebEndpointServletHandlerMappingRuntimeHints["CloudFoundryWebEndpointServletHandlerMapping.CloudFoundryWebEndpointServletHandlerMappingRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    -reflectiveRegistrar : ReflectiveRuntimeHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping_SecureServletWebOperation["CloudFoundryWebEndpointServletHandlerMapping.SecureServletWebOperation"] {
+    -delegate : ServletWebOperation
+    -endpointId : EndpointId
+    -securityInterceptor : CloudFoundrySecurityInterceptor
+    ~SecureServletWebOperation(delegate: ServletWebOperation, securityInterceptor: CloudFoundrySecurityInterceptor, endpointId: EndpointId)
+    +handle(request: HttpServletRequest, body: Map<String, String>) Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMappingTests["CloudFoundryWebEndpointServletHandlerMappingTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_SkipSslVerificationHttpRequestFactory["SkipSslVerificationHttpRequestFactory"] {
+    -createSslSocketFactory() SSLSocketFactory
+    #prepareConnection(connection: HttpURLConnection, httpMethod: String)
+    -prepareHttpsConnection(connection: HttpsURLConnection)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_SkipSslVerificationHttpRequestFactory_SkipHostnameVerifier["SkipSslVerificationHttpRequestFactory.SkipHostnameVerifier"] {
+    +verify(s: String, sslSession: SSLSession) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_SkipSslVerificationHttpRequestFactory_SkipX509TrustManager["SkipSslVerificationHttpRequestFactory.SkipX509TrustManager"] {
+    +checkClientTrusted(chain: X509Certificate[], authType: String)
+    +checkServerTrusted(chain: X509Certificate[], authType: String)
+    +getAcceptedIssuers() X509Certificate[]
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_SkipSslVerificationHttpRequestFactoryTests["SkipSslVerificationHttpRequestFactoryTests"] {
+    -webServer : WebServer
+    -getHttpsUrl() String
+    -getSsl(keyPassword: String, keyStore: String) Ssl
+    ~restCallToSelfSignedServerShouldNotThrowSslException()
+    ~shutdownContainer()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator["TokenValidator"] {
+    -securityService : CloudFoundrySecurityService
+    -tokenKeys : Map<String, String>
+    ~TokenValidator(cloudFoundrySecurityService: CloudFoundrySecurityService)
+    -getPublicKey(key: String) PublicKey
+    -hasValidKeyId(tokenKey: String) boolean
+    -hasValidSignature(token: Token, key: String) boolean
+    ~validate(token: Token)
+    -validateAlgorithm(token: Token)
+    -validateAudience(token: Token)
+    -validateExpiry(token: Token)
+    -validateIssuer(token: Token)
+    -validateKeyIdAndSignature(token: Token)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidatorTests["TokenValidatorTests"] {
+    -DOT : byte[]
+    -INVALID_KEY : String
+    -INVALID_KEYS : Map<String, String>
+    -VALID_KEY : String
+    -VALID_KEYS : Map<String, String>
+    -securityService : CloudFoundrySecurityService
+    -tokenValidator : TokenValidator
+    -dotConcat() byte[]
+    -getPrivateKey() PrivateKey
+    -getSignedToken(header: byte[], claims: byte[]) String
+    -reasonRequirement(reason: Reason) Consumer<CloudFoundryAuthorizationException>
+    ~setup()
+    ~validateTokenShouldFetchTokenKeysIfNull()
+    ~validateTokenWhenAudienceIsNotValidShouldThrowException()
+    ~validateTokenWhenExpiredShouldThrowException()
+    ~validateTokenWhenIssuerIsNotValidShouldThrowException()
+    ~validateTokenWhenKidValidationFailsTwiceShouldThrowException()
+    ~validateTokenWhenKidValidationSucceedsInTheSecondAttempt()
+    ~validateTokenWhenSignatureInvalidShouldThrowException()
+    ~validateTokenWhenTokenAlgorithmIsNotRS256ShouldThrowException()
+    ~validateTokenWhenValidShouldNotFetchTokenKeys()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryMvcWebEndpointIntegrationTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : cloudFoundrySecurityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor : interceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator : tokenValidator
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityServiceTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundryWebEndpointServletHandlerMapping_SecureServletWebOperation --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityInterceptor : securityInterceptor
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidatorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_CloudFoundrySecurityService : securityService
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidatorTests --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_servlet_TokenValidator : tokenValidator

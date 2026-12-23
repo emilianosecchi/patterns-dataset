@@ -1,0 +1,560 @@
+classDiagram
+  class java_org_springframework_boot_convert_ApplicationConversionService["ApplicationConversionService"] {
+    -sharedInstance : ApplicationConversionService
+    -unmodifiable : boolean
+    +ApplicationConversionService()
+    +ApplicationConversionService(embeddedValueResolver: StringValueResolver)
+    -ApplicationConversionService(embeddedValueResolver: StringValueResolver, unmodifiable: boolean)
+    +addApplicationConverters(registry: ConverterRegistry)
+    -addApplicationConverters(registry: ConverterRegistry, conversionService: ConversionService)
+    +addApplicationFormatters(registry: FormatterRegistry)
+    +addBeans(registry: FormatterRegistry, beanFactory: ListableBeanFactory)
+    +addConverter(converter: Converter<?, ?>)
+    +addConverter(converter: GenericConverter)
+    +addConverter(sourceType: Class<S>, targetType: Class<T>, converter: Converter<? super S, ? extends T>)
+    +addConverterFactory(factory: ConverterFactory<?, ?>)
+    +addDelimitedStringConverters(registry: ConverterRegistry)
+    +addFormatter(formatter: Formatter<?>)
+    +addFormatterForFieldAnnotation(annotationFormatterFactory: AnnotationFormatterFactory<? extends Annotation>)
+    +addFormatterForFieldType(fieldType: Class<?>, formatter: Formatter<?>)
+    +addFormatterForFieldType(fieldType: Class<?>, printer: Printer<?>, parser: Parser<?>)
+    +addParser(parser: Parser<?>)
+    +addPrinter(printer: Printer<?>)
+    -assertModifiable()
+    +configure(registry: FormatterRegistry)
+    +getSharedInstance() ConversionService
+    +isConvertViaObjectSourceType(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+    +removeConvertible(sourceType: Class<?>, targetType: Class<?>)
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests["ApplicationConversionServiceTests"] {
+    -registry : FormatterRegistry
+    ~addBeansWhenHasConverterBeanAddConverter()
+    ~addBeansWhenHasFormatterBeanAddsOnlyFormatter()
+    ~addBeansWhenHasGenericConverterBeanAddConverter()
+    ~addBeansWhenHasParserBeanAddParser()
+    ~addBeansWhenHasPrinterBeanAddPrinter()
+    -assertUnmodifiableExceptionThrown(throwingCallable: ThrowingCallable)
+    ~isConvertViaObjectSourceTypeWhenNotObjectSourceReturnsFalse()
+    ~isConvertViaObjectSourceTypeWhenObjectSourceReturnsTrue()
+    ~sharedInstanceCannotBeModified()
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests_ExampleConverter["ApplicationConversionServiceTests.ExampleConverter"] {
+    +convert(source: String) Integer
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests_ExampleFormatter["ApplicationConversionServiceTests.ExampleFormatter"] {
+    +parse(text: String, locale: Locale) Integer
+    +print(object: Integer, locale: Locale) String
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests_ExampleGenericConverter["ApplicationConversionServiceTests.ExampleGenericConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests_ExampleParser["ApplicationConversionServiceTests.ExampleParser"] {
+    +parse(text: String, locale: Locale) Integer
+  }
+  class java_org_springframework_boot_convert_ApplicationConversionServiceTests_ExamplePrinter["ApplicationConversionServiceTests.ExamplePrinter"] {
+    +print(object: Integer, locale: Locale) String
+  }
+  class java_org_springframework_boot_convert_ArrayToDelimitedStringConverter["ArrayToDelimitedStringConverter"] {
+    -delegate : CollectionToDelimitedStringConverter
+    ~ArrayToDelimitedStringConverter(conversionService: ConversionService)
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_convert_ArrayToDelimitedStringConverterTests["ArrayToDelimitedStringConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertListToStringShouldConvert(conversionService: ConversionService)
+    ~convertShouldConvertElements()
+    ~convertShouldConvertNull(conversionService: ConversionService)
+    ~convertWhenHasDelimiterDashShouldConvert(conversionService: ConversionService)
+    ~convertWhenHasDelimiterNoneShouldConvert(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_ArrayToDelimitedStringConverterTests_Data["ArrayToDelimitedStringConverterTests.Data"] {
+    ~dash : String[]
+    ~none : String[]
+    ~type : int[]
+  }
+  class java_org_springframework_boot_convert_CharArrayFormatter["CharArrayFormatter"] {
+    +parse(text: String, locale: Locale) char[]
+    +print(object: char[], locale: Locale) String
+  }
+  class java_org_springframework_boot_convert_CharArrayFormatterTests["CharArrayFormatterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertFromCharArrayToStringShouldConvert(conversionService: ConversionService)
+    ~convertFromStringToCharArrayShouldConvert(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_CharSequenceToObjectConverter["CharSequenceToObjectConverter"] {
+    -BYTE_ARRAY : TypeDescriptor
+    -STRING : TypeDescriptor
+    -TYPES : Set<ConvertiblePair>
+    -conversionService : ConversionService
+    -disable : ThreadLocal<Boolean>
+    ~CharSequenceToObjectConverter(conversionService: ConversionService)
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -isStringConversionBetter(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_convert_CharSequenceToObjectConverterTests["CharSequenceToObjectConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWhenCanConvertDirectlySkipsStringConversion(conversionService: ConversionService)
+    ~convertWhenCanConvertViaToString(conversionService: ConversionService)
+    ~convertWhenTargetIsList()
+    ~convertWhenTargetIsListAndNotUsingApplicationConversionService()
+  }
+  class java_org_springframework_boot_convert_CharSequenceToObjectConverterTests_CharSequenceToLongConverter["CharSequenceToObjectConverterTests.CharSequenceToLongConverter"] {
+    +convert(source: CharSequence) Long
+  }
+  class java_org_springframework_boot_convert_CharSequenceToObjectConverterTests_StringToIntegerConverter["CharSequenceToObjectConverterTests.StringToIntegerConverter"] {
+    +convert(source: String) Integer
+  }
+  class java_org_springframework_boot_convert_CharSequenceToObjectConverterTests_StringToLongConverter["CharSequenceToObjectConverterTests.StringToLongConverter"] {
+    +convert(source: String) Long
+  }
+  class java_org_springframework_boot_convert_CollectionToDelimitedStringConverter["CollectionToDelimitedStringConverter"] {
+    -conversionService : ConversionService
+    ~CollectionToDelimitedStringConverter(conversionService: ConversionService)
+    -convert(source: Collection<?>, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convertElement(element: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) String
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getDelimiter(sourceType: TypeDescriptor) CharSequence
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_convert_CollectionToDelimitedStringConverterTests["CollectionToDelimitedStringConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertListToStringShouldConvert(conversionService: ConversionService)
+    ~convertShouldConvertElements()
+    ~convertShouldConvertNull(conversionService: ConversionService)
+    ~convertWhenHasDelimiterDashShouldConvert(conversionService: ConversionService)
+    ~convertWhenHasDelimiterNoneShouldConvert(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_CollectionToDelimitedStringConverterTests_Data["CollectionToDelimitedStringConverterTests.Data"] {
+    ~dash : List<String>
+    ~none : List<String>
+    ~type : List<Integer>
+  }
+  class java_org_springframework_boot_convert_ConversionServiceArguments["ConversionServiceArguments"] {
+    -ConversionServiceArguments()
+    ~isApplicationConversionService(conversionService: ConversionService) boolean
+    ~with(converter: GenericConverter) Stream<? extends Arguments>
+    ~with(formatter: Formatter<?>) Stream<? extends Arguments>
+    ~with(initializer: Consumer<FormattingConversionService>) Stream<? extends Arguments>
+  }
+  class java_org_springframework_boot_convert_ConversionServiceArguments_NamedConversionService["ConversionServiceArguments.NamedConversionService"] {
+    -delegate : ConversionService
+    -name : String
+    ~NamedConversionService(delegate: ConversionService, name: String)
+    +canConvert(sourceType: Class<?>, targetType: Class<?>) boolean
+    +canConvert(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +convert(source: Object, targetType: Class<T>) T
+    +toString() String
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToArrayConverter["DelimitedStringToArrayConverter"] {
+    -conversionService : ConversionService
+    ~DelimitedStringToArrayConverter(conversionService: ConversionService)
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: String, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getElements(source: String, delimiter: String) String[]
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToArrayConverterTests["DelimitedStringToArrayConverterTests"] {
+    ~canConvertFromStringToArrayShouldReturnTrue(conversionService: ConversionService)
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWhenHasConvertibleElementTypeShouldReturnConvertedType()
+    ~convertWhenHasDelimiterOfNoneShouldReturnWholeString(conversionService: ConversionService)
+    ~matchesWhenHasAnnotationAndConvertibleElementTypeShouldReturnTrue()
+    ~matchesWhenHasAnnotationAndNonConvertibleElementTypeShouldReturnFalse(conversionService: ConversionService)
+    ~matchesWhenTargetIsNotAnnotatedShouldReturnTrue(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToArrayConverterTests_MyCustomList["DelimitedStringToArrayConverterTests.MyCustomList"]
+  class java_org_springframework_boot_convert_DelimitedStringToArrayConverterTests_NonConvertible["DelimitedStringToArrayConverterTests.NonConvertible"]
+  class java_org_springframework_boot_convert_DelimitedStringToArrayConverterTests_Values["DelimitedStringToArrayConverterTests.Values"] {
+    ~convertibleElementType : Integer[]
+    ~delimiterNone : String[]
+    ~noAnnotation : List<String>
+    ~nonConvertibleElementType : NonConvertible[]
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToCollectionConverter["DelimitedStringToCollectionConverter"] {
+    -conversionService : ConversionService
+    ~DelimitedStringToCollectionConverter(conversionService: ConversionService)
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: String, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -createCollection(targetType: TypeDescriptor, elementDescriptor: TypeDescriptor, length: int) Collection<Object>
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getElements(source: String, delimiter: String) String[]
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToCollectionConverterTests["DelimitedStringToCollectionConverterTests"] {
+    ~canConvertFromStringToCollectionShouldReturnTrue(conversionService: ConversionService)
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWhenHasCollectionObjectTypeShouldUseCollectionObjectType(conversionService: ConversionService)
+    ~convertWhenHasConvertibleElementTypeShouldReturnConvertedType()
+    ~convertWhenHasDelimiterOfNoneShouldReturnWholeString(conversionService: ConversionService)
+    ~convertWhenHasNoElementTypeShouldReturnTrimmedString(conversionService: ConversionService)
+    ~matchesWhenHasAnnotationAndConvertibleElementTypeShouldReturnTrue()
+    ~matchesWhenHasAnnotationAndNoElementTypeShouldReturnTrue(conversionService: ConversionService)
+    ~matchesWhenHasAnnotationAndNonConvertibleElementTypeShouldReturnFalse(conversionService: ConversionService)
+    ~matchesWhenTargetIsNotAnnotatedShouldReturnTrue(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_DelimitedStringToCollectionConverterTests_MyCustomList["DelimitedStringToCollectionConverterTests.MyCustomList"]
+  class java_org_springframework_boot_convert_DelimitedStringToCollectionConverterTests_NonConvertible["DelimitedStringToCollectionConverterTests.NonConvertible"]
+  class java_org_springframework_boot_convert_DelimitedStringToCollectionConverterTests_Values["DelimitedStringToCollectionConverterTests.Values"] {
+    ~convertibleElementType : List<Integer>
+    ~delimiterNone : List<String>
+    ~noAnnotation : List<String>
+    ~noElementType : List
+    ~nonConvertibleElementType : List<NonConvertible>
+    ~specificType : MyCustomList<String>
+  }
+  class java_org_springframework_boot_convert_DurationStyle["DurationStyle"] {
+    -pattern : Pattern
+    ~DurationStyle(pattern: String)
+    +detect(value: String) DurationStyle
+    +detectAndParse(value: String) Duration
+    +detectAndParse(value: String, unit: ChronoUnit) Duration
+    #matcher(value: String) Matcher
+    #matches(value: String) boolean
+    +parse(value: String) Duration
+    +parse(value: String, unit: ChronoUnit) Duration
+    +print(value: Duration) String
+    +print(value: Duration, unit: ChronoUnit) String
+  }
+  class java_org_springframework_boot_convert_DurationStyle_Unit["DurationStyle.Unit"] {
+    -chronoUnit : ChronoUnit
+    -longValue : Function<Duration, Long>
+    -suffix : String
+    ~Unit(chronoUnit: ChronoUnit, suffix: String, toUnit: Function<Duration, Long>)
+    +fromChronoUnit(chronoUnit: ChronoUnit) Unit
+    +fromSuffix(suffix: String) Unit
+    +longValue(value: Duration) long
+    +parse(value: String) Duration
+    +print(value: Duration) String
+  }
+  class java_org_springframework_boot_convert_DurationStyleTests["DurationStyleTests"] {
+    ~detectAndParseWhenBadFormatShouldThrowException()
+    ~detectAndParseWhenIso8601ShouldReturnDuration()
+    ~detectAndParseWhenSimpleDaysShouldReturnDuration()
+    ~detectAndParseWhenSimpleHoursShouldReturnDuration()
+    ~detectAndParseWhenSimpleMicrosShouldReturnDuration()
+    ~detectAndParseWhenSimpleMillisShouldReturnDuration()
+    ~detectAndParseWhenSimpleMinutesShouldReturnDuration()
+    ~detectAndParseWhenSimpleNanosShouldReturnDuration()
+    ~detectAndParseWhenSimpleSecondsShouldReturnDuration()
+    ~detectAndParseWhenSimpleWithoutSuffixButWithChronoUnitShouldReturnDuration()
+    ~detectAndParseWhenSimpleWithoutSuffixShouldReturnDuration()
+    ~detectAndParseWhenValueIsNullShouldThrowException()
+    ~detectWhenIso8601ShouldReturnIso8601()
+    ~detectWhenSimpleShouldReturnSimple()
+    ~detectWhenUnknownShouldThrowException()
+    ~parseIso8601ShouldParse()
+    ~parseIso8601WhenSimpleShouldThrowException()
+    ~parseIso8601WithUnitShouldIgnoreUnit()
+    ~parseSimpleShouldParse()
+    ~parseSimpleWhenIso8601ShouldThrowException()
+    ~parseSimpleWhenUnknownUnitShouldThrowException()
+    ~parseSimpleWithUnitShouldUseUnitAsFallback()
+    ~printIso8601ShouldIgnoreUnit()
+    ~printIso8601ShouldPrint()
+    ~printSimpleWithMicrosUnitShouldPrintInUnit()
+    ~printSimpleWithSecondsUnitShouldPrintInUnit()
+    ~printSimpleWithoutUnitShouldPrintInMs()
+  }
+  class java_org_springframework_boot_convert_DurationToNumberConverter["DurationToNumberConverter"] {
+    -convert(source: Duration, unit: ChronoUnit, type: Class<?>) Object
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getDurationUnit(sourceType: TypeDescriptor) ChronoUnit
+  }
+  class java_org_springframework_boot_convert_DurationToNumberConverterTests["DurationToNumberConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWithFormatAndUnitShouldUseFormatAndUnit(conversionService: ConversionService)
+    ~convertWithFormatShouldUseIgnoreFormat(conversionService: ConversionService)
+    ~convertWithoutStyleShouldReturnMs(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_DurationToStringConverter["DurationToStringConverter"] {
+    -convert(source: Duration, style: DurationStyle, unit: ChronoUnit) String
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getDurationStyle(sourceType: TypeDescriptor) DurationStyle
+    -getDurationUnit(sourceType: TypeDescriptor) ChronoUnit
+  }
+  class java_org_springframework_boot_convert_DurationToStringConverterTests["DurationToStringConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWithFormatAndUnitShouldUseFormatAndUnit(conversionService: ConversionService)
+    ~convertWithFormatShouldUseFormatAndMs(conversionService: ConversionService)
+    ~convertWithoutStyleShouldReturnIso8601(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_InetAddressFormatter["InetAddressFormatter"] {
+    +parse(text: String, locale: Locale) InetAddress
+    +print(object: InetAddress, locale: Locale) String
+  }
+  class java_org_springframework_boot_convert_InetAddressFormatterTests["InetAddressFormatterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertFromInetAddressToStringShouldConvert(conversionService: ConversionService)
+    ~convertFromStringToInetAddressShouldConvert(conversionService: ConversionService)
+    ~convertFromStringToInetAddressWhenHostDoesNotExistShouldThrowException(conversionService: ConversionService)
+    -isResolvable(host: String) boolean
+  }
+  class java_org_springframework_boot_convert_InputStreamSourceToByteArrayConverter["InputStreamSourceToByteArrayConverter"] {
+    +convert(source: InputStreamSource) byte[]
+    -getName(source: InputStreamSource) String
+  }
+  class java_org_springframework_boot_convert_InputStreamSourceToByteArrayConverterTests["InputStreamSourceToByteArrayConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertConvertsSource(conversionService: ConversionService)
+    ~convertWhenFailsWithIOExceptionFromOriginProviderThrowsException(conversionService: ConversionService)
+    ~convertWhenFailsWithIOExceptionFromResourceThrowsException(conversionService: ConversionService)
+    ~convertWhenFailsWithIOExceptionThrowsException(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_InputStreamSourceToByteArrayConverterTests_TestOrigin["InputStreamSourceToByteArrayConverterTests.TestOrigin"] {
+    -string : String
+    ~TestOrigin(string: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_convert_IsoOffsetFormatter["IsoOffsetFormatter"] {
+    +parse(text: String, locale: Locale) OffsetDateTime
+    +print(object: OffsetDateTime, locale: Locale) String
+  }
+  class java_org_springframework_boot_convert_IsoOffsetFormatterTests["IsoOffsetFormatterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertShouldConvertIsoDateToString(conversionService: ConversionService)
+    ~convertShouldConvertStringToIsoDate(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_LenientBooleanToEnumConverterFactory["LenientBooleanToEnumConverterFactory"]
+  class java_org_springframework_boot_convert_LenientBooleanToEnumConverterFactoryTests["LenientBooleanToEnumConverterFactoryTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertFromBooleanToEnumWhenShouldConvertValue(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_LenientBooleanToEnumConverterFactoryTests_TestOnOffEnum["LenientBooleanToEnumConverterFactoryTests.TestOnOffEnum"]
+  class java_org_springframework_boot_convert_LenientBooleanToEnumConverterFactoryTests_TestTrueFalseEnum["LenientBooleanToEnumConverterFactoryTests.TestTrueFalseEnum"]
+  class java_org_springframework_boot_convert_LenientObjectToEnumConverterFactory["LenientObjectToEnumConverterFactory"] {
+    <<abstract>>
+    -ALIASES : Map<String, List<String>>
+    +getConverter(targetType: Class<E>) Converter<T, E>
+  }
+  class java_org_springframework_boot_convert_LenientObjectToEnumConverterFactory_LenientToEnumConverter["LenientObjectToEnumConverterFactory.LenientToEnumConverter"] {
+    -enumType : Class<E>
+    ~LenientToEnumConverter(enumType: Class<E>)
+    +convert(source: T) E
+    -findEnum(value: String) E
+    -getCanonicalName(name: String) String
+  }
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactory["LenientStringToEnumConverterFactory"]
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests["LenientStringToEnumConverterFactoryTests"] {
+    ~canConvertFromStringToEnumShouldReturnTrue(conversionService: ConversionService)
+    ~canConvertFromStringToEnumSubclassShouldReturnTrue(conversionService: ConversionService)
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertFromStringToEnumWhenExactMatchShouldConvertValue(conversionService: ConversionService)
+    ~convertFromStringToEnumWhenFuzzyMatchShouldConvertValue(conversionService: ConversionService)
+    ~convertFromStringToEnumWhenUsingNonEnglishLocaleShouldConvertValue(conversionService: ConversionService)
+    ~convertFromStringToEnumWhenYamlBooleanShouldConvertValue(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests_LocaleSensitiveEnum["LenientStringToEnumConverterFactoryTests.LocaleSensitiveEnum"]
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests_TestEnum["LenientStringToEnumConverterFactoryTests.TestEnum"]
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests_TestOnOffEnum["LenientStringToEnumConverterFactoryTests.TestOnOffEnum"]
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests_TestSubclassEnum["LenientStringToEnumConverterFactoryTests.TestSubclassEnum"]
+  class java_org_springframework_boot_convert_LenientStringToEnumConverterFactoryTests_TestTrueFalseEnum["LenientStringToEnumConverterFactoryTests.TestTrueFalseEnum"]
+  class java_org_springframework_boot_convert_MockDataSizeTypeDescriptor["MockDataSizeTypeDescriptor"] {
+    -MockDataSizeTypeDescriptor()
+    +get(unit: DataUnit) TypeDescriptor
+  }
+  class java_org_springframework_boot_convert_MockDurationTypeDescriptor["MockDurationTypeDescriptor"] {
+    -MockDurationTypeDescriptor()
+    +get(unit: ChronoUnit, style: DurationStyle) TypeDescriptor
+  }
+  class java_org_springframework_boot_convert_MockPeriodTypeDescriptor["MockPeriodTypeDescriptor"] {
+    -MockPeriodTypeDescriptor()
+    +get(unit: ChronoUnit, style: PeriodStyle) TypeDescriptor
+  }
+  class java_org_springframework_boot_convert_NumberToDataSizeConverter["NumberToDataSizeConverter"] {
+    -delegate : StringToDataSizeConverter
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_convert_NumberToDataSizeConverterTests["NumberToDataSizeConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: Integer) DataSize
+    -convert(conversionService: ConversionService, source: Integer, defaultUnit: DataUnit) DataSize
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnDataSize(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_NumberToDurationConverter["NumberToDurationConverter"] {
+    -delegate : StringToDurationConverter
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_convert_NumberToDurationConverterTests["NumberToDurationConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: Integer) Duration
+    -convert(conversionService: ConversionService, source: Integer, defaultUnit: ChronoUnit) Duration
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnDuration(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_NumberToPeriodConverter["NumberToPeriodConverter"] {
+    -delegate : StringToPeriodConverter
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_convert_NumberToPeriodConverterTests["NumberToPeriodConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: Integer) Period
+    -convert(conversionService: ConversionService, source: Integer, defaultUnit: ChronoUnit) Period
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnPeriod(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_PeriodStyle["PeriodStyle"] {
+    -NUMERIC : Pattern
+    -pattern : Pattern
+    ~PeriodStyle(pattern: String, flags: int)
+    +detect(value: String) PeriodStyle
+    +detectAndParse(value: String) Period
+    +detectAndParse(value: String, unit: ChronoUnit) Period
+    #matcher(value: String) Matcher
+    #matches(value: String) boolean
+    +parse(value: String) Period
+    +parse(value: String, unit: ChronoUnit) Period
+    +print(value: Period) String
+    +print(value: Period, unit: ChronoUnit) String
+  }
+  class java_org_springframework_boot_convert_PeriodStyle_Unit["PeriodStyle.Unit"] {
+    -chronoUnit : ChronoUnit
+    -factory : Function<Integer, Period>
+    -intValue : Function<Period, Integer>
+    -suffix : String
+    ~Unit(chronoUnit: ChronoUnit, suffix: String, intValue: Function<Period, Integer>, factory: Function<Integer, Period>)
+    -fromChronoUnit(chronoUnit: ChronoUnit) Unit
+    -intValue(value: Period) int
+    -isZero(value: Period) boolean
+    -parse(value: String) Period
+    -print(value: Period) String
+  }
+  class java_org_springframework_boot_convert_PeriodStyleTests["PeriodStyleTests"] {
+    ~detectAndParseWhenBadFormatShouldThrowException()
+    ~detectAndParseWhenComplexShouldReturnPeriod()
+    ~detectAndParseWhenIso8601ShouldReturnPeriod()
+    ~detectAndParseWhenSimpleDaysShouldReturnPeriod()
+    ~detectAndParseWhenSimpleMonthsShouldReturnPeriod()
+    ~detectAndParseWhenSimpleWeeksShouldReturnPeriod()
+    ~detectAndParseWhenSimpleWithoutSuffixButWithChronoUnitShouldReturnPeriod()
+    ~detectAndParseWhenSimpleWithoutSuffixShouldReturnPeriod()
+    ~detectAndParseWhenSimpleYearsShouldReturnPeriod()
+    ~detectAndParseWhenValueIsNullShouldThrowException()
+    ~detectWhenIso8601ShouldReturnIso8601()
+    ~detectWhenSimpleShouldReturnSimple()
+    ~detectWhenUnknownShouldThrowException()
+    ~parseIso8601ShouldParse()
+    ~parseIso8601WhenSimpleShouldThrowException()
+    ~parseIso8601WithUnitShouldIgnoreUnit()
+    ~parseSimpleShouldParse()
+    ~parseSimpleWhenIso8601ShouldThrowException()
+    ~parseSimpleWhenUnknownUnitShouldThrowException()
+    ~parseSimpleWithUnitShouldUseUnitAsFallback()
+    ~printIso8601ShouldIgnoreUnit()
+    ~printIso8601ShouldPrint()
+    ~printSimpleWhenNonZeroShouldIgnoreUnit()
+    ~printSimpleWhenZeroWithUnitShouldPrintInUnit()
+    ~printSimpleWhenZeroWithoutUnitShouldPrintInDays()
+  }
+  class java_org_springframework_boot_convert_PeriodToStringConverter["PeriodToStringConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: Period, style: PeriodStyle, unit: ChronoUnit) String
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getPeriodStyle(sourceType: TypeDescriptor) PeriodStyle
+    -getPeriodUnit(sourceType: TypeDescriptor) ChronoUnit
+  }
+  class java_org_springframework_boot_convert_PeriodToStringConverterTests["PeriodToStringConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    ~convertWithFormatAndUnitWhenNonZeroShouldUseFormatAndIgnoreUnit(conversionService: ConversionService)
+    ~convertWithFormatAndUnitWhenZeroShouldUseFormatAndUnit(conversionService: ConversionService)
+    ~convertWithFormatShouldUseFormat(conversionService: ConversionService)
+    ~convertWithFormatWhenZeroShouldUseFormatAndDays(conversionService: ConversionService)
+    ~convertWithWeekUnitShouldConvertToStringInDays(conversionService: ConversionService)
+    ~convertWithoutStyleShouldReturnIso8601(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_StringToDataSizeConverter["StringToDataSizeConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: String, unit: DataUnit) DataSize
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getDataUnit(targetType: TypeDescriptor) DataUnit
+  }
+  class java_org_springframework_boot_convert_StringToDataSizeConverterTests["StringToDataSizeConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: String) DataSize
+    -convert(conversionService: ConversionService, source: String, unit: DataUnit) DataSize
+    ~convertWhenBadFormatShouldThrowException(conversionService: ConversionService)
+    ~convertWhenEmptyShouldReturnNull(conversionService: ConversionService)
+    ~convertWhenSimpleBytesShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleGigabytesShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleKilobytesShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleMegabytesShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleTerabytesShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnDataSize(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnDataSize(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_StringToDurationConverter["StringToDurationConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: String, style: DurationStyle, unit: ChronoUnit) Duration
+    +getConvertibleTypes() Set<ConvertiblePair>
+    -getDurationUnit(targetType: TypeDescriptor) ChronoUnit
+    -getStyle(targetType: TypeDescriptor) DurationStyle
+  }
+  class java_org_springframework_boot_convert_StringToDurationConverterTests["StringToDurationConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: String) Duration
+    -convert(conversionService: ConversionService, source: String, unit: ChronoUnit, style: DurationStyle) Duration
+    ~convertWhenBadFormatShouldThrowException(conversionService: ConversionService)
+    ~convertWhenEmptyShouldReturnNull(conversionService: ConversionService)
+    ~convertWhenIso8601ShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleDaysShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleHoursShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleMicrosShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleMillisShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleMinutesShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleNanosShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleSecondsShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnDuration(conversionService: ConversionService)
+    ~convertWhenStyleMismatchShouldThrowException(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_StringToFileConverter["StringToFileConverter"] {
+    -resourceLoader : ResourceLoader
+    +convert(source: String) File
+    -getFile(resource: Resource) File
+  }
+  class java_org_springframework_boot_convert_StringToFileConverterTests["StringToFileConverterTests"] {
+    ~temp : File
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: String) File
+    ~convertWhenFilePrefixedReturnsFile(conversionService: ConversionService)
+    ~convertWhenSimpleFileReturnsFile(conversionService: ConversionService)
+  }
+  class java_org_springframework_boot_convert_StringToPeriodConverter["StringToPeriodConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -convert(source: String, style: PeriodStyle, unit: ChronoUnit) Period
+    +getConvertibleTypes() Set<GenericConverter.ConvertiblePair>
+    -getPeriodUnit(targetType: TypeDescriptor) ChronoUnit
+    -getStyle(targetType: TypeDescriptor) PeriodStyle
+  }
+  class java_org_springframework_boot_convert_StringToPeriodConverterTests["StringToPeriodConverterTests"] {
+    ~conversionServices() Stream<? extends Arguments>
+    -convert(conversionService: ConversionService, source: String) Period
+    -convert(conversionService: ConversionService, source: String, unit: ChronoUnit, style: PeriodStyle) Period
+    ~convertWhenIso8601ShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleDaysShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleMonthsShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleWeeksShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixButWithAnnotationShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleWithoutSuffixShouldReturnPeriod(conversionService: ConversionService)
+    ~convertWhenSimpleYearsShouldReturnPeriod(conversionService: ConversionService)
+  }
+  java_org_springframework_boot_convert_ApplicationConversionService --> java_org_springframework_boot_convert_ApplicationConversionService : sharedInstance
+  java_org_springframework_boot_convert_ArrayToDelimitedStringConverter --> java_org_springframework_boot_convert_CollectionToDelimitedStringConverter : delegate
+  java_org_springframework_boot_convert_LenientBooleanToEnumConverterFactory --|> java_org_springframework_boot_convert_LenientObjectToEnumConverterFactory
+  java_org_springframework_boot_convert_LenientStringToEnumConverterFactory --|> java_org_springframework_boot_convert_LenientObjectToEnumConverterFactory
+  java_org_springframework_boot_convert_NumberToDataSizeConverter --* java_org_springframework_boot_convert_StringToDataSizeConverter : delegate
+  java_org_springframework_boot_convert_NumberToDurationConverter --* java_org_springframework_boot_convert_StringToDurationConverter : delegate
+  java_org_springframework_boot_convert_NumberToPeriodConverter --* java_org_springframework_boot_convert_StringToPeriodConverter : delegate

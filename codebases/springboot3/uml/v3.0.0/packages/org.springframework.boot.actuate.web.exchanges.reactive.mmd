@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilter["HttpExchangesWebFilter"] {
+    -NONE : Object
+    -includes : Set<Include>
+    -order : int
+    -repository : HttpExchangeRepository
+    +HttpExchangesWebFilter(repository: HttpExchangeRepository, includes: Set<Include>)
+    -addExchangeOnCommit(exchange: ServerWebExchange, principalAndSession: PrincipalAndSession)
+    +filter(exchange: ServerWebExchange, chain: WebFilterChain) Mono<Void>
+    -filter(exchange: ServerWebExchange, chain: WebFilterChain, principalAndSession: PrincipalAndSession) Mono<Void>
+    +getOrder() int
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilter_PrincipalAndSession["HttpExchangesWebFilter.PrincipalAndSession"] {
+    -principal : Principal
+    -session : WebSession
+    ~PrincipalAndSession(zipped: Object[])
+    ~getPrincipal() Principal
+    ~getSessionId() String
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilterIntegrationTests["HttpExchangesWebFilterIntegrationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~exchangeForMonoErrorWithRuntimeExceptionHas500Status()
+    ~exchangeForNotFoundResponseHas404Status()
+    ~exchangeForThrownRuntimeExceptionHas500Status()
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilterIntegrationTests_Config["HttpExchangesWebFilterIntegrationTests.Config"] {
+    ~httpExchangeRepository() HttpExchangeRepository
+    ~httpExchangesWebFilter(repository: HttpExchangeRepository) HttpExchangesWebFilter
+    ~httpHandler(applicationContext: ApplicationContext) HttpHandler
+    ~router() RouterFunction<ServerResponse>
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilterTests["HttpExchangesWebFilterTests"] {
+    -filter : HttpExchangesWebFilter
+    -repository : InMemoryHttpExchangeRepository
+    -executeFilter(exchange: ServerWebExchange, chain: WebFilterChain)
+    ~filterDoesNotRecordIdOfUnusedSession()
+    ~filterRecordsExchange()
+    ~filterRecordsPrincipal()
+    ~filterRecordsSessionIdWhenSessionIsUsed()
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_RecordableServerHttpRequest["RecordableServerHttpRequest"] {
+    -headers : Map<String, List<String>>
+    -method : String
+    -remoteAddress : String
+    -uri : URI
+    ~RecordableServerHttpRequest(request: ServerHttpRequest)
+    +getHeaders() Map<String, List<String>>
+    +getMethod() String
+    +getRemoteAddress() String
+    -getRemoteAddress(request: ServerHttpRequest) String
+    +getUri() URI
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_RecordableServerHttpRequestTests["RecordableServerHttpRequestTests"] {
+    -exchange : ServerWebExchange
+    -request : ServerHttpRequest
+    ~getHeaders()
+    ~getMethod()
+    ~getRemoteAddress()
+    ~getUnresolvedRemoteAddress()
+    ~getUri()
+    ~setUp()
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_reactive_RecordableServerHttpResponse["RecordableServerHttpResponse"] {
+    -headers : Map<String, List<String>>
+    -status : int
+    ~RecordableServerHttpResponse(response: ServerHttpResponse)
+    +getHeaders() Map<String, List<String>>
+    +getStatus() int
+  }
+  java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilterTests --* java_org_springframework_boot_actuate_web_exchanges_reactive_HttpExchangesWebFilter : filter

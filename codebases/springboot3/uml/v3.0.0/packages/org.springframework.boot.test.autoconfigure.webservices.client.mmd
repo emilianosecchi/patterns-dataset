@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_AutoConfigureMockWebServiceServerEnabledIntegrationTests["AutoConfigureMockWebServiceServerEnabledIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    ~mockWebServiceServerShouldNotBeRegistered()
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_AutoConfigureWebServiceClientWebServiceTemplateIntegrationTests["AutoConfigureWebServiceClientWebServiceTemplateIntegrationTests"] {
+    -server : MockWebServiceServer
+    -webServiceTemplate : WebServiceTemplate
+    ~webServiceTemplateTest()
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_AutoConfigureWebServiceClientWebServiceTemplateIntegrationTests_Config["AutoConfigureWebServiceClientWebServiceTemplateIntegrationTests.Config"]
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_ExampleWebServiceClient["ExampleWebServiceClient"] {
+    -webServiceTemplate : WebServiceTemplate
+    +ExampleWebServiceClient(builder: WebServiceTemplateBuilder)
+    +test() Response
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_ExampleWebServiceClientApplication["ExampleWebServiceClientApplication"]
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_MockWebServiceServerAutoConfiguration["MockWebServiceServerAutoConfiguration"] {
+    +mockWebServiceServer() TestMockWebServiceServer
+    +mockWebServiceServerWebServiceTemplateCustomizer(mockWebServiceServer: TestMockWebServiceServer) MockWebServiceServerWebServiceTemplateCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_MockWebServiceServerTestExecutionListener["MockWebServiceServerTestExecutionListener"] {
+    -MOCK_SERVER_CLASS : String
+    +afterTestMethod(testContext: TestContext)
+    +getOrder() int
+    -isMockWebServiceServerPresent() boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_MockWebServiceServerWebServiceTemplateCustomizer["MockWebServiceServerWebServiceTemplateCustomizer"] {
+    -applied : AtomicBoolean
+    -mockServer : TestMockWebServiceServer
+    ~MockWebServiceServerWebServiceTemplateCustomizer(mockServer: TestMockWebServiceServer)
+    +customize(webServiceTemplate: WebServiceTemplate)
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_Request["Request"]
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_Response["Response"] {
+    -status : int
+    ~getStatus() int
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_TestMockWebServiceServer["TestMockWebServiceServer"] {
+    -mockMessageSender : MockWebServiceMessageSender
+    ~TestMockWebServiceServer(mockMessageSender: MockWebServiceMessageSender)
+    ~getMockMessageSender() MockWebServiceMessageSender
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientExcludeFilter["WebServiceClientExcludeFilter"] {
+    -components : Class<?>[]
+    ~WebServiceClientExcludeFilter(testClass: Class<?>)
+    #getComponentIncludes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientIntegrationTests["WebServiceClientIntegrationTests"] {
+    -client : ExampleWebServiceClient
+    -server : MockWebServiceServer
+    ~mockServerCall()
+    ~mockServerCall1()
+    ~mockServerCall2()
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientNoComponentIntegrationTests["WebServiceClientNoComponentIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -server : MockWebServiceServer
+    -webServiceTemplateBuilder : WebServiceTemplateBuilder
+    ~exampleClientIsNotInjected()
+    ~manuallyCreateBean()
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientPropertiesIntegrationTests["WebServiceClientPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientTemplateAutoConfiguration["WebServiceClientTemplateAutoConfiguration"] {
+    +webServiceTemplate(builder: WebServiceTemplateBuilder) WebServiceTemplate
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientTestContextBootstrapper["WebServiceClientTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceMarshallerConfiguration["WebServiceMarshallerConfiguration"] {
+    ~createJaxbMarshaller() Jaxb2Marshaller
+    ~marshallerCustomizer(marshaller: Marshaller) WebServiceTemplateCustomizer
+    ~unmarshallerCustomizer(unmarshaller: Unmarshaller) WebServiceTemplateCustomizer
+  }
+  java_org_springframework_boot_test_autoconfigure_webservices_client_MockWebServiceServerWebServiceTemplateCustomizer --> java_org_springframework_boot_test_autoconfigure_webservices_client_TestMockWebServiceServer : mockServer
+  java_org_springframework_boot_test_autoconfigure_webservices_client_WebServiceClientIntegrationTests --> java_org_springframework_boot_test_autoconfigure_webservices_client_ExampleWebServiceClient : client

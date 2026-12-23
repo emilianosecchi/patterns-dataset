@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathClassLoader["ModifiedClassPathClassLoader"] {
+    -INTELLIJ_CLASSPATH_JAR_PATTERN : Pattern
+    -MAX_RESOLUTION_ATTEMPTS : int
+    -cache : Map<List<AnnotatedElement>, ModifiedClassPathClassLoader>
+    -junitLoader : ClassLoader
+    ~ModifiedClassPathClassLoader(urls: URL[], parent: ClassLoader, junitLoader: ClassLoader)
+    -compute(classLoader: ClassLoader, annotatedClasses: List<AnnotatedElement>) ModifiedClassPathClassLoader
+    -createDependencies(allCoordinates: String[]) List<Dependency>
+    -doExtractUrls(classLoader: ClassLoader) Stream<URL>
+    -extractUrls(classLoader: ClassLoader) URL[]
+    -extractUrlsFromManifestClassPath(booterJar: URL) List<URL>
+    ~get(testClass: Class<?>, testMethod: Method, arguments: List<Object>) ModifiedClassPathClassLoader
+    -getAdditionalUrls(annotations: List<MergedAnnotations>) List<URL>
+    -getAnnotatedElements(array: Object[]) Collection<AnnotatedElement>
+    -getClassPath(booterJar: URL) String[]
+    -getManifestMainAttributesFromUrl(url: URL) Attributes
+    -hasAnnotation(element: AnnotatedElement) boolean
+    -isManifestOnlyJar(url: URL) boolean
+    -isShortenedIntelliJJar(url: URL) boolean
+    +loadClass(name: String) Class<?>
+    -processUrls(urls: URL[], annotations: List<MergedAnnotations>) URL[]
+    -resolveCoordinates(coordinates: String[]) List<URL>
+    -toURL(entry: String) URL
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathClassLoader_ClassPathEntryFilter["ModifiedClassPathClassLoader.ClassPathEntryFilter"] {
+    -exclusions : List<String>
+    -matcher : AntPathMatcher
+    -ClassPathEntryFilter(annotations: List<MergedAnnotations>)
+    -isExcluded(url: URL) boolean
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtension["ModifiedClassPathExtension"] {
+    -intercept(invocation: Invocation<Void>, extensionContext: ExtensionContext)
+    +interceptAfterAllMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    +interceptAfterEachMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    +interceptBeforeAllMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    +interceptBeforeEachMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    -interceptMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    +interceptTestMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    +interceptTestTemplateMethod(invocation: Invocation<Void>, invocationContext: ReflectiveInvocationContext<Method>, extensionContext: ExtensionContext)
+    -isModifiedClassPathClassLoader(extensionContext: ExtensionContext) boolean
+    -runTest(testId: String)
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionExclusionsTests["ModifiedClassPathExtensionExclusionsTests"] {
+    -EXCLUDED_RESOURCE : String
+    ~entriesAreFilteredFromTestClassClassLoader()
+    ~entriesAreFilteredFromThreadContextClassLoader()
+    ~testsThatUseHamcrestWorkCorrectly()
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionForkParameterizedTests["ModifiedClassPathExtensionForkParameterizedTests"] {
+    -arguments : List<String>
+    ~testIsInvokedOnceForEachArgument(argument: String)
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionForkTests["ModifiedClassPathExtensionForkTests"] {
+    ~modifiedClassLoaderIsUsed()
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionOverridesParameterizedTests["ModifiedClassPathExtensionOverridesParameterizedTests"] {
+    ~arrayParameter() Stream<Arguments>
+    ~classesAreLoadedFromParameter(type: Class<?>)
+    ~classesAreLoadedFromParameterInArray(types: Object[])
+    ~parameter() Class<?>[]
+  }
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionOverridesParameterizedTests_ClassWithOverride["ModifiedClassPathExtensionOverridesParameterizedTests.ClassWithOverride"]
+  class java_org_springframework_boot_testsupport_classpath_ModifiedClassPathExtensionOverridesTests["ModifiedClassPathExtensionOverridesTests"] {
+    ~classesAreLoadedFromOverride()
+    ~classesAreLoadedFromTransitiveDependencyOfOverride()
+  }
+  java_org_springframework_boot_testsupport_classpath_ModifiedClassPathClassLoader --> java_org_springframework_boot_testsupport_classpath_ModifiedClassPathClassLoader : cache

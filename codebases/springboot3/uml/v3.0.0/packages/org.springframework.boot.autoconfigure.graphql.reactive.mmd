@@ -1,0 +1,50 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfiguration["GraphQlWebFluxAutoConfiguration"] {
+    -SUPPORTS_MEDIATYPES : RequestPredicate
+    -logger : Log
+    +graphQlHttpHandler(webGraphQlHandler: WebGraphQlHandler) GraphQlHttpHandler
+    +graphQlRouterFunction(httpHandler: GraphQlHttpHandler, graphQlSource: GraphQlSource, properties: GraphQlProperties) RouterFunction<ServerResponse>
+    -onlyAllowPost(headers: HttpHeaders)
+    -onlyAllowPost(request: ServerRequest) Mono<ServerResponse>
+    +webGraphQlHandler(service: ExecutionGraphQlService, interceptors: ObjectProvider<WebGraphQlInterceptor>) WebGraphQlHandler
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfiguration_GraphQlEndpointCorsConfiguration["GraphQlWebFluxAutoConfiguration.GraphQlEndpointCorsConfiguration"] {
+    ~corsProperties : GraphQlCorsProperties
+    ~graphQlProperties : GraphQlProperties
+    +GraphQlEndpointCorsConfiguration(graphQlProps: GraphQlProperties, corsProps: GraphQlCorsProperties)
+    +addCorsMappings(registry: CorsRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfiguration_GraphiQlResourceHints["GraphQlWebFluxAutoConfiguration.GraphiQlResourceHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfiguration_WebSocketConfiguration["GraphQlWebFluxAutoConfiguration.WebSocketConfiguration"] {
+    +graphQlWebSocketEndpoint(graphQlWebSocketHandler: GraphQlWebSocketHandler, properties: GraphQlProperties) HandlerMapping
+    +graphQlWebSocketHandler(webGraphQlHandler: WebGraphQlHandler, properties: GraphQlProperties, configurer: ServerCodecConfigurer) GraphQlWebSocketHandler
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfigurationTests["GraphQlWebFluxAutoConfigurationTests"] {
+    -BASE_URL : String
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~httpGetQueryShouldBeSupported()
+    ~routerFunctionShouldHaveOrderZero()
+    ~shouldConfigureWebInterceptors()
+    ~shouldConfigureWebSocketBeans()
+    ~shouldContributeDefaultBeans()
+    ~shouldExposeGraphiqlEndpoint()
+    ~shouldExposeSchemaEndpoint()
+    ~shouldRegisterHints()
+    ~shouldRejectMissingQuery()
+    ~shouldRejectQueryWithInvalidJson()
+    ~shouldSupportCors()
+    ~simpleQueryShouldWork()
+    -testWithWebClient(consumer: Consumer<WebTestClient>)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfigurationTests_CustomRouterFunctions["GraphQlWebFluxAutoConfigurationTests.CustomRouterFunctions"] {
+    ~after() RouterFunction<?>
+    ~before() RouterFunction<?>
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfigurationTests_CustomWebInterceptor["GraphQlWebFluxAutoConfigurationTests.CustomWebInterceptor"] {
+    ~customWebGraphQlInterceptor() WebGraphQlInterceptor
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_reactive_GraphQlWebFluxAutoConfigurationTests_DataFetchersConfiguration["GraphQlWebFluxAutoConfigurationTests.DataFetchersConfiguration"] {
+    ~bookDataFetcher() RuntimeWiringConfigurer
+  }

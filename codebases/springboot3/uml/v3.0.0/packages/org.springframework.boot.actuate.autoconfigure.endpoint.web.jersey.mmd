@@ -1,0 +1,45 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointIntegrationTests["JerseyWebEndpointIntegrationTests"] {
+    ~whenJerseyIsConfiguredToUseAFilterThenResourceRegistrationSucceeds()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointIntegrationTests_ResourceConfigConfiguration["JerseyWebEndpointIntegrationTests.ResourceConfigConfiguration"] {
+    ~resourceConfig() ResourceConfig
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointManagementContextConfiguration["JerseyWebEndpointManagementContextConfiguration"] {
+    -HEALTH_ENDPOINT_ID : EndpointId
+    ~endpointObjectMapperResourceConfigCustomizer(endpointObjectMapper: EndpointObjectMapper) ResourceConfigCustomizer
+    ~jerseyDifferentPortAdditionalHealthEndpointPathsResourcesRegistrar(webEndpointsSupplier: WebEndpointsSupplier, healthEndpointGroups: HealthEndpointGroups) JerseyAdditionalHealthEndpointPathsManagementResourcesRegistrar
+    ~jerseyWebEndpointsResourcesRegistrar(environment: Environment, webEndpointsSupplier: WebEndpointsSupplier, servletEndpointsSupplier: ServletEndpointsSupplier, endpointMediaTypes: EndpointMediaTypes, webEndpointProperties: WebEndpointProperties) JerseyWebEndpointsResourcesRegistrar
+    -shouldRegisterLinksMapping(properties: WebEndpointProperties, environment: Environment, basePath: String) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointManagementContextConfiguration_EndpointObjectMapperContextResolver["JerseyWebEndpointManagementContextConfiguration.EndpointObjectMapperContextResolver"] {
+    -endpointObjectMapper : EndpointObjectMapper
+    -EndpointObjectMapperContextResolver(endpointObjectMapper: EndpointObjectMapper)
+    +getContext(type: Class<?>) ObjectMapper
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointManagementContextConfiguration_JerseyAdditionalHealthEndpointPathsManagementResourcesRegistrar["JerseyWebEndpointManagementContextConfiguration.JerseyAdditionalHealthEndpointPathsManagementResourcesRegistrar"] {
+    -endpoint : ExposableWebEndpoint
+    -groups : HealthEndpointGroups
+    ~JerseyAdditionalHealthEndpointPathsManagementResourcesRegistrar(endpoint: ExposableWebEndpoint, groups: HealthEndpointGroups)
+    +customize(config: ResourceConfig)
+    -register(config: ResourceConfig)
+    -register(resources: Collection<Resource>, config: ResourceConfig)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointManagementContextConfiguration_JerseyWebEndpointsResourcesRegistrar["JerseyWebEndpointManagementContextConfiguration.JerseyWebEndpointsResourcesRegistrar"] {
+    -basePath : String
+    -mediaTypes : EndpointMediaTypes
+    -servletEndpointsSupplier : ServletEndpointsSupplier
+    -shouldRegisterLinks : boolean
+    -webEndpointsSupplier : WebEndpointsSupplier
+    ~JerseyWebEndpointsResourcesRegistrar(webEndpointsSupplier: WebEndpointsSupplier, servletEndpointsSupplier: ServletEndpointsSupplier, endpointMediaTypes: EndpointMediaTypes, basePath: String, shouldRegisterLinks: boolean)
+    +customize(config: ResourceConfig)
+    -getLinksResolver(webEndpoints: Collection<ExposableWebEndpoint>, servletEndpoints: Collection<ExposableServletEndpoint>) EndpointLinksResolver
+    -register(config: ResourceConfig)
+    -register(resources: Collection<Resource>, config: ResourceConfig)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_jersey_JerseyWebEndpointManagementContextConfigurationTests["JerseyWebEndpointManagementContextConfigurationTests"] {
+    -runner : WebApplicationContextRunner
+    ~autoConfigurationIsConditionalOnClassResourceConfig()
+    ~autoConfigurationIsConditionalOnServletWebApplication()
+    ~jerseyWebEndpointsResourcesRegistrarForEndpointsIsAutoConfigured()
+  }

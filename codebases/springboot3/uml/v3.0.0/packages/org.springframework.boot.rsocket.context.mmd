@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_springframework_boot_rsocket_context_RSocketPortInfoApplicationContextInitializer["RSocketPortInfoApplicationContextInitializer"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_rsocket_context_RSocketPortInfoApplicationContextInitializer_Listener["RSocketPortInfoApplicationContextInitializer.Listener"] {
+    -PROPERTY_NAME : String
+    -applicationContext : ConfigurableApplicationContext
+    ~Listener(applicationContext: ConfigurableApplicationContext)
+    +onApplicationEvent(event: RSocketServerInitializedEvent)
+    -setPortProperty(context: ApplicationContext, port: int)
+    -setPortProperty(environment: ConfigurableEnvironment, port: int)
+    -setPortProperty(port: int, source: PropertySource<?>)
+  }
+  class java_org_springframework_boot_rsocket_context_RSocketPortInfoApplicationContextInitializerTests["RSocketPortInfoApplicationContextInitializerTests"] {
+    ~whenServerHasAddressThenInitializerSetsPortProperty()
+    ~whenServerHasNoAddressThenInitializerDoesNotSetPortProperty()
+  }
+  class java_org_springframework_boot_rsocket_context_RSocketPortInfoApplicationContextInitializerTests_Config["RSocketPortInfoApplicationContextInitializerTests.Config"] {
+    ~rSocketPortInfoApplicationContextInitializer() RSocketPortInfoApplicationContextInitializer
+  }
+  class java_org_springframework_boot_rsocket_context_RSocketServerBootstrap["RSocketServerBootstrap"] {
+    -eventPublisher : ApplicationEventPublisher
+    -server : RSocketServer
+    +RSocketServerBootstrap(serverFactory: RSocketServerFactory, socketAcceptor: SocketAcceptor)
+    +isRunning() boolean
+    +setApplicationEventPublisher(applicationEventPublisher: ApplicationEventPublisher)
+    +start()
+    +stop()
+  }
+  class java_org_springframework_boot_rsocket_context_RSocketServerInitializedEvent["RSocketServerInitializedEvent"] {
+    +RSocketServerInitializedEvent(server: RSocketServer)
+    +getServer() RSocketServer
+    +getSource() RSocketServer
+  }

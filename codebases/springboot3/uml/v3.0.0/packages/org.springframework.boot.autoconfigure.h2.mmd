@@ -1,0 +1,57 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleAutoConfiguration["H2ConsoleAutoConfiguration"] {
+    -logger : Log
+    -configureH2ConsoleSettings(registration: ServletRegistrationBean<JakartaWebServlet>, settings: Settings)
+    -getConnectionUrl(dataSource: DataSource) String
+    +h2Console(properties: H2ConsoleProperties, dataSource: ObjectProvider<DataSource>) ServletRegistrationBean<JakartaWebServlet>
+    -logDataSources(dataSource: ObjectProvider<DataSource>, path: String)
+    -withThreadContextClassLoader(classLoader: ClassLoader, action: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleAutoConfigurationTests["H2ConsoleAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~allDataSourceUrlsAreLoggedWhenMultipleAvailable(output: CapturedOutput)
+    ~consoleIsDisabledByDefault()
+    ~customInitParameters()
+    ~customPath()
+    ~customPathMustBeginWithASlash()
+    ~customPathWithTrailingSlash()
+    ~h2ConsoleShouldNotFailIfDatabaseConnectionFails()
+    ~noDataSourceIsLoggedWhenNoneAvailable(output: CapturedOutput)
+    ~propertyCanEnableConsole()
+    ~singleDataSourceUrlIsLoggedWhenOnlyOneAvailable(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleAutoConfigurationTests_FailingDataSourceConfiguration["H2ConsoleAutoConfigurationTests.FailingDataSourceConfiguration"] {
+    ~dataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleAutoConfigurationTests_MultiDataSourceConfiguration["H2ConsoleAutoConfigurationTests.MultiDataSourceConfiguration"] {
+    ~anotherDataSource() DataSource
+    -mockDataSource(url: String) DataSource
+    ~someDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleProperties["H2ConsoleProperties"] {
+    -enabled : boolean
+    -path : String
+    -settings : Settings
+    +getEnabled() boolean
+    +getPath() String
+    +getSettings() Settings
+    +setEnabled(enabled: boolean)
+    +setPath(path: String)
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsoleProperties_Settings["H2ConsoleProperties.Settings"] {
+    -trace : boolean
+    -webAdminPassword : String
+    -webAllowOthers : boolean
+    +getWebAdminPassword() String
+    +isTrace() boolean
+    +isWebAllowOthers() boolean
+    +setTrace(trace: boolean)
+    +setWebAdminPassword(webAdminPassword: String)
+    +setWebAllowOthers(webAllowOthers: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_h2_H2ConsolePropertiesTests["H2ConsolePropertiesTests"] {
+    ~customPathMustBeginWithASlash()
+    ~pathMustHaveLengthGreaterThanOne()
+    ~pathMustNotBeEmpty()
+  }
+  java_org_springframework_boot_autoconfigure_h2_H2ConsoleProperties --* java_org_springframework_boot_autoconfigure_h2_H2ConsoleProperties_Settings : settings

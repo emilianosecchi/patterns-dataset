@@ -1,0 +1,250 @@
+classDiagram
+  class java_org_springframework_boot_gradle_plugin_ApplicationPluginAction["ApplicationPluginAction"] {
+    -artifactFiles(configuration: Configuration) Callable<FileCollection>
+    -artifactFilesToLibCopySpec(project: Project, configuration: Configuration) CopySpec
+    -configureCreateStartScripts(project: Project, javaApplication: JavaApplication, distribution: Distribution, createStartScripts: CreateStartScripts)
+    +execute(project: Project)
+    +getPluginClass() Class<? extends Plugin<Project>>
+    -loadResource(name: String) String
+  }
+  class java_org_springframework_boot_gradle_plugin_ApplicationPluginActionIntegrationTests["ApplicationPluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~applicationNameCanBeUsedToCustomizeDistributionName()
+    ~applyingApplicationPluginCreatesBootDistribution()
+    ~applyingApplicationPluginCreatesBootStartScriptsTask()
+    ~createsBootStartScriptsTaskUsesApplicationPluginsDefaultJvmOpts()
+    ~noBootDistributionWithoutApplicationPluginApplied()
+    ~noBootStartScriptsTaskWithoutApplicationPluginApplied()
+    ~scriptsHaveCorrectPermissions()
+    ~tarDistributionForJarCanBeBuilt()
+    ~tarDistributionForWarCanBeBuilt()
+    -tarEntries(distribution: File, consumer: Consumer<TarArchiveEntry>)
+    -tarEntryNames(distribution: File) List<String>
+    ~taskConfigurationIsAvoided()
+    ~zipDistributionForJarCanBeBuilt()
+    ~zipDistributionForWarCanBeBuilt()
+    -zipEntryNames(distribution: File) List<String>
+  }
+  class java_org_springframework_boot_gradle_plugin_DependencyManagementPluginAction["DependencyManagementPluginAction"] {
+    +execute(project: Project)
+    +getPluginClass() Class<? extends Plugin<Project>>
+  }
+  class java_org_springframework_boot_gradle_plugin_DependencyManagementPluginActionIntegrationTests["DependencyManagementPluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~bomIsImportedWhenDependencyManagementPluginIsApplied()
+    ~noDependencyManagementIsAppliedByDefault()
+  }
+  class java_org_springframework_boot_gradle_plugin_JarTypeFileSpec["JarTypeFileSpec"] {
+    -EXCLUDED_JAR_TYPES : Set<String>
+    +isSatisfiedBy(file: File) boolean
+  }
+  class java_org_springframework_boot_gradle_plugin_JavaPluginAction["JavaPluginAction"] {
+    -PARAMETERS_COMPILER_ARG : String
+    -singlePublishedArtifact : SinglePublishedArtifact
+    ~JavaPluginAction(singlePublishedArtifact: SinglePublishedArtifact)
+    -classifyJarTask(project: Project)
+    -configureAdditionalMetadataLocations(compile: JavaCompile)
+    -configureAdditionalMetadataLocations(project: Project)
+    -configureArtifactPublication(bootJar: TaskProvider<BootJar>)
+    -configureBootBuildImageTask(project: Project, bootJar: TaskProvider<BootJar>)
+    -configureBootJarTask(project: Project, resolveMainClassName: TaskProvider<ResolveMainClassName>) TaskProvider<BootJar>
+    -configureBootRunTask(project: Project, resolveMainClassName: TaskProvider<ResolveMainClassName>)
+    -configureBuildTask(project: Project)
+    -configureDevelopmentOnlyConfiguration(project: Project)
+    -configureParametersCompilerArg(project: Project)
+    -configureResolveMainClassNameTask(project: Project) TaskProvider<ResolveMainClassName>
+    -configureToolchainConvention(project: Project, run: BootRun)
+    -configureUtf8Encoding(compile: JavaCompile)
+    -configureUtf8Encoding(evaluatedProject: Project)
+    +execute(project: Project)
+    -getJavaApplicationMainClass(extensions: ExtensionContainer) String
+    +getPluginClass() Class<? extends Plugin<? extends Project>>
+    -javaPluginExtension(project: Project) JavaPluginExtension
+  }
+  class java_org_springframework_boot_gradle_plugin_JavaPluginAction_AdditionalMetadataLocationsConfigurer["JavaPluginAction.AdditionalMetadataLocationsConfigurer"] {
+    -locations : Set<File>
+    -AdditionalMetadataLocationsConfigurer(locations: Set<File>)
+    -configureAdditionalMetadataLocations(compile: JavaCompile)
+    +execute(task: Task)
+    -hasConfigurationProcessorOnClasspath(compile: JavaCompile) boolean
+  }
+  class java_org_springframework_boot_gradle_plugin_JavaPluginActionIntegrationTests["JavaPluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~additionalMetadataLocationsConfiguredWhenProcessorIsPresent()
+    ~additionalMetadataLocationsNotConfiguredWhenProcessorIsAbsent()
+    ~applyingJavaPluginCreatesBootJarTask()
+    ~applyingJavaPluginCreatesBootRunTask()
+    ~applyingJavaPluginCreatesDevelopmentOnlyConfiguration()
+    ~assembleRunsBootJarAndJar()
+    -createMinimalMainSource()
+    ~errorMessageIsHelpfulWhenMainClassCannotBeResolved()
+    ~javaCompileTasksCanOverrideDefaultParametersCompilerFlag()
+    ~javaCompileTasksUseParametersAndAdditionalCompilerFlags()
+    ~javaCompileTasksUseParametersCompilerFlagByDefault()
+    ~javaCompileTasksUseUtf8Encoding()
+    ~noBootJarTaskWithoutJavaPluginApplied()
+    ~noBootRunTaskWithoutJavaPluginApplied()
+    ~productionRuntimeClasspathIsConfiguredWithAttributes()
+    ~productionRuntimeClasspathIsConfiguredWithResolvabilityAndConsumabilityThatMatchesRuntimeClasspath()
+    ~taskConfigurationIsAvoided()
+  }
+  class java_org_springframework_boot_gradle_plugin_KotlinPluginAction["KotlinPluginAction"] {
+    -enableJavaParametersOption(project: Project)
+    +execute(project: Project)
+    -getKotlinVersion(project: Project) String
+    +getPluginClass() Class<? extends Plugin<? extends Project>>
+  }
+  class java_org_springframework_boot_gradle_plugin_KotlinPluginActionIntegrationTests["KotlinPluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~kotlinCompileTasksCanOverrideDefaultJavaParametersFlag()
+    ~kotlinCompileTasksUseJavaParametersFlagByDefault()
+    ~kotlinVersionPropertyIsSet()
+    ~noKotlinVersionPropertyWithoutKotlinPlugin()
+    ~taskConfigurationIsAvoided()
+  }
+  class java_org_springframework_boot_gradle_plugin_NativeImagePluginAction["NativeImagePluginAction"] {
+    -configureBootBuildImageToProduceANativeImage(project: Project)
+    -configureGraalVmExtension(project: Project) GraalVMExtension
+    -configureGraalVmReachabilityExtension(graalVmExtension: GraalVMExtension)
+    -configureMainNativeBinaryClasspath(project: Project, sourceSets: SourceSetContainer, graalVmExtension: GraalVMExtension)
+    -configureTestNativeBinaryClasspath(project: Project, sourceSets: SourceSetContainer, graalVmExtension: GraalVMExtension)
+    -copyReachabilityMetadataToBootJar(project: Project)
+    +execute(project: Project)
+    +getPluginClass() Class<? extends Plugin<? extends Project>>
+    -isNotDevelopmentOnly(configuration: Configuration) boolean
+    -removeDevelopmentOnly(configurations: Set<Configuration>) Iterable<Configuration>
+  }
+  class java_org_springframework_boot_gradle_plugin_NativeImagePluginActionIntegrationTests["NativeImagePluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~applyingNativeImagePluginAppliesAotPlugin()
+    ~bootBuildImageIsConfiguredToBuildANativeImage()
+    ~classesGeneratedDuringAotProcessingAreOnTheNativeImageClasspath()
+    ~classesGeneratedDuringAotTestProcessingAreOnTheTestNativeImageClasspath()
+    ~developmentOnlyDependenciesDoNotAppearInNativeImageClasspath()
+    #getEntryNames(file: File) List<String>
+    ~nativeImageBinariesRequireGraal22Dot3()
+    -projectPath(path: String) String
+    ~reachabilityMetadataConfigurationFilesAreCopiedToJar()
+    ~reachabilityMetadataConfigurationFilesFromFileRepositoryAreCopiedToJar()
+    -writeDummySpringApplicationAotProcessorMainClass()
+  }
+  class java_org_springframework_boot_gradle_plugin_OnlyDependencyManagementIntegrationTests["OnlyDependencyManagementIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~dependencyManagementCanBeConfiguredUsingCoordinatesConstant()
+  }
+  class java_org_springframework_boot_gradle_plugin_PluginApplicationAction["PluginApplicationAction"] {
+    <<interface>>
+    ~getPluginClass() Class<? extends Plugin<? extends Project>>
+  }
+  class java_org_springframework_boot_gradle_plugin_ResolveMainClassName["ResolveMainClassName"] {
+    -SPRING_BOOT_APPLICATION_CLASS_NAME : String
+    -classpath : FileCollection
+    -configuredMainClass : Property<String>
+    -outputFile : RegularFileProperty
+    +ResolveMainClassName()
+    -findMainClass(file: File) String
+    +getClasspath() FileCollection
+    +getConfiguredMainClassName() Property<String>
+    +getOutputFile() RegularFileProperty
+    ~readMainClassName() Provider<String>
+    ~resolveAndStoreMainClassName()
+    -resolveMainClassName() String
+    +setClasspath(classpath: FileCollection)
+    +setClasspath(classpath: Object)
+  }
+  class java_org_springframework_boot_gradle_plugin_ResolveMainClassName_ClassNameReader["ResolveMainClassName.ClassNameReader"] {
+    +transform(file: RegularFile) String
+  }
+  class java_org_springframework_boot_gradle_plugin_SinglePublishedArtifact["SinglePublishedArtifact"] {
+    -configuration : Configuration
+    -currentArtifact : PublishArtifact
+    -handler : ArtifactHandler
+    ~SinglePublishedArtifact(configuration: Configuration, handler: ArtifactHandler)
+    -add(artifact: TaskProvider<? extends Jar>)
+    ~addJarCandidate(candidate: TaskProvider<BootJar>)
+    ~addWarCandidate(candidate: TaskProvider<BootWar>)
+    +getBuildDependencies() TaskDependency
+  }
+  class java_org_springframework_boot_gradle_plugin_SpringBootAotPlugin["SpringBootAotPlugin"] {
+    +AOT_SOURCE_SET_NAME : String
+    +AOT_TEST_SOURCE_SET_NAME : String
+    +PROCESS_AOT_TASK_NAME : String
+    +PROCESS_TEST_AOT_TASK_NAME : String
+    -addJUnitPlatformLauncherDependency(project: Project, configuration: Configuration)
+    +apply(project: Project)
+    -configureAotTask(project: Project, sourceSet: SourceSet, task: AbstractAot, inputSourceSet: SourceSet, resourcesOutput: Provider<Directory>)
+    -configureClassesAndResourcesLibraryElementsAttribute(project: Project, attributes: AttributeContainer)
+    -configureDependsOn(project: Project, aotSourceSet: SourceSet, processAot: TaskProvider<? extends AbstractAot>)
+    -configureJavaRuntimeUsageAttribute(project: Project, attributes: AttributeContainer)
+    -configureSourceSet(project: Project, newSourceSetName: String, existingSourceSet: SourceSet) SourceSet
+    -createAotProcessingClasspath(project: Project, taskName: String, inputSourceSet: SourceSet) Configuration
+    -registerProcessAotTask(project: Project, aotSourceSet: SourceSet, mainSourceSet: SourceSet)
+    -registerProcessTestAotTask(project: Project, mainSourceSet: SourceSet, aotTestSourceSet: SourceSet, testSourceSet: SourceSet)
+  }
+  class java_org_springframework_boot_gradle_plugin_SpringBootAotPluginIntegrationTests["SpringBootAotPluginIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~applyingAotPluginCreatesProcessAotTask()
+    ~applyingAotPluginCreatesProcessTestAotTask()
+    ~noProcessAotTaskWithoutAotPluginApplied()
+    ~noProcessTestAotTaskWithoutAotPluginApplied()
+    ~processAotHasLibraryResourcesOnItsClasspath()
+    ~processAotHasTransitiveRuntimeDependenciesOnItsClasspath()
+    ~processAotRunsWhenProjectHasMainSource()
+    ~processTestAotHasLibraryResourcesOnItsClasspath()
+    ~processTestAotHasTransitiveRuntimeDependenciesOnItsClasspath()
+    ~processTestAotIsSkippedWhenProjectHasNoTestSource()
+    -writeMainClass(packageName: String, className: String)
+  }
+  class java_org_springframework_boot_gradle_plugin_SpringBootPlugin["SpringBootPlugin"] {
+    +BOM_COORDINATES : String
+    +BOOT_ARCHIVES_CONFIGURATION_NAME : String
+    +BOOT_BUILD_IMAGE_TASK_NAME : String
+    +BOOT_JAR_TASK_NAME : String
+    +BOOT_WAR_TASK_NAME : String
+    +DEVELOPMENT_ONLY_CONFIGURATION_NAME : String
+    +PRODUCTION_RUNTIME_CLASSPATH_CONFIGURATION_NAME : String
+    +RESOLVE_MAIN_CLASS_NAME_TASK_NAME : String
+    -SPRING_BOOT_VERSION : String
+    +apply(project: Project)
+    -createBootArchivesConfiguration(project: Project) Configuration
+    -createExtension(project: Project)
+    -registerPluginActions(project: Project, bootArchives: Configuration)
+    -verifyGradleVersion()
+    -withPluginClassOfAction(action: PluginApplicationAction, consumer: Consumer<Class<? extends Plugin<? extends Project>>>)
+  }
+  class java_org_springframework_boot_gradle_plugin_SpringBootPluginIntegrationTests["SpringBootPluginIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~failFastWithVersionOfGradle7LowerThanRequired()
+  }
+  class java_org_springframework_boot_gradle_plugin_SpringBootPluginTests["SpringBootPluginTests"] {
+    ~temp : File
+    ~bootArchivesConfigurationsCannotBeResolved()
+  }
+  class java_org_springframework_boot_gradle_plugin_WarPluginAction["WarPluginAction"] {
+    -singlePublishedArtifact : SinglePublishedArtifact
+    ~WarPluginAction(singlePublishedArtifact: SinglePublishedArtifact)
+    -classifyWarTask(project: Project)
+    -configureArtifactPublication(bootWar: TaskProvider<BootWar>)
+    -configureBootBuildImageTask(project: Project, bootWar: TaskProvider<BootWar>)
+    -configureBootWarTask(project: Project) TaskProvider<BootWar>
+    +execute(project: Project)
+    +getPluginClass() Class<? extends Plugin<? extends Project>>
+    -javaPluginExtension(project: Project) JavaPluginExtension
+    -providedRuntimeConfiguration(project: Project) FileCollection
+  }
+  class java_org_springframework_boot_gradle_plugin_WarPluginActionIntegrationTests["WarPluginActionIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~applyingWarPluginCreatesBootWarTask()
+    ~assembleRunsBootWarAndWar()
+    ~errorMessageIsHelpfulWhenMainClassCannotBeResolved()
+    ~noBootWarTaskWithoutWarPluginApplied()
+    ~taskConfigurationIsAvoided()
+  }
+  java_org_springframework_boot_gradle_plugin_ApplicationPluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
+  java_org_springframework_boot_gradle_plugin_DependencyManagementPluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
+  java_org_springframework_boot_gradle_plugin_JavaPluginAction --> java_org_springframework_boot_gradle_plugin_SinglePublishedArtifact : singlePublishedArtifact
+  java_org_springframework_boot_gradle_plugin_JavaPluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
+  java_org_springframework_boot_gradle_plugin_KotlinPluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
+  java_org_springframework_boot_gradle_plugin_NativeImagePluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
+  java_org_springframework_boot_gradle_plugin_WarPluginAction --> java_org_springframework_boot_gradle_plugin_SinglePublishedArtifact : singlePublishedArtifact
+  java_org_springframework_boot_gradle_plugin_WarPluginAction ..|> java_org_springframework_boot_gradle_plugin_PluginApplicationAction
