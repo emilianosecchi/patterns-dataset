@@ -1,0 +1,112 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresEnvironment["PostgresEnvironment"] {
+    -DATABASE_KEYS : String[]
+    -DEFAULT_USERNAME : String
+    -USERNAME_KEYS : String[]
+    -database : String
+    -password : String
+    -username : String
+    ~PostgresEnvironment(env: Map<String, String>)
+    -extract(env: Map<String, String>, keys: String[], defaultValue: String) String
+    -extractPassword(env: Map<String, String>) String
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+    -isUsingTrustHostAuthMethod(env: Map<String, String>) boolean
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresEnvironmentTests["PostgresEnvironmentTests"] {
+    ~createWhenNoPostgresPasswordThrowsException()
+    ~getDatabaseWhenHasPostgresDb()
+    ~getDatabaseWhenHasPostgresqlDatabase()
+    ~getDatabaseWhenHasPostgresqlDb()
+    ~getDatabaseWhenNoPostgresDbAndPostgresUser()
+    ~getDatabaseWhenNoPostgresDbOrPostgresUser()
+    ~getDatabaseWhenNoPostgresqlDatabaseAndPostgresqlUsername()
+    ~getDatabaseWhenNoPostgresqlDbAndPostgresUser()
+    ~getDatabaseWhenNoPostgresqlDbOrPostgresUser()
+    ~getPasswordWhenHasNoPasswordAndAllowEmptyPassword()
+    ~getPasswordWhenHasPostgresPassword()
+    ~getPasswordWhenHasPostgresqlPassword()
+    ~getPasswordWhenHasTrustHostAuthMethod()
+    ~getUsernameWhenHasPostgresUser()
+    ~getUsernameWhenHasPostgresqlUser()
+    ~getUsernameWhenHasPostgresqlUsername()
+    ~getUsernameWhenNoPostgresUser()
+    ~getUsernameWhenNoPostgresqlUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresJdbcDockerComposeConnectionDetailsFactory["PostgresJdbcDockerComposeConnectionDetailsFactory"] {
+    -POSTGRES_CONTAINER_NAMES : String[]
+    #PostgresJdbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresJdbcDockerComposeConnectionDetailsFactory_PostgresJdbcDockerComposeConnectionDetails["PostgresJdbcDockerComposeConnectionDetailsFactory.PostgresJdbcDockerComposeConnectionDetails"] {
+    -environment : PostgresEnvironment
+    -jdbcUrl : String
+    -jdbcUrlBuilder : JdbcUrlBuilder
+    ~PostgresJdbcDockerComposeConnectionDetails(service: RunningService, environment: Environment)
+    -addApplicationNameIfNecessary(jdbcUrl: String, environment: Environment) String
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresJdbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests["PostgresJdbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests"] {
+    -environment : MockEnvironment
+    -labels : Map<String, String>
+    -service : RunningService
+    ~PostgresJdbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests()
+    -assertConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~createConnectionDetails()
+    ~createConnectionDetailsAppendSpringApplicationName()
+    ~createConnectionDetailsAppendSpringApplicationNameParametersEndedWithAmpersand()
+    ~createConnectionDetailsWithApplicationNameLabelTakesPrecedence()
+    ~createConnectionDetailsWithLabels()
+    ~createConnectionDetailsWithSpringApplicationName()
+    -getConnectionDetails() JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["PostgresJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    -checkDatabaseAccess(connectionDetails: JdbcConnectionDetails)
+    -executeQuery(connectionDetails: JdbcConnectionDetails, sql: String, resultClass: Class<T>) T
+    ~runCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetailsApplicationName(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetailsThatCanAccessDatabaseWhenHostAuthMethodIsTrust(connectionDetails: JdbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresR2dbcDockerComposeConnectionDetailsFactory["PostgresR2dbcDockerComposeConnectionDetailsFactory"] {
+    -POSTGRES_CONTAINER_NAMES : String[]
+    ~PostgresR2dbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresR2dbcDockerComposeConnectionDetailsFactory_PostgresDbR2dbcDockerComposeConnectionDetails["PostgresR2dbcDockerComposeConnectionDetailsFactory.PostgresDbR2dbcDockerComposeConnectionDetails"] {
+    -APPLICATION_NAME : Option<String>
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~PostgresDbR2dbcDockerComposeConnectionDetails(service: RunningService, environment: Environment)
+    -addApplicationNameIfNecessary(connectionFactoryOptions: ConnectionFactoryOptions, environment: Environment) ConnectionFactoryOptions
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+    -getConnectionFactoryOptions(service: RunningService, environment: Environment) ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresR2dbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests["PostgresR2dbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests"] {
+    -APPLICATION_NAME : Option<String>
+    -environment : MockEnvironment
+    -labels : Map<String, String>
+    -service : RunningService
+    ~PostgresR2dbcDockerComposeConnectionDetailsFactoryConnectionDetailsTests()
+    -assertConnectionFactoryOptions(options: ConnectionFactoryOptions)
+    ~createConnectionDetails()
+    ~createConnectionDetailsAppendSpringApplicationName()
+    ~createConnectionDetailsWithApplicationNameLabelTakesPrecedence()
+    ~createConnectionDetailsWithLabels()
+    ~createConnectionDetailsWithSpringApplicationName()
+    -getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["PostgresR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    -checkDatabaseAccess(connectionDetails: R2dbcConnectionDetails)
+    -executeQuery(connectionDetails: R2dbcConnectionDetails, sql: String, resultClass: Class<T>) T
+    ~runCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runCreatesConnectionDetailsApplicationName(connectionDetails: R2dbcConnectionDetails)
+    ~runCreatesConnectionDetailsThatCanAccessDatabaseWhenHostAuthMethodIsTrust(connectionDetails: R2dbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresJdbcDockerComposeConnectionDetailsFactory_PostgresJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_postgres_PostgresEnvironment : environment

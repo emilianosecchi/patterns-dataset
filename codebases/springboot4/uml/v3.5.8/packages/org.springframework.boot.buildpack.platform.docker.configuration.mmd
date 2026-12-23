@@ -1,0 +1,318 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_Credential["Credential"] {
+    -TOKEN_USERNAME : String
+    -secret : String
+    -serverUrl : String
+    -username : String
+    ~Credential(node: JsonNode)
+    ~getSecret() String
+    ~getServerUrl() String
+    ~getUsername() String
+    ~isIdentityToken() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelper["CredentialHelper"] {
+    -CREDENTIAL_NOT_FOUND_MESSAGES : Set<String>
+    -USR_LOCAL_BIN : String
+    -executable : String
+    ~CredentialHelper(executable: String)
+    ~get(serverUrl: String) Credential
+    -isCredentialsNotFoundError(message: String) boolean
+    -processBuilder(action: String) ProcessBuilder
+    -start(processBuilder: ProcessBuilder) Process
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelperTests["CredentialHelperTests"] {
+    -helper : CredentialHelper
+    ~getWhenCredentialsMissingMessageReturnsNull()
+    ~getWhenExecutableDoesNotExistErrorThrowsException()
+    ~getWhenKnowToken()
+    ~getWhenKnowUser()
+    ~getWhenUnknownErrorThrowsException()
+    ~getWhenUrlMissingMessageReturnsNull()
+    ~getWhenUsernameMissingMessageReturnsNull()
+    ~setUp()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialTests["CredentialTests"] {
+    ~createWhenNoServerUrl()
+    ~createWhenTokenCredentials()
+    ~createWhenUserCredentials()
+    -getCredentials(name: String) Credential
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration["DockerConfiguration"] {
+    -bindHostToBuilder : boolean
+    -builderAuthentication : DockerRegistryAuthentication
+    -host : DockerHostConfiguration
+    -publishAuthentication : DockerRegistryAuthentication
+    +DockerConfiguration()
+    -DockerConfiguration(host: DockerHostConfiguration, builderAuthentication: DockerRegistryAuthentication, publishAuthentication: DockerRegistryAuthentication, bindHostToBuilder: boolean)
+    +getBuilderRegistryAuthentication() DockerRegistryAuthentication
+    +getHost() DockerHostConfiguration
+    +getPublishRegistryAuthentication() DockerRegistryAuthentication
+    +isBindHostToBuilder() boolean
+    +withBindHostToBuilder(bindHostToBuilder: boolean) DockerConfiguration
+    +withBuilderRegistryTokenAuthentication(token: String) DockerConfiguration
+    +withBuilderRegistryUserAuthentication(username: String, password: String, url: String, email: String) DockerConfiguration
+    +withContext(context: String) DockerConfiguration
+    +withEmptyPublishRegistryAuthentication() DockerConfiguration
+    +withHost(address: String, secure: boolean, certificatePath: String) DockerConfiguration
+    +withPublishRegistryTokenAuthentication(token: String) DockerConfiguration
+    +withPublishRegistryUserAuthentication(username: String, password: String, url: String, email: String) DockerConfiguration
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration_DockerHostConfiguration["DockerConfiguration.DockerHostConfiguration"] {
+    -address : String
+    -certificatePath : String
+    -context : String
+    -secure : boolean
+    +DockerHostConfiguration(address: String, context: String, secure: boolean, certificatePath: String)
+    +asConnectionConfiguration(configuration: DockerHostConfiguration) DockerConnectionConfiguration
+    +forAddress(address: String) DockerHostConfiguration
+    +forAddress(address: String, secure: boolean, certificatePath: String) DockerHostConfiguration
+    ~forContext(context: String) DockerHostConfiguration
+    +getAddress() String
+    +getCertificatePath() String
+    +getContext() String
+    +isSecure() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata["DockerConfigurationMetadata"] {
+    -CONFIG_DIR : String
+    -CONFIG_FILE_NAME : String
+    -CONTEXTS_DIR : String
+    -CONTEXT_FILE_NAME : String
+    -DEFAULT_CONTEXT : String
+    -DOCKER_CONFIG : String
+    -DOCKER_ENDPOINT : String
+    -META_DIR : String
+    -TLS_DIR : String
+    -config : DockerConfig
+    -configLocation : String
+    -context : DockerContext
+    -systemEnvironmentConfigurationMetadata : Supplier<DockerConfigurationMetadata>
+    -DockerConfigurationMetadata(configLocation: String, config: DockerConfig, context: DockerContext)
+    -asHash(currentContext: String) String
+    -create(environment: Environment) DockerConfigurationMetadata
+    -createDockerConfig(configLocation: String) DockerConfig
+    -createDockerContext(configLocation: String, currentContext: String) DockerContext
+    ~forContext(context: String) DockerContext
+    ~from(environment: Environment) DockerConfigurationMetadata
+    ~getConfiguration() DockerConfig
+    ~getContext() DockerContext
+    -getUserHomeConfigLocation() String
+    -readPathContent(path: Path) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_Auth["DockerConfigurationMetadata.Auth"] {
+    -email : String
+    -password : String
+    -username : String
+    ~Auth(node: JsonNode)
+    ~getEmail() String
+    ~getPassword() String
+    ~getUsername() String
+    -trim(source: String, character: char) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerConfig["DockerConfigurationMetadata.DockerConfig"] {
+    -auths : Map<String, Auth>
+    -credHelpers : Map<String, String>
+    -credsStore : String
+    -currentContext : String
+    -DockerConfig(node: JsonNode)
+    ~empty() DockerConfig
+    ~fromJson(json: String) DockerConfig
+    ~getAuths() Map<String, Auth>
+    ~getCredHelpers() Map<String, String>
+    ~getCredsStore() String
+    ~getCurrentContext() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerContext["DockerConfigurationMetadata.DockerContext"] {
+    -dockerHost : String
+    -skipTlsVerify : Boolean
+    -tlsPath : String
+    -DockerContext(node: JsonNode, tlsPath: String)
+    ~empty() DockerContext
+    ~fromJson(json: String) DockerContext
+    ~getDockerHost() String
+    ~getTlsPath() String
+    ~isTlsVerify() Boolean
+    ~withTlsPath(tlsPath: String) DockerContext
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadataTests["DockerConfigurationMetadataTests"] {
+    -environment : Map<String, String>
+    ~configIsEmptyWhenConfigFileDoesNotExist()
+    ~configIsReadWithProvidedContext()
+    ~configWithAuthIsRead()
+    ~configWithContextIsRead()
+    ~configWithDefaultContextIsRead()
+    ~configWithoutContextIsRead()
+    ~invalidContextThrowsException()
+    -pathToResource(resource: String) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationTests["DockerConfigurationTests"] {
+    ~createDockerConfigurationWithDefaults()
+    ~createDockerConfigurationWithTokenAuth()
+    ~createDockerConfigurationWithUserAuth()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration["DockerConnectionConfiguration"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration_Context["DockerConnectionConfiguration.Context"] {
+    -context : String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration_Host["DockerConnectionConfiguration.Host"] {
+    -address : String
+    -certificatePath : String
+    -secure : boolean
+    +Host(address: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerHost["DockerHost"] {
+    -address : String
+    -certificatePath : String
+    -secure : boolean
+    +DockerHost(address: String)
+    +DockerHost(address: String, secure: boolean, certificatePath: String)
+    +getAddress() String
+    +getCertificatePath() String
+    +isSecure() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication["DockerRegistryAuthentication"] {
+    <<interface>>
+    ~EMPTY_USER : DockerRegistryAuthentication
+    ~configuration(fallback: DockerRegistryAuthentication) DockerRegistryAuthentication
+    ~configuration(fallback: DockerRegistryAuthentication, credentialHelperExceptionHandler: BiConsumer<String, Exception>) DockerRegistryAuthentication
+    ~getAuthHeader() String
+    ~getAuthHeader(imageReference: ImageReference) String
+    ~token(identityToken: String) DockerRegistryAuthentication
+    ~user(username: String, password: String, serverAddress: String, email: String) DockerRegistryAuthentication
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication["DockerRegistryConfigAuthentication"] {
+    -DEFAULT_DOMAIN : String
+    -INDEX_URL : String
+    ~credentialFromHelperCache : Map<String, Credential>
+    -credentialHelperExceptionHandler : BiConsumer<String, Exception>
+    -credentialHelperFactory : Function<String, CredentialHelper>
+    -dockerConfig : DockerConfig
+    -fallback : DockerRegistryAuthentication
+    ~DockerRegistryConfigAuthentication(fallback: DockerRegistryAuthentication, credentialHelperExceptionHandler: BiConsumer<String, Exception>)
+    ~DockerRegistryConfigAuthentication(fallback: DockerRegistryAuthentication, credentialHelperExceptionHandler: BiConsumer<String, Exception>, environment: Environment, credentialHelperFactory: Function<String, CredentialHelper>)
+    -computeCredentialsFromHelper(serverUrl: String) Credential
+    -getAuthConfigEntry(serverUrl: String) Map.Entry<String, Auth>
+    +getAuthHeader() String
+    +getAuthHeader(imageReference: ImageReference) String
+    -getAuthentication(credentialsFromHelper: Credential, authConfig: Auth, serverUrl: String) DockerRegistryAuthentication
+    -getAuthentication(serverUrl: String) DockerRegistryAuthentication
+    -getCredentialHelper(serverUrl: String) CredentialHelper
+    -getCredentialsFromHelper(serverUrl: String) Credential
+    -getServerUrl(imageReference: ImageReference) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthenticationTests["DockerRegistryConfigAuthenticationTests"] {
+    -credentialHelpers : Map<String, CredentialHelper>
+    -environment : Map<String, String>
+    -helperExceptions : Map<String, Exception>
+    ~cleanup()
+    -decode(authHeader: String) Map<String, String>
+    -getAuthHeader(imageReference: ImageReference) String
+    -getAuthHeader(imageReference: ImageReference, fallback: DockerRegistryAuthentication) String
+    ~getAuthHeaderReturnsFallbackWhenImageReferenceNull(directory: Path)
+    ~getAuthHeaderWhenAuthForCustomDomain(directory: Path)
+    ~getAuthHeaderWhenAuthForCustomDomainWithLegacyFormat(directory: Path)
+    ~getAuthHeaderWhenAuthForDockerDomain(directory: Path)
+    ~getAuthHeaderWhenAuthForLegacyDockerDomain(directory: Path)
+    ~getAuthHeaderWhenEmptyConfigDirectoryReturnsFallback(directory: Path)
+    ~getAuthHeaderWhenEmptyCredHelperReturnsFallbackAndDoesNotUseCredStore(directory: Path)
+    ~getAuthHeaderWhenUsingHelperFromCredHelpersUsesImageReferenceServerUrlAsFallback(directory: Path)
+    ~getAuthHeaderWhenUsingHelperFromCredHelpersUsesProvidedServerUrl(directory: Path)
+    ~getAuthHeaderWhenUsingHelperFromCredsStore(directory: Path)
+    ~getAuthHeaderWhenUsingHelperFromCredsStoreAndUseEmailFromAuth(directory: Path)
+    ~getAuthHeaderWhenUsingHelperThatFailsAndNoAuthLogsErrorAndReturnsFallback(directory: Path)
+    ~getAuthHeaderWhenUsingHelperThatFailsLogsErrorAndReturnsFromAuths(directory: Path)
+    -getAuthentication(fallback: DockerRegistryAuthentication) DockerRegistryConfigAuthentication
+    -getCredentials(resourceName: String) Credential
+    -mockHelper(name: String) CredentialHelper
+    -mockHelper(name: String, serverUrl: String, credentialsResourceName: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthentication["DockerRegistryTokenAuthentication"] {
+    -token : String
+    ~DockerRegistryTokenAuthentication(token: String)
+    ~getToken() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthenticationTests["DockerRegistryTokenAuthenticationTests"] {
+    ~createAuthHeaderReturnsEncodedHeader()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthentication["DockerRegistryUserAuthentication"] {
+    -email : String
+    -password : String
+    -url : String
+    -username : String
+    ~DockerRegistryUserAuthentication(username: String, password: String, url: String, email: String)
+    ~getEmail() String
+    ~getPassword() String
+    ~getUrl() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthenticationTests["DockerRegistryUserAuthenticationTests"] {
+    ~createFullAuthHeaderReturnsEncodedHeader()
+    ~createMinimalAuthHeaderReturnsEncodedHeader()
+    -decoded(header: String) String
+    -jsonContent(s: String) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication["JsonEncodedDockerRegistryAuthentication"] {
+    -authHeader : String
+    #createAuthHeader()
+    +getAuthHeader() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHost["ResolvedDockerHost"] {
+    -DOCKER_CERT_PATH : String
+    -DOCKER_CONTEXT : String
+    -DOCKER_HOST : String
+    -DOCKER_TLS_VERIFY : String
+    -DOMAIN_SOCKET_PATH : String
+    -UNIX_SOCKET_PREFIX : String
+    -WINDOWS_NAMED_PIPE_PATH : String
+    ~ResolvedDockerHost(address: String)
+    ~ResolvedDockerHost(address: String, secure: boolean, certificatePath: String)
+    +from(connectionConfiguration: DockerConnectionConfiguration) ResolvedDockerHost
+    +from(dockerHostConfiguration: DockerConfiguration.DockerHostConfiguration) ResolvedDockerHost
+    ~from(environment: Environment, connectionConfiguration: DockerConnectionConfiguration) ResolvedDockerHost
+    +getAddress() String
+    -getDefaultAddress() String
+    +isLocalFileReference() boolean
+    +isRemote() boolean
+    -isTrue(value: String) boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHostTests["ResolvedDockerHostTests"] {
+    -environment : Map<String, String>
+    -pathToResource(resource: String) String
+    ~resolveWhenDockerHostAddressIsHttpReturnsAddress()
+    ~resolveWhenDockerHostAddressIsHttpsReturnsAddress()
+    ~resolveWhenDockerHostAddressIsLocalReturnsAddress(tempDir: Path)
+    ~resolveWhenDockerHostAddressIsLocalWithSchemeReturnsAddress(tempDir: Path)
+    ~resolveWhenDockerHostAddressIsTcpReturnsAddress()
+    ~resolveWhenDockerHostIsNullReturnsLinuxDefault()
+    ~resolveWhenDockerHostIsNullReturnsWindowsDefault()
+    ~resolveWhenEnvironmentAddressIsLocalReturnsAddress(tempDir: Path)
+    ~resolveWhenEnvironmentAddressIsLocalWithSchemeReturnsAddress(tempDir: Path)
+    ~resolveWhenEnvironmentAddressIsTcpReturnsAddress()
+    ~resolveWhenEnvironmentHasAddressAndContextPrefersContext()
+    ~resolveWhenUsingDefaultContextReturnsLinuxDefault()
+    ~resolveWhenUsingDefaultContextReturnsWindowsDefault()
+    ~resolveWithDockerConfigMetadataContextReturnsAddress()
+    ~resolveWithDockerHostContextReturnsAddress()
+  }
+  java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelperTests --> java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelper : helper
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration_DockerHostConfiguration : host
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : builderAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfiguration --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : publishAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata : systemEnvironmentConfigurationMetadata
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerConfig : config
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerContext : context
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerConfig --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_Auth : auths
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration_Context ..|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration_Host ..|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConnectionConfiguration
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : EMPTY_USER
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication --> java_org_springframework_boot_buildpack_platform_docker_configuration_Credential : credentialFromHelperCache
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication --> java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelper : credentialHelperFactory
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerConfigurationMetadata_DockerConfig : dockerConfig
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication --> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication : fallback
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthentication ..|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryConfigAuthenticationTests --> java_org_springframework_boot_buildpack_platform_docker_configuration_CredentialHelper : credentialHelpers
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryTokenAuthentication --|> java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryUserAuthentication --|> java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_JsonEncodedDockerRegistryAuthentication ..|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerRegistryAuthentication
+  java_org_springframework_boot_buildpack_platform_docker_configuration_ResolvedDockerHost --|> java_org_springframework_boot_buildpack_platform_docker_configuration_DockerHost

@@ -1,0 +1,37 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfiguration["HibernateMetricsAutoConfiguration"] {
+    -ENTITY_MANAGER_FACTORY_SUFFIX : String
+    -entityManagerFactories : Map<String, EntityManagerFactory>
+    -meterRegistry : MeterRegistry
+    +HibernateMetricsAutoConfiguration(beanFactory: ConfigurableListableBeanFactory, meterRegistry: MeterRegistry)
+    +afterSingletonsInstantiated()
+    +bindEntityManagerFactoriesToRegistry(entityManagerFactories: Map<String, EntityManagerFactory>, registry: MeterRegistry)
+    -bindEntityManagerFactoryToRegistry(beanName: String, entityManagerFactory: EntityManagerFactory, registry: MeterRegistry)
+    -getEntityManagerFactoryName(beanName: String) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfigurationTests["HibernateMetricsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allEntityManagerFactoriesCanBeInstrumented()
+    ~autoConfiguredEntityManagerFactoryWithStatsIsInstrumented()
+    ~autoConfiguredEntityManagerFactoryWithoutStatsIsNotInstrumented()
+    ~entityManagerFactoryInstrumentationCanBeDisabled()
+    ~entityManagerFactoryInstrumentationDoesNotDeadlockWithDeferredInitialization()
+    ~entityManagerFactoryInstrumentationIsDisabledIfHibernateIsNotAvailable()
+    ~entityManagerFactoryInstrumentationIsDisabledIfNotHibernateSessionFactory()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfigurationTests_BaseConfiguration["HibernateMetricsAutoConfigurationTests.BaseConfiguration"] {
+    ~simpleMeterRegistry() SimpleMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfigurationTests_MultipleEntityManagerFactoriesConfiguration["HibernateMetricsAutoConfigurationTests.MultipleEntityManagerFactoriesConfiguration"] {
+    -PACKAGE_CLASSES : Class<?>[]
+    -createSessionFactory(ds: DataSource) LocalContainerEntityManagerFactoryBean
+    ~firstEntityManagerFactory(ds: DataSource) LocalContainerEntityManagerFactoryBean
+    ~nonAutowire(ds: DataSource) LocalContainerEntityManagerFactoryBean
+    ~nonDefault(ds: DataSource) LocalContainerEntityManagerFactoryBean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfigurationTests_MyEntity["HibernateMetricsAutoConfigurationTests.MyEntity"] {
+    -id : Long
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_orm_jpa_HibernateMetricsAutoConfigurationTests_NonHibernateEntityManagerFactoryConfiguration["HibernateMetricsAutoConfigurationTests.NonHibernateEntityManagerFactoryConfiguration"] {
+    ~entityManagerFactory() EntityManagerFactory
+  }

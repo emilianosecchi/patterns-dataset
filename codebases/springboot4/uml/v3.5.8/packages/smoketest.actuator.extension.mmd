@@ -1,0 +1,39 @@
+classDiagram
+  class java_smoketest_actuator_extension_MyExtensionConfiguration["MyExtensionConfiguration"] {
+    +myWebMvcEndpointHandlerMapping(webEndpointsSupplier: WebEndpointsSupplier, endpointMediaTypes: EndpointMediaTypes, corsPropertiesProvider: ObjectProvider<CorsEndpointProperties>, webEndpointProperties: WebEndpointProperties, environment: Environment, applicationContext: ApplicationContext, parameterMapper: ParameterValueMapper) MyExtensionWebMvcEndpointHandlerMapping
+  }
+  class java_smoketest_actuator_extension_MyExtensionEndpointExposureOutcomeContributor["MyExtensionEndpointExposureOutcomeContributor"] {
+    -filter : MyExtensionEndpointFilter
+    ~MyExtensionEndpointExposureOutcomeContributor(environment: Environment)
+    +getExposureOutcome(endpointId: EndpointId, exposures: Set<EndpointExposure>, message: Builder) ConditionOutcome
+  }
+  class java_smoketest_actuator_extension_MyExtensionEndpointFilter["MyExtensionEndpointFilter"] {
+    ~PROPERTY_PREFIX : String
+    ~MyExtensionEndpointFilter(environment: Environment)
+  }
+  class java_smoketest_actuator_extension_MyExtensionSecurityInterceptor["MyExtensionSecurityInterceptor"] {
+    +preHandle(request: HttpServletRequest, response: HttpServletResponse, handler: Object) boolean
+  }
+  class java_smoketest_actuator_extension_MyExtensionWebMvcEndpointHandlerMapping["MyExtensionWebMvcEndpointHandlerMapping"] {
+    -PATH : String
+    -linksResolver : EndpointLinksResolver
+    ~MyExtensionWebMvcEndpointHandlerMapping(endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, corsConfiguration: CorsConfiguration)
+    #extendInterceptors(interceptors: List<Object>)
+    #getLinksHandler() LinksHandler
+  }
+  class java_smoketest_actuator_extension_MyExtensionWebMvcEndpointHandlerMapping_WebMvcLinksHandler["MyExtensionWebMvcEndpointHandlerMapping.WebMvcLinksHandler"] {
+    +links(request: HttpServletRequest, response: HttpServletResponse) Map<String, Map<String, Link>>
+    +toString() String
+  }
+  class java_smoketest_actuator_extension_SampleActuatorExtensionApplication["SampleActuatorExtensionApplication"] {
+    +main(args: String[])
+  }
+  class java_smoketest_actuator_extension_SampleActuatorExtensionApplicationTests["SampleActuatorExtensionApplicationTests"] {
+    -environment : Environment
+    -restTemplate : TestRestTemplate
+    -restTemplateBuilder : RestTemplateBuilder
+    ~healthActuatorIsNotExposed()
+    ~healthExtensionWithAuthHeader()
+    ~healthExtensionWithAuthHeaderIsDenied()
+  }
+  java_smoketest_actuator_extension_MyExtensionEndpointExposureOutcomeContributor --> java_smoketest_actuator_extension_MyExtensionEndpointFilter : filter

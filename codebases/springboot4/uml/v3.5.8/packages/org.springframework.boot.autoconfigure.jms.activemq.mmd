@@ -1,0 +1,128 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfiguration["ActiveMQAutoConfiguration"] {
+    ~activemqConnectionDetails(properties: ActiveMQProperties) ActiveMQConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfiguration_PropertiesActiveMQConnectionDetails["ActiveMQAutoConfiguration.PropertiesActiveMQConnectionDetails"] {
+    -properties : ActiveMQProperties
+    ~PropertiesActiveMQConnectionDetails(properties: ActiveMQProperties)
+    +getBrokerUrl() String
+    +getPassword() String
+    +getUser() String
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfigurationTests["ActiveMQAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~brokerIsEmbeddedByDefault()
+    ~cachingConnectionFactoryNotOnTheClasspathAndCacheEnabledThenSimpleConnectionFactoryNotConfigured()
+    ~cachingConnectionFactoryNotOnTheClasspathThenSimpleConnectionFactoryAutoConfigured()
+    ~configurationBacksOffWhenCustomConnectionFactoryExists()
+    ~connectionFactoryCachingCanBeCustomized()
+    ~connectionFactoryCachingCanBeDisabled()
+    ~connectionFactoryIsCachedByDefault()
+    ~customConnectionFactoryIsApplied()
+    ~customPoolConnectionFactoryIsApplied()
+    ~defaultPoolConnectionFactoryIsApplied()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~poolConnectionFactoryConfiguration()
+    ~testConnectionFactoryWithOverridesWhenUsingCustomConnectionDetails()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfigurationTests_CustomConnectionFactoryConfiguration["ActiveMQAutoConfigurationTests.CustomConnectionFactoryConfiguration"] {
+    ~connectionFactory() ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfigurationTests_CustomizerConfiguration["ActiveMQAutoConfigurationTests.CustomizerConfiguration"] {
+    ~activeMQConnectionFactoryCustomizer() ActiveMQConnectionFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfigurationTests_EmptyConfiguration["ActiveMQAutoConfigurationTests.EmptyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfigurationTests_TestConnectionDetailsConfiguration["ActiveMQAutoConfigurationTests.TestConnectionDetailsConfiguration"] {
+    ~activemqConnectionDetails() ActiveMQConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionDetails["ActiveMQConnectionDetails"] {
+    <<interface>>
+    ~getBrokerUrl() String
+    ~getPassword() String
+    ~getUser() String
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfiguration["ActiveMQConnectionFactoryConfiguration"]
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfiguration_PooledConnectionFactoryConfiguration["ActiveMQConnectionFactoryConfiguration.PooledConnectionFactoryConfiguration"] {
+    ~jmsConnectionFactory(properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, connectionDetails: ActiveMQConnectionDetails) JmsPoolConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfiguration_SimpleConnectionFactoryConfiguration["ActiveMQConnectionFactoryConfiguration.SimpleConnectionFactoryConfiguration"] {
+    -createJmsConnectionFactory(properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, connectionDetails: ActiveMQConnectionDetails) ActiveMQConnectionFactory
+    ~jmsConnectionFactory(properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, connectionDetails: ActiveMQConnectionDetails) ActiveMQConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfiguration_SimpleConnectionFactoryConfiguration_CachingConnectionFactoryConfiguration["ActiveMQConnectionFactoryConfiguration.SimpleConnectionFactoryConfiguration.CachingConnectionFactoryConfiguration"] {
+    ~jmsConnectionFactory(jmsProperties: JmsProperties, properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, connectionDetails: ActiveMQConnectionDetails) CachingConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfigurer["ActiveMQConnectionFactoryConfigurer"] {
+    -factoryCustomizers : List<ActiveMQConnectionFactoryCustomizer>
+    -properties : ActiveMQProperties
+    ~ActiveMQConnectionFactoryConfigurer(properties: ActiveMQProperties, factoryCustomizers: List<ActiveMQConnectionFactoryCustomizer>)
+    ~configure(factory: ActiveMQConnectionFactory)
+    -customize(connectionFactory: ActiveMQConnectionFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryCustomizer["ActiveMQConnectionFactoryCustomizer"] {
+    <<interface>>
+    ~customize(factory: ActiveMQConnectionFactory)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties["ActiveMQProperties"] {
+    -DEFAULT_EMBEDDED_BROKER_URL : String
+    -DEFAULT_NETWORK_BROKER_URL : String
+    -brokerUrl : String
+    -closeTimeout : Duration
+    -embedded : Embedded
+    -nonBlockingRedelivery : boolean
+    -packages : Packages
+    -password : String
+    -pool : JmsPoolConnectionFactoryProperties
+    -sendTimeout : Duration
+    -user : String
+    ~determineBrokerUrl() String
+    +getBrokerUrl() String
+    +getCloseTimeout() Duration
+    +getEmbedded() Embedded
+    +getPackages() Packages
+    +getPassword() String
+    +getPool() JmsPoolConnectionFactoryProperties
+    +getSendTimeout() Duration
+    +getUser() String
+    +isNonBlockingRedelivery() boolean
+    +setBrokerUrl(brokerUrl: String)
+    +setCloseTimeout(closeTimeout: Duration)
+    +setNonBlockingRedelivery(nonBlockingRedelivery: boolean)
+    +setPassword(password: String)
+    +setSendTimeout(sendTimeout: Duration)
+    +setUser(user: String)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties_Embedded["ActiveMQProperties.Embedded"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties_Packages["ActiveMQProperties.Packages"] {
+    -trustAll : Boolean
+    -trusted : List<String>
+    +getTrustAll() Boolean
+    +getTrusted() List<String>
+    +setTrustAll(trustAll: Boolean)
+    +setTrusted(trusted: List<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQPropertiesTests["ActiveMQPropertiesTests"] {
+    -DEFAULT_EMBEDDED_BROKER_URL : String
+    -DEFAULT_NETWORK_BROKER_URL : String
+    -properties : ActiveMQProperties
+    ~getBrokerUrlIsEmbeddedByDefault()
+    ~getBrokerUrlUseExplicitBrokerUrl()
+    ~getBrokerUrlWithEmbeddedSetToFalse()
+    ~getExplicitBrokerUrlAlwaysWins()
+    ~setTrustAllPackages()
+    ~setTrustedPackages()
+  }
+  class java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQXAConnectionFactoryConfiguration["ActiveMQXAConnectionFactoryConfiguration"] {
+    ~jmsConnectionFactory(properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, wrapper: XAConnectionFactoryWrapper, connectionDetails: ActiveMQConnectionDetails) ConnectionFactory
+    ~nonXaJmsConnectionFactory(properties: ActiveMQProperties, factoryCustomizers: ObjectProvider<ActiveMQConnectionFactoryCustomizer>, connectionDetails: ActiveMQConnectionDetails) ActiveMQConnectionFactory
+  }
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfiguration_PropertiesActiveMQConnectionDetails --> java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQAutoConfiguration_PropertiesActiveMQConnectionDetails ..|> java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionDetails
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfigurer --> java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryCustomizer : factoryCustomizers
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQConnectionFactoryConfigurer --> java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties : properties
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties --* java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties_Packages : packages
+  java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQPropertiesTests --* java_org_springframework_boot_autoconfigure_jms_activemq_ActiveMQProperties : properties

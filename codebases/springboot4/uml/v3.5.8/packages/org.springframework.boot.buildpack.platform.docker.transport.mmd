@@ -1,0 +1,233 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_transport_DockerConnectionException["DockerConnectionException"] {
+    -JNA_EXCEPTION_CLASS_NAME : String
+    +DockerConnectionException(host: String, cause: Exception)
+    -buildMessage(host: String, cause: Exception) String
+    -getCauseMessage(cause: Exception) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_DockerConnectionExceptionTests["DockerConnectionExceptionTests"] {
+    -HOST : String
+    ~createWhenCauseIsNullThrowsException()
+    ~createWhenHostIsNullThrowsException()
+    ~createWithIOException()
+    ~createWithLastErrorException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineException["DockerEngineException"] {
+    -errors : Errors
+    -reasonPhrase : String
+    -responseMessage : Message
+    -statusCode : int
+    +DockerEngineException(host: String, uri: URI, statusCode: int, reasonPhrase: String, errors: Errors, responseMessage: Message)
+    ~DockerEngineException(host: String, uri: URI, statusCode: int, reasonPhrase: String, errors: Errors, responseMessage: Message, content: byte[])
+    -buildMessage(host: String, uri: URI, statusCode: int, reasonPhrase: String, errors: Errors, responseMessage: Message, content: byte[]) String
+    +getErrors() Errors
+    +getReasonPhrase() String
+    +getResponseMessage() Message
+    +getStatusCode() int
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineExceptionTests["DockerEngineExceptionTests"] {
+    -ERRORS : Errors
+    -HOST : String
+    -MESSAGE : Message
+    -NO_ERRORS : Errors
+    -NO_MESSAGE : Message
+    -URI : URI
+    ~create()
+    ~createWhenErrorsIsEmpty()
+    ~createWhenErrorsIsNull()
+    ~createWhenHostIsNullThrowsException()
+    ~createWhenMessageIsEmpty()
+    ~createWhenMessageIsNull()
+    ~createWhenProxyAuthFailureWithTextContent()
+    ~createWhenReasonPhraseIsNull()
+    ~createWhenUriIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_Errors["Errors"] {
+    -errors : List<Error>
+    ~Errors(errors: List<Error>)
+    +isEmpty() boolean
+    +iterator() Iterator<Errors.Error>
+    +stream() Stream<Error>
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_Errors_Error["Errors.Error"] {
+    -code : String
+    -message : String
+    ~Error(code: String, message: String)
+    +getCode() String
+    +getMessage() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_ErrorsTests["ErrorsTests"] {
+    ~readValueDeserializesJson()
+    ~toStringHasErrorDetails()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport["HttpClientTransport"] {
+    <<abstract>>
+    ~REGISTRY_AUTH_HEADER : String
+    -client : HttpClient
+    -host : HttpHost
+    #HttpClientTransport(client: HttpClient, host: HttpHost)
+    #beforeExecute(request: HttpRequest)
+    +delete(uri: URI) Response
+    -deserializeErrors(content: byte[]) Errors
+    -deserializeMessage(content: byte[]) Message
+    -execute(request: HttpUriRequest) Response
+    -execute(request: HttpUriRequestBase, contentType: String, writer: IOConsumer<OutputStream>) Response
+    -execute(request: HttpUriRequestBase, registryAuth: String) Response
+    +get(uri: URI) Response
+    ~getHost() HttpHost
+    +head(uri: URI) Response
+    +post(uri: URI) Response
+    +post(uri: URI, contentType: String, writer: IOConsumer<OutputStream>) Response
+    +post(uri: URI, registryAuth: String) Response
+    +put(uri: URI, contentType: String, writer: IOConsumer<OutputStream>) Response
+    -readContent(response: ClassicHttpResponse) byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport_HttpClientResponse["HttpClientTransport.HttpClientResponse"] {
+    -response : ClassicHttpResponse
+    ~HttpClientResponse(response: ClassicHttpResponse)
+    +close()
+    +getContent() InputStream
+    +getHeader(name: String) Header
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport_WritableHttpEntity["HttpClientTransport.WritableHttpEntity"] {
+    -writer : IOConsumer<OutputStream>
+    ~WritableHttpEntity(contentType: String, writer: IOConsumer<OutputStream>)
+    -calculateStringContentLength() int
+    +close()
+    +getContent() InputStream
+    +getContentLength() long
+    +isRepeatable() boolean
+    +isStreaming() boolean
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransportTests["HttpClientTransportTests"] {
+    -APPLICATION_JSON : String
+    -APPLICATION_X_TAR : String
+    -client : HttpClient
+    -content : InputStream
+    -entity : HttpEntity
+    -http : HttpClientTransport
+    -response : ClassicHttpResponse
+    -uri : URI
+    ~deleteShouldExecuteHttpDelete()
+    ~executeWhenClientThrowsIOExceptionRethrowsAsDockerException()
+    ~executeWhenResponseIsIn400RangeShouldThrowDockerException()
+    ~executeWhenResponseIsIn500RangeWithMessageShouldThrowDockerException()
+    ~executeWhenResponseIsIn500RangeWithNoContentShouldThrowDockerException()
+    ~executeWhenResponseIsIn500RangeWithOtherContentShouldThrowDockerException()
+    ~getShouldExecuteHttpGet()
+    -givenClientWillReturnResponse()
+    ~postShouldExecuteHttpPost()
+    ~postWithArchiveContentShouldExecuteHttpPost()
+    ~postWithEmptyRegistryAuthShouldExecuteHttpPostWithoutHeader()
+    ~postWithJsonContentShouldExecuteHttpPost()
+    ~postWithRegistryAuthShouldExecuteHttpPostWithHeader()
+    ~putWithArchiveContentShouldExecuteHttpPut()
+    ~putWithJsonContentShouldExecuteHttpPut()
+    ~setup()
+    ~shouldReturnErrorsAndConentIfProxyAuthError()
+    ~shouldReturnErrorsAndMessage()
+    -writeToString(entity: HttpEntity) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransportTests_TestHttpClientTransport["HttpClientTransportTests.TestHttpClientTransport"] {
+    #TestHttpClientTransport(client: HttpClient)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpTransport["HttpTransport"] {
+    <<interface>>
+    ~create(connectionConfiguration: DockerConnectionConfiguration) HttpTransport
+    ~create(dockerHost: org.springframework.boot.buildpack.platform.docker.configuration.DockerConfiguration.DockerHostConfiguration) HttpTransport
+    ~delete(uri: URI) Response
+    ~get(uri: URI) Response
+    ~head(uri: URI) Response
+    ~post(uri: URI) Response
+    ~post(uri: URI, contentType: String, writer: IOConsumer<OutputStream>) Response
+    ~post(uri: URI, registryAuth: String) Response
+    ~put(uri: URI, contentType: String, writer: IOConsumer<OutputStream>) Response
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpTransport_Response["HttpTransport.Response"] {
+    <<interface>>
+    ~getContent() InputStream
+    ~getHeader(name: String) Header
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_HttpTransportTests["HttpTransportTests"] {
+    ~createWhenDockerHostVariableIsAddressReturnsRemote()
+    ~createWhenDockerHostVariableIsFileReturnsLocal(tempDir: Path)
+    ~createWhenDockerHostVariableIsUnixSchemePrefixedFileReturnsLocal(tempDir: Path)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport["LocalHttpClientTransport"] {
+    -DEFAULT_DOCKER_PORT : int
+    -DOCKER_SCHEME : String
+    -LOCAL_DOCKER_HOST : HttpHost
+    -LocalHttpClientTransport(client: HttpClient, host: HttpHost)
+    #beforeExecute(request: HttpRequest)
+    ~create(dockerHost: ResolvedDockerHost) LocalHttpClientTransport
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport_LocalConnectionManager["LocalHttpClientTransport.LocalConnectionManager"] {
+    -CONNECTION_CONFIG : ConnectionConfig
+    -NO_TLS_SOCKET : Lookup<TlsSocketStrategy>
+    ~LocalConnectionManager(dockerHost: ResolvedDockerHost)
+    -createhttpClientConnectionOperator(dockerHost: ResolvedDockerHost) DefaultHttpClientConnectionOperator
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport_LocalDetachedSocketFactory["LocalHttpClientTransport.LocalDetachedSocketFactory"] {
+    -NPIPE_PREFIX : String
+    -dockerHost : ResolvedDockerHost
+    ~LocalDetachedSocketFactory(dockerHost: ResolvedDockerHost)
+    +create(proxy: Proxy) Socket
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport_LocalDnsResolver["LocalHttpClientTransport.LocalDnsResolver"] {
+    -LOOPBACK : InetAddress
+    +resolve(host: String) InetAddress[]
+    +resolveCanonicalHostname(host: String) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport_LocalRoutePlanner["LocalHttpClientTransport.LocalRoutePlanner"] {
+    +determineRoute(target: HttpHost, context: HttpContext) HttpRoute
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransportTests["LocalHttpClientTransportTests"] {
+    ~createWhenDockerHostIsAddressReturnsTransport()
+    ~createWhenDockerHostIsFileReturnsTransport(tempDir: Path)
+    ~createWhenDockerHostIsFileThatDoesNotExistReturnsTransport(tempDir: Path)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_Message["Message"] {
+    -message : String
+    ~Message(message: String)
+    +getMessage() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_MessageTests["MessageTests"] {
+    ~readValueDeserializesJson()
+    ~toStringHasErrorDetails()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_RemoteHttpClientTransport["RemoteHttpClientTransport"] {
+    -SOCKET_TIMEOUT : Timeout
+    -RemoteHttpClientTransport(client: HttpClient, host: HttpHost)
+    -create(host: DockerHost, sslContextFactory: SslContextFactory, tcpHost: HttpHost) RemoteHttpClientTransport
+    ~createIfPossible(dockerHost: ResolvedDockerHost) RemoteHttpClientTransport
+    ~createIfPossible(dockerHost: ResolvedDockerHost, sslContextFactory: SslContextFactory) RemoteHttpClientTransport
+    -getTlsSocketStrategy(host: DockerHost, sslContextFactory: SslContextFactory) TlsSocketStrategy
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_RemoteHttpClientTransportTests["RemoteHttpClientTransportTests"] {
+    ~createIfPossibleWhenDockerHostIsAddressReturnsTransport()
+    ~createIfPossibleWhenDockerHostIsFileReturnsNull()
+    ~createIfPossibleWhenDockerHostIsNotSetReturnsNull()
+    ~createIfPossibleWhenNoTlsVerifyUsesHttp()
+    ~createIfPossibleWhenTlsVerifyUsesHttps()
+    ~createIfPossibleWhenTlsVerifyWithMissingCertPathThrowsException()
+    -hostOf(scheme: String, hostName: String, port: int) Consumer<HttpHost>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_transport_TestDockerEngineException["TestDockerEngineException"] {
+    +TestDockerEngineException(host: String, uri: URI, statusCode: int, reasonPhrase: String, errors: Errors, responseMessage: Message, content: byte[])
+  }
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineException --> java_org_springframework_boot_buildpack_platform_docker_transport_Errors : errors
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineException --> java_org_springframework_boot_buildpack_platform_docker_transport_Message : responseMessage
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineExceptionTests --* java_org_springframework_boot_buildpack_platform_docker_transport_Errors : ERRORS
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineExceptionTests --* java_org_springframework_boot_buildpack_platform_docker_transport_Errors : NO_ERRORS
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineExceptionTests --* java_org_springframework_boot_buildpack_platform_docker_transport_Message : MESSAGE
+  java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineExceptionTests --* java_org_springframework_boot_buildpack_platform_docker_transport_Message : NO_MESSAGE
+  java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport ..|> java_org_springframework_boot_buildpack_platform_docker_transport_HttpTransport
+  java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransportTests --> java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport : http
+  java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransportTests_TestHttpClientTransport --|> java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport
+  java_org_springframework_boot_buildpack_platform_docker_transport_LocalHttpClientTransport --|> java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport
+  java_org_springframework_boot_buildpack_platform_docker_transport_RemoteHttpClientTransport --|> java_org_springframework_boot_buildpack_platform_docker_transport_HttpClientTransport
+  java_org_springframework_boot_buildpack_platform_docker_transport_TestDockerEngineException --|> java_org_springframework_boot_buildpack_platform_docker_transport_DockerEngineException

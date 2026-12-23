@@ -1,0 +1,48 @@
+classDiagram
+  class java_smoketest_data_couchbase_SampleCouchbaseApplication["SampleCouchbaseApplication"]
+  class java_smoketest_data_couchbase_SampleCouchbaseApplicationReactiveSslTests["SampleCouchbaseApplicationReactiveSslTests"] {
+    -BUCKET_NAME : String
+    ~couchbase : CouchbaseContainer
+    -couchbaseTemplate : ReactiveCouchbaseTemplate
+    -repository : SampleReactiveRepository
+    ~testRepository()
+  }
+  class java_smoketest_data_couchbase_SampleCouchbaseApplicationSslTests["SampleCouchbaseApplicationSslTests"] {
+    -BUCKET_NAME : String
+    ~couchbase : CouchbaseContainer
+    -couchbaseTemplate : CouchbaseTemplate
+    -repository : SampleRepository
+    ~testRepository()
+  }
+  class java_smoketest_data_couchbase_SampleDocument["SampleDocument"] {
+    -id : String
+    -text : String
+    +getId() String
+    +getText() String
+    +setId(id: String)
+    +setText(text: String)
+  }
+  class java_smoketest_data_couchbase_SampleReactiveRepository["SampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_couchbase_SampleRepository["SampleRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_couchbase_SampleService["SampleService"] {
+    -couchbaseTemplate : CouchbaseTemplate
+    +SampleService(couchbaseTemplate: CouchbaseTemplate)
+    +findById(id: String) SampleDocument
+  }
+  class java_smoketest_data_couchbase_SecureCouchbaseContainer["SecureCouchbaseContainer"] {
+    -ADMIN_PASSWORD : String
+    -ADMIN_USER : String
+    -KV_SSL_PORT : int
+    -MANAGEMENT_PORT : int
+    +SecureCouchbaseContainer(dockerImageName: DockerImageName)
+    #containerIsStarting(containerInfo: InspectContainerResponse)
+    -doHttpRequest(path: String)
+    +getConnectionString() String
+    -post(path: String) HttpResponse
+  }
+  java_smoketest_data_couchbase_SampleCouchbaseApplicationReactiveSslTests --> java_smoketest_data_couchbase_SampleReactiveRepository : repository
+  java_smoketest_data_couchbase_SampleCouchbaseApplicationSslTests --> java_smoketest_data_couchbase_SampleRepository : repository

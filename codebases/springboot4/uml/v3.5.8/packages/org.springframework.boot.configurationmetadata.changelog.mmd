@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_springframework_boot_configurationmetadata_changelog_Changelog["Changelog"] {
+    -differences : List<Difference>
+    -newVersionNumber : String
+    -oldVersionNumber : String
+    ~computeDifferences(oldMetadata: ConfigurationMetadataRepository, newMetadata: ConfigurationMetadataRepository) List<Difference>
+    ~of(oldVersionNumber: String, oldMetadata: ConfigurationMetadataRepository, newVersionNumber: String, newMetadata: ConfigurationMetadataRepository) Changelog
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_ChangelogGenerator["ChangelogGenerator"] {
+    -ChangelogGenerator()
+    ~buildRepository(directory: File) ConfigurationMetadataRepository
+    -generate(oldDir: File, newDir: File, out: File)
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_ChangelogGeneratorTests["ChangelogGeneratorTests"] {
+    ~temp : File
+    -addJar(directory: File, filename: String)
+    ~generateChangeLog()
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_ChangelogTests["ChangelogTests"] {
+    -assertProperty(property: ConfigurationMetadataProperty, id: String, type: Class<?>, defaultValue: Object)
+    ~diffContainsDifferencesBetweenLeftAndRightInputs()
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_ChangelogWriter["ChangelogWriter"] {
+    -COMPARING_ID : Comparator<ConfigurationMetadataProperty>
+    -out : PrintWriter
+    ~ChangelogWriter(out: File)
+    ~ChangelogWriter(out: Writer)
+    -asString(value: Object) String
+    +close()
+    -collateByType(differences: Changelog) Map<DifferenceType, List<Difference>>
+    -escapeForTableCell(content: String) String
+    -getFirstNonNull(t: T) P
+    -getFirstSentence(text: String) String
+    -getRemoved(deleted: List<Difference>, deprecated: List<Difference>) List<Difference>
+    -isDeprecatedInRelease(difference: Difference) boolean
+    -monospace(value: String) String
+    -removeSpaceBetweenLine(text: String) String
+    -sortProperties(differences: List<Difference>, extractor: Function<Difference, ConfigurationMetadataProperty>) List<Difference>
+    ~write(changelog: Changelog)
+    -write(format: String)
+    -writeAdded(difference: Difference)
+    -writeAdded(differences: List<Difference>)
+    -writeCell(content: String)
+    -writeDeprecated(difference: Difference)
+    -writeDeprecated(differences: List<Difference>)
+    -writeDeprecatedPropertyRow(property: ConfigurationMetadataProperty)
+    -writeRegularPropertyRow(property: ConfigurationMetadataProperty)
+    -writeRemoved(deleted: List<Difference>, deprecated: List<Difference>)
+    -writeRemoved(difference: Difference)
+    -writeTable(header: String, rows: List<Difference>, action: Consumer<Difference>)
+    -writeTableBreak()
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_ChangelogWriterTests["ChangelogWriterTests"] {
+    ~writeChangelog()
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_Difference["Difference"] {
+    -newProperty : ConfigurationMetadataProperty
+    -oldProperty : ConfigurationMetadataProperty
+    -type : DifferenceType
+    ~compute(oldProperty: ConfigurationMetadataProperty, newProperty: ConfigurationMetadataProperty) Difference
+  }
+  class java_org_springframework_boot_configurationmetadata_changelog_DifferenceType["DifferenceType"]
+  class java_org_springframework_boot_configurationmetadata_changelog_TestChangelog["TestChangelog"] {
+    -TestChangelog()
+    ~load() Changelog
+    -load(filename: String) ConfigurationMetadataRepository
+  }

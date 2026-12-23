@@ -1,0 +1,197 @@
+classDiagram
+  class java_org_springframework_boot_test_context_assertj_AdditionalContextInterface["AdditionalContextInterface"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssert["ApplicationContextAssert"] {
+    -startupFailure : Throwable
+    ~ApplicationContextAssert(applicationContext: C, startupFailure: Throwable)
+    -contextFailedToStartWhenExpecting(expectationFormat: String) ContextFailedToStart<C>
+    +doesNotHaveBean(name: String) ApplicationContextAssert<C>
+    +doesNotHaveBean(type: Class<?>) ApplicationContextAssert<C>
+    +doesNotHaveBean(type: Class<?>, scope: Scope) ApplicationContextAssert<C>
+    -findBean(name: String) Object
+    #getApplicationContext() C
+    +getBean(name: String) AbstractObjectAssert<?, Object>
+    +getBean(name: String, type: Class<T>) AbstractObjectAssert<?, T>
+    +getBean(type: Class<T>) AbstractObjectAssert<?, T>
+    +getBean(type: Class<T>, scope: Scope) AbstractObjectAssert<?, T>
+    +getBeanNames(type: Class<T>) AbstractObjectArrayAssert<?, String>
+    +getBeans(type: Class<T>) MapAssert<String, T>
+    +getBeans(type: Class<T>, scope: Scope) MapAssert<String, T>
+    +getFailure() AbstractThrowableAssert<?, ? extends Throwable>
+    -getPrimary(names: String[], scope: Scope) String
+    #getStartupFailure() Throwable
+    +hasBean(name: String) ApplicationContextAssert<C>
+    +hasFailed() ApplicationContextAssert<C>
+    +hasNotFailed() ApplicationContextAssert<C>
+    +hasSingleBean(type: Class<?>) ApplicationContextAssert<C>
+    +hasSingleBean(type: Class<?>, scope: Scope) ApplicationContextAssert<C>
+    -isPrimary(name: String, scope: Scope) boolean
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssert_ContextFailedToStart["ApplicationContextAssert.ContextFailedToStart"] {
+    -ContextFailedToStart(context: C, ex: Throwable, expectationFormat: String)
+    -combineArguments(context: String, ex: Throwable, arguments: Object[]) Object[]
+    -getIndentedStackTraceAsString(ex: Throwable) String
+    -getStackTraceAsString(ex: Throwable) String
+    -indent(input: String) String
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssert_Scope["ApplicationContextAssert.Scope"] {
+    ~getBeanNamesForType(applicationContext: ApplicationContext, type: Class<?>) String[]
+    ~getBeansOfType(applicationContext: ApplicationContext, type: Class<T>) Map<String, T>
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProvider["ApplicationContextAssertProvider"] {
+    <<interface>>
+    ~assertThat() ApplicationContextAssert<C>
+    ~close()
+    ~get(type: Class<T>, contextType: Class<? extends C>, contextSupplier: Supplier<? extends C>) T
+    ~getSourceApplicationContext() C
+    ~getSourceApplicationContext(requiredType: Class<T>) T
+    ~getStartupFailure() Throwable
+    -merge(classes: Class<?>[], additional: Class<?>[]) Class<?>[]
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests["ApplicationContextAssertProviderTests"] {
+    -mockContext : ConfigurableApplicationContext
+    -mockContextSupplier : Supplier<ApplicationContext>
+    -startupFailure : RuntimeException
+    -startupFailureSupplier : Supplier<ApplicationContext>
+    ~assertThatWhenContextFailsShouldReturnAssertions()
+    ~assertThatWhenContextStartsShouldReturnAssertions()
+    ~closeShouldCloseContext()
+    -get(contextSupplier: Supplier<ApplicationContext>) ApplicationContextAssertProvider<ApplicationContext>
+    ~getSourceContextOfTypeWhenContextFailsToStartShouldThrowException()
+    ~getSourceContextOfTypeWhenContextStartsShouldReturnSourceContext()
+    ~getSourceContextWhenContextFailsShouldThrowException()
+    ~getSourceContextWhenContextStartsShouldReturnSourceContext()
+    ~getStartupFailureWhenContextFailsToStartShouldReturnException()
+    ~getStartupFailureWhenContextStartsShouldReturnNull()
+    ~getWhenContextFailsShouldReturnProxyThatThrowsExceptions()
+    ~getWhenContextStartsShouldReturnProxyThatCallsRealMethods()
+    ~getWhenContextTypeIsClassShouldThrowException()
+    ~getWhenContextTypeIsNullShouldThrowException()
+    ~getWhenSupplierIsNullShouldThrowException()
+    ~getWhenTypeIsClassShouldThrowException()
+    ~getWhenTypeIsNullShouldThrowException()
+    ~setup()
+    ~toStringWhenContextFailsToStartShouldReturnSimpleString()
+    ~toStringWhenContextStartsShouldReturnSimpleString()
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests_TestAssertProviderApplicationContext["ApplicationContextAssertProviderTests.TestAssertProviderApplicationContext"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests_TestAssertProviderApplicationContextClass["ApplicationContextAssertProviderTests.TestAssertProviderApplicationContextClass"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertTests["ApplicationContextAssertTests"] {
+    -context : StaticApplicationContext
+    -failure : RuntimeException
+    -parent : StaticApplicationContext
+    ~cleanup()
+    ~createWhenApplicationContextIsNullShouldThrowException()
+    ~createWhenHasApplicationContextShouldSetActual()
+    ~createWhenHasExceptionShouldSetFailure()
+    ~doesNotHaveBeanOfNameWhenFailedToStartShouldFail()
+    ~doesNotHaveBeanOfNameWhenHasBeanOfTypeShouldFail()
+    ~doesNotHaveBeanOfNameWhenHasNoBeanOfTypeShouldPass()
+    ~doesNotHaveBeanOfTypeWhenFailedToStartShouldFail()
+    ~doesNotHaveBeanOfTypeWhenHasBeanOfTypeShouldFail()
+    ~doesNotHaveBeanOfTypeWhenHasNoBeanOfTypeShouldPass()
+    ~doesNotHaveBeanOfTypeWhenInParentShouldFail()
+    ~doesNotHaveBeanOfTypeWithLimitedScopeWhenInParentShouldPass()
+    -getAssert(applicationContext: ConfigurableApplicationContext) AssertableApplicationContext
+    -getAssert(failure: RuntimeException) AssertableApplicationContext
+    ~getBeanNamesWhenFailedToStartShouldFail()
+    ~getBeanNamesWhenHasNamesShouldReturnNamesAssert()
+    ~getBeanNamesWhenHasNoNamesShouldReturnEmptyAssert()
+    ~getBeanOfNameAndTypeWhenFailedToStartShouldFail()
+    ~getBeanOfNameAndTypeWhenHasBeanShouldReturnBeanAssert()
+    ~getBeanOfNameAndTypeWhenHasNoBeanOfNameButDifferentTypeShouldFail()
+    ~getBeanOfNameAndTypeWhenHasNoBeanOfNameShouldReturnNullAssert()
+    ~getBeanOfNameWhenFailedToStartShouldFail()
+    ~getBeanOfNameWhenHasBeanShouldReturnBeanAssert()
+    ~getBeanOfNameWhenHasNoBeanOfNameShouldReturnNullAssert()
+    ~getBeanOfTypeWhenFailedToStartShouldFail()
+    ~getBeanOfTypeWhenHasBeanShouldReturnBeanAssert()
+    ~getBeanOfTypeWhenHasMultipleBeansIncludingParentShouldFail()
+    ~getBeanOfTypeWhenHasMultipleBeansShouldFail()
+    ~getBeanOfTypeWhenHasNoBeanShouldReturnNullAssert()
+    ~getBeanOfTypeWhenHasPrimaryBeanShouldReturnPrimary()
+    ~getBeanOfTypeWhenInParentShouldReturnBeanAssert()
+    ~getBeanOfTypeWhenInParentWithLimitedScopeShouldReturnNullAssert()
+    ~getBeanOfTypeWithLimitedScopeWhenHasMultipleBeansIncludingParentShouldReturnBeanAssert()
+    ~getBeansShouldIncludeBeansFromParentScope()
+    ~getBeansWhenFailedToStartShouldFail()
+    ~getBeansWhenHasBeansShouldReturnMapAssert()
+    ~getBeansWhenHasNoBeansShouldReturnEmptyMapAssert()
+    ~getBeansWithLimitedScopeShouldNotIncludeBeansFromParentScope()
+    ~getFailureWhenDidNotFailShouldFail()
+    ~getFailureWhenFailedShouldReturnFailure()
+    ~hasBeanWhenHasBeanShouldPass()
+    ~hasBeanWhenHasNoBeanShouldFail()
+    ~hasBeanWhenNotStartedShouldFail()
+    ~hasFailedWhenFailedShouldPass()
+    ~hasFailedWhenNotFailedShouldFail()
+    ~hasNotFailedWhenFailedShouldFail()
+    ~hasNotFailedWhenNotFailedShouldPass()
+    ~hasSingleBeanWhenFailedToStartShouldFail()
+    ~hasSingleBeanWhenHasMultipleShouldFail()
+    ~hasSingleBeanWhenHasNoBeansShouldFail()
+    ~hasSingleBeanWhenHasSingleBeanShouldPass()
+    ~hasSingleBeanWhenInParentShouldFail()
+    ~hasSingleBeanWithLimitedScopeWhenInParentShouldPass()
+    ~setup()
+  }
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertTests_Bar["ApplicationContextAssertTests.Bar"]
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertTests_Foo["ApplicationContextAssertTests.Foo"]
+  class java_org_springframework_boot_test_context_assertj_ApplicationContextAssertTests_PrimaryFooConfig["ApplicationContextAssertTests.PrimaryFooConfig"] {
+    ~bar() Bar
+    ~foo() Foo
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertProviderApplicationContextInvocationHandler["AssertProviderApplicationContextInvocationHandler"] {
+    -applicationContext : ApplicationContext
+    -applicationContextType : Class<?>
+    -startupFailure : RuntimeException
+    ~AssertProviderApplicationContextInvocationHandler(applicationContextType: Class<?>, contextSupplier: Supplier<?>)
+    -getAssertThat(proxy: Object) Object
+    -getContextOrStartupFailure(contextSupplier: Supplier<?>) Object
+    -getSourceContext(args: Object[]) Object
+    -getStartedApplicationContext() ApplicationContext
+    -getStartupFailure() Object
+    +invoke(proxy: Object, method: Method, args: Object[]) Object
+    -invokeApplicationContextMethod(method: Method, args: Object[]) Object
+    -invokeClose() Object
+    -isAssertThat(method: Method) boolean
+    -isCloseMethod(method: Method) boolean
+    -isGetSourceContext(method: Method) boolean
+    -isGetStartupFailure(method: Method) boolean
+    -isToString(method: Method) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableApplicationContext["AssertableApplicationContext"] {
+    <<interface>>
+    ~get(contextSupplier: Supplier<? extends ConfigurableApplicationContext>) AssertableApplicationContext
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableApplicationContextTests["AssertableApplicationContextTests"] {
+    ~getShouldReturnProxy()
+    ~getWhenHasAdditionalInterfaceShouldReturnProxy()
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableReactiveWebApplicationContext["AssertableReactiveWebApplicationContext"] {
+    <<interface>>
+    ~get(contextSupplier: Supplier<? extends ConfigurableReactiveWebApplicationContext>) AssertableReactiveWebApplicationContext
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableReactiveWebApplicationContextTests["AssertableReactiveWebApplicationContextTests"] {
+    ~getShouldReturnProxy()
+    ~getWhenHasAdditionalInterfaceShouldReturnProxy()
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableWebApplicationContext["AssertableWebApplicationContext"] {
+    <<interface>>
+    ~get(contextSupplier: Supplier<? extends ConfigurableWebApplicationContext>) AssertableWebApplicationContext
+  }
+  class java_org_springframework_boot_test_context_assertj_AssertableWebApplicationContextTests["AssertableWebApplicationContextTests"] {
+    ~getShouldReturnProxy()
+    ~getWhenHasAdditionalInterfaceShouldReturnProxy()
+  }
+  java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests_TestAssertProviderApplicationContext --|> java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProvider
+  java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests_TestAssertProviderApplicationContextClass ..|> java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProviderTests_TestAssertProviderApplicationContext
+  java_org_springframework_boot_test_context_assertj_AssertableApplicationContext --|> java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProvider
+  java_org_springframework_boot_test_context_assertj_AssertableReactiveWebApplicationContext --|> java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProvider
+  java_org_springframework_boot_test_context_assertj_AssertableWebApplicationContext --|> java_org_springframework_boot_test_context_assertj_ApplicationContextAssertProvider

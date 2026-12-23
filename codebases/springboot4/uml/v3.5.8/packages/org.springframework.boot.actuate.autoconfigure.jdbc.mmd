@@ -1,0 +1,63 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfiguration["DataSourceHealthContributorAutoConfiguration"] {
+    -metadataProviders : Collection<DataSourcePoolMetadataProvider>
+    -poolMetadataProvider : DataSourcePoolMetadataProvider
+    +DataSourceHealthContributorAutoConfiguration(metadataProviders: ObjectProvider<DataSourcePoolMetadataProvider>)
+    +afterPropertiesSet()
+    -createContributor(beans: Map<String, DataSource>) HealthContributor
+    -createContributor(source: DataSource) HealthContributor
+    +dbHealthContributor(beanFactory: ConfigurableListableBeanFactory, dataSourceHealthIndicatorProperties: DataSourceHealthIndicatorProperties) HealthContributor
+    -extractRoutingDataSource(dataSource: DataSource) AbstractRoutingDataSource
+    -getValidationQuery(source: DataSource) String
+    -isRoutingDataSource(dataSource: DataSource) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfiguration_RoutingDataSourceHealthContributor["DataSourceHealthContributorAutoConfiguration.RoutingDataSourceHealthContributor"] {
+    -UNNAMED_DATASOURCE_KEY : String
+    -delegate : CompositeHealthContributor
+    ~RoutingDataSourceHealthContributor(routingDataSource: AbstractRoutingDataSource, contributorFunction: Function<DataSource, HealthContributor>)
+    +getContributor(name: String) HealthContributor
+    +iterator() Iterator<NamedContributor<HealthContributor>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests["DataSourceHealthContributorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~prototypeDataSourceIsIgnored()
+    ~runShouldCreateIndicator()
+    ~runWhenDataSourceHasNullRoutingKeyShouldProduceUnnamedComposedIndicator()
+    ~runWhenDisabledShouldNotCreateIndicator()
+    ~runWhenMultipleDataSourceBeansShouldCreateCompositeIndicator()
+    ~runWithOnlyRoutingDataSourceShouldCrashWhenIgnored()
+    ~runWithOnlyRoutingDataSourceShouldIncludeRoutingDataSourceWithComposedIndicators()
+    ~runWithProxyBeanPostProcessorAndOnlyRoutingDataSourceShouldCrashWhenIgnored()
+    ~runWithProxyBeanPostProcessorAndRoutingAndEmbeddedDataSourceShouldNotIncludeRoutingDataSourceWhenIgnored()
+    ~runWithProxyBeanPostProcessorAndRoutingDataSourceShouldIncludeRoutingDataSourceWithComposedIndicators()
+    ~runWithProxyBeanPostProcessorRoutingAndEmbeddedDataSourceShouldIncludeRoutingDataSource()
+    ~runWithRoutingAndEmbeddedDataSourceShouldIncludeRoutingDataSource()
+    ~runWithRoutingAndEmbeddedDataSourceShouldNotIncludeRoutingDataSourceWhenIgnored()
+    ~runWithValidationQueryPropertyShouldUseCustomQuery()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_DataSourceConfig["DataSourceHealthContributorAutoConfigurationTests.DataSourceConfig"] {
+    ~standardDataSource() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_NonStandardDataSourceConfig["DataSourceHealthContributorAutoConfigurationTests.NonStandardDataSourceConfig"] {
+    ~nonAutowireDataSource() DataSource
+    ~nonDefaultDataSource() DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_NullKeyRoutingDataSourceConfig["DataSourceHealthContributorAutoConfigurationTests.NullKeyRoutingDataSourceConfig"] {
+    ~routingDataSource() AbstractRoutingDataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_PrototypeDataSourceConfiguration["DataSourceHealthContributorAutoConfigurationTests.PrototypeDataSourceConfiguration"] {
+    -createHikariDataSource(username: String, password: String) HikariDataSource
+    ~dataSourcePrototype(username: String, password: String) DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_ProxyDataSourceBeanPostProcessor["DataSourceHealthContributorAutoConfigurationTests.ProxyDataSourceBeanPostProcessor"] {
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -proxyDataSource(dataSource: DataSource) DataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthContributorAutoConfigurationTests_RoutingDataSourceConfig["DataSourceHealthContributorAutoConfigurationTests.RoutingDataSourceConfig"] {
+    ~routingDataSource() AbstractRoutingDataSource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_jdbc_DataSourceHealthIndicatorProperties["DataSourceHealthIndicatorProperties"] {
+    -ignoreRoutingDataSources : boolean
+    +isIgnoreRoutingDataSources() boolean
+    +setIgnoreRoutingDataSources(ignoreRoutingDataSources: boolean)
+  }

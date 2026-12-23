@@ -1,0 +1,124 @@
+classDiagram
+  class java_org_springframework_boot_io_ApplicationResourceLoader["ApplicationResourceLoader"] {
+    +ApplicationResourceLoader()
+    +ApplicationResourceLoader(classLoader: ClassLoader)
+    +get() ResourceLoader
+    +get(classLoader: ClassLoader) ResourceLoader
+    +get(classLoader: ClassLoader, springFactoriesLoader: SpringFactoriesLoader) ResourceLoader
+    +get(classLoader: ClassLoader, springFactoriesLoader: SpringFactoriesLoader, workingDirectory: Path) ResourceLoader
+    +get(resourceLoader: ResourceLoader) ResourceLoader
+    +get(resourceLoader: ResourceLoader, preferFileResolution: boolean) ResourceLoader
+    +get(resourceLoader: ResourceLoader, springFactoriesLoader: SpringFactoriesLoader) ResourceLoader
+    -get(resourceLoader: ResourceLoader, springFactoriesLoader: SpringFactoriesLoader, preferFileResolution: boolean) ResourceLoader
+    #getResourceByPath(path: String) Resource
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoader_ApplicationFileSystemResourceLoader["ApplicationResourceLoader.ApplicationFileSystemResourceLoader"] {
+    -shared : ResourceLoader
+    -workingDirectory : Path
+    -ApplicationFileSystemResourceLoader(classLoader: ClassLoader, workingDirectory: Path)
+    ~get(classLoader: ClassLoader, workingDirectory: Path) ResourceLoader
+    +getResource(location: String) Resource
+    #getResourceByPath(path: String) Resource
+    -resolveFile(resource: Resource) Resource
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoader_ApplicationResource["ApplicationResourceLoader.ApplicationResource"] {
+    ~ApplicationResource(path: Path)
+    ~ApplicationResource(path: String)
+    +getPathWithinContext() String
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoader_FilePathResolver["ApplicationResourceLoader.FilePathResolver"] {
+    <<interface>>
+    ~resolveFilePath(location: String, resource: Resource) String
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoader_ProtocolResolvingResourceLoader["ApplicationResourceLoader.ProtocolResolvingResourceLoader"] {
+    -filePathResolvers : List<FilePathResolver>
+    -protocolResolvers : List<ProtocolResolver>
+    -resourceLoader : ResourceLoader
+    ~ProtocolResolvingResourceLoader(resourceLoader: ResourceLoader, protocolResolvers: List<ProtocolResolver>, filePathResolvers: List<FilePathResolver>)
+    +getClassLoader() ClassLoader
+    -getFilePath(location: String, resource: Resource) String
+    +getResource(location: String) Resource
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoaderTests["ApplicationResourceLoaderTests"] {
+    -SPRING_FACTORIES : String
+    -TEST_BASE_64_VALUE : String
+    -TEST_PROTOCOL_RESOLVERS_FACTORIES : String
+    -contentAsString(resource: Resource) String
+    ~getClassLoaderReturnsDelegateClassLoader()
+    ~getIncludesProtocolResolvers()
+    ~getResourceWhenPathIsAbsolute(file: File)
+    ~getResourceWhenPathIsNull()
+    ~getResourceWhenPathIsRelative()
+    ~getResourceWithPreferFileResolutionWhenExplicitClassPathPrefix()
+    ~getResourceWithPreferFileResolutionWhenFullPathWithClassPathResource()
+    ~getResourceWithPreferFileResolutionWhenRelativePathWithClassPathResource()
+    ~getWithClassPathAndSpringFactoriesLoaderIncludesProtocolResolvers()
+    ~getWithClassPathAndSpringFactoriesLoaderWhenSpringFactoriesLoaderIsNullThrowsException()
+    ~getWithClassPathIncludesProtocolResolvers()
+    ~getWithClassPathWhenClassPathIsNullIncludesProtocolResolvers()
+    ~getWithResourceLoaderAndSpringFactoriesLoaderIncludesProtocolResolvers()
+    ~getWithResourceLoaderAndSpringFactoriesLoaderWhenResourceLoaderIsNullThrowsException()
+    ~getWithResourceLoaderAndSpringFactoriesLoaderWhenSpringFactoriesLoaderIsNullThrowsException()
+    ~getWithResourceLoaderDelegatesLoading()
+    ~getWithResourceLoaderIncludesProtocolResolvers()
+    ~getWithResourceLoaderWhenResourceLoaderIsNullThrowsException()
+    ~shouldLoadAbsoluteFileUris()
+    ~shouldLoadAbsoluteFileUrisWithWorkingDirectory()
+    ~shouldLoadAbsolutePath()
+    ~shouldLoadAbsolutePathWithWorkingDirectory()
+    ~shouldLoadClasspathLocations()
+    ~shouldLoadClasspathLocationsWithWorkingDirectory()
+    ~shouldLoadNonExistentClasspathLocations()
+    ~shouldLoadNonExistentClasspathLocationsWithWorkingDirectory()
+    ~shouldLoadRelativeFileUris()
+    ~shouldLoadRelativeFileUrisWithWorkingDirectory()
+    ~shouldLoadRelativeFilename()
+    ~shouldLoadRelativeFilenameWithWorkingDirectory()
+    ~shouldLoadRelativePathWithWorkingDirectory()
+    -useTestProtocolResolversFactories(name: String) String
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoaderTests_TestClassLoader["ApplicationResourceLoaderTests.TestClassLoader"] {
+    -mapper : UnaryOperator<String>
+    ~TestClassLoader(mapper: UnaryOperator<String>)
+    +getResource(name: String) URL
+    +getResources(name: String) Enumeration<URL>
+  }
+  class java_org_springframework_boot_io_ApplicationResourceLoaderTests_TestResourceLoader["ApplicationResourceLoaderTests.TestResourceLoader"] {
+    +getResource(location: String) Resource
+  }
+  class java_org_springframework_boot_io_Base64ProtocolResolver["Base64ProtocolResolver"] {
+    -BASE64_PREFIX : String
+    -decode(location: String) byte[]
+    +resolve(location: String, resourceLoader: ResourceLoader) Resource
+  }
+  class java_org_springframework_boot_io_Base64ProtocolResolverTests["Base64ProtocolResolverTests"] {
+    ~base64LocationResolves()
+    ~base64LocationWithInvalidBase64ThrowsException()
+    ~locationWithoutPrefixDoesNotResolve()
+  }
+  class java_org_springframework_boot_io_ClassPathResourceFilePathResolver["ClassPathResourceFilePathResolver"] {
+    -isClassPathUrl(location: String) boolean
+    +resolveFilePath(location: String, resource: Resource) String
+  }
+  class java_org_springframework_boot_io_ProtocolResolverApplicationContextInitializer["ProtocolResolverApplicationContextInitializer"] {
+    +initialize(applicationContext: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_io_ProtocolResolverApplicationContextInitializerIntegrationTests["ProtocolResolverApplicationContextInitializerIntegrationTests"] {
+    ~base64ResourceResolves()
+  }
+  class java_org_springframework_boot_io_ProtocolResolverApplicationContextInitializerIntegrationTests_TestConfiguration["ProtocolResolverApplicationContextInitializerIntegrationTests.TestConfiguration"]
+  class java_org_springframework_boot_io_ProtocolResolverApplicationContextInitializerIntegrationTests_TestProperties["ProtocolResolverApplicationContextInitializerIntegrationTests.TestProperties"] {
+    ~resource : Resource
+    ~getResource() Resource
+    ~setResource(resource: Resource)
+  }
+  class java_org_springframework_boot_io_ProtocolResolverApplicationContextInitializerTests["ProtocolResolverApplicationContextInitializerTests"] {
+    ~initializeAddsProtocolResolversToApplicationContext()
+  }
+  class java_org_springframework_boot_io_ReverseStringProtocolResolver["ReverseStringProtocolResolver"] {
+    -PREFIX : String
+    +resolve(location: String, resourceLoader: ResourceLoader) Resource
+    -reverse(substring: String) byte[]
+  }
+  java_org_springframework_boot_io_ApplicationResourceLoader_ProtocolResolvingResourceLoader --> java_org_springframework_boot_io_ApplicationResourceLoader_FilePathResolver : filePathResolvers
+  java_org_springframework_boot_io_ClassPathResourceFilePathResolver ..|> java_org_springframework_boot_io_ApplicationResourceLoader_FilePathResolver

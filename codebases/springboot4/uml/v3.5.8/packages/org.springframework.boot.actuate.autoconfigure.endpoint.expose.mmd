@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_EndpointExposure["EndpointExposure"] {
+    -defaultIncludes : String[]
+    ~EndpointExposure()
+    +getDefaultIncludes() String[]
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter["IncludeExcludeEndpointFilter"] {
+    -defaultIncludes : EndpointPatterns
+    -endpointType : Class<E>
+    -exclude : EndpointPatterns
+    -include : EndpointPatterns
+    +IncludeExcludeEndpointFilter(endpointType: Class<E>, environment: Environment, prefix: String)
+    -IncludeExcludeEndpointFilter(endpointType: Class<E>, environment: Environment, prefix: String, defaultIncludes: EndpointPatterns)
+    +IncludeExcludeEndpointFilter(endpointType: Class<E>, include: Collection<String>, exclude: Collection<String>)
+    -IncludeExcludeEndpointFilter(endpointType: Class<E>, include: Collection<String>, exclude: Collection<String>, defaultIncludes: EndpointPatterns)
+    -bind(binder: Binder, name: String) List<String>
+    -isExcluded(endpointId: EndpointId) boolean
+    -isIncluded(endpointId: EndpointId) boolean
+    +match(endpoint: E) boolean
+    +match(endpointId: EndpointId) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter_EndpointPatterns["IncludeExcludeEndpointFilter.EndpointPatterns"] {
+    -empty : boolean
+    -endpointIds : Set<EndpointId>
+    -matchesAll : boolean
+    ~EndpointPatterns(patterns: Collection<String>)
+    ~EndpointPatterns(patterns: String[])
+    ~isEmpty() boolean
+    ~matches(endpointId: EndpointId) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilterTests["IncludeExcludeEndpointFilterTests"] {
+    -filter : IncludeExcludeEndpointFilter<?>
+    ~createWhenEndpointTypeIsNullShouldThrowException()
+    ~createWhenEnvironmentIsNullShouldThrowException()
+    ~createWhenPrefixIsEmptyShouldThrowException()
+    ~createWhenPrefixIsNullShouldThrowException()
+    -match() boolean
+    -match(id: EndpointId) boolean
+    ~matchWhenDashInName()
+    ~matchWhenDiscovererDoesNotMatchShouldMatch()
+    ~matchWhenExcludeIsAsteriskShouldMatchNone()
+    ~matchWhenExposeDoesNotMatchAndExcludeIsEmptyShouldNotMatch()
+    ~matchWhenExposeIsEmptyAndExcludeIsEmptyAndInDefaultShouldMatch()
+    ~matchWhenExposeIsEmptyAndExcludeIsEmptyAndNotInDefaultShouldNotMatch()
+    ~matchWhenExposeMatchesAndExcludeDoesNotMatchShouldMatch()
+    ~matchWhenExposeMatchesAndExcludeIsEmptyShouldMatch()
+    ~matchWhenExposeMatchesAndExcludeMatchesShouldNotMatch()
+    ~matchWhenExposeMatchesWithDifferentCaseShouldMatch()
+    ~matchWhenIncludeIsAsteriskShouldMatchAll()
+    ~matchWhenMixedCaseShouldMatch()
+    -setupFilter(include: String, exclude: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilterTests_DifferentTestExposableWebEndpoint["IncludeExcludeEndpointFilterTests.DifferentTestExposableWebEndpoint"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilterTests_TestExposableWebEndpoint["IncludeExcludeEndpointFilterTests.TestExposableWebEndpoint"] {
+    <<abstract>>
+  }
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter --> java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter_EndpointPatterns : defaultIncludes
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter --> java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter_EndpointPatterns : exclude
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter --> java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter_EndpointPatterns : include
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilterTests --> java_org_springframework_boot_actuate_autoconfigure_endpoint_expose_IncludeExcludeEndpointFilter : filter

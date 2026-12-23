@@ -1,0 +1,546 @@
+classDiagram
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint["ConfigurationPropertiesReportEndpoint"] {
+    -CONFIGURATION_PROPERTIES_FILTER_ID : String
+    -context : ApplicationContext
+    -objectMapper : ObjectMapper
+    -sanitizer : Sanitizer
+    -showValues : Show
+    +ConfigurationPropertiesReportEndpoint(sanitizingFunctions: Iterable<SanitizingFunction>, showValues: Show)
+    -applyConfigurationPropertiesFilter(builder: JsonMapper.Builder)
+    -applyInput(qualifiedKey: String, showUnsanitized: boolean) Map<String, Object>
+    -applySerializationModifier(builder: JsonMapper.Builder)
+    +configurationProperties() ConfigurationPropertiesDescriptor
+    +configurationPropertiesWithPrefix(prefix: String) ConfigurationPropertiesDescriptor
+    #configureJsonMapper(builder: JsonMapper.Builder)
+    -describeBean(mapper: ObjectMapper, bean: ConfigurationPropertiesBean, showUnsanitized: boolean) ConfigurationPropertiesBeanDescriptor
+    -describeBeans(mapper: ObjectMapper, context: ApplicationContext, beanFilterPredicate: Predicate<ConfigurationPropertiesBean>, showUnsanitized: boolean) ContextConfigurationPropertiesDescriptor
+    -getCandidate(currentName: ConfigurationPropertyName) ConfigurationProperty
+    -getConfigurationProperties(context: ApplicationContext, beanFilterPredicate: Predicate<ConfigurationPropertiesBean>, showUnsanitized: boolean) ConfigurationPropertiesDescriptor
+    ~getConfigurationProperties(prefix: String, showUnsanitized: boolean) ConfigurationPropertiesDescriptor
+    ~getConfigurationProperties(showUnsanitized: boolean) ConfigurationPropertiesDescriptor
+    -getCurrentName(qualifiedKey: String) ConfigurationPropertyName
+    -getInput(candidate: ConfigurationProperty, sanitizedValue: Object) Map<String, Object>
+    -getInputs(prefix: String, list: List<Object>, showUnsanitized: boolean) List<Object>
+    -getInputs(prefix: String, map: Map<String, Object>, showUnsanitized: boolean) Map<String, Object>
+    -getObjectMapper() ObjectMapper
+    -getPropertySource(configurationProperty: ConfigurationProperty) PropertySource<?>
+    -getQualifiedKey(prefix: String, key: String) String
+    -safeSerialize(mapper: ObjectMapper, bean: Object, prefix: String) Map<String, Object>
+    -sanitize(prefix: String, list: List<Object>, showUnsanitized: boolean) List<Object>
+    -sanitize(prefix: String, map: Map<String, Object>, showUnsanitized: boolean) Map<String, Object>
+    -sanitizeWithPropertySourceIfPresent(qualifiedKey: String, value: Object, showUnsanitized: boolean) Object
+    +setApplicationContext(context: ApplicationContext)
+    -stringifyIfNecessary(value: Object) Object
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesAnnotationIntrospector["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesAnnotationIntrospector"] {
+    +findFilterId(a: Annotated) Object
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesBeanDescriptor["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesBeanDescriptor"] {
+    -inputs : Map<String, Object>
+    -prefix : String
+    -properties : Map<String, Object>
+    -ConfigurationPropertiesBeanDescriptor(prefix: String, properties: Map<String, Object>, inputs: Map<String, Object>)
+    +getInputs() Map<String, Object>
+    +getPrefix() String
+    +getProperties() Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesDescriptor["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesDescriptor"] {
+    -contexts : Map<String, ContextConfigurationPropertiesDescriptor>
+    ~ConfigurationPropertiesDescriptor(contexts: Map<String, ContextConfigurationPropertiesDescriptor>)
+    +getContexts() Map<String, ContextConfigurationPropertiesDescriptor>
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesModule["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesModule"] {
+    -ConfigurationPropertiesModule()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesPropertyFilter["ConfigurationPropertiesReportEndpoint.ConfigurationPropertiesPropertyFilter"] {
+    -logger : Log
+    -include(name: String) boolean
+    #include(writer: BeanPropertyWriter) boolean
+    #include(writer: PropertyWriter) boolean
+    +serializeAsField(pojo: Object, jgen: JsonGenerator, provider: SerializerProvider, writer: PropertyWriter)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ContextConfigurationPropertiesDescriptor["ConfigurationPropertiesReportEndpoint.ContextConfigurationPropertiesDescriptor"] {
+    -beans : Map<String, ConfigurationPropertiesBeanDescriptor>
+    -parentId : String
+    -ContextConfigurationPropertiesDescriptor(beans: Map<String, ConfigurationPropertiesBeanDescriptor>, parentId: String)
+    +getBeans() Map<String, ConfigurationPropertiesBeanDescriptor>
+    +getParentId() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_GenericSerializerModifier["ConfigurationPropertiesReportEndpoint.GenericSerializerModifier"] {
+    -PARAMETER_NAME_DISCOVERER : ParameterNameDiscoverer
+    +changeProperties(config: SerializationConfig, beanDesc: BeanDescription, beanProperties: List<BeanPropertyWriter>) List<BeanPropertyWriter>
+    -determineAccessorSuffix(propertyName: String) String
+    -findSetter(beanDesc: BeanDescription, writer: BeanPropertyWriter) AnnotatedMethod
+    -isCandidate(beanDesc: BeanDescription, writer: BeanPropertyWriter, constructor: Constructor<?>) boolean
+    -isReadable(beanDesc: BeanDescription, writer: BeanPropertyWriter) boolean
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests["ConfigurationPropertiesReportEndpointFilteringTests"] {
+    -assertProperties(contextRunner: ApplicationContextRunner, value: String)
+    ~filterByPrefixMultipleMatches()
+    ~filterByPrefixNoMatches()
+    ~filterByPrefixSingleMatch()
+    -findIdFromPrefix(prefix: String, id: String) boolean
+    ~noSanitizationWhenShowAlways()
+    ~sanitizationWhenShowNever()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_Bar["ConfigurationPropertiesReportEndpointFilteringTests.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_BaseConfiguration["ConfigurationPropertiesReportEndpointFilteringTests.BaseConfiguration"] {
+    ~primaryFoo() Foo
+    ~secondaryFoo() Foo
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_Config["ConfigurationPropertiesReportEndpointFilteringTests.Config"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_ConfigWithAlways["ConfigurationPropertiesReportEndpointFilteringTests.ConfigWithAlways"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_ConfigWithNever["ConfigurationPropertiesReportEndpointFilteringTests.ConfigWithNever"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointFilteringTests_Foo["ConfigurationPropertiesReportEndpointFilteringTests.Foo"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointMethodAnnotationsTests["ConfigurationPropertiesReportEndpointMethodAnnotationsTests"] {
+    ~prefixFromBeanMethodConfigurationPropertiesCanOverridePrefixOnClass()
+    ~testNaming()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Bar["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Config["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Config"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~foo() Foo
+    ~other() Foo
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_Foo["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.Foo"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointMethodAnnotationsTests_OverriddenPrefix["ConfigurationPropertiesReportEndpointMethodAnnotationsTests.OverriddenPrefix"] {
+    ~bar() Bar
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests["ConfigurationPropertiesReportEndpointParentTests"] {
+    ~configurationPropertiesBeanMethod()
+    ~configurationPropertiesClass()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests_BeanMethodConfigurationProperties["ConfigurationPropertiesReportEndpointParentTests.BeanMethodConfigurationProperties"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~otherProperties() OtherProperties
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests_ClassConfigurationProperties["ConfigurationPropertiesReportEndpointParentTests.ClassConfigurationProperties"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~someProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests_OtherProperties["ConfigurationPropertiesReportEndpointParentTests.OtherProperties"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests_Parent["ConfigurationPropertiesReportEndpointParentTests.Parent"] {
+    ~testProperties() TestProperties
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointParentTests_TestProperties["ConfigurationPropertiesReportEndpointParentTests.TestProperties"] {
+    -myTestProperty : String
+    ~getMyTestProperty() String
+    ~setMyTestProperty(myTestProperty: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests["ConfigurationPropertiesReportEndpointProxyTests"] {
+    ~proxiedConstructorBoundPropertiesShouldBeAvailableInReport()
+    ~testWithProxyClass()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor["ConfigurationPropertiesReportEndpointProxyTests.AbstractExecutor"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_Config["ConfigurationPropertiesReportEndpointProxyTests.Config"] {
+    ~dataSource() DataSource
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~testPostProcessor() MethodValidationPostProcessor
+    ~transactionManager(dataSource: DataSource) PlatformTransactionManager
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_Executor["ConfigurationPropertiesReportEndpointProxyTests.Executor"] {
+    <<interface>>
+    ~execute()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_SqlExecutor["ConfigurationPropertiesReportEndpointProxyTests.SqlExecutor"] {
+    +execute()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_ValidatedConfiguration["ConfigurationPropertiesReportEndpointProxyTests.ValidatedConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests["ConfigurationPropertiesReportEndpointSerializationTests"] {
+    ~endpointResponseUsesPlaceholderForComplexValueAsPropertyValue()
+    ~endpointResponseUsesToStringOfCharSequenceAsPropertyValue()
+    ~hikariDataSourceConfigurationPropertiesBeanCanBeSerialized()
+    ~testCycle()
+    ~testEmptyMapIsNotAdded()
+    ~testInetAddress()
+    ~testInitializedMapAndList()
+    ~testList()
+    ~testMap()
+    ~testNaming()
+    ~testNestedNaming()
+    ~testSelfReferentialProperty()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Addressed["ConfigurationPropertiesReportEndpointSerializationTests.Addressed"] {
+    -address : InetAddress
+    +getAddress() InetAddress
+    +setAddress(address: InetAddress)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_AddressedConfig["ConfigurationPropertiesReportEndpointSerializationTests.AddressedConfig"] {
+    ~foo() Addressed
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Base["ConfigurationPropertiesReportEndpointSerializationTests.Base"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_CharSequenceProperty["ConfigurationPropertiesReportEndpointSerializationTests.CharSequenceProperty"] {
+    -value : String
+    ~CharSequenceProperty(value: String)
+    +charAt(index: int) char
+    +getInputStream() InputStream
+    +length() int
+    +subSequence(start: int, end: int) CharSequence
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_ComplexProperty["ConfigurationPropertiesReportEndpointSerializationTests.ComplexProperty"] {
+    -value : String
+    ~ComplexProperty(value: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_ComplexPropertyToStringConverter["ConfigurationPropertiesReportEndpointSerializationTests.ComplexPropertyToStringConverter"] {
+    +convert(source: ComplexProperty) String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Cycle["ConfigurationPropertiesReportEndpointSerializationTests.Cycle"] {
+    -alpha : Alpha
+    +getAlpha() Alpha
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Cycle_Alpha["ConfigurationPropertiesReportEndpointSerializationTests.Cycle.Alpha"] {
+    -cycle : Cycle
+    ~Alpha(cycle: Cycle)
+    +getCycle() Cycle
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_CycleConfig["ConfigurationPropertiesReportEndpointSerializationTests.CycleConfig"] {
+    ~cycle() Cycle
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Foo["ConfigurationPropertiesReportEndpointSerializationTests.Foo"] {
+    -bar : Bar
+    -name : String
+    +getBar() Bar
+    +getName() String
+    +getSummary() String
+    +setBar(bar: Bar)
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Foo_Bar["ConfigurationPropertiesReportEndpointSerializationTests.Foo.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_FooConfig["ConfigurationPropertiesReportEndpointSerializationTests.FooConfig"] {
+    ~foo() Foo
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_HikariDataSourceConfig["ConfigurationPropertiesReportEndpointSerializationTests.HikariDataSourceConfig"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~hikariDataSource() HikariDataSource
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_InitializedMapAndListProperties["ConfigurationPropertiesReportEndpointSerializationTests.InitializedMapAndListProperties"] {
+    -list : List<String>
+    -map : Map<String, Boolean>
+    +getList() List<String>
+    +getMap() Map<String, Boolean>
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_InitializedMapAndListPropertiesConfig["ConfigurationPropertiesReportEndpointSerializationTests.InitializedMapAndListPropertiesConfig"] {
+    ~foo() InitializedMapAndListProperties
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_ListConfig["ConfigurationPropertiesReportEndpointSerializationTests.ListConfig"] {
+    ~foo() ListHolder
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_ListHolder["ConfigurationPropertiesReportEndpointSerializationTests.ListHolder"] {
+    -list : List<String>
+    +getList() List<String>
+    +setList(list: List<String>)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_MapConfig["ConfigurationPropertiesReportEndpointSerializationTests.MapConfig"] {
+    ~foo() MapHolder
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_MapHolder["ConfigurationPropertiesReportEndpointSerializationTests.MapHolder"] {
+    -map : Map<String, Object>
+    +getMap() Map<String, Object>
+    +setMap(map: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_MetadataCycleConfig["ConfigurationPropertiesReportEndpointSerializationTests.MetadataCycleConfig"] {
+    ~foo() SelfReferential
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_MetadataMapConfig["ConfigurationPropertiesReportEndpointSerializationTests.MetadataMapConfig"] {
+    ~foo() MapHolder
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_SelfReferential["ConfigurationPropertiesReportEndpointSerializationTests.SelfReferential"] {
+    -self : Foo
+    ~SelfReferential()
+    +getSelf() Foo
+    +setSelf(self: Foo)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_SelfReferentialConfig["ConfigurationPropertiesReportEndpointSerializationTests.SelfReferentialConfig"] {
+    ~foo() SelfReferential
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests["ConfigurationPropertiesReportEndpointTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertProperties(prefix: String, properties: Consumer<Map<String, Object>>) ContextConsumer<AssertableApplicationContext>
+    -assertProperties(prefix: String, properties: Consumer<Map<String, Object>>, inputs: Consumer<Map<String, Object>>) ContextConsumer<AssertableApplicationContext>
+    ~descriptorDoesNotIncludePropertyWithNullValue()
+    ~descriptorWithAutowiredConstructorBindMethodDetectsRelevantProperties()
+    ~descriptorWithDataSizeProperty()
+    ~descriptorWithDurationProperty()
+    ~descriptorWithJavaBeanBindMethodDetectsRelevantProperties()
+    ~descriptorWithMixedBooleanProperty()
+    ~descriptorWithMixedCaseProperty()
+    ~descriptorWithNonCamelCaseProperty()
+    ~descriptorWithSimpleBooleanProperty()
+    ~descriptorWithSimpleList()
+    ~descriptorWithSingleLetterProperty()
+    ~descriptorWithValueObjectBindMethodDetectsRelevantProperties()
+    ~descriptorWithValueObjectBindMethodHandleNestedType()
+    ~descriptorWithValueObjectBindMethodUseDedicatedConstructor()
+    ~descriptorWithWrapperProperty()
+    -findIdFromPrefix(prefix: String, id: String) boolean
+    -initializeOriginParents(context: ConfigurableApplicationContext)
+    ~listsOfListsAreSanitized()
+    ~noSanitizationWhenShowAlways()
+    ~originParents()
+    ~sanitizationWhenShowNever()
+    ~sanitizeLists()
+    ~sanitizeListsWithCustomSanitizingFunction()
+    ~sanitizeWithCustomPropertySourceBasedSanitizingFunction()
+    ~sanitizeWithCustomSanitizingFunction()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_AutowiredProperties["ConfigurationPropertiesReportEndpointTests.AutowiredProperties"] {
+    -counter : int
+    -name : String
+    ~AutowiredProperties(name: String)
+    +getCounter() int
+    +getName() String
+    +setCounter(counter: int)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_AutowiredPropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.AutowiredPropertiesConfiguration"] {
+    ~hello() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_BooleanProperties["ConfigurationPropertiesReportEndpointTests.BooleanProperties"] {
+    -mixedBoolean : Boolean
+    -simpleBoolean : boolean
+    +isMixedBoolean() boolean
+    +isSimpleBoolean() boolean
+    +setMixedBoolean(mixedBoolean: Boolean)
+    +setSimpleBoolean(simpleBoolean: boolean)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_BooleanPropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.BooleanPropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_CustomSanitizingEndpointConfig["ConfigurationPropertiesReportEndpointTests.CustomSanitizingEndpointConfig"] {
+    ~endpoint(sanitizingFunction: SanitizingFunction) ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_DataSizeProperties["ConfigurationPropertiesReportEndpointTests.DataSizeProperties"] {
+    -size : DataSize
+    +getSize() DataSize
+    +setSize(size: DataSize)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_DataSizePropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.DataSizePropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_EndpointConfig["ConfigurationPropertiesReportEndpointTests.EndpointConfig"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_EndpointConfigWithShowAlways["ConfigurationPropertiesReportEndpointTests.EndpointConfigWithShowAlways"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_EndpointConfigWithShowNever["ConfigurationPropertiesReportEndpointTests.EndpointConfigWithShowNever"] {
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_Gh4415Properties["ConfigurationPropertiesReportEndpointTests.Gh4415Properties"] {
+    -hidden : Hidden
+    -secrets : Map<String, Object>
+    ~Gh4415Properties()
+    +getHidden() Hidden
+    +getSecrets() Map<String, Object>
+    +setHidden(hidden: Hidden)
+    +setSecrets(secrets: Map<String, Object>)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_Gh4415Properties_Hidden["ConfigurationPropertiesReportEndpointTests.Gh4415Properties.Hidden"] {
+    -mine : String
+    +getMine() String
+    +setMine(mine: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_Gh4415PropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.Gh4415PropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_ImmutableNestedProperties["ConfigurationPropertiesReportEndpointTests.ImmutableNestedProperties"] {
+    -name : String
+    -nested : Nested
+    ~ImmutableNestedProperties(name: String, nested: Nested)
+    +getName() String
+    +getNested() Nested
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_ImmutableNestedProperties_Nested["ConfigurationPropertiesReportEndpointTests.ImmutableNestedProperties.Nested"] {
+    -counter : int
+    -name : String
+    ~Nested(name: String, counter: int)
+    +getCounter() int
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_ImmutableNestedPropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.ImmutableNestedPropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_ImmutableProperties["ConfigurationPropertiesReportEndpointTests.ImmutableProperties"] {
+    -dbPassword : String
+    -forDuration : Duration
+    -ignored : String
+    -myTestProperty : String
+    -nullValue : String
+    ~ImmutableProperties(dbPassword: String, myTestProperty: String, nullValue: String, forDuration: Duration)
+    +getDbPassword() String
+    +getFor() Duration
+    +getIgnored() String
+    +getMyTestProperty() String
+    +getNullValue() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_ImmutablePropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.ImmutablePropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_MixedCaseProperties["ConfigurationPropertiesReportEndpointTests.MixedCaseProperties"] {
+    -mIxedCase : String
+    -myURL : String
+    -z : String
+    +getMyURL() String
+    +getZ() String
+    +getmIxedCase() String
+    +setMyURL(myURL: String)
+    +setZ(z: String)
+    +setmIxedCase(mIxedCase: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_MixedCasePropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.MixedCasePropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_MockOrigin["ConfigurationPropertiesReportEndpointTests.MockOrigin"] {
+    -parent : MockOrigin
+    -value : String
+    ~MockOrigin(value: String, parent: MockOrigin)
+    +getParent() Origin
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_MultiConstructorProperties["ConfigurationPropertiesReportEndpointTests.MultiConstructorProperties"] {
+    -counter : int
+    -name : String
+    ~MultiConstructorProperties(name: String)
+    ~MultiConstructorProperties(name: String, counter: int)
+    +getCounter() int
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_MultiConstructorPropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.MultiConstructorPropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_OriginParentMockPropertySource["ConfigurationPropertiesReportEndpointTests.OriginParentMockPropertySource"] {
+    +getOrigin(key: String) Origin
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_PropertySourceBasedSanitizingFunctionConfiguration["ConfigurationPropertiesReportEndpointTests.PropertySourceBasedSanitizingFunctionConfiguration"] {
+    ~testSanitizingFunction() SanitizingFunction
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SanitizingFunctionConfiguration["ConfigurationPropertiesReportEndpointTests.SanitizingFunctionConfiguration"] {
+    ~testSanitizingFunction() SanitizingFunction
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties["ConfigurationPropertiesReportEndpointTests.SensibleProperties"] {
+    -listItems : List<ListItem>
+    -listOfListItems : List<List<ListItem>>
+    -noPasswordUri : URI
+    -rawSensitiveAddresses : String
+    -sensitiveUri : URI
+    -simpleList : List<String>
+    -string : String
+    ~SensibleProperties()
+    +getListItems() List<ListItem>
+    +getListOfListItems() List<List<ListItem>>
+    +getNoPasswordUri() URI
+    +getRawSensitiveAddresses() String
+    +getSensitiveUri() URI
+    +getSimpleList() List<String>
+    +getString() String
+    +setListItems(listItems: List<ListItem>)
+    +setListOfListItems(listOfListItems: List<List<ListItem>>)
+    +setNoPasswordUri(noPasswordUri: URI)
+    +setRawSensitiveAddresses(rawSensitiveAddresses: String)
+    +setSensitiveUri(sensitiveUri: URI)
+    +setString(string: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties_ListItem["ConfigurationPropertiesReportEndpointTests.SensibleProperties.ListItem"] {
+    -custom : String
+    -somePassword : String
+    +getCustom() String
+    +getSomePassword() String
+    +setCustom(custom: String)
+    +setSomePassword(somePassword: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensiblePropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.SensiblePropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_TestProperties["ConfigurationPropertiesReportEndpointTests.TestProperties"] {
+    -dbPassword : String
+    -duration : Duration
+    -ignored : String
+    -myTestProperty : String
+    -nullValue : String
+    -wrapper : Integer
+    +getDbPassword() String
+    +getDuration() Duration
+    +getIgnored() String
+    +getMyTestProperty() String
+    +getNullValue() String
+    +getWrapper() Integer
+    +setDbPassword(dbPassword: String)
+    +setDuration(duration: Duration)
+    +setMyTestProperty(myTestProperty: String)
+    +setNullValue(nullValue: String)
+    +setWrapper(wrapper: Integer)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_TestPropertiesConfiguration["ConfigurationPropertiesReportEndpointTests.TestPropertiesConfiguration"]
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtension["ConfigurationPropertiesReportEndpointWebExtension"] {
+    -delegate : ConfigurationPropertiesReportEndpoint
+    -roles : Set<String>
+    -showValues : Show
+    +ConfigurationPropertiesReportEndpointWebExtension(delegate: ConfigurationPropertiesReportEndpoint, showValues: Show, roles: Set<String>)
+    +configurationProperties(securityContext: SecurityContext) ConfigurationPropertiesDescriptor
+    +configurationPropertiesWithPrefix(securityContext: SecurityContext, prefix: String) WebEndpointResponse<ConfigurationPropertiesDescriptor>
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtensionTests["ConfigurationPropertiesReportEndpointWebExtensionTests"] {
+    -delegate : ConfigurationPropertiesReportEndpoint
+    -webExtension : ConfigurationPropertiesReportEndpointWebExtension
+    ~setup()
+    -verifyPrefixed(securityContext: SecurityContext, showUnsanitized: boolean)
+    ~whenShowValuesIsAlways()
+    ~whenShowValuesIsNever()
+    ~whenShowValuesIsWhenAuthorizedAndSecurityContextIsAuthorized()
+    ~whenShowValuesIsWhenAuthorizedAndSecurityContextIsNotAuthorized()
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebIntegrationTests["ConfigurationPropertiesReportEndpointWebIntegrationTests"] {
+    -client : WebTestClient
+    ~filterByExactPrefix()
+    ~filterByGeneralPrefix()
+    ~filterByNonExistentPrefix()
+    ~noFilters()
+    ~prepareEnvironment(context: ConfigurableApplicationContext, client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebIntegrationTests_Bar["ConfigurationPropertiesReportEndpointWebIntegrationTests.Bar"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebIntegrationTests_Foo["ConfigurationPropertiesReportEndpointWebIntegrationTests.Foo"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebIntegrationTests_TestConfiguration["ConfigurationPropertiesReportEndpointWebIntegrationTests.TestConfiguration"] {
+    ~barDotCom() Bar
+    ~endpoint() ConfigurationPropertiesReportEndpoint
+    ~endpointWebExtension(endpoint: ConfigurationPropertiesReportEndpoint) ConfigurationPropertiesReportEndpointWebExtension
+    ~fooDotCom() Foo
+  }
+  class java_org_springframework_boot_actuate_context_properties_ValidatedConstructorBindingProperties["ValidatedConstructorBindingProperties"] {
+    -name : String
+    ~ValidatedConstructorBindingProperties(name: String)
+    +getName() String
+  }
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesDescriptor --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ContextConfigurationPropertiesDescriptor : contexts
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ContextConfigurationPropertiesDescriptor --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint_ConfigurationPropertiesBeanDescriptor : beans
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor ..|> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_Executor
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_SqlExecutor --|> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointProxyTests_AbstractExecutor
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Cycle_Alpha --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointSerializationTests_Cycle : cycle
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_Gh4415Properties --* java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_Gh4415Properties_Hidden : hidden
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties_ListItem : listItems
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointTests_SensibleProperties_ListItem : listOfListItems
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtension --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint : delegate
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtensionTests --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpoint : delegate
+  java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtensionTests --> java_org_springframework_boot_actuate_context_properties_ConfigurationPropertiesReportEndpointWebExtension : webExtension

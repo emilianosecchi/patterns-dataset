@@ -1,0 +1,64 @@
+classDiagram
+  class java_org_springframework_boot_web_servlet_error_DefaultErrorAttributes["DefaultErrorAttributes"] {
+    -ERROR_INTERNAL_ATTRIBUTE : String
+    -addErrorDetails(errorAttributes: Map<String, Object>, webRequest: WebRequest, includeStackTrace: boolean)
+    -addErrorMessage(errorAttributes: Map<String, Object>, webRequest: WebRequest, error: Throwable)
+    -addExceptionErrorMessage(errorAttributes: Map<String, Object>, webRequest: WebRequest, error: Throwable)
+    -addMessageAndErrorsFromBindingResult(errorAttributes: Map<String, Object>, result: BindingResult)
+    -addMessageAndErrorsFromMethodValidationResult(errorAttributes: Map<String, Object>, result: MethodValidationResult)
+    -addPath(errorAttributes: Map<String, Object>, requestAttributes: RequestAttributes)
+    -addStackTrace(errorAttributes: Map<String, Object>, error: Throwable)
+    -addStatus(errorAttributes: Map<String, Object>, requestAttributes: RequestAttributes)
+    -extractBindingResult(error: Throwable) BindingResult
+    -extractMethodValidationResult(error: Throwable) MethodValidationResult
+    -getAttribute(requestAttributes: RequestAttributes, name: String) T
+    +getError(webRequest: WebRequest) Throwable
+    -getErrorAttributes(webRequest: WebRequest, includeStackTrace: boolean) Map<String, Object>
+    +getErrorAttributes(webRequest: WebRequest, options: ErrorAttributeOptions) Map<String, Object>
+    #getMessage(webRequest: WebRequest, error: Throwable) String
+    +getOrder() int
+    +resolveException(request: HttpServletRequest, response: HttpServletResponse, handler: Object, ex: Exception) ModelAndView
+    -storeErrorAttributes(request: HttpServletRequest, ex: Exception)
+  }
+  class java_org_springframework_boot_web_servlet_error_DefaultErrorAttributesTests["DefaultErrorAttributesTests"] {
+    -errorAttributes : DefaultErrorAttributes
+    -request : MockHttpServletRequest
+    -webRequest : WebRequest
+    ~excludeError()
+    ~excludeStatus()
+    ~getError()
+    ~includeTimeStamp()
+    ~missingStatusCode()
+    ~mvcError()
+    ~nullExceptionMessage()
+    ~nullExceptionMessageAndServletMessage()
+    ~servletErrorWithMessage()
+    ~servletErrorWithoutMessage()
+    ~servletMessageWithMessage()
+    ~servletMessageWithoutMessage()
+    ~shouldExcludePath()
+    ~shouldIncludePath()
+    ~shouldIncludePathByDefault()
+    ~specificStatusCode()
+    -testBindingResult(bindingResult: BindingResult, ex: Exception, options: ErrorAttributeOptions)
+    -testErrors(errors: List<? extends MessageSourceResolvable>, expectedMessage: String, ex: Exception, options: ErrorAttributeOptions)
+    ~unwrapServletException()
+    ~whenGetMessageIsOverriddenThenMessageAttributeContainsValueReturnedFromIt()
+    ~withBindingErrors()
+    ~withExceptionAttribute()
+    ~withHandlerMethodValidationExceptionBindingErrors()
+    ~withMethodArgumentNotValidExceptionBindingErrors()
+    ~withStackTraceAttribute()
+    ~withoutBindingErrors()
+    ~withoutStackTraceAttribute()
+  }
+  class java_org_springframework_boot_web_servlet_error_ErrorAttributes["ErrorAttributes"] {
+    <<interface>>
+    ~getError(webRequest: WebRequest) Throwable
+    ~getErrorAttributes(webRequest: WebRequest, options: ErrorAttributeOptions) Map<String, Object>
+  }
+  class java_org_springframework_boot_web_servlet_error_ErrorController["ErrorController"] {
+    <<interface>>
+  }
+  java_org_springframework_boot_web_servlet_error_DefaultErrorAttributes ..|> java_org_springframework_boot_web_servlet_error_ErrorAttributes
+  java_org_springframework_boot_web_servlet_error_DefaultErrorAttributesTests --* java_org_springframework_boot_web_servlet_error_DefaultErrorAttributes : errorAttributes

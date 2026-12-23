@@ -1,0 +1,30 @@
+classDiagram
+  class java_smoketest_amqp_SampleAmqpSimpleApplication["SampleAmqpSimpleApplication"] {
+    -logger : Log
+    +fooQueue() Queue
+    +main(args: String[])
+    +mySender() Sender
+    +process(foo: String)
+    +runner(sender: Sender) ApplicationRunner
+  }
+  class java_smoketest_amqp_SampleAmqpSimpleApplicationSslTests["SampleAmqpSimpleApplicationSslTests"] {
+    ~rabbit : SecureRabbitMqContainer
+    -sender : Sender
+    ~sendSimpleMessage(output: CapturedOutput)
+  }
+  class java_smoketest_amqp_SampleAmqpSimpleApplicationTests["SampleAmqpSimpleApplicationTests"] {
+    ~rabbit : RabbitMQContainer
+    -sender : Sender
+    ~sendSimpleMessage(output: CapturedOutput)
+  }
+  class java_smoketest_amqp_SecureRabbitMqContainer["SecureRabbitMqContainer"] {
+    ~SecureRabbitMqContainer(dockerImageName: DockerImageName)
+    +configure()
+  }
+  class java_smoketest_amqp_Sender["Sender"] {
+    -rabbitTemplate : RabbitTemplate
+    +send(message: String)
+  }
+  java_smoketest_amqp_SampleAmqpSimpleApplicationSslTests --> java_smoketest_amqp_SecureRabbitMqContainer : rabbit
+  java_smoketest_amqp_SampleAmqpSimpleApplicationSslTests --> java_smoketest_amqp_Sender : sender
+  java_smoketest_amqp_SampleAmqpSimpleApplicationTests --> java_smoketest_amqp_Sender : sender

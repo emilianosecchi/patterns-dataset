@@ -1,0 +1,572 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_type_ApiVersion["ApiVersion"] {
+    -COMPARATOR : Comparator<ApiVersion>
+    -PATTERN : Pattern
+    -major : int
+    -minor : int
+    -ApiVersion(major: int, minor: int)
+    +compareTo(other: ApiVersion) int
+    +equals(obj: Object) boolean
+    ~getMajor() int
+    ~getMinor() int
+    +hashCode() int
+    +of(major: int, minor: int) ApiVersion
+    +parse(value: String) ApiVersion
+    +supports(other: ApiVersion) boolean
+    +supportsAny() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ApiVersionTests["ApiVersionTests"] {
+    ~compareTo()
+    ~equalsAndHashCode()
+    ~parseReturnsVersion()
+    ~parseWhenVersionDoesNotMatchPatternThrowsException()
+    ~parseWhenVersionIsEmptyThrowsException()
+    ~parseWhenVersionIsNullThrowsException()
+    -supports(v1: String, v2: String) boolean
+    -supportsAny(v1: String) boolean
+    ~supportsAnyWhenNoneMatch()
+    ~supportsAnyWhenOneMatches()
+    ~supportsWhenDifferentMajor()
+    ~supportsWhenDifferentMinor()
+    ~supportsWhenMajorZeroAndDifferentMinor()
+    ~supportsWhenSame()
+    ~toStringReturnsString()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Binding["Binding"] {
+    -SENSITIVE_CONTAINER_PATHS : Set<String>
+    -value : String
+    -Binding(value: String)
+    +equals(obj: Object) boolean
+    +from(source: String, destination: String) Binding
+    +from(sourceVolume: VolumeName, destination: String) Binding
+    ~getContainerDestinationPath() String
+    -getParts() List<String>
+    +hashCode() int
+    +of(value: String) Binding
+    +toString() String
+    +usesSensitiveContainerPath() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_BindingTests["BindingTests"] {
+    ~fromReturnsValue()
+    ~fromVolumeNameSourceReturnsValue()
+    ~fromVolumeNameSourceWithNullSourceThrowsException()
+    ~fromWithNullDestinationThrowsException()
+    ~fromWithNullSourceThrowsException()
+    ~ofReturnsValue()
+    ~ofWithNullThrowsException()
+    ~shouldDetectSensitiveContainerPaths(containerPath: String, sensitive: boolean)
+    ~shouldFailIfBindingIsMalformed()
+    ~shouldReturnContainerDestinationPath()
+    ~shouldReturnContainerDestinationPathOnWindows()
+    ~shouldReturnContainerDestinationPathOnWindowsWithOptions()
+    ~shouldReturnContainerDestinationPathWithOptions()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_BlobReference["BlobReference"] {
+    -digest : String
+    -mediaType : String
+    ~BlobReference(node: JsonNode)
+    +getDigest() String
+    +getMediaType() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerConfig["ContainerConfig"] {
+    -json : String
+    ~ContainerConfig(user: String, image: ImageReference, command: String, args: List<String>, labels: Map<String, String>, bindings: List<Binding>, env: Map<String, String>, networkMode: String, securityOptions: List<String>)
+    +of(imageReference: ImageReference, update: Consumer<Update>) ContainerConfig
+    +toString() String
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerConfig_Update["ContainerConfig.Update"] {
+    -args : List<String>
+    -bindings : List<Binding>
+    -command : String
+    -env : Map<String, String>
+    -image : ImageReference
+    -labels : Map<String, String>
+    -networkMode : String
+    -securityOptions : List<String>
+    -user : String
+    ~Update(image: ImageReference)
+    -run(update: Consumer<Update>) ContainerConfig
+    +withArgs()
+    +withBinding(binding: Binding)
+    +withCommand(command: String)
+    +withEnv(name: String, value: String)
+    +withLabel(name: String, value: String)
+    +withNetworkMode(networkMode: String)
+    +withSecurityOption(option: String)
+    +withUser(user: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerConfigTests["ContainerConfigTests"] {
+    ~ofWhenImageReferenceIsNullThrowsException()
+    ~ofWhenUpdateIsNullThrowsException()
+    ~writeToWritesJson()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerContent["ContainerContent"] {
+    <<interface>>
+    ~getArchive() TarArchive
+    ~getDestinationPath() String
+    ~of(archive: TarArchive) ContainerContent
+    ~of(archive: TarArchive, destinationPath: String) ContainerContent
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerContentTests["ContainerContentTests"] {
+    ~ofCreatesContainerContent()
+    ~ofWhenArchiveIsNullThrowsException()
+    ~ofWhenDestinationPathIsEmptyThrowsException()
+    ~ofWhenDestinationPathIsNullThrowsException()
+    ~ofWithDestinationPathCreatesContainerContent()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerReference["ContainerReference"] {
+    -value : String
+    -ContainerReference(value: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +of(value: String) ContainerReference
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerReferenceTests["ContainerReferenceTests"] {
+    ~hashCodeAndEquals()
+    ~ofCreatesInstance()
+    ~ofWhenEmptyThrowsException()
+    ~ofWhenNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerStatus["ContainerStatus"] {
+    -statusCode : int
+    -waitingErrorMessage : String
+    ~ContainerStatus(node: JsonNode)
+    ~ContainerStatus(statusCode: int, waitingErrorMessage: String)
+    +getStatusCode() int
+    +getWaitingErrorMessage() String
+    +of(content: InputStream) ContainerStatus
+    +of(statusCode: int, errorMessage: String) ContainerStatus
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ContainerStatusTests["ContainerStatusTests"] {
+    ~ofCreatesFromJson()
+    ~ofCreatesFromValues()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Image["Image"] {
+    -architecture : String
+    -config : ImageConfig
+    -created : String
+    -descriptor : Descriptor
+    -digests : List<String>
+    -layers : List<LayerId>
+    -os : String
+    -variant : String
+    ~Image(node: JsonNode)
+    -extractLayers(layers: String[]) List<LayerId>
+    +getArchitecture() String
+    +getConfig() ImageConfig
+    +getCreated() String
+    +getDescriptor() Descriptor
+    +getDigests() List<String>
+    +getLayers() List<LayerId>
+    +getOs() String
+    +getPrimaryDigest() String
+    +getVariant() String
+    +of(content: InputStream) Image
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Image_Descriptor["Image.Descriptor"] {
+    -digest : String
+    ~Descriptor(node: JsonNode)
+    +getDigest() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive["ImageArchive"] {
+    -DATE_FORMATTER : DateTimeFormatter
+    -EMPTY_LAYER_NAME_PREFIX : String
+    -NO_UPDATES : IOConsumer<Update>
+    -WINDOWS_EPOCH_PLUS_SECOND : Instant
+    -architecture : String
+    -createDate : Instant
+    -existingLayers : List<LayerId>
+    -imageConfig : ImageConfig
+    -newLayers : List<Layer>
+    -objectMapper : ObjectMapper
+    -os : String
+    -tag : ImageReference
+    -variant : String
+    ~ImageArchive(objectMapper: ObjectMapper, imageConfig: ImageConfig, createDate: Instant, tag: ImageReference, os: String, architecture: String, variant: String, existingLayers: List<LayerId>, newLayers: List<Layer>)
+    -createConfig(writtenLayers: List<LayerId>) ObjectNode
+    -createHistory(writtenLayers: List<LayerId>) JsonNode
+    -createManifest(config: String, writtenLayers: List<LayerId>) ArrayNode
+    -createRootFs(writtenLayers: List<LayerId>) JsonNode
+    +from(image: Image) ImageArchive
+    +from(image: Image, update: IOConsumer<Update>) ImageArchive
+    +getCreateDate() Instant
+    -getCreatedDate() String
+    +getImageConfig() ImageConfig
+    -getManifestLayers(writtenLayers: List<LayerId>) ArrayNode
+    +getTag() ImageReference
+    -write(writer: Layout)
+    -writeConfig(writer: Layout, writtenLayers: List<LayerId>) String
+    -writeEmptyLayer(writer: Layout, name: String)
+    -writeLayer(writer: Layout, layer: Layer) LayerId
+    -writeLayers(writer: Layout) List<LayerId>
+    -writeManifest(writer: Layout, config: String, writtenLayers: List<LayerId>)
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive_Update["ImageArchive.Update"] {
+    -config : ImageConfig
+    -createDate : Instant
+    -image : Image
+    -newLayers : List<Layer>
+    -tag : ImageReference
+    -Update(image: Image)
+    -applyTo(update: IOConsumer<Update>) ImageArchive
+    +withCreateDate(createDate: Instant)
+    +withNewLayer(layer: Layer)
+    +withTag(tag: ImageReference)
+    +withUpdatedConfig(update: Consumer<ImageConfig.Update>)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveIndex["ImageArchiveIndex"] {
+    -manifests : List<BlobReference>
+    -schemaVersion : Integer
+    #ImageArchiveIndex(node: JsonNode)
+    +getManifests() List<BlobReference>
+    +getSchemaVersion() Integer
+    +of(content: InputStream) ImageArchiveIndex
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveIndexTests["ImageArchiveIndexTests"] {
+    -getIndex(content: String) ImageArchiveIndex
+    ~loadJson()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveManifest["ImageArchiveManifest"] {
+    -entries : List<ManifestEntry>
+    #ImageArchiveManifest(node: JsonNode)
+    +getEntries() List<ManifestEntry>
+    +of(content: InputStream) ImageArchiveManifest
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveManifest_ManifestEntry["ImageArchiveManifest.ManifestEntry"] {
+    -layers : List<String>
+    #ManifestEntry(node: JsonNode)
+    -extractLayers() List<String>
+    +getLayers() List<String>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveManifestTests["ImageArchiveManifestTests"] {
+    ~getLayersReturnsLayers()
+    ~getLayersWithEmptyManifestReturnsEmptyList()
+    ~getLayersWithNoLayersReturnsEmptyList()
+    -getManifest(content: String) ImageArchiveManifest
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveTests["ImageArchiveTests"] {
+    -EXISTING_IMAGE_LAYER_COUNT : int
+    -assertExpectedConfig(entry: TarArchiveEntry, content: byte[])
+    -assertExpectedLayer(entry: TarArchiveEntry, content: byte[])
+    -assertExpectedManifest(entry: TarArchiveEntry, content: byte[])
+    ~fromImageWritesToValidArchiveTar()
+    -read(tar: TarArchiveInputStream, size: long) byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageConfig["ImageConfig"] {
+    -configEnv : Map<String, String>
+    -labels : Map<String, String>
+    ~ImageConfig(node: JsonNode)
+    +copy(update: Consumer<Update>) ImageConfig
+    -extractLabels() Map<String, String>
+    +getEnv() Map<String, String>
+    +getLabels() Map<String, String>
+    ~getNodeCopy() JsonNode
+    -parseConfigEnv() Map<String, String>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageConfig_Update["ImageConfig.Update"] {
+    -copy : ObjectNode
+    -Update(source: ImageConfig)
+    -run(update: Consumer<Update>) ImageConfig
+    +withLabel(label: String, value: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageConfigTests["ImageConfigTests"] {
+    ~getEnvContainsParsedValues()
+    -getImageConfig() ImageConfig
+    ~getLabelsReturnsLabels()
+    -getMinimalImageConfig() ImageConfig
+    ~updateWithLabelUpdatesLabels()
+    ~whenConfigHasNoEnvThenImageConfigEnvIsEmpty()
+    ~whenConfigHasNoLabelsThenImageConfigLabelsIsEmpty()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageName["ImageName"] {
+    -DEFAULT_DOMAIN : String
+    -LEGACY_DOMAIN : String
+    -OFFICIAL_REPOSITORY_NAME : String
+    -domain : String
+    -name : String
+    -string : String
+    ~ImageName(domain: String, path: String)
+    +equals(obj: Object) boolean
+    +getDomain() String
+    -getDomainOrDefault(domain: String) String
+    +getName() String
+    -getNameWithDefaultPath(domain: String, name: String) String
+    +hashCode() int
+    +of(value: String) ImageName
+    ~parseDomain(value: String) String
+    +toLegacyString() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageNameTests["ImageNameTests"] {
+    ~hashCodeAndEquals()
+    ~ofWhenContainsUppercaseThrowsException()
+    ~ofWhenDomainAndNameCreatesImageName()
+    ~ofWhenDomainNameAndPortCreatesImageName()
+    ~ofWhenLegacyDomainUsesNewDomain()
+    ~ofWhenLocalhostDomainAndPathCreatesImageName()
+    ~ofWhenLocalhostDomainCreatesImageName()
+    ~ofWhenLocalhostNameCreatesImageName()
+    ~ofWhenNameIncludeDigestThrowsException()
+    ~ofWhenNameIncludesTagThrowsException()
+    ~ofWhenNameIsEmptyThrowsException()
+    ~ofWhenNameIsNullThrowsException()
+    ~ofWhenNameOnlyCreatesImageName()
+    ~ofWhenNameWithLongPathCreatesImageName()
+    ~ofWhenSimpleNameAndPortCreatesImageName()
+    ~ofWhenSimplePathAndPortCreatesImageName()
+    ~ofWhenSlashedNameCreatesImageName()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImagePlatform["ImagePlatform"] {
+    -architecture : String
+    -os : String
+    -variant : String
+    ~ImagePlatform(os: String, architecture: String, variant: String)
+    +equals(obj: Object) boolean
+    +from(image: Image) ImagePlatform
+    +hashCode() int
+    +of(value: String) ImagePlatform
+    +toJson() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImagePlatformTests["ImagePlatformTests"] {
+    ~fromImageMatchesImage()
+    -getImage() Image
+    ~ofWithEmptyValueFails()
+    ~ofWithOsAndArchitectureAndVariantParses()
+    ~ofWithOsAndArchitectureParses()
+    ~ofWithOsParses()
+    ~ofWithTooManySegmentsFails()
+    ~toJsonString()
+    ~toJsonStringWhenOnlyOs()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageReference["ImageReference"] {
+    -JAR_VERSION_PATTERN : Pattern
+    -LATEST : String
+    -digest : String
+    -name : ImageName
+    -string : String
+    -tag : String
+    -ImageReference(name: ImageName, tag: String, digest: String)
+    -buildString(name: String, tag: String, digest: String) String
+    +equals(obj: Object) boolean
+    +forJarFile(jarFile: File) ImageReference
+    +getDigest() String
+    +getDomain() String
+    +getName() String
+    +getTag() String
+    +hashCode() int
+    +inTaggedForm() ImageReference
+    +inTaggedOrDigestForm() ImageReference
+    +inTaglessForm() ImageReference
+    -isLowerCase(path: String) boolean
+    -matchesPathRegex(path: String) boolean
+    +of(name: ImageName) ImageReference
+    +of(name: ImageName, tag: String) ImageReference
+    +of(name: ImageName, tag: String, digest: String) ImageReference
+    +of(value: String) ImageReference
+    +random(prefix: String) ImageReference
+    +random(prefix: String, randomLength: int) ImageReference
+    +toLegacyString() String
+    +toString() String
+    +withDigest(digest: String) ImageReference
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageReferenceTests["ImageReferenceTests"] {
+    -assertForJarFile(jarFile: String, expectedName: String, expectedTag: String)
+    ~equalsAndHashCode()
+    ~forJarFile()
+    ~inTaggedFormWhenHasDigestThrowsException()
+    ~inTaggedFormWhenHasNoTagUsesLatest()
+    ~inTaggedFormWhenHasTagUsesTag()
+    ~inTaggedOrDigestFormWhenHasDigestUsesDigest()
+    ~inTaggedOrDigestFormWhenHasNoTagOrDigestUsesLatest()
+    ~inTaggedOrDigestFormWhenHasTagUsesTag()
+    ~inTaglessForm()
+    ~inTaglessFormWithDigest()
+    ~ofCustomDomain()
+    ~ofCustomDomainAndPort()
+    ~ofCustomDomainAndPortWithTag()
+    ~ofDomainPortAndTag()
+    ~ofImageName()
+    ~ofImageNameAndTag()
+    ~ofImageNameTagAndDigest()
+    ~ofLegacyDomain()
+    ~ofLibrarySlashName()
+    ~ofNameAndDigest()
+    ~ofNameAndTag()
+    ~ofNameAndTagAndDigest()
+    ~ofSimpleName()
+    ~ofSimpleNameWithSingleCharacterSuffix()
+    ~ofSlashName()
+    ~ofWhenContainsUpperCaseThrowsException()
+    ~ofWhenHasIllegalCharacterThrowsException()
+    ~ofWhenIsVeryLongAndHasIllegalCharacter()
+    ~randomGeneratesRandomName()
+    ~randomWherePrefixIsNullThrowsException()
+    ~randomWithLengthGeneratesRandomName()
+    ~withDigest()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ImageTests["ImageTests"] {
+    ~getArchitectureReturnsArchitecture()
+    ~getConfigEnvContainsParsedValues()
+    ~getConfigLabelsReturnsLabels()
+    ~getCreatedReturnsDate()
+    ~getDescriptorReturnsDescriptor()
+    -getImage() Image
+    ~getLayersReturnsImageLayers()
+    ~getOsReturnsOs()
+    ~getOsWhenOsIsEmptyReturnsDefaultOs()
+    ~getOsWhenOsIsNotDefaultOsReturnsOs()
+    ~getPrimaryDigestWhenHasDescriptor()
+    ~getPrimaryDigestWhenNoDescriptor()
+    ~getPrimaryDigestWhenNoDigest()
+    ~getVariantReturnsVariant()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Layer["Layer"] {
+    -content : Content
+    -id : LayerId
+    ~Layer(tarArchive: TarArchive)
+    +fromTarArchive(tarArchive: TarArchive) Layer
+    +getId() LayerId
+    +of(layout: IOConsumer<Layout>) Layer
+    +size() int
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_LayerId["LayerId"] {
+    -algorithm : String
+    -hash : String
+    -value : String
+    -LayerId(value: String, algorithm: String, hash: String)
+    +equals(obj: Object) boolean
+    +getAlgorithm() String
+    +getHash() String
+    +hashCode() int
+    +of(value: String) LayerId
+    +ofSha256Digest(digest: byte[]) LayerId
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_LayerIdTests["LayerIdTests"] {
+    ~hashCodeAndEquals()
+    ~ofReturnsLayerId()
+    ~ofSha256Digest()
+    ~ofSha256DigestWhenNullThrowsException()
+    ~ofSha256DigestWhenWrongLengthThrowsException()
+    ~ofSha256DigestWithZeroPadding()
+    ~ofWhenValueIsEmptyThrowsException()
+    ~ofWhenValueIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_LayerTests["LayerTests"] {
+    ~fromTarArchiveWhenTarArchiveIsNullThrowsException()
+    ~ofCreatesLayer()
+    ~ofWhenLayoutIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Manifest["Manifest"] {
+    -layers : List<BlobReference>
+    -mediaType : String
+    -schemaVersion : Integer
+    #Manifest(node: JsonNode)
+    +getLayers() List<BlobReference>
+    +getMediaType() String
+    +getSchemaVersion() Integer
+    +of(content: InputStream) Manifest
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ManifestList["ManifestList"] {
+    -manifests : List<BlobReference>
+    -mediaType : String
+    -schemaVersion : Integer
+    #ManifestList(node: JsonNode)
+    +getManifests() List<BlobReference>
+    +getMediaType() String
+    +getSchemaVersion() Integer
+    +of(content: InputStream) ManifestList
+    +streamManifests() Stream<BlobReference>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ManifestListTests["ManifestListTests"] {
+    -getManifestList(content: String) ManifestList
+    ~loadJsonFromDistributionManifestList()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_ManifestTests["ManifestTests"] {
+    -getManifest(content: String) Manifest
+    ~loadJsonFromDistributionManifest()
+    ~loadJsonFromImageManifest()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_RandomString["RandomString"] {
+    -random : Random
+    -RandomString()
+    ~generate(prefix: String, randomLength: int) String
+    ~generateRandom(length: int) CharSequence
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_RandomStringTests["RandomStringTests"] {
+    ~generateGeneratesRandomString()
+    ~generateWhenPrefixIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_Regex["Regex"] {
+    ~DIGEST : Pattern
+    ~DOMAIN : Pattern
+    ~PATH : Pattern
+    -PATH_COMPONENT : Regex
+    ~TAG : Pattern
+    -value : String
+    -Regex(value: CharSequence)
+    +charAt(index: int) char
+    ~compile() Pattern
+    -group() Regex
+    +length() int
+    -of() Regex
+    -oneOf() Regex
+    -oneOrMoreTimes() Regex
+    +subSequence(start: int, end: int) CharSequence
+    +toString() String
+    -zeroOrOnce() Regex
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_VolumeName["VolumeName"] {
+    -value : String
+    -VolumeName(value: String)
+    -asHexString(digest: byte[], digestLength: int) String
+    +basedOn(source: S, nameExtractor: Function<S, String>, prefix: String, suffix: String, digestLength: int) VolumeName
+    +basedOn(source: S, prefix: String, suffix: String, digestLength: int) VolumeName
+    +equals(obj: Object) boolean
+    -getDigest(name: String, length: int) String
+    +hashCode() int
+    +of(value: String) VolumeName
+    +random(prefix: String) VolumeName
+    +random(prefix: String, randomLength: int) VolumeName
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_type_VolumeNameTests["VolumeNameTests"] {
+    ~basedOnGeneratesHashBasedName()
+    ~basedOnWhenNameExtractorIsNullThrowsException()
+    ~basedOnWhenPrefixIsNullThrowsException()
+    ~basedOnWhenSizeIsTooBigThrowsException()
+    ~basedOnWhenSourceIsNullThrowsException()
+    ~basedOnWhenSuffixIsNullThrowsException()
+    ~equalsAndHashCode()
+    ~ofGeneratesValue()
+    ~ofWhenValueIsNullThrowsException()
+    ~randomGeneratesRandomString()
+    ~randomStringWithLengthGeneratesRandomString()
+    ~randomWhenPrefixIsNullThrowsException()
+  }
+  java_org_springframework_boot_buildpack_platform_docker_type_ApiVersion --> java_org_springframework_boot_buildpack_platform_docker_type_ApiVersion : COMPARATOR
+  java_org_springframework_boot_buildpack_platform_docker_type_ContainerConfig_Update --> java_org_springframework_boot_buildpack_platform_docker_type_Binding : bindings
+  java_org_springframework_boot_buildpack_platform_docker_type_ContainerConfig_Update --> java_org_springframework_boot_buildpack_platform_docker_type_ImageReference : image
+  java_org_springframework_boot_buildpack_platform_docker_type_Image --> java_org_springframework_boot_buildpack_platform_docker_type_ImageConfig : config
+  java_org_springframework_boot_buildpack_platform_docker_type_Image --> java_org_springframework_boot_buildpack_platform_docker_type_LayerId : layers
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive --> java_org_springframework_boot_buildpack_platform_docker_type_ImageConfig : imageConfig
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive --> java_org_springframework_boot_buildpack_platform_docker_type_ImageReference : tag
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive --> java_org_springframework_boot_buildpack_platform_docker_type_Layer : newLayers
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive --> java_org_springframework_boot_buildpack_platform_docker_type_LayerId : existingLayers
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive_Update --> java_org_springframework_boot_buildpack_platform_docker_type_Image : image
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive_Update --> java_org_springframework_boot_buildpack_platform_docker_type_ImageConfig : config
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive_Update --> java_org_springframework_boot_buildpack_platform_docker_type_ImageReference : tag
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchive_Update --> java_org_springframework_boot_buildpack_platform_docker_type_Layer : newLayers
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveIndex --> java_org_springframework_boot_buildpack_platform_docker_type_BlobReference : manifests
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveManifest --> java_org_springframework_boot_buildpack_platform_docker_type_ImageArchiveManifest_ManifestEntry : entries
+  java_org_springframework_boot_buildpack_platform_docker_type_ImageReference --> java_org_springframework_boot_buildpack_platform_docker_type_ImageName : name
+  java_org_springframework_boot_buildpack_platform_docker_type_Layer --> java_org_springframework_boot_buildpack_platform_docker_type_LayerId : id
+  java_org_springframework_boot_buildpack_platform_docker_type_Manifest --> java_org_springframework_boot_buildpack_platform_docker_type_BlobReference : layers
+  java_org_springframework_boot_buildpack_platform_docker_type_ManifestList --> java_org_springframework_boot_buildpack_platform_docker_type_BlobReference : manifests
+  java_org_springframework_boot_buildpack_platform_docker_type_Regex --> java_org_springframework_boot_buildpack_platform_docker_type_Regex : PATH_COMPONENT

@@ -1,0 +1,118 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestAttributesIntegrationTests["DataJpaTestAttributesIntegrationTests"] {
+    -environment : Environment
+    ~bootstrapModeIsSet()
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestContextBootstrapper["DataJpaTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestIntegrationTests["DataJpaTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -dataSource : DataSource
+    -entities : TestEntityManager
+    -jdbcClient : JdbcClient
+    -jdbcTemplate : JdbcTemplate
+    -repository : ExampleRepository
+    ~bootstrapModeIsDefaultByDefault()
+    ~didNotInjectExampleComponent()
+    ~flywayAutoConfigurationWasImported()
+    ~liquibaseAutoConfigurationWasImported()
+    ~replacesDefinedDataSourceWithEmbeddedDefault()
+    ~serviceConnectionAutoConfigurationWasImported()
+    ~testEntityManager()
+    ~testEntityManagerPersistAndGetId()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestPropertiesIntegrationTests["DataJpaTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestPropertiesIntegrationTests_NestedTests["DataJpaTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestSchemaCredentialsIntegrationTests["DataJpaTestSchemaCredentialsIntegrationTests"] {
+    -dataSource : DataSource
+    ~replacesDefinedDataSourceWithEmbeddedDefault()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTypeExcludeFilter["DataJpaTypeExcludeFilter"] {
+    ~DataJpaTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_ExampleComponent["ExampleComponent"]
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_ExampleDataJpaApplication["ExampleDataJpaApplication"] {
+    +dataSource() DataSource
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_ExampleEntity["ExampleEntity"] {
+    -id : Long
+    -name : String
+    -reference : String
+    #ExampleEntity()
+    +ExampleEntity(name: String, reference: String)
+    +getName() String
+    +getReference() String
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+    ~findByReference(reference: String) ExampleEntity
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestDatabaseAutoConfigurationNoEmbeddedTests["TestDatabaseAutoConfigurationNoEmbeddedTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~applyAnyReplace()
+    ~applyNoReplace()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestDatabaseAutoConfigurationNoEmbeddedTests_ExistingDataSourceConfiguration["TestDatabaseAutoConfigurationNoEmbeddedTests.ExistingDataSourceConfiguration"] {
+    ~myCustomDataSource() DataSource
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManager["TestEntityManager"] {
+    -entityManagerFactory : EntityManagerFactory
+    +TestEntityManager(entityManagerFactory: EntityManagerFactory)
+    +clear()
+    +detach(entity: Object)
+    +find(entityClass: Class<E>, primaryKey: Object) E
+    +flush()
+    +getEntityManager() EntityManager
+    +getId(entity: Object) Object
+    +getId(entity: Object, idType: Class<T>) T
+    +merge(entity: E) E
+    +persist(entity: E) E
+    +persistAndFlush(entity: E) E
+    +persistAndGetId(entity: Object) Object
+    +persistAndGetId(entity: Object, idType: Class<T>) T
+    +persistFlushFind(entity: E) E
+    +refresh(entity: E) E
+    +remove(entity: Object)
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManagerAutoConfiguration["TestEntityManagerAutoConfiguration"] {
+    +testEntityManager(entityManagerFactory: EntityManagerFactory) TestEntityManager
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManagerTests["TestEntityManagerTests"] {
+    -entityManager : EntityManager
+    -entityManagerFactory : EntityManagerFactory
+    -persistenceUnitUtil : PersistenceUnitUtil
+    -testEntityManager : TestEntityManager
+    -bindEntityManager()
+    ~clearShouldClear()
+    ~createWhenEntityManagerIsNullShouldThrowException()
+    ~detachShouldDetach()
+    ~findShouldFind()
+    ~flushShouldFlush()
+    ~getEntityManagerShouldGetEntityManager()
+    ~getEntityManagerWhenNotSetShouldThrowException()
+    ~getIdForTypeShouldGetId()
+    ~getIdForTypeWhenTypeIsWrongShouldThrowException()
+    ~getIdShouldGetId()
+    ~mergeShouldMerge()
+    ~persistAndFlushShouldPersistAndFlush()
+    ~persistAndGetIdForTypeShouldPersistAndGetId()
+    ~persistAndGetIdShouldPersistAndGetId()
+    ~persistFlushFindShouldPersistAndFlushAndFind()
+    ~persistShouldPersist()
+    ~refreshShouldRefresh()
+    ~removeShouldRemove()
+    ~setup()
+  }
+  class java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManagerTests_TestEntity["TestEntityManagerTests.TestEntity"]
+  java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_orm_jpa_ExampleRepository : repository
+  java_org_springframework_boot_test_autoconfigure_orm_jpa_DataJpaTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManager : entities
+  java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManagerTests --> java_org_springframework_boot_test_autoconfigure_orm_jpa_TestEntityManager : testEntityManager

@@ -1,0 +1,23 @@
+classDiagram
+  class java_org_springframework_boot_actuate_ssl_SslHealthIndicator["SslHealthIndicator"] {
+    -sslInfo : SslInfo
+    +SslHealthIndicator(sslInfo: SslInfo)
+    -containsInvalidCertificate(certificateChain: CertificateChainInfo) boolean
+    -containsOnlyValidCertificates(certificateChain: CertificateChainInfo) boolean
+    #doHealthCheck(builder: Builder)
+    -isNotValidCertificate(certificate: CertificateInfo) boolean
+    -isValidCertificate(certificate: CertificateInfo) boolean
+    -validatableCertificates(certificateChain: CertificateChainInfo) Stream<CertificateInfo>
+  }
+  class java_org_springframework_boot_actuate_ssl_SslHealthIndicatorTests["SslHealthIndicatorTests"] {
+    -healthIndicator : HealthIndicator
+    -validity : CertificateValidityInfo
+    -assertDetailsKeys(health: Health)
+    -getInvalidChains(health: Health) List<CertificateChainInfo>
+    -getValidChains(health: Health) List<CertificateChainInfo>
+    ~setUp()
+    ~shouldBeOutOfServiceIfACertificateIsExpired()
+    ~shouldBeOutOfServiceIfACertificateIsNotYetValid()
+    ~shouldBeUpIfNoSslIssuesDetected()
+    ~shouldReportWarningIfACertificateWillExpireSoon()
+  }

@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_springframework_boot_actuate_context_ShutdownEndpoint["ShutdownEndpoint"] {
+    -context : ConfigurableApplicationContext
+    -performShutdown()
+    +setApplicationContext(context: ApplicationContext)
+    +shutdown() ShutdownDescriptor
+  }
+  class java_org_springframework_boot_actuate_context_ShutdownEndpoint_ShutdownDescriptor["ShutdownEndpoint.ShutdownDescriptor"] {
+    -DEFAULT : ShutdownDescriptor
+    -NO_CONTEXT : ShutdownDescriptor
+    -message : String
+    ~ShutdownDescriptor(message: String)
+    +getMessage() String
+  }
+  class java_org_springframework_boot_actuate_context_ShutdownEndpointTests["ShutdownEndpointTests"] {
+    ~shutdown()
+    ~shutdownChild()
+    ~shutdownParent()
+  }
+  class java_org_springframework_boot_actuate_context_ShutdownEndpointTests_EmptyConfig["ShutdownEndpointTests.EmptyConfig"] {
+    -latch : CountDownLatch
+    ~listener() ApplicationListener<ContextClosedEvent>
+  }
+  class java_org_springframework_boot_actuate_context_ShutdownEndpointTests_EndpointConfig["ShutdownEndpointTests.EndpointConfig"] {
+    -latch : CountDownLatch
+    -threadContextClassLoader : ClassLoader
+    ~endpoint() ShutdownEndpoint
+    ~listener() ApplicationListener<ContextClosedEvent>
+  }
+  java_org_springframework_boot_actuate_context_ShutdownEndpoint_ShutdownDescriptor --* java_org_springframework_boot_actuate_context_ShutdownEndpoint_ShutdownDescriptor : DEFAULT
+  java_org_springframework_boot_actuate_context_ShutdownEndpoint_ShutdownDescriptor --* java_org_springframework_boot_actuate_context_ShutdownEndpoint_ShutdownDescriptor : NO_CONTEXT

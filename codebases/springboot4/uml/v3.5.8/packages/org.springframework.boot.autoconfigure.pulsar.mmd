@@ -1,0 +1,777 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_pulsar_Customizers["Customizers"] {
+    -customizeAction : BiConsumer<C, T>
+    -targetClass : Class<T>
+    -Customizers(targetClass: Class<?>, customizeAction: BiConsumer<C, T>)
+    ~fromField(source: Object, fieldName: String) CustomizersAssert
+    ~of(targetClass: Class<?>, customizeAction: BiConsumer<C, T>) Customizers<C, T>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_Customizers_CustomizersAssert["Customizers.CustomizersAssert"] {
+    -customizers : List<C>
+    -CustomizersAssert(customizers: Object)
+    ~callsInOrder(call: BiConsumer<T, V>)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_DeadLetterPolicyMapper["DeadLetterPolicyMapper"] {
+    -DeadLetterPolicyMapper()
+    ~map(policy: PulsarProperties.Consumer.DeadLetterPolicy) DeadLetterPolicy
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_DeadLetterPolicyMapperTests["DeadLetterPolicyMapperTests"] {
+    ~map()
+    ~mapWhenMaxRedeliverCountIsNotPositiveThrowsException()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_MockAuthentication["MockAuthentication"] {
+    +authParamsMap : Map<String, String>
+    +close()
+    +configure(authParams: Map<String, String>)
+    +getAuthData() AuthenticationDataProvider
+    +getAuthMethodName() String
+    +start()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PropertiesPulsarConnectionDetails["PropertiesPulsarConnectionDetails"] {
+    -pulsarProperties : PulsarProperties
+    ~PropertiesPulsarConnectionDetails(pulsarProperties: PulsarProperties)
+    +getAdminUrl() String
+    +getBrokerUrl() String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PropertiesPulsarConnectionDetailsTests["PropertiesPulsarConnectionDetailsTests"] {
+    ~getAdminServiceHttpUrlReturnsValueFromProperties()
+    ~getClientServiceUrlReturnsValueFromProperties()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfiguration["PulsarAutoConfiguration"] {
+    -properties : PulsarProperties
+    -propertiesMapper : PulsarPropertiesMapper
+    ~PulsarAutoConfiguration(properties: PulsarProperties)
+    -applyConsumerBuilderCustomizers(customizers: List<ConsumerBuilderCustomizer<?>>, builder: ConsumerBuilder<?>)
+    -applyProducerBuilderCustomizers(customizers: List<ProducerBuilderCustomizer<?>>, builder: ProducerBuilder<?>)
+    -applyReaderBuilderCustomizers(customizers: List<ReaderBuilderCustomizer<?>>, builder: ReaderBuilder<?>)
+    ~cachingPulsarProducerFactory(pulsarClient: PulsarClient, topicResolver: TopicResolver, customizersProvider: ObjectProvider<ProducerBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) CachingPulsarProducerFactory<?>
+    -lambdaSafeProducerBuilderCustomizers(customizersProvider: ObjectProvider<ProducerBuilderCustomizer<?>>) List<ProducerBuilderCustomizer<Object>>
+    ~pulsarConsumerFactory(pulsarClient: PulsarClient, customizersProvider: ObjectProvider<ConsumerBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultPulsarConsumerFactory<?>
+    ~pulsarListenerContainerFactory(pulsarConsumerFactory: PulsarConsumerFactory<Object>, schemaResolver: SchemaResolver, topicResolver: TopicResolver, pulsarTransactionManager: ObjectProvider<PulsarAwareTransactionManager>, environment: Environment, containerFactoryCustomizers: PulsarContainerFactoryCustomizers) ConcurrentPulsarListenerContainerFactory<?>
+    ~pulsarProducerFactory(pulsarClient: PulsarClient, topicResolver: TopicResolver, customizersProvider: ObjectProvider<ProducerBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultPulsarProducerFactory<?>
+    ~pulsarReaderContainerFactory(pulsarReaderFactory: PulsarReaderFactory<?>, schemaResolver: SchemaResolver, environment: Environment, containerFactoryCustomizers: PulsarContainerFactoryCustomizers) DefaultPulsarReaderContainerFactory<?>
+    ~pulsarReaderFactory(pulsarClient: PulsarClient, customizersProvider: ObjectProvider<ReaderBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultPulsarReaderFactory<?>
+    ~pulsarTemplate(pulsarProducerFactory: PulsarProducerFactory<?>, producerInterceptors: ObjectProvider<ProducerInterceptor>, schemaResolver: SchemaResolver, topicResolver: TopicResolver) PulsarTemplate<?>
+    +pulsarTransactionManager(pulsarClient: PulsarClient) PulsarTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfiguration_EnablePulsarConfiguration["PulsarAutoConfiguration.EnablePulsarConfiguration"]
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationIntegrationTests["PulsarAutoConfigurationIntegrationTests"] {
+    -TOPIC : String
+    -listenLatch : CountDownLatch
+    ~pulsar : PulsarContainer
+    ~appStartsWithAutoConfiguredSpringPulsarComponents(pulsarTemplate: PulsarTemplate<String>)
+    ~pulsarProperties(registry: DynamicPropertyRegistry)
+    ~templateCanBeAccessedDuringWebRequest(restTemplate: TestRestTemplate)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationIntegrationTests_TestConfiguration["PulsarAutoConfigurationIntegrationTests.TestConfiguration"] {
+    ~listen(ignored: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationIntegrationTests_TestWebController["PulsarAutoConfigurationIntegrationTests.TestWebController"] {
+    -pulsarTemplate : PulsarTemplate<String>
+    ~TestWebController(pulsarTemplate: PulsarTemplate<String>)
+    ~sayHello() String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests["PulsarAutoConfigurationTests"] {
+    -INTERNAL_PULSAR_LISTENER_ANNOTATION_PROCESSOR : String
+    -INTERNAL_PULSAR_READER_ANNOTATION_PROCESSOR : String
+    -contextRunner : ApplicationContextRunner
+    ~autoConfiguresBeans()
+    ~topicDefaultsCanBeDisabled()
+    ~whenCustomPulsarListenerAnnotationProcessorDefinedAutoConfigurationIsSkipped()
+    ~whenCustomPulsarReaderAnnotationProcessorDefinedAutoConfigurationIsSkipped()
+    ~whenPulsarNotOnClasspathAutoConfigurationIsSkipped()
+    ~whenSpringPulsarNotOnClasspathAutoConfigurationIsSkipped()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests["PulsarAutoConfigurationTests.ConsumerFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeanWithExplicitGenericType()
+    ~injectsExpectedBeans()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ConsumerBuilderCustomizersConfig["PulsarAutoConfigurationTests.ConsumerFactoryTests.ConsumerBuilderCustomizersConfig"] {
+    ~customizerBar() ConsumerBuilderCustomizer<?>
+    ~customizerFoo() ConsumerBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig["PulsarAutoConfigurationTests.ConsumerFactoryTests.ExplicitGenericTypeConfig"] {
+    ~consumerFactory : PulsarConsumerFactory<TestType>
+    ~containerFactory : ConcurrentPulsarListenerContainerFactory<TestType>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig_TestType["PulsarAutoConfigurationTests.ConsumerFactoryTests.ExplicitGenericTypeConfig.TestType"]
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ListenerTests["PulsarAutoConfigurationTests.ListenerTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~injectsExpectedBeans()
+    ~whenHasCustomProperties()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+    ~whenHasUserDefinedListenerAnnotationBeanPostProcessorBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedListenerContainerFactoryBeanDoesNotAutoConfigureBean()
+    ~whenNoPropertiesEnablesObservation()
+    ~whenObservationsDisabledDoesNotEnableObservation()
+    ~whenObservationsEnabledEnablesObservation()
+    ~whenTransactionEnabledFalseListenerContainerShouldNotUseTransactions()
+    ~whenTransactionEnabledTrueListenerContainerShouldUseTransactions()
+    ~whenVirtualThreadsAreEnabledOnJava20AndEarlierListenerContainerShouldNotUseVirtualThreads()
+    ~whenVirtualThreadsAreEnabledOnJava21AndLaterListenerContainerShouldUseVirtualThreads()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ListenerTests_ListenerContainerFactoryCustomizersConfig["PulsarAutoConfigurationTests.ListenerTests.ListenerContainerFactoryCustomizersConfig"] {
+    -appendToSubscriptionName(containerFactory: ConcurrentPulsarListenerContainerFactory<?>, valueToAppend: String)
+    ~customizerBar() PulsarContainerFactoryCustomizer<ConcurrentPulsarListenerContainerFactory<?>>
+    ~customizerFoo() PulsarContainerFactoryCustomizer<ConcurrentPulsarListenerContainerFactory<?>>
+    ~customizerIgnored() PulsarContainerFactoryCustomizer<DefaultReactivePulsarListenerContainerFactory<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ProducerFactoryTests["PulsarAutoConfigurationTests.ProducerFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeans()
+    ~whenCachingDisabledUsesDefaultPulsarProducerFactory()
+    ~whenCachingEnabledAndCaffeineNotOnClasspathStillUsesCaffeine()
+    ~whenCachingEnabledUsesCachingPulsarProducerFactory()
+    ~whenCustomCachingPropertiesCreatesConfiguredBean()
+    ~whenHasTopicNamePropertyCreatesConfiguredBean()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder(cachingEnabled: boolean)
+    ~whenNoPropertiesUsesCachingPulsarProducerFactory()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ProducerFactoryTests_ProducerBuilderCustomizersConfig["PulsarAutoConfigurationTests.ProducerFactoryTests.ProducerBuilderCustomizersConfig"] {
+    ~customizerBar() ProducerBuilderCustomizer<?>
+    ~customizerFoo() ProducerBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ReaderFactoryTests["PulsarAutoConfigurationTests.ReaderFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeans()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedFactoryCustomizersAppliesInCorrectOrder()
+    ~whenHasUserDefinedReaderBuilderCustomizersAppliesInCorrectOrder()
+    ~whenVirtualThreadsAreEnabledOnJava20AndEarlierReaderShouldNotUseVirtualThreads()
+    ~whenVirtualThreadsAreEnabledOnJava21AndLaterReaderShouldUseVirtualThreads()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ReaderFactoryTests_ReaderBuilderCustomizersConfig["PulsarAutoConfigurationTests.ReaderFactoryTests.ReaderBuilderCustomizersConfig"] {
+    ~customizerBar() ReaderBuilderCustomizer<?>
+    ~customizerFoo() ReaderBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ReaderFactoryTests_ReaderContainerFactoryCustomizersConfig["PulsarAutoConfigurationTests.ReaderFactoryTests.ReaderContainerFactoryCustomizersConfig"] {
+    -appendToReaderListener(containerFactory: DefaultPulsarReaderContainerFactory<?>, valueToAppend: String)
+    ~customizerBar() PulsarContainerFactoryCustomizer<DefaultPulsarReaderContainerFactory<?>>
+    ~customizerFoo() PulsarContainerFactoryCustomizer<DefaultPulsarReaderContainerFactory<?>>
+    ~customizerIgnored() PulsarContainerFactoryCustomizer<DefaultReactivePulsarListenerContainerFactory<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_TemplateTests["PulsarAutoConfigurationTests.TemplateTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~injectsExpectedBeans()
+    ~whenHasUseDefinedProducerInterceptorInjectsBean()
+    ~whenHasUseDefinedProducerInterceptorsInjectsBeansInCorrectOrder()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenNoPropertiesEnablesObservation()
+    ~whenObservationsDisabledDoesNotEnableObservation()
+    ~whenObservationsEnabledEnablesObservation()
+    ~whenTransactionEnabledTrueEnablesTransactions()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_TemplateTests_InterceptorTestConfiguration["PulsarAutoConfigurationTests.TemplateTests.InterceptorTestConfiguration"] {
+    ~interceptorBar() ProducerInterceptor
+    ~interceptorFoo() ProducerInterceptor
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_TransactionManagerTests["PulsarAutoConfigurationTests.TransactionManagerTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenNoPropertiesAreSetTransactionManagerShouldNotBeDefined()
+    ~whenTransactionEnabledFalseTransactionManagerIsNotAutoConfigured()
+    ~whenTransactionEnabledTrueTransactionManagerIsAutoConfigured()
+    ~whenUserHasDefinedATransactionManagerTheAutoConfigurationBacksOff()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfiguration["PulsarConfiguration"] {
+    -properties : PulsarProperties
+    -propertiesMapper : PulsarPropertiesMapper
+    ~PulsarConfiguration(properties: PulsarProperties)
+    -addCustomSchemaMapping(schemaResolver: DefaultSchemaResolver, typeMapping: TypeMapping)
+    -addCustomSchemaMappings(schemaResolver: DefaultSchemaResolver, typeMappings: List<TypeMapping>)
+    -addCustomTopicMapping(topicResolver: DefaultTopicResolver, typeMapping: TypeMapping)
+    -applyAdminBuilderCustomizers(customizers: List<PulsarAdminBuilderCustomizer>, adminBuilder: PulsarAdminBuilder)
+    -applyClientBuilderCustomizers(customizers: List<PulsarClientBuilderCustomizer>, clientBuilder: ClientBuilder)
+    -applySchemaResolverCustomizers(customizers: List<SchemaResolverCustomizer<?>>, schemaResolver: DefaultSchemaResolver)
+    ~pulsarAdministration(connectionDetails: PulsarConnectionDetails, pulsarAdminBuilderCustomizers: ObjectProvider<PulsarAdminBuilderCustomizer>) PulsarAdministration
+    ~pulsarClient(clientFactory: PulsarClientFactory) PulsarClient
+    ~pulsarClientFactory(connectionDetails: PulsarConnectionDetails, customizersProvider: ObjectProvider<PulsarClientBuilderCustomizer>) DefaultPulsarClientFactory
+    ~pulsarConnectionDetails() PropertiesPulsarConnectionDetails
+    ~pulsarContainerFactoryCustomizers(customizers: ObjectProvider<PulsarContainerFactoryCustomizer<?>>) PulsarContainerFactoryCustomizers
+    ~pulsarFunctionAdministration(pulsarAdministration: PulsarAdministration, pulsarFunctions: ObjectProvider<PulsarFunction>, pulsarSinks: ObjectProvider<PulsarSink>, pulsarSources: ObjectProvider<PulsarSource>) PulsarFunctionAdministration
+    ~pulsarSchemaResolver(schemaResolverCustomizers: ObjectProvider<SchemaResolverCustomizer<?>>) DefaultSchemaResolver
+    ~pulsarTopicBuilder() PulsarTopicBuilder
+    ~pulsarTopicResolver() DefaultTopicResolver
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests["PulsarConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenHasUserDefinedConnectionDetailsBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedContainerFactoryCustomizersBeanDoesNotAutoConfigureBean()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_AdministrationTests["PulsarConfigurationTests.AdministrationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_AdministrationTests_PulsarAdminBuilderCustomizersConfig["PulsarConfigurationTests.AdministrationTests.PulsarAdminBuilderCustomizersConfig"] {
+    ~customizerBar() PulsarAdminBuilderCustomizer
+    ~customizerFoo() PulsarAdminBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_ClientTests["PulsarConfigurationTests.ClientTests"] {
+    ~whenHasUserDefinedClientBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedClientFactoryBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+    ~whenHasUserDefinedFailoverPropertiesAddsToClient()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_ClientTests_PulsarClientBuilderCustomizersConfig["PulsarConfigurationTests.ClientTests.PulsarClientBuilderCustomizersConfig"] {
+    ~customizerBar() PulsarClientBuilderCustomizer
+    ~customizerFoo() PulsarClientBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_FunctionAdministrationTests["PulsarConfigurationTests.FunctionAdministrationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenHasCustomFunctionAdministrationBean()
+    ~whenHasFunctionDisabledPropertyDoesNotCreateBean()
+    ~whenHasFunctionPropertiesAppliesPropertiesToBean()
+    ~whenNoPropertiesAddsFunctionAdministrationBean()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_SchemaResolverTests["PulsarConfigurationTests.SchemaResolverTests"] {
+    -contextRunner : ApplicationContextRunner
+    -customSchemaMappingOf(messageType: Class<?>, expectedSchema: Schema<?>) ThrowingConsumer<DefaultSchemaResolver>
+    -schemaEqualTo(expected: Schema<?>) Consumer<Schema<?>>
+    ~whenHasDefaultsTypeMappingForKeyValueAddsToSchemaResolver()
+    ~whenHasDefaultsTypeMappingForPrimitiveAddsToSchemaResolver()
+    ~whenHasDefaultsTypeMappingForStructAddsToSchemaResolver()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedSchemaResolverCustomizer()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_TestRecord["PulsarConfigurationTests.TestRecord"] {
+    -CLASS_NAME : String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_TopicBuilderTests["PulsarConfigurationTests.TopicBuilderTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~beanHasScopePrototype()
+    ~whenHasDefaultsTenantAndNamespaceAppliedToTopicBuilder()
+    ~whenHasDefaultsTopicDisabledPropertyDoesNotCreateBean()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConfigurationTests_TopicResolverTests["PulsarConfigurationTests.TopicResolverTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenHasDefaultsTypeMappingAddsToSchemaResolver()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarConnectionDetails["PulsarConnectionDetails"] {
+    <<interface>>
+    ~getAdminUrl() String
+    ~getBrokerUrl() String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizer["PulsarContainerFactoryCustomizer"] {
+    <<interface>>
+    ~customize(containerFactory: T)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizers["PulsarContainerFactoryCustomizers"] {
+    -customizers : List<PulsarContainerFactoryCustomizer<?>>
+    ~PulsarContainerFactoryCustomizers(customizers: List<? extends PulsarContainerFactoryCustomizer<?>>)
+    ~customize(containerFactory: T) T
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests["PulsarContainerFactoryCustomizersTests"] {
+    ~customizeShouldCheckGeneric()
+    ~customizeSimplePulsarContainerFactory()
+    ~customizeWithNullCustomizersShouldDoNothing()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_SimplePulsarContainerFactoryCustomizer["PulsarContainerFactoryCustomizersTests.SimplePulsarContainerFactoryCustomizer"] {
+    +customize(containerFactory: ConcurrentPulsarListenerContainerFactory<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_TestConcurrentPulsarListenerContainerFactoryCustomizer["PulsarContainerFactoryCustomizersTests.TestConcurrentPulsarListenerContainerFactoryCustomizer"]
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_TestCustomizer["PulsarContainerFactoryCustomizersTests.TestCustomizer"] {
+    -count : int
+    +customize(pulsarContainerFactory: T)
+    ~getCount() int
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_TestPulsarListenersContainerFactoryCustomizer["PulsarContainerFactoryCustomizersTests.TestPulsarListenersContainerFactoryCustomizer"]
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties["PulsarProperties"] {
+    -admin : Admin
+    -client : Client
+    -consumer : Consumer
+    -defaults : Defaults
+    -function : Function
+    -listener : Listener
+    -producer : Producer
+    -reader : Reader
+    -template : Template
+    -transaction : Transaction
+    +getAdmin() Admin
+    +getClient() Client
+    +getConsumer() Consumer
+    +getDefaults() Defaults
+    +getFunction() Function
+    +getListener() Listener
+    +getProducer() Producer
+    +getReader() Reader
+    +getTemplate() Template
+    +getTransaction() Transaction
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Admin["PulsarProperties.Admin"] {
+    -authentication : Authentication
+    -connectionTimeout : Duration
+    -readTimeout : Duration
+    -requestTimeout : Duration
+    -serviceUrl : String
+    +getAuthentication() Authentication
+    +getConnectionTimeout() Duration
+    +getReadTimeout() Duration
+    +getRequestTimeout() Duration
+    +getServiceUrl() String
+    +setConnectionTimeout(connectionTimeout: Duration)
+    +setReadTimeout(readTimeout: Duration)
+    +setRequestTimeout(requestTimeout: Duration)
+    +setServiceUrl(serviceUrl: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Authentication["PulsarProperties.Authentication"] {
+    -param : Map<String, String>
+    -pluginClassName : String
+    +getParam() Map<String, String>
+    +getPluginClassName() String
+    +setParam(param: Map<String, String>)
+    +setPluginClassName(pluginClassName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Client["PulsarProperties.Client"] {
+    -authentication : Authentication
+    -connectionTimeout : Duration
+    -failover : Failover
+    -lookupTimeout : Duration
+    -operationTimeout : Duration
+    -serviceUrl : String
+    -threads : Threads
+    +getAuthentication() Authentication
+    +getConnectionTimeout() Duration
+    +getFailover() Failover
+    +getLookupTimeout() Duration
+    +getOperationTimeout() Duration
+    +getServiceUrl() String
+    +getThreads() Threads
+    +setConnectionTimeout(connectionTimeout: Duration)
+    +setLookupTimeout(lookupTimeout: Duration)
+    +setOperationTimeout(operationTimeout: Duration)
+    +setServiceUrl(serviceUrl: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer["PulsarProperties.Consumer"] {
+    -deadLetterPolicy : DeadLetterPolicy
+    -name : String
+    -priorityLevel : int
+    -readCompacted : boolean
+    -retryEnable : boolean
+    -subscription : Subscription
+    -topics : List<String>
+    -topicsPattern : Pattern
+    +getDeadLetterPolicy() DeadLetterPolicy
+    +getName() String
+    +getPriorityLevel() int
+    +getSubscription() Consumer.Subscription
+    +getTopics() List<String>
+    +getTopicsPattern() Pattern
+    +isReadCompacted() boolean
+    +isRetryEnable() boolean
+    +setDeadLetterPolicy(deadLetterPolicy: DeadLetterPolicy)
+    +setName(name: String)
+    +setPriorityLevel(priorityLevel: int)
+    +setReadCompacted(readCompacted: boolean)
+    +setRetryEnable(retryEnable: boolean)
+    +setTopics(topics: List<String>)
+    +setTopicsPattern(topicsPattern: Pattern)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer_DeadLetterPolicy["PulsarProperties.Consumer.DeadLetterPolicy"] {
+    -deadLetterTopic : String
+    -initialSubscriptionName : String
+    -maxRedeliverCount : int
+    -retryLetterTopic : String
+    +getDeadLetterTopic() String
+    +getInitialSubscriptionName() String
+    +getMaxRedeliverCount() int
+    +getRetryLetterTopic() String
+    +setDeadLetterTopic(deadLetterTopic: String)
+    +setInitialSubscriptionName(initialSubscriptionName: String)
+    +setMaxRedeliverCount(maxRedeliverCount: int)
+    +setRetryLetterTopic(retryLetterTopic: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer_Subscription["PulsarProperties.Consumer.Subscription"] {
+    -initialPosition : SubscriptionInitialPosition
+    -mode : SubscriptionMode
+    -name : String
+    -topicsMode : RegexSubscriptionMode
+    -type : SubscriptionType
+    +getInitialPosition() SubscriptionInitialPosition
+    +getMode() SubscriptionMode
+    +getName() String
+    +getTopicsMode() RegexSubscriptionMode
+    +getType() SubscriptionType
+    +setInitialPosition(initialPosition: SubscriptionInitialPosition)
+    +setMode(mode: SubscriptionMode)
+    +setName(name: String)
+    +setTopicsMode(topicsMode: RegexSubscriptionMode)
+    +setType(type: SubscriptionType)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Defaults["PulsarProperties.Defaults"] {
+    -topic : Topic
+    -typeMappings : List<TypeMapping>
+    +getTopic() Topic
+    +getTypeMappings() List<TypeMapping>
+    +setTypeMappings(typeMappings: List<TypeMapping>)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Defaults_SchemaInfo["PulsarProperties.Defaults.SchemaInfo"] {
+    -messageKeyType : Class<?>
+    -schemaType : SchemaType
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Defaults_Topic["PulsarProperties.Defaults.Topic"] {
+    -namespace : String
+    -tenant : String
+    +getNamespace() String
+    +getTenant() String
+    +setNamespace(namespace: String)
+    +setTenant(tenant: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Defaults_TypeMapping["PulsarProperties.Defaults.TypeMapping"] {
+    -messageType : Class<?>
+    -schemaInfo : SchemaInfo
+    -topicName : String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Failover["PulsarProperties.Failover"] {
+    -backupClusters : List<BackupCluster>
+    -checkInterval : Duration
+    -delay : Duration
+    -policy : FailoverPolicy
+    -switchBackDelay : Duration
+    +getBackupClusters() List<BackupCluster>
+    +getCheckInterval() Duration
+    +getDelay() Duration
+    +getPolicy() FailoverPolicy
+    +getSwitchBackDelay() Duration
+    +setBackupClusters(backupClusters: List<BackupCluster>)
+    +setCheckInterval(checkInterval: Duration)
+    +setDelay(delay: Duration)
+    +setPolicy(policy: FailoverPolicy)
+    +setSwitchBackDelay(switchBackDelay: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Failover_BackupCluster["PulsarProperties.Failover.BackupCluster"] {
+    -authentication : Authentication
+    -serviceUrl : String
+    +getAuthentication() Authentication
+    +getServiceUrl() String
+    +setServiceUrl(serviceUrl: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Function["PulsarProperties.Function"] {
+    -failFast : boolean
+    -propagateFailures : boolean
+    -propagateStopFailures : boolean
+    +isFailFast() boolean
+    +isPropagateFailures() boolean
+    +isPropagateStopFailures() boolean
+    +setFailFast(failFast: boolean)
+    +setPropagateFailures(propagateFailures: boolean)
+    +setPropagateStopFailures(propagateStopFailures: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Listener["PulsarProperties.Listener"] {
+    -concurrency : Integer
+    -observationEnabled : boolean
+    -schemaType : SchemaType
+    +getConcurrency() Integer
+    +getSchemaType() SchemaType
+    +isObservationEnabled() boolean
+    +setConcurrency(concurrency: Integer)
+    +setObservationEnabled(observationEnabled: boolean)
+    +setSchemaType(schemaType: SchemaType)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Producer["PulsarProperties.Producer"] {
+    -accessMode : ProducerAccessMode
+    -batchingEnabled : boolean
+    -cache : Cache
+    -chunkingEnabled : boolean
+    -compressionType : CompressionType
+    -hashingScheme : HashingScheme
+    -messageRoutingMode : MessageRoutingMode
+    -name : String
+    -sendTimeout : Duration
+    -topicName : String
+    +getAccessMode() ProducerAccessMode
+    +getCache() Cache
+    +getCompressionType() CompressionType
+    +getHashingScheme() HashingScheme
+    +getMessageRoutingMode() MessageRoutingMode
+    +getName() String
+    +getSendTimeout() Duration
+    +getTopicName() String
+    +isBatchingEnabled() boolean
+    +isChunkingEnabled() boolean
+    +setAccessMode(accessMode: ProducerAccessMode)
+    +setBatchingEnabled(batchingEnabled: boolean)
+    +setChunkingEnabled(chunkingEnabled: boolean)
+    +setCompressionType(compressionType: CompressionType)
+    +setHashingScheme(hashingScheme: HashingScheme)
+    +setMessageRoutingMode(messageRoutingMode: MessageRoutingMode)
+    +setName(name: String)
+    +setSendTimeout(sendTimeout: Duration)
+    +setTopicName(topicName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Producer_Cache["PulsarProperties.Producer.Cache"] {
+    -expireAfterAccess : Duration
+    -initialCapacity : int
+    -maximumSize : long
+    +getExpireAfterAccess() Duration
+    +getInitialCapacity() int
+    +getMaximumSize() long
+    +setExpireAfterAccess(expireAfterAccess: Duration)
+    +setInitialCapacity(initialCapacity: int)
+    +setMaximumSize(maximumSize: long)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Reader["PulsarProperties.Reader"] {
+    -name : String
+    -readCompacted : boolean
+    -subscriptionName : String
+    -subscriptionRolePrefix : String
+    -topics : List<String>
+    +getName() String
+    +getSubscriptionName() String
+    +getSubscriptionRolePrefix() String
+    +getTopics() List<String>
+    +isReadCompacted() boolean
+    +setName(name: String)
+    +setReadCompacted(readCompacted: boolean)
+    +setSubscriptionName(subscriptionName: String)
+    +setSubscriptionRolePrefix(subscriptionRolePrefix: String)
+    +setTopics(topics: List<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Template["PulsarProperties.Template"] {
+    -observationsEnabled : boolean
+    +isObservationsEnabled() boolean
+    +setObservationsEnabled(observationsEnabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Threads["PulsarProperties.Threads"] {
+    -io : Integer
+    -listener : Integer
+    +getIo() Integer
+    +getListener() Integer
+    +setIo(io: Integer)
+    +setListener(listener: Integer)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Transaction["PulsarProperties.Transaction"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapper["PulsarPropertiesMapper"] {
+    -jsonWriter : JsonWriter<Map<String, String>>
+    -properties : PulsarProperties
+    ~PulsarPropertiesMapper(properties: PulsarProperties)
+    ~customizeAdminBuilder(adminBuilder: PulsarAdminBuilder, connectionDetails: PulsarConnectionDetails)
+    -customizeAuthentication(properties: PulsarProperties.Authentication, action: AuthenticationConsumer)
+    ~customizeClientBuilder(clientBuilder: ClientBuilder, connectionDetails: PulsarConnectionDetails)
+    ~customizeConsumerBuilder(consumerBuilder: ConsumerBuilder<T>)
+    -customizeConsumerBuilderSubscription(consumerBuilder: ConsumerBuilder<?>)
+    ~customizeContainerProperties(containerProperties: PulsarContainerProperties)
+    ~customizeProducerBuilder(producerBuilder: ProducerBuilder<T>)
+    -customizePulsarContainerConsumerSubscriptionProperties(containerProperties: PulsarContainerProperties)
+    -customizePulsarContainerListenerProperties(containerProperties: PulsarContainerProperties)
+    ~customizeReaderBuilder(readerBuilder: ReaderBuilder<T>)
+    ~customizeReaderContainerProperties(readerContainerProperties: PulsarReaderContainerProperties)
+    -customizeServiceUrlProviderBuilder(serviceUrlConsumer: Consumer<String>, serviceUrlProviderConsumer: Consumer<ServiceUrlProvider>, properties: PulsarProperties.Client, connectionDetails: PulsarConnectionDetails)
+    ~customizeTemplate(template: PulsarTemplate<T>)
+    -getSecondaryAuths(properties: PulsarProperties.Failover) Map<String, Authentication>
+    -timeoutProperty(setter: BiConsumer<Integer, TimeUnit>) Consumer<Duration>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapper_AuthenticationConsumer["PulsarPropertiesMapper.AuthenticationConsumer"] {
+    <<interface>>
+    ~accept(authPluginClassName: String, authParamString: String)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapperTests["PulsarPropertiesMapperTests"] {
+    ~customizeAdminBuilderWhenHasAuthentication()
+    ~customizeAdminBuilderWhenHasConnectionDetails()
+    ~customizeAdminBuilderWhenHasNoAuthentication()
+    ~customizeClientBuilderWhenHasAuthentication()
+    ~customizeClientBuilderWhenHasConnectionDetails()
+    ~customizeClientBuilderWhenHasFailover()
+    ~customizeClientBuilderWhenHasNoAuthentication()
+    ~customizeClientBuilderWhenTransactionDisabled()
+    ~customizeClientBuilderWhenTransactionEnabled()
+    ~customizeConsumerBuilder()
+    ~customizeContainerProperties()
+    ~customizeProducerBuilder()
+    ~customizeReaderBuilder()
+    ~customizeTemplate()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests["PulsarPropertiesTests"] {
+    -bindProperties(map: Map<String, String>) PulsarProperties
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_AdminProperties["PulsarPropertiesTests.AdminProperties"] {
+    -authPluginClassName : String
+    -authToken : String
+    ~bind()
+    ~bindAuthentication()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_ClientProperties["PulsarPropertiesTests.ClientProperties"] {
+    ~bind()
+    ~bindAuthentication()
+    ~bindFailover()
+    ~bindThread()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_ConsumerPropertiesTests["PulsarPropertiesTests.ConsumerPropertiesTests"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_DefaultsTenantNamespaceProperties["PulsarPropertiesTests.DefaultsTenantNamespaceProperties"] {
+    ~bindWhenValuesNotSpecified()
+    ~bindWhenValuesSpecified()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_DefaultsTypeMappingProperties["PulsarPropertiesTests.DefaultsTypeMappingProperties"] {
+    ~bindWhenMessageKeyTypeSetOnNonKeyValueSchemaThrowsException()
+    ~bindWhenNoSchemaThrowsException()
+    ~bindWhenNoTypeMappings()
+    ~bindWhenSchemaTypeNoneThrowsException()
+    ~bindWhenTypeMappingsWithKeyValueSchema()
+    ~bindWhenTypeMappingsWithSchemaOnly()
+    ~bindWhenTypeMappingsWithTopicAndSchema()
+    ~bindWhenTypeMappingsWithTopicsOnly()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_DefaultsTypeMappingProperties_TestMessage["PulsarPropertiesTests.DefaultsTypeMappingProperties.TestMessage"] {
+    -value : String
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_FunctionProperties["PulsarPropertiesTests.FunctionProperties"] {
+    ~bind()
+    ~defaults()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_ListenerProperties["PulsarPropertiesTests.ListenerProperties"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_ProducerProperties["PulsarPropertiesTests.ProducerProperties"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_ReaderProperties["PulsarPropertiesTests.ReaderProperties"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_TemplateProperties["PulsarPropertiesTests.TemplateProperties"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesTests_TransactionProperties["PulsarPropertiesTests.TransactionProperties"] {
+    ~bind()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfiguration["PulsarReactiveAutoConfiguration"] {
+    -propertiesMapper : PulsarReactivePropertiesMapper
+    ~PulsarReactiveAutoConfiguration(properties: PulsarProperties)
+    -applyMessageConsumerBuilderCustomizers(customizers: List<ReactiveMessageConsumerBuilderCustomizer<?>>, builder: ReactiveMessageConsumerBuilder<?>)
+    -applyMessageReaderBuilderCustomizers(customizers: List<ReactiveMessageReaderBuilderCustomizer<?>>, builder: ReactiveMessageReaderBuilder<?>)
+    -applyMessageSenderBuilderCustomizers(customizers: List<ReactiveMessageSenderBuilderCustomizer<?>>, builder: ReactiveMessageSenderBuilder<?>)
+    ~pulsarReactiveTemplate(reactivePulsarSenderFactory: ReactivePulsarSenderFactory<?>, schemaResolver: SchemaResolver, topicResolver: TopicResolver) ReactivePulsarTemplate<?>
+    ~reactivePulsarClient(pulsarClient: PulsarClient) ReactivePulsarClient
+    ~reactivePulsarConsumerFactory(pulsarReactivePulsarClient: ReactivePulsarClient, customizersProvider: ObjectProvider<ReactiveMessageConsumerBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultReactivePulsarConsumerFactory<?>
+    ~reactivePulsarListenerContainerFactory(reactivePulsarConsumerFactory: ReactivePulsarConsumerFactory<Object>, schemaResolver: SchemaResolver, topicResolver: TopicResolver, containerFactoryCustomizers: PulsarContainerFactoryCustomizers) DefaultReactivePulsarListenerContainerFactory<?>
+    ~reactivePulsarMessageSenderCache(producerCacheProvider: ObjectProvider<ProducerCacheProvider>) ReactiveMessageSenderCache
+    -reactivePulsarMessageSenderCache(producerCacheProvider: ProducerCacheProvider) ReactiveMessageSenderCache
+    ~reactivePulsarReaderFactory(reactivePulsarClient: ReactivePulsarClient, customizersProvider: ObjectProvider<ReactiveMessageReaderBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultReactivePulsarReaderFactory<?>
+    ~reactivePulsarSenderFactory(reactivePulsarClient: ReactivePulsarClient, reactiveMessageSenderCache: ObjectProvider<ReactiveMessageSenderCache>, topicResolver: TopicResolver, customizersProvider: ObjectProvider<ReactiveMessageSenderBuilderCustomizer<?>>, topicBuilderProvider: ObjectProvider<PulsarTopicBuilder>) DefaultReactivePulsarSenderFactory<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfiguration_EnableReactivePulsarConfiguration["PulsarReactiveAutoConfiguration.EnableReactivePulsarConfiguration"]
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfiguration_PulsarCacheConfiguration["PulsarReactiveAutoConfiguration.PulsarCacheConfiguration"] {
+    ~reactivePulsarProducerCacheProvider(pulsarProperties: PulsarProperties) CaffeineShadedProducerCacheProvider
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests["PulsarReactiveAutoConfigurationTests"] {
+    -INTERNAL_PULSAR_LISTENER_ANNOTATION_PROCESSOR : String
+    -contextRunner : ApplicationContextRunner
+    ~autoConfiguresBeans()
+    ~injectsExpectedBeansIntoReactivePulsarClient()
+    ~topicDefaultsCanBeDisabled()
+    ~whenCustomPulsarListenerAnnotationProcessorDefinedAutoConfigurationIsSkipped()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean(beanClass: Class<T>)
+    ~whenPulsarNotOnClasspathAutoConfigurationIsSkipped()
+    ~whenReactivePulsarNotOnClasspathAutoConfigurationIsSkipped()
+    ~whenReactiveSpringPulsarNotOnClasspathAutoConfigurationIsSkipped()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ConsumerFactoryTests["PulsarReactiveAutoConfigurationTests.ConsumerFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeans()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ConsumerFactoryTests_ReactiveMessageConsumerBuilderCustomizerConfig["PulsarReactiveAutoConfigurationTests.ConsumerFactoryTests.ReactiveMessageConsumerBuilderCustomizerConfig"] {
+    ~customizerBar() ReactiveMessageConsumerBuilderCustomizer<?>
+    ~customizerFoo() ReactiveMessageConsumerBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ListenerTests["PulsarReactiveAutoConfigurationTests.ListenerTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~injectsExpectedBeans()
+    ~whenHasCustomProperties()
+    ~whenHasUserDefinedBeanDoesNotAutoConfigureBean()
+    ~whenHasUserDefinedFactoryCustomizersAppliesInCorrectOrder()
+    ~whenHasUserDefinedReactivePulsarListenerAnnotationBeanPostProcessorDoesNotAutoConfigureBean()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ListenerTests_ListenerContainerFactoryCustomizersConfig["PulsarReactiveAutoConfigurationTests.ListenerTests.ListenerContainerFactoryCustomizersConfig"] {
+    -appendToSubscriptionName(containerFactory: DefaultReactivePulsarListenerContainerFactory<?>, valueToAppend: String)
+    ~customizerBar() PulsarContainerFactoryCustomizer<DefaultReactivePulsarListenerContainerFactory<?>>
+    ~customizerFoo() PulsarContainerFactoryCustomizer<DefaultReactivePulsarListenerContainerFactory<?>>
+    ~customizerIgnored() PulsarContainerFactoryCustomizer<ConcurrentPulsarListenerContainerFactory<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ReaderFactoryTests["PulsarReactiveAutoConfigurationTests.ReaderFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeans()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_ReaderFactoryTests_ReactiveMessageReaderBuilderCustomizerConfig["PulsarReactiveAutoConfigurationTests.ReaderFactoryTests.ReactiveMessageReaderBuilderCustomizerConfig"] {
+    ~customizerBar() ReactiveMessageReaderBuilderCustomizer<?>
+    ~customizerFoo() ReactiveMessageReaderBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_SenderCacheAutoConfigurationTests["PulsarReactiveAutoConfigurationTests.SenderCacheAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertCaffeineProducerCacheProvider(context: AssertableApplicationContext) AbstractObjectAssert<?, ProducerCacheProvider>
+    ~whenCachingDisabledDoesNotEnableCaching()
+    ~whenCachingEnabledAndCaffeineNotOnClasspathStillUsesCaffeine()
+    ~whenCachingEnabledAndNoCacheProviderAvailable()
+    ~whenCachingEnabledEnablesCaching()
+    ~whenCustomCachingPropertiesCreatesConfiguredBean()
+    ~whenNoPropertiesEnablesCaching()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_SenderFactoryTests["PulsarReactiveAutoConfigurationTests.SenderFactoryTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~hasNoTopicBuilderWhenTopicDefaultsAreDisabled()
+    ~injectsExpectedBeans()
+    ~injectsExpectedBeansIntoReactiveMessageSenderCache()
+    ~whenHasUserDefinedCustomizersAppliesInCorrectOrder()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_SenderFactoryTests_ReactiveMessageSenderBuilderCustomizerConfig["PulsarReactiveAutoConfigurationTests.SenderFactoryTests.ReactiveMessageSenderBuilderCustomizerConfig"] {
+    ~customizerBar() ReactiveMessageSenderBuilderCustomizer<?>
+    ~customizerFoo() ReactiveMessageSenderBuilderCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfigurationTests_TemplateTests["PulsarReactiveAutoConfigurationTests.TemplateTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~injectsExpectedBeans()
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactivePropertiesMapper["PulsarReactivePropertiesMapper"] {
+    -properties : PulsarProperties
+    ~PulsarReactivePropertiesMapper(properties: PulsarProperties)
+    ~customizeContainerProperties(containerProperties: ReactivePulsarContainerProperties<T>)
+    ~customizeMessageConsumerBuilder(builder: ReactiveMessageConsumerBuilder<T>)
+    ~customizeMessageReaderBuilder(builder: ReactiveMessageReaderBuilder<?>)
+    ~customizeMessageSenderBuilder(builder: ReactiveMessageSenderBuilder<T>)
+    -customizePulsarContainerConsumerSubscriptionProperties(containerProperties: ReactivePulsarContainerProperties<?>)
+    -customizePulsarContainerListenerProperties(containerProperties: ReactivePulsarContainerProperties<?>)
+    -customizerMessageConsumerBuilderSubscription(builder: ReactiveMessageConsumerBuilder<T>)
+  }
+  class java_org_springframework_boot_autoconfigure_pulsar_PulsarReactivePropertiesMapperTests["PulsarReactivePropertiesMapperTests"] {
+    ~customizeContainerProperties()
+    ~customizeMessageConsumerBuilder()
+    ~customizeMessageReaderBuilder()
+    ~customizeMessageSenderBuilder()
+  }
+  java_org_springframework_boot_autoconfigure_pulsar_PropertiesPulsarConnectionDetails --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties : pulsarProperties
+  java_org_springframework_boot_autoconfigure_pulsar_PropertiesPulsarConnectionDetails ..|> java_org_springframework_boot_autoconfigure_pulsar_PulsarConnectionDetails
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfiguration --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties : properties
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfiguration --> java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapper : propertiesMapper
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig --> java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig_TestType : consumerFactory
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig --> java_org_springframework_boot_autoconfigure_pulsar_PulsarAutoConfigurationTests_ConsumerFactoryTests_ExplicitGenericTypeConfig_TestType : containerFactory
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarConfiguration --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties : properties
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarConfiguration --> java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapper : propertiesMapper
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizers --> java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizer : customizers
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_SimplePulsarContainerFactoryCustomizer ..|> java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizer
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizersTests_TestCustomizer ..|> java_org_springframework_boot_autoconfigure_pulsar_PulsarContainerFactoryCustomizer
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties --* java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Function : function
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties --* java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Reader : reader
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties --* java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Transaction : transaction
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Client --* java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Failover : failover
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer_DeadLetterPolicy : deadLetterPolicy
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer --* java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Consumer_Subscription : subscription
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Failover --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties_Failover_BackupCluster : backupClusters
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarPropertiesMapper --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties : properties
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarReactiveAutoConfiguration --> java_org_springframework_boot_autoconfigure_pulsar_PulsarReactivePropertiesMapper : propertiesMapper
+  java_org_springframework_boot_autoconfigure_pulsar_PulsarReactivePropertiesMapper --> java_org_springframework_boot_autoconfigure_pulsar_PulsarProperties : properties

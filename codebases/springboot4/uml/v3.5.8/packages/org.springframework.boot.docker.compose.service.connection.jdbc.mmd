@@ -1,0 +1,24 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_jdbc_JdbcUrlBuilder["JdbcUrlBuilder"] {
+    -PARAMETERS_LABEL : String
+    -containerPort : int
+    -driverProtocol : String
+    +JdbcUrlBuilder(driverProtocol: String, containerPort: int)
+    #appendParameters(url: StringBuilder, parameters: String)
+    +build(service: RunningService) String
+    +build(service: RunningService, database: String) String
+    -getParameters(service: RunningService) String
+    -urlFor(service: RunningService, database: String) String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_jdbc_JdbcUrlBuilderTests["JdbcUrlBuilderTests"] {
+    -builder : JdbcUrlBuilder
+    ~buildBuildsUrlForService()
+    ~buildBuildsUrlForServiceAndDatabase()
+    ~buildWhenHasParamsLabelBuildsUrl()
+    ~buildWhenServiceIsNullThrowsException()
+    ~buildWithCustomAppendParametersWhenHasParamsLabelBuildsUrl()
+    ~createWhenDriverProtocolIsNullThrowsException()
+    -mockService(mappedPort: int) RunningService
+    -mockService(mappedPort: int, labels: Map<String, String>) RunningService
+  }
+  java_org_springframework_boot_docker_compose_service_connection_jdbc_JdbcUrlBuilderTests --* java_org_springframework_boot_docker_compose_service_connection_jdbc_JdbcUrlBuilder : builder

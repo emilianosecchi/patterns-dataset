@@ -1,0 +1,341 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_AbstractExposableEndpoint["AbstractExposableEndpoint"] {
+    <<abstract>>
+    -defaultAccess : Access
+    -id : EndpointId
+    -operations : List<O>
+    +AbstractExposableEndpoint(id: EndpointId, defaultAccess: Access, operations: Collection<? extends O>)
+    +AbstractExposableEndpoint(id: EndpointId, enabledByDefault: boolean, operations: Collection<? extends O>)
+    +getDefaultAccess() Access
+    +getEndpointId() EndpointId
+    +getOperations() Collection<O>
+    +isEnableByDefault() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_Access["Access"] {
+    +cap(maxPermitted: Access) Access
+  }
+  class java_org_springframework_boot_actuate_endpoint_AccessTests["AccessTests"] {
+    ~capWhenAboveMaximum()
+    ~capWhenAtMaximum()
+    ~capWhenBelowMaximum()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ApiVersion["ApiVersion"] {
+    +LATEST : ApiVersion
+    -mimeType : MimeType
+    ~ApiVersion(mimeType: String)
+    +getProducedMimeType() MimeType
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointAccessResolver["EndpointAccessResolver"] {
+    <<interface>>
+    ~accessFor(endpointId: EndpointId, defaultAccess: Access) Access
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointFilter["EndpointFilter"] {
+    <<interface>>
+    ~match(endpoint: E) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointId["EndpointId"] {
+    -MIGRATE_LEGACY_NAMES_PROPERTY : String
+    -VALID_PATTERN : Pattern
+    -WARNING_PATTERN : Pattern
+    -loggedWarnings : Set<String>
+    -logger : Log
+    -lowerCaseAlphaNumeric : String
+    -lowerCaseValue : String
+    -value : String
+    -EndpointId(value: String)
+    +equals(obj: Object) boolean
+    +fromPropertyValue(value: String) EndpointId
+    -getAlphaNumerics(value: String) String
+    +hashCode() int
+    -logWarning(value: String)
+    -migrateLegacyId(environment: Environment, value: String) String
+    +of(environment: Environment, value: String) EndpointId
+    +of(value: String) EndpointId
+    ~resetLoggedWarnings()
+    +toLowerCaseString() String
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointIdTests["EndpointIdTests"] {
+    ~equalsAndHashCode()
+    ~fromPropertyValueStripsDashes()
+    -migrateLegacyName(name: String) EndpointId
+    ~ofWhenContainsBackslashThrowsException()
+    ~ofWhenContainsDashIsValid()
+    ~ofWhenContainsDeprecatedCharsLogsWarning(output: CapturedOutput)
+    ~ofWhenContainsDotIsValid()
+    ~ofWhenContainsSlashThrowsException()
+    ~ofWhenEmptyThrowsException()
+    ~ofWhenHasBadCharThrowsException()
+    ~ofWhenMigratingLegacyNameRemovesDots(output: CapturedOutput)
+    ~ofWhenMigratingLegacyNameRemovesHyphens(output: CapturedOutput)
+    ~ofWhenMigratingLegacyNameRemovesMixOfDashAndDot(output: CapturedOutput)
+    ~ofWhenNullThrowsException()
+    ~ofWhenStartsWithNumberThrowsException()
+    ~ofWhenStartsWithUppercaseLetterThrowsException()
+    ~toLowerCaseStringReturnsLowercase()
+    ~toStringReturnsString()
+  }
+  class java_org_springframework_boot_actuate_endpoint_EndpointsSupplier["EndpointsSupplier"] {
+    <<interface>>
+    ~getEndpoints() Collection<E>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ExposableEndpoint["ExposableEndpoint"] {
+    <<interface>>
+    ~getDefaultAccess() Access
+    ~getEndpointId() EndpointId
+    ~getOperations() Collection<O>
+    ~isEnableByDefault() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_InvalidEndpointRequestException["InvalidEndpointRequestException"] {
+    -reason : String
+    +InvalidEndpointRequestException(message: String, reason: String)
+    +InvalidEndpointRequestException(message: String, reason: String, cause: Throwable)
+    +getReason() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_InvocationContext["InvocationContext"] {
+    -argumentResolvers : List<OperationArgumentResolver>
+    -arguments : Map<String, Object>
+    +InvocationContext(securityContext: SecurityContext, arguments: Map<String, Object>)
+    +canResolve(type: Class<?>) boolean
+    +getArguments() Map<String, Object>
+    +resolveArgument(argumentType: Class<T>) T
+  }
+  class java_org_springframework_boot_actuate_endpoint_InvocationContextTests["InvocationContextTests"] {
+    -arguments : Map<String, Object>
+    -securityContext : SecurityContext
+    ~createWhenArgumentsIsNullThrowsException()
+    ~createWhenSecurityContextIsNullThrowsException()
+    ~getArgumentsReturnsArguments()
+    ~resolveSecurityContextReturnsSecurityContext()
+    ~whenCreatedWithoutApiVersionThenResolveApiVersionReturnsLatestVersion()
+  }
+  class java_org_springframework_boot_actuate_endpoint_Operation["Operation"] {
+    <<interface>>
+    ~getType() OperationType
+    ~invoke(context: InvocationContext) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationArgumentResolver["OperationArgumentResolver"] {
+    <<interface>>
+    ~canResolve(type: Class<?>) boolean
+    ~of(type: Class<T>, supplier: Supplier<? extends T>) OperationArgumentResolver
+    ~resolve(type: Class<T>) T
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationFilter["OperationFilter"] {
+    <<interface>>
+    ~byAccess(accessResolver: EndpointAccessResolver) OperationFilter<O>
+    ~match(operation: O, endpointId: EndpointId, defaultAccess: Access) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationFilterTests["OperationFilterTests"] {
+    -accessResolver : EndpointAccessResolver
+    -filter : OperationFilter<Operation>
+    -operation : Operation
+    ~whenAccessIsNoneThenMatchReturnsFalse()
+    ~whenAccessIsReadOnlyAndOperationTypeIsDeleteThenMatchReturnsFalse()
+    ~whenAccessIsReadOnlyAndOperationTypeIsReadThenMatchReturnsTrue()
+    ~whenAccessIsReadOnlyAndOperationTypeIsWriteThenMatchReturnsFalse()
+    ~whenAccessIsUnrestrictedThenMatchReturnsTrue()
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationResponseBody["OperationResponseBody"] {
+    <<interface>>
+    ~of(map: Map<K, V>) Map<K, V>
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationResponseBodyMap["OperationResponseBodyMap"] {
+    ~OperationResponseBodyMap(map: Map<? extends K, ? extends V>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationResponseBodyTests["OperationResponseBodyTests"] {
+    ~ofMapReturnsOperationResponseBody()
+  }
+  class java_org_springframework_boot_actuate_endpoint_OperationType["OperationType"]
+  class java_org_springframework_boot_actuate_endpoint_Producible["Producible"] {
+    <<interface>>
+    ~getProducedMimeType() MimeType
+    ~isDefault() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolver["ProducibleOperationArgumentResolver"] {
+    -accepts : Supplier<List<String>>
+    +ProducibleOperationArgumentResolver(accepts: Supplier<List<String>>)
+    +canResolve(type: Class<?>) boolean
+    -forMimeType(values: List<Enum<? extends Producible<?>>>, mimeType: MimeType) Enum<? extends Producible<?>>
+    -getDefaultValue(values: List<Enum<? extends Producible<?>>>) Enum<? extends Producible<?>>
+    -getValues(type: Class<Enum<? extends Producible<?>>>) List<Enum<? extends Producible<?>>>
+    -isDefault(value: Enum<? extends Producible<?>>) boolean
+    -mostRecent(existing: Enum<? extends Producible<?>>, candidate: Enum<? extends Producible<?>>) Enum<? extends Producible<?>>
+    +resolve(type: Class<T>) T
+    -resolveProducible(type: Class<Enum<? extends Producible<?>>>) Enum<? extends Producible<?>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolverTests["ProducibleOperationArgumentResolverTests"] {
+    -V2_JSON : String
+    -V3_JSON : String
+    -acceptHeader() Supplier<List<String>>
+    -resolve(accepts: Supplier<List<String>>) ApiVersion
+    -resolve(accepts: Supplier<List<String>>, type: Class<T>) T
+    ~whenAcceptHeaderIsEmptyAndWithDefaultThenDefaultIsReturned()
+    ~whenAcceptHeaderIsEmptyThenHighestOrdinalIsReturned()
+    ~whenEverythingIsAcceptableThenHighestOrdinalIsReturned()
+    ~whenEverythingIsAcceptableWithDefaultThenDefaultIsReturned()
+    ~whenMultipleDefaultsThrowsException()
+    ~whenMultipleValuesAreAcceptableAsSingleHeaderThenHighestOrdinalIsReturned()
+    ~whenMultipleValuesAreAcceptableThenHighestOrdinalIsReturned()
+    ~whenNothingIsAcceptableThenNullIsReturned()
+    ~whenSingleValueIsAcceptableThenMatchingEnumValueIsReturned()
+    ~withMultipleValuesOneOfWhichIsAllReturnsDefault()
+  }
+  class java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolverTests_WithDefault["ProducibleOperationArgumentResolverTests.WithDefault"] {
+    -mimeType : MimeType
+    ~WithDefault(mimeType: String)
+    +getProducedMimeType() MimeType
+  }
+  class java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolverTests_WithMultipleDefaults["ProducibleOperationArgumentResolverTests.WithMultipleDefaults"] {
+    +getProducedMimeType() MimeType
+    +isDefault() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizableData["SanitizableData"] {
+    +SANITIZED_VALUE : String
+    -key : String
+    -lowerCaseKey : String
+    -propertySource : PropertySource<?>
+    -value : Object
+    +SanitizableData(propertySource: PropertySource<?>, key: String, value: Object)
+    +getKey() String
+    +getLowerCaseKey() String
+    +getPropertySource() PropertySource<?>
+    +getValue() Object
+    +withSanitizedValue() SanitizableData
+    +withValue(value: Object) SanitizableData
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizableDataTests["SanitizableDataTests"] {
+    -propertySource : PropertySource<?>
+    ~getKeyReturnsKey()
+    ~getPropertySourceReturnsPropertySource()
+    ~getValueReturnsValue()
+    ~withSanitizedValueReturnsNewInstanceWithSanitizedValue()
+    ~withValueReturnsNewInstanceWithNewValue()
+  }
+  class java_org_springframework_boot_actuate_endpoint_Sanitizer["Sanitizer"] {
+    -sanitizingFunctions : List<SanitizingFunction>
+    +Sanitizer()
+    +Sanitizer(sanitizingFunctions: Iterable<SanitizingFunction>)
+    +sanitize(data: SanitizableData, showUnsanitized: boolean) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizerTests["SanitizerTests"] {
+    ~overridingDefaultSanitizingFunction()
+    ~overridingDefaultSanitizingFunctionWithFiltered()
+    ~whenCustomSanitizationFunctionAndShowUnsanitizedIsFalse()
+    ~whenCustomSanitizationFunctionAndShowUnsanitizedIsTrue()
+    ~whenNoSanitizationFunctionAndShowUnsanitizedIsFalse()
+    ~whenNoSanitizationFunctionAndShowUnsanitizedIsTrue()
+    ~whenValueSanitizedLaterSanitizingFunctionsShouldBeSkipped()
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizingFunction["SanitizingFunction"] {
+    <<interface>>
+    ~apply(data: SanitizableData) SanitizableData
+    ~applyUnlessFiltered(data: SanitizableData) SanitizableData
+    -caseInsensitivePattern(regex: String) Pattern
+    ~filter() Predicate<SanitizableData>
+    ~ifKeyContains() SanitizingFunction
+    ~ifKeyEndsWith() SanitizingFunction
+    ~ifKeyEquals() SanitizingFunction
+    ~ifKeyMatches() SanitizingFunction
+    ~ifKeyMatches(predicate: Predicate<String>) SanitizingFunction
+    ~ifKeyMatches(predicates: List<Predicate<String>>) SanitizingFunction
+    ~ifKeyMatchesIgnoringCase(predicate: BiPredicate<String, String>) SanitizingFunction
+    ~ifLikelyCredential() SanitizingFunction
+    ~ifLikelySensitive() SanitizingFunction
+    ~ifLikelySensitiveProperty() SanitizingFunction
+    ~ifLikelyUri() SanitizingFunction
+    ~ifMatches(predicate: Predicate<SanitizableData>) SanitizingFunction
+    ~ifMatches(predicates: List<Predicate<SanitizableData>>) SanitizingFunction
+    ~ifValueMatches(predicate: Predicate<Object>) SanitizingFunction
+    ~ifValueMatches(predicates: List<Predicate<Object>>) SanitizingFunction
+    ~ifValueStringMatches() SanitizingFunction
+    ~ifValueStringMatches(predicate: Predicate<String>) SanitizingFunction
+    ~ifValueStringMatches(predicates: List<Predicate<String>>) SanitizingFunction
+    ~ifVcapServices() SanitizingFunction
+    -nullSafeTest(value: T, predicate: Predicate<T>) boolean
+    ~of(sanitizingFunction: SanitizingFunction) SanitizingFunction
+    -onKey(predicate: Predicate<String>) Predicate<SanitizableData>
+    -onKeyIgnoringCase(predicate: BiPredicate<String, String>, value: String) Predicate<SanitizableData>
+    -onValue(predicate: Predicate<Object>) Predicate<SanitizableData>
+    -onValueString(predicate: Predicate<String>) Predicate<SanitizableData>
+    ~sanitizeValue() SanitizingFunction
+  }
+  class java_org_springframework_boot_actuate_endpoint_SanitizingFunctionTests["SanitizingFunctionTests"] {
+    -data : SanitizableData
+    ~applyUnlessFilteredWhenHasFilterTestingFalseReturnsUnfiltered()
+    ~applyUnlessFilteredWhenHasFilterTestingTrueReturnsFiltered()
+    ~applyUnlessFilteredWhenHasNoFilterReturnsFiltered()
+    -assertThatApplying(function: SanitizingFunction, data: SanitizableData) ObjectAssert<SanitizableData>
+    -assertThatApplyingToKey(function: SanitizingFunction, key: String) ObjectAssert<SanitizableData>
+    -assertThatApplyingToValue(function: SanitizingFunction, value: Object) ObjectAssert<SanitizableData>
+    -data(key: String) SanitizableData
+    -data(key: String, value: Object) SanitizableData
+    ~ifKeyContainsFiltersExpected()
+    ~ifKeyEndsWithFiltersExpected()
+    ~ifKeyEqualsFiltersExpected()
+    ~ifKeyMatchesIgnoringCaseFiltersExpected()
+    ~ifKeyMatchesWithPatternFiltersExpected()
+    ~ifKeyMatchesWithPredicateFiltersExpected()
+    ~ifKeyMatchesWithPredicatesFiltersExpected()
+    ~ifKeyMatchesWithRegexFiltersExpected()
+    ~ifLikelyCredentialFiltersExpected()
+    ~ifLikelySensitiveFiltersExpected()
+    ~ifLikelySensitivePropertyFiltersExpected()
+    ~ifLikelyUriFiltersExpected()
+    ~ifMatchesPredicateFiltersExpected()
+    ~ifMatchesPredicatesFiltersExpected()
+    ~ifValueMatchesWithPredicateFiltersExpected()
+    ~ifValueMatchesWithPredicatesFiltersExpected()
+    ~ifValueStringMatchesWithPatternsFiltersExpected()
+    ~ifValueStringMatchesWithPredicateFiltersExpected()
+    ~ifValueStringMatchesWithRegexesFiltersExpected()
+    ~ifValueStringStringMatchesWithPredicatesFiltersExpected()
+    ~ifVcapServicesFiltersExpected()
+    -likelyCredentialChecks(function: SanitizingFunction)
+    -likelySensitivePropertyChecks(function: SanitizingFunction)
+    -likelyUriChecks(function: SanitizingFunction)
+    ~ofAllowsChainingFromLambda()
+    -sanitizedValue() Condition<SanitizableData>
+    -unsanitizedValue() Condition<SanitizableData>
+    -vcapServicesChecks(function: SanitizingFunction)
+  }
+  class java_org_springframework_boot_actuate_endpoint_SecurityContext["SecurityContext"] {
+    <<interface>>
+    ~NONE : SecurityContext
+    ~getPrincipal() Principal
+    ~isUserInRole(role: String) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_Show["Show"] {
+    -isAuthorized(securityContext: SecurityContext, roles: Collection<String>) boolean
+    +isShown(securityContext: SecurityContext, roles: Collection<String>) boolean
+    +isShown(unauthorizedResult: boolean) boolean
+    -isSpringSecurityAuthentication(principal: Principal) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_ShowTests["ShowTests"] {
+    ~isShownWhenAlways()
+    ~isShownWhenNever()
+    ~isShownWhenPrincipalNull()
+    ~isShownWhenRolesEmpty()
+    ~isShownWhenSpringSecurityAuthenticationAndAuthorized()
+    ~isShownWhenSpringSecurityAuthenticationAndUnauthorized()
+    ~isShownWhenUserInRole()
+    ~isShownWhenUserNotInRole()
+    ~isShownWithUnauthorizedResult()
+  }
+  java_org_springframework_boot_actuate_endpoint_AbstractExposableEndpoint --> java_org_springframework_boot_actuate_endpoint_Access : defaultAccess
+  java_org_springframework_boot_actuate_endpoint_AbstractExposableEndpoint --> java_org_springframework_boot_actuate_endpoint_EndpointId : id
+  java_org_springframework_boot_actuate_endpoint_AbstractExposableEndpoint ..|> java_org_springframework_boot_actuate_endpoint_ExposableEndpoint
+  java_org_springframework_boot_actuate_endpoint_ApiVersion --> java_org_springframework_boot_actuate_endpoint_ApiVersion : LATEST
+  java_org_springframework_boot_actuate_endpoint_ApiVersion ..|> java_org_springframework_boot_actuate_endpoint_Producible
+  java_org_springframework_boot_actuate_endpoint_InvocationContext --> java_org_springframework_boot_actuate_endpoint_OperationArgumentResolver : argumentResolvers
+  java_org_springframework_boot_actuate_endpoint_InvocationContextTests --> java_org_springframework_boot_actuate_endpoint_SecurityContext : securityContext
+  java_org_springframework_boot_actuate_endpoint_OperationFilterTests --> java_org_springframework_boot_actuate_endpoint_EndpointAccessResolver : accessResolver
+  java_org_springframework_boot_actuate_endpoint_OperationFilterTests --> java_org_springframework_boot_actuate_endpoint_Operation : filter
+  java_org_springframework_boot_actuate_endpoint_OperationFilterTests --> java_org_springframework_boot_actuate_endpoint_Operation : operation
+  java_org_springframework_boot_actuate_endpoint_OperationFilterTests --> java_org_springframework_boot_actuate_endpoint_OperationFilter : filter
+  java_org_springframework_boot_actuate_endpoint_OperationResponseBodyMap ..|> java_org_springframework_boot_actuate_endpoint_OperationResponseBody
+  java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolver ..|> java_org_springframework_boot_actuate_endpoint_OperationArgumentResolver
+  java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolverTests_WithDefault ..|> java_org_springframework_boot_actuate_endpoint_Producible
+  java_org_springframework_boot_actuate_endpoint_ProducibleOperationArgumentResolverTests_WithMultipleDefaults ..|> java_org_springframework_boot_actuate_endpoint_Producible
+  java_org_springframework_boot_actuate_endpoint_Sanitizer --> java_org_springframework_boot_actuate_endpoint_SanitizingFunction : sanitizingFunctions
+  java_org_springframework_boot_actuate_endpoint_SanitizingFunctionTests --> java_org_springframework_boot_actuate_endpoint_SanitizableData : data
+  java_org_springframework_boot_actuate_endpoint_SecurityContext --* java_org_springframework_boot_actuate_endpoint_SecurityContext : NONE

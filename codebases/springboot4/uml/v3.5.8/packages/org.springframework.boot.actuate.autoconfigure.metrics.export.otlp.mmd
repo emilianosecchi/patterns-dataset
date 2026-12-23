@@ -1,0 +1,145 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsConnectionDetails["OtlpMetricsConnectionDetails"] {
+    <<interface>>
+    ~getUrl() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfiguration["OtlpMetricsExportAutoConfiguration"] {
+    -properties : OtlpMetricsProperties
+    ~OtlpMetricsExportAutoConfiguration(properties: OtlpMetricsProperties)
+    -builder(otlpConfig: OtlpConfig, clock: Clock, metricsSender: ObjectProvider<OtlpMetricsSender>) OtlpMeterRegistry.Builder
+    ~otlpConfig(openTelemetryProperties: OpenTelemetryProperties, connectionDetails: OtlpMetricsConnectionDetails, environment: Environment) OtlpConfig
+    +otlpMeterRegistry(otlpConfig: OtlpConfig, clock: Clock, metricsSender: ObjectProvider<OtlpMetricsSender>) OtlpMeterRegistry
+    +otlpMeterRegistryVirtualThreads(otlpConfig: OtlpConfig, clock: Clock, metricsSender: ObjectProvider<OtlpMetricsSender>) OtlpMeterRegistry
+    ~otlpMetricsConnectionDetails() OtlpMetricsConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfiguration_PropertiesOtlpMetricsConnectionDetails["OtlpMetricsExportAutoConfiguration.PropertiesOtlpMetricsConnectionDetails"] {
+    -properties : OtlpMetricsProperties
+    ~PropertiesOtlpMetricsConnectionDetails(properties: OtlpMetricsProperties)
+    +getUrl() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests["OtlpMetricsExportAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~allowsCustomConfigToBeUsed()
+    ~allowsCustomMetricsSenderToBeUsed()
+    ~allowsCustomMetricsSenderToBeUsedWithVirtualThreads()
+    ~allowsPlatformThreadsToBeUsed()
+    ~allowsRegistryToBeCustomized()
+    ~allowsVirtualThreadsToBeUsed()
+    -assertHasCustomMetricsSender(context: AssertableApplicationContext)
+    ~autoConfigurationCanBeDisabledWithDefaultsEnabledProperty()
+    ~autoConfigurationCanBeDisabledWithSpecificEnabledProperty()
+    ~autoConfiguresConfigAndMeterRegistry()
+    ~backsOffWithoutAClock()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~testConnectionFactoryWithOverridesWhenUsingCustomConnectionDetails()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests_BaseConfiguration["OtlpMetricsExportAutoConfigurationTests.BaseConfiguration"] {
+    ~customClock() Clock
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests_ConnectionDetailsConfiguration["OtlpMetricsExportAutoConfigurationTests.ConnectionDetailsConfiguration"] {
+    ~otlpConnectionDetails() OtlpMetricsConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests_CustomConfigConfiguration["OtlpMetricsExportAutoConfigurationTests.CustomConfigConfiguration"] {
+    ~customConfig() OtlpConfig
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests_CustomMetricsSenderConfiguration["OtlpMetricsExportAutoConfigurationTests.CustomMetricsSenderConfiguration"] {
+    ~customMetricsSender : OtlpMetricsSender
+    ~customMetricsSender() OtlpMetricsSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfigurationTests_CustomRegistryConfiguration["OtlpMetricsExportAutoConfigurationTests.CustomRegistryConfiguration"] {
+    ~customRegistry(config: OtlpConfig, clock: Clock) OtlpMeterRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties["OtlpMetricsProperties"] {
+    -aggregationTemporality : AggregationTemporality
+    -baseTimeUnit : TimeUnit
+    -headers : Map<String, String>
+    -histogramFlavor : HistogramFlavor
+    -maxBucketCount : int
+    -maxScale : int
+    -meter : Map<String, Meter>
+    -url : String
+    +getAggregationTemporality() AggregationTemporality
+    +getBaseTimeUnit() TimeUnit
+    +getHeaders() Map<String, String>
+    +getHistogramFlavor() HistogramFlavor
+    +getMaxBucketCount() int
+    +getMaxScale() int
+    +getMeter() Map<String, Meter>
+    +getUrl() String
+    +setAggregationTemporality(aggregationTemporality: AggregationTemporality)
+    +setBaseTimeUnit(baseTimeUnit: TimeUnit)
+    +setHeaders(headers: Map<String, String>)
+    +setHistogramFlavor(histogramFlavor: HistogramFlavor)
+    +setMaxBucketCount(maxBucketCount: int)
+    +setMaxScale(maxScale: int)
+    +setUrl(url: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties_Meter["OtlpMetricsProperties.Meter"] {
+    -histogramFlavor : HistogramFlavor
+    -maxBucketCount : Integer
+    +getHistogramFlavor() HistogramFlavor
+    +getMaxBucketCount() Integer
+    +setHistogramFlavor(histogramFlavor: HistogramFlavor)
+    +setMaxBucketCount(maxBucketCount: Integer)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesConfigAdapter["OtlpMetricsPropertiesConfigAdapter"] {
+    -connectionDetails : OtlpMetricsConnectionDetails
+    -environment : Environment
+    -openTelemetryProperties : OpenTelemetryProperties
+    ~OtlpMetricsPropertiesConfigAdapter(properties: OtlpMetricsProperties, openTelemetryProperties: OpenTelemetryProperties, connectionDetails: OtlpMetricsConnectionDetails, environment: Environment)
+    +aggregationTemporality() AggregationTemporality
+    +baseTimeUnit() TimeUnit
+    +headers() Map<String, String>
+    +histogramFlavor() HistogramFlavor
+    +histogramFlavorPerMeter() Map<String, HistogramFlavor>
+    +maxBucketCount() int
+    +maxBucketsPerMeter() Map<String, Integer>
+    +maxScale() int
+    -perMeter(getter: Function<Meter, V>) Function<OtlpMetricsProperties, Map<String, V>>
+    +prefix() String
+    +resourceAttributes() Map<String, String>
+    +url() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesConfigAdapterTests["OtlpMetricsPropertiesConfigAdapterTests"] {
+    -connectionDetails : OtlpMetricsConnectionDetails
+    -environment : MockEnvironment
+    -openTelemetryProperties : OpenTelemetryProperties
+    -properties : OtlpMetricsProperties
+    -createAdapter() OtlpMetricsPropertiesConfigAdapter
+    ~serviceGroupOverridesApplicationGroup()
+    ~serviceNameOverridesApplicationName()
+    ~setUp()
+    ~shouldUseApplicationGroupIfServiceGroupIsNotSet()
+    ~shouldUseApplicationNameIfServiceNameIsNotSet()
+    ~shouldUseDefaultApplicationGroupIfApplicationGroupIsNotSet()
+    ~shouldUseDefaultApplicationNameIfApplicationNameIsNotSet()
+    ~whenOpenTelemetryPropertiesResourceAttributesIsSetAdapterResourceAttributesReturnsIt()
+    ~whenPropertiesAggregationTemporalityIsNotSetAdapterAggregationTemporalityReturnsCumulative()
+    ~whenPropertiesAggregationTemporalityIsSetAdapterAggregationTemporalityReturnsIt()
+    ~whenPropertiesBaseTimeUnitIsNotSetAdapterBaseTimeUnitReturnsMillis()
+    ~whenPropertiesBaseTimeUnitIsSetAdapterBaseTimeUnitReturnsIt()
+    ~whenPropertiesHeadersIsSetAdapterHeadersReturnsIt()
+    ~whenPropertiesHistogramFlavorIsNotSetAdapterHistogramFlavorReturnsExplicitBucketHistogram()
+    ~whenPropertiesHistogramFlavorIsSetAdapterHistogramFlavorReturnsIt()
+    ~whenPropertiesHistogramFlavorPerMeterIsNotSetAdapterHistogramFlavorReturnsEmptyMap()
+    ~whenPropertiesHistogramFlavorPerMeterIsSetAdapterHistogramFlavorPerMeterReturnsIt()
+    ~whenPropertiesMaxBucketCountIsNotSetAdapterMaxBucketCountReturns160()
+    ~whenPropertiesMaxBucketCountIsSetAdapterMaxBucketCountReturnsIt()
+    ~whenPropertiesMaxBucketsPerMeterIsNotSetAdapterMaxBucketsPerMeterReturnsEmptyMap()
+    ~whenPropertiesMaxBucketsPerMeterIsSetAdapterMaxBucketsPerMeterReturnsIt()
+    ~whenPropertiesMaxScaleIsNotSetAdapterMaxScaleReturns20()
+    ~whenPropertiesMaxScaleIsSetAdapterMaxScaleReturnsIt()
+    ~whenPropertiesUrlIsNotSetAdapterUrlReturnsDefault()
+    ~whenPropertiesUrlIsNotSetThenUseOtlpConfigUrlAsFallback()
+    ~whenPropertiesUrlIsSetAdapterUrlReturnsIt()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesTests["OtlpMetricsPropertiesTests"] {
+    ~defaultValuesAreConsistent()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfiguration --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfiguration_PropertiesOtlpMetricsConnectionDetails --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsExportAutoConfiguration_PropertiesOtlpMetricsConnectionDetails ..|> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsConnectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties_Meter : meter
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesConfigAdapter --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsConnectionDetails : connectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesConfigAdapterTests --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsConnectionDetails : connectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsPropertiesConfigAdapterTests --> java_org_springframework_boot_actuate_autoconfigure_metrics_export_otlp_OtlpMetricsProperties : properties

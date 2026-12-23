@@ -1,0 +1,103 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestContextBootstrapper["JsonTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestIntegrationTests["JsonTestIntegrationTests"] {
+    -basicJson : BasicJsonTester
+    -gsonJson : GsonTester<ExampleBasicObject>
+    -jacksonBasicJson : JacksonTester<ExampleBasicObject>
+    -jacksonCustomJson : JacksonTester<ExampleCustomObject>
+    -jacksonWithViewJson : JacksonTester<ExampleJsonObjectWithView>
+    -jsonbJson : JsonbTester<ExampleBasicObject>
+    ~basicJson()
+    ~customView()
+    ~gson()
+    ~jacksonBasic()
+    ~jacksonCustom()
+    ~jsonb()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestPropertiesIntegrationTests["JsonTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestPropertiesIntegrationTests_NestedTests["JsonTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestWithAutoConfigureJsonTestersTests["JsonTestWithAutoConfigureJsonTestersTests"] {
+    -basicJson : BasicJsonTester
+    -gsonTester : GsonTester<ExampleBasicObject>
+    -jacksonTester : JacksonTester<ExampleBasicObject>
+    -jsonbTester : JsonbTester<ExampleBasicObject>
+    ~basicJson()
+    ~gson()
+    ~jackson()
+    ~jsonb()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration["JsonTestersAutoConfiguration"] {
+    +basicJsonTesterFactoryBean() FactoryBean<BasicJsonTester>
+    +jsonMarshalTestersBeanPostProcessor() JsonMarshalTestersBeanPostProcessor
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_AbstractJsonMarshalTesterRuntimeHints["JsonTestersAutoConfiguration.AbstractJsonMarshalTesterRuntimeHints"] {
+    -tester : Class<? extends AbstractJsonMarshalTester>
+    ~AbstractJsonMarshalTesterRuntimeHints(tester: Class<? extends AbstractJsonMarshalTester>)
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_BasicJsonTesterRuntimeHints["JsonTestersAutoConfiguration.BasicJsonTesterRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_GsonJsonTestersConfiguration["JsonTestersAutoConfiguration.GsonJsonTestersConfiguration"] {
+    ~gsonTesterFactoryBean(gson: Gson) FactoryBean<GsonTester<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_GsonJsonTestersConfiguration_GsonTesterRuntimeHints["JsonTestersAutoConfiguration.GsonJsonTestersConfiguration.GsonTesterRuntimeHints"] {
+    ~GsonTesterRuntimeHints()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JacksonJsonTestersConfiguration["JsonTestersAutoConfiguration.JacksonJsonTestersConfiguration"] {
+    ~jacksonTesterFactoryBean(mapper: ObjectMapper) FactoryBean<JacksonTester<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JacksonJsonTestersConfiguration_JacksonTesterRuntimeHints["JsonTestersAutoConfiguration.JacksonJsonTestersConfiguration.JacksonTesterRuntimeHints"] {
+    ~JacksonTesterRuntimeHints()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonMarshalTestersBeanPostProcessor["JsonTestersAutoConfiguration.JsonMarshalTestersBeanPostProcessor"] {
+    -initializeTester(bean: Object, field: Field)
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    -processField(bean: Object, field: Field)
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonTesterFactoryBean["JsonTestersAutoConfiguration.JsonTesterFactoryBean"] {
+    -marshaller : M
+    -objectType : Class<?>
+    ~JsonTesterFactoryBean(objectType: Class<?>, marshaller: M)
+    +getObject() T
+    +getObjectType() Class<?>
+    +isSingleton() boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonbJsonTesterConfiguration["JsonTestersAutoConfiguration.JsonbJsonTesterConfiguration"] {
+    ~jsonbTesterFactoryBean(jsonb: Jsonb) FactoryBean<JsonbTester<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonbJsonTesterConfiguration_JsonbJsonTesterRuntimeHints["JsonTestersAutoConfiguration.JsonbJsonTesterConfiguration.JsonbJsonTesterRuntimeHints"] {
+    ~JsonbJsonTesterRuntimeHints()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfigurationTests["JsonTestersAutoConfigurationTests"] {
+    -jsonTesters(hintsConsumer: Consumer<RuntimeHints>)
+    -jsonTestersWith(configuration: Class<?>, hintsConsumer: Consumer<RuntimeHints>)
+    ~withGsonBeanGsonTesterHintsAreContributed()
+    ~withJsonbBeanJsonbTesterHintsAreContributed()
+    ~withNoMarshallersOnlyBasicJsonTesterHintsAreContributed()
+    ~withObjectMapperBeanJacksonTesterHintsAreContributed()
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_JsonTypeExcludeFilter["JsonTypeExcludeFilter"] {
+    -DEFAULT_INCLUDES : Set<Class<?>>
+    -JACKSON_MODULE : String
+    ~JsonTypeExcludeFilter(testClass: Class<?>)
+    #getDefaultIncludes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_json_SpringBootTestWithAutoConfigureJsonTestersTests["SpringBootTestWithAutoConfigureJsonTestersTests"] {
+    -basicJson : BasicJsonTester
+    -gsonTester : GsonTester<ExampleBasicObject>
+    -jacksonTester : JacksonTester<ExampleBasicObject>
+    -jsonbTester : JsonbTester<ExampleBasicObject>
+    ~contextLoads()
+  }
+  java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_GsonJsonTestersConfiguration_GsonTesterRuntimeHints --|> java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_AbstractJsonMarshalTesterRuntimeHints
+  java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JacksonJsonTestersConfiguration_JacksonTesterRuntimeHints --|> java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_AbstractJsonMarshalTesterRuntimeHints
+  java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_JsonbJsonTesterConfiguration_JsonbJsonTesterRuntimeHints --|> java_org_springframework_boot_test_autoconfigure_json_JsonTestersAutoConfiguration_AbstractJsonMarshalTesterRuntimeHints

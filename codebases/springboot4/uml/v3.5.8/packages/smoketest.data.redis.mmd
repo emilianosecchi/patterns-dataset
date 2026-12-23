@@ -1,0 +1,43 @@
+classDiagram
+  class java_smoketest_data_redis_PersonHash["PersonHash"] {
+    -description : String
+    -id : String
+    +getDescription() String
+    +getId() String
+    +setDescription(description: String)
+    +setId(id: String)
+  }
+  class java_smoketest_data_redis_SampleRedisApplication["SampleRedisApplication"]
+  class java_smoketest_data_redis_SampleRedisApplicationJedisSslTests["SampleRedisApplicationJedisSslTests"] {
+    -CHARSET : Charset
+    -exampleRepository : SampleRepository
+    -operations : RedisOperations<Object, Object>
+    ~redis : RedisContainer
+    ~testRepository()
+  }
+  class java_smoketest_data_redis_SampleRedisApplicationReactiveSslTests["SampleRedisApplicationReactiveSslTests"] {
+    -operations : ReactiveRedisOperations<Object, Object>
+    ~redis : RedisContainer
+    ~testRepository()
+  }
+  class java_smoketest_data_redis_SampleRedisApplicationSslTests["SampleRedisApplicationSslTests"] {
+    -CHARSET : Charset
+    -exampleRepository : SampleRepository
+    -operations : RedisOperations<Object, Object>
+    ~redis : RedisContainer
+    ~testRepository()
+  }
+  class java_smoketest_data_redis_SampleRepository["SampleRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_redis_SampleService["SampleService"] {
+    -CHARSET : Charset
+    -operations : RedisOperations<Object, Object>
+    +SampleService(operations: RedisOperations<Object, Object>)
+    +hasRecord(personHash: PersonHash) boolean
+  }
+  class java_smoketest_data_redis_SecureRedisContainer["SecureRedisContainer"] {
+    ~SecureRedisContainer(dockerImageName: DockerImageName)
+  }
+  java_smoketest_data_redis_SampleRedisApplicationJedisSslTests --> java_smoketest_data_redis_SampleRepository : exampleRepository
+  java_smoketest_data_redis_SampleRedisApplicationSslTests --> java_smoketest_data_redis_SampleRepository : exampleRepository

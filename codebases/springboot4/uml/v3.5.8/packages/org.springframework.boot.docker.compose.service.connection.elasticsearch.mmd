@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchDockerComposeConnectionDetailsFactory["ElasticsearchDockerComposeConnectionDetailsFactory"] {
+    -ELASTICSEARCH_CONTAINER_NAMES : String[]
+    -ELASTICSEARCH_PORT : int
+    #ElasticsearchDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) ElasticsearchConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchDockerComposeConnectionDetailsFactory_ElasticsearchDockerComposeConnectionDetails["ElasticsearchDockerComposeConnectionDetailsFactory.ElasticsearchDockerComposeConnectionDetails"] {
+    -environment : ElasticsearchEnvironment
+    -nodes : List<Node>
+    ~ElasticsearchDockerComposeConnectionDetails(service: RunningService)
+    +getNodes() List<Node>
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchDockerComposeConnectionDetailsFactoryIntegrationTests["ElasticsearchDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: ElasticsearchConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: ElasticsearchConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: ElasticsearchConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchEnvironment["ElasticsearchEnvironment"] {
+    -password : String
+    ~ElasticsearchEnvironment(env: Map<String, String>)
+    ~getPassword() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchEnvironmentTests["ElasticsearchEnvironmentTests"] {
+    ~createWhenHasElasticPasswordFileThrowsException()
+    ~getPasswordWhenHasPassword()
+    ~getPasswordWhenNoPassword()
+  }
+  java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchDockerComposeConnectionDetailsFactory_ElasticsearchDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_elasticsearch_ElasticsearchEnvironment : environment

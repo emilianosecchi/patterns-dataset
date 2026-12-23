@@ -1,0 +1,42 @@
+classDiagram
+  class java_org_springframework_boot_image_assertions_ContainerConfigAssert["ContainerConfigAssert"] {
+    -BUILD_METADATA_LABEL : String
+    -LIFECYCLE_METADATA_LABEL : String
+    ~ContainerConfigAssert(containerConfig: ContainerConfig)
+    +buildMetadata(assertConsumer: Consumer<BuildMetadataAssert>)
+    -getLabel(label: String) String
+    -jsonLabel(label: String) JsonContentAssert
+    +labels(assertConsumer: Consumer<LabelsAssert>)
+    +lifecycleMetadata(assertConsumer: Consumer<LifecycleMetadataAssert>)
+  }
+  class java_org_springframework_boot_image_assertions_ContainerConfigAssert_BuildMetadataAssert["ContainerConfigAssert.BuildMetadataAssert"] {
+    ~BuildMetadataAssert(jsonContentAssert: JsonContentAssert)
+    +buildpacks() ListAssert<Object>
+    -getArgs(obj: Object) Collection<String>
+    +processOfType(type: String) AbstractListAssert<?, List<? extends String>, String, ObjectAssert<String>>
+  }
+  class java_org_springframework_boot_image_assertions_ContainerConfigAssert_LabelsAssert["ContainerConfigAssert.LabelsAssert"] {
+    #LabelsAssert(labels: Map<String, String>)
+  }
+  class java_org_springframework_boot_image_assertions_ContainerConfigAssert_LifecycleMetadataAssert["ContainerConfigAssert.LifecycleMetadataAssert"] {
+    ~LifecycleMetadataAssert(jsonContentAssert: JsonContentAssert)
+    +appLayerShas() AbstractListAssert<?, List<?>, Object, ObjectAssert<Object>>
+    +buildpackLayers(buildpackId: String) ListAssert<Object>
+    +sbomLayerSha() AbstractObjectAssert<?, Object>
+  }
+  class java_org_springframework_boot_image_assertions_ImageAssert["ImageAssert"] {
+    -layers : HashMap<String, Layer>
+    ~ImageAssert(imageReference: ImageReference)
+    -getLayers()
+    +layer(layerDigest: String, assertConsumer: Consumer<LayerContentAssert>)
+  }
+  class java_org_springframework_boot_image_assertions_ImageAssert_LayerContentAssert["ImageAssert.LayerContentAssert"] {
+    +LayerContentAssert(layer: Layer)
+    +entries() ListAssert<String>
+    +jsonEntry(name: String, assertConsumer: Consumer<JsonContentAssert>)
+  }
+  class java_org_springframework_boot_image_assertions_ImageAssertions["ImageAssertions"] {
+    -ImageAssertions()
+    +assertThat(containerConfig: ContainerConfig) ContainerConfigAssert
+    +assertThat(imageReference: ImageReference) ImageAssert
+  }

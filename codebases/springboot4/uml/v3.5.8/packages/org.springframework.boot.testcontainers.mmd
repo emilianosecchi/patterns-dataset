@@ -1,0 +1,56 @@
+classDiagram
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests["ImportTestcontainersTests"] {
+    -applicationContext : AnnotationConfigApplicationContext
+    ~importWhenHasBadArgsDynamicPropertySourceMethod()
+    ~importWhenHasContainerDefinitionsWithDynamicPropertySource()
+    ~importWhenHasNoContainerFieldsDoesNothing()
+    ~importWhenHasNonStaticContainerFieldThrowsException()
+    ~importWhenHasNonStaticDynamicPropertySourceMethod()
+    ~importWhenHasNullContainerFieldThrowsException()
+    ~importWithValueRegistersBeans()
+    ~importWithoutValueRegistersBeans()
+    ~teardown()
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_BadArgsDynamicPropertySourceMethod["ImportTestcontainersTests.BadArgsDynamicPropertySourceMethod"] {
+    ~containerProperties()
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_ContainerDefinitions["ImportTestcontainersTests.ContainerDefinitions"] {
+    <<interface>>
+    ~container : PostgreSQLContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_ContainerDefinitionsWithDynamicPropertySource["ImportTestcontainersTests.ContainerDefinitionsWithDynamicPropertySource"] {
+    ~container : PostgreSQLContainer<?>
+    ~containerProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_ImportWithValue["ImportTestcontainersTests.ImportWithValue"]
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_ImportWithoutValue["ImportTestcontainersTests.ImportWithoutValue"] {
+    ~container : PostgreSQLContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_NoContainers["ImportTestcontainersTests.NoContainers"]
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_NonStaticContainer["ImportTestcontainersTests.NonStaticContainer"] {
+    ~container : PostgreSQLContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_NonStaticDynamicPropertySourceMethod["ImportTestcontainersTests.NonStaticDynamicPropertySourceMethod"] {
+    ~containerProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_testcontainers_ImportTestcontainersTests_NullContainer["ImportTestcontainersTests.NullContainer"] {
+    ~container : PostgreSQLContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerContainers["LoadTimeWeaverAwareConsumerContainers"] {
+    <<interface>>
+    ~postgreSQLContainer : PostgreSQLContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests["LoadTimeWeaverAwareConsumerImportTestcontainersTests"] {
+    -consumer : LoadTimeWeaverAwareConsumer
+    ~loadTimeWeaverAwareBeanCanUseJdbcUrlFromContainerBasedConnectionDetails()
+  }
+  class java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests_LoadTimeWeaverAwareConsumer["LoadTimeWeaverAwareConsumerImportTestcontainersTests.LoadTimeWeaverAwareConsumer"] {
+    -jdbcUrl : String
+    ~LoadTimeWeaverAwareConsumer(connectionDetails: JdbcConnectionDetails)
+    +setLoadTimeWeaver(loadTimeWeaver: LoadTimeWeaver)
+  }
+  class java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests_TestConfiguration["LoadTimeWeaverAwareConsumerImportTestcontainersTests.TestConfiguration"] {
+    ~loadTimeWeaverAwareConsumer(connectionDetails: JdbcConnectionDetails) LoadTimeWeaverAwareConsumer
+  }
+  java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests --> java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests_LoadTimeWeaverAwareConsumer : consumer
+  java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerImportTestcontainersTests ..|> java_org_springframework_boot_testcontainers_LoadTimeWeaverAwareConsumerContainers

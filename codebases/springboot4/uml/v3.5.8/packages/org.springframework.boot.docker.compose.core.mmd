@@ -1,0 +1,625 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_core_ConnectionPorts["ConnectionPorts"] {
+    <<interface>>
+    ~get(containerPort: int) int
+    ~getAll() List<Integer>
+    ~getAll(protocol: String) List<Integer>
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts["DefaultConnectionPorts"] {
+    -mappings : Map<ContainerPort, Integer>
+    -portMappings : Map<Integer, Integer>
+    ~DefaultConnectionPorts(inspectResponse: DockerCliInspectResponse)
+    -buildMappingsForHostNetworking(config: Config) Map<ContainerPort, Integer>
+    -buildMappingsForNetworkSettings(networkSettings: NetworkSettings) Map<ContainerPort, Integer>
+    +get(containerPort: int) int
+    +getAll() List<Integer>
+    +getAll(protocol: String) List<Integer>
+    ~getMappings() Map<ContainerPort, Integer>
+    -getPortNumber(hostPort: HostPort) int
+    -isHostNetworkMode(inspectResponse: DockerCliInspectResponse) boolean
+    -isIpV4(hostPort: HostPort) boolean
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts_ContainerPort["DefaultConnectionPorts.ContainerPort"] {
+    -number : int
+    -protocol : String
+    ~parse(value: String) ContainerPort
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultConnectionPortsTests["DefaultConnectionPortsTests"] {
+    -createForJson(path: String) DefaultConnectionPorts
+    ~createWhenBridgeNetwork()
+    ~createWhenHostNetwork()
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultConnectionPortsTests_ContainerPortTests["DefaultConnectionPortsTests.ContainerPortTests"] {
+    ~parse()
+    ~parseWhenMultipleSlashesThrowsException()
+    ~parseWhenNoSlashThrowsException()
+    ~parseWhenNotNumberThrowsException()
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultDockerCompose["DefaultDockerCompose"] {
+    -cli : DockerCli
+    -hostname : DockerHost
+    ~DefaultDockerCompose(cli: DockerCli, host: String)
+    +down(timeout: Duration)
+    +down(timeout: Duration, arguments: List<String>)
+    +getRunningServices() List<RunningService>
+    +hasDefinedServices() boolean
+    -inspect(runningPsResponses: List<DockerCliComposePsResponse>) Map<String, DockerCliInspectResponse>
+    -inspectContainer(id: String, inspected: Map<String, DockerCliInspectResponse>) DockerCliInspectResponse
+    -isRunning(psResponse: DockerCliComposePsResponse) boolean
+    -runComposePs() List<DockerCliComposePsResponse>
+    +start(logLevel: LogLevel)
+    +start(logLevel: LogLevel, arguments: List<String>)
+    +stop(timeout: Duration)
+    +stop(timeout: Duration, arguments: List<String>)
+    +up(logLevel: LogLevel)
+    +up(logLevel: LogLevel, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultDockerComposeIntegrationTests["DefaultDockerComposeIntegrationTests"] {
+    -assertThatContainsService(runningServices: List<RunningService>, service: String)
+    -assertThatDoesNotContainService(runningServices: List<RunningService>, service: String)
+    -createComposeFile(tempDir: Path, resource: String) Path
+    -findService(runningServices: List<RunningService>, serviceName: String) RunningService
+    ~shouldWorkWithProfiles(tempDir: Path)
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultDockerComposeTests["DefaultDockerComposeTests"] {
+    -HOST : String
+    -cli : DockerCli
+    ~downRunsDownCommand()
+    ~getRunningServicesReturnsServices()
+    ~getRunningServicesWhenNoHostUsesHostFromContext()
+    ~hasDefinedServicesWhenComposeConfigServicesIsEmptyReturnsFalse()
+    ~hasDefinedServicesWhenComposeConfigServicesIsNotEmptyReturnsTrue()
+    ~startRunsStartCommand()
+    ~stopRunsStopCommand()
+    ~upRunsUpCommand()
+    ~worksWithTruncatedIds()
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultRunningService["DefaultRunningService"] {
+    -composeFile : DockerComposeFile
+    -env : DockerEnv
+    -host : DockerHost
+    -image : ImageReference
+    -labels : Map<String, String>
+    -name : String
+    -origin : Origin
+    -ports : DefaultConnectionPorts
+    ~DefaultRunningService(host: DockerHost, composeFile: DockerComposeFile, composePsResponse: DockerCliComposePsResponse, inspectResponse: DockerCliInspectResponse)
+    +composeFile() DockerComposeFile
+    +env() Map<String, String>
+    +getOrigin() Origin
+    +host() String
+    +image() ImageReference
+    +labels() Map<String, String>
+    +name() String
+    +ports() ConnectionPorts
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DefaultRunningServiceTests["DefaultRunningServiceTests"] {
+    -composeFile : DockerComposeFile
+    -runningService : DefaultRunningService
+    ~temp : File
+    -createComposeFile() DockerComposeFile
+    -createRunningService(psResponseHasImage: boolean) DefaultRunningService
+    ~envReturnsEnvFromInspectResponse()
+    ~getOriginReturnsOrigin()
+    ~hostReturnsHost()
+    ~imageReturnsImageFromPsResponse()
+    ~imageWhenUsingEarlierDockerVersionReturnsImageFromInspectResult()
+    ~labelReturnsLabelsFromInspectResponse()
+    ~nameReturnsNameFromPsResponse()
+    ~portsReturnsPortsFromInspectResponse()
+    ~setup()
+    ~toStringReturnsServiceName()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCli["DockerCli"] {
+    -composeVersion : ComposeVersion
+    -dockerCommands : DockerCommands
+    -dockerCommandsCache : Map<File, DockerCommands>
+    -dockerComposeOptions : DockerComposeOptions
+    -logger : Log
+    -processRunner : ProcessRunner
+    ~DockerCli(workingDirectory: File, dockerComposeOptions: DockerComposeOptions)
+    -createCommand(type: Type) List<String>
+    -createOutputConsumer(logLevel: LogLevel) Consumer<String>
+    ~getDockerComposeFile() DockerComposeFile
+    ~run(dockerCommand: DockerCliCommand<R>) R
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommand["DockerCli.DockerCommand"] {
+    -command : List<String>
+    -version : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommands["DockerCli.DockerCommands"] {
+    -dockerCommand : DockerCommand
+    -dockerComposeCommand : DockerCommand
+    ~DockerCommands(processRunner: ProcessRunner)
+    ~get(type: Type) DockerCommand
+    -getDockerCommand(processRunner: ProcessRunner) DockerCommand
+    -getDockerComposeCommand(processRunner: ProcessRunner) DockerCommand
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCli_DockerComposeOptions["DockerCli.DockerComposeOptions"] {
+    -activeProfiles : Set<String>
+    -arguments : List<String>
+    -composeFile : DockerComposeFile
+    ~none() DockerComposeOptions
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand["DockerCliCommand"] {
+    <<abstract>>
+    -command : Function<ComposeVersion, List<String>>
+    -listResponse : boolean
+    -logLevel : LogLevel
+    -responseType : Class<?>
+    -type : Type
+    -DockerCliCommand(type: Type, logLevel: LogLevel, responseType: Class<?>, listResponse: boolean)
+    -DockerCliCommand(type: Type, logLevel: LogLevel, responseType: Class<?>, listResponse: boolean, command: Function<ComposeVersion, List<String>>)
+    -DockerCliCommand(type: Type, responseType: Class<?>, listResponse: boolean)
+    ~deserialize(json: String) R
+    +equals(obj: Object) boolean
+    ~getCommand(composeVersion: ComposeVersion) List<String>
+    ~getLogLevel() LogLevel
+    ~getType() Type
+    +hashCode() int
+    #join(command: Collection<String>, args: Collection<String>) String[]
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeConfig["DockerCliCommand.ComposeConfig"] {
+    ~ComposeConfig()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeDown["DockerCliCommand.ComposeDown"] {
+    ~ComposeDown(timeout: Duration, arguments: List<String>)
+    -getCommand(timeout: Duration, arguments: List<String>) String[]
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposePs["DockerCliCommand.ComposePs"] {
+    -WITHOUT_ORPHANS : List<String>
+    -WITH_ORPHANS : List<String>
+    ~ComposePs()
+    -getPsCommand(composeVersion: ComposeVersion) List<String>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeStart["DockerCliCommand.ComposeStart"] {
+    ~ComposeStart(logLevel: LogLevel, arguments: List<String>)
+    -getCommand(arguments: List<String>) String[]
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeStop["DockerCliCommand.ComposeStop"] {
+    ~ComposeStop(timeout: Duration, arguments: List<String>)
+    -getCommand(timeout: Duration, arguments: List<String>) String[]
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeUp["DockerCliCommand.ComposeUp"] {
+    ~ComposeUp(logLevel: LogLevel, arguments: List<String>)
+    -getCommand(arguments: List<String>) String[]
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion["DockerCliCommand.ComposeVersion"] {
+    ~UNKNOWN : ComposeVersion
+    -major : int
+    -minor : int
+    ~isLessThan(major: int, minor: int) boolean
+    ~of(value: String) ComposeVersion
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_Context["DockerCliCommand.Context"] {
+    ~Context()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_Inspect["DockerCliCommand.Inspect"] {
+    ~Inspect(ids: Collection<String>)
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommand_Type["DockerCliCommand.Type"]
+  class java_org_springframework_boot_docker_compose_core_DockerCliCommandTests["DockerCliCommandTests"] {
+    -COMPOSE_VERSION : ComposeVersion
+    ~composeConfig()
+    ~composeDown()
+    ~composePs()
+    ~composePsWhenLessThanV224()
+    ~composeStart()
+    ~composeStop()
+    ~composeUp()
+    ~composeVersionTests()
+    ~context()
+    ~inspect()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposeConfigResponse["DockerCliComposeConfigResponse"] {
+    -name : String
+    -services : Map<String, DockerCliComposeConfigResponse.Service>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposeConfigResponse_Service["DockerCliComposeConfigResponse.Service"] {
+    -image : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposeConfigResponseTests["DockerCliComposeConfigResponseTests"] {
+    ~deserializeJson()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposePsResponse["DockerCliComposePsResponse"] {
+    -id : String
+    -image : String
+    -name : String
+    -state : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposePsResponseTests["DockerCliComposePsResponseTests"] {
+    ~deserializeJson()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposeVersionResponse["DockerCliComposeVersionResponse"] {
+    -version : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliComposeVersionResponseTests["DockerCliComposeVersionResponseTests"] {
+    ~deserializeJson()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliContextResponse["DockerCliContextResponse"] {
+    -current : boolean
+    -dockerEndpoint : String
+    -name : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliContextResponseTests["DockerCliContextResponseTests"] {
+    ~deserializeJson()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse["DockerCliInspectResponse"] {
+    -config : DockerCliInspectResponse.Config
+    -hostConfig : DockerCliInspectResponse.HostConfig
+    -id : String
+    -networkSettings : DockerCliInspectResponse.NetworkSettings
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse_Config["DockerCliInspectResponse.Config"] {
+    -env : List<String>
+    -exposedPorts : Map<String, ExposedPort>
+    -image : String
+    -labels : Map<String, String>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse_ExposedPort["DockerCliInspectResponse.ExposedPort"]
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse_HostConfig["DockerCliInspectResponse.HostConfig"] {
+    -networkMode : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse_HostPort["DockerCliInspectResponse.HostPort"] {
+    -hostIp : String
+    -hostPort : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponse_NetworkSettings["DockerCliInspectResponse.NetworkSettings"] {
+    -ports : Map<String, List<HostPort>>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliInspectResponseTests["DockerCliInspectResponseTests"] {
+    ~deserializeJson()
+    -linkedMapOf() LinkedHashMap<K, V>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCliIntegrationTests["DockerCliIntegrationTests"] {
+    -tempDir : Path
+    -createComposeFile(resource: String) File
+    -createComposeFiles() List<File>
+    -quietComposeDown(cli: DockerCli)
+    ~runBasicCommand()
+    ~runLifecycle()
+    ~shouldWorkWithMultipleComposeFiles()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerCompose["DockerCompose"] {
+    <<interface>>
+    ~FORCE_STOP : Duration
+    ~down(timeout: Duration)
+    ~down(timeout: Duration, arguments: List<String>)
+    ~get(file: DockerComposeFile, hostname: String, activeProfiles: Set<String>) DockerCompose
+    ~get(file: DockerComposeFile, hostname: String, activeProfiles: Set<String>, arguments: List<String>) DockerCompose
+    ~getRunningServices() List<RunningService>
+    ~hasDefinedServices() boolean
+    ~start(logLevel: LogLevel)
+    ~start(logLevel: LogLevel, arguments: List<String>)
+    ~stop(timeout: Duration)
+    ~stop(timeout: Duration, arguments: List<String>)
+    ~up(logLevel: LogLevel)
+    ~up(logLevel: LogLevel, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerComposeFile["DockerComposeFile"] {
+    -SEARCH_ORDER : List<String>
+    -files : List<File>
+    -DockerComposeFile(files: List<File>)
+    +equals(obj: Object) boolean
+    +find(workingDirectory: File) DockerComposeFile
+    +getFiles() List<File>
+    +hashCode() int
+    +of(file: File) DockerComposeFile
+    +of(files: Collection<? extends File>) DockerComposeFile
+    -toCanonicalFile(file: File) File
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerComposeFileTests["DockerComposeFileTests"] {
+    ~temp : File
+    -createComposeFile(name: String) DockerComposeFile
+    -createTempFile(name: String) File
+    ~findFindsSingleFile()
+    ~findWhenMultipleFilesPicksBest()
+    ~findWhenNoComposeFilesReturnsNull()
+    ~findWhenWorkingDirectoryDoesNotExistReturnsNull()
+    ~findWhenWorkingDirectoryIsNotDirectoryThrowsException()
+    ~hashCodeAndEquals()
+    ~ofReturnsDockerComposeFile()
+    ~ofWhenFileDoesNotExistThrowsException()
+    ~ofWhenFileIsNotFileThrowsException()
+    ~ofWhenFileIsNullThrowsException()
+    ~ofWithMultipleFilesReturnsDockerComposeFile()
+    ~toStringReturnsFileName()
+    ~toStringReturnsFileNameList()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerComposeOrigin["DockerComposeOrigin"] {
+    -composeFile : DockerComposeFile
+    -serviceName : String
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerComposeOriginTests["DockerComposeOriginTests"] {
+    ~temp : File
+    -createTempComposeFile() DockerComposeFile
+    -createTempFile(filename: String) File
+    ~equalsAndHashcode()
+    ~hasToString()
+    ~hasToStringWithMultipleFiles()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerEnv["DockerEnv"] {
+    -map : Map<String, String>
+    ~DockerEnv(env: List<String>)
+    ~asMap() Map<String, String>
+    -parse(env: List<String>) Map<String, String>
+    -parseEntry(entry: String) Entry
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerEnv_Entry["DockerEnv.Entry"] {
+    -key : String
+    -value : String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerEnvTests["DockerEnvTests"] {
+    ~createParsesEnv()
+    ~createWhenEnvIsEmptyReturnsEmpty()
+    ~createWhenEnvIsNullReturnsEmpty()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerException["DockerException"] {
+    <<abstract>>
+    +DockerException(message: String)
+    +DockerException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerHost["DockerHost"] {
+    -LOCALHOST : String
+    -host : String
+    -DockerHost(host: String)
+    +equals(obj: Object) boolean
+    -fromCurrentContext(contextsSupplier: Supplier<List<DockerCliContextResponse>>) String
+    -fromDockerHostEnv(systemEnv: Function<String, String>) String
+    -fromEndpoint(endpoint: String) String
+    -fromServicesHostEnv(systemEnv: Function<String, String>) String
+    -fromUri(uri: URI) String
+    ~get(host: String, contextsSupplier: Supplier<List<DockerCliContextResponse>>) DockerHost
+    ~get(host: String, systemEnv: Function<String, String>, contextsSupplier: Supplier<List<DockerCliContextResponse>>) DockerHost
+    -getCurrentContext(candidates: List<DockerCliContextResponse>) DockerCliContextResponse
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerHostTests["DockerHostTests"] {
+    -HTTPS_HOST : String
+    -HTTP_HOST : String
+    -LINUX_HOST : String
+    -MAC_HOST : String
+    -NO_CONTEXT : Supplier<List<DockerCliContextResponse>>
+    -NO_SYSTEM_ENV : Function<String, String>
+    -TCP_HOST : String
+    -WINDOWS_HOST : String
+    -WSL_HOST : String
+    ~getWhenContextHasMultiple()
+    ~getWhenHasHost()
+    ~getWhenHasHttpContext()
+    ~getWhenHasHttpDockerHostEnv()
+    ~getWhenHasHttpsContext()
+    ~getWhenHasHttpsDockerHostEnv()
+    ~getWhenHasLinuxContext()
+    ~getWhenHasLinuxDockerHostEnv()
+    ~getWhenHasMacContext()
+    ~getWhenHasMacDockerHostEnv()
+    ~getWhenHasNone()
+    ~getWhenHasServiceHostEnv()
+    ~getWhenHasTcpContext()
+    ~getWhenHasTcpDockerHostEnv()
+    ~getWhenHasWindowsContext()
+    ~getWhenHasWindowsDockerHostEnv()
+    ~getWhenHasWslContext()
+    ~getWhenHasWslDockerHostEnv()
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerJson["DockerJson"] {
+    -objectMapper : ObjectMapper
+    -DockerJson()
+    ~deserialize(json: String, type: Class<T>) T
+    -deserialize(json: String, type: JavaType) T
+    ~deserializeToList(json: String, itemType: Class<T>) List<T>
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerJsonTests["DockerJsonTests"] {
+    ~deserializeToListWhenArray()
+    ~deserializeToListWhenMultipleLines()
+    ~deserializeWhenLowerCase()
+    ~deserializeWhenSentenceCase()
+    ~shouldBeLocaleAgnostic()
+    -withLocale(locale: Locale, runnable: Runnable)
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerJsonTests_TestLowercaseResponse["DockerJsonTests.TestLowercaseResponse"] {
+    -integer : int
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerJsonTests_TestResponse["DockerJsonTests.TestResponse"] {
+    -value : int
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerNotRunningException["DockerNotRunningException"] {
+    -errorOutput : String
+    ~DockerNotRunningException(errorOutput: String, cause: Throwable)
+    +getErrorOutput() String
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerOutputParseException["DockerOutputParseException"] {
+    ~DockerOutputParseException(json: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_docker_compose_core_DockerProcessStartException["DockerProcessStartException"] {
+    ~DockerProcessStartException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_docker_compose_core_ImageName["ImageName"] {
+    -DEFAULT_DOMAIN : String
+    -LEGACY_DOMAIN : String
+    -OFFICIAL_REPOSITORY_NAME : String
+    -domain : String
+    -name : String
+    -string : String
+    ~ImageName(domain: String, path: String)
+    +equals(obj: Object) boolean
+    ~getDomain() String
+    -getDomainOrDefault(domain: String) String
+    ~getName() String
+    -getNameWithDefaultPath(domain: String, name: String) String
+    +hashCode() int
+    ~of(value: String) ImageName
+    ~parseDomain(value: String) String
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_ImageNameTests["ImageNameTests"] {
+    ~hashCodeAndEquals()
+    ~ofWhenContainsUppercaseThrowsException()
+    ~ofWhenDomainAndNameCreatesImageName()
+    ~ofWhenDomainNameAndPortCreatesImageName()
+    ~ofWhenLegacyDomainUsesNewDomain()
+    ~ofWhenLocalhostDomainAndPathCreatesImageName()
+    ~ofWhenLocalhostDomainCreatesImageName()
+    ~ofWhenLocalhostNameCreatesImageName()
+    ~ofWhenNameIncludeDigestThrowsException()
+    ~ofWhenNameIncludesTagThrowsException()
+    ~ofWhenNameIsEmptyThrowsException()
+    ~ofWhenNameIsNullThrowsException()
+    ~ofWhenNameOnlyCreatesImageName()
+    ~ofWhenNameWithLongPathCreatesImageName()
+    ~ofWhenSimpleNameAndPortCreatesImageName()
+    ~ofWhenSimplePathAndPortCreatesImageName()
+    ~ofWhenSlashedNameCreatesImageName()
+  }
+  class java_org_springframework_boot_docker_compose_core_ImageReference["ImageReference"] {
+    -digest : String
+    -name : ImageName
+    -string : String
+    -tag : String
+    -ImageReference(name: ImageName, tag: String, digest: String)
+    -buildString(name: String, tag: String, digest: String) String
+    +equals(obj: Object) boolean
+    +getDigest() String
+    +getDomain() String
+    +getName() String
+    +getTag() String
+    +hashCode() int
+    +of(value: String) ImageReference
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_ImageReferenceTests["ImageReferenceTests"] {
+    ~equalsAndHashCode()
+    ~ofCustomDomain()
+    ~ofCustomDomainAndPort()
+    ~ofCustomDomainAndPortWithTag()
+    ~ofDomainPortAndTag()
+    ~ofLegacyDomain()
+    ~ofLibrarySlashName()
+    ~ofNameAndDigest()
+    ~ofNameAndTag()
+    ~ofNameAndTagAndDigest()
+    ~ofSimpleName()
+    ~ofSimpleNameWithSingleCharacterSuffix()
+    ~ofSlashName()
+    ~ofWhenHasIllegalCharacterThrowsException()
+    ~ofWhenImageNameIsVeryLongAndHasIllegalCharacterThrowsException()
+  }
+  class java_org_springframework_boot_docker_compose_core_ProcessExitException["ProcessExitException"] {
+    -command : String[]
+    -exitCode : int
+    -stdErr : String
+    -stdOut : String
+    ~ProcessExitException(exitCode: int, command: String[], stdOut: String, stdErr: String)
+    ~ProcessExitException(exitCode: int, command: String[], stdOut: String, stdErr: String, cause: Throwable)
+    -buildMessage(exitCode: int, command: String[], stdOut: String, strErr: String) String
+    ~getCommand() String[]
+    ~getExitCode() int
+    ~getStdErr() String
+    ~getStdOut() String
+  }
+  class java_org_springframework_boot_docker_compose_core_ProcessRunner["ProcessRunner"] {
+    -MAC_OS : boolean
+    -USR_LOCAL_BIN : String
+    -logger : Log
+    -workingDirectory : File
+    ~ProcessRunner()
+    ~ProcessRunner(workingDirectory: File)
+    ~run() String
+    ~run(outputConsumer: Consumer<String>) String
+    -startProcess(command: String[]) Process
+    -waitForProcess(process: Process) int
+  }
+  class java_org_springframework_boot_docker_compose_core_ProcessRunner_ReaderThread["ProcessRunner.ReaderThread"] {
+    -latch : CountDownLatch
+    -output : StringBuilder
+    -outputConsumer : Consumer<String>
+    -source : InputStream
+    ~ReaderThread(source: InputStream, name: String, outputConsumer: Consumer<String>)
+    +run()
+    +toString() String
+  }
+  class java_org_springframework_boot_docker_compose_core_ProcessRunnerTests["ProcessRunnerTests"] {
+    -processRunner : ProcessRunner
+    ~run()
+    ~runWhenHasOutputConsumer()
+    ~runWhenProcessDoesNotStart()
+    ~runWhenProcessReturnsNonZeroExitCode()
+  }
+  class java_org_springframework_boot_docker_compose_core_ProcessStartException["ProcessStartException"] {
+    ~ProcessStartException(command: String[], ex: IOException)
+  }
+  class java_org_springframework_boot_docker_compose_core_Regex["Regex"] {
+    ~DIGEST : Pattern
+    ~DOMAIN : Pattern
+    ~PATH : Pattern
+    -PATH_COMPONENT : Regex
+    ~TAG : Pattern
+    -value : String
+    -Regex(value: CharSequence)
+    +charAt(index: int) char
+    ~compile() Pattern
+    -group() Regex
+    +length() int
+    -of() Regex
+    -oneOf() Regex
+    -oneOrMoreTimes() Regex
+    +subSequence(start: int, end: int) CharSequence
+    +toString() String
+    -zeroOrOnce() Regex
+  }
+  class java_org_springframework_boot_docker_compose_core_RunningService["RunningService"] {
+    <<interface>>
+    ~composeFile() DockerComposeFile
+    ~env() Map<String, String>
+    ~host() String
+    ~image() ImageReference
+    ~labels() Map<String, String>
+    ~name() String
+    ~ports() ConnectionPorts
+  }
+  java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts --> java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts_ContainerPort : mappings
+  java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts ..|> java_org_springframework_boot_docker_compose_core_ConnectionPorts
+  java_org_springframework_boot_docker_compose_core_DefaultDockerCompose --> java_org_springframework_boot_docker_compose_core_DockerCli : cli
+  java_org_springframework_boot_docker_compose_core_DefaultDockerCompose --> java_org_springframework_boot_docker_compose_core_DockerHost : hostname
+  java_org_springframework_boot_docker_compose_core_DefaultDockerCompose ..|> java_org_springframework_boot_docker_compose_core_DockerCompose
+  java_org_springframework_boot_docker_compose_core_DefaultDockerComposeTests --> java_org_springframework_boot_docker_compose_core_DockerCli : cli
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService --> java_org_springframework_boot_docker_compose_core_DefaultConnectionPorts : ports
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService --> java_org_springframework_boot_docker_compose_core_DockerComposeFile : composeFile
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService --> java_org_springframework_boot_docker_compose_core_DockerEnv : env
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService --> java_org_springframework_boot_docker_compose_core_DockerHost : host
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService --> java_org_springframework_boot_docker_compose_core_ImageReference : image
+  java_org_springframework_boot_docker_compose_core_DefaultRunningService ..|> java_org_springframework_boot_docker_compose_core_RunningService
+  java_org_springframework_boot_docker_compose_core_DefaultRunningServiceTests --> java_org_springframework_boot_docker_compose_core_DefaultRunningService : runningService
+  java_org_springframework_boot_docker_compose_core_DefaultRunningServiceTests --> java_org_springframework_boot_docker_compose_core_DockerComposeFile : composeFile
+  java_org_springframework_boot_docker_compose_core_DockerCli --> java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommands : dockerCommands
+  java_org_springframework_boot_docker_compose_core_DockerCli --> java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommands : dockerCommandsCache
+  java_org_springframework_boot_docker_compose_core_DockerCli --> java_org_springframework_boot_docker_compose_core_DockerCli_DockerComposeOptions : dockerComposeOptions
+  java_org_springframework_boot_docker_compose_core_DockerCli --> java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion : composeVersion
+  java_org_springframework_boot_docker_compose_core_DockerCli --> java_org_springframework_boot_docker_compose_core_ProcessRunner : processRunner
+  java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommands --> java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommand : dockerCommand
+  java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommands --> java_org_springframework_boot_docker_compose_core_DockerCli_DockerCommand : dockerComposeCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand --> java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion : command
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeConfig --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeDown --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposePs --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeStart --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeStop --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeUp --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion --* java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion : UNKNOWN
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_Context --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommand_Inspect --|> java_org_springframework_boot_docker_compose_core_DockerCliCommand
+  java_org_springframework_boot_docker_compose_core_DockerCliCommandTests --> java_org_springframework_boot_docker_compose_core_DockerCliCommand_ComposeVersion : COMPOSE_VERSION
+  java_org_springframework_boot_docker_compose_core_DockerHostTests --> java_org_springframework_boot_docker_compose_core_DockerCliContextResponse : NO_CONTEXT
+  java_org_springframework_boot_docker_compose_core_DockerNotRunningException --|> java_org_springframework_boot_docker_compose_core_DockerException
+  java_org_springframework_boot_docker_compose_core_DockerOutputParseException --|> java_org_springframework_boot_docker_compose_core_DockerException
+  java_org_springframework_boot_docker_compose_core_DockerProcessStartException --|> java_org_springframework_boot_docker_compose_core_DockerException
+  java_org_springframework_boot_docker_compose_core_ImageReference --> java_org_springframework_boot_docker_compose_core_ImageName : name
+  java_org_springframework_boot_docker_compose_core_ProcessRunnerTests --* java_org_springframework_boot_docker_compose_core_ProcessRunner : processRunner
+  java_org_springframework_boot_docker_compose_core_Regex --> java_org_springframework_boot_docker_compose_core_Regex : PATH_COMPONENT

@@ -1,0 +1,106 @@
+classDiagram
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationListener["PropertiesMigrationListener"] {
+    -logger : Log
+    -report : PropertiesMigrationReport
+    -reported : boolean
+    -loadRepository() ConfigurationMetadataRepository
+    -loadRepository(builder: ConfigurationMetadataRepositoryJsonBuilder) ConfigurationMetadataRepository
+    -logLegacyPropertiesReport()
+    +onApplicationEvent(event: SpringApplicationEvent)
+    -onApplicationPreparedEvent(event: ApplicationPreparedEvent)
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationListenerTests["PropertiesMigrationListenerTests"] {
+    -context : ConfigurableApplicationContext
+    ~closeContext()
+    -createSampleApplication() SpringApplication
+    ~sampleReport(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationListenerTests_TestApplication["PropertiesMigrationListenerTests.TestApplication"]
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport["PropertiesMigrationReport"] {
+    -content : Map<String, LegacyProperties>
+    ~add(name: String, properties: List<PropertyMigration>)
+    -append(report: StringBuilder, content: Map<String, List<PropertyMigration>>)
+    -getContent(extractor: Function<LegacyProperties, List<PropertyMigration>>) Map<String, List<PropertyMigration>>
+    ~getErrorReport() String
+    ~getWarningReport() String
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport_LegacyProperties["PropertiesMigrationReport.LegacyProperties"] {
+    -properties : List<PropertyMigration>
+    ~LegacyProperties(properties: List<PropertyMigration>)
+    ~getRenamed() List<PropertyMigration>
+    ~getUnsupported() List<PropertyMigration>
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReporter["PropertiesMigrationReporter"] {
+    -allProperties : Map<String, ConfigurationMetadataProperty>
+    -environment : ConfigurableEnvironment
+    ~PropertiesMigrationReporter(metadataRepository: ConfigurationMetadataRepository, environment: ConfigurableEnvironment)
+    -addMigration(propertySource: ConfigurationPropertySource, metadataProperty: ConfigurationMetadataProperty, propertyName: ConfigurationPropertyName, mapMigration: boolean, migrations: List<PropertyMigration>)
+    -asConfigurationPropertyName(metadataProperty: ConfigurationMetadataProperty) ConfigurationPropertyName
+    -detectMapValueReplacement(fullId: String) ConfigurationMetadataProperty
+    -determinePropertySourceName(source: ConfigurationPropertySource) String
+    -determineReplacementMetadata(metadata: ConfigurationMetadataProperty) ConfigurationMetadataProperty
+    -getMigrations(propertySource: ConfigurationPropertySource, metadataProperty: ConfigurationMetadataProperty) List<PropertyMigration>
+    -getPropertySourceMigrations(filter: Predicate<ConfigurationMetadataProperty>) Map<String, List<PropertyMigration>>
+    -getPropertySourceMigrations(metadataProperties: List<ConfigurationMetadataProperty>) Map<String, List<PropertyMigration>>
+    -getPropertySourcesAsMap() Map<String, ConfigurationPropertySource>
+    ~getReport() PropertiesMigrationReport
+    -hasSameName(property: ConfigurationProperty, replacement: ConfigurationMetadataProperty) boolean
+    -isMapType(property: ConfigurationMetadataProperty) boolean
+    -mapPropertiesWithReplacement(report: PropertiesMigrationReport, name: String, properties: List<PropertyMigration>) PropertySource<?>
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReporter_NameTrackingPropertySource["PropertiesMigrationReporter.NameTrackingPropertySource"] {
+    -accessedNames : Set<String>
+    ~NameTrackingPropertySource()
+    +getProperty(name: String) Object
+    ~isPlaceholderThatAccessesName(value: Object, name: String) boolean
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReporterTests["PropertiesMigrationReporterTests"] {
+    -environment : ConfigurableEnvironment
+    -assertMappedProperty(propertySource: PropertySource<?>, name: String, value: Object, origin: Origin)
+    -createAnalyzer(repository: ConfigurationMetadataRepository) PropertiesMigrationReporter
+    -createErrorReport(repository: ConfigurationMetadataRepository) String
+    -createWarningReport(repository: ConfigurationMetadataRepository) String
+    ~directCircularReference()
+    ~durationTypeIsHandledTransparently()
+    ~errorReport()
+    ~errorReportNoReplacement()
+    -getOrigin(propertySource: PropertySource<?>, name: String) Origin
+    ~invalidNameHandledGracefully()
+    ~invalidReplacementHandled()
+    -loadPropertySource(name: String, path: String) PropertySource<?>
+    -loadRepository() ConfigurationMetadataRepository
+    ~mapPropertiesDeprecatedNoReplacement()
+    ~mapPropertiesDeprecatedWithReplacement()
+    ~mapPropertiesDeprecatedWithReplacementRelaxedBindingCamelCase()
+    ~mapPropertiesDeprecatedWithReplacementRelaxedBindingUnderscore()
+    -mapToNames(sources: PropertySources) List<String>
+    ~reasonIsProvidedIfPropertyCouldNotBeRenamed()
+    ~replacementKeysAreRemapped()
+    ~reportIsNullWithNoMatchingKeys()
+    ~warningReport()
+    ~warningReportReplacedWithSameRelaxedName()
+  }
+  class java_org_springframework_boot_context_properties_migrator_PropertyMigration["PropertyMigration"] {
+    +COMPARATOR : Comparator<PropertyMigration>
+    -compatibleType : boolean
+    -lineNumber : Integer
+    -mapMigration : boolean
+    -metadata : ConfigurationMetadataProperty
+    -property : ConfigurationProperty
+    -replacementMetadata : ConfigurationMetadataProperty
+    ~PropertyMigration(property: ConfigurationProperty, metadata: ConfigurationMetadataProperty, replacementMetadata: ConfigurationMetadataProperty, mapMigration: boolean)
+    -determineCompatibleType(metadata: ConfigurationMetadataProperty, replacementMetadata: ConfigurationMetadataProperty) boolean
+    -determineLineNumber(property: ConfigurationProperty) Integer
+    ~determineReason() String
+    -determineType(metadata: ConfigurationMetadataProperty) String
+    ~getLineNumber() Integer
+    ~getMetadata() ConfigurationMetadataProperty
+    -getNewMapPropertyName(property: ConfigurationProperty, metadata: ConfigurationMetadataProperty, replacement: ConfigurationMetadataProperty) ConfigurationPropertyName
+    ~getNewPropertyName() String
+    ~getProperty() ConfigurationProperty
+    ~isCompatibleType() boolean
+  }
+  java_org_springframework_boot_context_properties_migrator_PropertiesMigrationListener --> java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport : report
+  java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport --> java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport_LegacyProperties : content
+  java_org_springframework_boot_context_properties_migrator_PropertiesMigrationReport_LegacyProperties --> java_org_springframework_boot_context_properties_migrator_PropertyMigration : properties
+  java_org_springframework_boot_context_properties_migrator_PropertyMigration --> java_org_springframework_boot_context_properties_migrator_PropertyMigration : COMPARATOR

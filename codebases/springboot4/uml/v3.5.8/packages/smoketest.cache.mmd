@@ -1,0 +1,41 @@
+classDiagram
+  class java_smoketest_cache_CacheManagerCheck["CacheManagerCheck"] {
+    -cacheManager : CacheManager
+    -logger : Log
+    +CacheManagerCheck(cacheManager: CacheManager)
+    +run()
+  }
+  class java_smoketest_cache_Country["Country"] {
+    -code : String
+    +Country(code: String)
+    +equals(o: Object) boolean
+    +getCode() String
+    +hashCode() int
+  }
+  class java_smoketest_cache_CountryRepository["CountryRepository"] {
+    +findByCode(code: String) Country
+  }
+  class java_smoketest_cache_SampleCacheApplication["SampleCacheApplication"] {
+    +main(args: String[])
+  }
+  class java_smoketest_cache_SampleCacheApplicationRedisTests["SampleCacheApplicationRedisTests"] {
+    -cacheManager : CacheManager
+    -countryRepository : CountryRepository
+    -redis : RedisContainer
+    ~validateCache()
+  }
+  class java_smoketest_cache_SampleCacheApplicationTests["SampleCacheApplicationTests"] {
+    -cacheManager : CacheManager
+    -countryRepository : CountryRepository
+    ~validateCache()
+  }
+  class java_smoketest_cache_SampleClient["SampleClient"] {
+    -SAMPLE_COUNTRY_CODES : List<String>
+    -countryService : CountryRepository
+    -random : Random
+    ~SampleClient(countryService: CountryRepository)
+    ~retrieveCountry()
+  }
+  java_smoketest_cache_SampleCacheApplicationRedisTests --> java_smoketest_cache_CountryRepository : countryRepository
+  java_smoketest_cache_SampleCacheApplicationTests --> java_smoketest_cache_CountryRepository : countryRepository
+  java_smoketest_cache_SampleClient --> java_smoketest_cache_CountryRepository : countryService

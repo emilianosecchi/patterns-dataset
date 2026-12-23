@@ -1,0 +1,184 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_neo4j_ConfigBuilderCustomizer["ConfigBuilderCustomizer"] {
+    <<interface>>
+    ~customize(configBuilder: ConfigBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfiguration["Neo4jAutoConfiguration"] {
+    -applyEncryptionAndTrustSettings(builder: Config.ConfigBuilder, securityProperties: Neo4jProperties.Security)
+    -configureDriverSettings(builder: Config.ConfigBuilder, properties: Neo4jProperties, withEncryptionAndTrustSettings: boolean)
+    -configurePoolSettings(builder: Config.ConfigBuilder, pool: Pool)
+    -createTrustStrategy(securityProperties: Neo4jProperties.Security, propertyName: String, strategy: Security.TrustStrategy) TrustStrategy
+    -isSimpleScheme(scheme: String) boolean
+    ~mapDriverConfig(properties: Neo4jProperties, connectionDetails: Neo4jConnectionDetails, customizers: List<ConfigBuilderCustomizer>) Config
+    -mapTrustStrategy(securityProperties: Neo4jProperties.Security) Config.TrustStrategy
+    ~neo4jConnectionDetails(properties: Neo4jProperties, authTokenManager: ObjectProvider<AuthTokenManager>) PropertiesNeo4jConnectionDetails
+    +neo4jDriver(properties: Neo4jProperties, environment: Environment, connectionDetails: Neo4jConnectionDetails, configBuilderCustomizers: ObjectProvider<ConfigBuilderCustomizer>) Driver
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfiguration_PropertiesNeo4jConnectionDetails["Neo4jAutoConfiguration.PropertiesNeo4jConnectionDetails"] {
+    -authTokenManager : AuthTokenManager
+    -properties : Neo4jProperties
+    ~PropertiesNeo4jConnectionDetails(properties: Neo4jProperties, authTokenManager: AuthTokenManager)
+    +getAuthToken() AuthToken
+    +getAuthTokenManager() AuthTokenManager
+    +getUri() URI
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests["Neo4jAutoConfigurationIntegrationTests"] {
+    -neo4j : Neo4jContainer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithCustomConnectionDetailsIgnoresAuthTokenManager["Neo4jAutoConfigurationIntegrationTests.DriverWithCustomConnectionDetailsIgnoresAuthTokenManager"] {
+    -driver : Driver
+    ~driverCanHandleRequest()
+    ~neo4jProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithCustomConnectionDetailsIgnoresAuthTokenManager_TestConfiguration["Neo4jAutoConfigurationIntegrationTests.DriverWithCustomConnectionDetailsIgnoresAuthTokenManager.TestConfiguration"] {
+    ~authTokenManager() AuthTokenManager
+    ~connectionDetails() Neo4jConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithDefaultAuthToken["Neo4jAutoConfigurationIntegrationTests.DriverWithDefaultAuthToken"] {
+    -driver : Driver
+    ~driverCanHandleRequest()
+    ~neo4jProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithDefaultAuthToken_TestConfiguration["Neo4jAutoConfigurationIntegrationTests.DriverWithDefaultAuthToken.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithDynamicAuthToken["Neo4jAutoConfigurationIntegrationTests.DriverWithDynamicAuthToken"] {
+    -driver : Driver
+    ~driverCanHandleRequest()
+    ~neo4jProperties(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationIntegrationTests_DriverWithDynamicAuthToken_TestConfiguration["Neo4jAutoConfigurationIntegrationTests.DriverWithDynamicAuthToken.TestConfiguration"] {
+    ~authTokenManager() AuthTokenManager
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfigurationTests["Neo4jAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~authenticationShouldDefaultToNone()
+    ~authenticationWithAuthTokenManagerAndUsernameShouldProvideAuthTokenManger()
+    ~authenticationWithBothUsernameAndKerberosShouldNotBeAllowed()
+    ~authenticationWithKerberosTicketShouldEnableKerberos()
+    ~authenticationWithUsernameAndRealmShouldEnableBasicAuth()
+    ~authenticationWithUsernameShouldEnableBasicAuth()
+    ~connectionTimeout()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~determineServerUriWithCustomUriShouldOverrideDefault()
+    ~driverConfigShouldBeConfiguredToUseUseSpringJclLogging()
+    ~driverNotConfiguredWithoutDriverApi()
+    ~driverShouldInvokeConfigBuilderCustomizers()
+    ~driverShouldNotRequireUri()
+    -mapDriverConfig(properties: Neo4jProperties) Config
+    ~maxTransactionRetryTime()
+    ~poolWithConnectionAcquisitionTimeout()
+    ~poolWithIdleTimeBeforeConnectionTest()
+    ~poolWithLogLeakedSessions()
+    ~poolWithMaxConnectionLifetime()
+    ~poolWithMaxConnectionPoolSize()
+    ~poolWithMetricsEnabled()
+    ~securityWitHostnameVerificationEnabled()
+    ~securityWithCustomCertificates(directory: File)
+    ~securityWithCustomCertificatesShouldFailWithoutCertificate()
+    ~securityWithEncrypted()
+    ~securityWithTrustAllCertificates()
+    ~securityWithTrustSignedCertificates()
+    ~securityWithTrustSystemCertificates()
+    ~shouldUseCustomConnectionDetailsWhenDefined()
+    ~uriShouldDefaultToLocalhost()
+    ~uriWithAdvancedSchemesAreDetected(scheme: String)
+    ~uriWithInvalidSchemesAreDetected(invalidScheme: String)
+    ~uriWithSimpleSchemeAreDetected(scheme: String)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jConnectionDetails["Neo4jConnectionDetails"] {
+    <<interface>>
+    ~getAuthToken() AuthToken
+    ~getAuthTokenManager() AuthTokenManager
+    ~getUri() URI
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties["Neo4jProperties"] {
+    -authentication : Authentication
+    -connectionTimeout : Duration
+    -maxTransactionRetryTime : Duration
+    -pool : Pool
+    -security : Security
+    -uri : URI
+    +getAuthentication() Authentication
+    +getConnectionTimeout() Duration
+    +getMaxTransactionRetryTime() Duration
+    +getPool() Pool
+    +getSecurity() Security
+    +getUri() URI
+    +setConnectionTimeout(connectionTimeout: Duration)
+    +setMaxTransactionRetryTime(maxTransactionRetryTime: Duration)
+    +setUri(uri: URI)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Authentication["Neo4jProperties.Authentication"] {
+    -kerberosTicket : String
+    -password : String
+    -realm : String
+    -username : String
+    +getKerberosTicket() String
+    +getPassword() String
+    +getRealm() String
+    +getUsername() String
+    +setKerberosTicket(kerberosTicket: String)
+    +setPassword(password: String)
+    +setRealm(realm: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Pool["Neo4jProperties.Pool"] {
+    -connectionAcquisitionTimeout : Duration
+    -idleTimeBeforeConnectionTest : Duration
+    -logLeakedSessions : boolean
+    -maxConnectionLifetime : Duration
+    -maxConnectionPoolSize : int
+    -metricsEnabled : boolean
+    +getConnectionAcquisitionTimeout() Duration
+    +getIdleTimeBeforeConnectionTest() Duration
+    +getMaxConnectionLifetime() Duration
+    +getMaxConnectionPoolSize() int
+    +isLogLeakedSessions() boolean
+    +isMetricsEnabled() boolean
+    +setConnectionAcquisitionTimeout(connectionAcquisitionTimeout: Duration)
+    +setIdleTimeBeforeConnectionTest(idleTimeBeforeConnectionTest: Duration)
+    +setLogLeakedSessions(logLeakedSessions: boolean)
+    +setMaxConnectionLifetime(maxConnectionLifetime: Duration)
+    +setMaxConnectionPoolSize(maxConnectionPoolSize: int)
+    +setMetricsEnabled(metricsEnabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Security["Neo4jProperties.Security"] {
+    -certFile : File
+    -encrypted : boolean
+    -hostnameVerificationEnabled : boolean
+    -trustStrategy : TrustStrategy
+    +getCertFile() File
+    +getTrustStrategy() TrustStrategy
+    +isEncrypted() boolean
+    +isHostnameVerificationEnabled() boolean
+    +setCertFile(certFile: File)
+    +setEncrypted(encrypted: boolean)
+    +setHostnameVerificationEnabled(hostnameVerificationEnabled: boolean)
+    +setTrustStrategy(trustStrategy: TrustStrategy)
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Security_TrustStrategy["Neo4jProperties.Security.TrustStrategy"]
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jPropertiesTests["Neo4jPropertiesTests"] {
+    -assertDuration(duration: Duration, expectedValueInMillis: long)
+    ~driverSettingsHaveConsistentDefaults()
+    ~poolSettingsHaveConsistentDefaults()
+    ~securitySettingsHaveConsistentDefaults()
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jSpringJclLogging["Neo4jSpringJclLogging"] {
+    -AUTOMATIC_PREFIX : String
+    +getLog(name: String) Logger
+  }
+  class java_org_springframework_boot_autoconfigure_neo4j_Neo4jSpringJclLogging_SpringJclLogger["Neo4jSpringJclLogging.SpringJclLogger"] {
+    -delegate : Log
+    ~SpringJclLogger(delegate: Log)
+    +debug(format: String)
+    +debug(message: String, throwable: Throwable)
+    +error(message: String, cause: Throwable)
+    +info(format: String)
+    +isDebugEnabled() boolean
+    +isTraceEnabled() boolean
+    +trace(format: String)
+    +warn(format: String)
+    +warn(message: String, cause: Throwable)
+  }
+  java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfiguration_PropertiesNeo4jConnectionDetails --> java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties : properties
+  java_org_springframework_boot_autoconfigure_neo4j_Neo4jAutoConfiguration_PropertiesNeo4jConnectionDetails ..|> java_org_springframework_boot_autoconfigure_neo4j_Neo4jConnectionDetails
+  java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Security --> java_org_springframework_boot_autoconfigure_neo4j_Neo4jProperties_Security_TrustStrategy : trustStrategy

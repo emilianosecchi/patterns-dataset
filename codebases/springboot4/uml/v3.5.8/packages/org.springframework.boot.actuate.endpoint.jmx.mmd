@@ -1,0 +1,220 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean["EndpointMBean"] {
+    -REACTOR_PRESENT : boolean
+    -classLoader : ClassLoader
+    -endpoint : ExposableJmxEndpoint
+    -info : MBeanInfo
+    -operations : Map<String, JmxOperation>
+    -responseMapper : JmxOperationResponseMapper
+    ~EndpointMBean(responseMapper: JmxOperationResponseMapper, classLoader: ClassLoader, endpoint: ExposableJmxEndpoint)
+    -getArguments(parameterNames: String[], params: Object[]) Map<String, Object>
+    +getAttribute(attribute: String) Object
+    +getAttributes(attributes: String[]) AttributeList
+    +getMBeanInfo() MBeanInfo
+    -getOperations(endpoint: ExposableJmxEndpoint) Map<String, JmxOperation>
+    +invoke(actionName: String, params: Object[], signature: String[]) Object
+    -invoke(operation: JmxOperation, params: Object[]) Object
+    -overrideThreadContextClassLoader(classLoader: ClassLoader) ClassLoader
+    +setAttribute(attribute: Attribute)
+    +setAttributes(attributes: AttributeList) AttributeList
+    -translateIfNecessary(exception: Exception) Exception
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean_ReactiveHandler["EndpointMBean.ReactiveHandler"] {
+    ~handle(result: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanTests["EndpointMBeanTests"] {
+    -NO_PARAMS : Object[]
+    -NO_SIGNATURE : String[]
+    -endpoint : TestExposableJmxEndpoint
+    -responseMapper : TestJmxOperationResponseMapper
+    -createEndpointMBean() EndpointMBean
+    ~createWhenEndpointIsNullShouldThrowException()
+    ~createWhenResponseMapperIsNullShouldThrowException()
+    ~getAttributeShouldThrowException()
+    ~getAttributesShouldReturnEmptyAttributeList()
+    ~getMBeanInfoShouldReturnMBeanInfo()
+    ~invokeShouldCallResponseMapper()
+    ~invokeShouldInvokeJmxOperation()
+    ~invokeShouldInvokeJmxOperationWithBeanClassLoader()
+    ~invokeWhenActionNameIsNotAnOperationShouldThrowException()
+    ~invokeWhenFluxResultShouldCollectToMonoListAndBlockOnMono()
+    ~invokeWhenMonoResultShouldBlockOnMono()
+    ~invokeWhenOperationFailedShouldTranslateException()
+    ~invokeWhenOperationFailedWithJdkExceptionShouldReuseException()
+    ~invokeWhenOperationIsInvalidShouldThrowException()
+    ~setAttributeShouldThrowException()
+    ~setAttributesShouldReturnEmptyAttributeList()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_EndpointObjectNameFactory["EndpointObjectNameFactory"] {
+    <<interface>>
+    ~getObjectName(endpoint: ExposableJmxEndpoint) ObjectName
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_ExposableJmxEndpoint["ExposableJmxEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapper["JacksonJmxOperationResponseMapper"] {
+    -listType : JavaType
+    -mapType : JavaType
+    -objectMapper : ObjectMapper
+    +JacksonJmxOperationResponseMapper(objectMapper: ObjectMapper)
+    +mapResponse(response: Object) Object
+    +mapResponseType(responseType: Class<?>) Class<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapperTests["JacksonJmxOperationResponseMapperTests"] {
+    -json : BasicJsonTester
+    -mapper : JacksonJmxOperationResponseMapper
+    ~createWhenObjectMapperIsNullShouldUseDefaultObjectMapper()
+    ~createWhenObjectMapperIsSpecifiedShouldUseObjectMapper()
+    ~mapResponseTypeWhenArrayShouldReturnList()
+    ~mapResponseTypeWhenCharSequenceShouldReturnString()
+    ~mapResponseTypeWhenCollectionShouldReturnList()
+    ~mapResponseTypeWhenOtherShouldReturnMap()
+    ~mapResponseWhenArrayShouldReturnJsonArray()
+    ~mapResponseWhenCharSequenceShouldReturnString()
+    ~mapResponseWhenCollectionShouldReturnJsonArray()
+    ~mapResponseWhenNullShouldReturnNull()
+    ~mapResponseWhenOtherShouldReturnMap()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapperTests_ExampleBean["JacksonJmxOperationResponseMapperTests.ExampleBean"] {
+    -name : String
+    +getName() String
+    +setName(name: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporter["JmxEndpointExporter"] {
+    -classLoader : ClassLoader
+    -endpoints : Collection<ExposableJmxEndpoint>
+    -logger : Log
+    -mBeanServer : MBeanServer
+    -objectNameFactory : EndpointObjectNameFactory
+    -registered : Collection<ObjectName>
+    -responseMapper : JmxOperationResponseMapper
+    +JmxEndpointExporter(mBeanServer: MBeanServer, objectNameFactory: EndpointObjectNameFactory, responseMapper: JmxOperationResponseMapper, endpoints: Collection<? extends ExposableJmxEndpoint>)
+    +afterPropertiesSet()
+    +destroy()
+    -getEndpointDescription(endpoint: ExposableJmxEndpoint) String
+    -hasOperations(endpoint: ExposableJmxEndpoint) boolean
+    -register() Collection<ObjectName>
+    -register(endpoint: ExposableJmxEndpoint) ObjectName
+    +setBeanClassLoader(classLoader: ClassLoader)
+    -unregister(objectName: ObjectName)
+    -unregister(objectNames: Collection<ObjectName>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests["JmxEndpointExporterTests"] {
+    -endpoints : List<ExposableJmxEndpoint>
+    -exporter : JmxEndpointExporter
+    -mBeanServer : MBeanServer
+    -objectNameFactory : EndpointObjectNameFactory
+    -responseMapper : JmxOperationResponseMapper
+    ~afterPropertiesSetShouldRegisterMBeans()
+    ~createWhenEndpointsIsNullShouldThrowException()
+    ~createWhenMBeanServerIsNullShouldThrowException()
+    ~createWhenObjectNameFactoryIsNullShouldThrowException()
+    ~createWhenResponseMapperIsNullShouldThrowException()
+    ~destroyShouldUnregisterMBeans()
+    ~registerShouldUseObjectNameFactory()
+    ~registerWhenEndpointHasNoOperationsShouldNotCreateMBean()
+    ~registerWhenObjectNameIsMalformedShouldThrowException()
+    ~registerWhenRegistrationFailsShouldThrowException()
+    ~setup()
+    ~unregisterWhenInstanceNotFoundShouldContinue()
+    ~unregisterWhenUnregisterThrowsExceptionShouldThrowException()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests_TestEndpointObjectNameFactory["JmxEndpointExporterTests.TestEndpointObjectNameFactory"] {
+    +getObjectName(endpoint: ExposableJmxEndpoint) ObjectName
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointsSupplier["JmxEndpointsSupplier"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxOperation["JmxOperation"] {
+    <<interface>>
+    ~getDescription() String
+    ~getName() String
+    ~getOutputType() Class<?>
+    ~getParameters() List<JmxOperationParameter>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationParameter["JmxOperationParameter"] {
+    <<interface>>
+    ~getDescription() String
+    ~getName() String
+    ~getType() Class<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper["JmxOperationResponseMapper"] {
+    <<interface>>
+    ~mapResponse(response: Object) Object
+    ~mapResponseType(responseType: Class<?>) Class<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_MBeanInfoFactory["MBeanInfoFactory"] {
+    -NO_ATTRIBUTES : ModelMBeanAttributeInfo[]
+    -NO_CONSTRUCTORS : ModelMBeanConstructorInfo[]
+    -NO_NOTIFICATIONS : ModelMBeanNotificationInfo[]
+    -responseMapper : JmxOperationResponseMapper
+    ~MBeanInfoFactory(responseMapper: JmxOperationResponseMapper)
+    -getDescription(endpoint: ExposableJmxEndpoint) String
+    -getImpact(operationType: OperationType) int
+    ~getMBeanInfo(endpoint: ExposableJmxEndpoint) MBeanInfo
+    -getMBeanOperation(operation: JmxOperation) ModelMBeanOperationInfo
+    -getMBeanOperations(endpoint: ExposableJmxEndpoint) ModelMBeanOperationInfo[]
+    -getMBeanParameter(parameter: JmxOperationParameter) MBeanParameterInfo
+    -getSignature(parameters: List<JmxOperationParameter>) MBeanParameterInfo[]
+    -getType(outputType: Class<?>) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_MBeanInfoFactoryTests["MBeanInfoFactoryTests"] {
+    -factory : MBeanInfoFactory
+    ~getMBeanInfoShouldReturnMBeanInfo()
+    ~getMBeanInfoShouldUseJmxOperationResponseMapper()
+    ~getMBeanInfoWhenDeleteOperationShouldHaveActionImpact()
+    ~getMBeanInfoWhenReadOperationShouldHaveInfoImpact()
+    ~getMBeanInfoWhenWriteOperationShouldHaveActionImpact()
+    ~getMBeanShouldMapOperationParameters()
+    -mockParameter(name: String, type: Class<?>, description: String) JmxOperationParameter
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_TestExposableJmxEndpoint["TestExposableJmxEndpoint"] {
+    -operations : Collection<JmxOperation>
+    +TestExposableJmxEndpoint()
+    +TestExposableJmxEndpoint(operations: Collection<JmxOperation>)
+    +getDefaultAccess() Access
+    +getEndpointId() EndpointId
+    +getOperations() Collection<JmxOperation>
+    +isEnableByDefault() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperation["TestJmxOperation"] {
+    -invoke : Function<Map<String, Object>, Object>
+    -operationType : OperationType
+    -parameters : List<JmxOperationParameter>
+    +TestJmxOperation()
+    +TestJmxOperation(invoke: Function<Map<String, Object>, Object>)
+    +TestJmxOperation(operationType: OperationType)
+    +TestJmxOperation(parameters: List<JmxOperationParameter>)
+    +getDescription() String
+    +getName() String
+    +getOutputType() Class<?>
+    +getParameters() List<JmxOperationParameter>
+    +getType() OperationType
+    +invoke(context: InvocationContext) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperationResponseMapper["TestJmxOperationResponseMapper"] {
+    +mapResponse(response: Object) Object
+    +mapResponseType(responseType: Class<?>) Class<?>
+  }
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean --> java_org_springframework_boot_actuate_endpoint_jmx_ExposableJmxEndpoint : endpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperation : operations
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBean --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper : responseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanTests --* java_org_springframework_boot_actuate_endpoint_jmx_TestExposableJmxEndpoint : endpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_EndpointMBeanTests --* java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperationResponseMapper : responseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapper ..|> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapperTests --* java_org_springframework_boot_actuate_endpoint_jmx_JacksonJmxOperationResponseMapper : mapper
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporter --> java_org_springframework_boot_actuate_endpoint_jmx_EndpointObjectNameFactory : objectNameFactory
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporter --> java_org_springframework_boot_actuate_endpoint_jmx_ExposableJmxEndpoint : endpoints
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporter --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper : responseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests --> java_org_springframework_boot_actuate_endpoint_jmx_EndpointObjectNameFactory : objectNameFactory
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests --> java_org_springframework_boot_actuate_endpoint_jmx_ExposableJmxEndpoint : endpoints
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests --> java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporter : exporter
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper : responseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_JmxEndpointExporterTests_TestEndpointObjectNameFactory ..|> java_org_springframework_boot_actuate_endpoint_jmx_EndpointObjectNameFactory
+  java_org_springframework_boot_actuate_endpoint_jmx_MBeanInfoFactory --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper : responseMapper
+  java_org_springframework_boot_actuate_endpoint_jmx_MBeanInfoFactoryTests --* java_org_springframework_boot_actuate_endpoint_jmx_MBeanInfoFactory : factory
+  java_org_springframework_boot_actuate_endpoint_jmx_TestExposableJmxEndpoint --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperation : operations
+  java_org_springframework_boot_actuate_endpoint_jmx_TestExposableJmxEndpoint ..|> java_org_springframework_boot_actuate_endpoint_jmx_ExposableJmxEndpoint
+  java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperation --> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationParameter : parameters
+  java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperation ..|> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperation
+  java_org_springframework_boot_actuate_endpoint_jmx_TestJmxOperationResponseMapper ..|> java_org_springframework_boot_actuate_endpoint_jmx_JmxOperationResponseMapper

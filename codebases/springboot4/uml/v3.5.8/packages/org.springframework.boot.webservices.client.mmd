@@ -1,0 +1,184 @@
+classDiagram
+  class java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilder["HttpWebServiceMessageSenderBuilder"] {
+    -requestFactoryBuilder : ClientHttpRequestFactoryBuilder<?>
+    -requestFactorySettings : ClientHttpRequestFactorySettings
+    +build() WebServiceMessageSender
+    -getOrDetectRequestFactoryBuilder() ClientHttpRequestFactoryBuilder<?>
+    +requestFactory(requestFactoryFunction: Function<ClientHttpRequestFactorySettings, ClientHttpRequestFactory>) HttpWebServiceMessageSenderBuilder
+    +requestFactory(requestFactorySupplier: Supplier<ClientHttpRequestFactory>) HttpWebServiceMessageSenderBuilder
+    +requestFactoryBuilder(requestFactoryBuilder: ClientHttpRequestFactoryBuilder<?>) HttpWebServiceMessageSenderBuilder
+    +setConnectTimeout(connectTimeout: Duration) HttpWebServiceMessageSenderBuilder
+    +setReadTimeout(readTimeout: Duration) HttpWebServiceMessageSenderBuilder
+    +sslBundle(sslBundle: SslBundle) HttpWebServiceMessageSenderBuilder
+  }
+  class java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderJettyClientIntegrationTests["HttpWebServiceMessageSenderBuilderJettyClientIntegrationTests"] {
+    -builder : HttpWebServiceMessageSenderBuilder
+    -assertJettyClientHttpRequestFactory(messageSender: WebServiceMessageSender) JettyClientHttpRequestFactory
+    ~buildUseJettyClientIfHttpComponentsIsNotAvailable()
+    ~buildWithCustomTimeouts()
+  }
+  class java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderReactorClientIntegrationTests["HttpWebServiceMessageSenderBuilderReactorClientIntegrationTests"] {
+    -builder : HttpWebServiceMessageSenderBuilder
+    -assertReactorClientHttpRequestFactory(messageSender: WebServiceMessageSender) ReactorClientHttpRequestFactory
+    ~buildUsesReactorClientIfHttpComponentsAndJettyAreNotAvailable()
+    ~buildWithCustomTimeouts()
+  }
+  class java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderSimpleIntegrationTests["HttpWebServiceMessageSenderBuilderSimpleIntegrationTests"] {
+    -builder : HttpWebServiceMessageSenderBuilder
+    -assertSimpleClientRequestFactory(messageSender: WebServiceMessageSender) SimpleClientHttpRequestFactory
+    ~buildUseUseSimpleClientByDefault()
+    ~buildWithCustomTimeouts()
+  }
+  class java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderTests["HttpWebServiceMessageSenderBuilderTests"] {
+    -build(builder: HttpWebServiceMessageSenderBuilder) ClientHttpRequestMessageSender
+    ~buildUsesHttpComponentsByDefault()
+    ~buildWithReadAndConnectTimeout()
+    ~buildWithRequestFactorySupplier()
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceMessageSenderFactory["WebServiceMessageSenderFactory"] {
+    <<interface>>
+    ~getWebServiceMessageSender() WebServiceMessageSender
+    ~http() WebServiceMessageSenderFactory
+    ~http(requestFactoryBuilder: ClientHttpRequestFactoryBuilder<?>, requestFactorySettings: ClientHttpRequestFactorySettings) WebServiceMessageSenderFactory
+    ~http(requestFactorySettings: ClientHttpRequestFactorySettings) WebServiceMessageSenderFactory
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceMessageSenderFactoryTests["WebServiceMessageSenderFactoryTests"] {
+    -assertRequestFactoryInstanceOf(sender: WebServiceMessageSender, expectedRequestFactoryType: Class<?>)
+    -assertTimeoutsOnJetty(sender: WebServiceMessageSender)
+    -getRequestFactory(sender: WebServiceMessageSender) ClientHttpRequestFactory
+    ~httpWhenDetectedHttpComponents()
+    ~httpWhenDetectedJdk()
+    ~httpWhenDetectedJetty()
+    ~httpWhenDetectedReactor()
+    ~httpWithFactoryAndSettingsUsesFactoryAndSettings()
+    ~httpWithFactoryAndSettingsWhenFactoryIsNullThrowsException()
+    ~httpWithSettingsUsesSettings()
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder["WebServiceTemplateBuilder"] {
+    -customizers : Set<WebServiceTemplateCustomizer>
+    -destinationProvider : DestinationProvider
+    -detectHttpMessageSender : boolean
+    -httpMessageSenderFactory : WebServiceMessageSenderFactory
+    -interceptors : Set<ClientInterceptor>
+    -internalCustomizers : Set<WebServiceTemplateCustomizer>
+    -marshaller : Marshaller
+    -messageFactory : WebServiceMessageFactory
+    -messageSenders : WebServiceMessageSenders
+    -transformerFactoryClass : Class<? extends TransformerFactory>
+    -unmarshaller : Unmarshaller
+    +WebServiceTemplateBuilder()
+    -WebServiceTemplateBuilder(messageSenderFactory: WebServiceMessageSenderFactory, detectHttpMessageSender: boolean, interceptors: Set<ClientInterceptor>, internalCustomizers: Set<WebServiceTemplateCustomizer>, customizers: Set<WebServiceTemplateCustomizer>, messageSenders: WebServiceMessageSenders, marshaller: Marshaller, unmarshaller: Unmarshaller, destinationProvider: DestinationProvider, transformerFactoryClass: Class<? extends TransformerFactory>, messageFactory: WebServiceMessageFactory)
+    +additionalCustomizers() WebServiceTemplateBuilder
+    +additionalCustomizers(customizers: Collection<? extends WebServiceTemplateCustomizer>) WebServiceTemplateBuilder
+    +additionalInterceptors() WebServiceTemplateBuilder
+    +additionalInterceptors(interceptors: Collection<? extends ClientInterceptor>) WebServiceTemplateBuilder
+    +additionalMessageSenders() WebServiceTemplateBuilder
+    +additionalMessageSenders(messageSenders: Collection<? extends WebServiceMessageSender>) WebServiceTemplateBuilder
+    -append(set: Set<T>, addition: T) Set<T>
+    -append(set: Set<T>, additions: Collection<? extends T>) Set<T>
+    -applyCustomizers(webServiceTemplate: WebServiceTemplate, customizers: Set<WebServiceTemplateCustomizer>)
+    +build() WebServiceTemplate
+    +build(webServiceTemplateClass: Class<T>) T
+    +configure(webServiceTemplate: T) T
+    -configureMessageSenders(webServiceTemplate: T)
+    +customizers() WebServiceTemplateBuilder
+    +customizers(customizers: Collection<? extends WebServiceTemplateCustomizer>) WebServiceTemplateBuilder
+    +detectHttpMessageSender(detectHttpMessageSender: boolean) WebServiceTemplateBuilder
+    +httpMessageSenderFactory(messageSenderFactory: WebServiceMessageSenderFactory) WebServiceTemplateBuilder
+    +interceptors() WebServiceTemplateBuilder
+    +interceptors(interceptors: Collection<? extends ClientInterceptor>) WebServiceTemplateBuilder
+    +messageSenders() WebServiceTemplateBuilder
+    +messageSenders(messageSenders: Collection<? extends WebServiceMessageSender>) WebServiceTemplateBuilder
+    +setCheckConnectionForError(checkConnectionForError: boolean) WebServiceTemplateBuilder
+    +setCheckConnectionForFault(checkConnectionForFault: boolean) WebServiceTemplateBuilder
+    +setDefaultUri(defaultUri: String) WebServiceTemplateBuilder
+    +setDestinationProvider(destinationProvider: DestinationProvider) WebServiceTemplateBuilder
+    +setFaultMessageResolver(faultMessageResolver: FaultMessageResolver) WebServiceTemplateBuilder
+    +setMarshaller(marshaller: Marshaller) WebServiceTemplateBuilder
+    +setTransformerFactoryClass(transformerFactoryClass: Class<? extends TransformerFactory>) WebServiceTemplateBuilder
+    +setUnmarshaller(unmarshaller: Unmarshaller) WebServiceTemplateBuilder
+    +setWebServiceMessageFactory(messageFactory: WebServiceMessageFactory) WebServiceTemplateBuilder
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_CheckConnectionFaultCustomizer["WebServiceTemplateBuilder.CheckConnectionFaultCustomizer"] {
+    -checkConnectionFault : boolean
+    -CheckConnectionFaultCustomizer(checkConnectionFault: boolean)
+    +customize(webServiceTemplate: WebServiceTemplate)
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_CheckConnectionForErrorCustomizer["WebServiceTemplateBuilder.CheckConnectionForErrorCustomizer"] {
+    -checkConnectionForError : boolean
+    -CheckConnectionForErrorCustomizer(checkConnectionForError: boolean)
+    +customize(webServiceTemplate: WebServiceTemplate)
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_FaultMessageResolverCustomizer["WebServiceTemplateBuilder.FaultMessageResolverCustomizer"] {
+    -faultMessageResolver : FaultMessageResolver
+    -FaultMessageResolverCustomizer(faultMessageResolver: FaultMessageResolver)
+    +customize(webServiceTemplate: WebServiceTemplate)
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_WebServiceMessageSenders["WebServiceTemplateBuilder.WebServiceMessageSenders"] {
+    -messageSenders : Set<WebServiceMessageSender>
+    -onlyAdditional : boolean
+    -WebServiceMessageSenders()
+    -WebServiceMessageSenders(onlyAdditional: boolean, messageSenders: Set<WebServiceMessageSender>)
+    ~add(messageSenders: Collection<? extends WebServiceMessageSender>) WebServiceMessageSenders
+    ~getMessageSenders() Set<WebServiceMessageSender>
+    ~isOnlyAdditional() boolean
+    ~set(messageSenders: Collection<? extends WebServiceMessageSender>) WebServiceMessageSenders
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateBuilderTests["WebServiceTemplateBuilderTests"] {
+    -builder : WebServiceTemplateBuilder
+    -interceptor : ClientInterceptor
+    -messageSender : WebServiceMessageSender
+    ~additionalCustomizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~additionalCustomizersShouldAddToExisting()
+    ~additionalCustomizersWhenCustomizersAreNullShouldThrowException()
+    ~additionalInterceptorsCollectionWhenInterceptorsAreNullShouldThrowException()
+    ~additionalInterceptorsShouldAddToExisting()
+    ~additionalInterceptorsShouldAddToExistingWebServiceTemplate()
+    ~additionalInterceptorsWhenInterceptorsAreNullShouldThrowException()
+    ~additionalMessageSendersCollectionWhenSendersAreAreNullShouldThrowException()
+    ~additionalMessageSendersShouldAddToExisting()
+    ~additionalMessageSendersShouldKeepDetectedHttpMessageSender()
+    ~additionalMessageSendersWhenSendersAreAreNullShouldThrowException()
+    -assertRequestFactoryInstanceOf(messageSender: WebServiceMessageSender, type: Class<?>)
+    ~buildShouldDetectHttpMessageSender()
+    ~createWithCustomizersShouldApplyCustomizers()
+    ~customizersCollectionWhenCustomizersAreNullShouldThrowException()
+    ~customizersShouldApply()
+    ~customizersShouldBeAppliedLast()
+    ~customizersShouldReplaceExisting()
+    ~customizersWhenCustomizersAreNullShouldThrowException()
+    ~detectHttpMessageSenderWhenFalseShouldDisableDetection()
+    ~httpMessageSenderFactoryUsesFactory()
+    ~interceptorsCollectionWhenInterceptorsAreNullShouldThrowException()
+    ~interceptorsShouldApply()
+    ~interceptorsShouldReplaceExisting()
+    ~interceptorsWhenInterceptorsAreNullShouldThrowException()
+    ~messageSendersCollectionWhenSendersAreAreNullShouldThrowException()
+    ~messageSendersShouldApply()
+    ~messageSendersShouldReplaceExisting()
+    ~messageSendersWhenSendersAreAreNullShouldThrowException()
+    ~setCheckConnectionForError()
+    ~setCheckConnectionForFault()
+    ~setDefaultUri()
+    ~setDestinationProvider()
+    ~setFaultMessageResolver()
+    ~setMarshaller()
+    ~setTransformerFactoryClass()
+    ~setUnmarshaller()
+    ~setWebServiceMessageFactory()
+  }
+  class java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer["WebServiceTemplateCustomizer"] {
+    <<interface>>
+    ~customize(webServiceTemplate: WebServiceTemplate)
+  }
+  java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderJettyClientIntegrationTests --* java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilder : builder
+  java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderReactorClientIntegrationTests --* java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilder : builder
+  java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilderSimpleIntegrationTests --* java_org_springframework_boot_webservices_client_HttpWebServiceMessageSenderBuilder : builder
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder --> java_org_springframework_boot_webservices_client_WebServiceMessageSenderFactory : httpMessageSenderFactory
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder --> java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_WebServiceMessageSenders : messageSenders
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder --> java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer : customizers
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder --> java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer : internalCustomizers
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_CheckConnectionFaultCustomizer ..|> java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_CheckConnectionForErrorCustomizer ..|> java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder_FaultMessageResolverCustomizer ..|> java_org_springframework_boot_webservices_client_WebServiceTemplateCustomizer
+  java_org_springframework_boot_webservices_client_WebServiceTemplateBuilderTests --* java_org_springframework_boot_webservices_client_WebServiceTemplateBuilder : builder

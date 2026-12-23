@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestContextBootstrapper["DataElasticsearchTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestIntegrationTests["DataElasticsearchTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    ~elasticsearch : ElasticsearchContainer
+    -elasticsearchTemplate : ElasticsearchTemplate
+    -exampleRepository : ExampleRepository
+    ~didNotInjectExampleService()
+    ~serviceConnectionAutoConfigurationWasImported()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestPropertiesIntegrationTests["DataElasticsearchTestPropertiesIntegrationTests"] {
+    ~elasticsearch : ElasticsearchContainer
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestPropertiesIntegrationTests_NestedTests["DataElasticsearchTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestReactiveIntegrationTests["DataElasticsearchTestReactiveIntegrationTests"] {
+    ~elasticsearch : ElasticsearchContainer
+    -elasticsearchTemplate : ReactiveElasticsearchTemplate
+    -exampleReactiveRepository : ExampleReactiveRepository
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestWithIncludeFilterIntegrationTests["DataElasticsearchTestWithIncludeFilterIntegrationTests"] {
+    ~elasticsearch : ElasticsearchContainer
+    -exampleRepository : ExampleRepository
+    -service : ExampleService
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTypeExcludeFilter["DataElasticsearchTypeExcludeFilter"] {
+    ~DataElasticsearchTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleDocument["ExampleDocument"] {
+    -id : String
+    -text : String
+    +getId() String
+    +getText() String
+    +setId(id: String)
+    +setText(text: String)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleElasticsearchApplication["ExampleElasticsearchApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleReactiveRepository["ExampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleService["ExampleService"] {
+    -elasticsearchTemplate : ElasticsearchTemplate
+    +ExampleService(elasticsearchRestTemplate: ElasticsearchTemplate)
+    +findById(id: String) ExampleDocument
+  }
+  java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestReactiveIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleReactiveRepository : exampleReactiveRepository
+  java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_elasticsearch_DataElasticsearchTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_elasticsearch_ExampleService : service

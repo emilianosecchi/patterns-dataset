@@ -1,0 +1,464 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi["DockerApi"] {
+    ~API_VERSION_HEADER_NAME : String
+    -FORCE_PARAMS : List<String>
+    ~PREFERRED_API_VERSION : ApiVersion
+    ~UNKNOWN_API_VERSION : ApiVersion
+    -apiVersion : ApiVersion
+    -container : ContainerApi
+    -http : HttpTransport
+    -image : ImageApi
+    -jsonStream : JsonStream
+    -system : SystemApi
+    -volume : VolumeApi
+    +DockerApi()
+    +DockerApi(connectionConfiguration: DockerConnectionConfiguration, log: DockerLog)
+    +DockerApi(dockerHost: org.springframework.boot.buildpack.platform.docker.configuration.DockerConfiguration.DockerHostConfiguration)
+    ~DockerApi(http: HttpTransport, log: DockerLog)
+    ~buildPlatformJsonUrl(feature: Feature, platform: ImagePlatform, path: String) URI
+    ~buildUrl(feature: Feature, path: String) URI
+    -buildUrl(path: String) URI
+    -buildUrl(path: String, params: Collection<?>) URI
+    -buildVersionedUrl(version: ApiVersion, path: String, params: Object[]) URI
+    +container() ContainerApi
+    -getApiVersion() ApiVersion
+    -http() HttpTransport
+    +image() ImageApi
+    -jsonStream() JsonStream
+    ~system() SystemApi
+    +volume() VolumeApi
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_ContainerApi["DockerApi.ContainerApi"] {
+    ~ContainerApi()
+    +create(config: ContainerConfig, platform: ImagePlatform) ContainerReference
+    -createContainer(config: ContainerConfig, platform: ImagePlatform) ContainerReference
+    +logs(reference: ContainerReference, listener: UpdateListener<LogUpdateEvent>)
+    +remove(reference: ContainerReference, force: boolean)
+    +start(reference: ContainerReference)
+    -uploadContainerContent(reference: ContainerReference, content: ContainerContent)
+    +wait(reference: ContainerReference) ContainerStatus
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_DigestCaptureUpdateListener["DockerApi.DigestCaptureUpdateListener"] {
+    -PREFIX : String
+    -digest : String
+    +onUpdate(event: ProgressUpdateEvent)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_ErrorCaptureUpdateListener["DockerApi.ErrorCaptureUpdateListener"] {
+    +onUpdate(event: PushImageUpdateEvent)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_Feature["DockerApi.Feature"] {
+    -minimumVersion : ApiVersion
+    ~Feature(minimumVersion: ApiVersion)
+    ~minimumVersion() ApiVersion
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_ImageApi["DockerApi.ImageApi"] {
+    ~ImageApi()
+    +exportLayers(reference: ImageReference, exports: IOBiConsumer<String, TarArchive>)
+    +exportLayers(reference: ImageReference, platform: ImagePlatform, exports: IOBiConsumer<String, TarArchive>)
+    +inspect(reference: ImageReference) Image
+    +inspect(reference: ImageReference, platform: ImagePlatform) Image
+    +load(archive: ImageArchive, listener: UpdateListener<LoadImageUpdateEvent>)
+    +pull(reference: ImageReference, platform: ImagePlatform, listener: UpdateListener<PullImageUpdateEvent>) Image
+    +pull(reference: ImageReference, platform: ImagePlatform, listener: UpdateListener<PullImageUpdateEvent>, registryAuth: String) Image
+    +push(reference: ImageReference, listener: UpdateListener<PushImageUpdateEvent>, registryAuth: String)
+    +remove(reference: ImageReference, force: boolean)
+    +tag(sourceReference: ImageReference, targetReference: ImageReference)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_LoadImageUpdateListener["DockerApi.LoadImageUpdateListener"] {
+    -archive : ImageArchive
+    -stream : String
+    -LoadImageUpdateListener(archive: ImageArchive)
+    -assertValidResponseReceived()
+    -image() String
+    +onUpdate(event: LoadImageUpdateEvent)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_SystemApi["DockerApi.SystemApi"] {
+    -log : DockerLog
+    ~SystemApi(log: DockerLog)
+    ~getApiVersion() ApiVersion
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApi_VolumeApi["DockerApi.VolumeApi"] {
+    ~VolumeApi()
+    +delete(name: VolumeName, force: boolean)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiIntegrationTests["DockerApiIntegrationTests"] {
+    -docker : DockerApi
+    ~pullImage()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiTests["DockerApiTests"] {
+    -API_URL : String
+    -CONTAINERS_URL : String
+    -ENCODED_LINUX_ARM64_PLATFORM_JSON : String
+    -IMAGES_URL : String
+    -LINUX_ARM64_PLATFORM : ImagePlatform
+    +PING_URL : String
+    -VOLUMES_URL : String
+    -dockerApi : DockerApi
+    -http : HttpTransport
+    ~buildUrlWhenUnknownVersionUsesPreferredVersion()
+    ~buildUrlWhenVersionIsEqualToPreferredUsesPreferred()
+    ~buildUrlWhenVersionIsGreaterThanPreferredUsesPreferred()
+    ~buildUrlWhenVersionIsLessThanMinimumThrowsException()
+    ~buildUrlWhenVersionIsLessThanPreferredAndEqualToMinimumUsesVersionVersion()
+    ~buildUrlWhenVersionIsLessThanPreferredAndGreaterThanMinimumUsesVersionVersion()
+    ~createDockerApi()
+    -emptyResponse() Response
+    -http() HttpTransport
+    -responseOf(name: String) Response
+    -responseWithHeaders() Response
+    -setVersion(version: String)
+    ~setup()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ContainerDockerApiTests["DockerApiTests.ContainerDockerApiTests"] {
+    -api : ContainerApi
+    -logListener : UpdateListener<LogUpdateEvent>
+    -writer : ArgumentCaptor<IOConsumer<OutputStream>>
+    ~createCreatesContainer()
+    ~createWhenConfigIsNullThrowsException()
+    ~createWhenHasContentContainerWithContent()
+    ~createWithPlatformAndKnownInsufficientApiVersionThrowsException()
+    ~createWithPlatformAndUnknownApiVersionAttemptsCreate()
+    ~createWithPlatformCreatesContainer()
+    ~logsProducesEvents()
+    ~logsWhenListenerIsNullThrowsException()
+    ~logsWhenReferenceIsNullThrowsException()
+    ~removeRemovesContainer()
+    ~removeWhenForceIsTrueRemovesContainer()
+    ~removeWhenReferenceIsNullThrowsException()
+    ~setup()
+    ~startStartsContainer()
+    ~startWhenReferenceIsNullThrowsException()
+    ~waitReturnsStatus()
+    ~waitWhenReferenceIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests["DockerApiTests.ImageDockerApiTests"] {
+    -api : ImageApi
+    -loadListener : UpdateListener<LoadImageUpdateEvent>
+    -pullListener : UpdateListener<PullImageUpdateEvent>
+    -pushListener : UpdateListener<PushImageUpdateEvent>
+    -writer : ArgumentCaptor<IOConsumer<OutputStream>>
+    ~exportLayersExportsLayerTars()
+    ~exportLayersExportsLayerTarsWithPlatformWhenOldVersionInspectImage()
+    ~exportLayersExportsLayerTarsWithPlatformWhenSupportedVersion()
+    ~exportLayersWithSymlinksExportsLayerTars()
+    ~inspectInspectImage()
+    ~inspectWhenReferenceIsNullThrowsException()
+    ~inspectWithPlatformWhenOldVersionInspectImage()
+    ~inspectWithPlatformWhenSupportedVersionInspectImage()
+    ~loadLoadsImage()
+    ~loadWhenArchiveIsNullThrowsException()
+    ~loadWhenListenerIsNullThrowsException()
+    ~loadWithEmptyResponseThrowsException()
+    ~loadWithErrorResponseThrowsException()
+    ~pullPullsImageAndProducesEvents()
+    ~pullWhenListenerIsNullThrowsException()
+    ~pullWhenReferenceIsNullThrowsException()
+    ~pullWithPlatformAndInsufficientApiVersionThrowsException()
+    ~pullWithPlatformPullsImageAndProducesEvents()
+    ~pullWithRegistryAuthPullsImageAndProducesEvents()
+    ~pushPushesImageAndProducesEvents()
+    ~pushWhenListenerIsNullThrowsException()
+    ~pushWhenReferenceIsNullThrowsException()
+    ~pushWithErrorInStreamThrowsException()
+    ~removeRemovesContainer()
+    ~removeWhenForceIsTrueRemovesContainer()
+    ~removeWhenReferenceIsNullThrowsException()
+    ~setup()
+    ~tagRenamesImage()
+    ~tagTagsImage()
+    ~tagWhenReferenceIsNullThrowsException()
+    ~tagWhenTargetIsNullThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_SystemDockerApiTests["DockerApiTests.SystemDockerApiTests"] {
+    -api : SystemApi
+    ~getApiVersionWithEmptyVersionHeaderReturnsUnknownVersion()
+    ~getApiVersionWithExceptionReturnsUnknownVersion(output: CapturedOutput)
+    ~getApiVersionWithNoVersionHeaderReturnsUnknownVersion()
+    ~getApiVersionWithVersionHeaderReturnsVersion()
+    ~setup()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_VolumeDockerApiTests["DockerApiTests.VolumeDockerApiTests"] {
+    -api : VolumeApi
+    ~deleteDeletesContainer()
+    ~deleteWhenForceIsTrueDeletesContainer()
+    ~deleteWhenNameIsNullThrowsException()
+    ~setup()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerLog["DockerLog"] {
+    <<interface>>
+    ~log(message: String)
+    ~to(out: PrintStream) DockerLog
+    ~toSystemOut() DockerLog
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_DockerLogTests["DockerLogTests"] {
+    ~toPrintsToOutput(output: CapturedOutput)
+    ~toSystemOutPrintsToSystemOut(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar["ExportedImageTar"] {
+    -layerArchiveFactory : LayerArchiveFactory
+    -tarFile : Path
+    ~ExportedImageTar(reference: ImageReference, inputStream: InputStream)
+    +close()
+    ~exportLayers(exports: IOBiConsumer<String, TarArchive>)
+    -openTar(path: Path) TarArchiveInputStream
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_IndexLayerArchiveFactory["ExportedImageTar.IndexLayerArchiveFactory"] {
+    -layerMediaTypes : Map<String, String>
+    ~IndexLayerArchiveFactory(tarFile: Path, index: ImageArchiveIndex)
+    ~IndexLayerArchiveFactory(tarFile: Path, indexes: List<ImageArchiveIndex>)
+    -getCompression(mediaType: String) Compression
+    -getDigestMatches(tarFile: Path, digests: Set<String>, factory: ThrowingFunction<InputStream, T>) List<T>
+    -getDigests(indexes: List<ImageArchiveIndex>, predicate: Predicate<BlobReference>) Set<String>
+    -getDigests(indexes: Stream<ImageArchiveIndex>, predicate: Predicate<BlobReference>) Set<String>
+    -getEntryName(digest: String) String
+    -getEntryName(reference: BlobReference) String
+    ~getLayerArchive(tar: TarArchiveInputStream, entry: TarArchiveEntry) TarArchive
+    -getManifestLists(tarFile: Path, digests: Set<String>) List<ManifestList>
+    -getManifests(tarFile: Path, manifestDigests: Set<String>, manifestLists: List<ManifestList>) List<Manifest>
+    -isIndex(reference: BlobReference) boolean
+    -isJsonWithPrefix(mediaType: String, prefix: String) boolean
+    -isManifest(reference: BlobReference) boolean
+    -isManifestList(reference: BlobReference) boolean
+    -withNestedIndexes(tarFile: Path, index: ImageArchiveIndex) List<ImageArchiveIndex>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_LayerArchiveFactory["ExportedImageTar.LayerArchiveFactory"] {
+    <<abstract>>
+    ~create(reference: ImageReference, tarFile: Path) LayerArchiveFactory
+    ~getLayerArchive(tar: TarArchiveInputStream, entry: TarArchiveEntry) TarArchive
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_ManifestLayerArchiveFactory["ExportedImageTar.ManifestLayerArchiveFactory"] {
+    -layers : Set<String>
+    ~ManifestLayerArchiveFactory(manifest: ImageArchiveManifest)
+    ~getLayerArchive(tar: TarArchiveInputStream, entry: TarArchiveEntry) TarArchive
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ExportedImageTarTests["ExportedImageTarTests"] {
+    ~test(tarFile: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ImageProgressUpdateEvent["ImageProgressUpdateEvent"] {
+    -id : String
+    #ImageProgressUpdateEvent(id: String, status: String, progressDetail: ProgressDetail, progress: String)
+    +getId() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEvent["LoadImageUpdateEvent"] {
+    -errorDetail : ErrorDetail
+    -stream : String
+    +LoadImageUpdateEvent(stream: String, status: String, progressDetail: ProgressDetail, progress: String, errorDetail: ErrorDetail)
+    +getErrorDetail() ErrorDetail
+    +getStream() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEvent_ErrorDetail["LoadImageUpdateEvent.ErrorDetail"] {
+    -message : String
+    +ErrorDetail(message: String)
+    +getMessage() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEventTests["LoadImageUpdateEventTests"] {
+    #createEvent(status: String, progressDetail: ProgressDetail, progress: String) LoadImageUpdateEvent
+    ~getErrorDetailReturnsErrorDetail()
+    ~getStreamReturnsStream()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent["LogUpdateEvent"] {
+    -ANSI_PATTERN : Pattern
+    -TRAILING_NEW_LINE_PATTERN : Pattern
+    -payload : byte[]
+    -streamType : StreamType
+    -string : String
+    ~LogUpdateEvent(streamType: StreamType, payload: byte[])
+    +getPayload() byte[]
+    +getStreamType() StreamType
+    +print()
+    -read(inputStream: InputStream) LogUpdateEvent
+    -read(inputStream: InputStream, size: long) byte[]
+    ~readAll(inputStream: InputStream, consumer: Consumer<LogUpdateEvent>)
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent_StreamType["LogUpdateEvent.StreamType"] {
+    ~forId(id: byte) StreamType
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_LogUpdateEventTests["LogUpdateEventTests"] {
+    -readAll(name: String) List<LogUpdateEvent>
+    ~readAllWhenAnsiStreamReturnsEvents()
+    ~readAllWhenSimpleStreamReturnsEvents()
+    ~readSucceedsWhenStreamTypeIsInvalid()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent["ProgressUpdateEvent"] {
+    <<abstract>>
+    -progress : String
+    -progressDetail : ProgressDetail
+    -status : String
+    #ProgressUpdateEvent(status: String, progressDetail: ProgressDetail, progress: String)
+    +getProgress() String
+    +getProgressDetail() ProgressDetail
+    +getStatus() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent_ProgressDetail["ProgressUpdateEvent.ProgressDetail"] {
+    -current : Long
+    -total : Long
+    +ProgressDetail(current: Long, total: Long)
+    +asPercentage() int
+    -isEmpty(progressDetail: ProgressDetail) boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEventTests["ProgressUpdateEventTests"] {
+    <<abstract>>
+    #createEvent() E
+    #createEvent(status: String, progressDetail: ProgressDetail, progress: String) E
+    ~getProgressDetailReturnsProgressDetails()
+    ~getProgressDetailReturnsProgressDetailsForLongNumbers()
+    ~getProgressReturnsProgress()
+    ~getStatusReturnsStatus()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PullImageUpdateEvent["PullImageUpdateEvent"] {
+    +PullImageUpdateEvent(id: String, status: String, progressDetail: ProgressDetail, progress: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PullImageUpdateEventTests["PullImageUpdateEventTests"] {
+    #createEvent(status: String, progressDetail: ProgressDetail, progress: String) PullImageUpdateEvent
+    ~getIdReturnsId()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PullUpdateEventTests["PullUpdateEventTests"] {
+    ~readValueWhenEmptyDetailsDeserializesJson()
+    ~readValueWhenFullDeserializesJson()
+    ~readValueWhenMinimalDeserializesJson()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEvent["PushImageUpdateEvent"] {
+    -errorDetail : ErrorDetail
+    +PushImageUpdateEvent(id: String, status: String, progressDetail: ProgressDetail, progress: String, errorDetail: ErrorDetail)
+    +getErrorDetail() ErrorDetail
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEvent_ErrorDetail["PushImageUpdateEvent.ErrorDetail"] {
+    -message : String
+    +ErrorDetail(message: String)
+    +getMessage() String
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEventTests["PushImageUpdateEventTests"] {
+    #createEvent(status: String, progressDetail: ProgressDetail, progress: String) PushImageUpdateEvent
+    ~getErrorReturnsErrorDetail()
+    ~getIdReturnsId()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressBar["TotalProgressBar"] {
+    -bookend : boolean
+    -out : PrintStream
+    -printed : int
+    -progressChar : char
+    +TotalProgressBar(prefix: String)
+    +TotalProgressBar(prefix: String, out: PrintStream)
+    +TotalProgressBar(prefix: String, progressChar: char, bookend: boolean, out: PrintStream)
+    +accept(event: TotalProgressEvent)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressBarTests["TotalProgressBarTests"] {
+    ~withPrefixAndBookends()
+    ~withoutBookends()
+    ~withoutPrefix()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressBarTests_TestPrintStream["TotalProgressBarTests.TestPrintStream"] {
+    ~TestPrintStream()
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressEvent["TotalProgressEvent"] {
+    -percent : int
+    +TotalProgressEvent(percent: int)
+    +getPercent() int
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressEventTests["TotalProgressEventTests"] {
+    ~create()
+    ~createWhenEventMoreThanOneHundredThrowsException()
+    ~createWhenPercentLessThanZeroThrowsException()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener["TotalProgressListener"] {
+    <<abstract>>
+    -consumer : Consumer<TotalProgressEvent>
+    -layers : Map<String, Layer>
+    -progressStarted : boolean
+    -trackedStatusKeys : String[]
+    #TotalProgressListener(consumer: Consumer<TotalProgressEvent>, trackedStatusKeys: String[])
+    +onFinish()
+    +onStart()
+    +onUpdate(event: E)
+    -publish(fallback: int)
+    -withinPercentageBounds(value: int) int
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener_Layer["TotalProgressListener.Layer"] {
+    -progressByStatus : Map<String, Integer>
+    ~Layer(trackedStatusKeys: String[])
+    ~finish()
+    ~getProgress() int
+    ~update(event: ImageProgressUpdateEvent)
+    -updateProgress(current: int, detail: ProgressDetail) int
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressListenerTests["TotalProgressListenerTests"] {
+    -run(listener: TestTotalProgressListener)
+    ~totalProgress()
+    ~totalProgressUpdatesSmoothly()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressListenerTests_TestImageUpdateEvent["TotalProgressListenerTests.TestImageUpdateEvent"] {
+    ~TestImageUpdateEvent(id: String, status: String, progressDetail: ProgressDetail, progress: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressListenerTests_TestTotalProgressListener["TotalProgressListenerTests.TestTotalProgressListener"] {
+    ~TestTotalProgressListener(consumer: Consumer<TotalProgressEvent>)
+    +onUpdate(event: TestImageUpdateEvent)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressPullListener["TotalProgressPullListener"] {
+    -TRACKED_STATUS_KEYS : String[]
+    +TotalProgressPullListener(consumer: Consumer<TotalProgressEvent>)
+    +TotalProgressPullListener(prefix: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_TotalProgressPushListener["TotalProgressPushListener"] {
+    -TRACKED_STATUS_KEYS : String[]
+    +TotalProgressPushListener(consumer: Consumer<TotalProgressEvent>)
+    +TotalProgressPushListener(prefix: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_UpdateEvent["UpdateEvent"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_UpdateListener["UpdateListener"] {
+    <<interface>>
+    ~NONE : UpdateListener<UpdateEvent>
+    ~none() UpdateListener<E>
+    ~onFinish()
+    ~onStart()
+    ~onUpdate(event: E)
+  }
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_ContainerApi : container
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_ImageApi : image
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_SystemApi : system
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_VolumeApi : volume
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi_DigestCaptureUpdateListener ..|> java_org_springframework_boot_buildpack_platform_docker_UpdateListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi_ErrorCaptureUpdateListener ..|> java_org_springframework_boot_buildpack_platform_docker_UpdateListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi_LoadImageUpdateListener ..|> java_org_springframework_boot_buildpack_platform_docker_UpdateListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApi_SystemApi --> java_org_springframework_boot_buildpack_platform_docker_DockerLog : log
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiIntegrationTests --* java_org_springframework_boot_buildpack_platform_docker_DockerApi : docker
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_DockerApi : dockerApi
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ContainerDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_ContainerApi : api
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ContainerDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent : logListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ContainerDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_UpdateListener : logListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_ImageApi : api
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEvent : loadListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_PullImageUpdateEvent : pullListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEvent : pushListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_UpdateListener : loadListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_UpdateListener : pullListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_ImageDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_UpdateListener : pushListener
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_SystemDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_SystemApi : api
+  java_org_springframework_boot_buildpack_platform_docker_DockerApiTests_VolumeDockerApiTests --> java_org_springframework_boot_buildpack_platform_docker_DockerApi_VolumeApi : api
+  java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar --> java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_LayerArchiveFactory : layerArchiveFactory
+  java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_IndexLayerArchiveFactory --|> java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_LayerArchiveFactory
+  java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_ManifestLayerArchiveFactory --|> java_org_springframework_boot_buildpack_platform_docker_ExportedImageTar_LayerArchiveFactory
+  java_org_springframework_boot_buildpack_platform_docker_ImageProgressUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_LoadImageUpdateEventTests --|> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEventTests
+  java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent --> java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent_StreamType : streamType
+  java_org_springframework_boot_buildpack_platform_docker_LogUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_UpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent --> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent_ProgressDetail : progressDetail
+  java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_UpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_PullImageUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_ImageProgressUpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_PullImageUpdateEventTests --|> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEventTests
+  java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_ImageProgressUpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_PushImageUpdateEventTests --|> java_org_springframework_boot_buildpack_platform_docker_ProgressUpdateEventTests
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener --> java_org_springframework_boot_buildpack_platform_docker_TotalProgressEvent : consumer
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener ..|> java_org_springframework_boot_buildpack_platform_docker_UpdateListener
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressListenerTests_TestImageUpdateEvent --|> java_org_springframework_boot_buildpack_platform_docker_ImageProgressUpdateEvent
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressListenerTests_TestTotalProgressListener --|> java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressPullListener --|> java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener
+  java_org_springframework_boot_buildpack_platform_docker_TotalProgressPushListener --|> java_org_springframework_boot_buildpack_platform_docker_TotalProgressListener
+  java_org_springframework_boot_buildpack_platform_docker_UpdateListener --> java_org_springframework_boot_buildpack_platform_docker_UpdateEvent : NONE
+  java_org_springframework_boot_buildpack_platform_docker_UpdateListener --> java_org_springframework_boot_buildpack_platform_docker_UpdateListener : NONE

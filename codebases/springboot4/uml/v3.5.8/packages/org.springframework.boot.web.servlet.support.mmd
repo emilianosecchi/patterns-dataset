@@ -1,0 +1,246 @@
+classDiagram
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilter["ErrorPageFilter"] {
+    -CLIENT_ABORT_EXCEPTIONS : Set<Class<?>>
+    -ERROR_EXCEPTION : String
+    -ERROR_EXCEPTION_TYPE : String
+    -ERROR_MESSAGE : String
+    +ERROR_REQUEST_URI : String
+    -ERROR_STATUS_CODE : String
+    -delegate : OncePerRequestFilter
+    -exceptions : Map<Class<?>, String>
+    -global : String
+    -logger : Log
+    -statuses : Map<Integer, String>
+    -addClassIfPresent(collection: Collection<Class<?>>, className: String)
+    +addErrorPages()
+    +destroy()
+    -doFilter(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain)
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    -forwardToErrorPage(path: String, request: HttpServletRequest, response: HttpServletResponse, ex: Throwable)
+    #getDescription(request: HttpServletRequest) String
+    -getErrorPath(map: Map<Integer, String>, status: Integer) String
+    -getErrorPath(type: Class<?>) String
+    +getOrder() int
+    -handleCommittedResponse(request: HttpServletRequest, ex: Throwable)
+    -handleErrorStatus(request: HttpServletRequest, response: HttpServletResponse, status: int, message: String)
+    -handleException(request: HttpServletRequest, response: HttpServletResponse, wrapped: ErrorWrapperResponse, ex: Throwable)
+    +init(filterConfig: FilterConfig)
+    -isClientAbortException(ex: Throwable) boolean
+    -rethrow(ex: Throwable)
+    -setErrorAttributes(request: HttpServletRequest, status: int, message: String)
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilter_ErrorWrapperResponse["ErrorPageFilter.ErrorWrapperResponse"] {
+    -hasErrorToSend : boolean
+    -message : String
+    -status : int
+    ~ErrorWrapperResponse(response: HttpServletResponse)
+    +flushBuffer()
+    ~getMessage() String
+    +getOutputStream() ServletOutputStream
+    +getStatus() int
+    +getWriter() PrintWriter
+    ~hasErrorToSend() boolean
+    +sendError(status: int)
+    +sendError(status: int, message: String)
+    -sendErrorIfNecessary()
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterConfiguration["ErrorPageFilterConfiguration"] {
+    ~errorPageFilter() ErrorPageFilter
+    ~errorPageFilterRegistration(filter: ErrorPageFilter) FilterRegistrationBean<ErrorPageFilter>
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterIntegrationTests["ErrorPageFilterIntegrationTests"] {
+    -context : AnnotationConfigServletWebServerApplicationContext
+    -controller : HelloWorldController
+    ~created()
+    -doTest(context: AnnotationConfigServletWebServerApplicationContext, resourcePath: String, status: HttpStatus)
+    ~init()
+    ~ok()
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterIntegrationTests_EmbeddedWebContextLoader["ErrorPageFilterIntegrationTests.EmbeddedWebContextLoader"] {
+    -EMPTY_RESOURCE_SUFFIXES : String[]
+    #getResourceSuffix() String
+    #getResourceSuffixes() String[]
+    +loadContext(config: MergedContextConfiguration) ApplicationContext
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterIntegrationTests_HelloWorldController["ErrorPageFilterIntegrationTests.HelloWorldController"] {
+    -latch : CountDownLatch
+    -status : int
+    +addInterceptors(registry: InterceptorRegistry)
+    ~created() String
+    ~getStatus() int
+    ~reset()
+    ~sayHello() String
+    ~setStatus(status: int)
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterIntegrationTests_TomcatConfig["ErrorPageFilterIntegrationTests.TomcatConfig"] {
+    ~dispatcherServlet() DispatcherServlet
+    ~errorPageFilter() ErrorPageFilter
+    ~helloWorldController() HelloWorldController
+    ~webServerFactory() ServletWebServerFactory
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests["ErrorPageFilterTests"] {
+    -chain : MockFilterChain
+    -filter : ErrorPageFilter
+    -request : DispatchRecordingMockHttpServletRequest
+    -response : MockHttpServletResponse
+    ~errorMessageForRequestWithPathInfo(output: CapturedOutput)
+    ~errorMessageForRequestWithoutPathInfo(output: CapturedOutput)
+    ~exceptionError()
+    ~exceptionErrorWithCommittedResponse()
+    -getAttributesForDispatch(path: String) Map<String, Object>
+    ~globalError()
+    ~notAnError()
+    ~notAnErrorButNotOK()
+    ~oncePerRequest()
+    ~responseCommitted()
+    ~responseCommittedWhenFromClientAbortException(output: CapturedOutput)
+    ~responseIsCommittedWhenExceptionIsThrownDuringAsyncDispatch()
+    ~responseIsCommittedWhenRequestIsAsyncAndExceptionIsThrown()
+    ~responseIsCommittedWhenRequestIsAsyncAndStatusIs400Plus()
+    ~responseIsCommittedWhenStatusIs400PlusDuringAsyncDispatch()
+    ~responseIsNotCommittedDuringAsyncDispatch()
+    ~responseIsNotCommittedWhenRequestIsAsync()
+    ~responseIsNotFlushedIfStatusIsLessThan400AndItHasAlreadyBeenCommitted()
+    ~responseUncommittedWithoutErrorPage()
+    ~servletExceptionIsUnwrapped()
+    ~servletExceptionWithNoCause()
+    -setUpAsyncDispatch()
+    ~statusCode()
+    ~statusError()
+    ~statusErrorWithCommittedResponse()
+    ~subClassExceptionError()
+    ~unauthorizedWithErrorPath()
+    ~whenErrorIsSentAndWriterIsFlushedErrorIsSentToTheClient()
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_Chain["ErrorPageFilterTests.Chain"] {
+    <<interface>>
+    ~call()
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_DispatchRecordingMockHttpServletRequest["ErrorPageFilterTests.DispatchRecordingMockHttpServletRequest"] {
+    -dispatchers : Map<String, AttributeCapturingRequestDispatcher>
+    -DispatchRecordingMockHttpServletRequest()
+    -getDispatcher(path: String) AttributeCapturingRequestDispatcher
+    +getRequestDispatcher(path: String) RequestDispatcher
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_DispatchRecordingMockHttpServletRequest_AttributeCapturingRequestDispatcher["ErrorPageFilterTests.DispatchRecordingMockHttpServletRequest.AttributeCapturingRequestDispatcher"] {
+    -requestAttributes : Map<String, Object>
+    -AttributeCapturingRequestDispatcher(resource: String)
+    -captureAttributes(request: ServletRequest)
+    +forward(request: ServletRequest, response: ServletResponse)
+    -getRequestAttributes() Map<String, Object>
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_FilterHandler["ErrorPageFilterTests.FilterHandler"] {
+    <<interface>>
+    ~handle(request: HttpServletRequest, response: HttpServletResponse, chain: Chain)
+  }
+  class java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_TestFilterChain["ErrorPageFilterTests.TestFilterChain"] {
+    -handler : FilterHandler
+    ~TestFilterChain(handler: FilterHandler)
+    +doFilter(request: ServletRequest, response: ServletResponse)
+  }
+  class java_org_springframework_boot_web_servlet_support_ServletContextApplicationContextInitializer["ServletContextApplicationContextInitializer"] {
+    -addApplicationContextAttribute : boolean
+    -order : int
+    -servletContext : ServletContext
+    +ServletContextApplicationContextInitializer(servletContext: ServletContext)
+    +ServletContextApplicationContextInitializer(servletContext: ServletContext, addApplicationContextAttribute: boolean)
+    +getOrder() int
+    +initialize(applicationContext: ConfigurableWebApplicationContext)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_web_servlet_support_ServletContextApplicationContextInitializerTests["ServletContextApplicationContextInitializerTests"] {
+    -applicationContext : ConfigurableWebApplicationContext
+    -servletContext : ServletContext
+    ~applicationContextCanBeStoredInServletContext()
+    ~applicationContextIsNotStoredInServletContextByDefault()
+    ~servletContextIsSetOnTheApplicationContext()
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer["SpringBootServletInitializer"] {
+    <<abstract>>
+    -REACTOR_PRESENT : boolean
+    #logger : Log
+    -registerErrorPageFilter : boolean
+    #configure(builder: SpringApplicationBuilder) SpringApplicationBuilder
+    #createRootApplicationContext(servletContext: ServletContext) WebApplicationContext
+    #createSpringApplicationBuilder() SpringApplicationBuilder
+    #deregisterJdbcDrivers(servletContext: ServletContext)
+    -getExistingRootWebApplicationContext(servletContext: ServletContext) ApplicationContext
+    +onStartup(servletContext: ServletContext)
+    #run(application: SpringApplication) WebApplicationContext
+    #setRegisterErrorPageFilter(registerErrorPageFilter: boolean)
+    #shutDownSharedReactorSchedulers(servletContext: ServletContext)
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer_SpringBootContextLoaderListener["SpringBootServletInitializer.SpringBootContextLoaderListener"] {
+    -servletContext : ServletContext
+    ~SpringBootContextLoaderListener(applicationContext: WebApplicationContext, servletContext: ServletContext)
+    +contextDestroyed(event: ServletContextEvent)
+    +contextInitialized(event: ServletContextEvent)
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer_WebEnvironmentPropertySourceInitializer["SpringBootServletInitializer.WebEnvironmentPropertySourceInitializer"] {
+    -servletContext : ServletContext
+    -WebEnvironmentPropertySourceInitializer(servletContext: ServletContext)
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests["SpringBootServletInitializerTests"] {
+    -application : SpringApplication
+    -servletContext : ServletContext
+    ~applicationBuilderCanBeCustomized()
+    ~errorPageFilterIsRegisteredForRequestAndAsyncDispatch()
+    ~errorPageFilterIsRegisteredWithNearHighestPrecedence()
+    ~errorPageFilterRegistrationCanBeDisabled()
+    ~executableWarThatUsesServletInitializerDoesNotHaveErrorPageFilterConfigured()
+    ~failsWithoutConfigure()
+    ~mainClassHasSensibleDefault()
+    ~servletContextPropertySourceIsAvailablePriorToRefresh()
+    ~shutdownHooksAreNotRegistered()
+    ~verifyLoggingOutput(output: CapturedOutput)
+    ~whenServletContextIsDestroyedThenJdbcDriversAreDeregistered()
+    ~whenServletContextIsDestroyedThenReactorSchedulersAreShutDown()
+    ~withConfigurationAnnotation()
+    ~withConfiguredSource()
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_Config["SpringBootServletInitializerTests.Config"]
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_CustomSpringApplicationBuilder["SpringBootServletInitializerTests.CustomSpringApplicationBuilder"] {
+    -built : boolean
+    +build() SpringApplication
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_CustomSpringBootServletInitializer["SpringBootServletInitializerTests.CustomSpringBootServletInitializer"] {
+    -applicationBuilder : CustomSpringApplicationBuilder
+    #configure(application: SpringApplicationBuilder) SpringApplicationBuilder
+    #createSpringApplicationBuilder() SpringApplicationBuilder
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_ExecutableWar["SpringBootServletInitializerTests.ExecutableWar"] {
+    ~webServerFactory() ServletWebServerFactory
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_MockSpringBootServletInitializer["SpringBootServletInitializerTests.MockSpringBootServletInitializer"] {
+    #run(application: SpringApplication) WebApplicationContext
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_PropertySourceVerifyingApplicationListener["SpringBootServletInitializerTests.PropertySourceVerifyingApplicationListener"] {
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_PropertySourceVerifyingSpringBootServletInitializer["SpringBootServletInitializerTests.PropertySourceVerifyingSpringBootServletInitializer"] {
+    #configure(builder: SpringApplicationBuilder) SpringApplicationBuilder
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_TestApp["SpringBootServletInitializerTests.TestApp"]
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithConfigurationAnnotation["SpringBootServletInitializerTests.WithConfigurationAnnotation"]
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithConfiguredSource["SpringBootServletInitializerTests.WithConfiguredSource"] {
+    #configure(application: SpringApplicationBuilder) SpringApplicationBuilder
+  }
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithErrorPageFilter["SpringBootServletInitializerTests.WithErrorPageFilter"]
+  class java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithErrorPageFilterNotRegistered["SpringBootServletInitializerTests.WithErrorPageFilterNotRegistered"] {
+    ~WithErrorPageFilterNotRegistered()
+  }
+  java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests --* java_org_springframework_boot_web_servlet_support_ErrorPageFilter : filter
+  java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests --* java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_DispatchRecordingMockHttpServletRequest : request
+  java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_DispatchRecordingMockHttpServletRequest --> java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_DispatchRecordingMockHttpServletRequest_AttributeCapturingRequestDispatcher : dispatchers
+  java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_TestFilterChain --> java_org_springframework_boot_web_servlet_support_ErrorPageFilterTests_FilterHandler : handler
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_CustomSpringBootServletInitializer --* java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_CustomSpringApplicationBuilder : applicationBuilder
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_CustomSpringBootServletInitializer --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_MockSpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_ExecutableWar --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_MockSpringBootServletInitializer --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_PropertySourceVerifyingSpringBootServletInitializer --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithConfigurationAnnotation --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_MockSpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithConfiguredSource --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_MockSpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithErrorPageFilter --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer
+  java_org_springframework_boot_web_servlet_support_SpringBootServletInitializerTests_WithErrorPageFilterNotRegistered --|> java_org_springframework_boot_web_servlet_support_SpringBootServletInitializer

@@ -1,0 +1,358 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager["DockerComposeLifecycleManager"] {
+    -IGNORE_LABEL : String
+    -applicationContext : ApplicationContext
+    -classLoader : ClassLoader
+    -eventListeners : Set<ApplicationListener<?>>
+    -logger : Log
+    -properties : DockerComposeProperties
+    -serviceReadinessChecks : ServiceReadinessChecks
+    -shutdownHandlers : SpringApplicationShutdownHandlers
+    -skipCheck : DockerComposeSkipCheck
+    -workingDirectory : File
+    ~DockerComposeLifecycleManager(applicationContext: ApplicationContext, binder: Binder, shutdownHandlers: SpringApplicationShutdownHandlers, properties: DockerComposeProperties, eventListeners: Set<ApplicationListener<?>>)
+    ~DockerComposeLifecycleManager(workingDirectory: File, applicationContext: ApplicationContext, binder: Binder, shutdownHandlers: SpringApplicationShutdownHandlers, properties: DockerComposeProperties, eventListeners: Set<ApplicationListener<?>>, skipCheck: DockerComposeSkipCheck, serviceReadinessChecks: ServiceReadinessChecks)
+    #getComposeFile() DockerComposeFile
+    #getDockerCompose(composeFile: DockerComposeFile, activeProfiles: Set<String>, arguments: List<String>) DockerCompose
+    -isIgnored(service: RunningService) boolean
+    -publishEvent(event: DockerComposeServicesReadyEvent)
+    ~start()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests["DockerComposeLifecycleManagerTests"] {
+    -activeProfiles : Set<String>
+    -applicationContext : GenericApplicationContext
+    -arguments : List<String>
+    -dockerCompose : DockerCompose
+    -dockerComposeFile : DockerComposeFile
+    -eventListeners : LinkedHashSet<ApplicationListener<?>>
+    -lifecycleManager : DockerComposeLifecycleManager
+    -properties : DockerComposeProperties
+    -runningServices : List<RunningService>
+    -serviceReadinessChecks : ServiceReadinessChecks
+    -shutdownHandlers : TestSpringApplicationShutdownHandlers
+    -skipCheck : DockerComposeSkipCheck
+    ~temp : File
+    -setUpRunningServices()
+    -setUpRunningServices(started: boolean)
+    -setUpRunningServices(started: boolean, labels: Map<String, String>)
+    ~setup()
+    ~shouldLogIfServicesAreAlreadyRunning(output: CapturedOutput)
+    ~shouldNotLogIfThereAreNoServicesRunning(output: CapturedOutput)
+    ~shouldNotStartIfSkipModeIsIfRunningAndServicesAreAlreadyRunning()
+    ~shouldStartIfSkipModeIsIfRunningAndNoServicesAreRunning()
+    ~shouldStartIfSkipModeIsNeverAndNoServicesAreRunning()
+    ~shouldStartIfSkipModeIsNeverAndServicesAreAlreadyRunning()
+    ~startGetsDockerComposeWithActiveProfiles()
+    ~startGetsDockerComposeWithArguments()
+    ~startPublishesEvent()
+    ~startWaitsUntilReady()
+    ~startWhenAotProcessingDoesNotStart()
+    ~startWhenComposeFileNotFoundAndWorkingDirectoryNullThrowsException()
+    ~startWhenComposeFileNotFoundThrowsException()
+    ~startWhenEnabledFalseDoesNotStart()
+    ~startWhenHasIgnoreLabelIgnoresService()
+    ~startWhenHasNoDefinedServicesDoesNothing()
+    ~startWhenHasStopTimeoutUsesDuration()
+    ~startWhenInTestDoesNotStart()
+    ~startWhenLifecycleNoneDoesNothing()
+    ~startWhenLifecycleStartAndStopAndHasNoRunningServicesDoesUpAndStop()
+    ~startWhenLifecycleStartAndStopAndHasRunningServicesDoesNothing()
+    ~startWhenLifecycleStartOnlyDoesOnlyStart()
+    ~startWhenStartCommandStartDoesStartAndStop()
+    ~startWhenStopCommandDownDoesStartAndDown()
+    ~startWhenUsingAotArtifactsDoesNotStart()
+    ~startWhenWaitNeverDoesNotWaitUntilReady()
+    ~startWhenWaitOnlyIfStartedAndNotStartedDoesNotWaitUntilReady()
+    ~startWhenWaitOnlyIfStartedAndStartedWaitsUntilReady()
+    -withSystemProperty(key: String, value: String, action: Runnable)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_EventCapturingListener["DockerComposeLifecycleManagerTests.EventCapturingListener"] {
+    -event : DockerComposeServicesReadyEvent
+    ~getEvent() DockerComposeServicesReadyEvent
+    +onApplicationEvent(event: DockerComposeServicesReadyEvent)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_TestDockerComposeLifecycleManager["DockerComposeLifecycleManagerTests.TestDockerComposeLifecycleManager"] {
+    ~TestDockerComposeLifecycleManager(workingDirectory: File, applicationContext: ApplicationContext, binder: Binder, shutdownHandlers: SpringApplicationShutdownHandlers, properties: DockerComposeProperties, eventListeners: Set<ApplicationListener<?>>, skipCheck: DockerComposeSkipCheck, serviceReadinessChecks: ServiceReadinessChecks)
+    #getComposeFile() DockerComposeFile
+    #getDockerCompose(composeFile: DockerComposeFile, activeProfiles: Set<String>, arguments: List<String>) DockerCompose
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_TestSpringApplicationShutdownHandlers["DockerComposeLifecycleManagerTests.TestSpringApplicationShutdownHandlers"] {
+    -actions : List<Runnable>
+    +add(action: Runnable)
+    ~assertNoneAdded()
+    +remove(action: Runnable)
+    ~run()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListener["DockerComposeListener"] {
+    -shutdownHandlers : SpringApplicationShutdownHandlers
+    ~DockerComposeListener()
+    ~DockerComposeListener(shutdownHandlers: SpringApplicationShutdownHandlers)
+    #createDockerComposeLifecycleManager(applicationContext: ConfigurableApplicationContext, binder: Binder, properties: DockerComposeProperties, eventListeners: Set<ApplicationListener<?>>) DockerComposeLifecycleManager
+    +onApplicationEvent(event: ApplicationPreparedEvent)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListenerTests["DockerComposeListenerTests"] {
+    ~onApplicationPreparedEventCreatesAndStartsDockerComposeLifecycleManager()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListenerTests_TestDockerComposeListener["DockerComposeListenerTests.TestDockerComposeListener"] {
+    -context : ConfigurableApplicationContext
+    -manager : DockerComposeLifecycleManager
+    ~TestDockerComposeListener(shutdownHandlers: SpringApplicationShutdownHandlers, context: ConfigurableApplicationContext)
+    #createDockerComposeLifecycleManager(applicationContext: ConfigurableApplicationContext, binder: Binder, properties: DockerComposeProperties, eventListeners: Set<ApplicationListener<?>>) DockerComposeLifecycleManager
+    ~getManager() DockerComposeLifecycleManager
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties["DockerComposeProperties"] {
+    ~NAME : String
+    -arguments : List<String>
+    -enabled : boolean
+    -file : List<File>
+    -host : String
+    -lifecycleManagement : LifecycleManagement
+    -profiles : Profiles
+    -readiness : Readiness
+    -skip : Skip
+    -start : Start
+    -stop : Stop
+    ~get(binder: Binder) DockerComposeProperties
+    +getArguments() List<String>
+    +getFile() List<File>
+    +getHost() String
+    +getLifecycleManagement() LifecycleManagement
+    +getProfiles() Profiles
+    +getReadiness() Readiness
+    +getSkip() Skip
+    +getStart() Start
+    +getStop() Stop
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setHost(host: String)
+    +setLifecycleManagement(lifecycleManagement: LifecycleManagement)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Profiles["DockerComposeProperties.Profiles"] {
+    -active : Set<String>
+    +getActive() Set<String>
+    +setActive(active: Set<String>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness["DockerComposeProperties.Readiness"] {
+    -tcp : Tcp
+    -timeout : Duration
+    -wait : Wait
+    +getTcp() Tcp
+    +getTimeout() Duration
+    +getWait() Wait
+    +setTimeout(timeout: Duration)
+    +setWait(wait: Wait)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness_Tcp["DockerComposeProperties.Readiness.Tcp"] {
+    -connectTimeout : Duration
+    -readTimeout : Duration
+    +getConnectTimeout() Duration
+    +getReadTimeout() Duration
+    +setConnectTimeout(connectTimeout: Duration)
+    +setReadTimeout(readTimeout: Duration)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness_Wait["DockerComposeProperties.Readiness.Wait"]
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Skip["DockerComposeProperties.Skip"] {
+    -inTests : boolean
+    +isInTests() boolean
+    +setInTests(inTests: boolean)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Start["DockerComposeProperties.Start"] {
+    -arguments : List<String>
+    -command : StartCommand
+    -logLevel : LogLevel
+    -skip : Skip
+    +getArguments() List<String>
+    +getCommand() StartCommand
+    +getLogLevel() LogLevel
+    +getSkip() Skip
+    +setCommand(command: StartCommand)
+    +setLogLevel(logLevel: LogLevel)
+    +setSkip(skip: Skip)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Start_Skip["DockerComposeProperties.Start.Skip"] {
+    ~getLogMessage() String
+    ~shouldSkip(runningServices: List<RunningService>) boolean
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Stop["DockerComposeProperties.Stop"] {
+    -arguments : List<String>
+    -command : StopCommand
+    -timeout : Duration
+    +getArguments() List<String>
+    +getCommand() StopCommand
+    +getTimeout() Duration
+    +setCommand(command: StopCommand)
+    +setTimeout(timeout: Duration)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposePropertiesTests["DockerComposePropertiesTests"] {
+    ~getWhenNoPropertiesReturnsNew()
+    ~getWhenPropertiesReturnsBound()
+    ~skipModeIfRunningShouldSkipWhenServicesAreRunning()
+    ~skipModeNeverShouldNeverSkip()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeServicesReadyEvent["DockerComposeServicesReadyEvent"] {
+    -runningServices : List<RunningService>
+    ~DockerComposeServicesReadyEvent(source: ApplicationContext, runningServices: List<RunningService>)
+    +getRunningServices() List<RunningService>
+    +getSource() ApplicationContext
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeServicesReadyEventTests["DockerComposeServicesReadyEventTests"] {
+    -applicationContext : ApplicationContext
+    -event : DockerComposeServicesReadyEvent
+    -runningServices : List<RunningService>
+    ~getRunningServicesReturnsRunningServices()
+    ~getSourceReturnsSource()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_DockerComposeSkipCheck["DockerComposeSkipCheck"] {
+    -REQUIRED_CLASSES : Set<String>
+    -SKIPPED_STACK_ELEMENTS : Set<String>
+    -hasAtLeastOneRequiredClass(classLoader: ClassLoader) boolean
+    -isSkippedStackElement(element: StackTraceElement) boolean
+    ~shouldSkip(classLoader: ClassLoader, properties: DockerComposeProperties.Skip) boolean
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_LifecycleManagement["LifecycleManagement"] {
+    -start : boolean
+    -stop : boolean
+    ~LifecycleManagement(start: boolean, stop: boolean)
+    ~shouldStart() boolean
+    ~shouldStop() boolean
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_LifecycleManagementTests["LifecycleManagementTests"] {
+    ~shouldShutdownWhenNone()
+    ~shouldShutdownWhenStartAndStop()
+    ~shouldShutdownWhenStartOnly()
+    ~shouldStartupWhenNone()
+    ~shouldStartupWhenStartAndStop()
+    ~shouldStartupWhenStartOnly()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ReadinessTimeoutException["ReadinessTimeoutException"] {
+    -timeout : Duration
+    ~ReadinessTimeoutException(timeout: Duration, exceptions: List<ServiceNotReadyException>)
+    -buildMessage(timeout: Duration, exceptions: List<ServiceNotReadyException>) String
+    +getTimeout() Duration
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ReadinessTimeoutExceptionTests["ReadinessTimeoutExceptionTests"] {
+    ~createCreatesException()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ServiceNotReadyException["ServiceNotReadyException"] {
+    -service : RunningService
+    ~ServiceNotReadyException(service: RunningService, message: String)
+    ~ServiceNotReadyException(service: RunningService, message: String, cause: Throwable)
+    ~getService() RunningService
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ServiceNotReadyExceptionTests["ServiceNotReadyExceptionTests"] {
+    ~getServiceReturnsService()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecks["ServiceReadinessChecks"] {
+    -DISABLE_LABEL : String
+    -SLEEP_BETWEEN_READINESS_TRIES : Duration
+    -check : TcpConnectServiceReadinessCheck
+    -clock : Clock
+    -logger : Log
+    -properties : DockerComposeProperties.Readiness
+    -sleep : Consumer<Duration>
+    ~ServiceReadinessChecks(properties: DockerComposeProperties.Readiness)
+    ~ServiceReadinessChecks(properties: DockerComposeProperties.Readiness, clock: Clock, sleep: Consumer<Duration>, check: TcpConnectServiceReadinessCheck)
+    -check(runningServices: List<RunningService>) List<ServiceNotReadyException>
+    -isDisabled(service: RunningService) boolean
+    -sleep(duration: Duration)
+    ~waitUntilReady(runningServices: List<RunningService>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecksTests["ServiceReadinessChecksTests"] {
+    -clock : Clock
+    ~now : Instant
+    -runningService : RunningService
+    -runningServices : List<RunningService>
+    -createChecks(check: TcpConnectServiceReadinessCheck) ServiceReadinessChecks
+    ~setup()
+    ~sleep(duration: Duration)
+    ~waitForWhenServiceHasDisableLabelDoesNotCheck()
+    ~waitUntilReadyWhenImmediatelyReady()
+    ~waitUntilReadyWhenTakesTimeToBeReady()
+    ~waitUntilReadyWhenTimeout()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecksTests_MockServiceReadinessCheck["ServiceReadinessChecksTests.MockServiceReadinessCheck"] {
+    -checked : List<RunningService>
+    -failUntil : Integer
+    ~MockServiceReadinessCheck()
+    ~MockServiceReadinessCheck(failUntil: Integer)
+    +check(service: RunningService)
+    ~getChecked() List<RunningService>
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StartCommand["StartCommand"] {
+    -command : Command
+    ~StartCommand(command: Command)
+    ~applyTo(dockerCompose: DockerCompose, logLevel: LogLevel, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StartCommand_Command["StartCommand.Command"] {
+    <<interface>>
+    ~applyTo(dockerCompose: DockerCompose, logLevel: LogLevel, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StartCommandTests["StartCommandTests"] {
+    -dockerCompose : DockerCompose
+    ~applyToWhenStart()
+    ~applyToWhenUp()
+    ~setUp()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StopCommand["StopCommand"] {
+    -command : Command
+    ~StopCommand(command: Command)
+    ~applyTo(dockerCompose: DockerCompose, timeout: Duration, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StopCommand_Command["StopCommand.Command"] {
+    <<interface>>
+    ~applyTo(dockerCompose: DockerCompose, timeout: Duration, arguments: List<String>)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_StopCommandTests["StopCommandTests"] {
+    -dockerCompose : DockerCompose
+    -duration : Duration
+    ~applyToWhenDown()
+    ~applyToWhenStart()
+    ~setUp()
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheck["TcpConnectServiceReadinessCheck"] {
+    -DISABLE_LABEL : String
+    -properties : DockerComposeProperties.Readiness.Tcp
+    ~TcpConnectServiceReadinessCheck(properties: DockerComposeProperties.Readiness.Tcp)
+    ~check(service: RunningService)
+    -check(service: RunningService, port: int)
+    -check(service: RunningService, port: int, socket: Socket)
+  }
+  class java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheckTests["TcpConnectServiceReadinessCheckTests"] {
+    -EPHEMERAL_PORT : int
+    -readinessCheck : TcpConnectServiceReadinessCheck
+    -check(port: Integer)
+    ~checkWhenImmediateDisconnect()
+    ~checkWhenNoServerListening()
+    ~checkWhenNoSocketOutput()
+    ~checkWhenServerWritesData()
+    -mockRunningService(port: Integer) RunningService
+    ~setup()
+    -sleep(duration: Duration)
+    -withServer(socketAction: ThrowingConsumer<Socket>, portAction: ThrowingConsumer<Integer>)
+  }
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties : properties
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeSkipCheck : skipCheck
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager --> java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecks : serviceReadinessChecks
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager : lifecycleManager
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_TestSpringApplicationShutdownHandlers : shutdownHandlers
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties : properties
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeSkipCheck : skipCheck
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests --> java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecks : serviceReadinessChecks
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_EventCapturingListener --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeServicesReadyEvent : event
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManagerTests_TestDockerComposeLifecycleManager --|> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListenerTests_TestDockerComposeListener --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeLifecycleManager : manager
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListenerTests_TestDockerComposeListener --|> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeListener
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties --> java_org_springframework_boot_docker_compose_lifecycle_LifecycleManagement : lifecycleManagement
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties --* java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness : readiness
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties --* java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Start : start
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties --* java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Stop : stop
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness_Wait : wait
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness --* java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness_Tcp : tcp
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Start --> java_org_springframework_boot_docker_compose_lifecycle_StartCommand : command
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Stop --> java_org_springframework_boot_docker_compose_lifecycle_StopCommand : command
+  java_org_springframework_boot_docker_compose_lifecycle_DockerComposeServicesReadyEventTests --* java_org_springframework_boot_docker_compose_lifecycle_DockerComposeServicesReadyEvent : event
+  java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecks --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness : properties
+  java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecks --> java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheck : check
+  java_org_springframework_boot_docker_compose_lifecycle_ServiceReadinessChecksTests_MockServiceReadinessCheck --|> java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheck
+  java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheck --> java_org_springframework_boot_docker_compose_lifecycle_DockerComposeProperties_Readiness_Tcp : properties
+  java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheckTests --> java_org_springframework_boot_docker_compose_lifecycle_TcpConnectServiceReadinessCheck : readinessCheck

@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests["TaskConfigurationAvoidanceTests"] {
+    ~noApisThatCauseEagerTaskConfigurationShouldBeCalled(classes: JavaClasses)
+  }
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_DoNotIncludeTests["TaskConfigurationAvoidanceTests.DoNotIncludeTests"] {
+    +includes(location: Location) boolean
+  }
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods["TaskConfigurationAvoidanceTests.ProhibitedMethods"] {
+    -prohibited : List<Predicate<JavaMethodCall>>
+    +apply(methodCall: JavaMethodCall) boolean
+    -on(type: Class<?>) ProhibitedConfigurer
+  }
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods_ProhibitMethod["TaskConfigurationAvoidanceTests.ProhibitedMethods.ProhibitMethod"] {
+    -parameterTypes : List<Class<?>>
+    -ProhibitMethod(owner: Class<?>, name: String, parameterTypes: List<Class<?>>)
+    +apply(methodCall: JavaMethodCall) boolean
+    -match(callParameterTypes: List<JavaType>) boolean
+  }
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods_ProhibitMethodsNamed["TaskConfigurationAvoidanceTests.ProhibitedMethods.ProhibitMethodsNamed"] {
+    -name : String
+    -owner : Class<?>
+    ~ProhibitMethodsNamed(owner: Class<?>, name: String)
+    +apply(methodCall: JavaMethodCall) boolean
+  }
+  class java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods_ProhibitedConfigurer["TaskConfigurationAvoidanceTests.ProhibitedMethods.ProhibitedConfigurer"] {
+    -type : Class<?>
+    -ProhibitedConfigurer(type: Class<?>)
+    -method(name: String) ProhibitedConfigurer
+    -methodsNamed() ProhibitedConfigurer
+  }
+  java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods_ProhibitMethod --|> java_org_springframework_boot_gradle_TaskConfigurationAvoidanceTests_ProhibitedMethods_ProhibitMethodsNamed

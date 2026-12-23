@@ -1,0 +1,248 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_servlet_AntPathRequestMatcherProvider["AntPathRequestMatcherProvider"] {
+    -pathFactory : Function<String, String>
+    +AntPathRequestMatcherProvider(pathFactory: Function<String, String>)
+    +getRequestMatcher(pattern: String) RequestMatcher
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_PathRequest["PathRequest"] {
+    -PathRequest()
+    +toH2Console() H2ConsoleRequestMatcher
+    +toStaticResources() StaticResourceRequest
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_PathRequest_H2ConsoleRequestMatcher["PathRequest.H2ConsoleRequestMatcher"] {
+    -delegate : RequestMatcher
+    -H2ConsoleRequestMatcher()
+    #ignoreApplicationContext(applicationContext: WebApplicationContext) boolean
+    #initialized(h2ConsoleProperties: Supplier<H2ConsoleProperties>)
+    #matches(request: HttpServletRequest, context: Supplier<H2ConsoleProperties>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_PathRequestTests["PathRequestTests"] {
+    -assertMatcher(matcher: RequestMatcher) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, serverNamespace: String) RequestMatcherAssert
+    ~toH2ConsoleShouldMatchH2ConsolePath()
+    ~toH2ConsoleWhenManagementContextShouldNeverMatch()
+    ~toStaticResourcesShouldReturnStaticResourceRequest()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_PathRequestTests_RequestMatcherAssert["PathRequestTests.RequestMatcherAssert"] {
+    -context : WebApplicationContext
+    -matcher : RequestMatcher
+    ~RequestMatcherAssert(context: WebApplicationContext, matcher: RequestMatcher)
+    ~doesNotMatch(path: String)
+    -doesNotMatch(request: HttpServletRequest)
+    -getRequestPath(request: HttpServletRequest) String
+    ~matches(path: String)
+    -matches(request: HttpServletRequest)
+    -mockRequest(path: String) MockHttpServletRequest
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_RequestMatcherProvider["RequestMatcherProvider"] {
+    <<interface>>
+    ~getRequestMatcher(pattern: String) RequestMatcher
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfiguration["SecurityAutoConfiguration"] {
+    +authenticationEventPublisher(publisher: ApplicationEventPublisher) DefaultAuthenticationEventPublisher
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests["SecurityAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~customFilterDispatcherTypes()
+    ~defaultAuthenticationEventPublisherIsConditionalOnMissingBean()
+    ~defaultAuthenticationEventPublisherRegistered()
+    ~defaultFilterDispatcherTypes()
+    ~emptyFilterDispatcherTypesDoNotThrowException()
+    ~enableWebSecurityIsConditionalOnClass()
+    ~filterChainBeanIsConditionalOnClassSecurityFilterChain()
+    ~securityConfigurerBacksOffWhenOtherSecurityFilterChainBeanPresent()
+    ~testCustomFilterOrder()
+    ~testDefaultFilterOrder()
+    ~testFilterIsNotRegisteredInNonWeb()
+    ~testJpaCoexistsHappily()
+    ~testSecurityEvaluationContextExtensionSupport()
+    ~testWebConfiguration()
+    ~whenAConfigurationPropertyBindingConverterIsDefinedThenBindingToAnRsaKeySucceeds()
+    ~whenTheBeanFactoryHasAConversionServiceAndAConfigurationPropertyBindingConverterIsDefinedThenBindingToAnRsaKeySucceeds()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_AuthenticationEventPublisherConfiguration["SecurityAutoConfigurationTests.AuthenticationEventPublisherConfiguration"] {
+    ~authenticationEventPublisher() AuthenticationEventPublisher
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_AuthenticationEventPublisherConfiguration_TestAuthenticationEventPublisher["SecurityAutoConfigurationTests.AuthenticationEventPublisherConfiguration.TestAuthenticationEventPublisher"] {
+    +publishAuthenticationFailure(exception: AuthenticationException, authentication: Authentication)
+    +publishAuthenticationSuccess(authentication: Authentication)
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_ConverterConfiguration["SecurityAutoConfigurationTests.ConverterConfiguration"] {
+    ~targetTypeConverter() Converter<String, TargetType>
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_EntityConfiguration["SecurityAutoConfigurationTests.EntityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_JwtProperties["SecurityAutoConfigurationTests.JwtProperties"] {
+    -publicKey : RSAPublicKey
+    ~getPublicKey() RSAPublicKey
+    ~setPublicKey(publicKey: RSAPublicKey)
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_PropertiesConfiguration["SecurityAutoConfigurationTests.PropertiesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_TargetType["SecurityAutoConfigurationTests.TargetType"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityAutoConfigurationTests_TestSecurityFilterChainConfig["SecurityAutoConfigurationTests.TestSecurityFilterChainConfig"] {
+    ~testSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfiguration["SecurityFilterAutoConfiguration"] {
+    -DEFAULT_FILTER_NAME : String
+    -getDispatcherTypes(securityProperties: SecurityProperties) EnumSet<DispatcherType>
+    +securityFilterChainRegistration(securityProperties: SecurityProperties) DelegatingFilterProxyRegistrationBean
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests["SecurityFilterAutoConfigurationEarlyInitializationTests"] {
+    -PASSWORD_PATTERN : Pattern
+    ~testSecurityFilterDoesNotCauseEarlyInitialization(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_Config["SecurityFilterAutoConfigurationEarlyInitializationTests.Config"] {
+    ~webServerFactory() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_ConverterBean["SecurityFilterAutoConfigurationEarlyInitializationTests.ConverterBean"] {
+    +convert(source: SourceType) DestinationType
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_DeserializerBean["SecurityFilterAutoConfigurationEarlyInitializationTests.DeserializerBean"] {
+    ~conversionService : ConversionService
+    ~DeserializerBean()
+    +deserialize(p: JsonParser, ctxt: DeserializationContext) SourceType
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_DestinationType["SecurityFilterAutoConfigurationEarlyInitializationTests.DestinationType"] {
+    +bar : String
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_ExampleController["SecurityFilterAutoConfigurationEarlyInitializationTests.ExampleController"] {
+    -conversionService : ConversionService
+    ~convert()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_JacksonModuleBean["SecurityFilterAutoConfigurationEarlyInitializationTests.JacksonModuleBean"] {
+    -serialVersionUID : long
+    ~JacksonModuleBean(myDeser: DeserializerBean)
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationEarlyInitializationTests_SourceType["SecurityFilterAutoConfigurationEarlyInitializationTests.SourceType"] {
+    +foo : String
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationTests["SecurityFilterAutoConfigurationTests"] {
+    ~filterAutoConfigurationWorksWithoutSecurityAutoConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SecurityFilterAutoConfigurationTests_Config["SecurityFilterAutoConfigurationTests.Config"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_SpringBootWebSecurityConfiguration["SpringBootWebSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_SpringBootWebSecurityConfiguration_SecurityFilterChainConfiguration["SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration"] {
+    ~defaultSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_SpringBootWebSecurityConfiguration_WebSecurityEnablerConfiguration["SpringBootWebSecurityConfiguration.WebSecurityEnablerConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequest["StaticResourceRequest"] {
+    ~INSTANCE : StaticResourceRequest
+    -StaticResourceRequest()
+    +at(first: StaticResourceLocation) StaticResourceRequestMatcher
+    +at(locations: Set<StaticResourceLocation>) StaticResourceRequestMatcher
+    +atCommonLocations() StaticResourceRequestMatcher
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequest_StaticResourceRequestMatcher["StaticResourceRequest.StaticResourceRequestMatcher"] {
+    -delegate : RequestMatcher
+    -locations : Set<StaticResourceLocation>
+    -StaticResourceRequestMatcher(locations: Set<StaticResourceLocation>)
+    +excluding(first: StaticResourceLocation) StaticResourceRequestMatcher
+    +excluding(locations: Set<StaticResourceLocation>) StaticResourceRequestMatcher
+    -getDelegateMatchers(dispatcherServletPath: DispatcherServletPath) Stream<RequestMatcher>
+    -getPatterns(dispatcherServletPath: DispatcherServletPath) Stream<String>
+    #ignoreApplicationContext(applicationContext: WebApplicationContext) boolean
+    #initialized(dispatcherServletPath: Supplier<DispatcherServletPath>)
+    #matches(request: HttpServletRequest, context: Supplier<DispatcherServletPath>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequestTests["StaticResourceRequestTests"] {
+    -resourceRequest : StaticResourceRequest
+    -assertMatcher(matcher: RequestMatcher) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, serverNamespace: String) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, serverNamespace: String, path: String) RequestMatcherAssert
+    ~atCommonLocationsShouldMatchCommonLocations()
+    ~atCommonLocationsWhenManagementContextShouldNeverMatch()
+    ~atCommonLocationsWithExcludeShouldNotMatchExcluded()
+    ~atLocationShouldMatchLocation()
+    ~atLocationWhenHasServletPathShouldMatchLocation()
+    ~atLocationsFromSetWhenSetIsNullShouldThrowException()
+    ~excludeFromSetWhenSetIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequestTests_RequestMatcherAssert["StaticResourceRequestTests.RequestMatcherAssert"] {
+    -context : WebApplicationContext
+    -matcher : RequestMatcher
+    ~RequestMatcherAssert(context: WebApplicationContext, matcher: RequestMatcher)
+    ~doesNotMatch(path: String)
+    -doesNotMatch(request: HttpServletRequest)
+    ~doesNotMatch(servletPath: String, path: String)
+    -getRequestPath(request: HttpServletRequest) String
+    ~matches(path: String)
+    -matches(request: HttpServletRequest)
+    ~matches(servletPath: String, path: String)
+    -mockRequest(path: String) MockHttpServletRequest
+    -mockRequest(servletPath: String, path: String) MockHttpServletRequest
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_TestWebApplicationContext["TestWebApplicationContext"] {
+    -serverNamespace : String
+    ~TestWebApplicationContext(serverNamespace: String)
+    +getServerNamespace() String
+    +getWebServer() WebServer
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfiguration["UserDetailsServiceAutoConfiguration"] {
+    -NOOP_PASSWORD_PREFIX : String
+    -PASSWORD_ALGORITHM_PATTERN : Pattern
+    -logger : Log
+    -getOrDeducePassword(user: SecurityProperties.User, encoder: PasswordEncoder) String
+    +inMemoryUserDetailsManager(properties: SecurityProperties, passwordEncoder: ObjectProvider<PasswordEncoder>) InMemoryUserDetailsManager
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfiguration_MissingAlternativeOrUserPropertiesConfigured["UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured"] {
+    ~MissingAlternativeOrUserPropertiesConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfiguration_MissingAlternativeOrUserPropertiesConfigured_MissingAlternative["UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.MissingAlternative"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfiguration_MissingAlternativeOrUserPropertiesConfigured_NameConfigured["UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.NameConfigured"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfiguration_MissingAlternativeOrUserPropertiesConfigured_PasswordConfigured["UserDetailsServiceAutoConfiguration.MissingAlternativeOrUserPropertiesConfigured.PasswordConfigured"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests["UserDetailsServiceAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~defaultUserNotCreatedIfAuthenticationManagerBeanPresent(output: CapturedOutput)
+    ~defaultUserNotCreatedIfAuthenticationManagerResolverBeanPresent(output: CapturedOutput)
+    ~defaultUserNotCreatedIfAuthenticationProviderBeanPresent(output: CapturedOutput)
+    ~defaultUserNotCreatedIfJwtDecoderBeanPresent()
+    ~defaultUserNotCreatedIfUserDetailsServiceBeanPresent(output: CapturedOutput)
+    -outcomeOfMissingAlternativeCondition(context: ConfigurableApplicationContext) ConditionOutcome
+    ~shouldNotSupplyUserDetailsServiceInNonWebApp()
+    ~shouldNotSupplyUserDetailsServiceInReactiveApp()
+    ~shouldSupplyUserDetailsServiceInServletApp()
+    ~testDefaultUsernamePassword(output: CapturedOutput)
+    -testPasswordEncoding(configClass: Class<?>, providedPassword: String, expectedPassword: String)
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndDefaultPassword()
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndEncodedPassword()
+    ~userDetailsServiceWhenPasswordEncoderAbsentAndRawPassword()
+    ~userDetailsServiceWhenPasswordEncoderBeanPresent()
+    ~whenAlternativeIsPresentAndPasswordIsConfiguredThenUserDetailsServiceIsAutoConfigured(alternative: AlternativeFormOfAuthentication)
+    ~whenAlternativeIsPresentAndUsernameIsConfiguredThenUserDetailsServiceIsAutoConfigured(alternative: AlternativeFormOfAuthentication)
+    ~whenClassOfAlternativeIsPresentUserDetailsServiceBacksOff(alternative: AlternativeFormOfAuthentication)
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_AlternativeFormOfAuthentication["UserDetailsServiceAutoConfigurationTests.AlternativeFormOfAuthentication"] {
+    -type : Class<?>
+    ~AlternativeFormOfAuthentication(type: Class<?>)
+    -getType() Class<?>
+    -nonPresent() Function<T, T>
+    -present() Function<T, T>
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestAuthenticationManagerConfiguration["UserDetailsServiceAutoConfigurationTests.TestAuthenticationManagerConfiguration"] {
+    -authenticationManager : AuthenticationManager
+    ~myAuthenticationManager() AuthenticationManager
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestAuthenticationManagerResolverConfiguration["UserDetailsServiceAutoConfigurationTests.TestAuthenticationManagerResolverConfiguration"] {
+    ~authenticationManagerResolver() AuthenticationManagerResolver<?>
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestAuthenticationProviderConfiguration["UserDetailsServiceAutoConfigurationTests.TestAuthenticationProviderConfiguration"] {
+    ~myAuthenticationProvider() AuthenticationProvider
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestConfigWithClientRegistrationRepository["UserDetailsServiceAutoConfigurationTests.TestConfigWithClientRegistrationRepository"] {
+    ~clientRegistrationRepository() ClientRegistrationRepository
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestConfigWithIntrospectionClient["UserDetailsServiceAutoConfigurationTests.TestConfigWithIntrospectionClient"] {
+    ~introspectionClient() OpaqueTokenIntrospector
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestConfigWithJwtDecoder["UserDetailsServiceAutoConfigurationTests.TestConfigWithJwtDecoder"] {
+    ~jwtDecoder() JwtDecoder
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestConfigWithPasswordEncoder["UserDetailsServiceAutoConfigurationTests.TestConfigWithPasswordEncoder"] {
+    ~passwordEncoder() PasswordEncoder
+  }
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestSecurityConfiguration["UserDetailsServiceAutoConfigurationTests.TestSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_servlet_UserDetailsServiceAutoConfigurationTests_TestUserDetailsServiceConfiguration["UserDetailsServiceAutoConfigurationTests.TestUserDetailsServiceConfiguration"] {
+    ~myUserDetailsManager() InMemoryUserDetailsManager
+  }
+  java_org_springframework_boot_autoconfigure_security_servlet_AntPathRequestMatcherProvider ..|> java_org_springframework_boot_autoconfigure_security_servlet_RequestMatcherProvider
+  java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequest --* java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequest : INSTANCE
+  java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequestTests --> java_org_springframework_boot_autoconfigure_security_servlet_StaticResourceRequest : resourceRequest

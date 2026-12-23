@@ -1,0 +1,123 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpAutoConfiguration["OtlpAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpGrpcSpanExporterBuilderCustomizer["OtlpGrpcSpanExporterBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: OtlpGrpcSpanExporterBuilder)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpHttpSpanExporterBuilderCustomizer["OtlpHttpSpanExporterBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: OtlpHttpSpanExporterBuilder)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfiguration["OtlpTracingAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests["OtlpTracingAutoConfigurationIntegrationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -mockGrpcServer : MockGrpcServer
+    -mockWebServer : MockWebServer
+    ~grpcSpanExporterShouldExportSpans()
+    ~httpSpanExporterCanBeConfiguredToUseGzipCompression()
+    ~httpSpanExporterShouldUseProtobufAndNoCompressionByDefault()
+    ~startServers()
+    ~stopServers()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer["OtlpTracingAutoConfigurationIntegrationTests.MockGrpcServer"] {
+    -recordedRequests : BlockingQueue<RecordedGrpcRequest>
+    -server : Server
+    ~close()
+    -createConnector(server: Server) ServerConnector
+    -createServer() Server
+    ~getPort() int
+    ~recordRequest(request: RecordedGrpcRequest)
+    ~start()
+    ~takeRequest(timeout: int, unit: TimeUnit) RecordedGrpcRequest
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer_GrpcHandler["OtlpTracingAutoConfigurationIntegrationTests.MockGrpcServer.GrpcHandler"] {
+    +handle(request: Request, response: Response, callback: Callback) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer_RecordedGrpcRequest["OtlpTracingAutoConfigurationIntegrationTests.MockGrpcServer.RecordedGrpcRequest"] {
+    -body : byte[]
+    -headers : HttpFields
+    ~bodyAsString() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationTests["OtlpTracingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -tracingDisabledContextRunner : ApplicationContextRunner
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~grpcShouldUseMeterProviderIfSet()
+    ~httpShouldUseMeterProviderIfSet()
+    ~shouldBackOffWhenCustomGrpcExporterIsDefined()
+    ~shouldBackOffWhenCustomHttpExporterIsDefined()
+    ~shouldCustomizeGrpcTransportWhenEnabledWithOtlpGrpcSpanExporterBuilderCustomizer()
+    ~shouldCustomizeGrpcTransportWithProperties()
+    ~shouldCustomizeHttpTransportWithOtlpHttpSpanExporterBuilderCustomizer()
+    ~shouldCustomizeHttpTransportWithProperties()
+    ~shouldNotSupplyBeansIfExporterIsMissing()
+    ~shouldNotSupplyBeansIfGlobalTracingIsDisabled()
+    ~shouldNotSupplyBeansIfGrpcTransportIsEnabledButPropertyIsNotSet()
+    ~shouldNotSupplyBeansIfOtelApiIsMissing()
+    ~shouldNotSupplyBeansIfOtelSdkIsMissing()
+    ~shouldNotSupplyBeansIfOtlpTracingIsDisabled()
+    ~shouldNotSupplyBeansIfPropertyIsNotSet()
+    ~shouldNotSupplyBeansIfTracingBridgeIsMissing()
+    ~shouldNotSupplyOtlpHttpSpanExporterIfTracingIsDisabled()
+    ~shouldSupplyBeans()
+    ~shouldSupplyBeansIfGrpcTransportIsEnabled()
+    ~testConnectionFactoryWithOverridesWhenUsingCustomConnectionDetails()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationTests_ConnectionDetailsConfiguration["OtlpTracingAutoConfigurationTests.ConnectionDetailsConfiguration"] {
+    ~otlpTracingConnectionDetails() OtlpTracingConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationTests_CustomGrpcExporterConfiguration["OtlpTracingAutoConfigurationTests.CustomGrpcExporterConfiguration"] {
+    ~customOtlpGrpcSpanExporter() OtlpGrpcSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationTests_CustomHttpExporterConfiguration["OtlpTracingAutoConfigurationTests.CustomHttpExporterConfiguration"] {
+    ~customOtlpHttpSpanExporter() OtlpHttpSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationTests_MeterProviderConfiguration["OtlpTracingAutoConfigurationTests.MeterProviderConfiguration"] {
+    ~meterProvider : MeterProvider
+    ~meterProvider() MeterProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations["OtlpTracingConfigurations"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations_ConnectionDetails["OtlpTracingConfigurations.ConnectionDetails"] {
+    ~otlpTracingConnectionDetails(properties: OtlpTracingProperties) OtlpTracingConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations_ConnectionDetails_PropertiesOtlpTracingConnectionDetails["OtlpTracingConfigurations.ConnectionDetails.PropertiesOtlpTracingConnectionDetails"] {
+    -properties : OtlpTracingProperties
+    ~PropertiesOtlpTracingConnectionDetails(properties: OtlpTracingProperties)
+    +getUrl(transport: Transport) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations_Exporters["OtlpTracingConfigurations.Exporters"] {
+    ~otlpGrpcSpanExporter(properties: OtlpTracingProperties, connectionDetails: OtlpTracingConnectionDetails, meterProvider: ObjectProvider<MeterProvider>, customizers: ObjectProvider<OtlpGrpcSpanExporterBuilderCustomizer>) OtlpGrpcSpanExporter
+    ~otlpHttpSpanExporter(properties: OtlpTracingProperties, connectionDetails: OtlpTracingConnectionDetails, meterProvider: ObjectProvider<MeterProvider>, customizers: ObjectProvider<OtlpHttpSpanExporterBuilderCustomizer>) OtlpHttpSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConnectionDetails["OtlpTracingConnectionDetails"] {
+    <<interface>>
+    ~getUrl() String
+    ~getUrl(transport: Transport) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingProperties["OtlpTracingProperties"] {
+    -compression : Compression
+    -connectTimeout : Duration
+    -endpoint : String
+    -headers : Map<String, String>
+    -timeout : Duration
+    -transport : Transport
+    +getCompression() Compression
+    +getConnectTimeout() Duration
+    +getEndpoint() String
+    +getHeaders() Map<String, String>
+    +getTimeout() Duration
+    +getTransport() Transport
+    +setCompression(compression: Compression)
+    +setConnectTimeout(connectTimeout: Duration)
+    +setEndpoint(endpoint: String)
+    +setHeaders(headers: Map<String, String>)
+    +setTimeout(timeout: Duration)
+    +setTransport(transport: Transport)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingProperties_Compression["OtlpTracingProperties.Compression"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_Transport["Transport"]
+  java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests --* java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer : mockGrpcServer
+  java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer --> java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingAutoConfigurationIntegrationTests_MockGrpcServer_RecordedGrpcRequest : recordedRequests
+  java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations_ConnectionDetails_PropertiesOtlpTracingConnectionDetails --> java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConfigurations_ConnectionDetails_PropertiesOtlpTracingConnectionDetails ..|> java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingConnectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_OtlpTracingProperties --> java_org_springframework_boot_actuate_autoconfigure_tracing_otlp_Transport : transport

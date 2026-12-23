@@ -1,0 +1,87 @@
+classDiagram
+  class java_org_springframework_boot_actuate_audit_AuditEvent["AuditEvent"] {
+    -data : Map<String, Object>
+    -principal : String
+    -timestamp : Instant
+    -type : String
+    +AuditEvent(principal: String, type: String)
+    +AuditEvent(principal: String, type: String, data: Map<String, Object>)
+    +AuditEvent(timestamp: Instant, principal: String, type: String, data: Map<String, Object>)
+    -convert(data: String[]) Map<String, Object>
+    +getData() Map<String, Object>
+    +getPrincipal() String
+    +getTimestamp() Instant
+    +getType() String
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventRepository["AuditEventRepository"] {
+    <<interface>>
+    ~add(event: AuditEvent)
+    ~find(principal: String, after: Instant, type: String) List<AuditEvent>
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventTests["AuditEventTests"] {
+    ~convertStringsToData()
+    ~jsonFormat()
+    ~nowEvent()
+    ~nullPrincipalIsMappedToEmptyString()
+    ~nullTimestamp()
+    ~nullType()
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventsEndpoint["AuditEventsEndpoint"] {
+    -auditEventRepository : AuditEventRepository
+    +AuditEventsEndpoint(auditEventRepository: AuditEventRepository)
+    +events(principal: String, after: OffsetDateTime, type: String) AuditEventsDescriptor
+    -getInstant(offsetDateTime: OffsetDateTime) Instant
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventsEndpoint_AuditEventsDescriptor["AuditEventsEndpoint.AuditEventsDescriptor"] {
+    -events : List<AuditEvent>
+    -AuditEventsDescriptor(events: List<AuditEvent>)
+    +getEvents() List<AuditEvent>
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventsEndpointTests["AuditEventsEndpointTests"] {
+    -endpoint : AuditEventsEndpoint
+    -event : AuditEvent
+    -repository : AuditEventRepository
+    ~eventsCreatedAfter()
+    ~eventsWithPrincipal()
+    ~eventsWithType()
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventsEndpointWebIntegrationTests["AuditEventsEndpointWebIntegrationTests"] {
+    ~allEvents(client: WebTestClient)
+    ~eventsAfter(client: WebTestClient)
+    ~eventsWithPrincipal(client: WebTestClient)
+    ~eventsWithType(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_audit_AuditEventsEndpointWebIntegrationTests_TestConfiguration["AuditEventsEndpointWebIntegrationTests.TestConfiguration"] {
+    ~auditEventsEndpoint(auditEventRepository: AuditEventRepository) AuditEventsEndpoint
+    ~auditEventsRepository() AuditEventRepository
+    -createEvent(instant: String, principal: String, type: String) AuditEvent
+  }
+  class java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository["InMemoryAuditEventRepository"] {
+    -DEFAULT_CAPACITY : int
+    -events : AuditEvent[]
+    -monitor : Object
+    -tail : int
+    +InMemoryAuditEventRepository()
+    +InMemoryAuditEventRepository(capacity: int)
+    +add(event: AuditEvent)
+    +find(principal: String, after: Instant, type: String) List<AuditEvent>
+    -isMatch(principal: String, after: Instant, type: String, event: AuditEvent) boolean
+    -resolveTailEvent(offset: int) AuditEvent
+    +setCapacity(capacity: int)
+  }
+  class java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepositoryTests["InMemoryAuditEventRepositoryTests"] {
+    ~addNullAuditEvent()
+    ~capacity()
+    ~findByDate()
+    ~findByPrincipal()
+    ~findByPrincipalAndType()
+    ~lessThanCapacity()
+  }
+  java_org_springframework_boot_actuate_audit_AuditEventsEndpoint --> java_org_springframework_boot_actuate_audit_AuditEventRepository : auditEventRepository
+  java_org_springframework_boot_actuate_audit_AuditEventsEndpoint_AuditEventsDescriptor --> java_org_springframework_boot_actuate_audit_AuditEvent : events
+  java_org_springframework_boot_actuate_audit_AuditEventsEndpointTests --> java_org_springframework_boot_actuate_audit_AuditEventRepository : repository
+  java_org_springframework_boot_actuate_audit_AuditEventsEndpointTests --* java_org_springframework_boot_actuate_audit_AuditEvent : event
+  java_org_springframework_boot_actuate_audit_AuditEventsEndpointTests --* java_org_springframework_boot_actuate_audit_AuditEventsEndpoint : endpoint
+  java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository --> java_org_springframework_boot_actuate_audit_AuditEvent : events
+  java_org_springframework_boot_actuate_audit_InMemoryAuditEventRepository ..|> java_org_springframework_boot_actuate_audit_AuditEventRepository

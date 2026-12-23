@@ -1,0 +1,345 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_ssl_BundleContentNotWatchableException["BundleContentNotWatchableException"] {
+    -property : BundleContentProperty
+    -BundleContentNotWatchableException(bundleName: String, property: BundleContentProperty, cause: Throwable)
+    ~BundleContentNotWatchableException(property: BundleContentProperty)
+    ~withBundleName(bundleName: String) BundleContentNotWatchableException
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_BundleContentNotWatchableFailureAnalyzer["BundleContentNotWatchableFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: BundleContentNotWatchableException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_BundleContentNotWatchableFailureAnalyzerTests["BundleContentNotWatchableFailureAnalyzerTests"] {
+    -performAnalysis(bundle: String) FailureAnalysis
+    ~shouldAnalyze()
+    ~shouldAnalyzeWithBundle()
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_BundleContentProperty["BundleContentProperty"] {
+    -name : String
+    -value : String
+    ~hasValue() boolean
+    ~isPemContent() boolean
+    ~toWatchPath(resourceLoader: ResourceLoader) Path
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_BundleContentPropertyTests["BundleContentPropertyTests"] {
+    -PEM_TEXT : String
+    ~hasValueWhenHasEmptyValueReturnsFalse()
+    ~hasValueWhenHasNullValueReturnsFalse()
+    ~hasValueWhenHasValueReturnsTrue()
+    ~isPemContentWhenValueIsNotPemTextReturnsFalse()
+    ~isPemContentWhenValueIsPemTextReturnsTrue()
+    ~shouldThrowBundleContentNotWatchableExceptionIfContentIsNotWatchable()
+    ~toWatchPathUsesResourceLoader()
+    ~toWatchPathWhenNotPathThrowsException()
+    ~toWatchPathWhenPathReturnsPath()
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_CertificateMatcher["CertificateMatcher"] {
+    -DATA : byte[]
+    -generatedSignature : byte[]
+    -privateKey : PrivateKey
+    -signature : Signature
+    ~CertificateMatcher(privateKey: PrivateKey)
+    -createSignature(privateKey: PrivateKey) Signature
+    -getSignatureAlgorithm(privateKey: PrivateKey) String
+    ~matches(certificate: Certificate) boolean
+    -matches(publicKey: PublicKey) boolean
+    ~matchesAny(certificates: List<? extends Certificate>) boolean
+    -sign(signature: Signature, privateKey: PrivateKey) byte[]
+    -verify(publicKey: PublicKey) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_CertificateMatcherTests["CertificateMatcherTests"] {
+    ~matchesAnyWhenNoneMatchReturnsFalse(source: CertificateMatchingTestSource)
+    ~matchesAnyWhenOneMatchesReturnsTrue(source: CertificateMatchingTestSource)
+    ~matchesWhenMatchReturnsTrue(source: CertificateMatchingTestSource)
+    ~matchesWhenNoMatchReturnsFalse(source: CertificateMatchingTestSource)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_CertificateMatchingTestSource["CertificateMatchingTestSource"] {
+    -ALGORITHMS : List<Algorithm>
+    -algorithm : CertificateMatchingTestSource.Algorithm
+    -matchingCertificate : X509Certificate
+    -nonMatchingCertificates : List<X509Certificate>
+    -nonMatchingPrivateKeys : List<PrivateKey>
+    -privateKey : PrivateKey
+    ~CertificateMatchingTestSource(algorithm: Algorithm, matchingKeyPair: KeyPair, nonMatchingKeyPairs: List<KeyPair>)
+    -asCertificate(keyPair: KeyPair) X509Certificate
+    ~create() List<CertificateMatchingTestSource>
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_CertificateMatchingTestSource_Algorithm["CertificateMatchingTestSource.Algorithm"] {
+    -name : String
+    -spec : AlgorithmParameterSpec
+    ~ec(curve: String) Algorithm
+    ~generateKeyPair() KeyPair
+    ~of(name: String) Algorithm
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_FileWatcher["FileWatcher"] {
+    -lock : Object
+    -logger : Log
+    -quietPeriod : Duration
+    -thread : WatcherThread
+    ~FileWatcher(quietPeriod: Duration)
+    +close()
+    -collectRegistrationPaths(path: Path, result: Set<Path>)
+    -getRegistrationPaths(paths: Set<Path>) Set<Path>
+    -resolveSiblingSymbolicLink(path: Path) Path
+    ~watch(paths: Set<Path>, action: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_FileWatcher_Registration["FileWatcher.Registration"] {
+    -action : Runnable
+    -paths : Set<Path>
+    -isInDirectories(file: Path) boolean
+    ~manages(file: Path) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_FileWatcher_WatcherThread["FileWatcher.WatcherThread"] {
+    -registrations : Map<WatchKey, List<Registration>>
+    -running : boolean
+    -watchService : WatchService
+    ~WatcherThread()
+    -accumulate(key: WatchKey, actions: Set<Runnable>)
+    +close()
+    -onThreadException(thread: Thread, throwable: Throwable)
+    -register(directory: Path) WatchKey
+    ~register(registration: Registration)
+    +run()
+    -runSafely(action: Runnable)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_FileWatcherTests["FileWatcherTests"] {
+    -fileWatcher : FileWatcher
+    ~createConfigMap(parentDir: Path, secretFileName: String) Path
+    -move(source: Path, target: Path)
+    ~setUp()
+    ~shouldFailIfDirectoryOrFileDoesNotExist(tempDir: Path)
+    ~shouldFollowRelativePathSymlinks(tempDir: Path)
+    ~shouldFollowSymlink(tempDir: Path)
+    ~shouldFollowSymlinkRecursively(tempDir: Path)
+    ~shouldIgnoreNotWatchedFiles(tempDir: Path)
+    ~shouldNotFailIfDirectoryIsRegisteredMultipleTimes(tempDir: Path)
+    ~shouldNotFailIfStoppedMultipleTimes(tempDir: Path)
+    ~shouldTriggerOnConfigMapAtomicMoveUpdates(tempDir: Path)
+    ~shouldTriggerOnConfigMapUpdates(tempDir: Path)
+    ~shouldTriggerOnFileCreation(tempDir: Path)
+    ~shouldTriggerOnFileDeletion(tempDir: Path)
+    ~shouldTriggerOnFileModification(tempDir: Path)
+    ~shouldWatchFile(tempDir: Path)
+    ~tearDown()
+    ~testRelativeDirectories()
+    ~testRelativeFiles()
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_FileWatcherTests_WaitingCallback["FileWatcherTests.WaitingCallback"] {
+    ~changed : boolean
+    -latch : CountDownLatch
+    ~expectChanges()
+    ~expectNoChanges()
+    ~reset()
+    +run()
+    ~waitForChanges(fail: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_JksSslBundleProperties["JksSslBundleProperties"] {
+    -keystore : Store
+    -truststore : Store
+    +getKeystore() Store
+    +getTruststore() Store
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_JksSslBundleProperties_Store["JksSslBundleProperties.Store"] {
+    -location : String
+    -password : String
+    -provider : String
+    -type : String
+    +getLocation() String
+    +getPassword() String
+    +getProvider() String
+    +getType() String
+    +setLocation(location: String)
+    +setPassword(password: String)
+    +setProvider(provider: String)
+    +setType(type: String)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_PemSslBundleProperties["PemSslBundleProperties"] {
+    -keystore : Store
+    -truststore : Store
+    +getKeystore() Store
+    +getTruststore() Store
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_PemSslBundleProperties_Store["PemSslBundleProperties.Store"] {
+    -certificate : String
+    -privateKey : String
+    -privateKeyPassword : String
+    -type : String
+    -verifyKeys : boolean
+    +getCertificate() String
+    +getPrivateKey() String
+    +getPrivateKeyPassword() String
+    +getType() String
+    +isVerifyKeys() boolean
+    +setCertificate(certificate: String)
+    +setPrivateKey(privateKey: String)
+    +setPrivateKeyPassword(privateKeyPassword: String)
+    +setType(type: String)
+    +setVerifyKeys(verifyKeys: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_PropertiesSslBundle["PropertiesSslBundle"] {
+    -key : SslBundleKey
+    -managers : SslManagerBundle
+    -options : SslOptions
+    -protocol : String
+    -stores : SslStoreBundle
+    -PropertiesSslBundle(stores: SslStoreBundle, properties: SslBundleProperties)
+    -asPemSslStoreDetails(properties: PemSslBundleProperties.Store) PemSslStoreDetails
+    -asSslKeyReference(key: Key) SslBundleKey
+    -asSslOptions(options: SslBundleProperties.Options) SslOptions
+    -asSslStoreBundle(properties: JksSslBundleProperties, resourceLoader: ResourceLoader) SslStoreBundle
+    -asStoreDetails(properties: JksSslBundleProperties.Store) JksSslStoreDetails
+    +get(properties: JksSslBundleProperties) SslBundle
+    +get(properties: JksSslBundleProperties, resourceLoader: ResourceLoader) SslBundle
+    +get(properties: PemSslBundleProperties) SslBundle
+    +get(properties: PemSslBundleProperties, resourceLoader: ResourceLoader) SslBundle
+    +getKey() SslBundleKey
+    +getManagers() SslManagerBundle
+    +getOptions() SslOptions
+    -getPemSslStore(propertyName: String, properties: PemSslBundleProperties.Store, resourceLoader: ResourceLoader) PemSslStore
+    +getProtocol() String
+    +getStores() SslStoreBundle
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_PropertiesSslBundleTests["PropertiesSslBundleTests"] {
+    -EMPTY_KEY_PASSWORD : char[]
+    ~getWithPemSslBundlePropertiesWhenVerifyKeyStoreAgainstCertificateChainWithMatchCreatesBundle()
+    ~getWithPemSslBundlePropertiesWhenVerifyKeyStoreAgainstSingleCertificateWithMatchCreatesBundle()
+    ~getWithPemSslBundlePropertiesWhenVerifyKeyStoreWithNoMatchThrowsException()
+    ~getWithResourceLoader()
+    ~jksPropertiesAreMappedToSslBundle()
+    ~pemPropertiesAreMappedToSslBundle()
+    -storeContainingCertAndKey(keyAlias: String) Consumer<KeyStore>
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslAutoConfiguration["SslAutoConfiguration"] {
+    -resourceLoader : ResourceLoader
+    -sslProperties : SslProperties
+    ~SslAutoConfiguration(resourceLoader: ResourceLoader, sslProperties: SslProperties)
+    ~fileWatcher() FileWatcher
+    ~sslBundleRegistry(sslBundleRegistrars: ObjectProvider<SslBundleRegistrar>) DefaultSslBundleRegistry
+    ~sslPropertiesSslBundleRegistrar(fileWatcher: FileWatcher) SslPropertiesBundleRegistrar
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests["SslAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~sslBundleWithoutClassPathPrefix()
+    ~sslBundlesCreatedWithCertificates()
+    ~sslBundlesCreatedWithCustomSslBundle()
+    ~sslBundlesCreatedWithNoConfiguration()
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslBundleConfiguration["SslAutoConfigurationTests.CustomSslBundleConfiguration"] {
+    +customSslBundlesRegistrar(properties: CustomSslProperties) SslBundleRegistrar
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslBundlesRegistrar["SslAutoConfigurationTests.CustomSslBundlesRegistrar"] {
+    -properties : CustomSslProperties
+    ~CustomSslBundlesRegistrar(properties: CustomSslProperties)
+    +registerBundles(registry: SslBundleRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslProperties["SslAutoConfigurationTests.CustomSslProperties"]
+  class java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties["SslBundleProperties"] {
+    <<abstract>>
+    -key : Key
+    -options : Options
+    -protocol : String
+    -reloadOnUpdate : boolean
+    +getKey() Key
+    +getOptions() Options
+    +getProtocol() String
+    +isReloadOnUpdate() boolean
+    +setProtocol(protocol: String)
+    +setReloadOnUpdate(reloadOnUpdate: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties_Key["SslBundleProperties.Key"] {
+    -alias : String
+    -password : String
+    +getAlias() String
+    +getPassword() String
+    +setAlias(alias: String)
+    +setPassword(password: String)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties_Options["SslBundleProperties.Options"] {
+    -ciphers : Set<String>
+    -enabledProtocols : Set<String>
+    +getCiphers() Set<String>
+    +getEnabledProtocols() Set<String>
+    +setCiphers(ciphers: Set<String>)
+    +setEnabledProtocols(enabledProtocols: Set<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslBundleRegistrar["SslBundleRegistrar"] {
+    <<interface>>
+    ~registerBundles(registry: SslBundleRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslProperties["SslProperties"] {
+    -bundle : Bundles
+    +getBundle() Bundles
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles["SslProperties.Bundles"] {
+    -jks : Map<String, JksSslBundleProperties>
+    -pem : Map<String, PemSslBundleProperties>
+    -watch : Watch
+    +getJks() Map<String, JksSslBundleProperties>
+    +getPem() Map<String, PemSslBundleProperties>
+    +getWatch() Watch
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles_Watch["SslProperties.Bundles.Watch"] {
+    -file : File
+    +getFile() File
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles_Watch_File["SslProperties.Bundles.Watch.File"] {
+    -quietPeriod : Duration
+    +getQuietPeriod() Duration
+    +setQuietPeriod(quietPeriod: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar["SslPropertiesBundleRegistrar"] {
+    -fileWatcher : FileWatcher
+    -properties : SslProperties.Bundles
+    -resourceLoader : ResourceLoader
+    ~SslPropertiesBundleRegistrar(properties: SslProperties, fileWatcher: FileWatcher, resourceLoader: ResourceLoader)
+    +registerBundles(registry: SslBundleRegistry)
+    -registerBundles(registry: SslBundleRegistry, properties: Map<String, P>, bundleFactory: BiFunction<P, ResourceLoader, SslBundle>, watchedPaths: Function<Bundle<P>, Set<Path>>)
+    -watchForUpdates(registry: SslBundleRegistry, bundleName: String, pathsSupplier: Supplier<Set<Path>>, bundleSupplier: Supplier<SslBundle>)
+    -watchedJksPaths(bundle: Bundle<JksSslBundleProperties>) Set<Path>
+    -watchedPaths(bundleName: String, properties: List<BundleContentProperty>) Set<Path>
+    -watchedPemPaths(bundle: Bundle<PemSslBundleProperties>) Set<Path>
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar_Bundle["SslPropertiesBundleRegistrar.Bundle"] {
+    -name : String
+    -properties : P
+  }
+  class java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrarTests["SslPropertiesBundleRegistrarTests"] {
+    -fileWatcher : FileWatcher
+    -properties : SslProperties
+    -registrar : SslPropertiesBundleRegistrar
+    -registry : SslBundleRegistry
+    -resourceLoader : DefaultResourceLoader
+    -pathEndingWith(paths: Set<Path>)
+    ~setUp()
+    ~shouldFailIfPemKeystoreCertificateIsEmbedded()
+    ~shouldFailIfPemKeystorePrivateKeyIsEmbedded()
+    ~shouldFailIfPemTruststoreCertificateIsEmbedded()
+    ~shouldFailIfPemTruststorePrivateKeyIsEmbedded()
+    ~shouldUseResourceLoader()
+    ~shouldWatchJksBundles()
+    ~shouldWatchPemBundles()
+  }
+  java_org_springframework_boot_autoconfigure_ssl_BundleContentNotWatchableException --> java_org_springframework_boot_autoconfigure_ssl_BundleContentProperty : property
+  java_org_springframework_boot_autoconfigure_ssl_CertificateMatchingTestSource --> java_org_springframework_boot_autoconfigure_ssl_CertificateMatchingTestSource_Algorithm : ALGORITHMS
+  java_org_springframework_boot_autoconfigure_ssl_FileWatcher --> java_org_springframework_boot_autoconfigure_ssl_FileWatcher_WatcherThread : thread
+  java_org_springframework_boot_autoconfigure_ssl_FileWatcherTests --> java_org_springframework_boot_autoconfigure_ssl_FileWatcher : fileWatcher
+  java_org_springframework_boot_autoconfigure_ssl_JksSslBundleProperties --|> java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties
+  java_org_springframework_boot_autoconfigure_ssl_PemSslBundleProperties --|> java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties
+  java_org_springframework_boot_autoconfigure_ssl_SslAutoConfiguration --> java_org_springframework_boot_autoconfigure_ssl_SslProperties : sslProperties
+  java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslBundlesRegistrar --> java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslProperties : properties
+  java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslBundlesRegistrar ..|> java_org_springframework_boot_autoconfigure_ssl_SslBundleRegistrar
+  java_org_springframework_boot_autoconfigure_ssl_SslAutoConfigurationTests_CustomSslProperties --|> java_org_springframework_boot_autoconfigure_ssl_PemSslBundleProperties
+  java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties --* java_org_springframework_boot_autoconfigure_ssl_SslBundleProperties_Key : key
+  java_org_springframework_boot_autoconfigure_ssl_SslProperties --* java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles : bundle
+  java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles --> java_org_springframework_boot_autoconfigure_ssl_JksSslBundleProperties : jks
+  java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles --> java_org_springframework_boot_autoconfigure_ssl_PemSslBundleProperties : pem
+  java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles --* java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles_Watch : watch
+  java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles_Watch --* java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles_Watch_File : file
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar --> java_org_springframework_boot_autoconfigure_ssl_FileWatcher : fileWatcher
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar --> java_org_springframework_boot_autoconfigure_ssl_SslProperties_Bundles : properties
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar ..|> java_org_springframework_boot_autoconfigure_ssl_SslBundleRegistrar
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrarTests --> java_org_springframework_boot_autoconfigure_ssl_FileWatcher : fileWatcher
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrarTests --> java_org_springframework_boot_autoconfigure_ssl_SslProperties : properties
+  java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrarTests --> java_org_springframework_boot_autoconfigure_ssl_SslPropertiesBundleRegistrar : registrar

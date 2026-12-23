@@ -1,0 +1,169 @@
+classDiagram
+  class java_org_springframework_boot_context_ApplicationPidFileWriter["ApplicationPidFileWriter"] {
+    -DEFAULT_FILE_NAME : String
+    -FAIL_ON_WRITE_ERROR_PROPERTIES : List<Property>
+    -FILE_PROPERTIES : List<Property>
+    -created : AtomicBoolean
+    -file : File
+    -logger : Log
+    -order : int
+    -triggerEventType : Class<? extends SpringApplicationEvent>
+    +ApplicationPidFileWriter()
+    +ApplicationPidFileWriter(file: File)
+    +ApplicationPidFileWriter(filename: String)
+    -failOnWriteError(event: SpringApplicationEvent) boolean
+    +getOrder() int
+    -getProperty(event: SpringApplicationEvent, candidates: List<Property>) String
+    +onApplicationEvent(event: SpringApplicationEvent)
+    #reset()
+    +setOrder(order: int)
+    +setTriggerEventType(triggerEventType: Class<? extends SpringApplicationEvent>)
+    -writePidFile(event: SpringApplicationEvent)
+  }
+  class java_org_springframework_boot_context_ApplicationPidFileWriter_Property["ApplicationPidFileWriter.Property"] {
+    <<interface>>
+    ~getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_context_ApplicationPidFileWriter_SpringProperty["ApplicationPidFileWriter.SpringProperty"] {
+    -key : String
+    -prefix : String
+    ~SpringProperty(prefix: String, key: String)
+    -getEnvironment(event: SpringApplicationEvent) Environment
+    +getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_context_ApplicationPidFileWriter_SystemProperty["ApplicationPidFileWriter.SystemProperty"] {
+    -properties : String[]
+    ~SystemProperty(name: String)
+    +getValue(event: SpringApplicationEvent) String
+  }
+  class java_org_springframework_boot_context_ApplicationPidFileWriterTests["ApplicationPidFileWriterTests"] {
+    -EVENT : ApplicationPreparedEvent
+    ~tempDir : File
+    ~continueWhenPidFileIsReadOnly()
+    -createEnvironment(propName: String, propValue: String) ConfigurableEnvironment
+    -createEnvironmentPreparedEvent(propName: String, propValue: String) SpringApplicationEvent
+    ~createPidFile()
+    -createPreparedEvent(propName: String, propValue: String) SpringApplicationEvent
+    -createReadyEvent(propName: String, propValue: String) SpringApplicationEvent
+    -mockPropertySource(name: String, value: String) MockPropertySource
+    ~overridePidFile()
+    ~overridePidFileWithSpring()
+    ~resetListener()
+    ~throwWhenPidFileIsReadOnly()
+    ~throwWhenPidFileIsReadOnlyWithSpring()
+    ~tryEnvironmentPreparedEvent()
+    ~tryReadyEvent()
+    ~withNoEnvironment()
+    -withReadOnlyPidFile(consumer: Consumer<File>)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer["ConfigurationWarningsApplicationContextInitializer"] {
+    -logger : Log
+    #getChecks() Check[]
+    +initialize(context: ConfigurableApplicationContext)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check["ConfigurationWarningsApplicationContextInitializer.Check"] {
+    <<interface>>
+    ~getWarning(registry: BeanDefinitionRegistry) String
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck["ConfigurationWarningsApplicationContextInitializer.ComponentScanPackageCheck"] {
+    -PROBLEM_PACKAGES : Set<String>
+    -addClasses(packages: Set<String>, values: String[])
+    -addComponentScanningPackages(packages: Set<String>, metadata: AnnotationMetadata)
+    -addPackages(packages: Set<String>, values: String[])
+    #getComponentScanningPackages(registry: BeanDefinitionRegistry) Set<String>
+    -getDisplayName(scannedPackage: String) String
+    -getProblematicPackages(scannedPackages: Set<String>) List<String>
+    +getWarning(registry: BeanDefinitionRegistry) String
+    -isProblematicPackage(scannedPackage: String) boolean
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ConfigurationWarningsPostProcessor["ConfigurationWarningsApplicationContextInitializer.ConfigurationWarningsPostProcessor"] {
+    -checks : Check[]
+    +ConfigurationWarningsPostProcessor(checks: Check[])
+    +getOrder() int
+    +postProcessBeanDefinitionRegistry(registry: BeanDefinitionRegistry)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    -warn(message: String)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests["ConfigurationWarningsApplicationContextInitializerTests"] {
+    -DEFAULT_SCAN_WARNING : String
+    -ORGSPRING_SCAN_WARNING : String
+    -load(configClass: Class<?>)
+    ~logWarningIfScanningProblemPackages(output: CapturedOutput)
+    ~logWarningInDefaultPackage(output: CapturedOutput)
+    ~logWarningInDefaultPackageAndMetaAnnotation(output: CapturedOutput)
+    ~logWarningInOrgSpringPackage(output: CapturedOutput)
+    ~noLogIfHasBasePackageClasses(output: CapturedOutput)
+    ~noLogIfHasBasePackages(output: CapturedOutput)
+    ~noLogIfHasValue(output: CapturedOutput)
+    ~noLogIfInRealPackage(output: CapturedOutput)
+    ~noLogWithoutComponentScanAnnotation(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestComponentScanPackageCheck["ConfigurationWarningsApplicationContextInitializerTests.TestComponentScanPackageCheck"] {
+    #getComponentScanningPackages(registry: BeanDefinitionRegistry) Set<String>
+  }
+  class java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestConfigurationWarningsApplicationContextInitializer["ConfigurationWarningsApplicationContextInitializerTests.TestConfigurationWarningsApplicationContextInitializer"] {
+    #getChecks() Check[]
+  }
+  class java_org_springframework_boot_context_ContextIdApplicationContextInitializer["ContextIdApplicationContextInitializer"] {
+    -order : int
+    -getApplicationId(environment: ConfigurableEnvironment) String
+    -getContextId(applicationContext: ConfigurableApplicationContext) ContextId
+    +getOrder() int
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_context_ContextIdApplicationContextInitializer_ContextId["ContextIdApplicationContextInitializer.ContextId"] {
+    -children : AtomicLong
+    -id : String
+    ~ContextId(id: String)
+    ~createChildId() ContextId
+    ~getId() String
+  }
+  class java_org_springframework_boot_context_ContextIdApplicationContextInitializerTests["ContextIdApplicationContextInitializerTests"] {
+    -contexts : List<ConfigurableApplicationContext>
+    -initializer : ContextIdApplicationContextInitializer
+    ~closeContexts()
+    ~complexHierarchy()
+    ~contextWithParentWithNoContextIdFallsBackToDefaultId()
+    -createContext(parent: ConfigurableApplicationContext) ConfigurableApplicationContext
+    ~linearHierarchy()
+    ~singleContextWithCustomName()
+    ~singleContextWithDefaultName()
+  }
+  class java_org_springframework_boot_context_FileEncodingApplicationListener["FileEncodingApplicationListener"] {
+    -logger : Log
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_context_FileEncodingApplicationListenerTests["FileEncodingApplicationListenerTests"] {
+    -environment : ConfigurableEnvironment
+    -event : ApplicationEnvironmentPreparedEvent
+    -initializer : FileEncodingApplicationListener
+    ~testIllegalState()
+    ~testSunnyDayMandated()
+    ~testSunnyDayNothingMandated()
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilter["TypeExcludeFilter"] {
+    -beanFactory : BeanFactory
+    -delegates : Collection<TypeExcludeFilter>
+    +equals(obj: Object) boolean
+    -getDelegates() Collection<TypeExcludeFilter>
+    +hashCode() int
+    +match(metadataReader: MetadataReader, metadataReaderFactory: MetadataReaderFactory) boolean
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilterTests["TypeExcludeFilterTests"] {
+    -context : AnnotationConfigApplicationContext
+    ~cleanUp()
+    ~loadsTypeExcludeFilters()
+  }
+  class java_org_springframework_boot_context_TypeExcludeFilterTests_Config["TypeExcludeFilterTests.Config"]
+  class java_org_springframework_boot_context_TypeExcludeFilterTests_WithoutMatchOverrideFilter["TypeExcludeFilterTests.WithoutMatchOverrideFilter"]
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck ..|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ConfigurationWarningsPostProcessor --> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_Check : checks
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestComponentScanPackageCheck --|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer_ComponentScanPackageCheck
+  java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializerTests_TestConfigurationWarningsApplicationContextInitializer --|> java_org_springframework_boot_context_ConfigurationWarningsApplicationContextInitializer
+  java_org_springframework_boot_context_ContextIdApplicationContextInitializerTests --* java_org_springframework_boot_context_ContextIdApplicationContextInitializer : initializer
+  java_org_springframework_boot_context_FileEncodingApplicationListenerTests --* java_org_springframework_boot_context_FileEncodingApplicationListener : initializer
+  java_org_springframework_boot_context_TypeExcludeFilter --> java_org_springframework_boot_context_TypeExcludeFilter : delegates
+  java_org_springframework_boot_context_TypeExcludeFilterTests_WithoutMatchOverrideFilter --|> java_org_springframework_boot_context_TypeExcludeFilter

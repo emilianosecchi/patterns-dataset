@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties["AbstractClientHttpConnectorProperties"] {
+    <<abstract>>
+    -connector : Connector
+    +getConnector() Connector
+    +setConnector(connector: Connector)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties_Connector["AbstractClientHttpConnectorProperties.Connector"] {
+    -builderSupplier : Supplier<ClientHttpConnectorBuilder<?>>
+    ~Connector(builderSupplier: Supplier<ClientHttpConnectorBuilder<?>>)
+    ~builder() ClientHttpConnectorBuilder<?>
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfiguration["ClientHttpConnectorAutoConfiguration"] {
+    -beanClassLoader : ClassLoader
+    -connectors : ClientHttpConnectors
+    ~ClientHttpConnectorAutoConfiguration(sslBundles: ObjectProvider<SslBundles>, properties: HttpReactiveClientProperties)
+    ~clientHttpConnector(clientHttpConnectorBuilder: ClientHttpConnectorBuilder<?>, clientHttpRequestFactorySettings: ClientHttpConnectorSettings) ClientHttpConnector
+    ~clientHttpConnectorBuilder(clientHttpConnectorBuilderCustomizers: ObjectProvider<ClientHttpConnectorBuilderCustomizer<?>>) ClientHttpConnectorBuilder<?>
+    ~clientHttpConnectorSettings() ClientHttpConnectorSettings
+    -customize(builder: ClientHttpConnectorBuilder<?>, customizers: List<ClientHttpConnectorBuilderCustomizer<?>>) ClientHttpConnectorBuilder<?>
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfiguration_ReactorNetty["ClientHttpConnectorAutoConfiguration.ReactorNetty"] {
+    ~reactorResourceFactoryClientHttpConnectorBuilderCustomizer(reactorResourceFactory: ReactorResourceFactory) ClientHttpConnectorBuilderCustomizer<ReactorClientHttpConnectorBuilder>
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfigurationTests["ClientHttpConnectorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~clientHttpConnectorBuilderCustomizersAreApplied()
+    ~configuresClientHttpConnectorSettings()
+    ~configuresDefinedClientHttpConnectorBuilder()
+    ~configuresDetectedClientHttpConnectorBuilderBuilder()
+    ~shouldBeConditionalOnAtLeastOneHttpConnectorClass()
+    ~shouldNotOverrideCustomClientConnector()
+    ~shouldUseCustomReactorResourceFactory()
+    ~shouldUseReactorResourceFactory()
+    -sslPropertyValues() List<String>
+    ~whenReactorAndHttpClientAndJettyAreUnavailableThenJdkClientBeansAreDefined()
+    ~whenReactorAndHttpClientAreUnavailableThenJettyClientBeansAreDefined()
+    ~whenReactorIsAvailableThenReactorBeansAreDefined()
+    ~whenReactorIsUnavailableThenJettyClientBeansAreDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfigurationTests_ClientHttpConnectorBuilderCustomizersConfiguration["ClientHttpConnectorAutoConfigurationTests.ClientHttpConnectorBuilderCustomizersConfiguration"] {
+    ~jdkCustomizer() ClientHttpConnectorBuilderCustomizer<JdkClientHttpConnectorBuilder>
+    ~jettyCustomizer() ClientHttpConnectorBuilderCustomizer<JettyClientHttpConnectorBuilder>
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfigurationTests_CustomClientHttpConnectorConfig["ClientHttpConnectorAutoConfigurationTests.CustomClientHttpConnectorConfig"] {
+    ~customConnector() ClientHttpConnector
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfigurationTests_CustomReactorResourceConfig["ClientHttpConnectorAutoConfigurationTests.CustomReactorResourceConfig"] {
+    ~customReactorResourceFactory() ReactorResourceFactory
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorBuilderCustomizer["ClientHttpConnectorBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: B) B
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectors["ClientHttpConnectors"] {
+    -orderedProperties : AbstractClientHttpConnectorProperties[]
+    -sslBundles : ObjectProvider<SslBundles>
+    ~ClientHttpConnectors(sslBundles: ObjectProvider<SslBundles>)
+    ~builder(classLoader: ClassLoader) ClientHttpConnectorBuilder<?>
+    -getProperty(accessor: Function<AbstractClientHttpConnectorProperties, P>, extractor: Function<P, T>, predicate: Predicate<T>) T
+    -getProperty(accessor: Function<AbstractClientHttpConnectorProperties, T>) T
+    ~settings() ClientHttpConnectorSettings
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_ConditionalOnClientHttpConnectorBuilderDetection["ConditionalOnClientHttpConnectorBuilderDetection"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_HttpReactiveClientProperties["HttpReactiveClientProperties"]
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_HttpReactiveClientSettingsPropertiesTests["HttpReactiveClientSettingsPropertiesTests"]
+  class java_org_springframework_boot_autoconfigure_http_client_reactive_HttpReactiveClientSettingsPropertiesTests_ConnectorTests["HttpReactiveClientSettingsPropertiesTests.ConnectorTests"] {
+    ~httpComponentsBuilder()
+    ~jdkBuilder()
+    ~jettyBuilder()
+    ~reactorBuilder()
+  }
+  java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties --> java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties_Connector : connector
+  java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectorAutoConfiguration --> java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectors : connectors
+  java_org_springframework_boot_autoconfigure_http_client_reactive_ClientHttpConnectors --> java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties : orderedProperties
+  java_org_springframework_boot_autoconfigure_http_client_reactive_HttpReactiveClientProperties --|> java_org_springframework_boot_autoconfigure_http_client_reactive_AbstractClientHttpConnectorProperties

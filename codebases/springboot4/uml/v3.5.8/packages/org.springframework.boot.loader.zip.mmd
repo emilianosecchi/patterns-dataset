@@ -1,0 +1,590 @@
+classDiagram
+  class java_org_springframework_boot_loader_zip_AssertFileChannelDataBlocksClosedExtension["AssertFileChannelDataBlocksClosedExtension"] {
+    -tracker : OpenFilesTracker
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+  }
+  class java_org_springframework_boot_loader_zip_AssertFileChannelDataBlocksClosedExtension_OpenFilesTracker["AssertFileChannelDataBlocksClosedExtension.OpenFilesTracker"] {
+    -clean : List<Cleanable>
+    -close : List<Closeable>
+    -paths : Set<Path>
+    -addedCleanable(obj: Object, cleanable: Cleanable)
+    ~assertAllClosed()
+    ~clear()
+    +closedFileChannel(path: Path)
+    +openedFileChannel(path: Path)
+  }
+  class java_org_springframework_boot_loader_zip_ByteArrayDataBlock["ByteArrayDataBlock"] {
+    -bytes : byte[]
+    -maxReadSize : int
+    ~ByteArrayDataBlock()
+    ~ByteArrayDataBlock(bytes: byte[], maxReadSize: int)
+    +close()
+    -read(dst: ByteBuffer, pos: int) int
+    +read(dst: ByteBuffer, pos: long) int
+    +size() long
+  }
+  class java_org_springframework_boot_loader_zip_ByteArrayDataBlockTests["ByteArrayDataBlockTests"] {
+    -BYTES : byte[]
+    ~readPutsBytes()
+    ~readWhenHasPosOffsetReadsBytes()
+    ~readWhenLessBytesThanRemainingInBufferPutsBytes()
+    ~readWhenLessRemainingInBufferThanLengthPutsBytes()
+    ~sizeReturnsByteArrayLength()
+  }
+  class java_org_springframework_boot_loader_zip_CloseableDataBlock["CloseableDataBlock"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_loader_zip_DataBlock["DataBlock"] {
+    <<interface>>
+    ~asInputStream() InputStream
+    ~read(dst: ByteBuffer, pos: long) int
+    ~readFully(dst: ByteBuffer, pos: long)
+    ~size() long
+  }
+  class java_org_springframework_boot_loader_zip_DataBlockInputStream["DataBlockInputStream"] {
+    -closed : boolean
+    -dataBlock : DataBlock
+    -pos : long
+    -remaining : long
+    ~DataBlockInputStream(dataBlock: DataBlock)
+    +available() int
+    +close()
+    -ensureOpen()
+    -maxBackwardSkip(n: long) long
+    -maxForwardSkip(n: long) long
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+    +skip(n: long) long
+  }
+  class java_org_springframework_boot_loader_zip_DataBlockInputStreamTests["DataBlockInputStreamTests"] {
+    -dataBlock : ByteArrayDataBlock
+    -inputStream : InputStream
+    ~availableReturnsRemainingBytes()
+    ~availableWhenClosedReturnsZero()
+    ~closeClosesDataBlock()
+    ~closeMultipleTimesClosesDataBlockOnce()
+    ~readByteArrayWhenNotOpenThrowsException()
+    ~readByteArrayWhenReadingMoreThanAvailableReadsRemainingBytes()
+    ~readByteArrayWhenReadingMultipleTimesReadsBytes()
+    ~readSingleByteReadsByte()
+    ~setup()
+    ~skipBackwardsPastBeginningSkipsBytes()
+    ~skipBackwardsSkipsBytes()
+    ~skipSkipsBytes()
+    ~skipWhenSkippingMoreThanRemainingSkipsBytes()
+  }
+  class java_org_springframework_boot_loader_zip_DataBlockTests["DataBlockTests"] {
+    ~asInputStreamReturnsDataBlockInputStream()
+    -putBytes() Answer<?>
+    ~readFullyReadsAllBytesByCallingReadMultipleTimes()
+    ~readFullyWhenReadReturnsNegativeResultThrowsException()
+  }
+  class java_org_springframework_boot_loader_zip_FileChannelDataBlockManagedFileChannel["FileChannelDataBlockManagedFileChannel"] {
+    +BUFFER_SIZE : int
+    -FileChannelDataBlockManagedFileChannel()
+  }
+  class java_org_springframework_boot_loader_zip_FileDataBlock["FileDataBlock"] {
+    -debug : DebugLogger
+    -fileAccess : FileAccess
+    -offset : long
+    -size : long
+    ~tracker : Tracker
+    ~FileDataBlock(fileAccess: FileAccess, offset: long, size: long)
+    ~FileDataBlock(path: Path)
+    +close()
+    ~ensureOpen(exceptionSupplier: Supplier<E>)
+    ~open()
+    +read(dst: ByteBuffer, pos: long) int
+    +size() long
+    ~slice(offset: long) FileDataBlock
+    ~slice(offset: long, size: long) FileDataBlock
+  }
+  class java_org_springframework_boot_loader_zip_FileDataBlock_FileAccess["FileDataBlock.FileAccess"] {
+    ~BUFFER_SIZE : int
+    -buffer : ByteBuffer
+    -bufferPosition : long
+    -bufferSize : int
+    -fileChannel : FileChannel
+    -fileChannelInterrupted : boolean
+    -lock : Object
+    -path : Path
+    -randomAccessFile : RandomAccessFile
+    -referenceCount : int
+    ~FileAccess(path: Path)
+    ~close()
+    ~ensureOpen(exceptionSupplier: Supplier<E>)
+    -fillBuffer(position: long)
+    -fillBufferUsingRandomAccessFile(position: long)
+    ~open()
+    ~read(dst: ByteBuffer, position: long) int
+    -repairFileChannel()
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_zip_FileDataBlock_Tracker["FileDataBlock.Tracker"] {
+    <<interface>>
+    ~NONE : Tracker
+    ~closedFileChannel(path: Path)
+    ~openedFileChannel(path: Path)
+  }
+  class java_org_springframework_boot_loader_zip_FileDataBlockTests["FileDataBlockTests"] {
+    -CONTENT : byte[]
+    ~tempDir : File
+    ~tempFile : File
+    -createAndOpenBlock() FileDataBlock
+    -createBlock() FileDataBlock
+    ~openAndCloseHandleReferenceCounting()
+    ~openAndCloseSliceHandleReferenceCounting()
+    ~readDoesNotReadPastEndOfFile()
+    ~readReadsFile()
+    ~readReadsFileWhenThreadHasBeenInterrupted()
+    ~readWhenPosAtSizeReturnsMinusOne()
+    ~readWhenPosIsNegativeThrowsException()
+    ~readWhenPosOverSizeReturnsMinusOne()
+    ~resetTracker()
+    ~sizeReturnsFileSize()
+    ~sliceReturnsSlice()
+    ~sliceWhenOffsetIsNegativeThrowsException()
+    ~sliceWhenSizeIsNegativeThrowsException()
+    ~sliceWhenSizeIsOutOfBoundsThrowsException()
+    ~writeTempFile()
+  }
+  class java_org_springframework_boot_loader_zip_FileDataBlockTests_TestTracker["FileDataBlockTests.TestTracker"] {
+    -closeCount : int
+    -openCount : int
+    ~assertOpenCloseCounts(expectedOpenCount: int, expectedCloseCount: int)
+    +closedFileChannel(path: Path)
+    +openedFileChannel(path: Path)
+  }
+  class java_org_springframework_boot_loader_zip_NameOffsetLookups["NameOffsetLookups"] {
+    +NONE : NameOffsetLookups
+    -enabled : BitSet
+    -offset : int
+    ~NameOffsetLookups(offset: int, size: int)
+    ~emptyCopy() NameOffsetLookups
+    ~enable(index: int, enable: boolean) int
+    ~get(index: int) int
+    ~hasAnyEnabled() boolean
+    ~isEnabled(index: int) boolean
+    ~swap(i: int, j: int)
+  }
+  class java_org_springframework_boot_loader_zip_VirtualDataBlock["VirtualDataBlock"] {
+    -lastReadPart : int
+    -offsets : long[]
+    -parts : DataBlock[]
+    -size : long
+    #VirtualDataBlock()
+    ~VirtualDataBlock(parts: Collection<? extends DataBlock>)
+    +read(dst: ByteBuffer, pos: long) int
+    #setParts(parts: Collection<? extends DataBlock>)
+    +size() long
+  }
+  class java_org_springframework_boot_loader_zip_VirtualDataBlockTests["VirtualDataBlockTests"] {
+    -virtualDataBlock : VirtualDataBlock
+    ~readFullyReadsAllBlocks()
+    ~readWithBigBlock()
+    ~readWithShortBlock()
+    ~readWithShortBlockAcrossSubsections()
+    ~setup()
+    ~sizeReturnsSize()
+  }
+  class java_org_springframework_boot_loader_zip_VirtualZipDataBlock["VirtualZipDataBlock"] {
+    -data : CloseableDataBlock
+    ~VirtualZipDataBlock(data: CloseableDataBlock, nameOffsetLookups: NameOffsetLookups, centralRecords: ZipCentralDirectoryFileHeaderRecord[], centralRecordPositions: long[])
+    -addToCentral(parts: List<DataBlock>, originalRecord: ZipCentralDirectoryFileHeaderRecord, originalRecordPos: long, name: DataBlock, offsetToLocalHeader: int) long
+    -addToLocal(parts: List<DataBlock>, centralRecord: ZipCentralDirectoryFileHeaderRecord, originalRecord: ZipLocalFileHeaderRecord, dataDescriptorRecord: ZipDataDescriptorRecord, name: DataBlock, content: DataBlock) long
+    +close()
+  }
+  class java_org_springframework_boot_loader_zip_VirtualZipDataBlock_DataPart["VirtualZipDataBlock.DataPart"] {
+    -offset : long
+    -size : long
+    ~DataPart(offset: long, size: long)
+    +read(dst: ByteBuffer, pos: long) int
+    +size() long
+  }
+  class java_org_springframework_boot_loader_zip_VirtualZipDataBlockTests["VirtualZipDataBlockTests"] {
+    -file : File
+    ~tempDir : File
+    ~createContainsValidZipContent()
+    ~createWithDescriptorRecordContainsValidZipContent()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_zip_VirtualZipPerformanceTests["VirtualZipPerformanceTests"] {
+    ~temp : Path
+    -createZipWithLargeEntries() File
+    ~sequentialReadPerformance()
+  }
+  class java_org_springframework_boot_loader_zip_Zip64EndOfCentralDirectoryLocator["Zip64EndOfCentralDirectoryLocator"] {
+    -SIGNATURE : int
+    ~SIZE : int
+    -debug : DebugLogger
+    -numberOfThisDisk : int
+    -offsetToZip64EndOfCentralDirectoryRecord : long
+    -pos : long
+    -totalNumberOfDisks : int
+    ~find(dataBlock: DataBlock, endOfCentralDirectoryPos: long) Zip64EndOfCentralDirectoryLocator
+  }
+  class java_org_springframework_boot_loader_zip_Zip64EndOfCentralDirectoryLocatorTests["Zip64EndOfCentralDirectoryLocatorTests"] {
+    ~findReturnsRecord()
+    ~findWhenSignatureDoesNotMatchReturnsNull()
+  }
+  class java_org_springframework_boot_loader_zip_Zip64EndOfCentralDirectoryRecord["Zip64EndOfCentralDirectoryRecord"] {
+    -MINIMUM_SIZE : int
+    -SIGNATURE : int
+    -debug : DebugLogger
+    -diskWhereCentralDirectoryStarts : int
+    -numberOfCentralDirectoryEntriesOnThisDisk : long
+    -numberOfThisDisk : int
+    -offsetToStartOfCentralDirectory : long
+    -size : long
+    -sizeOfCentralDirectory : long
+    -sizeOfZip64EndOfCentralDirectoryRecord : long
+    -totalNumberOfCentralDirectoryEntries : long
+    -versionMadeBy : short
+    -versionNeededToExtract : short
+    ~load(dataBlock: DataBlock, locator: Zip64EndOfCentralDirectoryLocator) Zip64EndOfCentralDirectoryRecord
+  }
+  class java_org_springframework_boot_loader_zip_Zip64EndOfCentralDirectoryRecordTests["Zip64EndOfCentralDirectoryRecordTests"] {
+    ~loadLoadsData()
+    ~loadWhenSignatureDoesNotMatchThrowsException()
+  }
+  class java_org_springframework_boot_loader_zip_ZipCentralDirectoryFileHeaderRecord["ZipCentralDirectoryFileHeaderRecord"] {
+    ~FILE_NAME_OFFSET : int
+    -MINIMUM_SIZE : int
+    -SIGNATURE : int
+    -compressedSize : int
+    -compressionMethod : short
+    -crc32 : int
+    -debug : DebugLogger
+    -diskNumberStart : short
+    -externalFileAttributes : int
+    -extraFieldLength : short
+    -fileCommentLength : short
+    -fileNameLength : short
+    -generalPurposeBitFlag : short
+    -internalFileAttributes : short
+    -lastModFileDate : short
+    -lastModFileTime : short
+    -offsetToLocalHeader : int
+    -uncompressedSize : int
+    -versionMadeBy : short
+    -versionNeededToExtract : short
+    ~asByteArray() byte[]
+    ~copyTo(dataBlock: DataBlock, pos: long, zipEntry: ZipEntry)
+    -decodeMsDosFormatDateTime(date: short, time: short) long
+    -getChronoValue(value: long, field: ChronoField) int
+    ~load(dataBlock: DataBlock, pos: long) ZipCentralDirectoryFileHeaderRecord
+    ~size() long
+    ~withFileNameLength(fileNameLength: short) ZipCentralDirectoryFileHeaderRecord
+    ~withOffsetToLocalHeader(offsetToLocalHeader: int) ZipCentralDirectoryFileHeaderRecord
+  }
+  class java_org_springframework_boot_loader_zip_ZipCentralDirectoryFileHeaderRecordTests["ZipCentralDirectoryFileHeaderRecordTests"] {
+    ~asByteArrayReturnsByteArray()
+    ~copyToCopiesDataToZipEntry()
+    ~loadLoadsData()
+    ~loadWhenSignatureDoesNotMatchThrowsException()
+    ~sizeReturnsSize()
+    ~withFileNameLengthReturnsUpdatedInstance()
+    ~withOffsetToLocalHeaderReturnsUpdatedInstance()
+  }
+  class java_org_springframework_boot_loader_zip_ZipContent["ZipContent"] {
+    -META_INF : String
+    -SIGNATURE_SUFFIX : byte[]
+    -cache : Map<Source, ZipContent>
+    -centralDirectoryPos : long
+    -commentLength : long
+    -commentPos : long
+    -data : FileDataBlock
+    -debug : DebugLogger
+    -hasJarSignatureFile : boolean
+    -info : SoftReference<Map<Class<?>, Object>>
+    -kind : Kind
+    -lookupIndexes : int[]
+    -nameHashLookups : int[]
+    -nameOffsetLookups : NameOffsetLookups
+    -relativeCentralDirectoryOffsetLookups : int[]
+    -source : Source
+    -virtualData : SoftReference<CloseableDataBlock>
+    -ZipContent(source: Source, kind: Kind, data: FileDataBlock, centralDirectoryPos: long, commentPos: long, commentLength: long, lookupIndexes: int[], nameHashLookups: int[], relativeCentralDirectoryOffsetLookups: int[], nameOffsetLookups: NameOffsetLookups, hasJarSignatureFile: boolean)
+    +close()
+    -createVirtualData() CloseableDataBlock
+    -getCentralDirectoryFileHeaderRecordPos(lookupIndex: int) long
+    +getComment() String
+    +getEntry(index: int) Entry
+    +getEntry(name: CharSequence) Entry
+    +getEntry(namePrefix: CharSequence, name: CharSequence) Entry
+    -getFirstLookupIndex(nameHash: int) int
+    +getInfo(type: Class<I>, function: Function<ZipContent, I>) I
+    +getKind() Kind
+    -getVirtualData() CloseableDataBlock
+    +hasEntry(namePrefix: CharSequence, name: CharSequence) boolean
+    +hasJarSignatureFile() boolean
+    -hasName(lookupIndex: int, centralRecord: ZipCentralDirectoryFileHeaderRecord, pos: long, namePrefix: CharSequence, name: CharSequence) boolean
+    -loadZipCentralDirectoryFileHeaderRecord(pos: long) ZipCentralDirectoryFileHeaderRecord
+    -nameHash(namePrefix: CharSequence, name: CharSequence) int
+    +open(path: Path) ZipContent
+    +open(path: Path, nestedEntryName: String) ZipContent
+    -open(source: Source) ZipContent
+    +openRawZipData() CloseableDataBlock
+    +size() int
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_zip_ZipContent_Entry["ZipContent.Entry"] {
+    -centralRecord : ZipCentralDirectoryFileHeaderRecord
+    -content : FileDataBlock
+    -lookupIndex : int
+    -name : String
+    ~Entry(lookupIndex: int, centralRecord: ZipCentralDirectoryFileHeaderRecord)
+    +as(factory: BiFunction<Entry, String, E>) E
+    +as(factory: Function<String, E>) E
+    -checkNotZip64Extended(value: long)
+    +getCompressionMethod() int
+    -getContent() FileDataBlock
+    +getLookupIndex() int
+    +getName() String
+    +getUncompressedSize() int
+    +hasNameStartingWith(prefix: CharSequence) boolean
+    +isDirectory() boolean
+    +openContent() CloseableDataBlock
+  }
+  class java_org_springframework_boot_loader_zip_ZipContent_Kind["ZipContent.Kind"]
+  class java_org_springframework_boot_loader_zip_ZipContent_Loader["ZipContent.Loader"] {
+    -buffer : ByteBuffer
+    -centralDirectoryPos : long
+    -cursor : int
+    -data : FileDataBlock
+    -index : int[]
+    -nameHashLookups : int[]
+    -nameOffsetLookups : NameOffsetLookups
+    -relativeCentralDirectoryOffsetLookups : int[]
+    -source : Source
+    -Loader(source: Source, directoryEntry: Entry, data: FileDataBlock, centralDirectoryPos: long, maxSize: int)
+    -add(centralRecord: ZipCentralDirectoryFileHeaderRecord, pos: long, enableNameOffset: boolean)
+    -finish(kind: Kind, commentPos: long, commentLength: long, hasJarSignatureFile: boolean) ZipContent
+    -getSizeOfCentralDirectoryAndEndRecords(eocd: ZipEndOfCentralDirectoryRecord, zip64Eocd: Zip64EndOfCentralDirectoryRecord) long
+    -getStartOfZipContent(data: FileDataBlock, eocd: ZipEndOfCentralDirectoryRecord, zip64Eocd: Zip64EndOfCentralDirectoryRecord) long
+    ~load(source: Source) ZipContent
+    -loadContent(source: Source, kind: Kind, data: FileDataBlock) ZipContent
+    -loadNestedDirectory(source: Source, zip: ZipContent, directoryEntry: Entry) ZipContent
+    -loadNestedZip(source: Source, entry: Entry) ZipContent
+    -loadNonNested(source: Source) ZipContent
+    -openAndLoad(source: Source, kind: Kind, data: FileDataBlock) ZipContent
+    -sort(left: int, right: int)
+    -swap(array: int[], i: int, j: int)
+    -swap(i: int, j: int)
+  }
+  class java_org_springframework_boot_loader_zip_ZipContent_Source["ZipContent.Source"] {
+    -nestedEntryName : String
+    -path : Path
+    ~isNested() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_zip_ZipContentTests["ZipContentTests"] {
+    -file : File
+    ~tempDir : File
+    -zipContent : ZipContent
+    -asInflaterInputStream(dataBlock: DataBlock) InputStream
+    -assertThatFieldsAreEqual(actual: ZipEntry, expected: ZipEntry)
+    -createZipFileWithEpochTimeOfZero() File
+    ~entryWithEpochTimeOfZeroShouldNotFail()
+    ~getCommentReturnsComment()
+    ~getCommentWhenClosedThrowsException()
+    ~getDataWhenNestedDirectoryReturnsVirtualZipDataBlock()
+    ~getEntryAsCreatesCompatibleEntries()
+    ~getEntryWhenMissingReturnsNull()
+    ~getEntryWhenPresentReturnsEntry()
+    ~getEntryWhenUsingSlashesIsCompatibleWithZipFile()
+    ~getEntryWithLongPrefixWhenNameIsShorterReturnsNull()
+    ~getEntryWithPrefixWhenMissingReturnsNull()
+    ~getEntryWithPrefixWhenPresentReturnsEntry()
+    ~getInfoReturnsComputedInfo()
+    ~getKindWhenNestedDirectoryReturnsNestedDirectory()
+    ~getKindWhenNestedZipReturnsNestedZip()
+    ~getKindWhenZipReturnsZip()
+    ~getManifestEntry()
+    ~loadWhenHasFrontMatterOpensZip()
+    ~nestedDirectoryReturnsNestedJar()
+    ~nestedDirectoryWhenNotEndingInSlashThrowsException()
+    ~nestedJarFileReturnsNestedJar()
+    ~nestedJarFileWhenNameEndsInSlashThrowsException()
+    ~nestedZip64CanBeRead()
+    ~openWhenZip64ThatExceedsZipEntryLimitOpensZip()
+    ~openWhenZip64ThatExceedsZipSizeLimitOpensZip()
+    ~setup()
+    ~sizeReturnsNumberOfEntries()
+    ~tearDown()
+    -write(file: File, dataBlock: CloseableDataBlock)
+    -writeTimeBlock(data: byte[], pos: int, value: int)
+    -zip64Bytes() byte[]
+  }
+  class java_org_springframework_boot_loader_zip_ZipContentTests_ZipInfo["ZipContentTests.ZipInfo"] {
+    -size : int
+    ~ZipInfo(size: int)
+    ~get(content: ZipContent) ZipInfo
+    ~size() int
+  }
+  class java_org_springframework_boot_loader_zip_ZipDataDescriptorRecord["ZipDataDescriptorRecord"] {
+    -DATA_SIZE : int
+    -SIGNATURE : int
+    -SIGNATURE_SIZE : int
+    -compressedSize : int
+    -crc32 : int
+    -debug : DebugLogger
+    -includeSignature : boolean
+    -uncompressedSize : int
+    ~asByteArray() byte[]
+    ~isPresentBasedOnFlag(centralRecord: ZipCentralDirectoryFileHeaderRecord) boolean
+    ~isPresentBasedOnFlag(generalPurposeBitFlag: int) boolean
+    ~isPresentBasedOnFlag(localRecord: ZipLocalFileHeaderRecord) boolean
+    ~load(dataBlock: DataBlock, pos: long) ZipDataDescriptorRecord
+    ~size() long
+  }
+  class java_org_springframework_boot_loader_zip_ZipDataDescriptorRecordTests["ZipDataDescriptorRecordTests"] {
+    -S0 : short
+    ~asByteArrayWhenIncludeSignatureReturnsByteArray()
+    ~asByteArrayWhenNotIncludeSignatureReturnsByteArray()
+    ~isPresentBasedOnFlagWhenNotPresentReturnsFalse()
+    ~isPresentBasedOnFlagWhenPresentReturnsTrue()
+    ~loadWhenHasNoSignatureLoadsData()
+    ~loadWhenHasSignatureLoadsData()
+    ~sizeWhenIncludeSignatureReturnsSize()
+    ~sizeWhenNotIncludeSignatureReturnsSize()
+    -testIsPresentBasedOnFlag(flag: short, expected: boolean)
+  }
+  class java_org_springframework_boot_loader_zip_ZipEndOfCentralDirectoryRecord["ZipEndOfCentralDirectoryRecord"] {
+    ~BUFFER_SIZE : int
+    ~COMMENT_OFFSET : int
+    -MAXIMUM_COMMENT_LENGTH : int
+    -MAXIMUM_SIZE : int
+    -MINIMUM_SIZE : int
+    -SIGNATURE : int
+    -commentLength : short
+    -debug : DebugLogger
+    -diskWhereCentralDirectoryStarts : short
+    -numberOfCentralDirectoryEntriesOnThisDisk : short
+    -numberOfThisDisk : short
+    -offsetToStartOfCentralDirectory : int
+    -sizeOfCentralDirectory : int
+    -totalNumberOfCentralDirectoryEntries : short
+    ~ZipEndOfCentralDirectoryRecord(totalNumberOfCentralDirectoryEntries: short, sizeOfCentralDirectory: int, offsetToStartOfCentralDirectory: int)
+    ~asByteArray() byte[]
+    -findInBuffer(buffer: ByteBuffer) int
+    ~load(dataBlock: DataBlock) Located
+    -locate(dataBlock: DataBlock, buffer: ByteBuffer) long
+    ~size() long
+  }
+  class java_org_springframework_boot_loader_zip_ZipEndOfCentralDirectoryRecord_Located["ZipEndOfCentralDirectoryRecord.Located"] {
+    -endOfCentralDirectoryRecord : ZipEndOfCentralDirectoryRecord
+    -pos : long
+  }
+  class java_org_springframework_boot_loader_zip_ZipEndOfCentralDirectoryRecordTests["ZipEndOfCentralDirectoryRecordTests"] {
+    ~asByteArrayReturnsByteArray()
+    ~loadLocatesAndLoadsData()
+    ~loadWhenMultipleBuffersBackLoadsData()
+    ~loadWhenSignatureDoesNotMatchThrowsException()
+    ~sizeReturnsSize()
+  }
+  class java_org_springframework_boot_loader_zip_ZipLocalFileHeaderRecord["ZipLocalFileHeaderRecord"] {
+    -MINIMUM_SIZE : int
+    -SIGNATURE : int
+    -compressedSize : int
+    -compressionMethod : short
+    -crc32 : int
+    -debug : DebugLogger
+    -extraFieldLength : short
+    -fileNameLength : short
+    -generalPurposeBitFlag : short
+    -lastModFileDate : short
+    -lastModFileTime : short
+    -uncompressedSize : int
+    -versionNeededToExtract : short
+    ~asByteArray() byte[]
+    ~load(dataBlock: DataBlock, pos: long) ZipLocalFileHeaderRecord
+    ~size() long
+    ~withExtraFieldLength(extraFieldLength: short) ZipLocalFileHeaderRecord
+    ~withFileNameLength(fileNameLength: short) ZipLocalFileHeaderRecord
+  }
+  class java_org_springframework_boot_loader_zip_ZipLocalFileHeaderRecordTests["ZipLocalFileHeaderRecordTests"] {
+    ~asByteArrayReturnsByteArray()
+    ~loadLoadsData()
+    ~loadWhenSignatureDoesNotMatchThrowsException()
+    ~sizeReturnsSize()
+    ~withExtraFieldLengthReturnsUpdatedInstance()
+    ~withFileNameLengthReturnsUpdatedInstance()
+  }
+  class java_org_springframework_boot_loader_zip_ZipString["ZipString"] {
+    ~BUFFER_SIZE : int
+    -EMPTY_HASH : int
+    -EMPTY_SLASH_HASH : int
+    -INITIAL_BYTE_BITMASK : int[]
+    -SUBSEQUENT_BYTE_BITMASK : int
+    -debug : DebugLogger
+    -ZipString()
+    -compare(buffer: ByteBuffer, dataBlock: DataBlock, pos: long, len: int, charSequence: CharSequence, compareType: CompareType) int
+    -endsWith(charSequence: CharSequence, ch: char) boolean
+    -getChar(charSequence: CharSequence, index: int) char
+    -getCodePoint(bytes: byte[], i: int, codePointSize: int) int
+    -getCodePointSize(bytes: byte[], i: int) int
+    -hasEnoughBytes(byteIndex: int, codePointSize: int, count: int) boolean
+    ~hash(buffer: ByteBuffer, dataBlock: DataBlock, pos: long, len: int, addEndSlash: boolean) int
+    ~hash(charSequence: CharSequence, addEndSlash: boolean) int
+    ~hash(initialHash: int, charSequence: CharSequence, addEndSlash: boolean) int
+    ~matches(buffer: ByteBuffer, dataBlock: DataBlock, pos: long, len: int, charSequence: CharSequence, addSlash: boolean) boolean
+    -readInBuffer(dataBlock: DataBlock, pos: long, buffer: ByteBuffer, maxLen: int, minLen: int) int
+    ~readString(data: DataBlock, pos: long, len: long) String
+    ~startsWith(buffer: ByteBuffer, dataBlock: DataBlock, pos: long, len: int, charSequence: CharSequence) int
+  }
+  class java_org_springframework_boot_loader_zip_ZipString_CompareType["ZipString.CompareType"]
+  class java_org_springframework_boot_loader_zip_ZipStringTests["ZipStringTests"] {
+    -assertMatches(source: String, charSequence: CharSequence, addSlash: boolean) AbstractBooleanAssert<?>
+    -assertStartsWith(source: String, charSequence: CharSequence) AbstractIntegerAssert<?>
+    ~hashGeneratesCorrectHashCode(sourceType: HashSourceType)
+    ~hashWhenHasCyrillicCharsGeneratesCorrectHashCode(sourceType: HashSourceType)
+    ~hashWhenHasEmojiGeneratesCorrectHashCode(sourceType: HashSourceType)
+    ~hashWhenHasSpecialCharsGeneratesCorrectHashCode(sourceType: HashSourceType)
+    ~hashWhenOnlyDifferenceIsEndSlashGeneratesSameHashCode(sourceType: HashSourceType)
+    ~matchesWhenCharSequenceShorterThanDataBlockReturnsFalse()
+    ~matchesWhenDataBlockShorterThenCharSequenceReturnsFalse()
+    ~matchesWhenExactMatchReturnsTrue()
+    ~matchesWhenExactMatchWithCyrillicCharsReturnsTrue()
+    ~matchesWhenExactMatchWithEmojiCharsReturnsTrue()
+    ~matchesWhenExactMatchWithSpecialCharsReturnsTrue()
+    ~matchesWhenNoMatchWithCyrillicCharsReturnsFalse()
+    ~matchesWhenNotMatchWithSameLengthReturnsFalse()
+    ~matchesWithAddSlash()
+    ~startsWithWhenDoesNotStartWith()
+    ~startsWithWhenExact()
+    ~startsWithWhenStartsWith()
+    ~startsWithWhenTooShort()
+    ~testHash(sourceType: HashSourceType, addSlash: boolean, source: String)
+    ~testHash(sourceType: HashSourceType, source: String, addEndSlash: boolean, expected: int)
+    ~zipStringWhenMultiCodePointAtBufferBoundary()
+  }
+  class java_org_springframework_boot_loader_zip_ZipStringTests_HashSourceType["ZipStringTests.HashSourceType"]
+  java_org_springframework_boot_loader_zip_AssertFileChannelDataBlocksClosedExtension --* java_org_springframework_boot_loader_zip_AssertFileChannelDataBlocksClosedExtension_OpenFilesTracker : tracker
+  java_org_springframework_boot_loader_zip_AssertFileChannelDataBlocksClosedExtension_OpenFilesTracker ..|> java_org_springframework_boot_loader_zip_FileDataBlock_Tracker
+  java_org_springframework_boot_loader_zip_ByteArrayDataBlock ..|> java_org_springframework_boot_loader_zip_CloseableDataBlock
+  java_org_springframework_boot_loader_zip_CloseableDataBlock --|> java_org_springframework_boot_loader_zip_DataBlock
+  java_org_springframework_boot_loader_zip_DataBlockInputStream --> java_org_springframework_boot_loader_zip_DataBlock : dataBlock
+  java_org_springframework_boot_loader_zip_DataBlockInputStreamTests --> java_org_springframework_boot_loader_zip_ByteArrayDataBlock : dataBlock
+  java_org_springframework_boot_loader_zip_FileDataBlock --> java_org_springframework_boot_loader_zip_FileDataBlock_Tracker : tracker
+  java_org_springframework_boot_loader_zip_FileDataBlock ..|> java_org_springframework_boot_loader_zip_CloseableDataBlock
+  java_org_springframework_boot_loader_zip_FileDataBlock_Tracker --* java_org_springframework_boot_loader_zip_FileDataBlock_Tracker : NONE
+  java_org_springframework_boot_loader_zip_FileDataBlockTests_TestTracker ..|> java_org_springframework_boot_loader_zip_FileDataBlock_Tracker
+  java_org_springframework_boot_loader_zip_NameOffsetLookups --* java_org_springframework_boot_loader_zip_NameOffsetLookups : NONE
+  java_org_springframework_boot_loader_zip_VirtualDataBlock --> java_org_springframework_boot_loader_zip_DataBlock : parts
+  java_org_springframework_boot_loader_zip_VirtualDataBlock ..|> java_org_springframework_boot_loader_zip_DataBlock
+  java_org_springframework_boot_loader_zip_VirtualDataBlockTests --> java_org_springframework_boot_loader_zip_VirtualDataBlock : virtualDataBlock
+  java_org_springframework_boot_loader_zip_VirtualZipDataBlock --> java_org_springframework_boot_loader_zip_CloseableDataBlock : data
+  java_org_springframework_boot_loader_zip_VirtualZipDataBlock ..|> java_org_springframework_boot_loader_zip_CloseableDataBlock
+  java_org_springframework_boot_loader_zip_VirtualZipDataBlock --|> java_org_springframework_boot_loader_zip_VirtualDataBlock
+  java_org_springframework_boot_loader_zip_VirtualZipDataBlock_DataPart ..|> java_org_springframework_boot_loader_zip_DataBlock
+  java_org_springframework_boot_loader_zip_ZipContent --> java_org_springframework_boot_loader_zip_CloseableDataBlock : virtualData
+  java_org_springframework_boot_loader_zip_ZipContent --> java_org_springframework_boot_loader_zip_FileDataBlock : data
+  java_org_springframework_boot_loader_zip_ZipContent --> java_org_springframework_boot_loader_zip_NameOffsetLookups : nameOffsetLookups
+  java_org_springframework_boot_loader_zip_ZipContent --> java_org_springframework_boot_loader_zip_ZipContent : cache
+  java_org_springframework_boot_loader_zip_ZipContent_Entry --> java_org_springframework_boot_loader_zip_FileDataBlock : content
+  java_org_springframework_boot_loader_zip_ZipContent_Entry --> java_org_springframework_boot_loader_zip_ZipCentralDirectoryFileHeaderRecord : centralRecord
+  java_org_springframework_boot_loader_zip_ZipContent_Loader --> java_org_springframework_boot_loader_zip_FileDataBlock : data
+  java_org_springframework_boot_loader_zip_ZipContent_Loader --> java_org_springframework_boot_loader_zip_NameOffsetLookups : nameOffsetLookups
+  java_org_springframework_boot_loader_zip_ZipContentTests --> java_org_springframework_boot_loader_zip_ZipContent : zipContent

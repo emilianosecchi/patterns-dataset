@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcher["ApplicationContextServerWebExchangeMatcher"] {
+    <<abstract>>
+    -context : Supplier<C>
+    -contextClass : Class<? extends C>
+    -contextLock : Object
+    +ApplicationContextServerWebExchangeMatcher(contextClass: Class<? extends C>)
+    -createContext(exchange: ServerWebExchange) Supplier<C>
+    #getContext(exchange: ServerWebExchange) Supplier<C>
+    #ignoreApplicationContext(applicationContext: ApplicationContext) boolean
+    #initialized(context: Supplier<C>)
+    +matches(exchange: ServerWebExchange) Mono<MatchResult>
+    #matches(exchange: ServerWebExchange, context: Supplier<C>) Mono<MatchResult>
+  }
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests["ApplicationContextServerWebExchangeMatcherTests"] {
+    -createExchange() ServerWebExchange
+    ~createWhenContextClassIsNullShouldThrowException()
+    ~matchesWhenContextClassIsApplicationContextShouldProvideContext()
+    ~matchesWhenContextClassIsExistingBeanShouldProvideBean()
+    ~matchesWhenContextClassIsMissingBeanShouldProvideException()
+    ~matchesWhenContextIsNull()
+  }
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests_ExistingBean["ApplicationContextServerWebExchangeMatcherTests.ExistingBean"]
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests_NewBean["ApplicationContextServerWebExchangeMatcherTests.NewBean"] {
+    -bean : ExistingBean
+    ~NewBean(bean: ExistingBean)
+    ~getBean() ExistingBean
+  }
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests_TestApplicationContextServerWebExchangeMatcher["ApplicationContextServerWebExchangeMatcherTests.TestApplicationContextServerWebExchangeMatcher"] {
+    -providedContext : Supplier<C>
+    ~TestApplicationContextServerWebExchangeMatcher(context: Class<? extends C>)
+    ~callMatchesAndReturnProvidedContext(exchange: ServerWebExchange) Supplier<C>
+    ~getProvidedContext() Supplier<C>
+    #matches(exchange: ServerWebExchange, context: Supplier<C>) Mono<MatchResult>
+  }
+  class java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests_TestHttpWebHandlerAdapter["ApplicationContextServerWebExchangeMatcherTests.TestHttpWebHandlerAdapter"] {
+    ~TestHttpWebHandlerAdapter(delegate: WebHandler)
+    #createExchange(request: ServerHttpRequest, response: ServerHttpResponse) ServerWebExchange
+  }
+  java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcherTests_TestApplicationContextServerWebExchangeMatcher --|> java_org_springframework_boot_security_reactive_ApplicationContextServerWebExchangeMatcher

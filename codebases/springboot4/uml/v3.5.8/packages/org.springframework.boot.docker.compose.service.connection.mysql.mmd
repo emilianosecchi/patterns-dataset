@@ -1,0 +1,60 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlEnvironment["MySqlEnvironment"] {
+    -database : String
+    -password : String
+    -username : String
+    ~MySqlEnvironment(env: Map<String, String>)
+    -extractDatabase(env: Map<String, String>) String
+    -extractPassword(env: Map<String, String>) String
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlEnvironmentTests["MySqlEnvironmentTests"] {
+    ~createWhenHasMysqlRandomRootPasswordThrowsException()
+    ~createWhenHasNoDatabaseThrowsException()
+    ~createWhenHasNoPasswordThrowsException()
+    ~getDatabaseWhenHasMysqlDatabase()
+    ~getPasswordWhenHasMysqlPassword()
+    ~getPasswordWhenHasMysqlRootPassword()
+    ~getPasswordWhenHasNoPasswordAndAllowEmptyPassword()
+    ~getPasswordWhenHasNoPasswordAndMysqlAllowEmptyPassword()
+    ~getUsernameWhenHasMysqlUser()
+    ~getUsernameWhenHasNoMysqlUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlJdbcDockerComposeConnectionDetailsFactory["MySqlJdbcDockerComposeConnectionDetailsFactory"] {
+    -MYSQL_CONTAINER_NAMES : String[]
+    #MySqlJdbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlJdbcDockerComposeConnectionDetailsFactory_MySqlJdbcDockerComposeConnectionDetails["MySqlJdbcDockerComposeConnectionDetailsFactory.MySqlJdbcDockerComposeConnectionDetails"] {
+    -environment : MySqlEnvironment
+    -jdbcUrl : String
+    -jdbcUrlBuilder : JdbcUrlBuilder
+    ~MySqlJdbcDockerComposeConnectionDetails(service: RunningService)
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["MySqlJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlR2dbcDockerComposeConnectionDetailsFactory["MySqlR2dbcDockerComposeConnectionDetailsFactory"] {
+    -MYSQL_CONTAINER_NAMES : String[]
+    ~MySqlR2dbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlR2dbcDockerComposeConnectionDetailsFactory_MySqlR2dbcDockerComposeConnectionDetails["MySqlR2dbcDockerComposeConnectionDetailsFactory.MySqlR2dbcDockerComposeConnectionDetails"] {
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~MySqlR2dbcDockerComposeConnectionDetails(service: RunningService)
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["MySqlR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlJdbcDockerComposeConnectionDetailsFactory_MySqlJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_mysql_MySqlEnvironment : environment

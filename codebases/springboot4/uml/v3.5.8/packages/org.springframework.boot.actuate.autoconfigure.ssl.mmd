@@ -1,0 +1,77 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslHealthContributorAutoConfiguration["SslHealthContributorAutoConfiguration"] {
+    ~sslHealthIndicator(sslInfo: SslInfo) SslHealthIndicator
+    ~sslInfo(sslBundles: SslBundles, sslHealthIndicatorProperties: SslHealthIndicatorProperties) SslInfo
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslHealthContributorAutoConfigurationTests["SslHealthContributorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertDetailsKeys(health: Health)
+    ~beansShouldBeConfigured()
+    ~beansShouldBeConfiguredWithWarningThreshold()
+    ~beansShouldNotBeConfigured()
+    ~customBeansShouldBeConfigured()
+    -getInvalidChains(health: Health) List<CertificateChainInfo>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslHealthContributorAutoConfigurationTests_CustomSslInfoConfiguration["SslHealthContributorAutoConfigurationTests.CustomSslInfoConfiguration"] {
+    ~customSslInfo(sslBundles: SslBundles) SslInfo
+    ~sslHealthIndicator(sslInfo: SslInfo) SslHealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslHealthContributorAutoConfigurationTests_CustomSslInfoConfiguration_CustomSslHealthIndicator["SslHealthContributorAutoConfigurationTests.CustomSslInfoConfiguration.CustomSslHealthIndicator"] {
+    ~CustomSslHealthIndicator(sslInfo: SslInfo)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslHealthIndicatorProperties["SslHealthIndicatorProperties"] {
+    -certificateValidityWarningThreshold : Duration
+    +getCertificateValidityWarningThreshold() Duration
+    +setCertificateValidityWarningThreshold(certificateValidityWarningThreshold: Duration)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder["SslMeterBinder"] {
+    -CHAIN_EXPIRY_METRIC_NAME : String
+    -boundMeterRegistries : Set<MeterRegistry>
+    -bundleMetrics : BundleMetrics
+    -clock : Clock
+    -sslInfo : SslInfo
+    ~SslMeterBinder(sslInfo: SslInfo, sslBundles: SslBundles)
+    ~SslMeterBinder(sslInfo: SslInfo, sslBundles: SslBundles, clock: Clock)
+    +bindTo(meterRegistry: MeterRegistry)
+    -createOrUpdateBundleMetrics(meterRegistry: MeterRegistry, bundle: BundleInfo)
+    -createRowForChain(bundle: BundleInfo, chain: CertificateChainInfo) Row<CertificateInfo>
+    -getChainExpiry(certificate: CertificateInfo) long
+    -onBundleChange(bundleName: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder_BundleMetrics["SslMeterBinder.BundleMetrics"] {
+    -gauges : Map<String, Gauges>
+    ~getGauge(bundleInfo: BundleInfo, meterRegistry: MeterRegistry) MultiGauge
+    ~updateBundle(bundle: BundleInfo)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder_BundleMetrics_Gauges["SslMeterBinder.BundleMetrics.Gauges"] {
+    -bundle : BundleInfo
+    -multiGauges : Map<MeterRegistry, MultiGauge>
+    -createGauge(meterRegistry: MeterRegistry) MultiGauge
+    ~emptyGauges(bundle: BundleInfo) Gauges
+    ~getGauge(meterRegistry: MeterRegistry) MultiGauge
+    ~withBundle(bundle: BundleInfo) Gauges
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinderTests["SslMeterBinderTests"] {
+    -CLOCK : Clock
+    -bindToRegistry(sslBundles: SslBundles) SimpleMeterRegistry
+    -createSslBundleRegistry() DefaultSslBundleRegistry
+    -createSslStoreBundle(location: String) SslStoreBundle
+    -findExpiryGauge(meterRegistry: MeterRegistry, chain: String, certificateSerialNumber: String) long
+    ~shouldRegisterChainExpiryMetrics()
+    ~shouldRegisterMetricsIfNoBundleExistsAtBindTime()
+    ~shouldWatchUpdatesForBundlesRegisteredAfterConstruction()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslObservabilityAutoConfiguration["SslObservabilityAutoConfiguration"] {
+    ~sslInfoProvider(sslBundles: SslBundles, properties: SslHealthIndicatorProperties) SslInfo
+    ~sslMeterBinder(sslInfo: SslInfo, sslBundles: SslBundles) SslMeterBinder
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_ssl_SslObservabilityAutoConfigurationTests["SslObservabilityAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -contextRunnerWithoutMeterRegistry : ApplicationContextRunner
+    -contextRunnerWithoutSslBundles : ApplicationContextRunner
+    ~shouldBackOffIfMeterRegistryIsMissing()
+    ~shouldBackOffIfSslBundlesIsMissing()
+    ~shouldSupplyBeans()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder --* java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder_BundleMetrics : bundleMetrics
+  java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder_BundleMetrics --> java_org_springframework_boot_actuate_autoconfigure_ssl_SslMeterBinder_BundleMetrics_Gauges : gauges

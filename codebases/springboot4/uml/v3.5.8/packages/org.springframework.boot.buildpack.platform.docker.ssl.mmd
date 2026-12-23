@@ -1,0 +1,172 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactory["KeyStoreFactory"] {
+    -NO_PASSWORD : char[]
+    -KeyStoreFactory()
+    -addCertificates(keyStore: KeyStore, certificates: X509Certificate[], privateKey: PrivateKey, alias: String)
+    ~create(certPath: Path, keyPath: Path, alias: String) KeyStore
+    -getKeyStore() KeyStore
+    -getPrivateKey(path: Path) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactoryTests["KeyStoreFactoryTests"] {
+    -fileWriter : PemFileWriter
+    ~createKeyStoreWithCertChain()
+    ~createKeyStoreWithCertChainAndRsaPrivateKey()
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemCertificateParser["PemCertificateParser"] {
+    -BASE64_TEXT : String
+    -FOOTER : String
+    -HEADER : String
+    -PATTERN : Pattern
+    -PemCertificateParser()
+    -decodeBase64(content: String) byte[]
+    -getCertificateFactory() CertificateFactory
+    ~parse(text: String) List<X509Certificate>
+    -readCertificates(text: String, factory: CertificateFactory, consumer: Consumer<X509Certificate>)
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemCertificateParserTests["PemCertificateParserTests"] {
+    -SOURCE : String
+    ~codeShouldMatchSpringBootSslPackage()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter["PemFileWriter"] {
+    +CA_CERTIFICATE : String
+    +CERTIFICATE : String
+    -EXAMPLE_SECRET_QUALIFIER : String
+    +PKCS8_PRIVATE_EC_ED25519_KEY : String
+    +PKCS8_PRIVATE_EC_NIST_P256_KEY : String
+    +PKCS8_PRIVATE_EC_NIST_P384_KEY : String
+    +PKCS8_PRIVATE_EC_PRIME256V1_KEY : String
+    +PKCS8_PRIVATE_EC_SECP256R1_KEY : String
+    +PKCS8_PRIVATE_RSA_KEY : String
+    +PRIVATE_DSA_KEY : String
+    +PRIVATE_EC_KEY : String
+    +PRIVATE_EC_KEY_PRIME_256_V1 : String
+    +PRIVATE_RSA_KEY : String
+    -tempDir : Path
+    +PemFileWriter()
+    ~cleanup()
+    +getTempDir() Path
+    ~writeFile(name: String) Path
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser["PemPrivateKeyParser"] {
+    -ALGORITHMS : Map<EncodedOid, String>
+    -BASE64_TEXT : String
+    +BASE64_TEXT_GROUP : int
+    -ELLIPTIC_CURVE_384_BIT : EncodedOid
+    -ELLIPTIC_CURVE_ALGORITHM : EncodedOid
+    -PEM_PARSERS : List<PemParser>
+    -PKCS1_RSA_FOOTER : String
+    -PKCS1_RSA_HEADER : String
+    -PKCS8_ENCRYPTED_FOOTER : String
+    -PKCS8_ENCRYPTED_HEADER : String
+    -PKCS8_FOOTER : String
+    -PKCS8_HEADER : String
+    -RSA_ALGORITHM : EncodedOid
+    -SEC1_EC_FOOTER : String
+    -SEC1_EC_HEADER : String
+    -PemPrivateKeyParser()
+    -createKeySpecForAlgorithm(bytes: byte[], algorithm: EncodedOid, parameters: EncodedOid) PKCS8EncodedKeySpec
+    -createKeySpecForPkcs1Rsa(bytes: byte[], password: String) PKCS8EncodedKeySpec
+    -createKeySpecForPkcs8(bytes: byte[], password: String) PKCS8EncodedKeySpec
+    -createKeySpecForPkcs8Encrypted(bytes: byte[], password: String) PKCS8EncodedKeySpec
+    -createKeySpecForSec1Ec(bytes: byte[], password: String) PKCS8EncodedKeySpec
+    -getEcParameters(parameters: DerElement) EncodedOid
+    ~parse(text: String) PrivateKey
+    ~parse(text: String, password: String) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerElement["PemPrivateKeyParser.DerElement"] {
+    -contents : ByteBuffer
+    -tagType : long
+    -valueType : ValueType
+    -DerElement(bytes: ByteBuffer)
+    -decodeLength(bytes: ByteBuffer) int
+    -decodeTagType(b: byte, bytes: ByteBuffer) long
+    ~getContents() ByteBuffer
+    ~isType(valueType: ValueType) boolean
+    ~isType(valueType: ValueType, tagType: TagType) boolean
+    ~of(bytes: ByteBuffer) DerElement
+    ~of(bytes: byte[]) DerElement
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerElement_TagType["PemPrivateKeyParser.DerElement.TagType"] {
+    -number : int
+    ~TagType(number: int)
+    ~getNumber() int
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerElement_ValueType["PemPrivateKeyParser.DerElement.ValueType"]
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerEncoder["PemPrivateKeyParser.DerEncoder"] {
+    -stream : ByteArrayOutputStream
+    -bytes() byte[]
+    ~codeLengthBytes(code: int, bytes: byte[])
+    ~integer()
+    ~objectIdentifier(encodedOid: EncodedOid)
+    ~octetString(bytes: byte[])
+    ~sequence(bytes: byte[])
+    ~toByteArray() byte[]
+    ~toSequence() byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_EncodedOid["PemPrivateKeyParser.EncodedOid"] {
+    ~OID_1_2_840_10040_4_1 : EncodedOid
+    ~OID_1_2_840_10045_2_1 : EncodedOid
+    ~OID_1_2_840_113549_1_1_1 : EncodedOid
+    ~OID_1_2_840_113549_1_1_10 : EncodedOid
+    ~OID_1_3_101_110 : EncodedOid
+    ~OID_1_3_101_111 : EncodedOid
+    ~OID_1_3_101_112 : EncodedOid
+    ~OID_1_3_101_113 : EncodedOid
+    ~OID_1_3_132_0_34 : EncodedOid
+    -value : byte[]
+    -EncodedOid(value: byte[])
+    +equals(obj: Object) boolean
+    +hashCode() int
+    ~of(byteBuffer: ByteBuffer) EncodedOid
+    ~of(bytes: byte[]) EncodedOid
+    ~of(bytes: byte[], off: int, len: int) EncodedOid
+    ~of(derElement: DerElement) EncodedOid
+    ~of(hexString: String) EncodedOid
+    ~toByteArray() byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_PemParser["PemPrivateKeyParser.PemParser"] {
+    -algorithms : String[]
+    -keySpecFactory : BiFunction<byte[], String, PKCS8EncodedKeySpec>
+    -pattern : Pattern
+    ~PemParser(header: String, footer: String, keySpecFactory: BiFunction<byte[], String, PKCS8EncodedKeySpec>)
+    -decodeBase64(content: String) byte[]
+    -parse(bytes: byte[], password: String) PrivateKey
+    ~parse(text: String, password: String) PrivateKey
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_Pkcs8PrivateKeyDecryptor["PemPrivateKeyParser.Pkcs8PrivateKeyDecryptor"] {
+    +PBES2_ALGORITHM : String
+    ~decrypt(bytes: byte[], password: String) PKCS8EncodedKeySpec
+    -getEncryptionAlgorithm(algParameters: AlgorithmParameters, algName: String) String
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParserTests["PemPrivateKeyParserTests"] {
+    -SOURCE : String
+    ~codeShouldMatchSpringBootSslPackage()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactory["SslContextFactory"] {
+    -KEY_STORE_ALIAS : String
+    -NO_PASSWORD : char[]
+    +SslContextFactory()
+    +forDirectory(directory: String) SSLContext
+    -getKeyManagerFactory(keyPath: Path, certPath: Path) KeyManagerFactory
+    -getTrustManagerFactory(caPath: Path, caKeyPath: Path) TrustManagerFactory
+    -verifyCertificateFiles()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactoryTests["SslContextFactoryTests"] {
+    -fileWriter : PemFileWriter
+    ~createKeyStoreWithCertChain()
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_buildpack_platform_docker_ssl_SslSource["SslSource"] {
+    -BUILDPACK_LOCATION : Path
+    -SPRINGBOOT_LOCATION : Path
+    -SslSource()
+    -load(path: Path) String
+    ~loadBuildpackVersion(name: String) String
+    ~loadSpringBootVersion(name: String) String
+  }
+  java_org_springframework_boot_buildpack_platform_docker_ssl_KeyStoreFactoryTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter
+  java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerElement --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemPrivateKeyParser_DerElement_ValueType : valueType
+  java_org_springframework_boot_buildpack_platform_docker_ssl_SslContextFactoryTests --> java_org_springframework_boot_buildpack_platform_docker_ssl_PemFileWriter : fileWriter

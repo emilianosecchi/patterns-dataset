@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_ConnectionNamePredicate["ConnectionNamePredicate"] {
+    -required : Set<String>
+    ~ConnectionNamePredicate()
+    -asCanonicalName(name: String) String
+    -getActual(service: RunningService) String
+    +test(source: DockerComposeConnectionSource) boolean
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_ConnectionNamePredicateTests["ConnectionNamePredicateTests"] {
+    ~customDomain()
+    ~labeled()
+    ~multiple()
+    ~official()
+    ~organization()
+    -predicateOf() Predicate<DockerComposeConnectionSource>
+    -sourceOf(connectionName: String) DockerComposeConnectionSource
+    -sourceOf(connectionName: String, label: String) DockerComposeConnectionSource
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_DockerComposeConnectionDetailsFactory["DockerComposeConnectionDetailsFactory"] {
+    <<abstract>>
+    -predicate : Predicate<DockerComposeConnectionSource>
+    -requiredClassNames : String[]
+    #DockerComposeConnectionDetailsFactory(connectionName: String)
+    #DockerComposeConnectionDetailsFactory(connectionNames: String[])
+    #DockerComposeConnectionDetailsFactory(predicate: Predicate<DockerComposeConnectionSource>)
+    -accept(source: DockerComposeConnectionSource) boolean
+    +getConnectionDetails(source: DockerComposeConnectionSource) D
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) D
+    -hasRequiredClasses() boolean
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_DockerComposeConnectionDetailsFactory_DockerComposeConnectionDetails["DockerComposeConnectionDetailsFactory.DockerComposeConnectionDetails"] {
+    -origin : Origin
+    -sslBundle : SslBundle
+    #DockerComposeConnectionDetails(runningService: RunningService)
+    -createSslOptions(ciphers: String, enabledProtocols: String) SslOptions
+    -getJksSslBundle(service: RunningService) SslBundle
+    -getJksSslStoreDetails(service: RunningService, storeType: String) JksSslStoreDetails
+    +getOrigin() Origin
+    -getPemSslBundle(service: RunningService) SslBundle
+    -getPemSslStoreDetails(service: RunningService, storeType: String) PemSslStoreDetails
+    -getResourceLoader(workingDirectory: Path) ResourceLoader
+    #getSslBundle(service: RunningService) SslBundle
+    -getWorkingDirectory(runningService: RunningService) Path
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_DockerComposeConnectionSource["DockerComposeConnectionSource"] {
+    -environment : Environment
+    -runningService : RunningService
+    ~DockerComposeConnectionSource(runningService: RunningService, environment: Environment)
+    +getEnvironment() Environment
+    +getRunningService() RunningService
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_DockerComposeServiceConnectionsApplicationListener["DockerComposeServiceConnectionsApplicationListener"] {
+    -factories : ConnectionDetailsFactories
+    ~DockerComposeServiceConnectionsApplicationListener()
+    ~DockerComposeServiceConnectionsApplicationListener(factories: ConnectionDetailsFactories)
+    -getBeanName(runningService: RunningService, connectionDetailsType: Class<?>) String
+    +onApplicationEvent(event: DockerComposeServicesReadyEvent)
+    -register(registry: BeanDefinitionRegistry, runningService: RunningService, connectionDetailsType: Class<?>, connectionDetails: ConnectionDetails)
+    -registerConnectionDetails(registry: BeanDefinitionRegistry, environment: Environment, runningServices: List<RunningService>)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_DockerComposeConnectionDetailsFactory --> java_org_springframework_boot_docker_compose_service_connection_DockerComposeConnectionSource : predicate

@@ -1,0 +1,39 @@
+classDiagram
+  class java_smoketest_websocket_tomcat_echo_CustomContainerWebSocketsApplicationTests["CustomContainerWebSocketsApplicationTests"] {
+    -logger : Log
+    -port : int
+    ~echoEndpoint()
+    ~reverseEndpoint()
+  }
+  class java_smoketest_websocket_tomcat_echo_CustomContainerWebSocketsApplicationTests_ClientConfiguration["CustomContainerWebSocketsApplicationTests.ClientConfiguration"] {
+    -latch : CountDownLatch
+    -messagePayload : AtomicReference<String>
+    -webSocketUri : String
+    ~client() StandardWebSocketClient
+    ~greetingService() GreetingService
+    ~handler() SimpleClientWebSocketHandler
+    +run()
+    ~wsConnectionManager() WebSocketConnectionManager
+  }
+  class java_smoketest_websocket_tomcat_echo_CustomContainerWebSocketsApplicationTests_CustomContainerConfiguration["CustomContainerWebSocketsApplicationTests.CustomContainerConfiguration"] {
+    +webServerFactory() ServletWebServerFactory
+  }
+  class java_smoketest_websocket_tomcat_echo_DefaultEchoService["DefaultEchoService"] {
+    -echoFormat : String
+    +DefaultEchoService(echoFormat: String)
+    +getMessage(message: String) String
+  }
+  class java_smoketest_websocket_tomcat_echo_EchoService["EchoService"] {
+    <<interface>>
+    ~getMessage(message: String) String
+  }
+  class java_smoketest_websocket_tomcat_echo_EchoWebSocketHandler["EchoWebSocketHandler"] {
+    -echoService : EchoService
+    -logger : Log
+    +EchoWebSocketHandler(echoService: EchoService)
+    +afterConnectionEstablished(session: WebSocketSession)
+    +handleTextMessage(session: WebSocketSession, message: TextMessage)
+    +handleTransportError(session: WebSocketSession, exception: Throwable)
+  }
+  java_smoketest_websocket_tomcat_echo_DefaultEchoService ..|> java_smoketest_websocket_tomcat_echo_EchoService
+  java_smoketest_websocket_tomcat_echo_EchoWebSocketHandler --> java_smoketest_websocket_tomcat_echo_EchoService : echoService

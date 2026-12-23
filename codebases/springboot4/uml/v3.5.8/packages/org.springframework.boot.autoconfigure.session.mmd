@@ -1,0 +1,356 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests["AbstractSessionAutoConfigurationTests"] {
+    <<abstract>>
+    -mockReactiveWebServerFactory : MockReactiveWebServerFactory
+    #assertExchangeWithSession(exchange: Consumer<MockServerWebExchange>) ContextConsumer<ReactiveWebApplicationContext>
+    #validateSessionRepository(context: AssertableReactiveWebApplicationContext, type: Class<T>) T
+    #validateSessionRepository(context: AssertableWebApplicationContext, type: Class<T>) T
+  }
+  class java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests_Config["AbstractSessionAutoConfigurationTests.Config"] {
+    ~mockReactiveWebServerFactory() MockReactiveWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests_SessionRepositoryConfiguration["AbstractSessionAutoConfigurationTests.SessionRepositoryConfiguration"] {
+    ~mySessionRepository() MapSessionRepository
+  }
+  class java_org_springframework_boot_autoconfigure_session_DefaultCookieSerializerCustomizer["DefaultCookieSerializerCustomizer"] {
+    <<interface>>
+    ~customize(cookieSerializer: DefaultCookieSerializer)
+  }
+  class java_org_springframework_boot_autoconfigure_session_HazelcastSessionConfiguration["HazelcastSessionConfiguration"] {
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, hazelcastSessionProperties: HazelcastSessionProperties, serverProperties: ServerProperties) SessionRepositoryCustomizer<HazelcastIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_HazelcastSessionProperties["HazelcastSessionProperties"] {
+    -flushMode : FlushMode
+    -mapName : String
+    -saveMode : SaveMode
+    +getFlushMode() FlushMode
+    +getMapName() String
+    +getSaveMode() SaveMode
+    +setFlushMode(flushMode: FlushMode)
+    +setMapName(mapName: String)
+    +setSaveMode(saveMode: SaveMode)
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcIndexedSessionRepositoryDependsOnDatabaseInitializationDetector["JdbcIndexedSessionRepositoryDependsOnDatabaseInitializationDetector"] {
+    #getDependsOnDatabaseInitializationBeanTypes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionConfiguration["JdbcSessionConfiguration"] {
+    ~jdbcSessionDataSourceScriptDatabaseInitializer(sessionDataSource: ObjectProvider<DataSource>, dataSource: ObjectProvider<DataSource>, properties: JdbcSessionProperties) JdbcSessionDataSourceScriptDatabaseInitializer
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, jdbcSessionProperties: JdbcSessionProperties, serverProperties: ServerProperties) SessionRepositoryCustomizer<JdbcIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionConfiguration_OnJdbcSessionDatasourceInitializationCondition["JdbcSessionConfiguration.OnJdbcSessionDatasourceInitializationCondition"] {
+    ~OnJdbcSessionDatasourceInitializationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionDataSourceScriptDatabaseInitializer["JdbcSessionDataSourceScriptDatabaseInitializer"] {
+    +JdbcSessionDataSourceScriptDatabaseInitializer(dataSource: DataSource, properties: JdbcSessionProperties)
+    +JdbcSessionDataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings)
+    ~getSettings(dataSource: DataSource, properties: JdbcSessionProperties) DatabaseInitializationSettings
+    -resolveSchemaLocations(dataSource: DataSource, properties: JdbcSessionProperties) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionDataSourceScriptDatabaseInitializerTests["JdbcSessionDataSourceScriptDatabaseInitializerTests"] {
+    ~getSettingsWithPlatformDoesNotTouchDataSource()
+  }
+  class java_org_springframework_boot_autoconfigure_session_JdbcSessionProperties["JdbcSessionProperties"] {
+    -DEFAULT_CLEANUP_CRON : String
+    -DEFAULT_SCHEMA_LOCATION : String
+    -DEFAULT_TABLE_NAME : String
+    -cleanupCron : String
+    -flushMode : FlushMode
+    -initializeSchema : DatabaseInitializationMode
+    -platform : String
+    -saveMode : SaveMode
+    -schema : String
+    -tableName : String
+    +getCleanupCron() String
+    +getFlushMode() FlushMode
+    +getInitializeSchema() DatabaseInitializationMode
+    +getPlatform() String
+    +getSaveMode() SaveMode
+    +getSchema() String
+    +getTableName() String
+    +setCleanupCron(cleanupCron: String)
+    +setFlushMode(flushMode: FlushMode)
+    +setInitializeSchema(initializeSchema: DatabaseInitializationMode)
+    +setPlatform(platform: String)
+    +setSaveMode(saveMode: SaveMode)
+    +setSchema(schema: String)
+    +setTableName(tableName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_MongoReactiveSessionConfiguration["MongoReactiveSessionConfiguration"] {
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, mongoSessionProperties: MongoSessionProperties, serverProperties: ServerProperties) ReactiveSessionRepositoryCustomizer<ReactiveMongoSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_MongoSessionConfiguration["MongoSessionConfiguration"] {
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, mongoSessionProperties: MongoSessionProperties, serverProperties: ServerProperties) SessionRepositoryCustomizer<MongoIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_MongoSessionProperties["MongoSessionProperties"] {
+    -collectionName : String
+    +getCollectionName() String
+    +setCollectionName(collectionName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_session_ReactiveSessionAutoConfigurationMongoTests["ReactiveSessionAutoConfigurationMongoTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    ~mongoDb : MongoDBContainer
+    ~defaultConfig()
+    ~defaultConfigWithCustomSessionTimeout()
+    ~defaultConfigWithCustomTimeout()
+    ~mongoSessionStoreWithCustomizations()
+    ~sessionCookieConfigurationIsAppliedToAutoConfiguredWebSessionIdResolver()
+    -validateSpringSessionUsesMongo(collectionName: String) ContextConsumer<AssertableReactiveWebApplicationContext>
+  }
+  class java_org_springframework_boot_autoconfigure_session_ReactiveSessionAutoConfigurationRedisTests["ReactiveSessionAutoConfigurationRedisTests"] {
+    #contextRunner : ReactiveWebApplicationContextRunner
+    +redis : RedisContainer
+    ~defaultConfig()
+    ~defaultConfigWithCustomTimeout()
+    ~defaultConfigWithCustomWebFluxTimeout()
+    ~indexedRedisSessionDefaultConfig()
+    ~indexedRedisSessionStoreWithCustomizations()
+    ~indexedRedisSessionWithConfigureActionNone()
+    ~indexedRedisSessionWithCustomConfigureReactiveRedisActionBean()
+    ~indexedRedisSessionWithDefaultConfigureActionNone()
+    ~redisSessionStoreWithCustomizations()
+    ~redisTakesPrecedenceMultipleImplementations()
+    ~sessionCookieConfigurationIsAppliedToAutoConfiguredWebSessionIdResolver()
+    -validateSpringSessionUsesIndexedRedis(keyNamespace: String, saveMode: SaveMode) ContextConsumer<AssertableReactiveWebApplicationContext>
+    -validateSpringSessionUsesRedis(namespace: String, saveMode: SaveMode) ContextConsumer<AssertableReactiveWebApplicationContext>
+    -validateStrategy(expectedConfigureReactiveRedisActionType: Class<? extends ConfigureReactiveRedisAction>) ContextConsumer<AssertableReactiveWebApplicationContext>
+  }
+  class java_org_springframework_boot_autoconfigure_session_ReactiveSessionAutoConfigurationRedisTests_MaxEntriesReactiveRedisAction["ReactiveSessionAutoConfigurationRedisTests.MaxEntriesReactiveRedisAction"] {
+    +configure(connection: ReactiveRedisConnection) Mono<Void>
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisReactiveSessionConfiguration["RedisReactiveSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_RedisReactiveSessionConfiguration_DefaultRedisSessionConfiguration["RedisReactiveSessionConfiguration.DefaultRedisSessionConfiguration"] {
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, redisSessionProperties: RedisSessionProperties, serverProperties: ServerProperties) ReactiveSessionRepositoryCustomizer<ReactiveRedisSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisReactiveSessionConfiguration_IndexedRedisSessionConfiguration["RedisReactiveSessionConfiguration.IndexedRedisSessionConfiguration"] {
+    ~configureReactiveRedisAction(redisSessionProperties: RedisSessionProperties) ConfigureReactiveRedisAction
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, redisSessionProperties: RedisSessionProperties, serverProperties: ServerProperties) ReactiveSessionRepositoryCustomizer<ReactiveRedisIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration["RedisSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration_DefaultRedisSessionConfiguration["RedisSessionConfiguration.DefaultRedisSessionConfiguration"] {
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, redisSessionProperties: RedisSessionProperties, serverProperties: ServerProperties) SessionRepositoryCustomizer<RedisSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionConfiguration_IndexedRedisSessionConfiguration["RedisSessionConfiguration.IndexedRedisSessionConfiguration"] {
+    ~configureRedisAction(redisSessionProperties: RedisSessionProperties) ConfigureRedisAction
+    ~springBootSessionRepositoryCustomizer(sessionProperties: SessionProperties, redisSessionProperties: RedisSessionProperties, serverProperties: ServerProperties) SessionRepositoryCustomizer<RedisIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionProperties["RedisSessionProperties"] {
+    -cleanupCron : String
+    -configureAction : ConfigureAction
+    -flushMode : FlushMode
+    -namespace : String
+    -repositoryType : RepositoryType
+    -saveMode : SaveMode
+    +getCleanupCron() String
+    +getConfigureAction() ConfigureAction
+    +getFlushMode() FlushMode
+    +getNamespace() String
+    +getRepositoryType() RepositoryType
+    +getSaveMode() SaveMode
+    +setCleanupCron(cleanupCron: String)
+    +setConfigureAction(configureAction: ConfigureAction)
+    +setFlushMode(flushMode: FlushMode)
+    +setNamespace(namespace: String)
+    +setRepositoryType(repositoryType: RepositoryType)
+    +setSaveMode(saveMode: SaveMode)
+  }
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionProperties_ConfigureAction["RedisSessionProperties.ConfigureAction"]
+  class java_org_springframework_boot_autoconfigure_session_RedisSessionProperties_RepositoryType["RedisSessionProperties.RepositoryType"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration["SessionAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_DefaultCookieSerializerCondition["SessionAutoConfiguration.DefaultCookieSerializerCondition"] {
+    ~DefaultCookieSerializerCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_DefaultCookieSerializerCondition_CookieHttpSessionIdResolverAvailable["SessionAutoConfiguration.DefaultCookieSerializerCondition.CookieHttpSessionIdResolverAvailable"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_DefaultCookieSerializerCondition_NoComponentsAvailable["SessionAutoConfiguration.DefaultCookieSerializerCondition.NoComponentsAvailable"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_ReactiveSessionConfiguration["SessionAutoConfiguration.ReactiveSessionConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_ServletSessionConfiguration["SessionAutoConfiguration.ServletSessionConfiguration"] {
+    ~cookieSerializer(serverProperties: ServerProperties, cookieSerializerCustomizers: ObjectProvider<DefaultCookieSerializerCustomizer>) DefaultCookieSerializer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_ServletSessionConfiguration_RememberMeServicesConfiguration["SessionAutoConfiguration.ServletSessionConfiguration.RememberMeServicesConfiguration"] {
+    ~rememberMeServicesCookieSerializerCustomizer() DefaultCookieSerializerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfiguration_ServletSessionConfiguration_ServletSessionRepositoryConfiguration["SessionAutoConfiguration.ServletSessionConfiguration.ServletSessionRepositoryConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationEarlyInitializationIntegrationTests["SessionAutoConfigurationEarlyInitializationIntegrationTests"] {
+    ~configurationIsFrozenWhenSessionRepositoryAccessed()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationEarlyInitializationIntegrationTests_TestConfiguration["SessionAutoConfigurationEarlyInitializationIntegrationTests.TestConfiguration"] {
+    ~mapSessionRepository(context: ConfigurableApplicationContext) MapSessionRepository
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests["SessionAutoConfigurationHazelcastTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~customFlushMode()
+    ~customMapName()
+    ~customSaveMode()
+    ~defaultConfig()
+    ~defaultConfigWithCustomTimeout()
+    ~hazelcastTakesPrecedenceOverMongo()
+    -validateDefaultConfig(context: AssertableWebApplicationContext)
+    ~whenTheUserDefinesTheirOwnSessionRepositoryCustomizerThenDefaultConfigurationIsOverwritten()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests_CustomizerConfiguration["SessionAutoConfigurationHazelcastTests.CustomizerConfiguration"] {
+    ~sessionRepositoryCustomizer() SessionRepositoryCustomizer<HazelcastIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests_HazelcastConfiguration["SessionAutoConfigurationHazelcastTests.HazelcastConfiguration"] {
+    ~hazelcastInstance() HazelcastInstance
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests["SessionAutoConfigurationJdbcTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~customCleanupCron()
+    ~customFlushMode()
+    ~customSaveMode()
+    ~customTableName()
+    ~customTimeout()
+    ~defaultConfig()
+    ~disableDataSourceInitializer()
+    ~filterOrderCanBeCustomized()
+    ~jdbcTakesPrecedenceOverMongoAndHazelcast()
+    ~prepareRunner()
+    ~sessionDataSourceIsUsedWhenAvailable()
+    ~sessionRepositoryBeansDependOnFlyway()
+    ~sessionRepositoryBeansDependOnJdbcSessionDataSourceInitializer()
+    ~sessionRepositoryBeansDependOnLiquibase()
+    -validateDefaultConfig(context: AssertableWebApplicationContext)
+    ~whenTheUserDefinesTheirOwnDatabaseInitializerThenTheAutoConfiguredJdbcSessionInitializerRemains()
+    ~whenTheUserDefinesTheirOwnJdbcIndexedSessionRepositoryCustomizerThenDefaultConfigurationIsOverwritten()
+    ~whenTheUserDefinesTheirOwnJdbcSessionDatabaseInitializerThenTheAutoConfiguredInitializerBacksOff()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests_CustomDatabaseInitializerConfiguration["SessionAutoConfigurationJdbcTests.CustomDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource) DataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests_CustomJdbcIndexedSessionRepositoryCustomizerConfiguration["SessionAutoConfigurationJdbcTests.CustomJdbcIndexedSessionRepositoryCustomizerConfiguration"] {
+    ~postgreSqlJdbcIndexedSessionRepositoryCustomizer() PostgreSqlJdbcIndexedSessionRepositoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests_CustomJdbcSessionDatabaseInitializerConfiguration["SessionAutoConfigurationJdbcTests.CustomJdbcSessionDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource, properties: JdbcSessionProperties) JdbcSessionDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests_SessionDataSourceConfiguration["SessionAutoConfigurationJdbcTests.SessionDataSourceConfiguration"] {
+    ~mainDataSource() DataSource
+    ~sessionDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationMongoTests["SessionAutoConfigurationMongoTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~mongoDb : MongoDBContainer
+    ~defaultConfig()
+    ~defaultConfigWithCustomTimeout()
+    ~mongoSessionStoreWithCustomizations()
+    -validateSpringSessionUsesMongo(collectionName: String) ContextConsumer<AssertableWebApplicationContext>
+    -validateSpringSessionUsesMongo(collectionName: String, timeout: Duration) ContextConsumer<AssertableWebApplicationContext>
+    ~whenTheUserDefinesTheirOwnSessionRepositoryCustomizerThenDefaultConfigurationIsOverwritten()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationMongoTests_CustomizerConfiguration["SessionAutoConfigurationMongoTests.CustomizerConfiguration"] {
+    ~sessionRepositoryCustomizer() SessionRepositoryCustomizer<MongoIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests["SessionAutoConfigurationRedisTests"] {
+    #contextRunner : WebApplicationContextRunner
+    +redis : RedisContainer
+    ~defaultConfig()
+    ~defaultConfigWithCustomTimeout()
+    ~defaultRedisSessionStoreWithCustomizations()
+    ~indexedRedisSessionDefaultConfig()
+    ~indexedRedisSessionStoreWithCustomizations()
+    ~indexedRedisSessionWithConfigureActionNone()
+    ~indexedRedisSessionWithCustomConfigureRedisActionBean()
+    ~indexedRedisSessionWithDefaultConfigureActionNone()
+    ~invalidConfigurationPropertyValueWhenDefaultConfigIsUsedWithCustomCronCleanup()
+    ~redisTakesPrecedenceMultipleImplementations()
+    -validateSpringSessionUsesDefaultRedis(keyNamespace: String, flushMode: FlushMode, saveMode: SaveMode) ContextConsumer<AssertableWebApplicationContext>
+    -validateSpringSessionUsesIndexedRedis(keyNamespace: String, flushMode: FlushMode, saveMode: SaveMode, cleanupCron: String) ContextConsumer<AssertableWebApplicationContext>
+    -validateStrategy(expectedConfigureRedisActionType: Class<? extends ConfigureRedisAction>) ContextConsumer<AssertableWebApplicationContext>
+    ~whenIndexedAndTheUserDefinesTheirOwnSessionRepositoryCustomizerThenDefaultConfigurationIsOverwritten()
+    ~whenTheUserDefinesTheirOwnSessionRepositoryCustomizerThenDefaultConfigurationIsOverwritten()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests_CustomizerConfiguration["SessionAutoConfigurationRedisTests.CustomizerConfiguration"] {
+    ~sessionRepositoryCustomizer() SessionRepositoryCustomizer<RedisSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests_IndexedCustomizerConfiguration["SessionAutoConfigurationRedisTests.IndexedCustomizerConfiguration"] {
+    ~sessionRepositoryCustomizer() SessionRepositoryCustomizer<RedisIndexedSessionRepository>
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests_MaxEntriesRedisAction["SessionAutoConfigurationRedisTests.MaxEntriesRedisAction"] {
+    +configure(connection: RedisConnection)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests["SessionAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~autoConfigurationDisabledIfNoImplementationMatches()
+    ~autoConfiguredCookieSerializerBacksOffWhenUserConfiguresACookieSerializer()
+    ~autoConfiguredCookieSerializerBacksOffWhenUserConfiguresCustomHttpSessionIdResolver()
+    ~autoConfiguredCookieSerializerBacksOffWhenUserConfiguresHeaderHttpSessionIdResolver()
+    ~autoConfiguredCookieSerializerIsConfiguredWithRememberMeRequestAttribute()
+    ~autoConfiguredCookieSerializerIsUsedBySessionRepositoryFilter()
+    ~backOffIfReactiveSessionRepositoryIsPresent()
+    ~backOffIfSessionRepositoryIsPresent()
+    ~cookieSerializerCustomization()
+    ~cookiesSerializerIsAutoConfiguredWhenUserConfiguresCookieHttpSessionIdResolver()
+    ~emptyFilterDispatcherTypesDoNotThrowException()
+    ~filterDispatcherTypesCanBeCustomized()
+    ~filterIsRegisteredWithAsyncErrorAndRequestDispatcherTypes()
+    ~filterOrderCanBeCustomizedWithCustomStore()
+    ~sessionCookieConfigurationIsAppliedToAutoConfiguredCookieSerializer()
+    ~sessionCookieSameSiteOmittedIsAppliedToAutoConfiguredCookieSerializer()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_CookieSerializerCustomization["SessionAutoConfigurationTests.CookieSerializerCustomization"] {
+    -customizer1 : DefaultCookieSerializerCustomizer
+    -customizer2 : DefaultCookieSerializerCustomizer
+    ~customizer1() DefaultCookieSerializerCustomizer
+    ~customizer2() DefaultCookieSerializerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_ReactiveSessionRepositoryConfiguration["SessionAutoConfigurationTests.ReactiveSessionRepositoryConfiguration"] {
+    ~mySessionRepository() ReactiveMapSessionRepository
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_ServerPropertiesConfiguration["SessionAutoConfigurationTests.ServerPropertiesConfiguration"]
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_SessionRepositoryConfiguration["SessionAutoConfigurationTests.SessionRepositoryConfiguration"] {
+    ~mySessionRepository() MapSessionRepository
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_SpringSessionRememberMeServicesConfiguration["SessionAutoConfigurationTests.SpringSessionRememberMeServicesConfiguration"] {
+    ~rememberMeServices() SpringSessionRememberMeServices
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_UserProvidedCookieHttpSessionStrategyConfiguration["SessionAutoConfigurationTests.UserProvidedCookieHttpSessionStrategyConfiguration"] {
+    ~httpSessionStrategy() CookieHttpSessionIdResolver
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_UserProvidedCookieSerializerConfiguration["SessionAutoConfigurationTests.UserProvidedCookieSerializerConfiguration"] {
+    ~myCookieSerializer() DefaultCookieSerializer
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_UserProvidedCustomHttpSessionStrategyConfiguration["SessionAutoConfigurationTests.UserProvidedCustomHttpSessionStrategyConfiguration"] {
+    ~httpSessionStrategy() HttpSessionIdResolver
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_UserProvidedHeaderHttpSessionStrategyConfiguration["SessionAutoConfigurationTests.UserProvidedHeaderHttpSessionStrategyConfiguration"] {
+    ~httpSessionStrategy() HeaderHttpSessionIdResolver
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationWithoutSecurityTests["SessionAutoConfigurationWithoutSecurityTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~sessionCookieConfigurationIsAppliedToAutoConfiguredCookieSerializer()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties["SessionProperties"] {
+    -servlet : Servlet
+    -timeout : Duration
+    +determineTimeout(fallbackTimeout: Supplier<Duration>) Duration
+    +getServlet() Servlet
+    +getTimeout() Duration
+    +setServlet(servlet: Servlet)
+    +setTimeout(timeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionProperties_Servlet["SessionProperties.Servlet"] {
+    -filterDispatcherTypes : Set<DispatcherType>
+    -filterOrder : int
+    +getFilterDispatcherTypes() Set<DispatcherType>
+    +getFilterOrder() int
+    +setFilterDispatcherTypes(filterDispatcherTypes: Set<DispatcherType>)
+    +setFilterOrder(filterOrder: int)
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionPropertiesTests["SessionPropertiesTests"] {
+    ~determineTimeoutWithNoTimeoutUseFallback()
+    ~determineTimeoutWithTimeoutIgnoreFallback()
+  }
+  class java_org_springframework_boot_autoconfigure_session_SessionRepositoryFilterConfiguration["SessionRepositoryFilterConfiguration"] {
+    -getDispatcherTypes(sessionProperties: SessionProperties) EnumSet<DispatcherType>
+    ~sessionRepositoryFilterRegistration(sessionProperties: SessionProperties, beanFactory: ListableBeanFactory) DelegatingFilterProxyRegistrationBean
+  }
+  java_org_springframework_boot_autoconfigure_session_ReactiveSessionAutoConfigurationMongoTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_ReactiveSessionAutoConfigurationRedisTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_RedisSessionProperties --> java_org_springframework_boot_autoconfigure_session_RedisSessionProperties_ConfigureAction : configureAction
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationHazelcastTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationJdbcTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationMongoTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationRedisTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_CookieSerializerCustomization --> java_org_springframework_boot_autoconfigure_session_DefaultCookieSerializerCustomizer : customizer1
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationTests_CookieSerializerCustomization --> java_org_springframework_boot_autoconfigure_session_DefaultCookieSerializerCustomizer : customizer2
+  java_org_springframework_boot_autoconfigure_session_SessionAutoConfigurationWithoutSecurityTests --|> java_org_springframework_boot_autoconfigure_session_AbstractSessionAutoConfigurationTests

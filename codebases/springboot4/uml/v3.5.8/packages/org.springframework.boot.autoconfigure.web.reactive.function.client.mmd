@@ -1,0 +1,81 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_AutoConfiguredWebClientSsl["AutoConfiguredWebClientSsl"] {
+    -connectorBuilder : ClientHttpConnectorBuilder<?>
+    -settings : ClientHttpConnectorSettings
+    -sslBundles : SslBundles
+    ~AutoConfiguredWebClientSsl(connectorBuilder: ClientHttpConnectorBuilder<?>, settings: ClientHttpConnectorSettings, sslBundles: SslBundles)
+    +fromBundle(bundle: SslBundle) Consumer<WebClient.Builder>
+    +fromBundle(bundleName: String) Consumer<WebClient.Builder>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfiguration["ClientHttpConnectorAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfiguration_ReactorNetty["ClientHttpConnectorAutoConfiguration.ReactorNetty"] {
+    -applyMappers(mappers: List<ReactorNettyHttpClientMapper>) ClientHttpConnectorBuilderCustomizer<ReactorClientHttpConnectorBuilder>
+    ~reactorNettyHttpClientMapperClientHttpConnectorBuilderCustomizer(mapperProvider: ObjectProvider<ReactorNettyHttpClientMapper>) ClientHttpConnectorBuilderCustomizer<ReactorClientHttpConnectorBuilder>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfigurationTests["ClientHttpConnectorAutoConfigurationTests"] {
+    ~shouldApplyReactorNettyHttpClientMapper()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ClientHttpConnectorAutoConfigurationTests_CustomReactorNettyHttpClientMapper["ClientHttpConnectorAutoConfigurationTests.CustomReactorNettyHttpClientMapper"] {
+    ~called : boolean
+    ~clientMapper() ReactorNettyHttpClientMapper
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ReactorNettyHttpClientMapper["ReactorNettyHttpClientMapper"] {
+    <<interface>>
+    ~configure(httpClient: HttpClient) HttpClient
+    ~of() ReactorNettyHttpClientMapper
+    ~of(mappers: Collection<ReactorNettyHttpClientMapper>) ReactorNettyHttpClientMapper
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ReactorNettyHttpClientMapperTests["ReactorNettyHttpClientMapperTests"] {
+    ~ofWhenArrayIsNullThrowsException()
+    ~ofWhenCollectionIsNullThrowsException()
+    ~ofWithArrayCreatesComposite()
+    ~ofWithCollectionCreatesComposite()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_ReactorNettyHttpClientMapperTests_TestHttpClient["ReactorNettyHttpClientMapperTests.TestHttpClient"] {
+    -content : String
+    ~TestHttpClient()
+    ~TestHttpClient(httpClient: HttpClient, content: String)
+    +configuration() HttpClientConfig
+    #duplicate() HttpClient
+    ~getContent() String
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfiguration["WebClientAutoConfiguration"] {
+    +webClientBuilder(customizerProvider: ObjectProvider<WebClientCustomizer>) WebClient.Builder
+    +webClientHttpConnectorCustomizer(clientHttpConnector: ClientHttpConnector) WebClientCustomizer
+    ~webClientSsl(clientHttpConnectorBuilder: ClientHttpConnectorBuilder<?>, clientHttpConnectorSettings: ClientHttpConnectorSettings, sslBundles: SslBundles) AutoConfiguredWebClientSsl
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfiguration_WebClientCodecsConfiguration["WebClientAutoConfiguration.WebClientCodecsConfiguration"] {
+    +exchangeStrategiesCustomizer(codecCustomizers: ObjectProvider<CodecCustomizer>) WebClientCodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests["WebClientAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldCreateBuilder()
+    ~shouldCreateWebClientSsl()
+    ~shouldCustomizeClientCodecs()
+    ~shouldGetPrototypeScopedBean()
+    ~shouldNotCreateClientBuilderIfAlreadyPresent()
+    ~webClientShouldApplyCustomizers()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_CodecConfiguration["WebClientAutoConfigurationTests.CodecConfiguration"] {
+    ~myCodecCustomizer() CodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_CustomWebClientBuilderConfig["WebClientAutoConfigurationTests.CustomWebClientBuilderConfig"] {
+    ~myWebClientBuilder() MyWebClientBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_MyWebClientBuilder["WebClientAutoConfigurationTests.MyWebClientBuilder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientAutoConfigurationTests_WebClientCustomizerConfig["WebClientAutoConfigurationTests.WebClientCustomizerConfig"] {
+    ~webClientCustomizer() WebClientCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientCodecCustomizer["WebClientCodecCustomizer"] {
+    -codecCustomizers : List<CodecCustomizer>
+    +WebClientCodecCustomizer(codecCustomizers: List<CodecCustomizer>)
+    +customize(webClientBuilder: WebClient.Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientSsl["WebClientSsl"] {
+    <<interface>>
+    ~fromBundle(bundle: SslBundle) Consumer<WebClient.Builder>
+    ~fromBundle(bundleName: String) Consumer<WebClient.Builder>
+  }
+  java_org_springframework_boot_autoconfigure_web_reactive_function_client_AutoConfiguredWebClientSsl ..|> java_org_springframework_boot_autoconfigure_web_reactive_function_client_WebClientSsl

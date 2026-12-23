@@ -1,0 +1,45 @@
+classDiagram
+  class java_org_springframework_boot_testcontainers_context_ContainerFieldsImporter["ContainerFieldsImporter"] {
+    -assertValid(field: Field)
+    -generateBeanName(field: Field) String
+    -getContainer(field: Field) Container<?>
+    -getContainerFields(containersClass: Class<?>) List<Field>
+    -isContainerField(candidate: Field) boolean
+    -registerBeanDefinition(registry: BeanDefinitionRegistry, field: Field, container: Container<?>)
+    ~registerBeanDefinitions(registry: BeanDefinitionRegistry, definitionClass: Class<?>) Set<Startable>
+  }
+  class java_org_springframework_boot_testcontainers_context_DynamicPropertySourceMethodsImporter["DynamicPropertySourceMethodsImporter"] {
+    -assertValid(method: Method)
+    -isAnnotated(method: Method) boolean
+    ~registerDynamicPropertySources(beanDefinitionRegistry: BeanDefinitionRegistry, definitionClass: Class<?>, importedContainers: Set<Startable>)
+  }
+  class java_org_springframework_boot_testcontainers_context_DynamicPropertySourceMethodsImporter_ContainersBackedDynamicPropertyRegistry["DynamicPropertySourceMethodsImporter.ContainersBackedDynamicPropertyRegistry"] {
+    -containers : Set<Startable>
+    -delegate : DynamicPropertyRegistry
+    ~ContainersBackedDynamicPropertyRegistry(delegate: DynamicPropertyRegistry, containers: Set<Startable>)
+    +add(name: String, valueSupplier: Supplier<Object>)
+    -startContainers()
+  }
+  class java_org_springframework_boot_testcontainers_context_DynamicPropertySourceMethodsImporter_DynamicPropertySourcePropertyRegistrar["DynamicPropertySourceMethodsImporter.DynamicPropertySourcePropertyRegistrar"] {
+    -containers : Set<Startable>
+    -methods : Set<Method>
+    ~DynamicPropertySourcePropertyRegistrar(methods: Set<Method>, containers: Set<Startable>)
+    +accept(registry: DynamicPropertyRegistry)
+  }
+  class java_org_springframework_boot_testcontainers_context_ImportTestcontainersRegistrar["ImportTestcontainersRegistrar"] {
+    -DYNAMIC_PROPERTY_SOURCE_CLASS : String
+    -containerFieldsImporter : ContainerFieldsImporter
+    -dynamicPropertySourceMethodsImporter : DynamicPropertySourceMethodsImporter
+    ~ImportTestcontainersRegistrar(environment: Environment)
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+    -registerBeanDefinitions(registry: BeanDefinitionRegistry, definitionClasses: Class<?>[])
+  }
+  class java_org_springframework_boot_testcontainers_context_TestcontainerFieldBeanDefinition["TestcontainerFieldBeanDefinition"] {
+    -annotations : MergedAnnotations
+    -container : Container<?>
+    ~TestcontainerFieldBeanDefinition(field: Field, container: Container<?>)
+    +getAnnotations() MergedAnnotations
+    +getContainerImageName() String
+  }
+  java_org_springframework_boot_testcontainers_context_ImportTestcontainersRegistrar --> java_org_springframework_boot_testcontainers_context_ContainerFieldsImporter : containerFieldsImporter
+  java_org_springframework_boot_testcontainers_context_ImportTestcontainersRegistrar --> java_org_springframework_boot_testcontainers_context_DynamicPropertySourceMethodsImporter : dynamicPropertySourceMethodsImporter

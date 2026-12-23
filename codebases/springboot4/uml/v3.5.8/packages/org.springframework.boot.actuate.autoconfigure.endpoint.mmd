@@ -1,0 +1,92 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfiguration["EndpointAutoConfiguration"] {
+    -createConversionService(converters: List<Converter<?, ?>>, genericConverters: List<GenericConverter>) ConversionService
+    +endpointCachingOperationInvokerAdvisor(environment: Environment) CachingOperationInvokerAdvisor
+    +endpointOperationParameterMapper(converters: ObjectProvider<Converter<?, ?>>, genericConverters: ObjectProvider<GenericConverter>) ParameterValueMapper
+    ~propertiesEndpointAccessResolver(environment: Environment) PropertiesEndpointAccessResolver
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests["EndpointAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~mapShouldUseConfigurationConverter()
+    ~mapShouldUseGenericConfigurationConverter()
+    ~mapWhenConfigurationConverterIsNotQualifiedShouldNotConvert()
+    ~mapWhenGenericConfigurationConverterIsNotQualifiedShouldNotConvert()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_ConverterConfiguration["EndpointAutoConfigurationTests.ConverterConfiguration"] {
+    ~personConverter() Converter<String, Person>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_GenericConverterConfiguration["EndpointAutoConfigurationTests.GenericConverterConfiguration"] {
+    ~genericPersonConverter() GenericConverter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_GenericPersonConverter["EndpointAutoConfigurationTests.GenericPersonConverter"] {
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_NonQualifiedConverterConfiguration["EndpointAutoConfigurationTests.NonQualifiedConverterConfiguration"] {
+    ~personConverter() Converter<String, Person>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_NonQualifiedGenericConverterConfiguration["EndpointAutoConfigurationTests.NonQualifiedGenericConverterConfiguration"] {
+    ~genericPersonConverter() GenericConverter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_Person["EndpointAutoConfigurationTests.Person"] {
+    -firstName : String
+    -lastName : String
+    ~Person(firstName: String, lastName: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_PersonConverter["EndpointAutoConfigurationTests.PersonConverter"] {
+    +convert(source: String) Person
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointAutoConfigurationTests_TestOperationParameter["EndpointAutoConfigurationTests.TestOperationParameter"] {
+    -type : Class<?>
+    ~TestOperationParameter(type: Class<?>)
+    +getAnnotation(annotation: Class<T>) T
+    +getName() String
+    +getType() Class<?>
+    +isMandatory() boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointIdTimeToLivePropertyFunction["EndpointIdTimeToLivePropertyFunction"] {
+    -DURATION : Bindable<Duration>
+    -environment : Environment
+    ~EndpointIdTimeToLivePropertyFunction(environment: Environment)
+    +apply(endpointId: EndpointId) Long
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_EndpointIdTimeToLivePropertyFunctionTests["EndpointIdTimeToLivePropertyFunctionTests"] {
+    -environment : MockEnvironment
+    -timeToLive : Function<EndpointId, Long>
+    ~defaultConfiguration()
+    ~mixedCaseUserConfiguration()
+    ~userConfiguration()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_PropertiesEndpointAccessResolver["PropertiesEndpointAccessResolver"] {
+    -DEFAULT_ACCESS_KEY : String
+    -ENABLED_BY_DEFAULT_KEY : String
+    -accessCache : Map<EndpointId, Access>
+    -endpointsDefaultAccess : Access
+    -maxPermittedAccess : Access
+    -properties : PropertyResolver
+    +PropertiesEndpointAccessResolver(properties: PropertyResolver)
+    +accessFor(endpointId: EndpointId, defaultAccess: Access) Access
+    -determineDefaultAccess(properties: PropertyResolver) Access
+    -resolveAccess(endpointId: String, defaultAccess: Access) Access
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_PropertiesEndpointAccessResolverTests["PropertiesEndpointAccessResolverTests"] {
+    -environment : MockEnvironment
+    ~PropertiesEndpointAccessResolverTests()
+    -accessResolver() PropertiesEndpointAccessResolver
+    ~whenAccessForEndpointAndDefaultAccessForAllEndpointsAreConfiguredAccessForReturnsAccessForEndpoint()
+    ~whenAccessForEndpointIsConfiguredThenAccessForReturnsIt()
+    ~whenAccessForEndpointWithCamelCaseIdIsConfiguredThenAccessForReturnsIt()
+    ~whenAllEndpointsAreDisabledByDefaultAccessForReturnsNone()
+    ~whenAllEndpointsAreEnabledByDefaultAccessForReturnsUnrestricted()
+    ~whenAllEndpointsAreEnabledByDefaultAndAccessIsLimitedToReadOnlyAccessForReturnsReadOnly()
+    ~whenAllEndpointsHaveUnrestrictedDefaultAccessAndAccessIsLimitedToReadOnlyAccessForReturnsReadOnly()
+    ~whenDefaultAccessForAllEndpointsIsConfiguredThenAccessForReturnsDefaultForAllEndpoints()
+    ~whenEnabledByDefaultAndDefaultAccessAreBothConfiguredResolverCreationThrows()
+    ~whenEndpointEnabledAndAccessAreBothConfiguredAccessForThrows()
+    ~whenEndpointIsDisabledAccessForReturnsNone()
+    ~whenEndpointIsEnabledAccessForReturnsUnrestricted()
+    ~whenEndpointWithCamelCaseIdIsEnabledAccessForReturnsUnrestricted()
+    ~whenEndpointsHasUnrestrictedAccessAndAccessIsLimitedToNoneAccessForReturnsNone()
+    ~whenEndpointsIsEnabledAndAccessIsLimitedToNoneAccessForReturnsNone()
+    ~whenNoPropertiesAreConfiguredThenAccessForReturnsEndpointsDefaultAccess()
+  }

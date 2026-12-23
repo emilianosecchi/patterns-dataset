@@ -1,0 +1,210 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping["AbstractWebFluxEndpointHandlerMapping"] {
+    <<abstract>>
+    -corsConfiguration : CorsConfiguration
+    -endpointMapping : EndpointMapping
+    -endpointMediaTypes : EndpointMediaTypes
+    -endpoints : Collection<ExposableWebEndpoint>
+    -handleReadMethod : Method
+    -handleWriteMethod : Method
+    -shouldRegisterLinksMapping : boolean
+    +AbstractWebFluxEndpointHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, corsConfiguration: CorsConfiguration, shouldRegisterLinksMapping: boolean)
+    #createHandlerMethod(handler: Object, method: Method) HandlerMethod
+    -createRequestMappingInfo(operation: WebOperation) RequestMappingInfo
+    +getEndpoints() Collection<ExposableWebEndpoint>
+    #getLinksHandler() LinksHandler
+    #getMappingForMethod(method: Method, handlerType: Class<?>) RequestMappingInfo
+    #hasCorsConfigurationSource(handler: Object) boolean
+    #initCorsConfiguration(handler: Object, method: Method, mapping: RequestMappingInfo) CorsConfiguration
+    #initHandlerMethods()
+    #isHandler(beanType: Class<?>) boolean
+    -registerLinksMapping()
+    -registerMappingForOperation(endpoint: ExposableWebEndpoint, operation: WebOperation)
+    #registerReadMapping(requestMappingInfo: RequestMappingInfo, endpoint: ExposableWebEndpoint, operation: WebOperation)
+    #wrapReactiveWebOperation(endpoint: ExposableWebEndpoint, operation: WebOperation, reactiveWebOperation: ReactiveWebOperation) ReactiveWebOperation
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_AbstractWebFluxEndpointHandlerMappingRuntimeHints["AbstractWebFluxEndpointHandlerMapping.AbstractWebFluxEndpointHandlerMappingRuntimeHints"] {
+    -reflectiveRegistrar : ReflectiveRuntimeHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ElasticSchedulerInvoker["AbstractWebFluxEndpointHandlerMapping.ElasticSchedulerInvoker"] {
+    -invoker : OperationInvoker
+    +ElasticSchedulerInvoker(invoker: OperationInvoker)
+    +invoke(context: InvocationContext) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ExceptionCapturingInvoker["AbstractWebFluxEndpointHandlerMapping.ExceptionCapturingInvoker"] {
+    -invoker : OperationInvoker
+    +ExceptionCapturingInvoker(invoker: OperationInvoker)
+    +invoke(context: InvocationContext) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_LinksHandler["AbstractWebFluxEndpointHandlerMapping.LinksHandler"] {
+    <<interface>>
+    ~links(exchange: ServerWebExchange) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveSecurityContext["AbstractWebFluxEndpointHandlerMapping.ReactiveSecurityContext"] {
+    -ROLE_PREFIX : String
+    -authentication : Authentication
+    ~ReactiveSecurityContext(authentication: Authentication)
+    -getAuthentication() Authentication
+    +getPrincipal() Principal
+    +isUserInRole(role: String) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperation["AbstractWebFluxEndpointHandlerMapping.ReactiveWebOperation"] {
+    <<interface>>
+    ~handle(exchange: ServerWebExchange, body: Map<String, String>) Mono<ResponseEntity<Object>>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperationAdapter["AbstractWebFluxEndpointHandlerMapping.ReactiveWebOperationAdapter"] {
+    -PATH_SEPARATOR : String
+    -invoker : OperationInvoker
+    -operation : WebOperation
+    -securityContextSupplier : Supplier<Mono<? extends SecurityContext>>
+    -ReactiveWebOperationAdapter(operation: WebOperation)
+    ~emptySecurityContext() Mono<SecurityContext>
+    -getArguments(exchange: ServerWebExchange, body: Map<String, String>) Map<String, Object>
+    -getInvoker(operation: WebOperation) OperationInvoker
+    -getRemainingPathSegments(exchange: ServerWebExchange) Object
+    -getSecurityContextSupplier() Supplier<Mono<? extends SecurityContext>>
+    -getTemplateVariables(exchange: ServerWebExchange) Map<String, String>
+    +handle(exchange: ServerWebExchange, body: Map<String, String>) Mono<ResponseEntity<Object>>
+    -handleResult(result: Publisher<?>, httpMethod: HttpMethod) Mono<ResponseEntity<Object>>
+    ~springSecurityContext() Mono<? extends SecurityContext>
+    -toResponseEntity(response: Object) ResponseEntity<Object>
+    +toString() String
+    -tokenizePathSegments(value: String) String[]
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReadOperationHandler["AbstractWebFluxEndpointHandlerMapping.ReadOperationHandler"] {
+    -operation : ReactiveWebOperation
+    ~ReadOperationHandler(operation: ReactiveWebOperation)
+    ~handle(exchange: ServerWebExchange) Publisher<ResponseEntity<Object>>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_WebFluxEndpointHandlerMethod["AbstractWebFluxEndpointHandlerMapping.WebFluxEndpointHandlerMethod"] {
+    ~WebFluxEndpointHandlerMethod(bean: Object, method: Method)
+    +createWithResolvedBean() HandlerMethod
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_WriteOperationHandler["AbstractWebFluxEndpointHandlerMapping.WriteOperationHandler"] {
+    -operation : ReactiveWebOperation
+    ~WriteOperationHandler(operation: ReactiveWebOperation)
+    ~handle(exchange: ServerWebExchange, body: Map<String, String>) Publisher<ResponseEntity<Object>>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMappingTests["AbstractWebFluxEndpointHandlerMappingTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_AdditionalHealthEndpointPathsWebFluxHandlerMapping["AdditionalHealthEndpointPathsWebFluxHandlerMapping"] {
+    -endpointMapping : EndpointMapping
+    -groups : Set<HealthEndpointGroup>
+    -healthEndpoint : ExposableWebEndpoint
+    +AdditionalHealthEndpointPathsWebFluxHandlerMapping(endpointMapping: EndpointMapping, healthEndpoint: ExposableWebEndpoint, groups: Set<HealthEndpointGroup>)
+    -asList(healthEndpoint: ExposableWebEndpoint) Collection<ExposableWebEndpoint>
+    #getLinksHandler() LinksHandler
+    -getRequestMappingInfo(operation: WebOperation, additionalPath: String) RequestMappingInfo
+    #initHandlerMethods()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMapping["ControllerEndpointHandlerMapping"] {
+    -READ_ONLY_ACCESS_REQUEST_METHODS : Set<RequestMethod>
+    -accessResolver : EndpointAccessResolver
+    -corsConfiguration : CorsConfiguration
+    -endpointMapping : EndpointMapping
+    -handlers : Map<Object, ExposableControllerEndpoint>
+    +ControllerEndpointHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableControllerEndpoint>, corsConfiguration: CorsConfiguration)
+    +ControllerEndpointHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableControllerEndpoint>, corsConfiguration: CorsConfiguration, endpointAccessResolver: EndpointAccessResolver)
+    -getEndpointMappedPattern(endpoint: ExposableControllerEndpoint, pattern: PathPattern) String
+    -getHandlers(endpoints: Collection<ExposableControllerEndpoint>) Map<Object, ExposableControllerEndpoint>
+    #hasCorsConfigurationSource(handler: Object) boolean
+    #initCorsConfiguration(handler: Object, method: Method, mapping: RequestMappingInfo) CorsConfiguration
+    #initHandlerMethods()
+    #registerHandlerMethod(handler: Object, method: Method, mapping: RequestMappingInfo)
+    -withEndpointMappedPatterns(endpoint: ExposableControllerEndpoint, mapping: RequestMappingInfo) RequestMappingInfo
+    -withReadOnlyAccess(access: Access, mapping: RequestMappingInfo) RequestMappingInfo
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingIntegrationTests["ControllerEndpointHandlerMappingIntegrationTests"] {
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -createWebTestClient(port: int) WebTestClient
+    ~getMapping()
+    ~getToRequestMapping()
+    ~getToRequestMappingWithReadOnlyAccess()
+    ~getWithUnacceptableContentType()
+    ~postMapping()
+    ~postMappingWithReadOnlyAccessRespondsWith404()
+    ~postToRequestMapping()
+    ~postToRequestMappingWithReadOnlyAccessRespondsWith405()
+    -withWebTestClient(webClient: Consumer<WebTestClient>) ContextConsumer<AssertableReactiveWebApplicationContext>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingIntegrationTests_EndpointConfiguration["ControllerEndpointHandlerMappingIntegrationTests.EndpointConfiguration"] {
+    ~endpointAccessResolver(environment: Environment) EndpointAccessResolver
+    ~httpHandler(applicationContext: ApplicationContext) HttpHandler
+    ~netty() NettyReactiveWebServerFactory
+    ~webEndpointDiscoverer(applicationContext: ApplicationContext) ControllerEndpointDiscoverer
+    ~webEndpointHandlerMapping(endpointsSupplier: ControllerEndpointsSupplier, endpointAccessResolver: EndpointAccessResolver) ControllerEndpointHandlerMapping
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingIntegrationTests_ExampleWebFluxEndpoint["ControllerEndpointHandlerMappingIntegrationTests.ExampleWebFluxEndpoint"] {
+    ~one() String
+    ~three() String
+    ~two(content: Map<String, Object>) ResponseEntity<String>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingTests["ControllerEndpointHandlerMappingTests"] {
+    -context : StaticApplicationContext
+    -createMapping(prefix: String) ControllerEndpointHandlerMapping
+    -exchange(method: HttpMethod, requestURI: String) MockServerWebExchange
+    -firstEndpoint() ExposableControllerEndpoint
+    -getHandler(mapping: ControllerEndpointHandlerMapping, method: HttpMethod, requestURI: String) Object
+    -handlerOf(source: Object, methodName: String) HandlerMethod
+    ~mappingNarrowedToMethod()
+    ~mappingWithNoPath()
+    ~mappingWithNoPrefix()
+    ~mappingWithPrefix()
+    -mockEndpoint(id: EndpointId, controller: Object) ExposableControllerEndpoint
+    -pathlessEndpoint() ExposableControllerEndpoint
+    -secondEndpoint() ExposableControllerEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingTests_FirstTestMvcEndpoint["ControllerEndpointHandlerMappingTests.FirstTestMvcEndpoint"] {
+    ~get() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingTests_PathlessControllerEndpoint["ControllerEndpointHandlerMappingTests.PathlessControllerEndpoint"] {
+    ~get() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_ControllerEndpointHandlerMappingTests_SecondTestMvcEndpoint["ControllerEndpointHandlerMappingTests.SecondTestMvcEndpoint"] {
+    ~save()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointHandlerMapping["WebFluxEndpointHandlerMapping"] {
+    -linksResolver : EndpointLinksResolver
+    +WebFluxEndpointHandlerMapping(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, corsConfiguration: CorsConfiguration, linksResolver: EndpointLinksResolver, shouldRegisterLinksMapping: boolean)
+    #getLinksHandler() LinksHandler
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointHandlerMapping_WebFluxEndpointHandlerMappingRuntimeHints["WebFluxEndpointHandlerMapping.WebFluxEndpointHandlerMappingRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    -reflectiveRegistrar : ReflectiveRuntimeHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointHandlerMapping_WebFluxLinksHandler["WebFluxEndpointHandlerMapping.WebFluxLinksHandler"] {
+    +links(exchange: ServerWebExchange) Map<String, Map<String, Link>>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointHandlerMappingTests["WebFluxEndpointHandlerMappingTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointIntegrationTests["WebFluxEndpointIntegrationTests"] {
+    ~WebFluxEndpointIntegrationTests()
+    -applyAuthenticatedConfiguration(context: AnnotationConfigReactiveWebServerApplicationContext)
+    -createApplicationContext() AnnotationConfigReactiveWebServerApplicationContext
+    #getPort(context: AnnotationConfigReactiveWebServerApplicationContext) int
+    ~readOperationsThatReturnAResourceSupportRangeRequests()
+    ~responseToOptionsRequestIncludesCorsHeaders()
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointIntegrationTests_AuthenticatedConfiguration["WebFluxEndpointIntegrationTests.AuthenticatedConfiguration"] {
+    ~webFilter() WebFilter
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointIntegrationTests_ReactiveConfiguration["WebFluxEndpointIntegrationTests.ReactiveConfiguration"] {
+    -port : int
+    ~httpHandler(applicationContext: ApplicationContext) HttpHandler
+    ~netty() NettyReactiveWebServerFactory
+    ~serverInitializedListener() ApplicationListener<ReactiveWebServerInitializedEvent>
+    ~webEndpointHandlerMapping(environment: Environment, endpointDiscoverer: WebEndpointDiscoverer, endpointMediaTypes: EndpointMediaTypes) WebFluxEndpointHandlerMapping
+  }
+  java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperationAdapter ..|> java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperation
+  java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReadOperationHandler --> java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperation : operation
+  java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_WriteOperationHandler --> java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping_ReactiveWebOperation : operation
+  java_org_springframework_boot_actuate_endpoint_web_reactive_AdditionalHealthEndpointPathsWebFluxHandlerMapping --|> java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping
+  java_org_springframework_boot_actuate_endpoint_web_reactive_WebFluxEndpointHandlerMapping --|> java_org_springframework_boot_actuate_endpoint_web_reactive_AbstractWebFluxEndpointHandlerMapping

@@ -1,0 +1,70 @@
+classDiagram
+  class java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfo["BuildInfo"] {
+    <<abstract>>
+    -properties : BuildInfoProperties
+    +BuildInfo()
+    +generateBuildProperties()
+    +getDestinationDir() DirectoryProperty
+    +getExcludes() SetProperty<String>
+    +getProperties() BuildInfoProperties
+    +properties(action: Action<BuildInfoProperties>)
+  }
+  class java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfoIntegrationTests["BuildInfoIntegrationTests"] {
+    ~gradleBuild : GradleBuild
+    ~basicExecution()
+    -buildInfoProperties() Properties
+    ~defaultValues()
+    ~excludeProperties()
+    ~notUpToDateWhenExecutedTwiceAsTimeChanges()
+    ~notUpToDateWhenExecutedTwiceWithFixedTimeAndChangedGradlePropertiesProjectVersion()
+    ~notUpToDateWhenExecutedTwiceWithFixedTimeAndChangedProjectVersion()
+    ~reproducibleOutputWithFixedTime()
+    ~upToDateWhenExecutedTwiceWithFixedTime()
+  }
+  class java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfoProperties["BuildInfoProperties"] {
+    <<abstract>>
+    -creationTime : Supplier<String>
+    -excludes : SetProperty<String>
+    +BuildInfoProperties(project: Project, excludes: SetProperty<String>)
+    -applyExclusions(input: Map<String, Object>) Map<String, Object>
+    -coerceToStringValues(input: Map<String, Object>) Map<String, String>
+    +getAdditional() MapProperty<String, Object>
+    ~getAdditionalIfNotExcluded() Map<String, String>
+    +getArtifact() Property<String>
+    ~getArtifactIfNotExcluded() String
+    +getGroup() Property<String>
+    ~getGroupIfNotExcluded() String
+    -getIfNotExcluded(property: Property<T>, name: String) T
+    -getIfNotExcluded(property: Property<T>, name: String, defaultValue: Supplier<T>) T
+    +getName() Property<String>
+    ~getNameIfNotExcluded() String
+    +getTime() Property<String>
+    ~getTimeIfNotExcluded() Instant
+    +getVersion() Property<String>
+    ~getVersionIfNotExcluded() String
+  }
+  class java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfoTests["BuildInfoTests"] {
+    ~temp : File
+    ~additionalPropertiesAreReflectedInProperties()
+    ~additionalPropertiesCanBeExcluded()
+    ~artifactCanBeExcludedFromProperties()
+    ~basicExecution()
+    -buildInfoProperties(file: File) Properties
+    -buildInfoProperties(task: BuildInfo) Properties
+    -createProject(projectName: String) Project
+    -createTask(project: Project) BuildInfo
+    ~customArtifactIsReflectedInProperties()
+    ~customGroupIsReflectedInProperties()
+    ~customNameIsReflectedInProperties()
+    ~customVersionIsReflectedInProperties()
+    ~groupCanBeExcludedFromProperties()
+    ~nameCanBeExcludedFromProperties()
+    ~nullAdditionalPropertyProducesInformativeFailure()
+    ~projectGroupIsReflectedInProperties()
+    ~projectVersionIsReflectedInProperties()
+    ~timeCanBeCustomizedInProperties()
+    ~timeCanBeExcludedFromProperties()
+    ~timeIsSetInProperties()
+    ~versionCanBeExcludedFromProperties()
+  }
+  java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfo --> java_org_springframework_boot_gradle_tasks_buildinfo_BuildInfoProperties : properties

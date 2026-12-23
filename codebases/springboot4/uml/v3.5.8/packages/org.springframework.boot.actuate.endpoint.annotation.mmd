@@ -1,0 +1,378 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredEndpoint["AbstractDiscoveredEndpoint"] {
+    <<abstract>>
+    -discoverer : EndpointDiscoverer<?, ?>
+    -endpointBean : Object
+    +AbstractDiscoveredEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<? extends O>)
+    +AbstractDiscoveredEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<? extends O>)
+    #appendFields(creator: ToStringCreator)
+    +getEndpointBean() Object
+    +toString() String
+    +wasDiscoveredBy(discoverer: Class<? extends EndpointDiscoverer<?, ?>>) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredOperation["AbstractDiscoveredOperation"] {
+    <<abstract>>
+    -invoker : OperationInvoker
+    -operationMethod : OperationMethod
+    +AbstractDiscoveredOperation(operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker)
+    #appendFields(creator: ToStringCreator)
+    +getOperationMethod() OperationMethod
+    +getType() OperationType
+    +invoke(context: InvocationContext) Object
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredEndpoint["DiscoveredEndpoint"] {
+    <<interface>>
+    ~getEndpointBean() Object
+    ~wasDiscoveredBy(discoverer: Class<? extends EndpointDiscoverer<?, ?>>) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationMethod["DiscoveredOperationMethod"] {
+    -producesMediaTypes : List<String>
+    +DiscoveredOperationMethod(method: Method, operationType: OperationType, annotationAttributes: AnnotationAttributes)
+    -getProducesFrom(annotationAttributes: AnnotationAttributes) Class<?>
+    -getProducesFromProducible(annotationAttributes: AnnotationAttributes) List<String>
+    +getProducesMediaTypes() List<String>
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationMethodTests["DiscoveredOperationMethodTests"] {
+    ~createWhenAnnotationAttributesIsNullShouldThrowException()
+    ~example()
+    ~getProducesMediaTypesShouldReturnMediaTypes()
+    ~getProducesMediaTypesWhenProducesFromShouldReturnMediaTypes()
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationMethodTests_ExampleProducible["DiscoveredOperationMethodTests.ExampleProducible"] {
+    +getProducedMimeType() MimeType
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactory["DiscoveredOperationsFactory"] {
+    <<abstract>>
+    -OPERATION_TYPES : Map<OperationType, Class<? extends Annotation>>
+    -invokerAdvisors : Collection<OperationInvokerAdvisor>
+    -parameterValueMapper : ParameterValueMapper
+    ~DiscoveredOperationsFactory(parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>)
+    -applyAdvisors(endpointId: EndpointId, operationMethod: OperationMethod, invoker: OperationInvoker) OperationInvoker
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) O
+    -createOperation(endpointId: EndpointId, target: Object, method: Method) O
+    -createOperation(endpointId: EndpointId, target: Object, method: Method, operationType: OperationType, annotationType: Class<? extends Annotation>) O
+    ~createOperations(id: EndpointId, target: Object) Collection<O>
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests["DiscoveredOperationsFactoryTests"] {
+    -factory : TestDiscoveredOperationsFactory
+    -invokerAdvisors : List<OperationInvokerAdvisor>
+    -parameterValueMapper : ParameterValueMapper
+    ~createOperationShouldApplyAdvisors()
+    ~createOperationShouldApplyProducesFrom()
+    ~createOperationsShouldProvideOperationMethod()
+    ~createOperationsShouldProviderInvoker()
+    ~createOperationsWhenHasDeleteMethodShouldCreateOperation()
+    ~createOperationsWhenHasReadMethodShouldCreateOperation()
+    ~createOperationsWhenHasWriteMethodShouldCreateOperation()
+    ~createOperationsWhenMultipleShouldReturnMultiple()
+    -getFirst(iterable: Iterable<T>) T
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleDelete["DiscoveredOperationsFactoryTests.ExampleDelete"] {
+    ~delete() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleMultiple["DiscoveredOperationsFactoryTests.ExampleMultiple"] {
+    ~read() String
+    ~write() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleProducible["DiscoveredOperationsFactoryTests.ExampleProducible"] {
+    +getProducedMimeType() MimeType
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleRead["DiscoveredOperationsFactoryTests.ExampleRead"] {
+    ~read() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleWithParams["DiscoveredOperationsFactoryTests.ExampleWithParams"] {
+    ~read(name: String) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleWithProducesFrom["DiscoveredOperationsFactoryTests.ExampleWithProducesFrom"] {
+    ~read() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_ExampleWrite["DiscoveredOperationsFactoryTests.ExampleWrite"] {
+    ~write() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestDiscoveredOperationsFactory["DiscoveredOperationsFactoryTests.TestDiscoveredOperationsFactory"] {
+    ~TestDiscoveredOperationsFactory(parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>)
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) TestOperation
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestOperation["DiscoveredOperationsFactoryTests.TestOperation"] {
+    ~TestOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestOperationInvokerAdvisor["DiscoveredOperationsFactoryTests.TestOperationInvokerAdvisor"] {
+    -endpointId : EndpointId
+    -operationType : OperationType
+    -parameters : OperationParameters
+    +apply(endpointId: EndpointId, operationType: OperationType, parameters: OperationParameters, invoker: OperationInvoker) OperationInvoker
+    ~getEndpointId() EndpointId
+    ~getOperationType() OperationType
+    ~getParameters() OperationParameters
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilter["DiscovererEndpointFilter"] {
+    <<abstract>>
+    -discoverer : Class<? extends EndpointDiscoverer<?, ?>>
+    #DiscovererEndpointFilter(discoverer: Class<? extends EndpointDiscoverer<?, ?>>)
+    +match(endpoint: DiscoveredEndpoint<?>) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests["DiscovererEndpointFilterTests"] {
+    ~createWhenDiscovererIsNullShouldThrowException()
+    ~matchWhenDiscoveredByDiscovererShouldReturnTrue()
+    ~matchWhenNotDiscoveredByDiscovererShouldReturnFalse()
+    -mockDiscoveredEndpoint(discoverer: Class<?>) DiscoveredEndpoint<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererA["DiscovererEndpointFilterTests.TestDiscovererA"] {
+    <<abstract>>
+    ~TestDiscovererA(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, filters: Collection<EndpointFilter<ExposableEndpoint<Operation>>>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererB["DiscovererEndpointFilterTests.TestDiscovererB"] {
+    <<abstract>>
+    ~TestDiscovererB(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, filters: Collection<EndpointFilter<ExposableEndpoint<Operation>>>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererEndpointFilter["DiscovererEndpointFilterTests.TestDiscovererEndpointFilter"] {
+    ~TestDiscovererEndpointFilter(discoverer: Class<? extends EndpointDiscoverer<?, ?>>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer["EndpointDiscoverer"] {
+    <<abstract>>
+    -applicationContext : ApplicationContext
+    -endpointFilters : Collection<EndpointFilter<E>>
+    -endpoints : Collection<E>
+    -filterEndpoints : Map<EndpointBean, E>
+    -operationFilters : Collection<OperationFilter<O>>
+    -operationsFactory : DiscoveredOperationsFactory<O>
+    +EndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<E>>)
+    +EndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<E>>, operationFilters: Collection<OperationFilter<O>>)
+    -addExtensionBean(endpointBean: EndpointBean, extensionBean: ExtensionBean)
+    -addExtensionBeans(endpointBeans: Collection<EndpointBean>)
+    -addOperations(indexed: MultiValueMap<OperationKey, O>, id: EndpointId, defaultAccess: Access, target: Object, replaceLast: boolean)
+    -assertNoDuplicateOperations(endpointBean: EndpointBean, indexed: MultiValueMap<OperationKey, O>)
+    -convertToEndpoint(endpointBean: EndpointBean) E
+    -convertToEndpoints(endpointBeans: Collection<EndpointBean>) Collection<E>
+    #createEndpoint(endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<O>) E
+    #createEndpoint(endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<O>) E
+    -createEndpointBean(beanName: String) EndpointBean
+    -createEndpointBeans() Collection<EndpointBean>
+    -createExtensionBean(beanName: String) ExtensionBean
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) O
+    #createOperationKey(operation: O) OperationKey
+    -discoverEndpoints() Collection<E>
+    #getEndpointType() Class<? extends E>
+    +getEndpoints() Collection<E>
+    -getFilterEndpoint(endpointBean: EndpointBean) E
+    -getLast(list: List<T>) T
+    -getOperationsFactory(parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>) DiscoveredOperationsFactory<O>
+    -isEndpointExposed(endpointBean: EndpointBean) boolean
+    -isEndpointFiltered(endpointBean: EndpointBean) boolean
+    #isEndpointTypeExposed(beanType: Class<?>) boolean
+    -isExtensionExposed(endpointBean: EndpointBean, extensionBean: ExtensionBean) boolean
+    #isExtensionTypeExposed(extensionBeanType: Class<?>) boolean
+    -isFilterMatch(filter: Class<?>, endpointBean: EndpointBean) boolean
+    -isFilterMatch(filter: EndpointFilter<E>, endpoint: E) boolean
+    -isFilterMatch(filter: EndpointFilter<E>, endpointBean: EndpointBean) boolean
+    -isFilterMatch(filter: OperationFilter<O>, operation: Operation, endpointId: EndpointId, defaultAccess: Access) boolean
+    #isInvocable(endpoint: E) boolean
+    -isOperationFiltered(operation: Operation, endpointId: EndpointId, defaultAccess: Access) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_EndpointBean["EndpointDiscoverer.EndpointBean"] {
+    -beanName : String
+    -beanSupplier : Supplier<Object>
+    -beanType : Class<?>
+    -defaultAccess : Access
+    -extensions : Set<ExtensionBean>
+    -filter : Class<?>
+    -id : EndpointId
+    ~EndpointBean(environment: Environment, beanName: String, beanType: Class<?>, beanSupplier: Supplier<Object>)
+    ~addExtension(extensionBean: ExtensionBean)
+    ~getBean() Object
+    ~getBeanName() String
+    ~getBeanType() Class<?>
+    ~getDefaultAccess() Access
+    ~getExtensions() Set<ExtensionBean>
+    ~getFilter() Class<?>
+    -getFilter(type: Class<?>) Class<?>
+    ~getId() EndpointId
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_ExtensionBean["EndpointDiscoverer.ExtensionBean"] {
+    -beanName : String
+    -beanSupplier : Supplier<Object>
+    -beanType : Class<?>
+    -endpointId : EndpointId
+    -filter : Class<?>
+    ~ExtensionBean(environment: Environment, beanName: String, beanType: Class<?>, beanSupplier: Supplier<Object>)
+    ~getBean() Object
+    ~getBeanName() String
+    ~getBeanType() Class<?>
+    ~getEndpointId() EndpointId
+    ~getFilter() Class<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_OperationKey["EndpointDiscoverer.OperationKey"] {
+    -description : Supplier<String>
+    -key : Object
+    +OperationKey(key: Object, description: Supplier<String>)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests["EndpointDiscovererTests"] {
+    ~createWhenApplicationContextIsNullShouldThrowException()
+    ~createWhenFiltersIsNullShouldThrowException()
+    ~createWhenInvokerAdvisorsIsNullShouldThrowException()
+    ~createWhenParameterValueMapperIsNullShouldThrowException()
+    -findTestEndpointMethod(name: String) Method
+    ~getEndpointShouldFindParentExtension()
+    ~getEndpointsShouldApplyEndpointFilters()
+    ~getEndpointsShouldApplyExtensions()
+    ~getEndpointsShouldApplyOperationFilters()
+    ~getEndpointsWhenEndpointsArePrefixedWithScopedTargetShouldRegisterOnlyOneEndpoint()
+    ~getEndpointsWhenHasEndpointInParentContextShouldReturnEndpoint()
+    ~getEndpointsWhenHasEndpointShouldReturnEndpoint()
+    ~getEndpointsWhenHasProxiedEndpointShouldReturnEndpoint()
+    ~getEndpointsWhenHasSpecializedFiltersInNonSpecializedDiscovererShouldFilterEndpoints()
+    ~getEndpointsWhenHasSpecializedFiltersInSpecializedDiscovererShouldNotFilterEndpoints()
+    ~getEndpointsWhenHasSubclassedEndpointShouldReturnEndpoint()
+    ~getEndpointsWhenNoEndpointBeansShouldReturnEmptyCollection()
+    ~getEndpointsWhenTtlSetByIdAndIdDoesNotMatchShouldNotCacheInvokeCalls()
+    ~getEndpointsWhenTtlSetByIdAndIdMatchesShouldCacheInvokeCalls()
+    ~getEndpointsWhenTtlSetToZeroShouldNotCacheInvokeCalls()
+    ~getEndpointsWhenTwoEndpointsHaveTheSameIdShouldThrowException()
+    -hasTestEndpoint(context: AnnotationConfigApplicationContext)
+    -load(configuration: Class<?>, consumer: Consumer<AnnotationConfigApplicationContext>)
+    -load(parent: ApplicationContext, configuration: Class<?>, consumer: Consumer<AnnotationConfigApplicationContext>)
+    -loadWithParent(parent: ApplicationContext, configuration: Class<?>, consumer: Consumer<AnnotationConfigApplicationContext>)
+    -mapEndpoints(endpoints: Collection<E>) Map<EndpointId, E>
+    -mapOperations(endpoint: ExposableEndpoint<O>) Map<Method, O>
+    -testEndpointMethods() Method[]
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_AbstractFilteredEndpoint["EndpointDiscovererTests.AbstractFilteredEndpoint"]
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_ClashingEndpointConfiguration["EndpointDiscovererTests.ClashingEndpointConfiguration"] {
+    ~testEndpointOne() TestEndpoint
+    ~testEndpointTwo() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_EmptyConfiguration["EndpointDiscovererTests.EmptyConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_ProxiedSpecializedEndpointsConfiguration["EndpointDiscovererTests.ProxiedSpecializedEndpointsConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_ProxiedSpecializedTestEndpointConfiguration["EndpointDiscovererTests.ProxiedSpecializedTestEndpointConfiguration"] {
+    ~specializedExtension() SpecializedExtension
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_ScopedTargetEndpointConfiguration["EndpointDiscovererTests.ScopedTargetEndpointConfiguration"] {
+    ~scopedTargetTestEndpoint() TestEndpoint
+    ~testEndpoint() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedEndpointDiscoverer["EndpointDiscovererTests.SpecializedEndpointDiscoverer"] {
+    ~SpecializedEndpointDiscoverer(applicationContext: ApplicationContext)
+    ~SpecializedEndpointDiscoverer(applicationContext: ApplicationContext, filters: Collection<EndpointFilter<SpecializedExposableEndpoint>>, operationFilters: Collection<OperationFilter<SpecializedOperation>>)
+    #createEndpoint(endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<SpecializedOperation>) SpecializedExposableEndpoint
+    #createEndpoint(endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<SpecializedOperation>) SpecializedExposableEndpoint
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) SpecializedOperation
+    #createOperationKey(operation: SpecializedOperation) OperationKey
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedEndpointFilter["EndpointDiscovererTests.SpecializedEndpointFilter"] {
+    ~SpecializedEndpointFilter()
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedEndpointsConfiguration["EndpointDiscovererTests.SpecializedEndpointsConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedExposableEndpoint["EndpointDiscovererTests.SpecializedExposableEndpoint"] {
+    ~SpecializedExposableEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<? extends SpecializedOperation>)
+    ~SpecializedExposableEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<? extends SpecializedOperation>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedExtension["EndpointDiscovererTests.SpecializedExtension"] {
+    ~getSpecial() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedOperation["EndpointDiscovererTests.SpecializedOperation"] {
+    ~SpecializedOperation(operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedSuperclassTestEndpoint["EndpointDiscovererTests.SpecializedSuperclassTestEndpoint"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedTestEndpoint["EndpointDiscovererTests.SpecializedTestEndpoint"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SubSpecializedEndpointsConfiguration["EndpointDiscovererTests.SubSpecializedEndpointsConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SubSpecializedTestEndpoint["EndpointDiscovererTests.SubSpecializedTestEndpoint"] {
+    ~getSpecialOne(id: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpoint["EndpointDiscovererTests.TestEndpoint"] {
+    ~deleteOne(id: String)
+    ~getAll() Object
+    ~getOne(id: String) Object
+    ~someOtherMethod()
+    ~update(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpointConfiguration["EndpointDiscovererTests.TestEndpointConfiguration"] {
+    ~testEndpoint() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpointDiscoverer["EndpointDiscovererTests.TestEndpointDiscoverer"] {
+    ~TestEndpointDiscoverer(applicationContext: ApplicationContext)
+    ~TestEndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, filters: Collection<EndpointFilter<TestExposableEndpoint>>)
+    ~TestEndpointDiscoverer(applicationContext: ApplicationContext, timeToLive: Function<EndpointId, Long>)
+    ~TestEndpointDiscoverer(applicationContext: ApplicationContext, timeToLive: Function<EndpointId, Long>, filters: Collection<EndpointFilter<TestExposableEndpoint>>)
+    #createEndpoint(endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<TestOperation>) TestExposableEndpoint
+    #createEndpoint(endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<TestOperation>) TestExposableEndpoint
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) TestOperation
+    #createOperationKey(operation: TestOperation) OperationKey
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpointSubclass["EndpointDiscovererTests.TestEndpointSubclass"] {
+    ~updateWithMoreArguments(foo: String, bar: String, baz: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpointSubclassConfiguration["EndpointDiscovererTests.TestEndpointSubclassConfiguration"] {
+    ~testEndpointSubclass() TestEndpointSubclass
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestExposableEndpoint["EndpointDiscovererTests.TestExposableEndpoint"] {
+    ~TestExposableEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<? extends TestOperation>)
+    ~TestExposableEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, enabledByDefault: boolean, operations: Collection<? extends TestOperation>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestOperation["EndpointDiscovererTests.TestOperation"] {
+    -invoker : OperationInvoker
+    ~TestOperation(operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker)
+    ~getInvoker() OperationInvoker
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessor["OperationReflectiveProcessor"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    -extractReturnType(method: Method) Type
+    #registerMethodHint(hints: ReflectionHints, method: Method)
+    -registerReflectionHints(hints: ReflectionHints, type: Type)
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests["OperationReflectiveProcessorTests"] {
+    -processor : OperationReflectiveProcessor
+    -runtimeHints : RuntimeHints
+    -assertHintsForDto()
+    -runProcessor(method: Method)
+    ~shouldNotRegisterResourceReturnType()
+    ~shouldRegisterMapValueFromReturnType()
+    ~shouldRegisterMethodAsInvokable()
+    ~shouldRegisterReturnType()
+    ~shouldRegisterWebEndpointResponseReturnType()
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests_Dto["OperationReflectiveProcessorTests.Dto"] {
+    -nestedDto : NestedDto
+    +getNestedDto() NestedDto
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests_Methods["OperationReflectiveProcessorTests.Methods"] {
+    -dto() Dto
+    -dtos() Map<String, List<Dto>>
+    -resource() Resource
+    -string() String
+    -webEndpointResponse() WebEndpointResponse<Dto>
+  }
+  class java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests_NestedDto["OperationReflectiveProcessorTests.NestedDto"] {
+    -string : String
+    +getString() String
+  }
+  java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredEndpoint --> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer : discoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredEndpoint ..|> java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredEndpoint
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests --> java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestDiscoveredOperationsFactory : factory
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestDiscoveredOperationsFactory --|> java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactory
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactoryTests_TestOperation --|> java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredOperation
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilter --> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer : discoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererA --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererB --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilterTests_TestDiscovererEndpointFilter --|> java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilter
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer --> java_org_springframework_boot_actuate_endpoint_annotation_DiscoveredOperationsFactory : operationsFactory
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer --> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_EndpointBean : filterEndpoints
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_EndpointBean --> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer_ExtensionBean : extensions
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedEndpointDiscoverer --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedEndpointFilter --|> java_org_springframework_boot_actuate_endpoint_annotation_DiscovererEndpointFilter
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedExposableEndpoint --|> java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredEndpoint
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedSuperclassTestEndpoint --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_AbstractFilteredEndpoint
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SubSpecializedTestEndpoint --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_SpecializedTestEndpoint
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestEndpointDiscoverer --|> java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscoverer
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestExposableEndpoint --|> java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredEndpoint
+  java_org_springframework_boot_actuate_endpoint_annotation_EndpointDiscovererTests_TestOperation --|> java_org_springframework_boot_actuate_endpoint_annotation_AbstractDiscoveredOperation
+  java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests --* java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessor : processor
+  java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests_Dto --* java_org_springframework_boot_actuate_endpoint_annotation_OperationReflectiveProcessorTests_NestedDto : nestedDto

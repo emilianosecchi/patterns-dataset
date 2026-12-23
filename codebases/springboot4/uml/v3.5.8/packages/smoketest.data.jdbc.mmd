@@ -1,0 +1,36 @@
+classDiagram
+  class java_smoketest_data_jdbc_Customer["Customer"] {
+    -dateOfBirth : LocalDate
+    -firstName : String
+    -id : Long
+    +getDateOfBirth() LocalDate
+    +getFirstName() String
+    +getId() Long
+    +setDateOfBirth(dateOfBirth: LocalDate)
+    +setFirstName(firstName: String)
+    +setId(id: Long)
+  }
+  class java_smoketest_data_jdbc_CustomerRepository["CustomerRepository"] {
+    <<interface>>
+    ~findByName(name: String) List<Customer>
+  }
+  class java_smoketest_data_jdbc_CustomerRepositoryIntegrationTests["CustomerRepositoryIntegrationTests"] {
+    -repository : CustomerRepository
+    ~findAllCustomers()
+    ~findByNameWithMatch()
+    ~findByNameWithNoMatch()
+  }
+  class java_smoketest_data_jdbc_SampleController["SampleController"] {
+    -customerRepository : CustomerRepository
+    +SampleController(customerRepository: CustomerRepository)
+    +customers(name: String) List<Customer>
+  }
+  class java_smoketest_data_jdbc_SampleDataJdbcApplication["SampleDataJdbcApplication"] {
+    +main(args: String[])
+  }
+  class java_smoketest_data_jdbc_SampleDataJdbcApplicationTests["SampleDataJdbcApplicationTests"] {
+    -mvc : MockMvcTester
+    ~testCustomers()
+  }
+  java_smoketest_data_jdbc_CustomerRepositoryIntegrationTests --> java_smoketest_data_jdbc_CustomerRepository : repository
+  java_smoketest_data_jdbc_SampleController --> java_smoketest_data_jdbc_CustomerRepository : customerRepository

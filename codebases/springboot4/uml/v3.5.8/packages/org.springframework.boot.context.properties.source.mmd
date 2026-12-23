@@ -1,0 +1,1061 @@
+classDiagram
+  class java_org_springframework_boot_context_properties_source_AbstractPropertyMapperTests["AbstractPropertyMapperTests"] {
+    <<abstract>>
+    #getMapper() PropertyMapper
+    #mapConfigurationPropertyName(configurationPropertyName: String) List<String>
+    #mapPropertySourceName(propertySourceName: String) String
+  }
+  class java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySource["AliasedConfigurationPropertySource"] {
+    -aliases : ConfigurationPropertyNameAliases
+    -source : ConfigurationPropertySource
+    ~AliasedConfigurationPropertySource(source: ConfigurationPropertySource, aliases: ConfigurationPropertyNameAliases)
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    #getAliases() ConfigurationPropertyNameAliases
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    #getSource() ConfigurationPropertySource
+    +getUnderlyingSource() Object
+  }
+  class java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySourceTests["AliasedConfigurationPropertySourceTests"] {
+    ~containsDescendantOfWhenAllAreAbsentShouldReturnAbsent()
+    ~containsDescendantOfWhenAnyIsPresentShouldReturnPresent()
+    ~containsDescendantOfWhenPresentInAliasShouldReturnPresent()
+    ~containsDescendantOfWhenSourceReturnsPresentShouldReturnPresent()
+    ~containsDescendantOfWhenSourceReturnsUnknownShouldReturnUnknown()
+    ~getConfigurationPropertyShouldConsiderAliases()
+    ~getConfigurationPropertyWhenNotAliasesShouldReturnValue()
+    -getValue(source: ConfigurationPropertySource, name: String) Object
+  }
+  class java_org_springframework_boot_context_properties_source_AliasedIterableConfigurationPropertySource["AliasedIterableConfigurationPropertySource"] {
+    ~AliasedIterableConfigurationPropertySource(source: IterableConfigurationPropertySource, aliases: ConfigurationPropertyNameAliases)
+    -addAliases(name: ConfigurationPropertyName) Stream<ConfigurationPropertyName>
+    #getSource() IterableConfigurationPropertySource
+    +stream() Stream<ConfigurationPropertyName>
+  }
+  class java_org_springframework_boot_context_properties_source_AliasedIterableConfigurationPropertySourceTests["AliasedIterableConfigurationPropertySourceTests"] {
+    ~streamShouldIncludeAliases()
+  }
+  class java_org_springframework_boot_context_properties_source_CachingConfigurationPropertySource["CachingConfigurationPropertySource"] {
+    <<interface>>
+    ~find(source: ConfigurationPropertySource) ConfigurationPropertyCaching
+    ~getCaching() ConfigurationPropertyCaching
+  }
+  class java_org_springframework_boot_context_properties_source_CachingConfigurationPropertySourceTests["CachingConfigurationPropertySourceTests"] {
+    ~findWhenCachingConfigurationPropertySourceReturnsCaching()
+    ~findWhenNotCachingConfigurationPropertySourceReturnsNull()
+    ~findWhenNullSourceReturnsNull()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationProperty["ConfigurationProperty"] {
+    -name : ConfigurationPropertyName
+    -origin : Origin
+    -source : ConfigurationPropertySource
+    -value : Object
+    +ConfigurationProperty(name: ConfigurationPropertyName, value: Object, origin: Origin)
+    -ConfigurationProperty(source: ConfigurationPropertySource, name: ConfigurationPropertyName, value: Object, origin: Origin)
+    +compareTo(other: ConfigurationProperty) int
+    +equals(obj: Object) boolean
+    +getName() ConfigurationPropertyName
+    +getOrigin() Origin
+    +getSource() ConfigurationPropertySource
+    +getValue() Object
+    +hashCode() int
+    ~of(name: ConfigurationPropertyName, value: OriginTrackedValue) ConfigurationProperty
+    ~of(source: ConfigurationPropertySource, name: ConfigurationPropertyName, value: Object, origin: Origin) ConfigurationProperty
+    +toString() String
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching["ConfigurationPropertyCaching"] {
+    <<interface>>
+    ~clear()
+    ~disable()
+    ~enable()
+    ~get(environment: Environment) ConfigurationPropertyCaching
+    ~get(environment: Environment, underlyingSource: Object) ConfigurationPropertyCaching
+    ~get(sources: Iterable<ConfigurationPropertySource>) ConfigurationPropertyCaching
+    ~get(sources: Iterable<ConfigurationPropertySource>, underlyingSource: Object) ConfigurationPropertyCaching
+    ~override() CacheOverride
+    ~setTimeToLive(timeToLive: Duration)
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching_CacheOverride["ConfigurationPropertyCaching.CacheOverride"] {
+    <<interface>>
+    ~close()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyCachingTests["ConfigurationPropertyCachingTests"] {
+    -environment : StandardEnvironment
+    -propertySource : MapPropertySource
+    ~getFromEnvironmentForUnderlyingSourceReturnsCaching()
+    ~getFromEnvironmentReturnsCaching()
+    ~getFromSourcesForUnderlyingSourceReturnsCaching()
+    ~getFromSourcesForUnderlyingSourceWhenCantFindThrowsException()
+    ~getFromSourcesReturnsCachingComposite()
+    ~getFromSourcesWhenSourcesIsNullThrowsException()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName["ConfigurationPropertyName"] {
+    +EMPTY : ConfigurationPropertyName
+    -EMPTY_STRING : String
+    -elements : Elements
+    -hasDashedElement : Boolean
+    -hashCode : int
+    -string : String[]
+    -systemEnvironmentLegacyName : ConfigurationPropertyName
+    -uniformElements : CharSequence[]
+    -ConfigurationPropertyName(elements: Elements)
+    +adapt(name: CharSequence, separator: char) ConfigurationPropertyName
+    ~adapt(name: CharSequence, separator: char, elementValueProcessor: Function<CharSequence, CharSequence>) ConfigurationPropertyName
+    +append(suffix: ConfigurationPropertyName) ConfigurationPropertyName
+    +append(suffix: String) ConfigurationPropertyName
+    ~asSystemEnvironmentLegacyName() ConfigurationPropertyName
+    -buildDefaultToString() String
+    -buildSimpleToString(joinChar: char, elementConverter: IntFunction<String>) String
+    -buildToString(format: ToStringFormat) String
+    +chop(size: int) ConfigurationPropertyName
+    -compare(e1: String, type1: ElementType, e2: String, type2: ElementType) int
+    -compare(n1: ConfigurationPropertyName, n2: ConfigurationPropertyName) int
+    +compareTo(other: ConfigurationPropertyName) int
+    -convertElement(element: CharSequence, lowercase: boolean, filter: ElementCharPredicate) CharSequence
+    -convertToDashedElement(element: CharSequence) CharSequence
+    -convertToOriginalForm(element: CharSequence) CharSequence
+    -convertToUniformElement(element: CharSequence) CharSequence
+    -dashIgnoringElementEquals(e1: Elements, e2: Elements, i: int) boolean
+    -defaultElementEquals(e1: Elements, e2: Elements, i: int) boolean
+    -elementDiffers(e1: Elements, e2: Elements, i: int) boolean
+    -elementsOf(name: CharSequence, returnNullIfInvalid: boolean) Elements
+    -elementsOf(name: CharSequence, returnNullIfInvalid: boolean, parserCapacity: int) Elements
+    -endsWithElementsEqualTo(name: ConfigurationPropertyName) boolean
+    +equals(obj: Object) boolean
+    -fastElementEquals(e1: Elements, e2: Elements, i: int) boolean
+    +getElement(elementIndex: int, form: Form) String
+    -getInvalidChars(elements: Elements, index: int) List<Character>
+    +getLastElement(form: Form) String
+    +getNumberOfElements() int
+    +getParent() ConfigurationPropertyName
+    ~hasDashedElement() boolean
+    +hasIndexedElement() boolean
+    +hashCode() int
+    +isAncestorOf(name: ConfigurationPropertyName) boolean
+    +isEmpty() boolean
+    ~isIndexed(elementIndex: int) boolean
+    +isLastElementIndexed() boolean
+    +isNumericIndex(elementIndex: int) boolean
+    +isParentOf(name: ConfigurationPropertyName) boolean
+    +isValid(name: CharSequence) boolean
+    +of(name: CharSequence) ConfigurationPropertyName
+    ~of(name: CharSequence, returnNullIfInvalid: boolean) ConfigurationPropertyName
+    +ofIfValid(name: CharSequence) ConfigurationPropertyName
+    -probablySingleElementOf(name: CharSequence) Elements
+    -remainderIsDashes(elements: Elements, element: int, index: int) boolean
+    -remainderIsNotAlphanumeric(elements: Elements, element: int, index: int) boolean
+    +subName(offset: int) ConfigurationPropertyName
+    +toString() String
+    ~toString(format: ToStringFormat, upperCase: boolean) String
+    -toStringMatches(s1: String, s2: String) boolean
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementCharPredicate["ConfigurationPropertyName.ElementCharPredicate"] {
+    <<interface>>
+    ~test(ch: char, index: int) boolean
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementType["ConfigurationPropertyName.ElementType"] {
+    -indexed : boolean
+    ~ElementType(indexed: boolean)
+    +allowsDashIgnoringEqualityCheck() boolean
+    +allowsFastEqualityCheck() boolean
+    +isIndexed() boolean
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_Elements["ConfigurationPropertyName.Elements"] {
+    +EMPTY : Elements
+    -NO_POSITION : int[]
+    -NO_TYPE : ElementType[]
+    -end : int[]
+    -hashCode : int[]
+    -resolved : CharSequence[]
+    -size : int
+    -source : CharSequence
+    -start : int[]
+    -type : ElementType[]
+    ~Elements(source: CharSequence, size: int, start: int[], end: int[], type: ElementType[], hashCode: int[], resolved: CharSequence[])
+    ~append(additional: Elements) Elements
+    ~canShortcutWithSource(requiredType: ElementType) boolean
+    ~canShortcutWithSource(requiredType: ElementType, alternativeType: ElementType) boolean
+    ~charAt(index: int, charIndex: int) char
+    ~chop(size: int) Elements
+    ~get(index: int) CharSequence
+    ~getLength(index: int) int
+    ~getSize() int
+    ~getSource() CharSequence
+    ~getType(index: int) ElementType
+    ~hashCode(index: int) int
+    -newResolved(offset: int, size: int) CharSequence[]
+    ~subElements(offset: int) Elements
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementsParser["ConfigurationPropertyName.ElementsParser"] {
+    -DEFAULT_CAPACITY : int
+    -end : int[]
+    -resolved : CharSequence[]
+    -separator : char
+    -size : int
+    -source : CharSequence
+    -start : int[]
+    -type : ElementType[]
+    ~ElementsParser(source: CharSequence, separator: char)
+    ~ElementsParser(source: CharSequence, separator: char, capacity: int)
+    -add(start: int, end: int, type: ElementType, valueProcessor: Function<CharSequence, CharSequence>)
+    -expand(src: CharSequence[]) CharSequence[]
+    -expand(src: ElementType[]) ElementType[]
+    -expand(src: int[]) int[]
+    -isAlpha(ch: char) boolean
+    ~isAlphaNumeric(ch: char) boolean
+    -isNumeric(ch: char) boolean
+    ~isValidChar(ch: char, index: int) boolean
+    ~parse() Elements
+    ~parse(valueProcessor: Function<CharSequence, CharSequence>) Elements
+    -updateType(existingType: ElementType, ch: char, index: int) ElementType
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_Form["ConfigurationPropertyName.Form"]
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ToStringFormat["ConfigurationPropertyName.ToStringFormat"]
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyNameAliases["ConfigurationPropertyNameAliases"] {
+    -aliases : MultiValueMap<ConfigurationPropertyName, ConfigurationPropertyName>
+    +ConfigurationPropertyNameAliases()
+    +ConfigurationPropertyNameAliases(name: ConfigurationPropertyName)
+    +ConfigurationPropertyNameAliases(name: String)
+    +addAliases(name: ConfigurationPropertyName)
+    +addAliases(name: String)
+    +getAliases(name: ConfigurationPropertyName) List<ConfigurationPropertyName>
+    +getNameForAlias(alias: ConfigurationPropertyName) ConfigurationPropertyName
+    +iterator() Iterator<ConfigurationPropertyName>
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyNameAliasesTests["ConfigurationPropertyNameAliasesTests"] {
+    ~addAliasesFromNameShouldAddMapping()
+    ~addAliasesFromStringShouldAddMapping()
+    ~addWhenHasExistingShouldAddAdditionalMappings()
+    ~createWithNameShouldAddMapping()
+    ~createWithStringShouldAddMapping()
+    ~createWithStringWhenNullNameShouldThrowException()
+    ~getAliasesWhenMappedShouldReturnMapping()
+    ~getAliasesWhenNotMappedShouldReturnEmptyList()
+    ~getNameForAliasWhenHasMappingShouldReturnName()
+    ~getNameForAliasWhenNotMappedShouldReturnNull()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyNameTests["ConfigurationPropertyNameTests"] {
+    ~adaptShouldCreateName()
+    ~adaptShouldStripInvalidChars()
+    ~adaptShouldSupportIndexedElements()
+    ~adaptShouldSupportMixedCase()
+    ~adaptShouldSupportUnderscore()
+    ~adaptShouldUseElementValueProcessor()
+    ~adaptUnderscoreShouldReturnEmpty()
+    ~adaptWhenElementValueProcessorIsNullShouldAdapt()
+    ~adaptWhenNameIsNullShouldThrowException()
+    ~appendConfigurationPropertyNameShouldReturnAppendedName()
+    ~appendConfigurationPropertyNameWhenNullShouldReturnName()
+    ~appendWhenElementNameIsNotValidShouldThrowException()
+    ~appendWhenElementNameIsNullShouldReturnName()
+    ~appendWhenElementNameMultiDotShouldAppend()
+    ~appendWhenIndexedShouldAppendWithBrackets()
+    ~appendWhenNotIndexedShouldAppendWithDot()
+    ~chopWhenEqualToSizeShouldReturnExisting()
+    ~chopWhenGreaterThanSizeShouldReturnExisting()
+    ~chopWhenLessThenSizeShouldReturnChopped()
+    ~compareDifferentLengthsShouldSortNames()
+    ~compareShouldSortNames()
+    ~equalsAndHashCode()
+    ~equalsAndHashCodeAfterOperations()
+    ~equalsSymmetricWhenNameMatchesDueToIgnoredTrailingDashes()
+    ~equalsWhenAdaptedNameMatchesDueToRemovalOfTrailingNonUniformCharacters()
+    ~equalsWhenNameStartsTheSameUsingDashedCompare()
+    ~equalsWhenStartsWith()
+    ~equalsWhenStartsWithOfAdaptedName()
+    ~equalsWhenStartsWithOfAdaptedNameOfIllegalChars()
+    ~getElementInOriginalFormShouldReturnElement()
+    ~getElementInUniformFormShouldNotIncludeDashes()
+    ~getElementInUniformFormShouldReturnElement()
+    ~getElementShouldNotIncludeAngleBrackets()
+    -getElements(name: String, form: Form) List<CharSequence>
+    ~getLastElementShouldGetLastElement()
+    ~getLastElementWhenEmptyShouldReturnEmptyString()
+    ~getNumberOfElementsShouldReturnNumberOfElement()
+    ~getParentShouldReturnParent()
+    ~getParentWhenEmptyShouldReturnEmpty()
+    ~hasIndexedElementWhenHasIndexedElementReturnsTrue()
+    ~hasIndexedElementWhenHasNoIndexedElementReturnsFalse()
+    ~hashCodeIsStored()
+    ~isAncestorOfWhenGrandparentShouldReturnTrue()
+    ~isAncestorOfWhenParentShouldReturnTrue()
+    ~isAncestorOfWhenRootShouldReturnTrue()
+    ~isAncestorOfWhenSameShouldReturnFalse()
+    ~isEmptyWhenEmptyShouldReturnTrue()
+    ~isEmptyWhenNotEmptyShouldReturnFalse()
+    ~isLastElementIndexedWhenIndexedShouldReturnTrue()
+    ~isLastElementIndexedWhenNotIndexedShouldReturnFalse()
+    ~isParentOfWhenGrandparentShouldReturnFalse()
+    ~isParentOfWhenParentShouldReturnTrue()
+    ~isParentOfWhenRootReturnTrue()
+    ~isParentOfWhenSameShouldReturnFalse()
+    ~isValidWhenNotValidShouldReturnFalse()
+    ~isValidWhenValidShouldReturnTrue()
+    ~ofIfValidWhenNameIsNotValidReturnsNull()
+    ~ofIfValidWhenNameIsValidReturnsName()
+    ~ofNameShouldNotBeNull()
+    ~ofNameShouldNotContainInvalidChars()
+    ~ofNameShouldNotContainUppercase()
+    ~ofNameShouldNotEndWithDot()
+    ~ofNameShouldNotStartWithDash()
+    ~ofNameShouldNotStartWithDot()
+    ~ofNameWhenDotAndAssociative()
+    ~ofNameWhenDotOnAssociative()
+    ~ofNameWhenDoubleDotAndAssociative()
+    ~ofNameWhenDoubleRunOnAndAssociative()
+    ~ofNameWhenMissingCloseBracket()
+    ~ofNameWhenMissingOpenBracket()
+    ~ofNameWhenMultipleMismatchedBrackets()
+    ~ofNameWhenNestedBrackets()
+    ~ofNameWhenRunOnAssociative()
+    ~ofNameWhenSimple()
+    ~ofNameWhenStartsWithNumber()
+    ~ofNameWithUppercaseInAssociativeElement()
+    ~ofNameWithWhitespaceInAssociativeElement()
+    ~ofNameWithWhitespaceInName()
+    ~ofWhenNameIsEmptyShouldReturnEmptyName()
+    ~subNameOfAdaptedNameWhenOffsetLessThanSizeShouldReturnSubName()
+    ~subNameOfAdaptedNameWithValueProcessorWhenOffsetLessThanSizeShouldReturnSubName()
+    ~subNameWhenOffsetEqualToSizeShouldReturnEmpty()
+    ~subNameWhenOffsetLessThanSizeShouldReturnSubName()
+    ~subNameWhenOffsetMoreThanSizeShouldReturnEmpty()
+    ~subNameWhenOffsetNegativeShouldThrowException()
+    ~subNameWhenOffsetZeroShouldReturnName()
+    ~toStringFromOfShouldBeLowerCaseDashed()
+    ~toStringShouldBeLowerCaseDashed()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySource["ConfigurationPropertySource"] {
+    <<interface>>
+    ~containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    ~filter(filter: Predicate<ConfigurationPropertyName>) ConfigurationPropertySource
+    ~from(source: PropertySource<?>) ConfigurationPropertySource
+    ~getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    ~getUnderlyingSource() Object
+    ~withAliases(aliases: ConfigurationPropertyNameAliases) ConfigurationPropertySource
+    ~withPrefix(prefix: String) ConfigurationPropertySource
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourceTests["ConfigurationPropertySourceTests"] {
+    ~fromCreatesConfigurationPropertySourcesPropertySource()
+    ~fromWhenSourceIsAlreadyConfigurationPropertySourcesPropertySourceReturnsNull()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySources["ConfigurationPropertySources"] {
+    -ATTACHED_PROPERTY_SOURCE_NAME : String
+    -ConfigurationPropertySources()
+    +attach(environment: Environment)
+    +createPropertyResolver(propertySources: MutablePropertySources) ConfigurablePropertyResolver
+    -flatten(source: PropertySource<?>) Stream<PropertySource<?>>
+    +from(source: PropertySource<?>) Iterable<ConfigurationPropertySource>
+    +from(sources: Iterable<PropertySource<?>>) Iterable<ConfigurationPropertySource>
+    +get(environment: Environment) Iterable<ConfigurationPropertySource>
+    ~getAttached(sources: MutablePropertySources) PropertySource<?>
+    +isAttachedConfigurationPropertySource(propertySource: PropertySource<?>) boolean
+    -isIncluded(source: PropertySource<?>) boolean
+    -isUsingSources(attached: PropertySource<?>, sources: MutablePropertySources) boolean
+    -streamPropertySources(sources: PropertySources) Stream<PropertySource<?>>
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching["ConfigurationPropertySourcesCaching"] {
+    -sources : Iterable<ConfigurationPropertySource>
+    ~ConfigurationPropertySourcesCaching(sources: Iterable<ConfigurationPropertySource>)
+    +clear()
+    +disable()
+    +enable()
+    -forEach(action: Consumer<ConfigurationPropertyCaching>)
+    +override() CacheOverride
+    +setTimeToLive(timeToLive: Duration)
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching_CacheOverrides["ConfigurationPropertySourcesCaching.CacheOverrides"] {
+    -overrides : List<CacheOverride>
+    ~add(caching: ConfigurationPropertyCaching)
+    +close()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCachingTests["ConfigurationPropertySourcesCachingTests"] {
+    -caching : ConfigurationPropertySourcesCaching
+    -sources : List<ConfigurationPropertySource>
+    ~clearDelegatesToCachingConfigurationPropertySources()
+    ~clearWhenSourcesIsNullDoesNothing()
+    ~disableDelegatesToCachingConfigurationPropertySources()
+    ~disableWhenSourcesIsNullDoesNothing()
+    ~enableDelegatesToCachingConfigurationPropertySources()
+    ~enableWhenSourcesIsNullDoesNothing()
+    -getCaching(index: int) ConfigurationPropertyCaching
+    -mockSource(cachingSource: boolean) ConfigurationPropertySource
+    ~setTimeToLiveDelegatesToCachingConfigurationPropertySources()
+    ~setTimeToLiveWhenSourcesIsNullDoesNothing()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolver["ConfigurationPropertySourcesPropertyResolver"] {
+    -defaultResolver : DefaultResolver
+    -propertySources : MutablePropertySources
+    ~ConfigurationPropertySourcesPropertyResolver(propertySources: MutablePropertySources)
+    +containsProperty(key: String) boolean
+    -findPropertyValue(key: String) Object
+    -getAttached() ConfigurationPropertySourcesPropertySource
+    +getProperty(key: String) String
+    +getProperty(key: String, targetValueType: Class<T>) T
+    -getProperty(key: String, targetValueType: Class<T>, resolveNestedPlaceholders: boolean) T
+    #getPropertyAsRawString(key: String) String
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolver_DefaultResolver["ConfigurationPropertySourcesPropertyResolver.DefaultResolver"] {
+    ~DefaultResolver(propertySources: PropertySources)
+    +getProperty(key: String, targetValueType: Class<T>, resolveNestedPlaceholders: boolean) T
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolverTests["ConfigurationPropertySourcesPropertyResolverTests"] {
+    ~configurationPropertySourcesPropertyResolverResolvesSingleTime()
+    ~containsPropertyWhenNotValidConfigurationPropertyName()
+    ~containsPropertyWhenValidConfigurationPropertyName()
+    -createMockPropertySource(environment: StandardEnvironment, attach: boolean) CountingMockPropertySource
+    ~getPropertyAsTypeWhenHasPlaceholder()
+    ~getPropertyWhenNotAttached()
+    ~getPropertyWhenNotValidConfigurationPropertyName()
+    ~getPropertyWhenValidConfigurationPropertyName()
+    ~standardPropertyResolverResolvesMultipleTimes()
+    ~throwsInvalidConfigurationPropertyValueExceptionWhenGetPropertyAsTypeFailsToConvert()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolverTests_CountingMockPropertySource["ConfigurationPropertySourcesPropertyResolverTests.CountingMockPropertySource"] {
+    -counts : Map<String, AtomicInteger>
+    +containsProperty(name: String) boolean
+    ~getCount(name: String) int
+    +getProperty(name: String) Object
+    -incrementCount(name: String)
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolverTests_ResolverEnvironment["ConfigurationPropertySourcesPropertyResolverTests.ResolverEnvironment"] {
+    #createPropertyResolver(propertySources: MutablePropertySources) ConfigurablePropertyResolver
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertySource["ConfigurationPropertySourcesPropertySource"] {
+    ~ConfigurationPropertySourcesPropertySource(name: String, source: Iterable<ConfigurationPropertySource>)
+    +containsProperty(name: String) boolean
+    ~findConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    -findConfigurationProperty(name: String) ConfigurationProperty
+    +getOrigin(name: String) Origin
+    +getProperty(name: String) Object
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertySourceTests["ConfigurationPropertySourcesPropertySourceTests"] {
+    -configurationSources : List<ConfigurationPropertySource>
+    -propertySource : ConfigurationPropertySourcesPropertySource
+    ~getNameShouldReturnName()
+    ~getPropertyOriginShouldReturnOrigin()
+    ~getPropertyOriginWhenMissingShouldReturnNull()
+    ~getPropertyShouldReturnValue()
+    ~getPropertyWhenMultipleShouldReturnFirst()
+    ~getPropertyWhenNameIsNotValidShouldReturnNull()
+    ~getPropertyWhenNoneShouldReturnFirst()
+    ~getSourceShouldReturnSource()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesTests["ConfigurationPropertySourcesTests"] {
+    ~attachShouldAddAdapterAtBeginning()
+    ~attachShouldReattachInMergedSetup()
+    ~attachWhenAlreadyAttachedWithSameSourcesShouldReturnExistingInstance()
+    -createPerformanceTestEnvironment(immutable: boolean) StandardEnvironment
+    ~descendantOfPropertyAccessWhenMutableWithCacheShouldBePerformant()
+    ~environmentPropertyAccessWhenImmutableShouldBePerformant()
+    ~environmentPropertyAccessWhenMutableShouldBeTolerable()
+    ~environmentPropertyAccessWhenMutableWithCacheShouldBePerformant()
+    ~environmentPropertyExpansionShouldWorkWhenAttached()
+    ~fromPropertySourceShouldFlattenPropertySources()
+    ~fromPropertySourceShouldReturnSpringConfigurationPropertySource()
+    ~getWhenAttachedShouldReturnAttached()
+    ~getWhenNotAttachedShouldReturnAdapted()
+    -testPropertySourcePerformance(environment: StandardEnvironment) long
+    -testPropertySourcePerformance(immutable: boolean) long
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesTests_TestPropertySource["ConfigurationPropertySourcesTests.TestPropertySource"] {
+    -immutable : boolean
+    ~TestPropertySource(index: int, immutable: boolean)
+    -createProperties(index: int) Map<String, Object>
+    +getOrigin(key: String) Origin
+    +isImmutable() boolean
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyState["ConfigurationPropertyState"] {
+    ~search(source: Iterable<T>, predicate: Predicate<T>) ConfigurationPropertyState
+    ~search(source: T[], startInclusive: int, endExclusive: int, predicate: Predicate<T>) ConfigurationPropertyState
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyStateTests["ConfigurationPropertyStateTests"] {
+    ~searchWhenContainsItemShouldReturnPresent()
+    ~searchWhenContainsNoItemShouldReturnAbsent()
+    ~searchWhenIterableIsNullShouldThrowException()
+    ~searchWhenPredicateIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_context_properties_source_ConfigurationPropertyTests["ConfigurationPropertyTests"] {
+    -NAME : ConfigurationPropertyName
+    -source : ConfigurationPropertySource
+    ~createWhenNameIsNullShouldThrowException()
+    ~createWhenValueIsNullShouldThrowException()
+    ~equalsAndHashCode()
+    ~getNameShouldReturnName()
+    ~getPropertyOriginShouldReturnValuePropertyOrigin()
+    ~getPropertySourceShouldReturnPropertySource()
+    ~getValueShouldReturnValue()
+    ~toStringShouldReturnValue()
+  }
+  class java_org_springframework_boot_context_properties_source_DefaultPropertyMapper["DefaultPropertyMapper"] {
+    +INSTANCE : PropertyMapper
+    -lastMappedConfigurationPropertyName : LastMapping<ConfigurationPropertyName, List<String>>
+    -lastMappedPropertyName : LastMapping<String, ConfigurationPropertyName>
+    -DefaultPropertyMapper()
+    +map(configurationPropertyName: ConfigurationPropertyName) List<String>
+    +map(propertySourceName: String) ConfigurationPropertyName
+    -tryMap(propertySourceName: String) ConfigurationPropertyName
+  }
+  class java_org_springframework_boot_context_properties_source_DefaultPropertyMapper_LastMapping["DefaultPropertyMapper.LastMapping"] {
+    -from : T
+    -mapping : M
+    ~LastMapping(from: T, mapping: M)
+    ~getMapping() M
+    ~isFrom(from: T) boolean
+  }
+  class java_org_springframework_boot_context_properties_source_DefaultPropertyMapperTests["DefaultPropertyMapperTests"] {
+    #getMapper() PropertyMapper
+    ~mapFromConfigurationShouldReturnBestGuess()
+    ~mapFromStringShouldReturnBestGuess()
+  }
+  class java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSource["FilteredConfigurationPropertiesSource"] {
+    -filter : Predicate<ConfigurationPropertyName>
+    -source : ConfigurationPropertySource
+    ~FilteredConfigurationPropertiesSource(source: ConfigurationPropertySource, filter: Predicate<ConfigurationPropertyName>)
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    #getFilter() Predicate<ConfigurationPropertyName>
+    #getSource() ConfigurationPropertySource
+    +getUnderlyingSource() Object
+    +toString() String
+  }
+  class java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSourceTests["FilteredConfigurationPropertiesSourceTests"] {
+    ~containsDescendantOfWhenSourceReturnsEmptyShouldReturnEmpty()
+    ~containsDescendantOfWhenSourceReturnsFalseShouldReturnFalse()
+    ~containsDescendantOfWhenSourceReturnsTrueShouldReturnEmpty()
+    #convertSource(source: MockConfigurationPropertySource) ConfigurationPropertySource
+    #createTestSource() ConfigurationPropertySource
+    ~createWhenFilterIsNullShouldThrowException()
+    ~createWhenSourceIsNullShouldThrowException()
+    ~getValueShouldFilterNames()
+    -noBrackets(name: ConfigurationPropertyName) boolean
+  }
+  class java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSource["FilteredIterableConfigurationPropertiesSource"] {
+    -filteredNames : ConfigurationPropertyName[]
+    -numberOfFilteredNames : int
+    ~FilteredIterableConfigurationPropertiesSource(source: IterableConfigurationPropertySource, filter: Predicate<ConfigurationPropertyName>)
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    -getFilterableNames(source: IterableConfigurationPropertySource) ConfigurationPropertyName[]
+    #getSource() IterableConfigurationPropertySource
+    +stream() Stream<ConfigurationPropertyName>
+  }
+  class java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSourceTests["FilteredIterableConfigurationPropertiesSourceTests"] {
+    ~containsDescendantOfUsesContents()
+    ~containsDescendantOfWhenSpringPropertySourceUsesContents()
+    #convertSource(source: MockConfigurationPropertySource) ConfigurationPropertySource
+    ~iteratorFiltersNames()
+    ~iteratorWhenSpringPropertySourceAndAnotherFilterFiltersNames()
+    ~iteratorWhenSpringPropertySourceFiltersNames()
+    -noBrackets(name: ConfigurationPropertyName) boolean
+  }
+  class java_org_springframework_boot_context_properties_source_InvalidConfigurationPropertyNameException["InvalidConfigurationPropertyNameException"] {
+    -invalidCharacters : List<Character>
+    -name : CharSequence
+    +InvalidConfigurationPropertyNameException(name: CharSequence, invalidCharacters: List<Character>)
+    +getInvalidCharacters() List<Character>
+    +getName() CharSequence
+    +throwIfHasInvalidChars(name: CharSequence, invalidCharacters: List<Character>)
+  }
+  class java_org_springframework_boot_context_properties_source_InvalidConfigurationPropertyValueException["InvalidConfigurationPropertyValueException"] {
+    -name : String
+    -reason : String
+    -value : Object
+    +InvalidConfigurationPropertyValueException(name: String, value: Object, reason: String)
+    ~InvalidConfigurationPropertyValueException(name: String, value: Object, reason: String, cause: Throwable)
+    +getName() String
+    +getReason() String
+    +getValue() Object
+  }
+  class java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource["IterableConfigurationPropertySource"] {
+    <<interface>>
+    ~containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    ~filter(filter: Predicate<ConfigurationPropertyName>) IterableConfigurationPropertySource
+    ~iterator() Iterator<ConfigurationPropertyName>
+    ~stream() Stream<ConfigurationPropertyName>
+    ~withAliases(aliases: ConfigurationPropertyNameAliases) IterableConfigurationPropertySource
+    ~withPrefix(prefix: String) IterableConfigurationPropertySource
+  }
+  class java_org_springframework_boot_context_properties_source_KnownAncestorsConfigurationPropertySource["KnownAncestorsConfigurationPropertySource"] {
+    -ancestors : Map<ConfigurationPropertyName, ConfigurationPropertyState>
+    ~absent(name: ConfigurationPropertyName) KnownAncestorsConfigurationPropertySource
+    -ancestor(name: ConfigurationPropertyName, state: ConfigurationPropertyState) KnownAncestorsConfigurationPropertySource
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    ~present(name: ConfigurationPropertyName) KnownAncestorsConfigurationPropertySource
+    ~unknown(name: ConfigurationPropertyName) KnownAncestorsConfigurationPropertySource
+  }
+  class java_org_springframework_boot_context_properties_source_MapConfigurationPropertySource["MapConfigurationPropertySource"] {
+    -DEFAULT_MAPPERS : PropertyMapper[]
+    -delegate : IterableConfigurationPropertySource
+    -source : Map<String, Object>
+    +MapConfigurationPropertySource()
+    +MapConfigurationPropertySource(map: Map<?, ?>)
+    -assertNotReadOnlySystemAttributesMap(map: Map<?, ?>)
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    +getUnderlyingSource() Object
+    +iterator() Iterator<ConfigurationPropertyName>
+    +put(name: Object, value: Object)
+    +putAll(map: Map<?, ?>)
+    +stream() Stream<ConfigurationPropertyName>
+  }
+  class java_org_springframework_boot_context_properties_source_MapConfigurationPropertySourceTests["MapConfigurationPropertySourceTests"] {
+    ~createWhenMapHasEntriesShouldAdaptMap()
+    ~createWhenMapIsNullShouldThrowException()
+    ~getConfigurationPropertyShouldGetFromMemory()
+    -getValue(source: ConfigurationPropertySource, name: String) Object
+    ~iteratorShouldGetFromMemory()
+    ~putAllShouldPutEntries()
+    ~putAllWhenMapIsNullShouldThrowException()
+    ~putShouldPutEntry()
+    ~streamShouldGetFromMemory()
+  }
+  class java_org_springframework_boot_context_properties_source_MockConfigurationPropertySource["MockConfigurationPropertySource"] {
+    -map : Map<ConfigurationPropertyName, OriginTrackedValue>
+    +MockConfigurationPropertySource()
+    +MockConfigurationPropertySource(configs: Map<String, String>)
+    +MockConfigurationPropertySource(configurationPropertyName: String, value: Object)
+    +MockConfigurationPropertySource(configurationPropertyName: String, value: Object, origin: String)
+    -findValue(name: ConfigurationPropertyName) OriginTrackedValue
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    +getUnderlyingSource() Object
+    +iterator() Iterator<ConfigurationPropertyName>
+    +nonIterable() ConfigurationPropertySource
+    -put(name: ConfigurationPropertyName, value: OriginTrackedValue)
+    +put(name: ConfigurationPropertyName, value: String)
+    +put(name: String, value: String)
+    +stream() Stream<ConfigurationPropertyName>
+  }
+  class java_org_springframework_boot_context_properties_source_MockConfigurationPropertySource_NonIterable["MockConfigurationPropertySource.NonIterable"] {
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    +getUnderlyingSource() Object
+  }
+  class java_org_springframework_boot_context_properties_source_MutuallyExclusiveConfigurationPropertiesException["MutuallyExclusiveConfigurationPropertiesException"] {
+    -configuredNames : Set<String>
+    -mutuallyExclusiveNames : Set<String>
+    +MutuallyExclusiveConfigurationPropertiesException(configuredNames: Collection<String>, mutuallyExclusiveNames: Collection<String>)
+    -MutuallyExclusiveConfigurationPropertiesException(configuredNames: Set<String>, mutuallyExclusiveNames: Set<String>)
+    -asSet(collection: Collection<String>) Set<String>
+    -buildMessage(mutuallyExclusiveNames: Set<String>, configuredNames: Set<String>) String
+    +getConfiguredNames() Set<String>
+    +getMutuallyExclusiveNames() Set<String>
+    +throwIfMultipleMatchingValuesIn(entries: Consumer<Map<String, V>>, predicate: Predicate<V>)
+    +throwIfMultipleNonNullValuesIn(entries: Consumer<Map<String, Object>>)
+  }
+  class java_org_springframework_boot_context_properties_source_MutuallyExclusiveConfigurationPropertiesExceptionTests["MutuallyExclusiveConfigurationPropertiesExceptionTests"] {
+    ~createBuildsSensibleMessage()
+    ~createWhenConfiguredNamesContainsOneElementThrowsException()
+    ~createWhenConfiguredNamesIsNullThrowsException()
+    ~createWhenMutuallyExclusiveNamesContainsOneElementThrowsException()
+    ~createWhenMutuallyExclusiveNamesIsNullThrowsException()
+    ~getConfiguredNamesReturnsConfiguredNames()
+    ~getMutuallyExclusiveNamesReturnsMutuallyExclusiveNames()
+    ~throwIfMultipleNonNullValuesInWhenEntriesHasAllNullsDoesNotThrowException()
+    ~throwIfMultipleNonNullValuesInWhenEntriesHasSingleNonNullDoesNotThrowException()
+    ~throwIfMultipleNonNullValuesInWhenEntriesHasTwoNonNullsThrowsException()
+  }
+  class java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySource["PrefixedConfigurationPropertySource"] {
+    -prefix : ConfigurationPropertyName
+    -source : ConfigurationPropertySource
+    ~PrefixedConfigurationPropertySource(source: ConfigurationPropertySource, prefix: String)
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    #getPrefix() ConfigurationPropertyName
+    -getPrefixedName(name: ConfigurationPropertyName) ConfigurationPropertyName
+    #getSource() ConfigurationPropertySource
+    +getUnderlyingSource() Object
+  }
+  class java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySourceTests["PrefixedConfigurationPropertySourceTests"] {
+    ~containsDescendantOfWhenSourceReturnsAbsentShouldReturnAbsent()
+    ~containsDescendantOfWhenSourceReturnsPresentShouldReturnPresent()
+    ~containsDescendantOfWhenSourceReturnsUnknownShouldReturnUnknown()
+    ~getConfigurationPropertyShouldConsiderPrefix()
+    -getName(source: ConfigurationPropertySource, name: String) ConfigurationPropertyName
+    -getValue(source: ConfigurationPropertySource, name: String) Object
+    ~withPrefixWhenPrefixIsEmptyReturnsOriginalSource()
+    ~withPrefixWhenPrefixIsNullReturnsOriginalSource()
+  }
+  class java_org_springframework_boot_context_properties_source_PrefixedIterableConfigurationPropertySource["PrefixedIterableConfigurationPropertySource"] {
+    ~PrefixedIterableConfigurationPropertySource(source: IterableConfigurationPropertySource, prefix: String)
+    #getSource() IterableConfigurationPropertySource
+    +stream() Stream<ConfigurationPropertyName>
+    -stripPrefix(name: ConfigurationPropertyName) ConfigurationPropertyName
+  }
+  class java_org_springframework_boot_context_properties_source_PrefixedIterableConfigurationPropertySourceTests["PrefixedIterableConfigurationPropertySourceTests"] {
+    ~emptyPrefixShouldReturnOriginalStream()
+    ~streamShouldConsiderPrefix()
+  }
+  class java_org_springframework_boot_context_properties_source_PropertyMapper["PropertyMapper"] {
+    <<interface>>
+    ~DEFAULT_ANCESTOR_OF_CHECK : BiPredicate<ConfigurationPropertyName, ConfigurationPropertyName>
+    ~getAncestorOfCheck() BiPredicate<ConfigurationPropertyName, ConfigurationPropertyName>
+    ~map(configurationPropertyName: ConfigurationPropertyName) List<String>
+    ~map(propertySourceName: String) ConfigurationPropertyName
+  }
+  class java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache["SoftReferenceConfigurationPropertyCache"] {
+    ~NO_OP_OVERRIDE : CacheOverride
+    -UNLIMITED : Duration
+    -lastAccessed : Instant
+    -neverExpire : boolean
+    -timeToLive : Duration
+    -value : SoftReference<T>
+    ~SoftReferenceConfigurationPropertyCache(neverExpire: boolean)
+    +clear()
+    +disable()
+    +enable()
+    ~get(factory: Supplier<T>, refreshAction: UnaryOperator<T>) T
+    #getValue() T
+    -hasExpired() boolean
+    #now() Instant
+    +override() CacheOverride
+    ~restore(override: ActiveCacheOverride)
+    +setTimeToLive(timeToLive: Duration)
+    #setValue(value: T)
+  }
+  class java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache_ActiveCacheOverride["SoftReferenceConfigurationPropertyCache.ActiveCacheOverride"] {
+    -active : AtomicBoolean
+    -cache : SoftReferenceConfigurationPropertyCache<?>
+    -lastAccessed : Instant
+    -timeToLive : Duration
+    ~ActiveCacheOverride(cache: SoftReferenceConfigurationPropertyCache<?>)
+    +close()
+  }
+  class java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests["SoftReferenceConfigurationPropertyCacheTests"] {
+    -FIXED_CLOCK : Clock
+    -cache : TestSoftReferenceConfigurationPropertyCache
+    -clock : Clock
+    -createCount : AtomicInteger
+    ~clearExpiresCache()
+    -createValue() Value
+    ~enableEnablesCachingWithUnlimitedTimeToLive()
+    -get(cache: SoftReferenceConfigurationPropertyCache<Value>) Value
+    ~getReturnsValueWithCorrectCounts()
+    ~getWhenNeverExpireReturnsValueWithCorrectCounts()
+    ~overrideCanBeClosedTwiceWithoutIssue()
+    ~overrideEnablesCaching()
+    ~overrideWhenDisabledDoesNotReturnStaleData()
+    ~overrideWhenHasExistingTimeToLiveEnablesCaching()
+    ~overrideWhenNeverExpiresReturnsNoOpOverride()
+    ~setTimeToLiveEnablesCachingWithTimeToLive()
+    ~setTimeToLiveWhenNullDisablesCaching()
+    ~setTimeToLiveWhenZeroDisablesCaching()
+    -tick(duration: Duration)
+    -updateValue(value: Value) Value
+  }
+  class java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_TestSoftReferenceConfigurationPropertyCache["SoftReferenceConfigurationPropertyCacheTests.TestSoftReferenceConfigurationPropertyCache"] {
+    -value : Value
+    ~TestSoftReferenceConfigurationPropertyCache(neverExpire: boolean)
+    #getValue() Value
+    #now() Instant
+    #setValue(value: Value)
+  }
+  class java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_Value["SoftReferenceConfigurationPropertyCacheTests.Value"] {
+    -createCount : int
+    -refreshCount : int
+    ~Value(createCount: int, refreshCount: int)
+    ~assertCounts(expectedCreateCount: int, expectedRefreshCount: int)
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource["SpringConfigurationPropertySource"] {
+    -DEFAULT_MAPPERS : PropertyMapper[]
+    -SYSTEM_ENVIRONMENT_MAPPERS : PropertyMapper[]
+    -mappers : PropertyMapper[]
+    -propertySource : PropertySource<?>
+    -systemEnvironmentSource : boolean
+    ~SpringConfigurationPropertySource(propertySource: PropertySource<?>, systemEnvironmentSource: boolean)
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    -containsDescendantOfForRandom(prefix: String, name: ConfigurationPropertyName) ConfigurationPropertyState
+    ~from(source: PropertySource<?>) SpringConfigurationPropertySource
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    #getMappers() PropertyMapper[]
+    #getPropertySource() PropertySource<?>
+    #getPropertySourceProperty(name: String) Object
+    -getRootSource(source: PropertySource<?>) PropertySource<?>
+    ~getSystemEnvironmentProperty(systemEnvironment: Map<String, Object>, name: String) Object
+    +getUnderlyingSource() Object
+    -isFullEnumerable(source: PropertySource<?>) boolean
+    -isSystemEnvironmentPropertySource(source: PropertySource<?>) boolean
+    #isSystemEnvironmentSource() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySourceTests["SpringConfigurationPropertySourceTests"] {
+    ~containsDescendantOfShouldReturnEmpty()
+    ~containsDescendantOfWhenRandomSourceAndNonRandomPropertyReturnsAbsent()
+    ~containsDescendantOfWhenRandomSourceAndRandomPrefixedPropertyReturnsPresent()
+    ~containsDescendantOfWhenRandomSourceAndRandomPropertyReturnsPresent()
+    ~containsDescendantOfWhenRandomSourceWithDifferentNameAndRandomPrefixedPropertyReturnsPresent()
+    ~containsDescendantOfWhenWrappedRandomSourceAndNonRandomPropertyReturnsAbsent()
+    ~containsDescendantOfWhenWrappedRandomSourceAndRandomDashPrefixedPropertyReturnsPresent()
+    ~containsDescendantOfWhenWrappedRandomSourceAndRandomPrefixedPropertyReturnsPresent()
+    ~containsDescendantOfWhenWrappedRandomSourceAndRandomPropertyReturnsPresent()
+    ~containsDescendantOfWhenWrappedRandomSourceWithMatchingNameAndRandomPrefixedPropertyReturnsPresent()
+    ~createWhenPropertySourceIsNullShouldThrowException()
+    ~fromWhenEnumerableButRestrictedShouldReturnNonIterable()
+    ~fromWhenNonEnumerableShouldReturnNonIterable()
+    ~fromWhenPropertySourceIsNullShouldThrowException()
+    ~getValueOriginAndPropertySource()
+    ~getValueShouldUseDirectMapping()
+    ~getValueWhenOriginCapableShouldIncludeSourceOrigin()
+    ~getWhenEnumerableShouldBeIterable()
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySourceTests_OriginCapablePropertySource["SpringConfigurationPropertySourceTests.OriginCapablePropertySource"] {
+    -propertySource : PropertySource<T>
+    ~OriginCapablePropertySource(propertySource: PropertySource<T>)
+    +getOrigin(name: String) Origin
+    +getProperty(name: String) Object
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySourceTests_RandomWrapperPropertySource["SpringConfigurationPropertySourceTests.RandomWrapperPropertySource"] {
+    -prefix : String
+    ~RandomWrapperPropertySource()
+    ~RandomWrapperPropertySource(name: String)
+    +getProperty(name: String) Object
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySources["SpringConfigurationPropertySources"] {
+    -cache : Map<PropertySource<?>, ConfigurationPropertySource>
+    -sources : Iterable<PropertySource<?>>
+    ~SpringConfigurationPropertySources(sources: Iterable<PropertySource<?>>)
+    -adapt(source: PropertySource<?>) ConfigurationPropertySource
+    ~isUsingSources(sources: Iterable<PropertySource<?>>) boolean
+    +iterator() Iterator<ConfigurationPropertySource>
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySources_SourcesIterator["SpringConfigurationPropertySources.SourcesIterator"] {
+    -adapter : Function<PropertySource<?>, ConfigurationPropertySource>
+    -iterators : Deque<Iterator<PropertySource<?>>>
+    -next : ConfigurationPropertySource
+    ~SourcesIterator(iterator: Iterator<PropertySource<?>>, adapter: Function<PropertySource<?>, ConfigurationPropertySource>)
+    -fetchNext() ConfigurationPropertySource
+    +hasNext() boolean
+    -isIgnored(candidate: PropertySource<?>) boolean
+    +next() ConfigurationPropertySource
+    -push(environment: ConfigurableEnvironment)
+  }
+  class java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySourcesTests["SpringConfigurationPropertySourcesTests"] {
+    ~createWhenPropertySourcesIsNullShouldThrowException()
+    ~shouldAdaptMultiplePropertySources()
+    ~shouldAdaptPropertySource()
+    ~shouldAdaptRandomPropertySource()
+    ~shouldAdaptSystemEnvironmentPropertySource()
+    ~shouldAdaptSystemEnvironmentPropertySourceWithUnderscoreValue()
+    ~shouldExtendedAdaptSystemEnvironmentPropertySource()
+    ~shouldFlattenEnvironment()
+    ~shouldNotAdaptSystemEnvironmentPropertyOverrideSource()
+    ~shouldTrackChanges()
+    ~shouldTrackWhenSourceHasIdenticalName()
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource["SpringIterableConfigurationPropertySource"] {
+    -ancestorOfCheck : BiPredicate<ConfigurationPropertyName, ConfigurationPropertyName>
+    -cache : SoftReferenceConfigurationPropertyCache<Cache>
+    -configurationPropertyNames : ConfigurationPropertyName[]
+    -containsDescendantOfCache : Map<ConfigurationPropertyName, ConfigurationPropertyState>
+    ~SpringIterableConfigurationPropertySource(propertySource: EnumerablePropertySource<?>, systemEnvironmentSource: boolean)
+    -ancestorOfCheck(name: ConfigurationPropertyName) boolean
+    -assertEnumerablePropertySource()
+    +containsDescendantOf(name: ConfigurationPropertyName) ConfigurationPropertyState
+    -createCache() Cache
+    -getAncestorOfCheck(mappers: PropertyMapper[]) BiPredicate<ConfigurationPropertyName, ConfigurationPropertyName>
+    -getCache() Cache
+    +getCaching() ConfigurationPropertyCaching
+    +getConfigurationProperty(name: ConfigurationPropertyName) ConfigurationProperty
+    ~getConfigurationPropertyNames() ConfigurationPropertyName[]
+    #getPropertySource() EnumerablePropertySource<?>
+    #getSystemEnvironmentProperty(systemEnvironment: Map<String, Object>, name: String) Object
+    ~isImmutablePropertySource() boolean
+    +iterator() Iterator<ConfigurationPropertyName>
+    +stream() Stream<ConfigurationPropertyName>
+    -updateCache(cache: Cache) Cache
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_Cache["SpringIterableConfigurationPropertySource.Cache"] {
+    -EMPTY_NAMES_ARRAY : ConfigurationPropertyName[]
+    -captureDescendants : boolean
+    -data : Data
+    -immutable : boolean
+    -mappers : PropertyMapper[]
+    -systemEnvironmentSource : boolean
+    ~Cache(mappers: PropertyMapper[], immutable: boolean, captureDescendants: boolean, systemEnvironmentSource: boolean)
+    -add(map: Map<K, Set<T>>, key: K, value: T)
+    -addParents(descendants: Set<ConfigurationPropertyName>, name: ConfigurationPropertyName)
+    -cloneOrCreate(source: Map<K, V>, size: int) Map<K, V>
+    -copySource(propertySource: EnumerablePropertySource<?>) HashMap<String, Object>
+    ~getConfigurationPropertyNames(propertyNames: String[]) ConfigurationPropertyName[]
+    ~getDescendants() Set<ConfigurationPropertyName>
+    ~getMapped(configurationPropertyName: ConfigurationPropertyName) Set<String>
+    ~getSystemEnvironmentProperty(name: String) Object
+    -tryUpdate(propertySource: EnumerablePropertySource<?>)
+    ~update(propertySource: EnumerablePropertySource<?>)
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_Cache_Data["SpringIterableConfigurationPropertySource.Cache.Data"] {
+    -configurationPropertyNames : ConfigurationPropertyName[]
+    -descendants : Set<ConfigurationPropertyName>
+    -lastUpdated : String[]
+    -mappings : Map<ConfigurationPropertyName, Set<String>>
+    -reverseMappings : Map<String, ConfigurationPropertyName>
+    -systemEnvironmentCopy : Map<String, Object>
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_ConfigurationPropertyNamesIterator["SpringIterableConfigurationPropertySource.ConfigurationPropertyNamesIterator"] {
+    -index : int
+    -names : ConfigurationPropertyName[]
+    ~ConfigurationPropertyNamesIterator(names: ConfigurationPropertyName[])
+    +hasNext() boolean
+    +next() ConfigurationPropertyName
+    -skipNulls()
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySourceTests["SpringIterableConfigurationPropertySourceTests"] {
+    ~cacheRefreshRecalculatesDescendants()
+    ~concurrentModificationExceptionInvalidatesCache()
+    ~containsDescendantOfShouldCheckSourceNames()
+    ~containsDescendantOfWhenSystemEnvironmentPropertySourceShouldSupportLegacyProperty()
+    ~createWhenPropertySourceIsNullShouldThrowException()
+    ~getConfigurationPropertyWhenSystemEnvironmentPropertySourceShouldSupportLegacyProperty()
+    ~getValueOrigin()
+    ~getValueShouldUseDirectMapping()
+    ~getValueShouldUseEnumerableMapping()
+    ~getValueWhenOriginCapableShouldIncludeSourceOrigin()
+    ~iteratorShouldAdaptNames()
+    ~orderOfUnderlyingSourceIsPreserved()
+    ~originTrackedMapPropertySourceKeyAdditionInvalidatesCache()
+    ~readOnlyOriginTrackedMapPropertySourceKeyAdditionDoesNotInvalidateCache()
+    ~simpleMapPropertySourceKeyDataChangeInvalidatesCache()
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySourceTests_ConcurrentModificationThrowingMap["SpringIterableConfigurationPropertySourceTests.ConcurrentModificationThrowingMap"] {
+    -throwException : boolean
+    +keySet() Set<K>
+    ~setThrowException(throwException: boolean)
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySourceTests_ConcurrentModificationThrowingMap_KeySet["SpringIterableConfigurationPropertySourceTests.ConcurrentModificationThrowingMap.KeySet"] {
+    ~KeySet(keySet: Set<K>)
+    +iterator() Iterator<K>
+  }
+  class java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySourceTests_OriginCapablePropertySource["SpringIterableConfigurationPropertySourceTests.OriginCapablePropertySource"] {
+    -propertySource : EnumerablePropertySource<T>
+    ~OriginCapablePropertySource(propertySource: EnumerablePropertySource<T>)
+    +getOrigin(name: String) Origin
+    +getProperty(name: String) Object
+    +getPropertyNames() String[]
+  }
+  class java_org_springframework_boot_context_properties_source_SystemEnvironmentPropertyMapper["SystemEnvironmentPropertyMapper"] {
+    +INSTANCE : PropertyMapper
+    -addIfMissing(list: List<String>, value: String)
+    -convertName(propertySourceName: String) ConfigurationPropertyName
+    +getAncestorOfCheck() BiPredicate<ConfigurationPropertyName, ConfigurationPropertyName>
+    -isAncestorOf(name: ConfigurationPropertyName, candidate: ConfigurationPropertyName) boolean
+    -isLegacyAncestorOf(name: ConfigurationPropertyName, candidate: ConfigurationPropertyName) boolean
+    -isNumber(string: String) boolean
+    +map(configurationPropertyName: ConfigurationPropertyName) List<String>
+    +map(propertySourceName: String) ConfigurationPropertyName
+    -processElementValue(value: CharSequence) CharSequence
+  }
+  class java_org_springframework_boot_context_properties_source_SystemEnvironmentPropertyMapperTests["SystemEnvironmentPropertyMapperTests"] {
+    #getMapper() PropertyMapper
+    ~isAncestorOfConsidersLegacyNames()
+    ~isAncestorOfWhenNonCanonicalAndDashedSource()
+    ~isAncestorOfWhenNonCanonicalSource()
+    ~mapFromConfigurationShouldReturnBestGuess()
+    ~mapFromStringShouldReturnBestGuess()
+    ~underscoreShouldMapToEmptyString()
+    ~underscoreWithWhitespaceShouldMapToEmptyString()
+  }
+  class java_org_springframework_boot_context_properties_source_TestPropertyMapper["TestPropertyMapper"] {
+    -fromConfig : MultiValueMap<ConfigurationPropertyName, String>
+    -fromSource : Map<String, ConfigurationPropertyName>
+    ~addFromConfigurationProperty(from: ConfigurationPropertyName)
+    ~addFromPropertySource(from: String, to: String)
+    +map(configurationPropertyName: ConfigurationPropertyName) List<String>
+    +map(propertySourceName: String) ConfigurationPropertyName
+  }
+  class java_org_springframework_boot_context_properties_source_UnboundElementsSourceFilter["UnboundElementsSourceFilter"] {
+    -BENIGN_PROPERTY_SOURCE_NAMES : Set<String>
+    +apply(configurationPropertySource: ConfigurationPropertySource) Boolean
+  }
+  class java_org_springframework_boot_context_properties_source_UnboundElementsSourceFilterTests["UnboundElementsSourceFilterTests"] {
+    -filter : UnboundElementsSourceFilter
+    -source : ConfigurationPropertySource
+    ~filterWhenSourceIsNotSystemShouldReturnTrue()
+    ~filterWhenSourceIsSystemEnvironmentPropertySourceShouldReturnFalse()
+    ~filterWhenSourceIsSystemPropertiesPropertySourceShouldReturnFalse()
+    ~setUp()
+  }
+  java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyNameAliases : aliases
+  java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_AliasedIterableConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_AliasedIterableConfigurationPropertySource --|> java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_AliasedIterableConfigurationPropertySourceTests --|> java_org_springframework_boot_context_properties_source_AliasedConfigurationPropertySourceTests
+  java_org_springframework_boot_context_properties_source_ConfigurationProperty --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : name
+  java_org_springframework_boot_context_properties_source_ConfigurationProperty --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyName --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : systemEnvironmentLegacyName
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyName --* java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : EMPTY
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_Elements --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementType : NO_TYPE
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_Elements --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementType : type
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementsParser --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName_ElementType : type
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyNameAliases --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : aliases
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : sources
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching_CacheOverrides --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching_CacheOverride : overrides
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching_CacheOverrides ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching_CacheOverride
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCachingTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : sources
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCachingTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesCaching : caching
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolver --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertyResolver_DefaultResolver : defaultResolver
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertySourceTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : configurationSources
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertySourceTests --* java_org_springframework_boot_context_properties_source_ConfigurationPropertySourcesPropertySource : propertySource
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : NAME
+  java_org_springframework_boot_context_properties_source_ConfigurationPropertyTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : lastMappedConfigurationPropertyName
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : lastMappedPropertyName
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper --> java_org_springframework_boot_context_properties_source_DefaultPropertyMapper_LastMapping : lastMappedConfigurationPropertyName
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper --> java_org_springframework_boot_context_properties_source_DefaultPropertyMapper_LastMapping : lastMappedPropertyName
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper --> java_org_springframework_boot_context_properties_source_PropertyMapper : INSTANCE
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapper ..|> java_org_springframework_boot_context_properties_source_PropertyMapper
+  java_org_springframework_boot_context_properties_source_DefaultPropertyMapperTests --|> java_org_springframework_boot_context_properties_source_AbstractPropertyMapperTests
+  java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : filter
+  java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSource ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : filteredNames
+  java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSource --|> java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSource
+  java_org_springframework_boot_context_properties_source_FilteredIterableConfigurationPropertiesSourceTests --|> java_org_springframework_boot_context_properties_source_FilteredConfigurationPropertiesSourceTests
+  java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource --|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_KnownAncestorsConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : ancestors
+  java_org_springframework_boot_context_properties_source_KnownAncestorsConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyState : ancestors
+  java_org_springframework_boot_context_properties_source_KnownAncestorsConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_MapConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource : delegate
+  java_org_springframework_boot_context_properties_source_MapConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_PropertyMapper : DEFAULT_MAPPERS
+  java_org_springframework_boot_context_properties_source_MapConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_MockConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : map
+  java_org_springframework_boot_context_properties_source_MockConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_MockConfigurationPropertySource_NonIterable ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : prefix
+  java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_PrefixedIterableConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_PrefixedIterableConfigurationPropertySource --|> java_org_springframework_boot_context_properties_source_PrefixedConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_PropertyMapper --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : DEFAULT_ANCESTOR_OF_CHECK
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching_CacheOverride : NO_OP_OVERRIDE
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache_ActiveCacheOverride ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertyCaching_CacheOverride
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests --* java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_TestSoftReferenceConfigurationPropertyCache : cache
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_TestSoftReferenceConfigurationPropertyCache --> java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_Value : value
+  java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCacheTests_TestSoftReferenceConfigurationPropertyCache --|> java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_PropertyMapper : DEFAULT_MAPPERS
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_PropertyMapper : SYSTEM_ENVIRONMENT_MAPPERS
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_PropertyMapper : mappers
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySources --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : cache
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySources_SourcesIterator --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : adapter
+  java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySources_SourcesIterator --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : next
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : ancestorOfCheck
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : configurationPropertyNames
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : containsDescendantOfCache
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyState : containsDescendantOfCache
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --> java_org_springframework_boot_context_properties_source_SoftReferenceConfigurationPropertyCache : cache
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_CachingConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource ..|> java_org_springframework_boot_context_properties_source_IterableConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource --|> java_org_springframework_boot_context_properties_source_SpringConfigurationPropertySource
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_Cache --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : EMPTY_NAMES_ARRAY
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_Cache --> java_org_springframework_boot_context_properties_source_PropertyMapper : mappers
+  java_org_springframework_boot_context_properties_source_SpringIterableConfigurationPropertySource_ConfigurationPropertyNamesIterator --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : names
+  java_org_springframework_boot_context_properties_source_SystemEnvironmentPropertyMapper --> java_org_springframework_boot_context_properties_source_PropertyMapper : INSTANCE
+  java_org_springframework_boot_context_properties_source_SystemEnvironmentPropertyMapper ..|> java_org_springframework_boot_context_properties_source_PropertyMapper
+  java_org_springframework_boot_context_properties_source_SystemEnvironmentPropertyMapperTests --|> java_org_springframework_boot_context_properties_source_AbstractPropertyMapperTests
+  java_org_springframework_boot_context_properties_source_TestPropertyMapper --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : fromConfig
+  java_org_springframework_boot_context_properties_source_TestPropertyMapper --> java_org_springframework_boot_context_properties_source_ConfigurationPropertyName : fromSource
+  java_org_springframework_boot_context_properties_source_TestPropertyMapper ..|> java_org_springframework_boot_context_properties_source_PropertyMapper
+  java_org_springframework_boot_context_properties_source_UnboundElementsSourceFilterTests --> java_org_springframework_boot_context_properties_source_ConfigurationPropertySource : source
+  java_org_springframework_boot_context_properties_source_UnboundElementsSourceFilterTests --> java_org_springframework_boot_context_properties_source_UnboundElementsSourceFilter : filter

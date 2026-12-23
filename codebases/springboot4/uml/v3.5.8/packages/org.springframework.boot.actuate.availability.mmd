@@ -1,0 +1,57 @@
+classDiagram
+  class java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicator["AvailabilityStateHealthIndicator"] {
+    -applicationAvailability : ApplicationAvailability
+    -stateType : Class<? extends AvailabilityState>
+    -statusMappings : Map<AvailabilityState, Status>
+    +AvailabilityStateHealthIndicator(applicationAvailability: ApplicationAvailability, stateType: Class<S>, statusMappings: Consumer<StatusMappings<S>>)
+    -assertAllEnumsMapped(stateType: Class<S>)
+    #doHealthCheck(builder: Builder)
+    #getState(applicationAvailability: ApplicationAvailability) AvailabilityState
+  }
+  class java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicator_StatusMappings["AvailabilityStateHealthIndicator.StatusMappings"] {
+    <<interface>>
+    ~add(availabilityState: S, status: Status)
+    ~addDefaultStatus(status: Status)
+  }
+  class java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests["AvailabilityStateHealthIndicatorTests"] {
+    -applicationAvailability : ApplicationAvailability
+    ~createWhenApplicationAvailabilityIsNullThrowsException()
+    ~createWhenStateTypeIsNullThrowsException()
+    ~createWhenStatusMappingDoesNotCoverAllEnumsThrowsException()
+    ~createWhenStatusMappingIsNullThrowsException()
+    ~healthReturnsDefaultStatus()
+    ~healthReturnsMappedStatus()
+    ~healthWhenNotEnumReturnsMappedStatus()
+  }
+  class java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests_TestAvailabilityState["AvailabilityStateHealthIndicatorTests.TestAvailabilityState"] {
+    ~ONE : TestAvailabilityState
+    ~TWO : TestAvailabilityState
+  }
+  class java_org_springframework_boot_actuate_availability_LivenessStateHealthIndicator["LivenessStateHealthIndicator"] {
+    +LivenessStateHealthIndicator(availability: ApplicationAvailability)
+    #getState(applicationAvailability: ApplicationAvailability) AvailabilityState
+  }
+  class java_org_springframework_boot_actuate_availability_LivenessStateHealthIndicatorTests["LivenessStateHealthIndicatorTests"] {
+    -availability : ApplicationAvailability
+    -healthIndicator : LivenessStateHealthIndicator
+    ~livenessIsBroken()
+    ~livenessIsLive()
+    ~setUp()
+  }
+  class java_org_springframework_boot_actuate_availability_ReadinessStateHealthIndicator["ReadinessStateHealthIndicator"] {
+    +ReadinessStateHealthIndicator(availability: ApplicationAvailability)
+    #getState(applicationAvailability: ApplicationAvailability) AvailabilityState
+  }
+  class java_org_springframework_boot_actuate_availability_ReadinessStateHealthIndicatorTests["ReadinessStateHealthIndicatorTests"] {
+    -availability : ApplicationAvailability
+    -healthIndicator : ReadinessStateHealthIndicator
+    ~readinessIsReady()
+    ~readinessIsUnready()
+    ~setUp()
+  }
+  java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests_TestAvailabilityState --* java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests_TestAvailabilityState : ONE
+  java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests_TestAvailabilityState --* java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicatorTests_TestAvailabilityState : TWO
+  java_org_springframework_boot_actuate_availability_LivenessStateHealthIndicator --|> java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicator
+  java_org_springframework_boot_actuate_availability_LivenessStateHealthIndicatorTests --> java_org_springframework_boot_actuate_availability_LivenessStateHealthIndicator : healthIndicator
+  java_org_springframework_boot_actuate_availability_ReadinessStateHealthIndicator --|> java_org_springframework_boot_actuate_availability_AvailabilityStateHealthIndicator
+  java_org_springframework_boot_actuate_availability_ReadinessStateHealthIndicatorTests --> java_org_springframework_boot_actuate_availability_ReadinessStateHealthIndicator : healthIndicator

@@ -1,0 +1,57 @@
+classDiagram
+  class java_smoketest_web_thymeleaf_InMemoryMessageRepository["InMemoryMessageRepository"] {
+    -counter : AtomicLong
+    -messages : ConcurrentMap<Long, Message>
+    +deleteMessage(id: Long)
+    +findAll() Iterable<Message>
+    +findMessage(id: Long) Message
+    +save(message: Message) Message
+  }
+  class java_smoketest_web_thymeleaf_Message["Message"] {
+    -created : Calendar
+    -id : Long
+    -summary : String
+    -text : String
+    +getCreated() Calendar
+    +getId() Long
+    +getSummary() String
+    +getText() String
+    +setCreated(created: Calendar)
+    +setId(id: Long)
+    +setSummary(summary: String)
+    +setText(text: String)
+  }
+  class java_smoketest_web_thymeleaf_MessageControllerWebTests["MessageControllerWebTests"] {
+    -mvc : MockMvcTester
+    ~testCreate()
+    ~testCreateValidation()
+    ~testHome()
+  }
+  class java_smoketest_web_thymeleaf_MessageControllerWebTests_RegexMatcher["MessageControllerWebTests.RegexMatcher"] {
+    -regex : String
+    ~RegexMatcher(regex: String)
+    +describeMismatchSafely(item: String, mismatchDescription: Description)
+    +describeTo(description: Description)
+    ~matches(regex: String) org.hamcrest.Matcher<java.lang.String>
+    +matchesSafely(item: String) boolean
+  }
+  class java_smoketest_web_thymeleaf_MessageRepository["MessageRepository"] {
+    <<interface>>
+    ~deleteMessage(id: Long)
+    ~findAll() Iterable<Message>
+    ~findMessage(id: Long) Message
+    ~save(message: Message) Message
+  }
+  class java_smoketest_web_thymeleaf_SampleWebUiApplication["SampleWebUiApplication"] {
+    +main(args: String[])
+    +messageConverter() Converter<String, Message>
+    +messageRepository() MessageRepository
+  }
+  class java_smoketest_web_thymeleaf_SampleWebUiApplicationTests["SampleWebUiApplicationTests"] {
+    -port : int
+    -restTemplate : TestRestTemplate
+    ~testCreate()
+    ~testHome()
+  }
+  java_smoketest_web_thymeleaf_InMemoryMessageRepository --> java_smoketest_web_thymeleaf_Message : messages
+  java_smoketest_web_thymeleaf_InMemoryMessageRepository ..|> java_smoketest_web_thymeleaf_MessageRepository

@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_web_test_PortHolder["PortHolder"] {
+    -port : int
+    ~getPort() int
+    ~setPort(port: int)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider["WebEndpointTestInvocationContextProvider"] {
+    ~createJerseyContext(classes: List<Class<?>>) ConfigurableApplicationContext
+    ~createWebFluxContext(classes: List<Class<?>>) ConfigurableApplicationContext
+    ~createWebMvcContext(classes: List<Class<?>>) ConfigurableApplicationContext
+    +provideTestTemplateInvocationContexts(extensionContext: ExtensionContext) Stream<TestTemplateInvocationContext>
+    +supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider_JerseyEndpointConfiguration["WebEndpointTestInvocationContextProvider.JerseyEndpointConfiguration"] {
+    -applicationContext : ApplicationContext
+    ~JerseyEndpointConfiguration(applicationContext: ApplicationContext)
+    -customize(config: ResourceConfig)
+    ~resourceConfig() ResourceConfig
+    ~tomcat() TomcatServletWebServerFactory
+    ~webEndpointRegistrar() ResourceConfigCustomizer
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider_WebEndpointsInvocationContext["WebEndpointTestInvocationContextProvider.WebEndpointsInvocationContext"] {
+    -TIMEOUT : Duration
+    -context : ConfigurableApplicationContext
+    -contextFactory : Function<List<Class<?>>, ConfigurableApplicationContext>
+    -name : String
+    ~WebEndpointsInvocationContext(name: String, contextFactory: Function<List<Class<?>>, ConfigurableApplicationContext>)
+    +afterEach(context: ExtensionContext)
+    +beforeEach(extensionContext: ExtensionContext)
+    -createWebTestClient() WebTestClient
+    -determinePort() int
+    +getAdditionalExtensions() List<Extension>
+    +getDisplayName(invocationIndex: int) String
+    -isConfiguration(candidate: Class<?>) boolean
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider_WebFluxEndpointConfiguration["WebEndpointTestInvocationContextProvider.WebFluxEndpointConfiguration"] {
+    -applicationContext : ApplicationContext
+    -portHolder : PortHolder
+    ~WebFluxEndpointConfiguration(applicationContext: ApplicationContext)
+    ~httpHandler(applicationContext: ApplicationContext) HttpHandler
+    ~netty() NettyReactiveWebServerFactory
+    +onApplicationEvent(event: WebServerInitializedEvent)
+    ~portHolder() PortHolder
+    ~webEndpointReactiveHandlerMapping() WebFluxEndpointHandlerMapping
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider_WebMvcEndpointConfiguration["WebEndpointTestInvocationContextProvider.WebMvcEndpointConfiguration"] {
+    -applicationContext : ApplicationContext
+    ~WebMvcEndpointConfiguration(applicationContext: ApplicationContext)
+    ~tomcat() TomcatServletWebServerFactory
+    ~webEndpointServletHandlerMapping() WebMvcEndpointHandlerMapping
+  }
+  java_org_springframework_boot_actuate_endpoint_web_test_WebEndpointTestInvocationContextProvider_WebFluxEndpointConfiguration --* java_org_springframework_boot_actuate_endpoint_web_test_PortHolder : portHolder

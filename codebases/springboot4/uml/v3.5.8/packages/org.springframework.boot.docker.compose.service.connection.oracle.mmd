@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleContainer["OracleContainer"] {
+    -defaultDatabase : String
+    -imageName : String
+    ~OracleContainer(imageName: String, defaultDatabase: String)
+    ~getDefaultDatabase() String
+    ~getImageName() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleEnvironment["OracleEnvironment"] {
+    -database : String
+    -password : String
+    -username : String
+    ~OracleEnvironment(env: Map<String, String>, defaultDatabase: String)
+    -extractPassword(env: Map<String, String>) String
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleEnvironmentTests["OracleEnvironmentTests"] {
+    ~createWhenAppUserAndEmptyAppPasswordThrowsException()
+    ~createWhenAppUserAndNoAppPasswordThrowsException()
+    ~createWhenHasEmptyPasswordThrowsException()
+    ~createWhenHasNoPasswordThrowsException()
+    ~createWhenRandomPasswordAndAppPasswordDoesNotThrow()
+    ~createWhenRandomPasswordThrowsException()
+    ~getDatabaseWhenHasNoOracleDatabase()
+    ~getDatabaseWhenHasOracleDatabase()
+    ~getPasswordWhenHasAppPassword()
+    ~getPasswordWhenHasOraclePassword()
+    ~getUsernameWhenHasAppUser()
+    ~getUsernameWhenHasNoAppUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeJdbcDockerComposeConnectionDetailsFactory["OracleFreeJdbcDockerComposeConnectionDetailsFactory"] {
+    #OracleFreeJdbcDockerComposeConnectionDetailsFactory()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["OracleFreeJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeR2dbcDockerComposeConnectionDetailsFactory["OracleFreeR2dbcDockerComposeConnectionDetailsFactory"] {
+    #OracleFreeR2dbcDockerComposeConnectionDetailsFactory()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["OracleFreeR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: R2dbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleJdbcDockerComposeConnectionDetailsFactory["OracleJdbcDockerComposeConnectionDetailsFactory"] {
+    <<abstract>>
+    -defaultDatabase : String
+    #OracleJdbcDockerComposeConnectionDetailsFactory(container: OracleContainer)
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleJdbcDockerComposeConnectionDetailsFactory_OracleJdbcDockerComposeConnectionDetails["OracleJdbcDockerComposeConnectionDetailsFactory.OracleJdbcDockerComposeConnectionDetails"] {
+    -PARAMETERS_LABEL : String
+    -environment : OracleEnvironment
+    -jdbcUrl : String
+    ~OracleJdbcDockerComposeConnectionDetails(service: RunningService, defaultDatabase: String)
+    +getJdbcUrl() String
+    -getParameters(service: RunningService) String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleR2dbcDockerComposeConnectionDetailsFactory["OracleR2dbcDockerComposeConnectionDetailsFactory"] {
+    <<abstract>>
+    -defaultDatabase : String
+    ~OracleR2dbcDockerComposeConnectionDetailsFactory(container: OracleContainer)
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleR2dbcDockerComposeConnectionDetailsFactory_OracleDbR2dbcDockerComposeConnectionDetails["OracleR2dbcDockerComposeConnectionDetailsFactory.OracleDbR2dbcDockerComposeConnectionDetails"] {
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~OracleDbR2dbcDockerComposeConnectionDetails(service: RunningService, defaultDatabase: String)
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeJdbcDockerComposeConnectionDetailsFactory["OracleXeJdbcDockerComposeConnectionDetailsFactory"] {
+    #OracleXeJdbcDockerComposeConnectionDetailsFactory()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["OracleXeJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeR2dbcDockerComposeConnectionDetailsFactory["OracleXeR2dbcDockerComposeConnectionDetailsFactory"] {
+    #OracleXeR2dbcDockerComposeConnectionDetailsFactory()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["OracleXeR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeJdbcDockerComposeConnectionDetailsFactory --|> java_org_springframework_boot_docker_compose_service_connection_oracle_OracleJdbcDockerComposeConnectionDetailsFactory
+  java_org_springframework_boot_docker_compose_service_connection_oracle_OracleFreeR2dbcDockerComposeConnectionDetailsFactory --|> java_org_springframework_boot_docker_compose_service_connection_oracle_OracleR2dbcDockerComposeConnectionDetailsFactory
+  java_org_springframework_boot_docker_compose_service_connection_oracle_OracleJdbcDockerComposeConnectionDetailsFactory_OracleJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_oracle_OracleEnvironment : environment
+  java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeJdbcDockerComposeConnectionDetailsFactory --|> java_org_springframework_boot_docker_compose_service_connection_oracle_OracleJdbcDockerComposeConnectionDetailsFactory
+  java_org_springframework_boot_docker_compose_service_connection_oracle_OracleXeR2dbcDockerComposeConnectionDetailsFactory --|> java_org_springframework_boot_docker_compose_service_connection_oracle_OracleR2dbcDockerComposeConnectionDetailsFactory

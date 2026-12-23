@@ -1,0 +1,194 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_couchbase_ClusterEnvironmentBuilderCustomizer["ClusterEnvironmentBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: ClusterEnvironment.Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration["CouchbaseAutoConfiguration"] {
+    -properties : CouchbaseProperties
+    -resourceLoader : ResourceLoader
+    ~CouchbaseAutoConfiguration(resourceLoader: ResourceLoader, properties: CouchbaseProperties)
+    -configureSsl(builder: Builder, sslBundle: SslBundle)
+    +couchbaseAuthenticator(connectionDetails: CouchbaseConnectionDetails) Authenticator
+    +couchbaseCluster(couchbaseClusterEnvironment: ClusterEnvironment, authenticator: Authenticator, connectionDetails: CouchbaseConnectionDetails) Cluster
+    +couchbaseClusterEnvironment(customizers: ObjectProvider<ClusterEnvironmentBuilderCustomizer>, connectionDetails: CouchbaseConnectionDetails) ClusterEnvironment
+    ~couchbaseConnectionDetails(sslBundles: ObjectProvider<SslBundles>) PropertiesCouchbaseConnectionDetails
+    -initializeEnvironmentBuilder(connectionDetails: CouchbaseConnectionDetails) ClusterEnvironment.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition["CouchbaseAutoConfiguration.CouchbaseCondition"] {
+    ~CouchbaseCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition_CouchbaseConnectionDetailsCondition["CouchbaseAutoConfiguration.CouchbaseCondition.CouchbaseConnectionDetailsCondition"]
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_CouchbaseCondition_CouchbaseUrlCondition["CouchbaseAutoConfiguration.CouchbaseCondition.CouchbaseUrlCondition"]
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_JacksonClusterEnvironmentBuilderCustomizer["CouchbaseAutoConfiguration.JacksonClusterEnvironmentBuilderCustomizer"] {
+    -objectMapper : ObjectMapper
+    -JacksonClusterEnvironmentBuilderCustomizer(objectMapper: ObjectMapper)
+    +customize(builder: Builder)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_JacksonConfiguration["CouchbaseAutoConfiguration.JacksonConfiguration"] {
+    ~jacksonClusterEnvironmentBuilderCustomizer(objectMapper: ObjectMapper) ClusterEnvironmentBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_PropertiesCouchbaseConnectionDetails["CouchbaseAutoConfiguration.PropertiesCouchbaseConnectionDetails"] {
+    -properties : CouchbaseProperties
+    -sslBundles : SslBundles
+    ~PropertiesCouchbaseConnectionDetails(properties: CouchbaseProperties, sslBundles: SslBundles)
+    +getConnectionString() String
+    +getPassword() String
+    +getSslBundle() SslBundle
+    +getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationIntegrationTests["CouchbaseAutoConfigurationIntegrationTests"] {
+    -BUCKET_NAME : String
+    -contextRunner : ApplicationContextRunner
+    ~couchbase : CouchbaseContainer
+    ~defaultConfiguration()
+    ~whenCouchbaseIsUsingCustomObjectMapperThenJsonCanBeRoundTripped()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests["CouchbaseAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~certificateAuthenticationWithJavaKeyStore()
+    ~certificateAuthenticationWithPemPrivateKeyAndCertificate()
+    ~connectionDetailsOverridesProperties()
+    ~connectionStringCreateEnvironmentAndCluster()
+    ~connectionStringIsRequired()
+    -couchbaseConnectionDetails() CouchbaseConnectionDetails
+    ~customizeEnvIo()
+    ~customizeEnvTimeouts()
+    ~customizeEnvWithCustomCouchbaseConfiguration()
+    ~customizeJsonSerializer()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~disableSslEvenWithBundle()
+    ~enableSsl()
+    ~enableSslWithBundle()
+    ~enableSslWithInvalidBundle()
+    ~failsWithMissingAuthentication()
+    ~passwordAuthenticationWithUsernameAndPassword()
+    ~shouldUseCustomConnectionDetailsWhenDefined()
+    -testClusterEnvironment(environmentConsumer: Consumer<ClusterEnvironment>)
+    ~whenObjectMapperBeanIsDefinedThenClusterEnvironmentObjectMapperIsDerivedFromIt()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfigurationTests_ClusterEnvironmentCustomizerConfiguration["CouchbaseAutoConfigurationTests.ClusterEnvironmentCustomizerConfiguration"] {
+    ~clusterEnvironmentBuilderCustomizer() ClusterEnvironmentBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseConnectionDetails["CouchbaseConnectionDetails"] {
+    <<interface>>
+    ~getConnectionString() String
+    ~getPassword() String
+    ~getSslBundle() SslBundle
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties["CouchbaseProperties"] {
+    -authentication : Authentication
+    -connectionString : String
+    -env : Env
+    -password : String
+    -username : String
+    +getAuthentication() Authentication
+    +getConnectionString() String
+    +getEnv() Env
+    +getPassword() String
+    +getUsername() String
+    +setConnectionString(connectionString: String)
+    +setPassword(password: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication["CouchbaseProperties.Authentication"] {
+    -jks : Jks
+    -pem : Pem
+    +getJks() Jks
+    +getPem() Pem
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication_Jks["CouchbaseProperties.Authentication.Jks"] {
+    -location : String
+    -password : String
+    +getLocation() String
+    +getPassword() String
+    +setLocation(location: String)
+    +setPassword(password: String)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication_Pem["CouchbaseProperties.Authentication.Pem"] {
+    -certificates : String
+    -privateKey : String
+    -privateKeyPassword : String
+    +getCertificates() String
+    +getPrivateKey() String
+    +getPrivateKeyPassword() String
+    +setCertificates(certificates: String)
+    +setPrivateKey(privateKey: String)
+    +setPrivateKeyPassword(privateKeyPassword: String)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env["CouchbaseProperties.Env"] {
+    -io : Io
+    -ssl : Ssl
+    -timeouts : Timeouts
+    +getIo() Io
+    +getSsl() Ssl
+    +getTimeouts() Timeouts
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Io["CouchbaseProperties.Io"] {
+    -idleHttpConnectionTimeout : Duration
+    -maxEndpoints : int
+    -minEndpoints : int
+    +getIdleHttpConnectionTimeout() Duration
+    +getMaxEndpoints() int
+    +getMinEndpoints() int
+    +setIdleHttpConnectionTimeout(idleHttpConnectionTimeout: Duration)
+    +setMaxEndpoints(maxEndpoints: int)
+    +setMinEndpoints(minEndpoints: int)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Ssl["CouchbaseProperties.Ssl"] {
+    -bundle : String
+    -enabled : Boolean
+    +getBundle() String
+    +getEnabled() Boolean
+    +setBundle(bundle: String)
+    +setEnabled(enabled: Boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Timeouts["CouchbaseProperties.Timeouts"] {
+    -analytics : Duration
+    -connect : Duration
+    -disconnect : Duration
+    -keyValue : Duration
+    -keyValueDurable : Duration
+    -management : Duration
+    -query : Duration
+    -search : Duration
+    -view : Duration
+    +getAnalytics() Duration
+    +getConnect() Duration
+    +getDisconnect() Duration
+    +getKeyValue() Duration
+    +getKeyValueDurable() Duration
+    +getManagement() Duration
+    +getQuery() Duration
+    +getSearch() Duration
+    +getView() Duration
+    +setAnalytics(analytics: Duration)
+    +setConnect(connect: Duration)
+    +setDisconnect(disconnect: Duration)
+    +setKeyValue(keyValue: Duration)
+    +setKeyValueDurable(keyValueDurable: Duration)
+    +setManagement(management: Duration)
+    +setQuery(query: Duration)
+    +setSearch(search: Duration)
+    +setView(view: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbasePropertiesTests["CouchbasePropertiesTests"] {
+    ~ioHaveConsistentDefaults()
+    ~timeoutsHaveConsistentDefaults()
+  }
+  class java_org_springframework_boot_autoconfigure_couchbase_CouchbaseTestConfiguration["CouchbaseTestConfiguration"] {
+    -authenticator : Authenticator
+    -cluster : Cluster
+    ~couchbaseAuth() Authenticator
+    ~couchbaseCluster() Cluster
+  }
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration --> java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties : properties
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_JacksonClusterEnvironmentBuilderCustomizer ..|> java_org_springframework_boot_autoconfigure_couchbase_ClusterEnvironmentBuilderCustomizer
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_PropertiesCouchbaseConnectionDetails --> java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties : properties
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseAutoConfiguration_PropertiesCouchbaseConnectionDetails ..|> java_org_springframework_boot_autoconfigure_couchbase_CouchbaseConnectionDetails
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env : env
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication_Jks : jks
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Authentication_Pem : pem
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Io : io
+  java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Env --* java_org_springframework_boot_autoconfigure_couchbase_CouchbaseProperties_Timeouts : timeouts

@@ -1,0 +1,57 @@
+classDiagram
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpoint["FlywayEndpoint"] {
+    -context : ApplicationContext
+    +FlywayEndpoint(context: ApplicationContext)
+    +flywayBeans() FlywayBeansDescriptor
+  }
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpoint_ContextFlywayBeansDescriptor["FlywayEndpoint.ContextFlywayBeansDescriptor"] {
+    -flywayBeans : Map<String, FlywayDescriptor>
+    -parentId : String
+    -ContextFlywayBeansDescriptor(flywayBeans: Map<String, FlywayDescriptor>, parentId: String)
+    +getFlywayBeans() Map<String, FlywayDescriptor>
+    +getParentId() String
+  }
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayBeansDescriptor["FlywayEndpoint.FlywayBeansDescriptor"] {
+    -contexts : Map<String, ContextFlywayBeansDescriptor>
+    -FlywayBeansDescriptor(contexts: Map<String, ContextFlywayBeansDescriptor>)
+    +getContexts() Map<String, ContextFlywayBeansDescriptor>
+  }
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayDescriptor["FlywayEndpoint.FlywayDescriptor"] {
+    -migrations : List<FlywayMigrationDescriptor>
+    +FlywayDescriptor(migrations: List<FlywayMigrationDescriptor>)
+    -FlywayDescriptor(migrations: MigrationInfo[])
+    +getMigrations() List<FlywayMigrationDescriptor>
+  }
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayMigrationDescriptor["FlywayEndpoint.FlywayMigrationDescriptor"] {
+    -checksum : Integer
+    -description : String
+    -executionTime : Integer
+    -installedBy : String
+    -installedOn : Instant
+    -installedRank : Integer
+    -script : String
+    -state : MigrationState
+    -type : String
+    -version : String
+    -FlywayMigrationDescriptor(info: MigrationInfo)
+    +getChecksum() Integer
+    +getDescription() String
+    +getExecutionTime() Integer
+    +getInstalledBy() String
+    +getInstalledOn() Instant
+    +getInstalledRank() Integer
+    +getScript() String
+    +getState() MigrationState
+    +getType() String
+    +getVersion() String
+    -nullSafeToInstant(date: Date) Instant
+    -nullSafeToString(obj: Object) String
+  }
+  class java_org_springframework_boot_actuate_flyway_FlywayEndpointTests["FlywayEndpointTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~flywayReportIsProduced()
+    ~whenFlywayHasBeenBaselinedFlywayReportIsProduced()
+  }
+  java_org_springframework_boot_actuate_flyway_FlywayEndpoint_ContextFlywayBeansDescriptor --> java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayDescriptor : flywayBeans
+  java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayBeansDescriptor --> java_org_springframework_boot_actuate_flyway_FlywayEndpoint_ContextFlywayBeansDescriptor : contexts
+  java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayDescriptor --> java_org_springframework_boot_actuate_flyway_FlywayEndpoint_FlywayMigrationDescriptor : migrations

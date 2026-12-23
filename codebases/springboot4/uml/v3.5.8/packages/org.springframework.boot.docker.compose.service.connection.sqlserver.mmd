@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerEnvironment["SqlServerEnvironment"] {
+    -password : String
+    -username : String
+    ~SqlServerEnvironment(env: Map<String, String>)
+    -extractPassword(env: Map<String, String>) String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerEnvironmentTests["SqlServerEnvironmentTests"] {
+    ~createWhenHasNoPasswordThrowsException()
+    ~getPasswordWhenHasMsSqlSaPassword()
+    ~getPasswordWhenHasMsSqlSaPasswordAndSaPasswordPrefersMsSqlSaPassword()
+    ~getPasswordWhenHasSaPassword()
+    ~getUsernameWhenHasNoMsSqlUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerJdbcDockerComposeConnectionDetailsFactory["SqlServerJdbcDockerComposeConnectionDetailsFactory"] {
+    #SqlServerJdbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerJdbcDockerComposeConnectionDetailsFactory_SqlServerJdbcDockerComposeConnectionDetails["SqlServerJdbcDockerComposeConnectionDetailsFactory.SqlServerJdbcDockerComposeConnectionDetails"] {
+    -environment : SqlServerEnvironment
+    -jdbcUrl : String
+    -jdbcUrlBuilder : JdbcUrlBuilder
+    ~SqlServerJdbcDockerComposeConnectionDetails(service: RunningService)
+    -disableEncryptionIfNecessary(jdbcUrl: String) String
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerJdbcDockerComposeConnectionDetailsFactory_SqlServerJdbcDockerComposeConnectionDetails_SqlServerJdbcUrlBuilder["SqlServerJdbcDockerComposeConnectionDetailsFactory.SqlServerJdbcDockerComposeConnectionDetails.SqlServerJdbcUrlBuilder"] {
+    -SqlServerJdbcUrlBuilder(driverProtocol: String, containerPort: int)
+    #appendParameters(url: StringBuilder, parameters: String)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["SqlServerJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -checkDatabaseAccess(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: JdbcConnectionDetails)
+    ~runWithJdbcParametersCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerR2dbcDockerComposeConnectionDetailsFactory["SqlServerR2dbcDockerComposeConnectionDetailsFactory"] {
+    ~SqlServerR2dbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerR2dbcDockerComposeConnectionDetailsFactory_SqlServerR2dbcDockerComposeConnectionDetails["SqlServerR2dbcDockerComposeConnectionDetailsFactory.SqlServerR2dbcDockerComposeConnectionDetails"] {
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~SqlServerR2dbcDockerComposeConnectionDetails(service: RunningService)
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["SqlServerR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetailsThatCanBeUsedToAccessDatabase(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerJdbcDockerComposeConnectionDetailsFactory_SqlServerJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_sqlserver_SqlServerEnvironment : environment

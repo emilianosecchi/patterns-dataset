@@ -1,0 +1,128 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_shell_AnsiString["AnsiString"] {
+    -terminal : Terminal
+    -value : StringBuilder
+    ~AnsiString(terminal: Terminal)
+    ~append(text: String) AnsiString
+    -applyCode(ansi: Ansi, code: Code) Ansi
+    -isAnsiSupported() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_cli_command_shell_ClearCommand["ClearCommand"] {
+    -consoleReader : ConsoleReader
+    ~ClearCommand(consoleReader: ConsoleReader)
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_CommandCompleter["CommandCompleter"] {
+    -commandCompleters : Map<String, Completer>
+    -commands : List<Command>
+    -console : ConsoleReader
+    +CommandCompleter(consoleReader: ConsoleReader, argumentDelimiter: ArgumentDelimiter, commands: Iterable<Command>)
+    +complete(buffer: String, cursor: int, candidates: List<CharSequence>) int
+    -printUsage(command: Command)
+  }
+  class java_org_springframework_boot_cli_command_shell_CommandCompleter_OptionHelpLine["CommandCompleter.OptionHelpLine"] {
+    -options : String
+    -usage : String
+    ~OptionHelpLine(optionHelp: OptionHelp)
+    ~getOptions() String
+    ~getUsage() String
+  }
+  class java_org_springframework_boot_cli_command_shell_EscapeAwareWhiteSpaceArgumentDelimiter["EscapeAwareWhiteSpaceArgumentDelimiter"] {
+    -cleanArgument(argument: String) String
+    -cleanArguments(arguments: String[]) String[]
+    -isEscapeChar(buffer: CharSequence, pos: int) boolean
+    +isEscaped(buffer: CharSequence, pos: int) boolean
+    +isQuoted(buffer: CharSequence, pos: int) boolean
+    ~parseArguments(line: String) String[]
+    -replaceEscapes(string: String) String
+    -searchBackwards(buffer: CharSequence, pos: int) int
+  }
+  class java_org_springframework_boot_cli_command_shell_EscapeAwareWhiteSpaceArgumentDelimiterTests["EscapeAwareWhiteSpaceArgumentDelimiterTests"] {
+    -delimiter : EscapeAwareWhiteSpaceArgumentDelimiter
+    ~doubleQuoted()
+    ~escaped()
+    ~escapedQuotes()
+    ~escapes()
+    ~nestedQuotes()
+    ~quoted()
+    ~simple()
+  }
+  class java_org_springframework_boot_cli_command_shell_ExitCommand["ExitCommand"] {
+    ~ExitCommand()
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_ForkProcessCommand["ForkProcessCommand"] {
+    -MAIN_CLASS : String
+    -command : Command
+    ~ForkProcessCommand(command: Command)
+    +getDescription() String
+    +getHelp() String
+    +getName() String
+    +getOptionsHelp() Collection<OptionHelp>
+    +getUsageHelp() String
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_PromptCommand["PromptCommand"] {
+    -prompts : ShellPrompts
+    +PromptCommand(shellPrompts: ShellPrompts)
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_RunProcessCommand["RunProcessCommand"] {
+    -command : String[]
+    -process : RunProcess
+    ~RunProcessCommand()
+    ~handleSigInt() boolean
+    +run() ExitStatus
+    #run(args: Collection<String>) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_Shell["Shell"] {
+    -NON_FORKED_COMMANDS : Set<Class<?>>
+    -argumentDelimiter : EscapeAwareWhiteSpaceArgumentDelimiter
+    -commandRunner : ShellCommandRunner
+    -consoleReader : ConsoleReader
+    -prompts : ShellPrompts
+    ~Shell()
+    -ansi(text: String) AnsiString
+    -attachSignalHandler()
+    -convertToForkCommand(command: Command) Command
+    -createCommandRunner() ShellCommandRunner
+    -getCommands() Iterable<Command>
+    -getPrompt() String
+    #handleSigInt()
+    -initializeConsoleReader()
+    -printBanner()
+    +run()
+    -runInputLoop()
+  }
+  class java_org_springframework_boot_cli_command_shell_Shell_ShellCommandRunner["Shell.ShellCommandRunner"] {
+    -aliases : Map<String, String>
+    -lastCommand : Command
+    ~ShellCommandRunner()
+    ~addAliases(command: String)
+    #afterRun(command: Command)
+    #beforeRun(command: Command)
+    +findCommand(name: String) Command
+    ~handleSigInt() boolean
+  }
+  class java_org_springframework_boot_cli_command_shell_ShellCommand["ShellCommand"] {
+    +ShellCommand()
+    +run() ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_shell_ShellExitException["ShellExitException"] {
+    -serialVersionUID : long
+    +ShellExitException()
+  }
+  class java_org_springframework_boot_cli_command_shell_ShellPrompts["ShellPrompts"] {
+    -DEFAULT_PROMPT : String
+    -prompts : Deque<String>
+    +getPrompt() String
+    +popPrompt()
+    +pushPrompt(prompt: String)
+  }
+  java_org_springframework_boot_cli_command_shell_EscapeAwareWhiteSpaceArgumentDelimiterTests --* java_org_springframework_boot_cli_command_shell_EscapeAwareWhiteSpaceArgumentDelimiter : delimiter
+  java_org_springframework_boot_cli_command_shell_ForkProcessCommand --|> java_org_springframework_boot_cli_command_shell_RunProcessCommand
+  java_org_springframework_boot_cli_command_shell_PromptCommand --> java_org_springframework_boot_cli_command_shell_ShellPrompts : prompts
+  java_org_springframework_boot_cli_command_shell_Shell --> java_org_springframework_boot_cli_command_shell_Shell_ShellCommandRunner : commandRunner
+  java_org_springframework_boot_cli_command_shell_Shell --* java_org_springframework_boot_cli_command_shell_EscapeAwareWhiteSpaceArgumentDelimiter : argumentDelimiter
+  java_org_springframework_boot_cli_command_shell_Shell --* java_org_springframework_boot_cli_command_shell_ShellPrompts : prompts

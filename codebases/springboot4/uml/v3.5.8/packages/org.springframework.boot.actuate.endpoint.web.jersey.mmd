@@ -1,0 +1,80 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory["JerseyEndpointResourceFactory"] {
+    -createEndpointLinksResource(endpointPath: String, endpointMediaTypes: EndpointMediaTypes, linksResolver: EndpointLinksResolver) Resource
+    +createEndpointResources(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>, endpointMediaTypes: EndpointMediaTypes, linksResolver: EndpointLinksResolver, shouldRegisterLinks: boolean) Collection<Resource>
+    #createResource(endpointMapping: EndpointMapping, operation: WebOperation) Resource
+    #getResource(endpointMapping: EndpointMapping, operation: WebOperation, requestPredicate: WebOperationRequestPredicate, path: String, serverNamespace: WebServerNamespace, remainingPathSegmentProvider: JerseyRemainingPathSegmentProvider) Resource
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_EndpointLinksInflector["JerseyEndpointResourceFactory.EndpointLinksInflector"] {
+    -linksResolver : EndpointLinksResolver
+    -EndpointLinksInflector(linksResolver: EndpointLinksResolver)
+    +apply(request: ContainerRequestContext) Response
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_FluxBodyConverter["JerseyEndpointResourceFactory.FluxBodyConverter"] {
+    +apply(body: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_JerseySecurityContext["JerseyEndpointResourceFactory.JerseySecurityContext"] {
+    -securityContext : jakarta.ws.rs.core.SecurityContext
+    -JerseySecurityContext(securityContext: jakarta.ws.rs.core.SecurityContext)
+    +getPrincipal() Principal
+    +isUserInRole(role: String) boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_MonoBodyConverter["JerseyEndpointResourceFactory.MonoBodyConverter"] {
+    +apply(body: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_OperationInflector["JerseyEndpointResourceFactory.OperationInflector"] {
+    -BODY_CONVERTERS : List<Function<Object, Object>>
+    -PATH_SEPARATOR : String
+    -operation : WebOperation
+    -readBody : boolean
+    -remainingPathSegmentProvider : JerseyRemainingPathSegmentProvider
+    -serverNamespace : WebServerNamespace
+    -OperationInflector(operation: WebOperation, readBody: boolean, serverNamespace: WebServerNamespace, remainingPathSegments: JerseyRemainingPathSegmentProvider)
+    +apply(data: ContainerRequestContext) Response
+    -convertIfNecessary(body: Object) Object
+    -convertToJaxRsResponse(response: Object, httpMethod: String) Response
+    -extract(multivaluedMap: MultivaluedMap<String, String>) Map<String, Object>
+    -extractBodyArguments(data: ContainerRequestContext) Map<String, String>
+    -extractPathParameters(requestContext: ContainerRequestContext) Map<String, Object>
+    -extractQueryParameters(requestContext: ContainerRequestContext) Map<String, Object>
+    -getRemainingPathSegments(requestContext: ContainerRequestContext, pathParameters: Map<String, Object>, matchAllRemainingPathSegmentsVariable: String) String
+    -tokenizePathSegments(path: String) String[]
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_ResourceBodyConverter["JerseyEndpointResourceFactory.ResourceBodyConverter"] {
+    +apply(body: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyHealthEndpointAdditionalPathResourceFactory["JerseyHealthEndpointAdditionalPathResourceFactory"] {
+    -delegate : JerseyEndpointResourceFactory
+    -groups : Set<HealthEndpointGroup>
+    -serverNamespace : WebServerNamespace
+    +JerseyHealthEndpointAdditionalPathResourceFactory(serverNamespace: WebServerNamespace, groups: HealthEndpointGroups)
+    +createEndpointResources(endpointMapping: EndpointMapping, endpoints: Collection<ExposableWebEndpoint>) Collection<Resource>
+    -createResources(endpointMapping: EndpointMapping, operation: WebOperation) Stream<Resource>
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyRemainingPathSegmentProvider["JerseyRemainingPathSegmentProvider"] {
+    <<interface>>
+    ~get(requestContext: ContainerRequestContext, matchAllRemainingPathSegmentsVariable: String) String
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyWebEndpointIntegrationTests["JerseyWebEndpointIntegrationTests"] {
+    ~JerseyWebEndpointIntegrationTests()
+    -applyAuthenticatedConfiguration(context: AnnotationConfigServletWebServerApplicationContext)
+    -createApplicationContext() AnnotationConfigServletWebServerApplicationContext
+    #getPort(context: AnnotationConfigServletWebServerApplicationContext) int
+    #operationWithTrailingSlashShouldNotMatch()
+    #validateErrorBody(body: WebTestClient.BodyContentSpec, status: HttpStatus, path: String, message: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyWebEndpointIntegrationTests_AuthenticatedConfiguration["JerseyWebEndpointIntegrationTests.AuthenticatedConfiguration"] {
+    ~securityFilter() Filter
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyWebEndpointIntegrationTests_JerseyConfiguration["JerseyWebEndpointIntegrationTests.JerseyConfiguration"] {
+    ~resourceConfig(environment: Environment, endpointDiscoverer: WebEndpointDiscoverer, endpointMediaTypes: EndpointMediaTypes) ResourceConfig
+    ~servletContainer(resourceConfig: ResourceConfig) ServletRegistrationBean<ServletContainer>
+    ~tomcat() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyWebEndpointIntegrationTests_ObjectMapperContextResolver["JerseyWebEndpointIntegrationTests.ObjectMapperContextResolver"] {
+    -objectMapper : ObjectMapper
+    -ObjectMapperContextResolver(objectMapper: ObjectMapper)
+    +getContext(type: Class<?>) ObjectMapper
+  }
+  java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory_OperationInflector --> java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyRemainingPathSegmentProvider : remainingPathSegmentProvider
+  java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyHealthEndpointAdditionalPathResourceFactory --* java_org_springframework_boot_actuate_endpoint_web_jersey_JerseyEndpointResourceFactory : delegate

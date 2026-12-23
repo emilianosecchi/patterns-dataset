@@ -1,0 +1,540 @@
+classDiagram
+  class java_org_springframework_boot_diagnostics_analyzer_AbstractInjectionFailureAnalyzer["AbstractInjectionFailureAnalyzer"] {
+    <<abstract>>
+    #analyze(rootFailure: Throwable, cause: T) FailureAnalysis
+    #analyze(rootFailure: Throwable, cause: T, description: String) FailureAnalysis
+    -findMostNestedCause(root: Throwable, type: Class<C>) C
+    -getDescription(ex: BeanInstantiationException) String
+    -getDescription(ex: UnsatisfiedDependencyException) String
+    -getDescription(rootFailure: Throwable) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_AotInitializerNotFoundFailureAnalyzer["AotInitializerNotFoundFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: AotInitializerNotFoundException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_AotInitializerNotFoundFailureAnalyzerTests["AotInitializerNotFoundFailureAnalyzerTests"] {
+    -analyze() FailureAnalysis
+    ~shouldAnalyze()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer["BeanCurrentlyInCreationFailureAnalyzer"] {
+    -beanFactory : AbstractAutowireCapableBeanFactory
+    ~BeanCurrentlyInCreationFailureAnalyzer(beanFactory: BeanFactory)
+    -action() String
+    #analyze(rootFailure: Throwable, cause: BeanCurrentlyInCreationException) FailureAnalysis
+    -buildMessage(dependencyCycle: DependencyCycle) String
+    -findCycle(rootFailure: Throwable) DependencyCycle
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_BeanInCycle["BeanCurrentlyInCreationFailureAnalyzer.BeanInCycle"] {
+    -description : String
+    -name : String
+    -BeanInCycle(ex: BeanCreationException)
+    -determineDescription(ex: BeanCreationException) String
+    +equals(obj: Object) boolean
+    -findFailedInjectionPoint(ex: BeanCreationException) InjectionPoint
+    -get(ex: BeanCreationException) BeanInCycle
+    ~get(ex: Throwable) BeanInCycle
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_DependencyCycle["BeanCurrentlyInCreationFailureAnalyzer.DependencyCycle"] {
+    -beansInCycle : List<BeanInCycle>
+    -cycleStart : int
+    -DependencyCycle(beansInCycle: List<BeanInCycle>, cycleStart: int)
+    ~getBeansInCycle() List<BeanInCycle>
+    ~getCycleStart() int
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests["BeanCurrentlyInCreationFailureAnalyzerTests"] {
+    -analyzer : BeanCurrentlyInCreationFailureAnalyzer
+    -context : AnnotationConfigApplicationContext
+    -createFailure(configuration: Class<?>, allowCircularReferences: boolean) Exception
+    ~cycleReferencedViaOtherBeans()
+    ~cycleWithAnUnknownStartIsNotAnalyzed()
+    ~cycleWithAutowiredFields()
+    ~cycleWithCircularReferencesAllowed()
+    ~cycleWithCircularReferencesProhibited()
+    ~cyclicBeanMethods()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    -performAnalysis(configuration: Class<?>, allowCircularReferences: boolean) FailureAnalysis
+    -readDescriptionLines(analysis: FailureAnalysis) List<String>
+    ~testSelfReferenceCycle()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanOne["BeanCurrentlyInCreationFailureAnalyzerTests.BeanOne"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanThree["BeanCurrentlyInCreationFailureAnalyzerTests.BeanThree"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanTwo["BeanCurrentlyInCreationFailureAnalyzerTests.BeanTwo"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration"] {
+    ~one(two: BeanTwo) BeanOne
+    ~three(beanOne: BeanOne) BeanThree
+    ~two(three: BeanThree) BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration_InnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration.InnerConfiguration"] {
+    ~refererTwo() RefererTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleReferencedViaOtherBeansConfiguration_InnerConfiguration_InnerInnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleReferencedViaOtherBeansConfiguration.InnerConfiguration.InnerInnerConfiguration"] {
+    ~refererOne() RefererOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields"] {
+    ~one(two: BeanTwo) BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanThreeConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields.BeanThreeConfiguration"] {
+    ~three(one: BeanOne) BeanThree
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanTwoConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CycleWithAutowiredFields.BeanTwoConfiguration"] {
+    -three : BeanThree
+    ~two() BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration"] {
+    ~three(one: BeanOne) BeanThree
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration_InnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration.InnerConfiguration"] {
+    ~two(three: BeanThree) BeanTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CyclicBeanMethodsConfiguration_InnerConfiguration_InnerInnerConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.CyclicBeanMethodsConfiguration.InnerConfiguration.InnerInnerConfiguration"] {
+    ~one(two: BeanTwo) BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererOne["BeanCurrentlyInCreationFailureAnalyzerTests.RefererOne"] {
+    ~refererTwo : RefererTwo
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo["BeanCurrentlyInCreationFailureAnalyzerTests.RefererTwo"] {
+    ~beanOne : BeanOne
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_SelfReferenceBean["BeanCurrentlyInCreationFailureAnalyzerTests.SelfReferenceBean"] {
+    ~bean : SelfReferenceBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_SelfReferenceBeanConfiguration["BeanCurrentlyInCreationFailureAnalyzerTests.SelfReferenceBeanConfiguration"] {
+    ~bean(bean: SelfReferenceBean) SelfReferenceBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanDefinitionOverrideFailureAnalyzer["BeanDefinitionOverrideFailureAnalyzer"] {
+    -ACTION : String
+    #analyze(rootFailure: Throwable, cause: BeanDefinitionOverrideException) FailureAnalysis
+    -getDescription(ex: BeanDefinitionOverrideException) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanDefinitionOverrideFailureAnalyzerTests["BeanDefinitionOverrideFailureAnalyzerTests"] {
+    ~analyzeBeanDefinitionOverrideException()
+    ~analyzeBeanDefinitionOverrideExceptionWithDefinitionsWithNoResourceDescription()
+    -createFailure(configuration: Class<?>) BeanDefinitionOverrideException
+    -createFailure(initializer: ApplicationContextInitializer<AnnotationConfigApplicationContext>) BeanDefinitionOverrideException
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    -performAnalysis(initializer: ApplicationContextInitializer<AnnotationConfigApplicationContext>) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanDefinitionOverrideFailureAnalyzerTests_BeanOverrideConfiguration["BeanDefinitionOverrideFailureAnalyzerTests.BeanOverrideConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BeanDefinitionOverrideFailureAnalyzerTests_FirstConfiguration["BeanDefinitionOverrideFailureAnalyzerTests.FirstConfiguration"] {
+    ~testBean() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanDefinitionOverrideFailureAnalyzerTests_SecondConfiguration["BeanDefinitionOverrideFailureAnalyzerTests.SecondConfiguration"] {
+    ~testBean() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzer["BeanNotOfRequiredTypeFailureAnalyzer"] {
+    -ACTION : String
+    #analyze(rootFailure: Throwable, cause: BeanNotOfRequiredTypeException) FailureAnalysis
+    -getDescription(ex: BeanNotOfRequiredTypeException) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests["BeanNotOfRequiredTypeFailureAnalyzerTests"] {
+    -analyzer : FailureAnalyzer
+    -createFailure(configuration: Class<?>) Exception
+    ~jdkProxyCausesInjectionFailure()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_AsyncBean["BeanNotOfRequiredTypeFailureAnalyzerTests.AsyncBean"] {
+    +bar()
+    ~foo()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_AsyncBeanUser["BeanNotOfRequiredTypeFailureAnalyzerTests.AsyncBeanUser"] {
+    ~AsyncBeanUser(asyncBean: AsyncBean)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_JdkProxyConfiguration["BeanNotOfRequiredTypeFailureAnalyzerTests.JdkProxyConfiguration"] {
+    ~asyncBean() AsyncBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_SomeInterface["BeanNotOfRequiredTypeFailureAnalyzerTests.SomeInterface"] {
+    <<interface>>
+    ~bar()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BeanNotOfRequiredTypeFailureAnalyzerTests_UserConfiguration["BeanNotOfRequiredTypeFailureAnalyzerTests.UserConfiguration"] {
+    ~user(bean: AsyncBean) AsyncBeanUser
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzer["BindFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: BindException) FailureAnalysis
+    -analyzeGenericBindException(rootFailure: Throwable, cause: BindException) FailureAnalysis
+    -buildDescription(description: StringBuilder, property: ConfigurationProperty)
+    -findValidValues(ex: BindException) Collection<String>
+    -getExceptionTypeAndMessage(ex: Throwable) String
+    -getFailureAnalysis(description: String, cause: BindException, missingParametersAnalysis: FailureAnalysis) FailureAnalysis
+    -getMessage(cause: BindException) String
+    -getRootCause(cause: Throwable) Throwable
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests["BindFailureAnalyzerTests"] {
+    -addEnvironment(context: AnnotationConfigApplicationContext, environment: String[])
+    ~analysisForUnboundElementsIsNull()
+    ~analysisForValidationExceptionIsNull()
+    ~bindExceptionDueToClassNotFoundConversionFailure()
+    ~bindExceptionDueToMapConversionFailure()
+    ~bindExceptionDueToOtherFailure()
+    ~bindExceptionForUnknownValueInEnumListsValidValuesInAction()
+    ~bindExceptionWithNestedFailureShouldDisplayNestedMessage()
+    ~bindExceptionWithSuppressedMissingParametersException()
+    -createFailure(configuration: Class<?>) BeanCreationException
+    -failure(property: String, value: String, origin: String, reason: String) String
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_EnumFailureConfiguration["BindFailureAnalyzerTests.EnumFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_EnumFailureProperties["BindFailureAnalyzerTests.EnumFailureProperties"] {
+    -fruit : Set<Fruit>
+    ~getFruit() Set<Fruit>
+    ~setFruit(fruit: Set<Fruit>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_FieldValidationFailureConfiguration["BindFailureAnalyzerTests.FieldValidationFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_FieldValidationFailureProperties["BindFailureAnalyzerTests.FieldValidationFailureProperties"] {
+    -value : int
+    ~getValue() int
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_Fruit["BindFailureAnalyzerTests.Fruit"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_GenericFailureConfiguration["BindFailureAnalyzerTests.GenericFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_GenericFailureProperties["BindFailureAnalyzerTests.GenericFailureProperties"] {
+    -type : Class<?>
+    -value : int
+    ~getType() Class<?>
+    ~getValue() int
+    ~setType(type: Class<?>)
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_LoggingLevelFailureConfiguration["BindFailureAnalyzerTests.LoggingLevelFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_LoggingProperties["BindFailureAnalyzerTests.LoggingProperties"] {
+    -level : Map<String, LogLevel>
+    ~getLevel() Map<String, LogLevel>
+    ~setLevel(level: Map<String, LogLevel>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_NestedFailureConfiguration["BindFailureAnalyzerTests.NestedFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_NestedFailureProperties["BindFailureAnalyzerTests.NestedFailureProperties"] {
+    -value : String
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_UnboundElementsFailureConfiguration["BindFailureAnalyzerTests.UnboundElementsFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_UnboundElementsFailureProperties["BindFailureAnalyzerTests.UnboundElementsFailureProperties"] {
+    -listValue : List<String>
+    ~getListValue() List<String>
+    ~setListValue(listValue: List<String>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzer["BindValidationFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: Throwable) FailureAnalysis
+    -analyzeBindValidationException(details: ExceptionDetails) FailureAnalysis
+    -appendFieldError(description: StringBuilder, error: FieldError)
+    -getBindValidationExceptionDetails(rootFailure: Throwable) ExceptionDetails
+    -getFailureAnalysis(description: Object, cause: Throwable) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzer_ExceptionDetails["BindValidationFailureAnalyzer.ExceptionDetails"] {
+    -cause : Throwable
+    -errors : List<ObjectError>
+    -target : Object
+    ~ExceptionDetails(errors: List<ObjectError>, target: Object, cause: Throwable)
+    ~getCause() Throwable
+    ~getErrors() List<ObjectError>
+    ~getTarget() Object
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests["BindValidationFailureAnalyzerTests"] {
+    -addEnvironment(context: AnnotationConfigApplicationContext, environment: String[])
+    ~bindExceptionWithFieldErrorsDueToValidationFailure()
+    ~bindExceptionWithObjectErrorsDueToValidationFailure()
+    ~bindExceptionWithOriginDueToValidationFailure()
+    ~cleanup()
+    -createFailure(configuration: Class<?>) BeanCreationException
+    -failure(property: String, value: String, reason: String) String
+    ~otherBindExceptionShouldReturnAnalysis()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    ~setup()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests_FieldValidationFailureConfiguration["BindValidationFailureAnalyzerTests.FieldValidationFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests_FieldValidationFailureProperties["BindValidationFailureAnalyzerTests.FieldValidationFailureProperties"] {
+    -foo : String
+    -nested : FieldValidationFailureProperties.Nested
+    -value : int
+    ~getFoo() String
+    ~getNested() FieldValidationFailureProperties.Nested
+    ~getValue() int
+    ~setFoo(foo: String)
+    ~setNested(nested: FieldValidationFailureProperties.Nested)
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests_FieldValidationFailureProperties_Nested["BindValidationFailureAnalyzerTests.FieldValidationFailureProperties.Nested"] {
+    -bar : String
+    ~getBar() String
+    ~setBar(bar: String)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests_ObjectErrorFailureProperties["BindValidationFailureAnalyzerTests.ObjectErrorFailureProperties"] {
+    +supports(type: Class<?>) boolean
+    +validate(target: Object, errors: Errors)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_BindValidationFailureAnalyzerTests_ObjectValidationFailureConfiguration["BindValidationFailureAnalyzerTests.ObjectValidationFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzer["InvalidConfigurationPropertyNameFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: InvalidConfigurationPropertyNameException) FailureAnalysis
+    -buildDescription(cause: InvalidConfigurationPropertyNameException, exception: BeanCreationException) String
+    -quote(c: Character) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzerTests["InvalidConfigurationPropertyNameFailureAnalyzerTests"] {
+    -analyzer : InvalidConfigurationPropertyNameFailureAnalyzer
+    ~analysisWhenRootCauseIsBeanCreationFailureShouldContainBeanName()
+    -createFailure(configuration: Class<?>) BeanCreationException
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzerTests_InvalidPrefixConfiguration["InvalidConfigurationPropertyNameFailureAnalyzerTests.InvalidPrefixConfiguration"] {
+    ~invalidPrefixProperties() InvalidPrefixProperties
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzerTests_InvalidPrefixProperties["InvalidConfigurationPropertyNameFailureAnalyzerTests.InvalidPrefixProperties"] {
+    -value : String
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyValueFailureAnalyzer["InvalidConfigurationPropertyValueFailureAnalyzer"] {
+    -environment : ConfigurableEnvironment
+    ~InvalidConfigurationPropertyValueFailureAnalyzer(environment: Environment)
+    #analyze(rootFailure: Throwable, cause: InvalidConfigurationPropertyValueException) FailureAnalysis
+    -appendAdditionalProperties(message: StringBuilder, descriptors: List<Descriptor>)
+    -appendDetails(message: StringBuilder, cause: InvalidConfigurationPropertyValueException, descriptors: List<Descriptor>)
+    -appendReason(message: StringBuilder, cause: InvalidConfigurationPropertyValueException)
+    -getAction(cause: InvalidConfigurationPropertyValueException) String
+    -getDescriptors(propertyName: String) List<Descriptor>
+    -getOrigin(descriptor: Descriptor) Origin
+    -getPropertySources() Stream<PropertySource<?>>
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyValueFailureAnalyzer_Descriptor["InvalidConfigurationPropertyValueFailureAnalyzer.Descriptor"] {
+    -origin : Origin
+    -propertySource : String
+    -value : Object
+    -Descriptor(propertySource: String, value: Object, origin: Origin)
+    ~appendOrigin(message: StringBuilder)
+    ~get(source: PropertySource<?>, propertyName: String) Descriptor
+    ~getPropertySource() String
+    ~getValue() Object
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyValueFailureAnalyzerTests["InvalidConfigurationPropertyValueFailureAnalyzerTests"] {
+    -environment : MockEnvironment
+    ~analysisWithKnownProperty()
+    ~analysisWithKnownPropertyAndNoReason()
+    ~analysisWithKnownPropertyAndOtherCandidates()
+    ~analysisWithKnownPropertyFromSystemEnvironment()
+    ~analysisWithNullEnvironment()
+    ~analysisWithUnknownKey()
+    -assertCommonParts(failure: InvalidConfigurationPropertyValueException, analysis: FailureAnalysis)
+    -performAnalysis(failure: InvalidConfigurationPropertyValueException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyValueFailureAnalyzerTests_OriginCapablePropertySource["InvalidConfigurationPropertyValueFailureAnalyzerTests.OriginCapablePropertySource"] {
+    -propertySource : EnumerablePropertySource<T>
+    ~OriginCapablePropertySource(name: String, propertySource: EnumerablePropertySource<T>)
+    ~OriginCapablePropertySource(propertySource: EnumerablePropertySource<T>)
+    ~get(name: String, propertySource: EnumerablePropertySource<T>) OriginCapablePropertySource<T>
+    ~get(propertySource: EnumerablePropertySource<T>) OriginCapablePropertySource<T>
+    +getOrigin(name: String) Origin
+    +getProperty(name: String) Object
+    +getPropertyNames() String[]
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyValueFailureAnalyzerTests_OriginCapablePropertySource_TestOrigin["InvalidConfigurationPropertyValueFailureAnalyzerTests.OriginCapablePropertySource.TestOrigin"] {
+    -name : String
+    -sourceName : String
+    -TestOrigin(name: String, sourceName: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_JakartaApiValidationExceptionFailureAnalyzerTests["JakartaApiValidationExceptionFailureAnalyzerTests"] {
+    ~nonValidatedPropertiesTest()
+    ~validatedPropertiesTest()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_JakartaApiValidationExceptionFailureAnalyzerTests_NonValidatedTestConfiguration["JakartaApiValidationExceptionFailureAnalyzerTests.NonValidatedTestConfiguration"] {
+    ~NonValidatedTestConfiguration(testProperties: NonValidatedTestProperties)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_JakartaApiValidationExceptionFailureAnalyzerTests_NonValidatedTestProperties["JakartaApiValidationExceptionFailureAnalyzerTests.NonValidatedTestProperties"]
+  class java_org_springframework_boot_diagnostics_analyzer_JakartaApiValidationExceptionFailureAnalyzerTests_TestConfiguration["JakartaApiValidationExceptionFailureAnalyzerTests.TestConfiguration"] {
+    ~TestConfiguration(testProperties: TestProperties)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_JakartaApiValidationExceptionFailureAnalyzerTests_TestProperties["JakartaApiValidationExceptionFailureAnalyzerTests.TestProperties"]
+  class java_org_springframework_boot_diagnostics_analyzer_MissingParameterNamesFailureAnalyzer["MissingParameterNamesFailureAnalyzer"] {
+    ~ACTION : String
+    ~POSSIBILITY : String
+    -USE_PARAMETERS_MESSAGE : String
+    +analyze(failure: Throwable) FailureAnalysis
+    ~analyzeForMissingParameters(failure: Throwable) FailureAnalysis
+    -analyzeForMissingParameters(rootFailure: Throwable, cause: Throwable, seen: Set<Throwable>) FailureAnalysis
+    ~appendPossibility(description: StringBuilder)
+    -getAnalysis(rootFailure: Throwable, cause: Throwable) FailureAnalysis
+    -getExceptionTypeAndMessage(ex: Throwable) String
+    -isSpringClass(className: String) boolean
+    -isSpringException(failure: Throwable) boolean
+    -isSpringParametersException(failure: Throwable) boolean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MissingParameterNamesFailureAnalyzerTests["MissingParameterNamesFailureAnalyzerTests"] {
+    ~analyzeForMissingParametersWhenInCauseReturnsFailure()
+    ~analyzeForMissingParametersWhenInSuppressedReturnsFailure()
+    ~analyzeForMissingParametersWhenMissingParametersExceptionReturnsFailure()
+    ~analyzeForMissingParametersWhenNotPresentReturnsNull()
+    ~analyzeWhenMissingParametersExceptionReturnsFailure()
+    ~example(name: String)
+    -getSpringFrameworkMissingParameterException() RuntimeException
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MissingParameterNamesFailureAnalyzerTests_MockResolver["MissingParameterNamesFailureAnalyzerTests.MockResolver"] {
+    #createNamedValueInfo(parameter: MethodParameter) NamedValueInfo
+    #resolveName(name: String, parameter: MethodParameter, request: NativeWebRequest) Object
+    +supportsParameter(parameter: MethodParameter) boolean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MutuallyExclusiveConfigurationPropertiesFailureAnalyzer["MutuallyExclusiveConfigurationPropertiesFailureAnalyzer"] {
+    -environment : ConfigurableEnvironment
+    ~MutuallyExclusiveConfigurationPropertiesFailureAnalyzer(environment: Environment)
+    #analyze(rootFailure: Throwable, cause: MutuallyExclusiveConfigurationPropertiesException) FailureAnalysis
+    -appendDetails(message: StringBuilder, cause: MutuallyExclusiveConfigurationPropertiesException, descriptors: List<Descriptor>)
+    -getDescriptors(propertyName: String) List<Descriptor>
+    -getPropertySources() Stream<PropertySource<?>>
+    -sortedStrings(input: Collection<S>, converter: Function<S, String>) Set<String>
+    -sortedStrings(input: Collection<String>) Set<String>
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MutuallyExclusiveConfigurationPropertiesFailureAnalyzer_Descriptor["MutuallyExclusiveConfigurationPropertiesFailureAnalyzer.Descriptor"] {
+    -origin : Origin
+    -propertyName : String
+    -Descriptor(propertyName: String, origin: Origin)
+    ~get(source: PropertySource<?>, propertyName: String) Descriptor
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MutuallyExclusiveConfigurationPropertiesFailureAnalyzerTests["MutuallyExclusiveConfigurationPropertiesFailureAnalyzerTests"] {
+    -environment : MockEnvironment
+    ~analyzeWhenAllConfiguredPropertiesAreInTheEnvironmentShouldReturnAnalysis()
+    ~analyzeWhenEnvironmentIsNullShouldReturnNull()
+    ~analyzeWhenNotAllPropertiesAreInTheEnvironmentShouldReturnNull()
+    ~analyzeWhenPropertyIsInMultiplePropertySourcesShouldListEachSourceInAnalysis()
+    -performAnalysis(failure: MutuallyExclusiveConfigurationPropertiesException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_MutuallyExclusiveConfigurationPropertiesFailureAnalyzerTests_OriginCapablePropertySource["MutuallyExclusiveConfigurationPropertiesFailureAnalyzerTests.OriginCapablePropertySource"] {
+    -propertySource : EnumerablePropertySource<T>
+    ~OriginCapablePropertySource(propertySource: EnumerablePropertySource<T>)
+    ~get(propertySource: EnumerablePropertySource<T>) OriginCapablePropertySource<T>
+    +getOrigin(name: String) Origin
+    +getProperty(name: String) Object
+    +getPropertyNames() String[]
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoSuchMethodFailureAnalyzer["NoSuchMethodFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: NoSuchMethodError) FailureAnalysis
+    -cleanMessage(message: String) String
+    -extractClassName(message: String) String
+    -findCandidates(className: String) List<URL>
+    -getAction(callerDescriptor: NoSuchMethodDescriptor, calledDescriptor: NoSuchMethodDescriptor) String
+    -getCallerMethodDescriptor(cause: NoSuchMethodError) NoSuchMethodDescriptor
+    -getDescription(callerDescriptor: NoSuchMethodDescriptor, calledDescriptor: NoSuchMethodDescriptor) String
+    -getDescriptorForClass(message: String, className: String) NoSuchMethodDescriptor
+    #getNoSuchMethodDescriptor(cause: String) NoSuchMethodDescriptor
+    -getTypeHierarchy(type: Class<?>) List<ClassDescriptor>
+    -load(className: String) Class<?>
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoSuchMethodFailureAnalyzer_ClassDescriptor["NoSuchMethodFailureAnalyzer.ClassDescriptor"] {
+    -location : URL
+    -name : String
+    +ClassDescriptor(name: String, location: URL)
+    +getLocation() URL
+    +getName() String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoSuchMethodFailureAnalyzer_NoSuchMethodDescriptor["NoSuchMethodFailureAnalyzer.NoSuchMethodDescriptor"] {
+    -candidateLocations : List<URL>
+    -className : String
+    -errorMessage : String
+    -typeHierarchy : List<ClassDescriptor>
+    +NoSuchMethodDescriptor(errorMessage: String, className: String, candidateLocations: List<URL>, typeHierarchy: List<ClassDescriptor>)
+    +getCandidateLocations() List<URL>
+    +getClassName() String
+    +getErrorMessage() String
+    +getTypeHierarchy() List<ClassDescriptor>
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoSuchMethodFailureAnalyzerTests["NoSuchMethodFailureAnalyzerTests"] {
+    -createFailureForMissingInheritedMethod() Throwable
+    -createFailureForMissingMethod() Throwable
+    ~parseHotspotErrorMessage()
+    ~parseOpenJ9ErrorMessage()
+    ~whenAMethodOnAClassIsMissingThenNoSuchMethodErrorIsAnalyzed()
+    ~whenAnInheritedMethodIsMissingThenNoSuchMethodErrorIsAnalyzed()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer["NoUniqueBeanDefinitionFailureAnalyzer"] {
+    -beanFactory : ConfigurableBeanFactory
+    ~NoUniqueBeanDefinitionFailureAnalyzer(beanFactory: BeanFactory)
+    #analyze(rootFailure: Throwable, cause: NoUniqueBeanDefinitionException, description: String) FailureAnalysis
+    -buildMessage(message: StringBuilder, beanName: String)
+    -extractBeanNames(cause: NoUniqueBeanDefinitionException) String[]
+    -getDefinitionDescription(beanName: String, definition: BeanDefinition) String
+    -getResourceDescription(definition: BeanDefinition) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests["NoUniqueBeanDefinitionFailureAnalyzerTests"] {
+    -analyzer : NoUniqueBeanDefinitionFailureAnalyzer
+    -context : AnnotationConfigApplicationContext
+    -analyzeFailure(failure: Exception) FailureAnalysis
+    -assertFoundBeans(analysis: FailureAnalysis)
+    -createFailure(consumer: Class<?>) BeanCreationException
+    ~failureAnalysisForConstructorConsumer()
+    ~failureAnalysisForFieldConsumer()
+    ~failureAnalysisForMethodConsumer()
+    ~failureAnalysisForObjectProviderConstructorConsumer()
+    ~failureAnalysisForObjectProviderMethodConsumer()
+    ~failureAnalysisForXmlConsumer()
+    ~failureAnalysisIncludesPossiblyMissingParameterNames()
+    ~failureAnalysisWithoutInjectionPoints()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ConstructorConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ConstructorConsumer"] {
+    ~ConstructorConsumer(testBean: TestBean)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_DuplicateBeansProducer["NoUniqueBeanDefinitionFailureAnalyzerTests.DuplicateBeansProducer"] {
+    ~beanTwo() TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_FieldConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.FieldConsumer"] {
+    -testBean : TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_MethodConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.MethodConsumer"] {
+    ~consumer(testBean: TestBean) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ObjectProviderConstructorConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ObjectProviderConstructorConsumer"] {
+    ~ObjectProviderConstructorConsumer(objectProvider: ObjectProvider<TestBean>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ObjectProviderMethodConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.ObjectProviderMethodConsumer"] {
+    ~consumer(testBeanProvider: ObjectProvider<TestBean>) String
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_ParentProducer["NoUniqueBeanDefinitionFailureAnalyzerTests.ParentProducer"] {
+    ~beanThree() TestBean
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests_XmlConsumer["NoUniqueBeanDefinitionFailureAnalyzerTests.XmlConsumer"]
+  class java_org_springframework_boot_diagnostics_analyzer_PatternParseFailureAnalyzer["PatternParseFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: PatternParseException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_PatternParseFailureAnalyzerTests["PatternParseFailureAnalyzerTests"] {
+    -parser : PathPatternParser
+    ~createFailure(pattern: String) PatternParseException
+    ~patternParseFailureQuotesPattern()
+    -performAnalysis(pattern: String) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_PortInUseFailureAnalyzer["PortInUseFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: PortInUseException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_UnboundConfigurationPropertyFailureAnalyzer["UnboundConfigurationPropertyFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: UnboundConfigurationPropertiesException) FailureAnalysis
+    -analyzeUnboundConfigurationPropertiesException(cause: BindException, exception: UnboundConfigurationPropertiesException) FailureAnalysis
+    -buildDescription(description: StringBuilder, property: ConfigurationProperty)
+    -getFailureAnalysis(description: Object, cause: BindException) FailureAnalysis
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_UnboundConfigurationPropertyFailureAnalyzerTests["UnboundConfigurationPropertyFailureAnalyzerTests"] {
+    -addEnvironment(context: AnnotationConfigApplicationContext, environment: String[])
+    ~bindExceptionDueToUnboundElements()
+    ~cleanup()
+    -createFailure(configuration: Class<?>) BeanCreationException
+    -failure(property: String, value: String, origin: String, reason: String) String
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+    ~setup()
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_UnboundConfigurationPropertyFailureAnalyzerTests_UnboundElementsFailureConfiguration["UnboundConfigurationPropertyFailureAnalyzerTests.UnboundElementsFailureConfiguration"]
+  class java_org_springframework_boot_diagnostics_analyzer_UnboundConfigurationPropertyFailureAnalyzerTests_UnboundElementsFailureProperties["UnboundConfigurationPropertyFailureAnalyzerTests.UnboundElementsFailureProperties"] {
+    -listValue : List<String>
+    ~getListValue() List<String>
+    ~setListValue(listValue: List<String>)
+  }
+  class java_org_springframework_boot_diagnostics_analyzer_ValidationExceptionFailureAnalyzer["ValidationExceptionFailureAnalyzer"] {
+    -JAKARTA_MISSING_IMPLEMENTATION_MESSAGE : String
+    -JAVAX_MISSING_IMPLEMENTATION_MESSAGE : String
+    #analyze(rootFailure: Throwable, cause: ValidationException) FailureAnalysis
+  }
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_DependencyCycle --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer_BeanInCycle : beansInCycle
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests --* java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzer : analyzer
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_CycleWithAutowiredFields_BeanTwoConfiguration --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanThree : three
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererOne --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo : refererTwo
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_RefererTwo --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_BeanOne : beanOne
+  java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_SelfReferenceBean --> java_org_springframework_boot_diagnostics_analyzer_BeanCurrentlyInCreationFailureAnalyzerTests_SelfReferenceBean : bean
+  java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_EnumFailureProperties --> java_org_springframework_boot_diagnostics_analyzer_BindFailureAnalyzerTests_Fruit : fruit
+  java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzerTests --* java_org_springframework_boot_diagnostics_analyzer_InvalidConfigurationPropertyNameFailureAnalyzer : analyzer
+  java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer --|> java_org_springframework_boot_diagnostics_analyzer_AbstractInjectionFailureAnalyzer
+  java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzerTests --* java_org_springframework_boot_diagnostics_analyzer_NoUniqueBeanDefinitionFailureAnalyzer : analyzer

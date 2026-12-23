@@ -1,0 +1,157 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxEndpoint["DiscoveredJmxEndpoint"] {
+    ~DiscoveredJmxEndpoint(discoverer: EndpointDiscoverer<?, ?>, endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<JmxOperation>)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxOperation["DiscoveredJmxOperation"] {
+    -description : String
+    -jmxAttributeSource : JmxAttributeSource
+    -name : String
+    -outputType : Class<?>
+    -parameters : List<JmxOperationParameter>
+    ~DiscoveredJmxOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker)
+    #appendFields(creator: ToStringCreator)
+    +getDescription() String
+    -getDescription(method: Method, fallback: Supplier<String>) String
+    +getName() String
+    +getOutputType() Class<?>
+    +getParameters() List<JmxOperationParameter>
+    -getParameters(operationMethod: OperationMethod) List<JmxOperationParameter>
+    -mergeParameters(operationParameters: OperationParameters, managedParameters: ManagedOperationParameter[]) List<JmxOperationParameter>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxOperation_DiscoveredJmxOperationParameter["DiscoveredJmxOperation.DiscoveredJmxOperationParameter"] {
+    -description : String
+    -name : String
+    -type : Class<?>
+    ~DiscoveredJmxOperationParameter(managedParameter: ManagedOperationParameter, operationParameter: OperationParameter)
+    ~DiscoveredJmxOperationParameter(operationParameter: OperationParameter)
+    +getDescription() String
+    +getName() String
+    +getType() Class<?>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxOperation_JmxType["DiscoveredJmxOperation.JmxType"] {
+    ~get(source: Class<?>) Class<?>
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxOperationTests["DiscoveredJmxOperationTests"] {
+    -findMethod(methodName: String) Method
+    ~getDescriptionWhenHasManagedOperationDescriptionShouldUseValueFromAnnotation()
+    ~getDescriptionWhenHasNoManagedOperationShouldGenerateDescription()
+    ~getNameShouldReturnMethodName()
+    -getOperation(methodName: String) DiscoveredJmxOperation
+    ~getOutputTypeShouldReturnJmxType()
+    ~getParametersShouldReturnJmxTypes()
+    ~getParametersWhenHasManagedOperationParameterShouldUseValuesFromAnnotation()
+    ~getParametersWhenHasNoManagedOperationParameterShouldDeducedValuesName()
+    ~getParametersWhenHasNoParametersShouldReturnEmptyList()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_DiscoveredJmxOperationTests_Example["DiscoveredJmxOperationTests.Example"] {
+    <<interface>>
+    ~getApplicationContext() ApplicationContext
+    ~getDate() Date
+    ~getEnum() OperationType
+    ~getInstant() Instant
+    ~getInteger() Integer
+    ~getVoid()
+    ~params(enumParam: OperationType, dateParam: Date, instantParam: Instant, integerParam: Integer, applicationContextParam: ApplicationContext) Object
+    ~withManagedOperationDescription() Object
+    ~withManagedOperationParameters(one: Object, two: Object) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscoverer["JmxEndpointDiscoverer"] {
+    +JmxEndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<ExposableJmxEndpoint>>)
+    +JmxEndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<ExposableJmxEndpoint>>, operationFilters: Collection<OperationFilter<JmxOperation>>)
+    #createEndpoint(endpointBean: Object, id: EndpointId, defaultAccess: Access, operations: Collection<JmxOperation>) ExposableJmxEndpoint
+    #createOperation(endpointId: EndpointId, operationMethod: DiscoveredOperationMethod, invoker: OperationInvoker) JmxOperation
+    #createOperationKey(operation: JmxOperation) OperationKey
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscoverer_JmxEndpointDiscovererRuntimeHints["JmxEndpointDiscoverer.JmxEndpointDiscovererRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests["JmxEndpointDiscovererTests"] {
+    -assertJmxTestEndpoint(endpoint: ExposableJmxEndpoint)
+    -discover(discoverer: JmxEndpointDiscoverer) Map<EndpointId, ExposableJmxEndpoint>
+    ~getEndpointsShouldCacheReadOperations()
+    ~getEndpointsShouldDiscoverStandardEndpoints()
+    ~getEndpointsWhenExtensionIsNotCompatibleWithTheEndpointTypeShouldThrowException()
+    ~getEndpointsWhenHasCacheWithTtlShouldCacheReadOperationWithTtlValue()
+    ~getEndpointsWhenHasFilteredEndpointShouldOnlyDiscoverJmxEndpoints()
+    ~getEndpointsWhenHasJmxExtensionShouldOverrideStandardEndpoint()
+    ~getEndpointsWhenHasJmxExtensionWithNewOperationAddsExtraOperation()
+    ~getEndpointsWhenJmxExtensionIsMissingEndpointShouldThrowException()
+    ~getEndpointsWhenNoEndpointBeansShouldReturnEmptyCollection()
+    ~getEndpointsWhenTwoExtensionsHaveTheSameEndpointTypeShouldThrowException()
+    ~getEndpointsWhenTwoStandardEndpointsHaveTheSameIdShouldThrowException()
+    ~getEndpointsWhenWhenEndpointHasTwoOperationsWithTheSameNameShouldThrowException()
+    ~getEndpointsWhenWhenExtensionHasTwoOperationsWithTheSameNameShouldThrowException()
+    -getInvoker(operation: JmxOperation) Object
+    -hasDocumentedParameter(operation: JmxOperation, index: int, name: String, type: Class<?>, description: String)
+    -load(configuration: Class<?>, consumer: Consumer<JmxEndpointDiscoverer>)
+    -load(configuration: Class<?>, timeToLive: Function<EndpointId, Long>, consumer: Consumer<JmxEndpointDiscoverer>)
+    -mapOperations(operations: Collection<JmxOperation>) Map<String, JmxOperation>
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_AdditionalClashingOperationsConfiguration["JmxEndpointDiscovererTests.AdditionalClashingOperationsConfiguration"] {
+    ~clashingOperationsJmxEndpointExtension() ClashingOperationsJmxEndpointExtension
+    ~testEndpoint() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_AdditionalOperationJmxEndpointConfiguration["JmxEndpointDiscovererTests.AdditionalOperationJmxEndpointConfiguration"] {
+    ~additionalOperationJmxEndpointExtension() AdditionalOperationJmxEndpointExtension
+    ~testEndpoint() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_AdditionalOperationJmxEndpointExtension["JmxEndpointDiscovererTests.AdditionalOperationJmxEndpointExtension"] {
+    ~getAnother() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_ClashingJmxEndpointConfiguration["JmxEndpointDiscovererTests.ClashingJmxEndpointConfiguration"] {
+    ~testEndpoint() TestEndpoint
+    ~testExtensionOne() TestJmxEndpointExtension
+    ~testExtensionTwo() TestJmxEndpointExtension
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_ClashingOperationsEndpoint["JmxEndpointDiscovererTests.ClashingOperationsEndpoint"] {
+    ~getAll() Object
+    ~getAll(param: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_ClashingOperationsJmxEndpointExtension["JmxEndpointDiscovererTests.ClashingOperationsJmxEndpointExtension"] {
+    ~getAll() Object
+    ~getAll(param: String) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_ClashingStandardEndpointConfiguration["JmxEndpointDiscovererTests.ClashingStandardEndpointConfiguration"] {
+    ~testEndpointOne() TestEndpoint
+    ~testEndpointTwo() TestEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_EmptyConfiguration["JmxEndpointDiscovererTests.EmptyConfiguration"]
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_InvalidJmxExtensionConfiguration["JmxEndpointDiscovererTests.InvalidJmxExtensionConfiguration"] {
+    ~nonJmxEndpoint() NonJmxEndpoint
+    ~nonJmxJmxEndpointExtension() NonJmxJmxEndpointExtension
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_MultipleEndpointsConfiguration["JmxEndpointDiscovererTests.MultipleEndpointsConfiguration"] {
+    ~nonJmxEndpoint() NonJmxEndpoint
+    ~testEndpoint() TestEndpoint
+    ~testJmxEndpoint() TestJmxEndpoint
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_NonJmxEndpoint["JmxEndpointDiscovererTests.NonJmxEndpoint"] {
+    ~getData() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_NonJmxJmxEndpointExtension["JmxEndpointDiscovererTests.NonJmxJmxEndpointExtension"] {
+    ~getSomething() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_OverriddenOperationJmxEndpointConfiguration["JmxEndpointDiscovererTests.OverriddenOperationJmxEndpointConfiguration"] {
+    ~testEndpoint() TestEndpoint
+    ~testJmxEndpointExtension() TestJmxEndpointExtension
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_TestEndpoint["JmxEndpointDiscovererTests.TestEndpoint"] {
+    ~deleteSomething(timeUnit: TimeUnit)
+    ~getAll() Object
+    ~getSomething(timeUnit: TimeUnit) String
+    ~update(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_TestJmxEndpoint["JmxEndpointDiscovererTests.TestJmxEndpoint"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointDiscovererTests_TestJmxEndpointExtension["JmxEndpointDiscovererTests.TestJmxEndpointExtension"] {
+    ~deleteSomething(timeUnit: Long)
+    ~getAll() Object
+    ~getSomething(timeUnit: Long) String
+    ~update(foo: String, bar: String)
+  }
+  class java_org_springframework_boot_actuate_endpoint_jmx_annotation_JmxEndpointFilter["JmxEndpointFilter"] {
+    ~JmxEndpointFilter()
+  }

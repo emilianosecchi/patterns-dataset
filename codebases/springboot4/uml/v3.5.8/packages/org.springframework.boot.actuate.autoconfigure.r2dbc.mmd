@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_ConnectionFactoryHealthContributorAutoConfiguration["ConnectionFactoryHealthContributorAutoConfiguration"] {
+    ~ConnectionFactoryHealthContributorAutoConfiguration()
+    +r2dbcHealthContributor(beanFactory: ConfigurableListableBeanFactory) ReactiveHealthContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_ConnectionFactoryHealthContributorAutoConfigurationTests["ConnectionFactoryHealthContributorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~runShouldCreateIndicator()
+    ~runWhenDisabledShouldNotCreateIndicator()
+    ~runWithNoConnectionFactoryShouldNotCreateIndicator()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_R2dbcObservationAutoConfiguration["R2dbcObservationAutoConfiguration"] {
+    +R2DBC_PROXY_OBSERVATION_CUSTOMIZER_ORDER : int
+    -extractHostAndPort(connectionFactory: ConnectionFactory) HostAndPort
+    ~observationProxyConnectionFactoryCustomizer(properties: R2dbcObservationProperties, observationRegistry: ObservationRegistry, queryObservationConvention: ObjectProvider<QueryObservationConvention>, queryParametersTagProvider: ObjectProvider<QueryParametersTagProvider>) ProxyConnectionFactoryCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_R2dbcObservationAutoConfiguration_HostAndPort["R2dbcObservationAutoConfiguration.HostAndPort"] {
+    -host : String
+    -port : Integer
+    ~empty() HostAndPort
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_R2dbcObservationAutoConfigurationTests["R2dbcObservationAutoConfigurationTests"] {
+    -runner : ApplicationContextRunner
+    -runnerWithoutObservationRegistry : ApplicationContextRunner
+    ~decoratorShouldReportObservations()
+    -registerCapturingObservationHandler(context: AssertableApplicationContext) CapturingObservationHandler
+    ~shouldBeRegisteredInAutoConfigurationImports()
+    ~shouldNotSupplyBeansIfObservationRegistryIsNotPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_R2dbcObservationAutoConfigurationTests_CapturingObservationHandler["R2dbcObservationAutoConfigurationTests.CapturingObservationHandler"] {
+    -context : AtomicReference<Context>
+    ~awaitContext() Context
+    +onStart(context: Context)
+    +supportsContext(context: Context) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_r2dbc_R2dbcObservationProperties["R2dbcObservationProperties"] {
+    -includeParameterValues : boolean
+    +isIncludeParameterValues() boolean
+    +setIncludeParameterValues(includeParameterValues: boolean)
+  }

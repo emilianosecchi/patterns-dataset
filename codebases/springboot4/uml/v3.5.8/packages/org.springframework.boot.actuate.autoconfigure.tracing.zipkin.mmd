@@ -1,0 +1,216 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_DefaultEncodingConfiguration["DefaultEncodingConfiguration"] {
+    ~zipkinReporterEncoding() Encoding
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_HttpSender["HttpSender"] {
+    <<abstract>>
+    -COMPRESSION_THRESHOLD : DataSize
+    ~HttpSender(encoding: Encoding, endpointSupplierFactory: Factory, endpoint: String)
+    -compress(input: byte[]) byte[]
+    ~getDefaultHeaders() MultiValueMap<String, String>
+    -needsCompression(body: byte[]) boolean
+    #newBody(list: List<byte[]>) byte[]
+    #newEndpoint(endpoint: String) URI
+    #postSpans(endpoint: URI, body: byte[])
+    ~postSpans(endpoint: URI, headers: MultiValueMap<String, String>, body: byte[])
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_NoopSender["NoopSender"] {
+    ~NoopSender(encoding: Encoding)
+    +close()
+    +messageMaxBytes() int
+    +send(encodedSpans: List<byte[]>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_PropertiesZipkinConnectionDetails["PropertiesZipkinConnectionDetails"] {
+    -properties : ZipkinProperties
+    ~PropertiesZipkinConnectionDetails(properties: ZipkinProperties)
+    +getSpanEndpoint() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_TestHttpEndpointSupplier["TestHttpEndpointSupplier"] {
+    -suffix : AtomicInteger
+    -url : String
+    ~TestHttpEndpointSupplier(url: String)
+    +close()
+    +get() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinAutoConfiguration["ZipkinAutoConfiguration"] {
+    ~encoding(properties: ZipkinProperties) Encoding
+    ~zipkinConnectionDetails(properties: ZipkinProperties) PropertiesZipkinConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinAutoConfigurationTests["ZipkinAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyBeansIfZipkinReporterIsMissing()
+    ~shouldSupplyBeans()
+    ~shouldUseCustomConnectionDetailsWhenDefined()
+    ~shouldWorkWithoutSenders()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinAutoConfigurationTests_CustomConfiguration["ZipkinAutoConfigurationTests.CustomConfiguration"] {
+    ~customEncoding() Encoding
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinAutoConfigurationTests_FixedZipkinConnectionDetails["ZipkinAutoConfigurationTests.FixedZipkinConnectionDetails"] {
+    -spanEndpoint : String
+    -FixedZipkinConnectionDetails(spanEndpoint: String)
+    +getSpanEndpoint() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurations["ZipkinConfigurations"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurations_BraveConfiguration["ZipkinConfigurations.BraveConfiguration"] {
+    ~asyncZipkinSpanHandler(sender: BytesMessageSender, mutableSpanBytesEncoder: BytesEncoder<MutableSpan>) AsyncZipkinSpanHandler
+    ~mutableSpanBytesEncoder(encoding: Encoding, throwableTagProvider: ObjectProvider<Tag<Throwable>>) BytesEncoder<MutableSpan>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurations_HttpClientSenderConfiguration["ZipkinConfigurations.HttpClientSenderConfiguration"] {
+    ~httpClientSender(properties: ZipkinProperties, encoding: Encoding, customizers: ObjectProvider<ZipkinHttpClientBuilderCustomizer>, connectionDetailsProvider: ObjectProvider<ZipkinConnectionDetails>, endpointSupplierFactoryProvider: ObjectProvider<HttpEndpointSupplier.Factory>) ZipkinHttpClientSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurations_OpenTelemetryConfiguration["ZipkinConfigurations.OpenTelemetryConfiguration"] {
+    ~spanBytesEncoder(encoding: Encoding) BytesEncoder<Span>
+    ~zipkinSpanExporter(sender: BytesMessageSender, spanBytesEncoder: BytesEncoder<Span>) ZipkinSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurations_SenderConfiguration["ZipkinConfigurations.SenderConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests["ZipkinConfigurationsBraveConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -createTestSpan() MutableSpan
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyAsyncZipkinSpanHandlerIfGlobalTracingIsDisabled()
+    ~shouldNotSupplyAsyncZipkinSpanHandlerIfZipkinTracingIsDisabled()
+    ~shouldNotSupplyIfZipkinReporterBraveIsNotOnClasspath()
+    ~shouldNotSupplySpanHandlerIfReporterIsMissing()
+    ~shouldSupplyAsyncZipkinSpanHandlerWithCustomSpanHandler()
+    ~shouldSupplyBeans()
+    ~shouldUseCustomEncoderBean()
+    ~shouldUseCustomEncodingBean()
+    ~shouldUseCustomThrowableTagBean()
+    ~shouldUseDefaultThrowableTagBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomConfiguration["ZipkinConfigurationsBraveConfigurationTests.CustomConfiguration"] {
+    ~customAsyncZipkinSpanHandler() AsyncZipkinSpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomEncoderConfiguration["ZipkinConfigurationsBraveConfigurationTests.CustomEncoderConfiguration"] {
+    ~encoder(encoding: Encoding) BytesEncoder<MutableSpan>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomEncodingConfiguration["ZipkinConfigurationsBraveConfigurationTests.CustomEncodingConfiguration"] {
+    ~encoding() Encoding
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomMutableSpanEncoder["ZipkinConfigurationsBraveConfigurationTests.CustomMutableSpanEncoder"] {
+    -encoding : Encoding
+    +encode(span: MutableSpan) byte[]
+    +sizeInBytes(span: MutableSpan) int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomSpanHandlerConfiguration["ZipkinConfigurationsBraveConfigurationTests.CustomSpanHandlerConfiguration"] {
+    ~customSpanHandler() SpanHandler
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_CustomThrowableTagConfiguration["ZipkinConfigurationsBraveConfigurationTests.CustomThrowableTagConfiguration"] {
+    ~throwableTag() Tag<Throwable>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsBraveConfigurationTests_SenderConfiguration["ZipkinConfigurationsBraveConfigurationTests.SenderConfiguration"] {
+    ~sender(encoding: Encoding) BytesMessageSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests["ZipkinConfigurationsOpenTelemetryConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldBackOffIfZipkinIsNotOnClasspath()
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyZipkinSpanExporterIfGlobalTracingIsDisabled()
+    ~shouldNotSupplyZipkinSpanExporterIfNotOnClasspath()
+    ~shouldNotSupplyZipkinSpanExporterIfSenderIsMissing()
+    ~shouldNotSupplyZipkinSpanExporterIfZipkinTracingIsDisabled()
+    ~shouldSupplyBeans()
+    ~shouldUseCustomEncoderBean()
+    ~shouldUseCustomEncodingBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests_CustomConfiguration["ZipkinConfigurationsOpenTelemetryConfigurationTests.CustomConfiguration"] {
+    ~customZipkinSpanExporter() ZipkinSpanExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests_CustomEncoderConfiguration["ZipkinConfigurationsOpenTelemetryConfigurationTests.CustomEncoderConfiguration"] {
+    ~customSpanEncoder(encoding: Encoding) BytesEncoder<Span>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests_CustomEncodingConfiguration["ZipkinConfigurationsOpenTelemetryConfigurationTests.CustomEncodingConfiguration"] {
+    ~encoding() Encoding
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests_CustomSpanEncoder["ZipkinConfigurationsOpenTelemetryConfigurationTests.CustomSpanEncoder"] {
+    -encoding : Encoding
+    +encode(span: Span) byte[]
+    +sizeInBytes(span: Span) int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsOpenTelemetryConfigurationTests_SenderConfiguration["ZipkinConfigurationsOpenTelemetryConfigurationTests.SenderConfiguration"] {
+    ~sender(encoding: Encoding) BytesMessageSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsSenderConfigurationTests["ZipkinConfigurationsSenderConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotProvideHttpClientSenderIfHttpClientIsNotAvailable()
+    ~shouldSupplyDefaultHttpClientSenderBean()
+    ~shouldUseCustomHttpEndpointSupplierFactory()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsSenderConfigurationTests_CustomConfiguration["ZipkinConfigurationsSenderConfigurationTests.CustomConfiguration"] {
+    ~customSender() BytesMessageSender
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsSenderConfigurationTests_CustomHttpEndpointSupplier["ZipkinConfigurationsSenderConfigurationTests.CustomHttpEndpointSupplier"] {
+    -endpoint : String
+    ~CustomHttpEndpointSupplier(endpoint: String)
+    +close()
+    +get() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsSenderConfigurationTests_CustomHttpEndpointSupplierFactory["ZipkinConfigurationsSenderConfigurationTests.CustomHttpEndpointSupplierFactory"] {
+    +create(endpoint: String) HttpEndpointSupplier
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConfigurationsSenderConfigurationTests_CustomHttpEndpointSupplierFactoryConfiguration["ZipkinConfigurationsSenderConfigurationTests.CustomHttpEndpointSupplierFactoryConfiguration"] {
+    ~httpEndpointSupplier() HttpEndpointSupplier.Factory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConnectionDetails["ZipkinConnectionDetails"] {
+    <<interface>>
+    ~getSpanEndpoint() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpClientBuilderCustomizer["ZipkinHttpClientBuilderCustomizer"] {
+    <<interface>>
+    ~customize(httpClient: Builder)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpClientSender["ZipkinHttpClientSender"] {
+    -httpClient : HttpClient
+    -readTimeout : Duration
+    ~ZipkinHttpClientSender(encoding: Encoding, endpointSupplierFactory: Factory, endpoint: String, httpClient: HttpClient, readTimeout: Duration)
+    ~postSpans(endpoint: URI, headers: MultiValueMap<String, String>, body: byte[])
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpClientSenderTests["ZipkinHttpClientSenderTests"] {
+    -mockBackEnd : MockWebServer
+    -zipkinUrl : String
+    ~afterEach()
+    ~beforeEach()
+    ~createSender() BytesMessageSender
+    ~createSender(encoding: Encoding, timeout: Duration) ZipkinHttpClientSender
+    ~createSender(endpointSupplierFactory: HttpEndpointSupplier.Factory, encoding: Encoding, timeout: Duration) ZipkinHttpClientSender
+    -requestAssertions(assertions: Consumer<RecordedRequest>)
+    ~sendShouldCompressData()
+    ~sendShouldHandleHttpFailures()
+    ~sendShouldSendSpansToZipkin()
+    ~sendShouldSendSpansToZipkinInProto3()
+    ~sendUsesDynamicEndpoint()
+    ~shouldTimeout()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpSenderTests["ZipkinHttpSenderTests"] {
+    <<abstract>>
+    #sender : BytesMessageSender
+    ~afterEach()
+    ~beforeEach()
+    ~createSender() BytesMessageSender
+    ~sendShouldThrowIfCloseWasCalled()
+    #toByteArray(input: String) byte[]
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinProperties["ZipkinProperties"] {
+    -connectTimeout : Duration
+    -encoding : Encoding
+    -endpoint : String
+    -readTimeout : Duration
+    +getConnectTimeout() Duration
+    +getEncoding() Encoding
+    +getEndpoint() String
+    +getReadTimeout() Duration
+    +setConnectTimeout(connectTimeout: Duration)
+    +setEncoding(encoding: Encoding)
+    +setEndpoint(endpoint: String)
+    +setReadTimeout(readTimeout: Duration)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinProperties_Encoding["ZipkinProperties.Encoding"]
+  java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_PropertiesZipkinConnectionDetails --> java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_PropertiesZipkinConnectionDetails ..|> java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConnectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinAutoConfigurationTests_FixedZipkinConnectionDetails ..|> java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinConnectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpClientSender --|> java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_HttpSender
+  java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpClientSenderTests --|> java_org_springframework_boot_actuate_autoconfigure_tracing_zipkin_ZipkinHttpSenderTests

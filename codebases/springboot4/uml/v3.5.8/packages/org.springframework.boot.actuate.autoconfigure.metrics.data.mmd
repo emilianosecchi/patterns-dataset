@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_MetricsRepositoryMethodInvocationListenerBeanPostProcessor["MetricsRepositoryMethodInvocationListenerBeanPostProcessor"] {
+    -customizer : RepositoryFactoryCustomizer
+    ~MetricsRepositoryMethodInvocationListenerBeanPostProcessor(listener: SingletonSupplier<MetricsRepositoryMethodInvocationListener>)
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_MetricsRepositoryMethodInvocationListenerBeanPostProcessor_MetricsRepositoryFactoryCustomizer["MetricsRepositoryMethodInvocationListenerBeanPostProcessor.MetricsRepositoryFactoryCustomizer"] {
+    -listenerSupplier : SingletonSupplier<MetricsRepositoryMethodInvocationListener>
+    -MetricsRepositoryFactoryCustomizer(listenerSupplier: SingletonSupplier<MetricsRepositoryMethodInvocationListener>)
+    +customize(repositoryFactory: RepositoryFactorySupport)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_MetricsRepositoryMethodInvocationListenerBeanPostProcessorTests["MetricsRepositoryMethodInvocationListenerBeanPostProcessorTests"] {
+    -listener : MetricsRepositoryMethodInvocationListener
+    -postProcessor : MetricsRepositoryMethodInvocationListenerBeanPostProcessor
+    ~postProcessBeforeInitializationWhenOtherBeanDoesNothing()
+    ~postProcessBeforeInitializationWhenRepositoryFactoryBeanSupportAddsListener()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfiguration["RepositoryMetricsAutoConfiguration"] {
+    -properties : MetricsProperties
+    +RepositoryMetricsAutoConfiguration(properties: MetricsProperties)
+    +metricsRepositoryMethodInvocationListener(registry: ObjectProvider<MeterRegistry>, tagsProvider: RepositoryTagsProvider) MetricsRepositoryMethodInvocationListener
+    +metricsRepositoryMethodInvocationListenerBeanPostProcessor(metricsRepositoryMethodInvocationListener: ObjectProvider<MetricsRepositoryMethodInvocationListener>) MetricsRepositoryMethodInvocationListenerBeanPostProcessor
+    +repositoryTagsProvider() DefaultRepositoryTagsProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationIntegrationTests["RepositoryMetricsAutoConfigurationIntegrationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~doesNotPreventMeterBindersFromDependingUponSpringDataRepositories()
+    ~repositoryMethodCallRecordsMetrics()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationIntegrationTests_SpringDataRepositoryMeterBinderConfiguration["RepositoryMetricsAutoConfigurationIntegrationTests.SpringDataRepositoryMeterBinderConfiguration"] {
+    ~meterBinder(repository: CityRepository) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationIntegrationTests_TestConfig["RepositoryMetricsAutoConfigurationIntegrationTests.TestConfig"]
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests["RepositoryMetricsAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~autoTimeRequestsCanBeConfigured()
+    ~backsOffWhenMeterRegistryIsMissing()
+    ~definesTagsProviderAndListenerWhenMeterRegistryIsPresent()
+    ~doesNotTriggerEarlyInitializationThatPreventsMeterBindersFromBindingMeters()
+    -getInitializedMeterRegistry(context: AssertableApplicationContext, repositoryInterface: Class<?>) MeterRegistry
+    ~metricNameCanBeConfigured()
+    ~metricsRepositoryMethodInvocationListenerBacksOff()
+    ~tagsProviderBacksOff()
+    ~timerWorksWithTimedAnnotationsWhenAutoTimeRequestsIsFalse()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_Example["RepositoryMetricsAutoConfigurationTests.Example"]
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_ExampleAnnotatedRepository["RepositoryMetricsAutoConfigurationTests.ExampleAnnotatedRepository"] {
+    <<interface>>
+    ~count() long
+    ~delete() long
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_ExampleRepository["RepositoryMetricsAutoConfigurationTests.ExampleRepository"] {
+    <<interface>>
+    ~count() long
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_MeterBinderConfiguration["RepositoryMetricsAutoConfigurationTests.MeterBinderConfiguration"] {
+    ~meterBinder() MeterBinder
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_MetricsRepositoryMethodInvocationListenerConfiguration["RepositoryMetricsAutoConfigurationTests.MetricsRepositoryMethodInvocationListenerConfiguration"] {
+    ~metricsRepositoryMethodInvocationListener(registry: ObjectFactory<MeterRegistry>, tagsProvider: RepositoryTagsProvider) MetricsRepositoryMethodInvocationListener
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_TagsProviderConfiguration["RepositoryMetricsAutoConfigurationTests.TagsProviderConfiguration"] {
+    ~tagsProvider() TestRepositoryTagsProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_TestMetricsRepositoryMethodInvocationListener["RepositoryMetricsAutoConfigurationTests.TestMetricsRepositoryMethodInvocationListener"] {
+    ~TestMetricsRepositoryMethodInvocationListener(registrySupplier: Supplier<MeterRegistry>, tagsProvider: RepositoryTagsProvider)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_metrics_data_RepositoryMetricsAutoConfigurationTests_TestRepositoryTagsProvider["RepositoryMetricsAutoConfigurationTests.TestRepositoryTagsProvider"] {
+    +repositoryTags(invocation: RepositoryMethodInvocation) Iterable<Tag>
+  }
+  java_org_springframework_boot_actuate_autoconfigure_metrics_data_MetricsRepositoryMethodInvocationListenerBeanPostProcessorTests --* java_org_springframework_boot_actuate_autoconfigure_metrics_data_MetricsRepositoryMethodInvocationListenerBeanPostProcessor : postProcessor

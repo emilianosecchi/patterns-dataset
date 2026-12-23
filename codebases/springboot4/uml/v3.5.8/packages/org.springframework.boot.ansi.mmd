@@ -1,0 +1,109 @@
+classDiagram
+  class java_org_springframework_boot_ansi_Ansi8BitColor["Ansi8BitColor"] {
+    -code : int
+    -prefix : String
+    -Ansi8BitColor(prefix: String, code: int)
+    +background(code: int) Ansi8BitColor
+    +equals(obj: Object) boolean
+    +foreground(code: int) Ansi8BitColor
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_Ansi8BitColorTests["Ansi8BitColorTests"] {
+    ~backgroundWhenOutsideBoundsThrowsException()
+    ~equalsAndHashCode()
+    ~foregroundWhenOutsideBoundsThrowsException()
+    ~toStringWhenBackgroundAddsCorrectPrefix()
+    ~toStringWhenForegroundAddsCorrectPrefix()
+  }
+  class java_org_springframework_boot_ansi_AnsiBackground["AnsiBackground"] {
+    -code : String
+    ~AnsiBackground(code: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiColor["AnsiColor"] {
+    -code : String
+    ~AnsiColor(code: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiElement["AnsiElement"] {
+    <<interface>>
+    ~toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiOutput["AnsiOutput"] {
+    <<abstract>>
+    -ENCODE_END : String
+    -ENCODE_JOIN : String
+    -ENCODE_START : String
+    -OPERATING_SYSTEM_NAME : String
+    -RESET : String
+    -ansiCapable : Boolean
+    -consoleAvailable : Boolean
+    -enabled : Enabled
+    -buildDisabled(sb: StringBuilder, elements: Object[])
+    -buildEnabled(sb: StringBuilder, elements: Object[])
+    -detectIfAnsiCapable() boolean
+    +encode(element: AnsiElement) String
+    +getEnabled() Enabled
+    -isEnabled() boolean
+    +setConsoleAvailable(consoleAvailable: Boolean)
+    +setEnabled(enabled: Enabled)
+    +toString() String
+  }
+  class java_org_springframework_boot_ansi_AnsiOutput_Enabled["AnsiOutput.Enabled"]
+  class java_org_springframework_boot_ansi_AnsiOutputEnabledValue["AnsiOutputEnabledValue"] {
+    -AnsiOutputEnabledValue()
+    +get() Enabled
+  }
+  class java_org_springframework_boot_ansi_AnsiOutputTests["AnsiOutputTests"] {
+    ~enable()
+    ~encoding()
+    ~reset()
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource["AnsiPropertySource"] {
+    -MAPPINGS : Iterable<Mapping>
+    -encode : boolean
+    +AnsiPropertySource(name: String, encode: boolean)
+    +getProperty(name: String) Object
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource_Ansi8BitColorMapping["AnsiPropertySource.Ansi8BitColorMapping"] {
+    -factory : IntFunction<Ansi8BitColor>
+    ~Ansi8BitColorMapping(prefix: String, factory: IntFunction<Ansi8BitColor>)
+    -containsOnlyDigits(postfix: String) boolean
+    ~getElement(postfix: String) AnsiElement
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource_EnumMapping["AnsiPropertySource.EnumMapping"] {
+    -enums : Set<E>
+    ~EnumMapping(prefix: String, enumType: Class<E>)
+    ~getElement(postfix: String) AnsiElement
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySource_Mapping["AnsiPropertySource.Mapping"] {
+    <<abstract>>
+    -prefix : String
+    ~Mapping(prefix: String)
+    ~getElement(postfix: String) AnsiElement
+    ~getPrefix() String
+  }
+  class java_org_springframework_boot_ansi_AnsiPropertySourceTests["AnsiPropertySourceTests"] {
+    -source : AnsiPropertySource
+    ~encodeDisabled()
+    ~encodeEnabled()
+    ~getAnsi()
+    ~getAnsiBackground()
+    ~getAnsiColor()
+    ~getAnsiStyle()
+    ~getMissing()
+    ~reset()
+  }
+  class java_org_springframework_boot_ansi_AnsiStyle["AnsiStyle"] {
+    -code : String
+    ~AnsiStyle(code: String)
+    +toString() String
+  }
+  java_org_springframework_boot_ansi_Ansi8BitColor ..|> java_org_springframework_boot_ansi_AnsiElement
+  java_org_springframework_boot_ansi_AnsiBackground ..|> java_org_springframework_boot_ansi_AnsiElement
+  java_org_springframework_boot_ansi_AnsiColor ..|> java_org_springframework_boot_ansi_AnsiElement
+  java_org_springframework_boot_ansi_AnsiOutput --> java_org_springframework_boot_ansi_AnsiOutput_Enabled : enabled
+  java_org_springframework_boot_ansi_AnsiPropertySource_Ansi8BitColorMapping --> java_org_springframework_boot_ansi_Ansi8BitColor : factory
+  java_org_springframework_boot_ansi_AnsiPropertySourceTests --* java_org_springframework_boot_ansi_AnsiPropertySource : source
+  java_org_springframework_boot_ansi_AnsiStyle ..|> java_org_springframework_boot_ansi_AnsiElement

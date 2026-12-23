@@ -1,0 +1,75 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestContextBootstrapper["DataMongoTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestIntegrationTests["DataMongoTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -exampleRepository : ExampleRepository
+    ~mongoDb : MongoDBContainer
+    -mongoTemplate : MongoTemplate
+    ~didNotInjectExampleService()
+    ~serviceConnectionAutoConfigurationWasImported()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestPropertiesIntegrationTests["DataMongoTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestPropertiesIntegrationTests_NestedTests["DataMongoTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestReactiveIntegrationTests["DataMongoTestReactiveIntegrationTests"] {
+    -exampleRepository : ExampleReactiveRepository
+    ~mongoDb : MongoDBContainer
+    -mongoTemplate : ReactiveMongoTemplate
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestWithIncludeFilterIntegrationTests["DataMongoTestWithIncludeFilterIntegrationTests"] {
+    ~mongoDb : MongoDBContainer
+    -service : ExampleService
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTypeExcludeFilter["DataMongoTypeExcludeFilter"] {
+    ~DataMongoTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleDocument["ExampleDocument"] {
+    -id : String
+    -text : String
+    +getId() String
+    +getText() String
+    +setId(id: String)
+    +setText(text: String)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleMongoApplication["ExampleMongoApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleReactiveRepository["ExampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleService["ExampleService"] {
+    -mongoTemplate : MongoTemplate
+    +ExampleService(mongoTemplate: MongoTemplate)
+    +hasCollection(collectionName: String) boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_TransactionalDataMongoTestIntegrationTests["TransactionalDataMongoTestIntegrationTests"] {
+    -exampleRepository : ExampleRepository
+    ~mongoDb : MongoDBContainer
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_TransactionalDataMongoTestIntegrationTests_MongoInitializationConfiguration["TransactionalDataMongoTestIntegrationTests.MongoInitializationConfiguration"] {
+    ~mongoInitializer(template: MongoTemplate) MongoInitializer
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_TransactionalDataMongoTestIntegrationTests_MongoInitializationConfiguration_MongoInitializer["TransactionalDataMongoTestIntegrationTests.MongoInitializationConfiguration.MongoInitializer"] {
+    -template : MongoTemplate
+    ~MongoInitializer(template: MongoTemplate)
+    +afterPropertiesSet()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_mongo_TransactionalDataMongoTestIntegrationTests_TransactionManagerConfiguration["TransactionalDataMongoTestIntegrationTests.TransactionManagerConfiguration"] {
+    ~mongoTransactionManager(dbFactory: MongoDatabaseFactory) MongoTransactionManager
+  }
+  java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestReactiveIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleReactiveRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_mongo_DataMongoTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleService : service
+  java_org_springframework_boot_test_autoconfigure_data_mongo_TransactionalDataMongoTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_mongo_ExampleRepository : exampleRepository

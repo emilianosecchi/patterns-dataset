@@ -1,0 +1,96 @@
+classDiagram
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ExpressionTree["ExpressionTree"] {
+    -arrayValueMethod : Method
+    -literalTreeType : Class<?>
+    -literalValueMethod : Method
+    -memberSelectTreeExpressionMethod : Method
+    -memberSelectTreeIdentifierMethod : Method
+    -memberSelectTreeType : Class<?>
+    -methodInvocationArgumentsMethod : Method
+    -methodInvocationTreeType : Class<?>
+    -newArrayTreeType : Class<?>
+    ~ExpressionTree(instance: Object)
+    ~getArrayExpression() List<? extends ExpressionTree>
+    ~getFactoryValue() Object
+    ~getKind() String
+    ~getLiteralValue() Object
+    ~getSelectedMember() Member
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ExpressionTree_Member["ExpressionTree.Member"] {
+    -expression : String
+    -identifier : String
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_JavaCompilerFieldValuesParser["JavaCompilerFieldValuesParser"] {
+    -trees : Trees
+    +JavaCompilerFieldValuesParser(env: ProcessingEnvironment)
+    +getFieldValues(element: TypeElement) Map<String, Object>
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_JavaCompilerFieldValuesParser_FieldCollector["JavaCompilerFieldValuesParser.FieldCollector"] {
+    -DATA_SIZE_OF : String
+    -DATA_SIZE_SUFFIX : Map<String, String>
+    -DEFAULT_TYPE_VALUES : Map<Class<?>, Object>
+    -DURATION_OF : String
+    -DURATION_SUFFIX : Map<String, String>
+    -PERIOD_OF : String
+    -PERIOD_SUFFIX : Map<String, String>
+    -WELL_KNOWN_STATIC_FINALS : Map<String, Object>
+    -WRAPPER_TYPES : Map<String, Class<?>>
+    -fieldValues : Map<String, Object>
+    -staticFinals : Map<String, Object>
+    -getFactoryValue(expression: ExpressionTree, factoryValue: Object) Object
+    -getFactoryValue(expression: ExpressionTree, factoryValue: Object, prefix: String, suffixMapping: Map<String, String>) Object
+    ~getFieldValues() Map<String, Object>
+    -getValue(variable: VariableTree) Object
+    -getValue(variableType: String, expression: ExpressionTree, defaultValue: Object) Object
+    +visitVariable(variable: VariableTree)
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_JavaCompilerFieldValuesProcessorTests["JavaCompilerFieldValuesProcessorTests"] {
+    #createProcessor(env: ProcessingEnvironment) FieldValuesParser
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ReflectionWrapper["ReflectionWrapper"] {
+    -instance : Object
+    -type : Class<?>
+    ~ReflectionWrapper(type: String, instance: Object)
+    #findClass(classLoader: ClassLoader, name: String) Class<?>
+    #findClass(name: String) Class<?>
+    #findMethod(name: String) Method
+    #findMethod(type: Class<?>, name: String) Method
+    #getInstance() Object
+    +toString() String
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Tree["Tree"] {
+    -acceptMethod : Method
+    -getClassTreeMembers : Method
+    -treeVisitorType : Class<?>
+    ~Tree(instance: Object)
+    ~accept(visitor: TreeVisitor)
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Tree_TreeVisitorInvocationHandler["Tree.TreeVisitorInvocationHandler"] {
+    -treeVisitor : TreeVisitor
+    ~TreeVisitorInvocationHandler(treeVisitor: TreeVisitor)
+    +invoke(proxy: Object, method: Method, args: Object[]) Object
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_TreeVisitor["TreeVisitor"] {
+    <<interface>>
+    ~visitVariable(variable: VariableTree)
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Trees["Trees"] {
+    -Trees(instance: Object)
+    ~getTree(element: Element) Tree
+    ~instance(env: ProcessingEnvironment) Trees
+    -unwrap(wrapper: ProcessingEnvironment) ProcessingEnvironment
+  }
+  class java_org_springframework_boot_configurationprocessor_fieldvalues_javac_VariableTree["VariableTree"] {
+    ~VariableTree(instance: Object)
+    ~getInitializer() ExpressionTree
+    ~getModifierFlags() Set<Modifier>
+    ~getName() String
+    ~getType() String
+  }
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ExpressionTree --|> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ReflectionWrapper
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_JavaCompilerFieldValuesParser --> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Trees : trees
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_JavaCompilerFieldValuesParser_FieldCollector ..|> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_TreeVisitor
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Tree --|> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ReflectionWrapper
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Tree_TreeVisitorInvocationHandler --> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_TreeVisitor : treeVisitor
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_Trees --|> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ReflectionWrapper
+  java_org_springframework_boot_configurationprocessor_fieldvalues_javac_VariableTree --|> java_org_springframework_boot_configurationprocessor_fieldvalues_javac_ReflectionWrapper

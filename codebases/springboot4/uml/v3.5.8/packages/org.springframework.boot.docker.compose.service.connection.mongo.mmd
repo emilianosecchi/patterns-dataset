@@ -1,0 +1,37 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_mongo_MongoDockerComposeConnectionDetailsFactory["MongoDockerComposeConnectionDetailsFactory"] {
+    -MONGODB_CONTAINER_NAMES : String[]
+    -MONGODB_PORT : int
+    #MongoDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) MongoDockerComposeConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mongo_MongoDockerComposeConnectionDetailsFactory_MongoDockerComposeConnectionDetails["MongoDockerComposeConnectionDetailsFactory.MongoDockerComposeConnectionDetails"] {
+    -connectionString : ConnectionString
+    ~MongoDockerComposeConnectionDetails(service: RunningService)
+    -buildConnectionString(service: RunningService) ConnectionString
+    +getConnectionString() ConnectionString
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mongo_MongoDockerComposeConnectionDetailsFactoryIntegrationTests["MongoDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetailsWithDatabase(connectionDetails: MongoConnectionDetails, database: String)
+    ~runCreatesConnectionDetails(connectionDetails: MongoConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: MongoConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mongo_MongoEnvironment["MongoEnvironment"] {
+    -database : String
+    -password : String
+    -username : String
+    ~MongoEnvironment(env: Map<String, String>)
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mongo_MongoEnvironmentTests["MongoEnvironmentTests"] {
+    ~createWhenMonoInitdbRootPasswordFileSetThrowsException()
+    ~createWhenMonoInitdbRootUsernameFileSetThrowsException()
+    ~getDatabaseWhenHasMongoInitdbDatabaseSet()
+    ~getDatabaseWhenHasNoMongoInitdbDatabaseSet()
+    ~getPasswordWhenHasMongoInitdbRootPasswordSet()
+    ~getPasswordWhenHasNoMongoInitdbRootPasswordSet()
+    ~getUsernameWhenHasMongoInitdbRootUsernameSet()
+    ~getUsernameWhenHasNoMongoInitdbRootUsernameSet()
+  }

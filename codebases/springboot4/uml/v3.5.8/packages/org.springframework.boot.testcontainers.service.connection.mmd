@@ -1,0 +1,341 @@
+classDiagram
+  class java_org_springframework_boot_testcontainers_service_connection_BeanOrigin["BeanOrigin"] {
+    -beanName : String
+    -resourceDescription : String
+    ~BeanOrigin(beanName: String, beanDefinition: BeanDefinition)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrar["ConnectionDetailsRegistrar"] {
+    -beanFactory : ListableBeanFactory
+    -connectionDetailsFactories : ConnectionDetailsFactories
+    -logger : Log
+    ~ConnectionDetailsRegistrar(beanFactory: ListableBeanFactory, connectionDetailsFactories: ConnectionDetailsFactories)
+    -getBeanName(source: ContainerConnectionSource<?>, connectionDetails: ConnectionDetails) String
+    -registerBeanDefinition(registry: BeanDefinitionRegistry, source: ContainerConnectionSource<?>, connectionDetailsType: Class<?>, connectionDetails: ConnectionDetails)
+    ~registerBeanDefinitions(registry: BeanDefinitionRegistry, source: ContainerConnectionSource<?>)
+    ~registerBeanDefinitions(registry: BeanDefinitionRegistry, sources: Collection<ContainerConnectionSource<?>>)
+    -rethrowConnectionDetails(source: ContainerConnectionSource<?>, ex: RuntimeException, exceptionFactory: BiFunction<String, Throwable, RuntimeException>)
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrar_ServiceConnectionBeanRegistrationExcludeFilter["ConnectionDetailsRegistrar.ServiceConnectionBeanRegistrationExcludeFilter"] {
+    +isExcludedFromAotProcessing(registeredBean: RegisteredBean) boolean
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrarTests["ConnectionDetailsRegistrarTests"] {
+    -annotation : MergedAnnotation<ServiceConnection>
+    -container : PostgreSQLContainer<?>
+    -factories : ConnectionDetailsFactories
+    -origin : Origin
+    -source : ContainerConnectionSource<?>
+    ~registerBeanDefinitionsRegistersDefinition()
+    ~registerBeanDefinitionsWhenConnectionDetailsFactoryNotFoundAndNoConnectionNameThrowsExceptionWithBetterMessage()
+    ~registerBeanDefinitionsWhenConnectionDetailsNotFoundExceptionAndNoConnectionNameThrowsExceptionWithBetterMessage()
+    ~registerBeanDefinitionsWhenExistingBeanSkipsRegistration()
+    ~setup()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrarTests_CustomTestConnectionDetails["ConnectionDetailsRegistrarTests.CustomTestConnectionDetails"]
+  class java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrarTests_TestConnectionDetails["ConnectionDetailsRegistrarTests.TestConnectionDetails"]
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory["ContainerConnectionDetailsFactory"] {
+    <<abstract>>
+    #ANY_CONNECTION_NAME : String
+    -connectionNames : List<String>
+    -requiredClassNames : String[]
+    #ContainerConnectionDetailsFactory()
+    #ContainerConnectionDetailsFactory(connectionName: String)
+    #ContainerConnectionDetailsFactory(connectionNames: List<String>)
+    +getConnectionDetails(source: ContainerConnectionSource<C>) D
+    #getContainerConnectionDetails(source: ContainerConnectionSource<C>) D
+    -hasRequiredClasses() boolean
+    -resolveGenerics() Class<?>[]
+    #sourceAccepts(source: ContainerConnectionSource<C>, requiredContainerType: Class<?>, requiredConnectionDetailsType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory_ContainerConnectionDetails["ContainerConnectionDetailsFactory.ContainerConnectionDetails"] {
+    -container : C
+    -source : ContainerConnectionSource<C>
+    -sslBundle : SslBundle
+    #ContainerConnectionDetails(source: ContainerConnectionSource<C>)
+    +afterPropertiesSet()
+    #getContainer() C
+    +getOrigin() Origin
+    #getSslBundle() SslBundle
+    #hasAnnotation(annotationType: Class<? extends Annotation>) boolean
+    +setApplicationContext(applicationContext: ApplicationContext)
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory_ContainerConnectionDetailsFactoriesRuntimeHints["ContainerConnectionDetailsFactory.ContainerConnectionDetailsFactoriesRuntimeHints"] {
+    -logger : Log
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -requiredClassNames(connectionDetailsFactory: ConnectionDetailsFactory<?, ?>) Stream<String>
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryHints["ContainerConnectionDetailsFactoryHints"] {
+    -ContainerConnectionDetailsFactoryHints()
+    +getRegisteredHints(classLoader: ClassLoader) RuntimeHints
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests["ContainerConnectionDetailsFactoryTests"] {
+    -annotation : MergedAnnotation<ServiceConnection>
+    -beanNameSuffix : String
+    -container : PostgreSQLContainer<?>
+    -origin : Origin
+    -source : ContainerConnectionSource<?>
+    ~creatingFactoryWithEmptyNamesThrows()
+    ~creatingFactoryWithNullNamesThrows()
+    -getConnectionDetails(factory: ConnectionDetailsFactory<?, ?>, source: ContainerConnectionSource<?>) TestContainerConnectionDetails
+    ~getConnectionDetailsHasOrigin()
+    ~getConnectionDetailsWhenContainerTypeDoesNotMatchReturnsNull()
+    ~getConnectionDetailsWhenTypesMatchAndNameRestrictionDoesNotMatchReturnsNull()
+    ~getConnectionDetailsWhenTypesMatchAndNameRestrictionMatchesReturnsDetails()
+    ~getConnectionDetailsWhenTypesMatchAndNameRestrictionsDoNotMatchReturnsNull()
+    ~getConnectionDetailsWhenTypesMatchAndNameRestrictionsMatchReturnsDetails()
+    ~getConnectionDetailsWhenTypesMatchAndNoNameRestrictionReturnsDetails()
+    ~getContainerWhenInitializedReturnsSuppliedContainer()
+    ~getContainerWhenNotInitializedThrowsException()
+    ~setup()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests_TestContainerConnectionDetailsFactory["ContainerConnectionDetailsFactoryTests.TestContainerConnectionDetailsFactory"] {
+    ~TestContainerConnectionDetailsFactory()
+    ~TestContainerConnectionDetailsFactory(connectionName: String)
+    ~TestContainerConnectionDetailsFactory(connectionNames: List<String>)
+    #getContainerConnectionDetails(source: ContainerConnectionSource<JdbcDatabaseContainer<?>>) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests_TestContainerConnectionDetailsFactory_TestContainerConnectionDetails["ContainerConnectionDetailsFactoryTests.TestContainerConnectionDetailsFactory.TestContainerConnectionDetails"] {
+    -TestContainerConnectionDetails(source: ContainerConnectionSource<JdbcDatabaseContainer<?>>)
+    ~callGetContainer() JdbcDatabaseContainer<?>
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource["ContainerConnectionSource"] {
+    -annotations : MergedAnnotations
+    -beanNameSuffix : String
+    -connectionDetailsTypes : Set<Class<?>>
+    -connectionName : String
+    -containerImageName : String
+    -containerSupplier : Supplier<C>
+    -containerType : Class<C>
+    -logger : Log
+    -origin : Origin
+    -sslBundleSource : SslBundleSource
+    ~ContainerConnectionSource(beanNameSuffix: String, origin: Origin, containerType: Class<C>, containerImageName: String, annotation: MergedAnnotation<ServiceConnection>, containerSupplier: Supplier<C>, sslBundleSource: SslBundleSource, annotations: MergedAnnotations)
+    ~ContainerConnectionSource(beanNameSuffix: String, origin: Origin, containerType: Class<C>, containerImageName: String, annotation: ServiceConnection, containerSupplier: Supplier<C>, sslBundleSource: SslBundleSource, annotations: MergedAnnotations)
+    +accepts(requiredConnectionName: String, requiredContainerType: Class<?>, requiredConnectionDetailsType: Class<?>) boolean
+    ~getBeanNameSuffix() String
+    ~getConnectionDetailsTypes() Set<Class<?>>
+    ~getConnectionName() String
+    ~getContainerImageName() String
+    ~getContainerSupplier() Supplier<C>
+    -getOrDeduceConnectionName(connectionName: String, containerImageName: String) String
+    +getOrigin() Origin
+    ~getSslBundleSource() SslBundleSource
+    ~hasAnnotation(annotationType: Class<? extends Annotation>) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSourceTests["ContainerConnectionSourceTests"] {
+    -annotation : MergedAnnotation<ServiceConnection>
+    -beanNameSuffix : String
+    -container : PostgreSQLContainer<?>
+    -origin : Origin
+    -source : ContainerConnectionSource<?>
+    ~acceptsWhenContainerIsInstanceOfRequiredContainerTypeReturnsTrue()
+    ~acceptsWhenContainerIsNotInstanceOfRequiredContainerTypeReturnsFalse()
+    ~acceptsWhenRequiredConnectionDetailsTypeInAnnotationRestrictionReturnsTrue()
+    ~acceptsWhenRequiredConnectionDetailsTypeIsNotRestrictedReturnsTrue()
+    ~acceptsWhenRequiredConnectionDetailsTypeNotInAnnotationRestrictionReturnsFalse()
+    ~acceptsWhenRequiredConnectionNameDoesNotMatchNameTakenFromAnnotationReturnsFalse()
+    ~acceptsWhenRequiredConnectionNameDoesNotMatchNameTakenFromContainerReturnsFalse()
+    ~acceptsWhenRequiredConnectionNameIsUnrestrictedReturnsTrue()
+    ~acceptsWhenRequiredConnectionNameMatchesNameTakenFromAnnotationReturnsTrue()
+    ~acceptsWhenRequiredConnectionNameMatchesNameTakenFromContainerReturnsTrue()
+    ~getBeanNameSuffixReturnsBeanNameSuffix()
+    ~getContainerSupplierReturnsSupplierSupplyingContainer()
+    ~getOriginReturnsOrigin()
+    ~setup()
+    -setupSourceAnnotatedWithName(name: String)
+    -setupSourceAnnotatedWithType(type: Class<?>)
+    ~toStringReturnsSensibleString()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_FieldOrigin["FieldOrigin"] {
+    -field : Field
+    ~FieldOrigin(field: Field)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_FieldOriginTests["FieldOriginTests"] {
+    ~createWhenFieldIsNullThrowsException()
+    ~equalsAndHashCode()
+    ~toStringReturnsSensibleString()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_FieldOriginTests_Fields["FieldOriginTests.Fields"] {
+    ~one : String
+    ~two : String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfiguration["ServiceConnectionAutoConfiguration"] {
+    ~ServiceConnectionAutoConfiguration()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationRegistrar["ServiceConnectionAutoConfigurationRegistrar"] {
+    -beanFactory : BeanFactory
+    ~ServiceConnectionAutoConfigurationRegistrar(beanFactory: BeanFactory)
+    -createSource(beanFactory: ConfigurableListableBeanFactory, beanName: String, beanDefinition: BeanDefinition, annotations: MergedAnnotations, serviceConnection: ServiceConnection) ContainerConnectionSource<C>
+    -getBeanDefinition(beanFactory: ConfigurableListableBeanFactory, beanName: String) BeanDefinition
+    -getServiceConnections(beanFactory: ConfigurableListableBeanFactory, beanName: String, annotations: MergedAnnotations) Set<ServiceConnection>
+    -registerBeanDefinitions(beanFactory: ConfigurableListableBeanFactory, registry: BeanDefinitionRegistry)
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests["ServiceConnectionAutoConfigurationTests"] {
+    -REDIS_CONTAINER_CONNECTION_DETAILS : String
+    ~serviceConnectionBeansDoNotCauseAotProcessingToFail()
+    ~whenHasExistingAutoConfigurationRegistersReplacement()
+    ~whenHasTestcontainersBeanDefinition()
+    ~whenHasUserConfigurationDoesNotRegisterReplacement()
+    ~whenNoExistingBeansRegistersServiceConnection()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_ContainerConfiguration["ServiceConnectionAutoConfigurationTests.ContainerConfiguration"] {
+    ~redisContainer() RedisContainer
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_TestcontainerBeanDefinitionConfiguration["ServiceConnectionAutoConfigurationTests.TestcontainerBeanDefinitionConfiguration"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_TestcontainerBeanDefinitionRegistrar["ServiceConnectionAutoConfigurationTests.TestcontainerBeanDefinitionRegistrar"] {
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry, importBeanNameGenerator: BeanNameGenerator)
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_TestcontainersRootBeanDefinition["ServiceConnectionAutoConfigurationTests.TestcontainersRootBeanDefinition"] {
+    -container : RedisContainer
+    ~TestcontainersRootBeanDefinition()
+    +getAnnotations() MergedAnnotations
+    +getContainerImageName() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_UserConfiguration["ServiceConnectionAutoConfigurationTests.UserConfiguration"] {
+    ~redisConnectionDetails() RedisConnectionDetails
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_WithNoExtraAutoConfiguration["ServiceConnectionAutoConfigurationTests.WithNoExtraAutoConfiguration"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionAutoConfigurationTests_WithRedisAutoConfiguration["ServiceConnectionAutoConfigurationTests.WithRedisAutoConfiguration"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizer["ServiceConnectionContextCustomizer"] {
+    -connectionDetailsFactories : ConnectionDetailsFactories
+    -keys : Set<CacheKey>
+    -sources : List<ContainerConnectionSource<?>>
+    ~ServiceConnectionContextCustomizer(sources: List<ContainerConnectionSource<?>>)
+    ~ServiceConnectionContextCustomizer(sources: List<ContainerConnectionSource<?>>, connectionDetailsFactories: ConnectionDetailsFactories)
+    +customizeContext(context: ConfigurableApplicationContext, mergedConfig: MergedContextConfiguration)
+    +equals(obj: Object) boolean
+    ~getSources() List<ContainerConnectionSource<?>>
+    +hashCode() int
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizer_CacheKey["ServiceConnectionContextCustomizer.CacheKey"] {
+    -connectionDetailsTypes : Set<Class<?>>
+    -connectionName : String
+    -container : Container<?>
+    -sslBundleSource : SslBundleSource
+    ~CacheKey(source: ContainerConnectionSource<?>)
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactory["ServiceConnectionContextCustomizerFactory"] {
+    -collectSources(candidate: Class<?>, sources: List<ContainerConnectionSource<?>>)
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+    -createSource(field: Field, annotations: MergedAnnotations, serviceConnection: MergedAnnotation<ServiceConnection>) ContainerConnectionSource<?>
+    -getFieldValue(field: Field) Object
+    -isAotProcessingInProgress() boolean
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests["ServiceConnectionContextCustomizerFactoryTests"] {
+    -factory : ServiceConnectionContextCustomizerFactory
+    ~createContextCustomizerCreatesCustomizerSourceWithSensibleBeanNameSuffix()
+    ~createContextCustomizerCreatesCustomizerSourceWithSensibleOrigin()
+    ~createContextCustomizerCreatesCustomizerSourceWithSensibleToString()
+    ~createContextCustomizerWhenClassHasAnnotationOnNonConnectionFieldFailsWithHelpfulException()
+    ~createContextCustomizerWhenClassHasNonStaticServiceConnectionFailsWithHelpfulException()
+    ~createContextCustomizerWhenClassHasServiceConnectionsReturnsCustomizer()
+    ~createContextCustomizerWhenEnclosingClassHasServiceConnectionsReturnsCustomizer()
+    ~createContextCustomizerWhenImplementedInterfaceHasServiceConnectionsReturnsCustomizer()
+    ~createContextCustomizerWhenInheritedImplementedInterfaceHasServiceConnectionsReturnsCustomizer()
+    ~createContextCustomizerWhenInterfaceHasServiceConnectionsReturnsCustomizer()
+    ~createContextCustomizerWhenNoServiceConnectionsReturnsCustomizerToApplyInitializer()
+    ~createContextCustomizerWhenSuperclassHasServiceConnectionsReturnsCustomizer()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_MockContainer["ServiceConnectionContextCustomizerFactoryTests.MockContainer"] {
+    -dockerImageName : String
+    ~MockContainer()
+    ~MockContainer(dockerImageName: String)
+    +getDockerImageName() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_NoServiceConnections["ServiceConnectionContextCustomizerFactoryTests.NoServiceConnections"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_NonStaticServiceConnection["ServiceConnectionContextCustomizerFactoryTests.NonStaticServiceConnection"] {
+    -service : Container<?>
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionOnWrongFieldType["ServiceConnectionContextCustomizerFactoryTests.ServiceConnectionOnWrongFieldType"] {
+    -service2 : InputStream
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnections["ServiceConnectionContextCustomizerFactoryTests.ServiceConnections"] {
+    -service1 : Container<?>
+    -service2 : Container<?>
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnections_NestedClass["ServiceConnectionContextCustomizerFactoryTests.ServiceConnections.NestedClass"] {
+    -service3 : Container<?>
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsImpl["ServiceConnectionContextCustomizerFactoryTests.ServiceConnectionsImpl"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsImplSubclass["ServiceConnectionContextCustomizerFactoryTests.ServiceConnectionsImplSubclass"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsInterface["ServiceConnectionContextCustomizerFactoryTests.ServiceConnectionsInterface"] {
+    <<interface>>
+    ~service1 : Container<?>
+    ~service2 : Container<?>
+    ~dummy()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsSubclass["ServiceConnectionContextCustomizerFactoryTests.ServiceConnectionsSubclass"]
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_SingleServiceConnection["ServiceConnectionContextCustomizerFactoryTests.SingleServiceConnection"] {
+    -service1 : GenericContainer<?>
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerTests["ServiceConnectionContextCustomizerTests"] {
+    -annotation : MergedAnnotation<ServiceConnection>
+    -container : PostgreSQLContainer<?>
+    -factories : ConnectionDetailsFactories
+    -origin : Origin
+    -source : ContainerConnectionSource<?>
+    ~customizeContextRegistersServiceConnections()
+    ~equalsAndHashCode()
+    ~setup()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerTests_TestJdbcConnectionDetails["ServiceConnectionContextCustomizerTests.TestJdbcConnectionDetails"] {
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionStartsConnectionOnceIntegrationTests["ServiceConnectionStartsConnectionOnceIntegrationTests"] {
+    ~postgres : StartCountingPostgreSQLContainer
+    ~startedOnlyOnce()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionStartsConnectionOnceIntegrationTests_StartCountingPostgreSQLContainer["ServiceConnectionStartsConnectionOnceIntegrationTests.StartCountingPostgreSQLContainer"] {
+    ~startCount : AtomicInteger
+    ~StartCountingPostgreSQLContainer(dockerImageName: DockerImageName)
+    +start()
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionStartsConnectionOnceIntegrationTests_TestConfiguration["ServiceConnectionStartsConnectionOnceIntegrationTests.TestConfiguration"]
+  class java_org_springframework_boot_testcontainers_service_connection_SslBundleSource["SslBundleSource"] {
+    -jksKeyStore : JksKeyStore
+    -jksTrustStore : JksTrustStore
+    -pemKeyStore : PemKeyStore
+    -pemTrustStore : PemTrustStore
+    -ssl : Ssl
+    ~get(annotations: MergedAnnotations) SslBundleSource
+    ~get(beanFactory: ListableBeanFactory, beanName: String, annotations: MergedAnnotations) SslBundleSource
+    -getAnnotation(beanFactory: ListableBeanFactory, beanName: String, annotations: MergedAnnotations, annotationType: Class<A>) A
+    ~getSslBundle() SslBundle
+    -jksKeyStoreDetails() JksSslStoreDetails
+    -jksTrustStoreDetails() JksSslStoreDetails
+    -nullIfEmpty(array: String[]) String[]
+    -nullIfEmpty(string: String) String
+    -pemKeyStoreDetails() PemSslStoreDetails
+    -pemTrustStoreDetails() PemSslStoreDetails
+    -stores() SslStoreBundle
+  }
+  class java_org_springframework_boot_testcontainers_service_connection_TestContainerConnectionSource["TestContainerConnectionSource"] {
+    -TestContainerConnectionSource()
+    +create(beanNameSuffix: String, origin: Origin, containerType: Class<C>, containerImageName: String, annotation: MergedAnnotation<ServiceConnection>, containerSupplier: Supplier<C>) ContainerConnectionSource<C>
+  }
+  java_org_springframework_boot_testcontainers_service_connection_ConnectionDetailsRegistrarTests --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : source
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory_ContainerConnectionDetails --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : source
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : source
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests_TestContainerConnectionDetailsFactory --|> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactoryTests_TestContainerConnectionDetailsFactory_TestContainerConnectionDetails --|> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionDetailsFactory_ContainerConnectionDetails
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource --> java_org_springframework_boot_testcontainers_service_connection_SslBundleSource : sslBundleSource
+  java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSourceTests --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : source
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizer --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : sources
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests --* java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactory : factory
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsImpl ..|> java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsInterface
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsImplSubclass --|> java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsImpl
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnectionsSubclass --|> java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerFactoryTests_ServiceConnections
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionContextCustomizerTests --> java_org_springframework_boot_testcontainers_service_connection_ContainerConnectionSource : source
+  java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionStartsConnectionOnceIntegrationTests --> java_org_springframework_boot_testcontainers_service_connection_ServiceConnectionStartsConnectionOnceIntegrationTests_StartCountingPostgreSQLContainer : postgres

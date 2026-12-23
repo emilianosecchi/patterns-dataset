@@ -1,0 +1,97 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor["AutoConfigureAnnotationProcessor"] {
+    #PROPERTIES_PATH : String
+    -properties : Map<String, String>
+    -propertyGenerators : List<PropertyGenerator>
+    +AutoConfigureAnnotationProcessor()
+    -addAutoConfigurePropertyGenerators(generators: List<PropertyGenerator>)
+    -addConditionPropertyGenerators(generators: List<PropertyGenerator>)
+    -getAnnotation(element: Element, type: String) AnnotationMirror
+    #getPropertyGenerators() List<PropertyGenerator>
+    +getSupportedSourceVersion() SourceVersion
+    -getValues(generator: PropertyGenerator, annotationName: String, annotation: AnnotationMirror) List<Object>
+    +process(annotations: Set<? extends TypeElement>, roundEnv: RoundEnvironment) boolean
+    -process(roundEnv: RoundEnvironment, generator: PropertyGenerator)
+    -processElement(element: Element, generator: PropertyGenerator, annotationName: String)
+    -writeProperties()
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_AbstractValueExtractor["AutoConfigureAnnotationProcessor.AbstractValueExtractor"] {
+    <<abstract>>
+    -extractValue(value: Object) Object
+    #extractValues(annotationValue: AnnotationValue) Stream<Object>
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_NamedValuesExtractor["AutoConfigureAnnotationProcessor.NamedValuesExtractor"] {
+    -names : Set<String>
+    ~NamedValuesExtractor()
+    +getValues(annotation: AnnotationMirror) List<Object>
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_OnBeanConditionValueExtractor["AutoConfigureAnnotationProcessor.OnBeanConditionValueExtractor"] {
+    +getValues(annotation: AnnotationMirror) List<Object>
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_OnClassConditionValueExtractor["AutoConfigureAnnotationProcessor.OnClassConditionValueExtractor"] {
+    ~OnClassConditionValueExtractor()
+    -compare(o1: Object, o2: Object) int
+    +getValues(annotation: AnnotationMirror) List<Object>
+    -isSpringClass(type: String) boolean
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_PropertyGenerator["AutoConfigureAnnotationProcessor.PropertyGenerator"] {
+    -annotationPackage : String
+    -omitEmptyValues : boolean
+    -propertyName : String
+    -valueExtractors : Map<String, ValueExtractor>
+    -PropertyGenerator(annotationPackage: String, propertyName: String, omitEmptyValues: boolean, valueExtractors: Map<String, ValueExtractor>)
+    ~applyToProperties(properties: Map<String, String>, className: String, annotationValues: List<Object>)
+    ~getSupportedAnnotations() Set<String>
+    ~getValueExtractor(annotation: String) ValueExtractor
+    -mergeProperties(properties: Map<String, String>, key: String, value: String)
+    ~of(annotationPackage: String, propertyName: String) PropertyGenerator
+    ~of(annotationPackage: String, propertyName: String, omitEmptyValues: boolean) PropertyGenerator
+    -toCommaDelimitedString(list: List<Object>) String
+    ~withAnnotation(name: String, ValueExtractor: ValueExtractor) PropertyGenerator
+    ~withAnnotation(valueExtractor: ValueExtractor) PropertyGenerator
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_ValueExtractor["AutoConfigureAnnotationProcessor.ValueExtractor"] {
+    <<interface>>
+    ~allFrom() ValueExtractor
+    ~getValues(annotation: AnnotationMirror) List<Object>
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessorTests["AutoConfigureAnnotationProcessorTests"] {
+    ~annotatedClass()
+    ~annotatedClassWithAutoConfiguration()
+    ~annotatedClassWithAutoConfigurationMerged()
+    ~annotatedClassWithOnBeanThatHasName()
+    ~annotatedClassWithOnlyAutoConfiguration()
+    ~annotatedClassWithOrder()
+    ~annotatedMethod()
+    -compile(type: Class<?>, consumer: Consumer<Properties>)
+    -getFileContents(inputStream: InputStream) String
+    -getWrittenProperties(inputStream: InputStream) Properties
+    -process(type: Class<?>, consumer: Consumer<InputStream>)
+    ~propertiesAreFullRepeatable()
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_Elements["Elements"] {
+    -Elements()
+    -getEnclosingTypeElement(type: TypeMirror) TypeElement
+    ~getQualifiedName(element: Element) String
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_TestAutoConfigurationConfiguration["TestAutoConfigurationConfiguration"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestAutoConfigurationOnlyConfiguration["TestAutoConfigurationOnlyConfiguration"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestAutoConfigureAnnotationProcessor["TestAutoConfigureAnnotationProcessor"] {
+    +TestAutoConfigureAnnotationProcessor()
+    #getPropertyGenerators() List<PropertyGenerator>
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_TestClassConfiguration["TestClassConfiguration"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestClassConfiguration_Nested["TestClassConfiguration.Nested"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestMergedAutoConfigurationConfiguration["TestMergedAutoConfigurationConfiguration"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestMethodConfiguration["TestMethodConfiguration"] {
+    +method() Object
+  }
+  class java_org_springframework_boot_autoconfigureprocessor_TestOnBeanWithNameClassConfiguration["TestOnBeanWithNameClassConfiguration"]
+  class java_org_springframework_boot_autoconfigureprocessor_TestOrderedClassConfiguration["TestOrderedClassConfiguration"]
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor --> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_PropertyGenerator : propertyGenerators
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_AbstractValueExtractor ..|> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_ValueExtractor
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_NamedValuesExtractor --|> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_AbstractValueExtractor
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_OnBeanConditionValueExtractor --|> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_AbstractValueExtractor
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_OnClassConditionValueExtractor --|> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_NamedValuesExtractor
+  java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_PropertyGenerator --> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor_ValueExtractor : valueExtractors
+  java_org_springframework_boot_autoconfigureprocessor_TestAutoConfigureAnnotationProcessor --|> java_org_springframework_boot_autoconfigureprocessor_AutoConfigureAnnotationProcessor

@@ -1,0 +1,55 @@
+classDiagram
+  class java_smoketest_secure_webflux_CorsSampleActuatorApplicationTests["CorsSampleActuatorApplicationTests"] {
+    -webClient : WebTestClient
+    ~endpointShouldReturnUnauthorized()
+    ~preflightRequestToEndpointShouldReturnOk()
+    ~preflightRequestWhenCorsConfigInvalidShouldReturnForbidden()
+  }
+  class java_smoketest_secure_webflux_EchoHandler["EchoHandler"] {
+    +echo(request: ServerRequest) Mono<ServerResponse>
+  }
+  class java_smoketest_secure_webflux_ManagementPortSampleSecureWebFluxTests["ManagementPortSampleSecureWebFluxTests"] {
+    -managementPort : int
+    -port : int
+    -webClient : WebTestClient
+    ~actuatorPathOnMainPortShouldNotMatch()
+    -getBasicAuth() String
+    ~testHome()
+    ~testInsecureActuator()
+    ~testSecureActuator()
+  }
+  class java_smoketest_secure_webflux_ManagementPortSampleSecureWebFluxTests_SecurityConfiguration["ManagementPortSampleSecureWebFluxTests.SecurityConfiguration"] {
+    ~springSecurityFilterChain(http: ServerHttpSecurity) SecurityWebFilterChain
+  }
+  class java_smoketest_secure_webflux_SampleSecureWebFluxApplication["SampleSecureWebFluxApplication"] {
+    +main(args: String[])
+    +monoRouterFunction(echoHandler: EchoHandler) RouterFunction<ServerResponse>
+  }
+  class java_smoketest_secure_webflux_SampleSecureWebFluxApplicationTests["SampleSecureWebFluxApplicationTests"] {
+    -webClient : WebTestClient
+    ~actuatorsAccessibleOnLogin()
+    -getBasicAuth() String
+    ~healthInsecureByDefault()
+    ~otherActuatorsSecureByDefault()
+    ~userDefinedMappingsAccessibleOnLogin()
+    ~userDefinedMappingsSecureByDefault()
+  }
+  class java_smoketest_secure_webflux_SampleSecureWebFluxCustomSecurityTests["SampleSecureWebFluxCustomSecurityTests"] {
+    -webClient : WebTestClient
+    ~actuatorExcludedFromEndpointRequestMatcher()
+    ~actuatorLinksIsSecure()
+    ~actuatorsAccessibleOnCorrectLogin()
+    ~actuatorsSecuredByRole()
+    -getBasicAuth() String
+    -getBasicAuthForAdmin() String
+    ~healthDoesNotRequireAuthentication()
+    ~staticResourceShouldBeAccessible()
+    ~userDefinedMappingsSecure()
+  }
+  class java_smoketest_secure_webflux_SampleSecureWebFluxCustomSecurityTests_SecurityConfiguration["SampleSecureWebFluxCustomSecurityTests.SecurityConfiguration"] {
+    ~springSecurityFilterChain(http: ServerHttpSecurity) SecurityWebFilterChain
+    ~userDetailsService() MapReactiveUserDetailsService
+  }
+  class java_smoketest_secure_webflux_WelcomeController["WelcomeController"] {
+    +welcome(principal: Principal) String
+  }

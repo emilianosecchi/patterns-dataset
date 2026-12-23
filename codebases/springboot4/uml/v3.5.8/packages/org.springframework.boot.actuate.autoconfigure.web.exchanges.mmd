@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfiguration["HttpExchangesAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfiguration_ReactiveHttpExchangesConfiguration["HttpExchangesAutoConfiguration.ReactiveHttpExchangesConfiguration"] {
+    ~httpExchangesWebFilter(repository: HttpExchangeRepository, properties: HttpExchangesProperties) HttpExchangesWebFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfiguration_ServletHttpExchangesConfiguration["HttpExchangesAutoConfiguration.ServletHttpExchangesConfiguration"] {
+    ~httpExchangesFilter(repository: HttpExchangeRepository, properties: HttpExchangesProperties) HttpExchangesFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests["HttpExchangesAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~autoConfigurationIsDisabledByDefault()
+    ~autoConfigurationIsEnabledWhenHttpExchangeRepositoryBeanPresent()
+    ~backsOffWhenNotRecording()
+    ~configuresServletFilter()
+    ~usesUserProvidedServletFilter()
+    ~usesUserProvidedWebFilterWhenReactiveContext()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomFilterConfiguration["HttpExchangesAutoConfigurationTests.CustomFilterConfiguration"] {
+    ~customWebFilter(repository: HttpExchangeRepository, includes: Set<Include>) CustomHttpExchangesFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomHttpExchangesFilter["HttpExchangesAutoConfigurationTests.CustomHttpExchangesFilter"] {
+    -CustomHttpExchangesFilter(repository: HttpExchangeRepository, includes: Set<Include>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomHttpExchangesRepository["HttpExchangesAutoConfigurationTests.CustomHttpExchangesRepository"] {
+    +add(exchange: HttpExchange)
+    +findAll() List<HttpExchange>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomHttpExchangesRepositoryConfiguration["HttpExchangesAutoConfigurationTests.CustomHttpExchangesRepositoryConfiguration"] {
+    ~customRepository() CustomHttpExchangesRepository
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomHttpExchangesWebFilter["HttpExchangesAutoConfigurationTests.CustomHttpExchangesWebFilter"] {
+    -CustomHttpExchangesWebFilter(repository: HttpExchangeRepository, includes: Set<Include>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesAutoConfigurationTests_CustomWebFilterConfiguration["HttpExchangesAutoConfigurationTests.CustomWebFilterConfiguration"] {
+    ~customWebFilter(repository: HttpExchangeRepository, properties: HttpExchangesProperties) CustomHttpExchangesWebFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesEndpointAutoConfiguration["HttpExchangesEndpointAutoConfiguration"] {
+    +httpExchangesEndpoint(exchangeRepository: HttpExchangeRepository) HttpExchangesEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesEndpointAutoConfigurationTests["HttpExchangesEndpointAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~endpointBacksOffWhenRepositoryIsNotAvailable()
+    ~runWhenEnabledPropertyIsFalseShouldNotHaveEndpointBean()
+    ~runWhenNotExposedShouldNotHaveEndpointBean()
+    ~runWhenRepositoryBeanAvailableShouldHaveEndpointBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesEndpointAutoConfigurationTests_HttpExchangeRepositoryConfiguration["HttpExchangesEndpointAutoConfigurationTests.HttpExchangeRepositoryConfiguration"] {
+    ~customHttpExchangeRepository() InMemoryHttpExchangeRepository
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesEndpointDocumentationTests["HttpExchangesEndpointDocumentationTests"] {
+    -repository : HttpExchangeRepository
+    ~httpExchanges()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesEndpointDocumentationTests_TestConfiguration["HttpExchangesEndpointDocumentationTests.TestConfiguration"] {
+    ~httpExchangesEndpoint(repository: HttpExchangeRepository) HttpExchangesEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesProperties["HttpExchangesProperties"] {
+    -recording : Recording
+    +getRecording() Recording
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesProperties_Recording["HttpExchangesProperties.Recording"] {
+    -include : Set<Include>
+    +getInclude() Set<Include>
+    +setInclude(include: Set<Include>)
+  }
+  java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesProperties --* java_org_springframework_boot_actuate_autoconfigure_web_exchanges_HttpExchangesProperties_Recording : recording

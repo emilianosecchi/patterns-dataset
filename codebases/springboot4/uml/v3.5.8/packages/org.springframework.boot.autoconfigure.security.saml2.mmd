@@ -1,0 +1,190 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_saml2_RegistrationConfiguredCondition["RegistrationConfiguredCondition"] {
+    -PROPERTY : String
+    -STRING_REGISTRATION_MAP : Bindable<Map<String, Registration>>
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getRegistrations(environment: Environment) Map<String, Registration>
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2LoginConfiguration["Saml2LoginConfiguration"] {
+    ~samlSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyAutoConfiguration["Saml2RelyingPartyAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyAutoConfigurationTests["Saml2RelyingPartyAutoConfigurationTests"] {
+    -PREFIX : String
+    -contextRunner : WebApplicationContextRunner
+    ~autoConfigurationShouldBeConditionalOnRelyingPartyRegistrationRepositoryClass()
+    ~autoConfigurationShouldBeConditionalOnServletWebApplication()
+    -autoConfigurationWhenSignRequestsFalseAndNoSigningCredentialsShouldNotThrowException()
+    -autoConfigurationWhenSignRequestsTrueAndNoSigningCredentialsShouldThrowException()
+    ~autoconfigurationShouldQueryAssertingPartyMetadataWhenMetadataUrlIsPresent()
+    ~autoconfigurationShouldUseBindingFromMetadataUrlIfPresent()
+    ~autoconfigurationWhenMetadataUrlAndPropertyPresentShouldUseBindingFromProperty()
+    ~autoconfigurationWhenMultipleProvidersAndNoSpecifiedEntityId()
+    ~autoconfigurationWhenMultipleProvidersAndSpecifiedEntityId()
+    -autoconfigurationWhenNoMetadataUrlOrPropertyPresentShouldUseRedirectBinding()
+    -autoconfigurationWithInvalidCertificateShouldFail()
+    ~autoconfigurationWithInvalidPrivateKeyShouldFail()
+    -getFilterChainProxy(filter: Filter) FilterChainProxy
+    -getPropertyValues() String[]
+    -getPropertyValuesWithoutSigningCredentials(signRequests: boolean) String[]
+    -getPropertyValuesWithoutSsoBinding() String[]
+    -getSecurityFilterChain(context: AssertableWebApplicationContext) SecurityFilterChain
+    -hasSecurityFilter(context: AssertableWebApplicationContext, filter: Class<? extends Filter>) boolean
+    -relyingPartyRegistrationRepositoryBeanShouldBeCreatedWhenPropertiesPresent()
+    ~relyingPartyRegistrationRepositoryBeanShouldNotBeCreatedWhenPropertiesAbsent()
+    ~relyingPartyRegistrationRepositoryShouldBeConditionalOnMissingBean()
+    -samlLoginShouldBackOffWhenASecurityFilterChainBeanIsPresent()
+    -samlLoginShouldBeConfigured()
+    -samlLoginShouldShouldBeConditionalOnSecurityWebFilterClass()
+    -samlLogoutShouldBeConfigured()
+    -setupMockResponse(server: MockWebServer, resourceBody: Resource)
+    ~signRequestShouldApplyIfMetadataUriIsSet()
+    -testMultipleProviders(specifiedEntityId: String, expected: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyAutoConfigurationTests_RegistrationRepositoryConfiguration["Saml2RelyingPartyAutoConfigurationTests.RegistrationRepositoryConfiguration"] {
+    ~testRegistrationRepository() RelyingPartyRegistrationRepository
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyAutoConfigurationTests_TestSecurityFilterChainConfig["Saml2RelyingPartyAutoConfigurationTests.TestSecurityFilterChainConfig"] {
+    ~testSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyAutoConfigurationTests_WebSecurityEnablerConfiguration["Saml2RelyingPartyAutoConfigurationTests.WebSecurityEnablerConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties["Saml2RelyingPartyProperties"] {
+    -registration : Map<String, Registration>
+    +getRegistration() Map<String, Registration>
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty["Saml2RelyingPartyProperties.AssertingParty"] {
+    -entityId : String
+    -metadataUri : String
+    -singlelogout : Singlelogout
+    -singlesignon : Singlesignon
+    -verification : Verification
+    +getEntityId() String
+    +getMetadataUri() String
+    +getSinglelogout() Singlelogout
+    +getSinglesignon() Singlesignon
+    +getVerification() Verification
+    +setEntityId(entityId: String)
+    +setMetadataUri(metadataUri: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty_Singlesignon["Saml2RelyingPartyProperties.AssertingParty.Singlesignon"] {
+    -binding : Saml2MessageBinding
+    -signRequest : Boolean
+    -url : String
+    +getBinding() Saml2MessageBinding
+    +getSignRequest() Boolean
+    +getUrl() String
+    +isSignRequest() boolean
+    +setBinding(binding: Saml2MessageBinding)
+    +setSignRequest(signRequest: Boolean)
+    +setUrl(url: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty_Verification["Saml2RelyingPartyProperties.AssertingParty.Verification"] {
+    -credentials : List<Credential>
+    +getCredentials() List<Credential>
+    +setCredentials(credentials: List<Credential>)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty_Verification_Credential["Saml2RelyingPartyProperties.AssertingParty.Verification.Credential"] {
+    -certificate : Resource
+    +getCertificateLocation() Resource
+    +setCertificateLocation(certificate: Resource)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Decryption["Saml2RelyingPartyProperties.Decryption"] {
+    -credentials : List<Credential>
+    +getCredentials() List<Credential>
+    +setCredentials(credentials: List<Credential>)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Decryption_Credential["Saml2RelyingPartyProperties.Decryption.Credential"] {
+    -certificateLocation : Resource
+    -privateKeyLocation : Resource
+    +getCertificateLocation() Resource
+    +getPrivateKeyLocation() Resource
+    +setCertificateLocation(certificate: Resource)
+    +setPrivateKeyLocation(privateKey: Resource)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration["Saml2RelyingPartyProperties.Registration"] {
+    -acs : Acs
+    -assertingparty : AssertingParty
+    -decryption : Decryption
+    -entityId : String
+    -nameIdFormat : String
+    -signing : Signing
+    -singlelogout : Singlelogout
+    +getAcs() Acs
+    +getAssertingparty() AssertingParty
+    +getDecryption() Decryption
+    +getEntityId() String
+    +getNameIdFormat() String
+    +getSigning() Signing
+    +getSinglelogout() Singlelogout
+    +setEntityId(entityId: String)
+    +setNameIdFormat(nameIdFormat: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration_Acs["Saml2RelyingPartyProperties.Registration.Acs"] {
+    -binding : Saml2MessageBinding
+    -location : String
+    +getBinding() Saml2MessageBinding
+    +getLocation() String
+    +setBinding(binding: Saml2MessageBinding)
+    +setLocation(location: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration_Signing["Saml2RelyingPartyProperties.Registration.Signing"] {
+    -credentials : List<Credential>
+    +getCredentials() List<Credential>
+    +setCredentials(credentials: List<Credential>)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration_Signing_Credential["Saml2RelyingPartyProperties.Registration.Signing.Credential"] {
+    -certificateLocation : Resource
+    -privateKeyLocation : Resource
+    +getCertificateLocation() Resource
+    +getPrivateKeyLocation() Resource
+    +setCertificateLocation(certificate: Resource)
+    +setPrivateKeyLocation(privateKey: Resource)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Singlelogout["Saml2RelyingPartyProperties.Singlelogout"] {
+    -binding : Saml2MessageBinding
+    -responseUrl : String
+    -url : String
+    +getBinding() Saml2MessageBinding
+    +getResponseUrl() String
+    +getUrl() String
+    +setBinding(binding: Saml2MessageBinding)
+    +setResponseUrl(responseUrl: String)
+    +setUrl(url: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyPropertiesTests["Saml2RelyingPartyPropertiesTests"] {
+    -properties : Saml2RelyingPartyProperties
+    -bind(map: Map<String, String>)
+    -bind(name: String, value: String)
+    ~customizeAssertingPartyMetadataUri()
+    ~customizeNameIdFormat()
+    ~customizeRelyingPartyEntityId()
+    ~customizeRelyingPartyEntityIdDefaultsToServiceProviderMetadata()
+    ~customizeSsoBinding()
+    ~customizeSsoSignRequests()
+    ~customizeSsoSignRequestsIsNullByDefault()
+    ~customizeSsoUrl()
+  }
+  class java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyRegistrationConfiguration["Saml2RelyingPartyRegistrationConfiguration"] {
+    -asDecryptionCredential(properties: Decryption.Credential) Saml2X509Credential
+    -asRegistration(entry: Map.Entry<String, Registration>) RelyingPartyRegistration
+    -asRegistration(id: String, properties: Registration) RelyingPartyRegistration
+    -asSigningCredential(properties: Signing.Credential) Saml2X509Credential
+    -asVerificationCredential(properties: Verification.Credential) Saml2X509Credential
+    -createBuilderUsingMetadata(properties: AssertingParty) RelyingPartyRegistration.Builder
+    -getEntityId(candidate: RelyingPartyRegistration.Builder) Object
+    -mapAssertingParty(assertingParty: AssertingParty) Consumer<AssertingPartyMetadata.Builder<?>>
+    -readCertificate(location: Resource) X509Certificate
+    -readPrivateKey(location: Resource) RSAPrivateKey
+    ~relyingPartyRegistrationRepository(properties: Saml2RelyingPartyProperties) RelyingPartyRegistrationRepository
+    -validateSigningCredentials(properties: Registration, signRequest: boolean)
+  }
+  java_org_springframework_boot_autoconfigure_security_saml2_RegistrationConfiguredCondition --> java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration : STRING_REGISTRATION_MAP
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty_Singlesignon : singlesignon
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty_Verification : verification
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Singlelogout : singlelogout
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_AssertingParty : assertingparty
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Decryption : decryption
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration_Acs : acs
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration_Signing : signing
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Registration --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties_Singlelogout : singlelogout
+  java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyPropertiesTests --* java_org_springframework_boot_autoconfigure_security_saml2_Saml2RelyingPartyProperties : properties

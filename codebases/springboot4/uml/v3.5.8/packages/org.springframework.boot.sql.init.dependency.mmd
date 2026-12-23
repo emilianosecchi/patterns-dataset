@@ -1,0 +1,122 @@
+classDiagram
+  class java_org_springframework_boot_sql_init_dependency_AbstractBeansOfTypeDatabaseInitializerDetector["AbstractBeansOfTypeDatabaseInitializerDetector"] {
+    <<abstract>>
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    #getDatabaseInitializerBeanTypes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_sql_init_dependency_AbstractBeansOfTypeDependsOnDatabaseInitializationDetector["AbstractBeansOfTypeDependsOnDatabaseInitializationDetector"] {
+    <<abstract>>
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    #getDependsOnDatabaseInitializationBeanTypes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_sql_init_dependency_AnnotationDependsOnDatabaseInitializationDetector["AnnotationDependsOnDatabaseInitializationDetector"] {
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+  }
+  class java_org_springframework_boot_sql_init_dependency_BeansOfTypeDetector["BeansOfTypeDetector"] {
+    -types : Set<Class<?>>
+    ~BeansOfTypeDetector(types: Set<Class<?>>)
+    ~detect(beanFactory: ListableBeanFactory) Set<String>
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurer["DatabaseInitializationDependencyConfigurer"] {
+    +registerBeanDefinitions(importingClassMetadata: AnnotationMetadata, registry: BeanDefinitionRegistry)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurer_DependsOnDatabaseInitializationPostProcessor["DatabaseInitializationDependencyConfigurer.DependsOnDatabaseInitializationPostProcessor"] {
+    -environment : Environment
+    -detectDependsOnInitializationBeanNames(beanFactory: ConfigurableListableBeanFactory) Collection<String>
+    -detectInitializerBeanNames(beanFactory: ConfigurableListableBeanFactory) InitializerBeanNames
+    -getBeanDefinition(beanName: String, beanFactory: ConfigurableListableBeanFactory) BeanDefinition
+    -getDetectors(beanFactory: ConfigurableListableBeanFactory, type: Class<T>) List<T>
+    +getOrder() int
+    -merge(source: String[], additional: Set<String>) String[]
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    +setEnvironment(environment: Environment)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurer_DependsOnDatabaseInitializationPostProcessor_InitializerBeanNames["DatabaseInitializationDependencyConfigurer.DependsOnDatabaseInitializationPostProcessor.InitializerBeanNames"] {
+    -beanNames : Set<String>
+    -byDetectorBeanNames : Map<DatabaseInitializerDetector, Set<String>>
+    -batchedBeanNames() Iterable<Set<String>>
+    -beanNames() Set<String>
+    -detected(detector: DatabaseInitializerDetector, beanName: String)
+    -isEmpty() boolean
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests["DatabaseInitializationDependencyConfigurerTests"] {
+    -environment : ConfigurableEnvironment
+    ~temp : File
+    ~beanFactoryPostProcessorHasOrderAllowingSubsequentPostProcessorsToFineTuneDependencies()
+    -performDetection(detectors: Collection<Class<?>>, contextCallback: Consumer<AnnotationConfigApplicationContext>)
+    ~resetMocks()
+    ~whenDependenciesAreConfiguredDetectedDatabaseInitializersAreInitializedInCorrectOrder()
+    ~whenDependenciesAreConfiguredThenBeansThatDependUponDatabaseInitializationDependUponDetectedDatabaseInitializers()
+    ~whenDetectorsAreCreatedThenTheEnvironmentCanBeInjected()
+    ~whenInAnAotProcessedContextDependsOnDatabaseInitializationPostProcessorDoesNothing()
+    -withAotEnabled(action: Runnable)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_ConstructorInjectionDatabaseInitializerDetector["DatabaseInitializationDependencyConfigurerTests.ConstructorInjectionDatabaseInitializerDetector"] {
+    -environment : Environment
+    ~ConstructorInjectionDatabaseInitializerDetector(environment: Environment)
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_ConstructorInjectionDependsOnDatabaseInitializationDetector["DatabaseInitializationDependencyConfigurerTests.ConstructorInjectionDependsOnDatabaseInitializationDetector"] {
+    -environment : Environment
+    ~ConstructorInjectionDependsOnDatabaseInitializationDetector(environment: Environment)
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_DependencyConfigurerConfiguration["DatabaseInitializationDependencyConfigurerTests.DependencyConfigurerConfiguration"]
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_DependsOnCaptor["DatabaseInitializationDependencyConfigurerTests.DependsOnCaptor"] {
+    ~dependsOn : Map<String, List<String>>
+    ~dependsOnCapturingPostProcessor() BeanFactoryPostProcessor
+    -storeDependsOn(name: String, beanFactory: ConfigurableListableBeanFactory)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_DetectorSpringFactoriesClassLoader["DatabaseInitializationDependencyConfigurerTests.DetectorSpringFactoriesClassLoader"] {
+    -databaseInitializerDetectors : Set<Class<DatabaseInitializerDetector>>
+    -dependsOnDatabaseInitializationDetectors : Set<Class<DependsOnDatabaseInitializationDetector>>
+    -temp : File
+    ~DetectorSpringFactoriesClassLoader(temp: File)
+    +getResources(name: String) Enumeration<URL>
+    ~register(detector: Class<?>)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockDatabaseInitializerDetector["DatabaseInitializationDependencyConfigurerTests.MockDatabaseInitializerDetector"] {
+    -instance : DatabaseInitializerDetector
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    +detectionComplete(beanFactory: ConfigurableListableBeanFactory, databaseInitializerNames: Set<String>)
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockedDependsOnDatabaseInitializationDetector["DatabaseInitializationDependencyConfigurerTests.MockedDependsOnDatabaseInitializationDetector"] {
+    -instance : DependsOnDatabaseInitializationDetector
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedLowestMockDatabaseInitializerDetector["DatabaseInitializationDependencyConfigurerTests.OrderedLowestMockDatabaseInitializerDetector"] {
+    -instance : DatabaseInitializerDetector
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    +getOrder() int
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedNearLowestMockDatabaseInitializerDetector["DatabaseInitializationDependencyConfigurerTests.OrderedNearLowestMockDatabaseInitializerDetector"] {
+    -instance : DatabaseInitializerDetector
+    +detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    +getOrder() int
+  }
+  class java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector["DatabaseInitializerDetector"] {
+    <<interface>>
+    ~detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+    ~detectionComplete(beanFactory: ConfigurableListableBeanFactory, dataSourceInitializerNames: Set<String>)
+    ~getOrder() int
+  }
+  class java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector["DependsOnDatabaseInitializationDetector"] {
+    <<interface>>
+    ~detect(beanFactory: ConfigurableListableBeanFactory) Set<String>
+  }
+  java_org_springframework_boot_sql_init_dependency_AbstractBeansOfTypeDatabaseInitializerDetector ..|> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector
+  java_org_springframework_boot_sql_init_dependency_AbstractBeansOfTypeDependsOnDatabaseInitializationDetector ..|> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector
+  java_org_springframework_boot_sql_init_dependency_AnnotationDependsOnDatabaseInitializationDetector ..|> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurer_DependsOnDatabaseInitializationPostProcessor_InitializerBeanNames --> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector : byDetectorBeanNames
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_ConstructorInjectionDatabaseInitializerDetector ..|> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_ConstructorInjectionDependsOnDatabaseInitializationDetector ..|> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_DetectorSpringFactoriesClassLoader --> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector : databaseInitializerDetectors
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_DetectorSpringFactoriesClassLoader --> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector : dependsOnDatabaseInitializationDetectors
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockDatabaseInitializerDetector --> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector : instance
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockDatabaseInitializerDetector ..|> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockedDependsOnDatabaseInitializationDetector --> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector : instance
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_MockedDependsOnDatabaseInitializationDetector ..|> java_org_springframework_boot_sql_init_dependency_DependsOnDatabaseInitializationDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedLowestMockDatabaseInitializerDetector --> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector : instance
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedLowestMockDatabaseInitializerDetector ..|> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedNearLowestMockDatabaseInitializerDetector --> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector : instance
+  java_org_springframework_boot_sql_init_dependency_DatabaseInitializationDependencyConfigurerTests_OrderedNearLowestMockDatabaseInitializerDetector ..|> java_org_springframework_boot_sql_init_dependency_DatabaseInitializerDetector

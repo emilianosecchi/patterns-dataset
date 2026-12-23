@@ -1,0 +1,94 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_socket_AbstractSocket["AbstractSocket"] {
+    +connect(endpoint: SocketAddress)
+    +connect(endpoint: SocketAddress, timeout: int)
+    +getInetAddress() InetAddress
+    +getLocalAddress() InetAddress
+    +getLocalSocketAddress() SocketAddress
+    +getRemoteSocketAddress() SocketAddress
+    +isBound() boolean
+    +isConnected() boolean
+    +shutdownInput()
+    +shutdownOutput()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_AbstractSocket_UnsupportedSocketOperationException["AbstractSocket.UnsupportedSocketOperationException"] {
+    ~UnsupportedSocketOperationException()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor["FileDescriptor"] {
+    -closedHandler : Handle
+    -closer : IntConsumer
+    -openHandle : Handle
+    -referenceCount : int
+    -status : Status
+    ~FileDescriptor(handle: int, closer: IntConsumer)
+    ~acquire() Handle
+    ~close()
+    -release()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle["FileDescriptor.Handle"] {
+    -value : int
+    -Handle(value: int)
+    +close()
+    ~intValue() int
+    ~isClosed() boolean
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Status["FileDescriptor.Status"]
+  class java_org_springframework_boot_buildpack_platform_socket_FileDescriptorTests["FileDescriptorTests"] {
+    -closedHandle : int
+    -sourceHandle : int
+    ~acquireReturnsHandle()
+    ~acquireWhenClosedReturnsClosedHandle()
+    ~acquireWhenPendingCloseReturnsClosedHandle()
+    -close(handle: int)
+    ~closeWhenHandleAcquiredClosesOnRelease()
+    ~closeWhenHandleNotAcquiredClosesImmediately()
+    ~finalizeTriggersClose()
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket["NamedPipeSocket"] {
+    -TIMEOUT : long
+    -WAIT_INTERVAL : int
+    -channel : AsynchronousFileByteChannel
+    ~NamedPipeSocket(path: String)
+    +close()
+    +connect(endpoint: SocketAddress)
+    +connect(endpoint: SocketAddress, timeout: int)
+    +get(path: String) NamedPipeSocket
+    +getInputStream() InputStream
+    +getOutputStream() OutputStream
+    -open(path: String) AsynchronousFileByteChannel
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel["NamedPipeSocket.AsynchronousFileByteChannel"] {
+    -fileChannel : AsynchronousFileChannel
+    ~AsynchronousFileByteChannel(fileChannel: AsynchronousFileChannel)
+    +close()
+    +isOpen() boolean
+    +read(dst: ByteBuffer) Future<Integer>
+    +read(dst: ByteBuffer, attachment: A, handler: CompletionHandler<Integer, ? super A>)
+    +write(src: ByteBuffer) Future<Integer>
+    +write(src: ByteBuffer, attachment: A, handler: CompletionHandler<Integer, ? super A>)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel_CompletableFutureHandler["NamedPipeSocket.AsynchronousFileByteChannel.CompletableFutureHandler"] {
+    +completed(read: Integer, attachment: Object)
+    +failed(exc: Throwable, attachment: Object)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_SleepAwaiter["NamedPipeSocket.SleepAwaiter"] {
+    +accept(path: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_WindowsAwaiter["NamedPipeSocket.WindowsAwaiter"] {
+    +accept(path: String)
+  }
+  class java_org_springframework_boot_buildpack_platform_socket_UnixDomainSocket["UnixDomainSocket"] {
+    -socketAddress : SocketAddress
+    -socketChannel : SocketChannel
+    -UnixDomainSocket(path: String)
+    +close()
+    +get(path: String) Socket
+    +getInputStream() InputStream
+    +getLocalSocketAddress() SocketAddress
+    +getOutputStream() OutputStream
+    +getRemoteSocketAddress() SocketAddress
+  }
+  java_org_springframework_boot_buildpack_platform_socket_FileDescriptor --> java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle : closedHandler
+  java_org_springframework_boot_buildpack_platform_socket_FileDescriptor --> java_org_springframework_boot_buildpack_platform_socket_FileDescriptor_Handle : openHandle
+  java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket --> java_org_springframework_boot_buildpack_platform_socket_NamedPipeSocket_AsynchronousFileByteChannel : channel
+  java_org_springframework_boot_buildpack_platform_socket_UnixDomainSocket --|> java_org_springframework_boot_buildpack_platform_socket_AbstractSocket

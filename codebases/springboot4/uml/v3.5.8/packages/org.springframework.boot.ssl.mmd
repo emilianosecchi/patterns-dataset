@@ -1,0 +1,248 @@
+classDiagram
+  class java_org_springframework_boot_ssl_AliasKeyManagerFactory["AliasKeyManagerFactory"] {
+    ~AliasKeyManagerFactory(delegate: KeyManagerFactory, alias: String, algorithm: String)
+  }
+  class java_org_springframework_boot_ssl_AliasKeyManagerFactory_AliasKeyManagerFactorySpi["AliasKeyManagerFactory.AliasKeyManagerFactorySpi"] {
+    -alias : String
+    -delegate : KeyManagerFactory
+    -AliasKeyManagerFactorySpi(delegate: KeyManagerFactory, alias: String)
+    #engineGetKeyManagers() KeyManager[]
+    #engineInit(keyStore: KeyStore, chars: char[])
+    #engineInit(managerFactoryParameters: ManagerFactoryParameters)
+    -wrap(keyManager: X509ExtendedKeyManager) AliasKeyManagerFactory.AliasX509ExtendedKeyManager
+  }
+  class java_org_springframework_boot_ssl_AliasKeyManagerFactory_AliasX509ExtendedKeyManager["AliasKeyManagerFactory.AliasX509ExtendedKeyManager"] {
+    -alias : String
+    -delegate : X509ExtendedKeyManager
+    -AliasX509ExtendedKeyManager(keyManager: X509ExtendedKeyManager, alias: String)
+    +chooseClientAlias(keyType: String[], issuers: Principal[], socket: Socket) String
+    +chooseEngineClientAlias(strings: String[], principals: Principal[], sslEngine: SSLEngine) String
+    +chooseEngineServerAlias(s: String, principals: Principal[], sslEngine: SSLEngine) String
+    +chooseServerAlias(keyType: String, issuers: Principal[], socket: Socket) String
+    +getCertificateChain(alias: String) X509Certificate[]
+    +getClientAliases(keyType: String, issuers: Principal[]) String[]
+    +getPrivateKey(alias: String) PrivateKey
+    +getServerAliases(keyType: String, issuers: Principal[]) String[]
+  }
+  class java_org_springframework_boot_ssl_AliasKeyManagerFactoryTests["AliasKeyManagerFactoryTests"] {
+    ~chooseEngineServerAliasReturnsAlias()
+  }
+  class java_org_springframework_boot_ssl_DefaultSslBundleRegistry["DefaultSslBundleRegistry"] {
+    -logger : Log
+    -registerHandlers : List<BiConsumer<String, SslBundle>>
+    -registeredBundles : Map<String, RegisteredSslBundle>
+    +DefaultSslBundleRegistry()
+    +DefaultSslBundleRegistry(name: String, bundle: SslBundle)
+    +addBundleRegisterHandler(registerHandler: BiConsumer<String, SslBundle>)
+    +addBundleUpdateHandler(name: String, updateHandler: Consumer<SslBundle>)
+    +getBundle(name: String) SslBundle
+    +getBundleNames() List<String>
+    -getRegistered(name: String) RegisteredSslBundle
+    +registerBundle(name: String, bundle: SslBundle)
+    +updateBundle(name: String, updatedBundle: SslBundle)
+  }
+  class java_org_springframework_boot_ssl_DefaultSslBundleRegistry_RegisteredSslBundle["DefaultSslBundleRegistry.RegisteredSslBundle"] {
+    -bundle : SslBundle
+    -name : String
+    -updateHandlers : List<Consumer<SslBundle>>
+    ~RegisteredSslBundle(name: String, bundle: SslBundle)
+    ~addUpdateHandler(updateHandler: Consumer<SslBundle>)
+    ~getBundle() SslBundle
+    ~update(updatedBundle: SslBundle)
+  }
+  class java_org_springframework_boot_ssl_DefaultSslBundleRegistryTests["DefaultSslBundleRegistryTests"] {
+    -bundle1 : SslBundle
+    -bundle2 : SslBundle
+    -registry : DefaultSslBundleRegistry
+    ~createWithNameAndBundleRegistersBundle()
+    ~getBundleNamesReturnsNames()
+    ~getBundleReturnsBundle()
+    ~getBundleWhenNameIsNullThrowsException()
+    ~getBundleWhenNoSuchBundleThrowsException()
+    ~registerBundleRegistersBundle()
+    ~registerBundleWhenBundleIsNullThrowsException()
+    ~registerBundleWhenNameIsNullThrowsException()
+    ~registerBundleWhenNameIsTakenThrowsException()
+    ~setUp()
+    ~shouldFailIfUpdatingNonRegisteredBundle()
+    ~shouldLogIfUpdatingBundleWithoutListeners(output: CapturedOutput)
+    ~updateBundleShouldNotifyUpdateHandlers()
+  }
+  class java_org_springframework_boot_ssl_DefaultSslManagerBundle["DefaultSslManagerBundle"] {
+    -key : SslBundleKey
+    -storeBundle : SslStoreBundle
+    ~DefaultSslManagerBundle(storeBundle: SslStoreBundle, key: SslBundleKey)
+    +getKeyManagerFactory() KeyManagerFactory
+    #getKeyManagerFactoryInstance(algorithm: String) KeyManagerFactory
+    +getTrustManagerFactory() TrustManagerFactory
+    #getTrustManagerFactoryInstance(algorithm: String) TrustManagerFactory
+  }
+  class java_org_springframework_boot_ssl_DefaultSslManagerBundleTests["DefaultSslManagerBundleTests"] {
+    -keyManagerFactory : KeyManagerFactory
+    -trustManagerFactory : TrustManagerFactory
+    ~getKeyManagerFactoryWhenHasAliasNotDeterminedInStoreThrowsException()
+    ~getKeyManagerFactoryWhenHasAliasNotInStoreThrowsException()
+    ~getKeyManagerFactoryWhenHasKeyAliasReturnsWrapped()
+    ~getKeyManagerFactoryWhenHasKeyPassword()
+    ~getKeyManagerFactoryWhenHasKeyStorePassword()
+    ~getKeyManagerFactoryWhenHasStore()
+    ~getKeyManagerFactoryWhenKeyIsNull()
+    ~getKeyManagerFactoryWhenStoreBundleIsNull()
+    ~getTrustManagerFactoryWhenHasStore()
+    ~getTrustManagerFactoryWhenStoreBundleIsNull()
+  }
+  class java_org_springframework_boot_ssl_DefaultSslManagerBundleTests_TestDefaultSslManagerBundle["DefaultSslManagerBundleTests.TestDefaultSslManagerBundle"] {
+    ~TestDefaultSslManagerBundle(storeBundle: SslStoreBundle, key: SslBundleKey)
+    #getKeyManagerFactoryInstance(algorithm: String) KeyManagerFactory
+    #getTrustManagerFactoryInstance(algorithm: String) TrustManagerFactory
+  }
+  class java_org_springframework_boot_ssl_FixedTrustManagerFactory["FixedTrustManagerFactory"] {
+    -PROVIDER : Provider
+    -FixedTrustManagerFactory(spi: FixedTrustManagersSpi, algorithm: String)
+    ~of(trustManagerFactory: TrustManagerFactory) FixedTrustManagerFactory
+  }
+  class java_org_springframework_boot_ssl_FixedTrustManagerFactory_FixedTrustManagersSpi["FixedTrustManagerFactory.FixedTrustManagersSpi"] {
+    -trustManagers : TrustManager[]
+    -FixedTrustManagersSpi(trustManagers: TrustManager[])
+    #engineGetTrustManagers() TrustManager[]
+    #engineInit(ks: KeyStore)
+    #engineInit(spec: ManagerFactoryParameters)
+  }
+  class java_org_springframework_boot_ssl_FixedTrustManagerFactoryTests["FixedTrustManagerFactoryTests"] {
+    -getDefaultTrustManagerFactory() TrustManagerFactory
+    ~shouldReturnTrustManagers()
+  }
+  class java_org_springframework_boot_ssl_NoSuchSslBundleException["NoSuchSslBundleException"] {
+    -bundleName : String
+    +NoSuchSslBundleException(bundleName: String, message: String)
+    +NoSuchSslBundleException(bundleName: String, message: String, cause: Throwable)
+    +getBundleName() String
+  }
+  class java_org_springframework_boot_ssl_NoSuchSslBundleExceptionTests["NoSuchSslBundleExceptionTests"] {
+    ~createCreatesException()
+  }
+  class java_org_springframework_boot_ssl_SslBundle["SslBundle"] {
+    <<interface>>
+    ~DEFAULT_PROTOCOL : String
+    ~createSslContext() SSLContext
+    ~getKey() SslBundleKey
+    ~getManagers() SslManagerBundle
+    ~getOptions() SslOptions
+    ~getProtocol() String
+    ~getStores() SslStoreBundle
+    ~of(stores: SslStoreBundle) SslBundle
+    ~of(stores: SslStoreBundle, key: SslBundleKey) SslBundle
+    ~of(stores: SslStoreBundle, key: SslBundleKey, options: SslOptions) SslBundle
+    ~of(stores: SslStoreBundle, key: SslBundleKey, options: SslOptions, protocol: String) SslBundle
+    ~of(stores: SslStoreBundle, key: SslBundleKey, options: SslOptions, protocol: String, managers: SslManagerBundle) SslBundle
+    ~systemDefault() SslBundle
+  }
+  class java_org_springframework_boot_ssl_SslBundleKey["SslBundleKey"] {
+    <<interface>>
+    ~NONE : SslBundleKey
+    ~assertContainsAlias(keyStore: KeyStore)
+    ~getAlias() String
+    ~getPassword() String
+    ~of(password: String) SslBundleKey
+    ~of(password: String, alias: String) SslBundleKey
+  }
+  class java_org_springframework_boot_ssl_SslBundleKeyTests["SslBundleKeyTests"] {
+    ~getKeyManagerFactoryWhenHasAliasNotDeterminedInStoreThrowsException()
+    ~getKeyManagerFactoryWhenHasAliasNotInStoreThrowsException()
+    ~noneHasNoValues()
+    ~ofCreatesWithPasswordAndAliasSslKeyReference()
+    ~ofCreatesWithPasswordSslKeyReference()
+  }
+  class java_org_springframework_boot_ssl_SslBundleRegistry["SslBundleRegistry"] {
+    <<interface>>
+    ~registerBundle(name: String, bundle: SslBundle)
+    ~updateBundle(name: String, updatedBundle: SslBundle)
+  }
+  class java_org_springframework_boot_ssl_SslBundleTests["SslBundleTests"] {
+    ~createSslContextDelegatesToManagers()
+    ~ofCreatesSslBundle()
+    ~shouldCreateSystemDefaultBundle()
+  }
+  class java_org_springframework_boot_ssl_SslBundles["SslBundles"] {
+    <<interface>>
+    ~addBundleRegisterHandler(registerHandler: BiConsumer<String, SslBundle>)
+    ~addBundleUpdateHandler(name: String, updateHandler: Consumer<SslBundle>)
+    ~getBundle(name: String) SslBundle
+    ~getBundleNames() List<String>
+  }
+  class java_org_springframework_boot_ssl_SslManagerBundle["SslManagerBundle"] {
+    <<interface>>
+    -createDefaultKeyManagerFactory() KeyManagerFactory
+    -createDefaultTrustManagerFactory() TrustManagerFactory
+    ~createSslContext(protocol: String) SSLContext
+    ~from() SslManagerBundle
+    ~from(storeBundle: SslStoreBundle, key: SslBundleKey) SslManagerBundle
+    ~from(trustManagerFactory: TrustManagerFactory) SslManagerBundle
+    ~getKeyManagerFactory() KeyManagerFactory
+    ~getKeyManagers() KeyManager[]
+    ~getTrustManagerFactory() TrustManagerFactory
+    ~getTrustManagers() TrustManager[]
+    ~of(keyManagerFactory: KeyManagerFactory, trustManagerFactory: TrustManagerFactory) SslManagerBundle
+  }
+  class java_org_springframework_boot_ssl_SslManagerBundleTests["SslManagerBundleTests"] {
+    -keyManagerFactory : KeyManagerFactory
+    -trustManagerFactory : TrustManagerFactory
+    ~createSslContextCreatesInitializedSslContext()
+    ~fromCreatesDefaultSslManagerBundle()
+    ~getKeyManagersDelegatesToFactory()
+    ~getTrustManagersDelegatesToFactory()
+    ~ofCreatesSslManagerBundle()
+    ~ofWhenKeyManagerFactoryIsNullThrowsException()
+    ~ofWhenTrustManagerFactoryIsNullThrowsException()
+    ~shouldReturnTrustManagerFactory()
+    ~shouldReturnTrustManagers()
+  }
+  class java_org_springframework_boot_ssl_SslOptions["SslOptions"] {
+    <<interface>>
+    ~NONE : SslOptions
+    ~asSet(array: String[]) Set<String>
+    ~getCiphers() String[]
+    ~getEnabledProtocols() String[]
+    ~isSpecified() boolean
+    ~of(ciphers: Set<String>, enabledProtocols: Set<String>) SslOptions
+    ~of(ciphers: String[], enabledProtocols: String[]) SslOptions
+    -toArray(collection: Collection<String>) String[]
+  }
+  class java_org_springframework_boot_ssl_SslOptionsTests["SslOptionsTests"] {
+    ~isSpecifiedWhenHasCiphers()
+    ~isSpecifiedWhenHasEnabledProtocols()
+    ~isSpecifiedWhenHasNoCiphersOrEnabledProtocols()
+    ~noneReturnsNull()
+    ~ofWithArrayCreatesSslOptions()
+    ~ofWithNullArraysCreatesSslOptions()
+    ~ofWithNullSetCreatesSslOptions()
+    ~ofWithSetCreatesSslOptions()
+  }
+  class java_org_springframework_boot_ssl_SslStoreBundle["SslStoreBundle"] {
+    <<interface>>
+    ~NONE : SslStoreBundle
+    ~getKeyStore() KeyStore
+    ~getKeyStorePassword() String
+    ~getTrustStore() KeyStore
+    ~of(keyStore: KeyStore, keyStorePassword: String, trustStore: KeyStore) SslStoreBundle
+  }
+  class java_org_springframework_boot_ssl_SslStoreBundleTests["SslStoreBundleTests"] {
+    ~noneReturnsEmptySslStoreBundle()
+    ~ofCreatesStoreBundle()
+  }
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry --> java_org_springframework_boot_ssl_DefaultSslBundleRegistry_RegisteredSslBundle : registeredBundles
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry --> java_org_springframework_boot_ssl_SslBundle : registerHandlers
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry ..|> java_org_springframework_boot_ssl_SslBundleRegistry
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry ..|> java_org_springframework_boot_ssl_SslBundles
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry_RegisteredSslBundle --> java_org_springframework_boot_ssl_SslBundle : bundle
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistry_RegisteredSslBundle --> java_org_springframework_boot_ssl_SslBundle : updateHandlers
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistryTests --> java_org_springframework_boot_ssl_DefaultSslBundleRegistry : registry
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistryTests --> java_org_springframework_boot_ssl_SslBundle : bundle1
+  java_org_springframework_boot_ssl_DefaultSslBundleRegistryTests --> java_org_springframework_boot_ssl_SslBundle : bundle2
+  java_org_springframework_boot_ssl_DefaultSslManagerBundle --> java_org_springframework_boot_ssl_SslBundleKey : key
+  java_org_springframework_boot_ssl_DefaultSslManagerBundle --> java_org_springframework_boot_ssl_SslStoreBundle : storeBundle
+  java_org_springframework_boot_ssl_DefaultSslManagerBundle ..|> java_org_springframework_boot_ssl_SslManagerBundle
+  java_org_springframework_boot_ssl_DefaultSslManagerBundleTests_TestDefaultSslManagerBundle --|> java_org_springframework_boot_ssl_DefaultSslManagerBundle
+  java_org_springframework_boot_ssl_SslBundleKey --> java_org_springframework_boot_ssl_SslBundleKey : NONE
+  java_org_springframework_boot_ssl_SslOptions --> java_org_springframework_boot_ssl_SslOptions : NONE
+  java_org_springframework_boot_ssl_SslStoreBundle --> java_org_springframework_boot_ssl_SslStoreBundle : NONE

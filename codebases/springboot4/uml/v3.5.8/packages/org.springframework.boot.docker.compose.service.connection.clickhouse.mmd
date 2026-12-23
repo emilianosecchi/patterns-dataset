@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseEnvironment["ClickHouseEnvironment"] {
+    -database : String
+    -password : String
+    -username : String
+    ~ClickHouseEnvironment(env: Map<String, String>)
+    -extractPassword(env: Map<String, String>) String
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseEnvironmentTests["ClickHouseEnvironmentTests"] {
+    ~createWhenNoPasswordThrowsException()
+    ~getDatabaseWhenHasDatabase()
+    ~getDatabaseWhenNoDatabase()
+    ~getPasswordWhenHasNoPasswordAndAllowEmptyPassword()
+    ~getPasswordWhenHasNoPasswordAndAllowEmptyPasswordIsYes()
+    ~getPasswordWhenHasPassword()
+    ~getUsernameWhenHasUser()
+    ~getUsernameWhenNoUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseJdbcDockerComposeConnectionDetailsFactory["ClickHouseJdbcDockerComposeConnectionDetailsFactory"] {
+    -CLICKHOUSE_CONTAINER_NAMES : String[]
+    #ClickHouseJdbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseJdbcDockerComposeConnectionDetailsFactory_ClickhouseJdbcDockerComposeConnectionDetails["ClickHouseJdbcDockerComposeConnectionDetailsFactory.ClickhouseJdbcDockerComposeConnectionDetails"] {
+    -environment : ClickHouseEnvironment
+    -jdbcUrl : String
+    -jdbcUrlBuilder : JdbcUrlBuilder
+    ~ClickhouseJdbcDockerComposeConnectionDetails(service: RunningService)
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["ClickHouseJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    -checkDatabaseAccess(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseR2dbcDockerComposeConnectionDetailsFactory["ClickHouseR2dbcDockerComposeConnectionDetailsFactory"] {
+    -CLICKHOUSE_CONTAINER_NAMES : String[]
+    ~ClickHouseR2dbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseR2dbcDockerComposeConnectionDetailsFactory_ClickhouseDbR2dbcDockerComposeConnectionDetails["ClickHouseR2dbcDockerComposeConnectionDetailsFactory.ClickhouseDbR2dbcDockerComposeConnectionDetails"] {
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~ClickhouseDbR2dbcDockerComposeConnectionDetails(service: RunningService)
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["ClickHouseR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    -checkDatabaseAccess(connectionDetails: R2dbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseJdbcDockerComposeConnectionDetailsFactory_ClickhouseJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_clickhouse_ClickHouseEnvironment : environment

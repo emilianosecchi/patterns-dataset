@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_springframework_boot_docs_web_servlet_springmvc_Customer["Customer"]
+  class java_org_springframework_boot_docs_web_servlet_springmvc_CustomerRepository["CustomerRepository"] {
+    <<interface>>
+    ~findByUser(user: User) List<Customer>
+  }
+  class java_org_springframework_boot_docs_web_servlet_springmvc_MyRestController["MyRestController"] {
+    -customerRepository : CustomerRepository
+    -userRepository : UserRepository
+    +MyRestController(userRepository: UserRepository, customerRepository: CustomerRepository)
+    +deleteUser(userId: Long)
+    +getUser(userId: Long) User
+    +getUserCustomers(userId: Long) List<Customer>
+  }
+  class java_org_springframework_boot_docs_web_servlet_springmvc_MyRoutingConfiguration["MyRoutingConfiguration"] {
+    -ACCEPT_JSON : RequestPredicate
+    +routerFunction(userHandler: MyUserHandler) RouterFunction<ServerResponse>
+  }
+  class java_org_springframework_boot_docs_web_servlet_springmvc_MyUserHandler["MyUserHandler"] {
+    +deleteUser(request: ServerRequest) ServerResponse
+    +getUser(request: ServerRequest) ServerResponse
+    +getUserCustomers(request: ServerRequest) ServerResponse
+  }
+  class java_org_springframework_boot_docs_web_servlet_springmvc_User["User"] {
+    ~getCustomers() List<Customer>
+  }
+  class java_org_springframework_boot_docs_web_servlet_springmvc_UserRepository["UserRepository"] {
+    <<interface>>
+  }
+  java_org_springframework_boot_docs_web_servlet_springmvc_MyRestController --> java_org_springframework_boot_docs_web_servlet_springmvc_CustomerRepository : customerRepository
+  java_org_springframework_boot_docs_web_servlet_springmvc_MyRestController --> java_org_springframework_boot_docs_web_servlet_springmvc_UserRepository : userRepository

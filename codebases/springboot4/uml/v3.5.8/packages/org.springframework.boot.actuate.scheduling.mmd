@@ -1,0 +1,160 @@
+classDiagram
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint["ScheduledTasksEndpoint"] {
+    -scheduledTaskHolders : Collection<ScheduledTaskHolder>
+    +ScheduledTasksEndpoint(scheduledTaskHolders: Collection<ScheduledTaskHolder>)
+    +scheduledTasks() ScheduledTasksDescriptor
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_CronTaskDescriptor["ScheduledTasksEndpoint.CronTaskDescriptor"] {
+    -expression : String
+    -CronTaskDescriptor(scheduledTask: ScheduledTask, cronTask: CronTask)
+    -CronTaskDescriptor(scheduledTask: ScheduledTask, triggerTask: TriggerTask, trigger: CronTrigger)
+    +getExpression() String
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_CustomTriggerTaskDescriptor["ScheduledTasksEndpoint.CustomTriggerTaskDescriptor"] {
+    -trigger : String
+    -CustomTriggerTaskDescriptor(scheduledTask: ScheduledTask)
+    +getTrigger() String
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ExceptionInfo["ScheduledTasksEndpoint.ExceptionInfo"] {
+    -throwable : Throwable
+    -ExceptionInfo(throwable: Throwable)
+    +getMessage() String
+    +getType() String
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_FixedDelayTaskDescriptor["ScheduledTasksEndpoint.FixedDelayTaskDescriptor"] {
+    -FixedDelayTaskDescriptor(scheduledTask: ScheduledTask, task: FixedDelayTask)
+    -FixedDelayTaskDescriptor(scheduledTask: ScheduledTask, task: TriggerTask, trigger: PeriodicTrigger)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_FixedRateTaskDescriptor["ScheduledTasksEndpoint.FixedRateTaskDescriptor"] {
+    -FixedRateTaskDescriptor(scheduledTask: ScheduledTask, task: FixedRateTask)
+    -FixedRateTaskDescriptor(scheduledTask: ScheduledTask, task: TriggerTask, trigger: PeriodicTrigger)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_IntervalTaskDescriptor["ScheduledTasksEndpoint.IntervalTaskDescriptor"] {
+    -initialDelay : long
+    -interval : long
+    #IntervalTaskDescriptor(scheduledTask: ScheduledTask, type: TaskType, intervalTask: IntervalTask)
+    #IntervalTaskDescriptor(scheduledTask: ScheduledTask, type: TaskType, task: TriggerTask, trigger: PeriodicTrigger)
+    +getInitialDelay() long
+    +getInterval() long
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_LastExecution["ScheduledTasksEndpoint.LastExecution"] {
+    -lastExecutionOutcome : TaskExecutionOutcome
+    -LastExecution(lastExecutionOutcome: TaskExecutionOutcome)
+    +getException() ExceptionInfo
+    +getStatus() Status
+    +getTime() Instant
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_NextExecution["ScheduledTasksEndpoint.NextExecution"] {
+    -time : Instant
+    +NextExecution(time: Instant)
+    +getTime() Instant
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_RunnableDescriptor["ScheduledTasksEndpoint.RunnableDescriptor"] {
+    -target : String
+    -RunnableDescriptor(runnable: Runnable)
+    +getTarget() String
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksDescriptor["ScheduledTasksEndpoint.ScheduledTasksDescriptor"] {
+    -cron : List<TaskDescriptor>
+    -custom : List<TaskDescriptor>
+    -fixedDelay : List<TaskDescriptor>
+    -fixedRate : List<TaskDescriptor>
+    -ScheduledTasksDescriptor(descriptionsByType: Map<TaskType, List<TaskDescriptor>>)
+    +getCron() List<TaskDescriptor>
+    +getCustom() List<TaskDescriptor>
+    +getFixedDelay() List<TaskDescriptor>
+    +getFixedRate() List<TaskDescriptor>
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksEndpointRuntimeHints["ScheduledTasksEndpoint.ScheduledTasksEndpointRuntimeHints"] {
+    -bindingRegistrar : BindingReflectionHintsRegistrar
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor["ScheduledTasksEndpoint.TaskDescriptor"] {
+    <<abstract>>
+    -runnable : RunnableDescriptor
+    -scheduledTask : ScheduledTask
+    -type : TaskType
+    #TaskDescriptor(scheduledTask: ScheduledTask, type: TaskType)
+    +getLastExecution() LastExecution
+    +getNextExecution() NextExecution
+    +getRunnable() RunnableDescriptor
+    -getType() TaskType
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskType["ScheduledTasksEndpoint.TaskType"] {
+    ~describer : Function<ScheduledTask, TaskDescriptor>
+    ~taskClass : Class<?>
+    ~TaskType(taskClass: Class<?>, describer: Function<ScheduledTask, TaskDescriptor>)
+    ~createDescriptor(scheduledTask: ScheduledTask) TaskDescriptor
+    -describeTriggerTask(scheduledTask: ScheduledTask) TaskDescriptor
+    ~forTask(scheduledTask: ScheduledTask) TaskType
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests["ScheduledTasksEndpointTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertThatTaskMayHaveBeenExecuted(descriptor: TaskDescriptor)
+    ~cronScheduledMethodIsReported()
+    ~cronTriggerIsReported()
+    ~fixedDelayScheduledMethodIsReported()
+    ~fixedDelayTriggerIsReported()
+    ~fixedRateScheduledMethodIsReported()
+    ~fixedRateTriggerIsReported()
+    ~noInitialDelayFixedDelayTriggerIsReported()
+    ~noInitialDelayFixedRateTriggerIsReported()
+    -run(configuration: Class<?>, consumer: Consumer<ScheduledTasksDescriptor>)
+    ~shouldRegisterHints()
+    ~taskWithCustomTriggerIsReported()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_BaseConfiguration["ScheduledTasksEndpointTests.BaseConfiguration"] {
+    ~endpoint(scheduledTaskHolders: Collection<ScheduledTaskHolder>) ScheduledTasksEndpoint
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_CronScheduledMethod["ScheduledTasksEndpointTests.CronScheduledMethod"] {
+    ~cron()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_CronTriggerRunnable["ScheduledTasksEndpointTests.CronTriggerRunnable"] {
+    +run()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_CronTriggerTask["ScheduledTasksEndpointTests.CronTriggerTask"] {
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_CustomTriggerRunnable["ScheduledTasksEndpointTests.CustomTriggerRunnable"] {
+    +run()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_CustomTriggerTask["ScheduledTasksEndpointTests.CustomTriggerTask"] {
+    -trigger : Trigger
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedDelayScheduledMethod["ScheduledTasksEndpointTests.FixedDelayScheduledMethod"] {
+    ~fixedDelay()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedDelayTriggerRunnable["ScheduledTasksEndpointTests.FixedDelayTriggerRunnable"] {
+    +run()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedDelayTriggerTask["ScheduledTasksEndpointTests.FixedDelayTriggerTask"] {
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedRateScheduledMethod["ScheduledTasksEndpointTests.FixedRateScheduledMethod"] {
+    ~fixedRate()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedRateTriggerRunnable["ScheduledTasksEndpointTests.FixedRateTriggerRunnable"] {
+    +run()
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_FixedRateTriggerTask["ScheduledTasksEndpointTests.FixedRateTriggerTask"] {
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_NoInitialDelayFixedDelayTriggerTask["ScheduledTasksEndpointTests.NoInitialDelayFixedDelayTriggerTask"] {
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  class java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpointTests_NoInitialDelayFixedRateTriggerTask["ScheduledTasksEndpointTests.NoInitialDelayFixedRateTriggerTask"] {
+    +configureTasks(taskRegistrar: ScheduledTaskRegistrar)
+  }
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_CronTaskDescriptor --|> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_CustomTriggerTaskDescriptor --|> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_FixedDelayTaskDescriptor --|> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_IntervalTaskDescriptor
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_FixedRateTaskDescriptor --|> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_IntervalTaskDescriptor
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_IntervalTaskDescriptor --|> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor : cron
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor : custom
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor : fixedDelay
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_ScheduledTasksDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor : fixedRate
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_RunnableDescriptor : runnable
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskType : type
+  java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskType --> java_org_springframework_boot_actuate_scheduling_ScheduledTasksEndpoint_TaskDescriptor : describer

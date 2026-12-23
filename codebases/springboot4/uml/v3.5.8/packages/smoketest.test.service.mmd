@@ -1,0 +1,49 @@
+classDiagram
+  class java_smoketest_test_service_RemoteVehicleDetailsService["RemoteVehicleDetailsService"] {
+    -logger : Log
+    -restTemplate : RestTemplate
+    +RemoteVehicleDetailsService(properties: ServiceProperties, restTemplateBuilder: RestTemplateBuilder)
+    +getVehicleDetails(vin: VehicleIdentificationNumber) VehicleDetails
+  }
+  class java_smoketest_test_service_RemoteVehicleDetailsServiceTests["RemoteVehicleDetailsServiceTests"] {
+    -VIN : String
+    -server : MockRestServiceServer
+    -service : RemoteVehicleDetailsService
+    -getClassPathResource(path: String) ClassPathResource
+    ~getVehicleDetailsWhenResultIServerErrorShouldThrowException()
+    ~getVehicleDetailsWhenResultIsNotFoundShouldThrowException()
+    ~getVehicleDetailsWhenResultIsSuccessShouldReturnDetails()
+    ~getVehicleDetailsWhenVinIsNullShouldThrowException()
+  }
+  class java_smoketest_test_service_ServiceProperties["ServiceProperties"] {
+    -vehicleServiceRootUrl : String
+    +getVehicleServiceRootUrl() String
+    +setVehicleServiceRootUrl(vehicleServiceRootUrl: String)
+  }
+  class java_smoketest_test_service_VehicleDetails["VehicleDetails"] {
+    -make : String
+    -model : String
+    +VehicleDetails(make: String, model: String)
+    +equals(obj: Object) boolean
+    +getMake() String
+    +getModel() String
+    +hashCode() int
+  }
+  class java_smoketest_test_service_VehicleDetailsJsonTests["VehicleDetailsJsonTests"] {
+    -json : JacksonTester<VehicleDetails>
+    ~deserializeJson()
+    ~serializeJson()
+  }
+  class java_smoketest_test_service_VehicleDetailsService["VehicleDetailsService"] {
+    <<interface>>
+    ~getVehicleDetails(vin: VehicleIdentificationNumber) VehicleDetails
+  }
+  class java_smoketest_test_service_VehicleIdentificationNumberNotFoundException["VehicleIdentificationNumberNotFoundException"] {
+    -vehicleIdentificationNumber : VehicleIdentificationNumber
+    +VehicleIdentificationNumberNotFoundException(vin: VehicleIdentificationNumber)
+    +VehicleIdentificationNumberNotFoundException(vin: VehicleIdentificationNumber, cause: Throwable)
+    +getVehicleIdentificationNumber() VehicleIdentificationNumber
+  }
+  java_smoketest_test_service_RemoteVehicleDetailsService ..|> java_smoketest_test_service_VehicleDetailsService
+  java_smoketest_test_service_RemoteVehicleDetailsServiceTests --> java_smoketest_test_service_RemoteVehicleDetailsService : service
+  java_smoketest_test_service_VehicleDetailsJsonTests --> java_smoketest_test_service_VehicleDetails : json

@@ -1,0 +1,82 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfiguration["OtlpLoggingAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationIntegrationTests["OtlpLoggingAutoConfigurationIntegrationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -mockWebServer : MockWebServer
+    -assertLogMessage(body: Buffer)
+    ~httpLogRecordExporterCanBeConfiguredToUseGzipCompression()
+    ~httpLogRecordExporterShouldUseProtobufAndNoCompressionByDefault()
+    -logMessage(context: ApplicationContext)
+    ~setUp()
+    ~tearDown()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationTests["OtlpLoggingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~grpcShouldUseMeterProviderIfSet()
+    ~httpShouldUseMeterProviderIfSet()
+    ~shouldBackOffWhenCustomGrpcExporterIsDefined()
+    ~shouldBackOffWhenCustomHttpExporterIsDefined()
+    ~shouldBackOffWhenCustomOtlpLoggingConnectionDetailsIsDefined()
+    ~shouldBackOffWhenLoggingExportPropertyIsNotEnabled()
+    ~shouldBackOffWhenOtlpLoggingExportPropertyIsNotEnabled()
+    ~shouldNotSupplyBeansIfDependencyIsMissing(packageName: String)
+    ~shouldNotSupplyBeansIfPropertyIsNotSet()
+    ~shouldSupplyBeans()
+    ~shouldUseGrpcExporterIfTransportIsSetToGrpc()
+    ~shouldUseHttpExporterIfTransportIsNotSet()
+    ~shouldUseHttpExporterIfTransportIsSetToHttp()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationTests_CustomGrpcExporterConfiguration["OtlpLoggingAutoConfigurationTests.CustomGrpcExporterConfiguration"] {
+    ~customOtlpGrpcLogRecordExporter() OtlpGrpcLogRecordExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationTests_CustomHttpExporterConfiguration["OtlpLoggingAutoConfigurationTests.CustomHttpExporterConfiguration"] {
+    ~customOtlpHttpLogRecordExporter() OtlpHttpLogRecordExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationTests_CustomOtlpLoggingConnectionDetails["OtlpLoggingAutoConfigurationTests.CustomOtlpLoggingConnectionDetails"] {
+    ~customOtlpLoggingConnectionDetails() OtlpLoggingConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingAutoConfigurationTests_MeterProviderConfiguration["OtlpLoggingAutoConfigurationTests.MeterProviderConfiguration"] {
+    ~meterProvider : MeterProvider
+    ~meterProvider() MeterProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations["OtlpLoggingConfigurations"]
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations_ConnectionDetails["OtlpLoggingConfigurations.ConnectionDetails"] {
+    ~otlpLoggingConnectionDetails(properties: OtlpLoggingProperties) OtlpLoggingConnectionDetails
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations_ConnectionDetails_PropertiesOtlpLoggingConnectionDetails["OtlpLoggingConfigurations.ConnectionDetails.PropertiesOtlpLoggingConnectionDetails"] {
+    -properties : OtlpLoggingProperties
+    ~PropertiesOtlpLoggingConnectionDetails(properties: OtlpLoggingProperties)
+    +getUrl(transport: Transport) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations_Exporters["OtlpLoggingConfigurations.Exporters"] {
+    ~otlpGrpcLogRecordExporter(properties: OtlpLoggingProperties, connectionDetails: OtlpLoggingConnectionDetails, meterProvider: ObjectProvider<MeterProvider>) OtlpGrpcLogRecordExporter
+    ~otlpHttpLogRecordExporter(properties: OtlpLoggingProperties, connectionDetails: OtlpLoggingConnectionDetails, meterProvider: ObjectProvider<MeterProvider>) OtlpHttpLogRecordExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConnectionDetails["OtlpLoggingConnectionDetails"] {
+    <<interface>>
+    ~getUrl(transport: Transport) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingProperties["OtlpLoggingProperties"] {
+    -compression : Compression
+    -connectTimeout : Duration
+    -endpoint : String
+    -headers : Map<String, String>
+    -timeout : Duration
+    -transport : Transport
+    +getCompression() Compression
+    +getConnectTimeout() Duration
+    +getEndpoint() String
+    +getHeaders() Map<String, String>
+    +getTimeout() Duration
+    +getTransport() Transport
+    +setCompression(compression: Compression)
+    +setConnectTimeout(connectTimeout: Duration)
+    +setEndpoint(endpoint: String)
+    +setTimeout(timeout: Duration)
+    +setTransport(transport: Transport)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingProperties_Compression["OtlpLoggingProperties.Compression"]
+  class java_org_springframework_boot_actuate_autoconfigure_logging_otlp_Transport["Transport"]
+  java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations_ConnectionDetails_PropertiesOtlpLoggingConnectionDetails --> java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConfigurations_ConnectionDetails_PropertiesOtlpLoggingConnectionDetails ..|> java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingConnectionDetails
+  java_org_springframework_boot_actuate_autoconfigure_logging_otlp_OtlpLoggingProperties --> java_org_springframework_boot_actuate_autoconfigure_logging_otlp_Transport : transport

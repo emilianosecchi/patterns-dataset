@@ -1,0 +1,175 @@
+classDiagram
+  class java_org_springframework_boot_buildpack_platform_io_Content["Content"] {
+    <<interface>>
+    ~of(bytes: byte[]) Content
+    ~of(file: File) Content
+    ~of(size: int, supplier: IOSupplier<InputStream>) Content
+    ~of(string: String) Content
+    ~size() int
+    ~writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_ContentTests["ContentTests"] {
+    ~ofWhenBytesIsNullThrowsException()
+    ~ofWhenBytesReturnsWritable()
+    ~ofWhenStreamReturnsWritable()
+    ~ofWhenStringIsNullThrowsException()
+    ~ofWhenStringReturnsWritable()
+    ~ofWhenSupplierIsNullThrowsException()
+    -writeToAndGetBytes(writable: Content) byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_io_DefaultOwner["DefaultOwner"] {
+    -gid : long
+    -uid : long
+    ~DefaultOwner(uid: long, gid: long)
+    +getGid() long
+    +getUid() long
+    +toString() String
+  }
+  class java_org_springframework_boot_buildpack_platform_io_DefaultOwnerTests["DefaultOwnerTests"] {
+    ~getGidReturnsGid()
+    ~getUidReturnsUid()
+    ~toStringReturnsString()
+  }
+  class java_org_springframework_boot_buildpack_platform_io_FilePermissions["FilePermissions"] {
+    -FilePermissions()
+    -permissionToUmask(permissions: Collection<PosixFilePermission>, execute: PosixFilePermission, write: PosixFilePermission, read: PosixFilePermission) int
+    +posixPermissionsToUmask(permissions: Collection<PosixFilePermission>) int
+    +umaskForPath(path: Path) int
+  }
+  class java_org_springframework_boot_buildpack_platform_io_FilePermissionsTests["FilePermissionsTests"] {
+    ~tempDir : Path
+    ~posixPermissionsToUmask()
+    ~posixPermissionsToUmaskWithEmptyPermissions()
+    ~posixPermissionsToUmaskWithNullPermissions()
+    ~umaskForPath()
+    ~umaskForPathOnWindowsFails()
+    ~umaskForPathWithNonExistentFile()
+    ~umaskForPathWithNullPath()
+  }
+  class java_org_springframework_boot_buildpack_platform_io_IOBiConsumer["IOBiConsumer"] {
+    <<interface>>
+    ~accept(t: T, u: U)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_IOConsumer["IOConsumer"] {
+    <<interface>>
+    ~accept(t: T)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_IOSupplier["IOSupplier"] {
+    <<interface>>
+    ~get() T
+  }
+  class java_org_springframework_boot_buildpack_platform_io_InspectedContent["InspectedContent"] {
+    ~MEMORY_LIMIT : int
+    -content : Object
+    -size : int
+    ~InspectedContent(size: int, content: Object)
+    +of(content: Content) InspectedContent
+    +of(inputStream: InputStream) InspectedContent
+    +of(writer: IOConsumer<OutputStream>) InspectedContent
+    +size() int
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_InspectedContent_InspectingOutputStream["InspectedContent.InspectingOutputStream"] {
+    -delegate : OutputStream
+    -inspectors : Inspector[]
+    -singleByteBuffer : byte[]
+    -size : int
+    -tempFile : File
+    -InspectingOutputStream(inspectors: Inspector[])
+    -convertToTempFile()
+    -getContent() Object
+    -getSize() int
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_InspectedContent_Inspector["InspectedContent.Inspector"] {
+    <<interface>>
+    ~update(input: byte[], offset: int, len: int)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_InspectedContentTests["InspectedContentTests"] {
+    ~ofFromContent()
+    ~ofLargeContent()
+    ~ofSmallContent()
+    ~ofWhenConsumerIsNullThrowsException()
+    ~ofWhenContentIsNullThrowsException()
+    ~ofWhenInputStreamThrowsException()
+    ~ofWithInspector()
+    -readBytes(content: InspectedContent) byte[]
+  }
+  class java_org_springframework_boot_buildpack_platform_io_Layout["Layout"] {
+    <<interface>>
+    ~directory(name: String, owner: Owner)
+    ~directory(name: String, owner: Owner, mode: int)
+    ~file(name: String, owner: Owner, content: Content)
+    ~file(name: String, owner: Owner, mode: int, content: Content)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_Owner["Owner"] {
+    <<interface>>
+    ~ROOT : Owner
+    ~getGid() long
+    ~getUid() long
+    ~of(uid: long, gid: long) Owner
+  }
+  class java_org_springframework_boot_buildpack_platform_io_OwnerTests["OwnerTests"] {
+    ~ofReturnsNewOwner()
+  }
+  class java_org_springframework_boot_buildpack_platform_io_TarArchive["TarArchive"] {
+    <<interface>>
+    ~NORMALIZED_TIME : Instant
+    ~fromInputStream(inputStream: InputStream, compression: Compression) TarArchive
+    ~fromZip(zip: File, owner: Owner) TarArchive
+    ~getCompression() Compression
+    ~of(layout: IOConsumer<Layout>) TarArchive
+    ~writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_TarArchive_Compression["TarArchive.Compression"] {
+    -uncompressor : ThrowingFunction<InputStream, InputStream>
+    ~Compression(uncompressError: String)
+    ~Compression(wrapper: ThrowingFunction<InputStream, InputStream>)
+    ~uncompress(inputStream: InputStream) InputStream
+  }
+  class java_org_springframework_boot_buildpack_platform_io_TarArchiveTests["TarArchiveTests"] {
+    ~tempDir : File
+    ~fromZipFileReturnsZipFileAdapter()
+    ~ofWritesTarContent()
+    -writeTestZip(file: File)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_TarLayoutWriter["TarLayoutWriter"] {
+    ~NORMALIZED_MOD_TIME : long
+    -outputStream : TarArchiveOutputStream
+    ~TarLayoutWriter(outputStream: OutputStream)
+    +close()
+    -createDirectoryEntry(name: String, owner: Owner, mode: int) TarArchiveEntry
+    -createEntry(name: String, owner: Owner, linkFlag: byte, mode: int, size: int) TarArchiveEntry
+    -createFileEntry(name: String, owner: Owner, mode: int, size: int) TarArchiveEntry
+    +directory(name: String, owner: Owner, mode: int)
+    +file(name: String, owner: Owner, mode: int, content: Content)
+    ~finish()
+  }
+  class java_org_springframework_boot_buildpack_platform_io_TarLayoutWriterTests["TarLayoutWriterTests"] {
+    ~writesTarArchive()
+  }
+  class java_org_springframework_boot_buildpack_platform_io_ZipFileTarArchive["ZipFileTarArchive"] {
+    ~NORMALIZED_MOD_TIME : long
+    -owner : Owner
+    -zip : File
+    +ZipFileTarArchive(zip: File, owner: Owner)
+    -assertArchiveHasEntries(file: File)
+    -convert(zipEntry: ZipArchiveEntry) TarArchiveEntry
+    -copy(zipEntry: ZipArchiveEntry, zip: InputStream, tar: TarArchiveOutputStream)
+    +writeTo(outputStream: OutputStream)
+  }
+  class java_org_springframework_boot_buildpack_platform_io_ZipFileTarArchiveTests["ZipFileTarArchiveTests"] {
+    ~tempDir : File
+    ~createWhenOwnerIsNullThrowsException()
+    ~createWhenZipIsNullThrowsException()
+    -writeTestZip(file: File)
+    ~writeToAdaptsContent()
+  }
+  java_org_springframework_boot_buildpack_platform_io_DefaultOwner ..|> java_org_springframework_boot_buildpack_platform_io_Owner
+  java_org_springframework_boot_buildpack_platform_io_InspectedContent ..|> java_org_springframework_boot_buildpack_platform_io_Content
+  java_org_springframework_boot_buildpack_platform_io_InspectedContent_InspectingOutputStream --> java_org_springframework_boot_buildpack_platform_io_InspectedContent_Inspector : inspectors
+  java_org_springframework_boot_buildpack_platform_io_Owner --> java_org_springframework_boot_buildpack_platform_io_Owner : ROOT
+  java_org_springframework_boot_buildpack_platform_io_TarLayoutWriter ..|> java_org_springframework_boot_buildpack_platform_io_Layout
+  java_org_springframework_boot_buildpack_platform_io_ZipFileTarArchive --> java_org_springframework_boot_buildpack_platform_io_Owner : owner
+  java_org_springframework_boot_buildpack_platform_io_ZipFileTarArchive ..|> java_org_springframework_boot_buildpack_platform_io_TarArchive

@@ -1,0 +1,43 @@
+classDiagram
+  class java_smoketest_data_cassandra_SampleCassandraApplication["SampleCassandraApplication"]
+  class java_smoketest_data_cassandra_SampleCassandraApplicationReactiveSslTests["SampleCassandraApplicationReactiveSslTests"] {
+    ~cassandra : SecureCassandraContainer
+    -cassandraTemplate : ReactiveCassandraTemplate
+    -repository : SampleRepository
+    ~testRepository()
+  }
+  class java_smoketest_data_cassandra_SampleCassandraApplicationReactiveSslTests_KeyspaceTestConfiguration["SampleCassandraApplicationReactiveSslTests.KeyspaceTestConfiguration"] {
+    ~cqlSession(cqlSessionBuilder: CqlSessionBuilder) CqlSession
+  }
+  class java_smoketest_data_cassandra_SampleCassandraApplicationSslTests["SampleCassandraApplicationSslTests"] {
+    ~cassandra : SecureCassandraContainer
+    -cassandraTemplate : CassandraTemplate
+    -repository : SampleRepository
+    ~testRepository()
+  }
+  class java_smoketest_data_cassandra_SampleCassandraApplicationSslTests_KeyspaceTestConfiguration["SampleCassandraApplicationSslTests.KeyspaceTestConfiguration"] {
+    ~cqlSession(cqlSessionBuilder: CqlSessionBuilder) CqlSession
+  }
+  class java_smoketest_data_cassandra_SampleEntity["SampleEntity"] {
+    -description : String
+    -id : String
+    +getDescription() String
+    +getId() String
+    +setDescription(description: String)
+    +setId(id: String)
+  }
+  class java_smoketest_data_cassandra_SampleRepository["SampleRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_cassandra_SampleService["SampleService"] {
+    -cassandraTemplate : CassandraTemplate
+    +SampleService(cassandraTemplate: CassandraTemplate)
+    +hasRecord(entity: SampleEntity) boolean
+  }
+  class java_smoketest_data_cassandra_SecureCassandraContainer["SecureCassandraContainer"] {
+    ~SecureCassandraContainer(dockerImageName: DockerImageName)
+  }
+  java_smoketest_data_cassandra_SampleCassandraApplicationReactiveSslTests --> java_smoketest_data_cassandra_SampleRepository : repository
+  java_smoketest_data_cassandra_SampleCassandraApplicationReactiveSslTests --> java_smoketest_data_cassandra_SecureCassandraContainer : cassandra
+  java_smoketest_data_cassandra_SampleCassandraApplicationSslTests --> java_smoketest_data_cassandra_SampleRepository : repository
+  java_smoketest_data_cassandra_SampleCassandraApplicationSslTests --> java_smoketest_data_cassandra_SecureCassandraContainer : cassandra

@@ -1,0 +1,440 @@
+classDiagram
+  class java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder["AbstractClientHttpRequestFactoryBuilder"] {
+    <<abstract>>
+    -customizers : List<Consumer<T>>
+    #AbstractClientHttpRequestFactoryBuilder(customizers: List<Consumer<T>>)
+    #asHttpClientSettings(settings: ClientHttpRequestFactorySettings) HttpClientSettings
+    +build(settings: ClientHttpRequestFactorySettings) T
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) T
+    #getCustomizers() List<Consumer<T>>
+    -merge(list: Collection<E>, additional: Collection<? extends E>) List<E>
+    #mergedCustomizers(customizer: Consumer<T>) List<Consumer<T>>
+    #mergedCustomizers(customizers: Collection<Consumer<T>>) List<Consumer<T>>
+  }
+  class java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests["AbstractClientHttpRequestFactoryBuilderTests"] {
+    <<abstract>>
+    -ALWAYS_FOUND : Function<HttpMethod, HttpStatus>
+    -builder : ClientHttpRequestFactoryBuilder<T>
+    -requestFactoryType : Class<T>
+    ~AbstractClientHttpRequestFactoryBuilderTests(requestFactoryType: Class<T>, builder: ClientHttpRequestFactoryBuilder<T>)
+    ~buildReturnsRequestFactoryOfExpectedType()
+    ~buildWhenHadReadTimeout()
+    ~buildWhenHasConnectTimeout()
+    #connectTimeout(requestFactory: T) long
+    ~connectWithSslBundle(httpMethod: String)
+    ~connectWithSslBundleAndOptionsMismatch(httpMethod: String)
+    #getExpectedRedirect(httpMethod: HttpMethod) HttpStatus
+    #readTimeout(requestFactory: T) long
+    ~redirectDefault(httpMethod: String)
+    ~redirectDontFollow(httpMethod: String)
+    ~redirectFollow(httpMethod: String)
+    -request(factory: ClientHttpRequestFactory, uri: URI, method: String) ClientHttpRequest
+    -ssl() Ssl
+    #sslBundle() SslBundle
+    #sslBundle(sslOptions: SslOptions) SslBundle
+    #testRedirect(settings: ClientHttpRequestFactorySettings, httpMethod: HttpMethod, expectedStatusForMethod: Function<HttpMethod, HttpStatus>)
+  }
+  class java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests_TestServlet["AbstractClientHttpRequestFactoryBuilderTests.TestServlet"] {
+    +service(req: HttpServletRequest, res: HttpServletResponse)
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilder["ClientHttpRequestFactoryBuilder"] {
+    <<interface>>
+    ~build() T
+    ~build(settings: ClientHttpRequestFactorySettings) T
+    ~detect() ClientHttpRequestFactoryBuilder<? extends ClientHttpRequestFactory>
+    ~detect(classLoader: ClassLoader) ClientHttpRequestFactoryBuilder<? extends ClientHttpRequestFactory>
+    ~httpComponents() HttpComponentsClientHttpRequestFactoryBuilder
+    ~jdk() JdkClientHttpRequestFactoryBuilder
+    ~jetty() JettyClientHttpRequestFactoryBuilder
+    ~of(requestFactorySupplier: Supplier<T>) ClientHttpRequestFactoryBuilder<T>
+    ~of(requestFactoryType: Class<T>) ClientHttpRequestFactoryBuilder<T>
+    ~reactor() ReactorClientHttpRequestFactoryBuilder
+    ~simple() SimpleClientHttpRequestFactoryBuilder
+    ~withCustomizer(customizer: Consumer<T>) ClientHttpRequestFactoryBuilder<T>
+    ~withCustomizers(customizers: Collection<Consumer<T>>) ClientHttpRequestFactoryBuilder<T>
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilderTests["ClientHttpRequestFactoryBuilderTests"] {
+    ~detectWhenHttpComponents()
+    ~detectWhenJdk()
+    ~detectWhenJetty()
+    ~detectWhenReactor()
+    ~httpComponentsReturnsHttpComponentsFactoryBuilder()
+    ~jdkReturnsJdkFactoryBuilder()
+    ~jettyReturnsJettyFactoryBuilder()
+    ~ofWhenExactlyClientHttpRequestFactoryTypeThrowsException()
+    ~ofWhenHttpComponentsFactoryReturnsHttpComponentsFactoryBuilder()
+    ~ofWhenJdkFactoryReturnsJdkFactoryBuilder()
+    ~ofWhenReactorFactoryReturnsReactorFactoryBuilder()
+    ~ofWhenSimpleFactoryReturnsSimpleFactoryBuilder()
+    ~ofWhenUnknownTypeReturnsReflectiveFactoryBuilder()
+    ~ofWithSupplierReturnsReflectiveFactoryBuilder()
+    ~ofWithSupplierWhenSupplierIsNullThrowsException()
+    ~reactorReturnsReactorFactoryBuilder()
+    -setJettyReadTimeout(factory: JettyClientHttpRequestFactory)
+    ~simpleReturnsSimpleFactoryBuilder()
+    ~withCustomizerAppliesCustomizers()
+    ~withCustomizersAppliesCustomizers()
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilderTests_TestClientHttpRequestFactory["ClientHttpRequestFactoryBuilderTests.TestClientHttpRequestFactory"] {
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactoryRuntimeHints["ClientHttpRequestFactoryRuntimeHints"] {
+    -findField(type: Class<?>, name: String) Field
+    -registerClientHttpRequestFactoryHints(hints: ReflectionHints, classLoader: ClassLoader, className: String, action: Runnable)
+    -registerHints(hints: ReflectionHints, classLoader: ClassLoader)
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerMethod(hints: ReflectionHints, requestFactoryType: Class<? extends ClientHttpRequestFactory>, methodName: String)
+    -registerReflectionHints(hints: ReflectionHints, requestFactoryType: Class<? extends ClientHttpRequestFactory>)
+    -registerReflectionHints(hints: ReflectionHints, requestFactoryType: Class<? extends ClientHttpRequestFactory>, readTimeoutType: Class<?>)
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactoryRuntimeHintsTests["ClientHttpRequestFactoryRuntimeHintsTests"] {
+    -method(target: Class<?>, name: String) Method
+    ~shouldRegisterHints()
+    ~shouldRegisterHttpComponentHints()
+    ~shouldRegisterJdkHttpHints()
+    ~shouldRegisterJettyClientHints()
+    ~shouldRegisterReactorHints()
+    ~shouldRegisterSimpleHttpHints()
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings["ClientHttpRequestFactorySettings"] {
+    -connectTimeout : Duration
+    -defaults : ClientHttpRequestFactorySettings
+    -readTimeout : Duration
+    -redirects : Redirects
+    -sslBundle : SslBundle
+    +defaults() ClientHttpRequestFactorySettings
+    +ofSslBundle(sslBundle: SslBundle) ClientHttpRequestFactorySettings
+    +withConnectTimeout(connectTimeout: Duration) ClientHttpRequestFactorySettings
+    +withReadTimeout(readTimeout: Duration) ClientHttpRequestFactorySettings
+    +withRedirects(redirects: Redirects) ClientHttpRequestFactorySettings
+    +withSslBundle(sslBundle: SslBundle) ClientHttpRequestFactorySettings
+    +withTimeouts(connectTimeout: Duration, readTimeout: Duration) ClientHttpRequestFactorySettings
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings_Redirects["ClientHttpRequestFactorySettings.Redirects"] {
+    -httpClientRedirects : HttpRedirects
+    ~Redirects(httpClientRedirects: HttpRedirects)
+    ~httpClientRedirects() HttpRedirects
+    +of(httpRedirects: HttpRedirects) Redirects
+  }
+  class java_org_springframework_boot_http_client_ClientHttpRequestFactorySettingsTests["ClientHttpRequestFactorySettingsTests"] {
+    -ONE_SECOND : Duration
+    ~createWithNullsUsesDefaults()
+    ~defaults()
+    ~withConnectTimeoutReturnsInstanceWithUpdatedConnectionTimeout()
+    ~withReadTimeoutReturnsInstanceWithUpdatedReadTimeout()
+    ~withRedirectsReturnsInstanceWithUpdatedRedirect()
+    ~withSslBundleReturnsInstanceWithUpdatedSslBundle()
+  }
+  class java_org_springframework_boot_http_client_Empty["Empty"] {
+    -EMPTY_CUSTOMIZER : Consumer<?>
+    -Empty()
+    ~consumer() Consumer<T>
+  }
+  class java_org_springframework_boot_http_client_HttpClientSettings["HttpClientSettings"] {
+    ~DEFAULTS : HttpClientSettings
+    -connectTimeout : Duration
+    -readTimeout : Duration
+    -redirects : HttpRedirects
+    -sslBundle : SslBundle
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilder["HttpComponentsClientHttpRequestFactoryBuilder"] {
+    -httpClientBuilder : HttpComponentsHttpClientBuilder
+    ~HttpComponentsClientHttpRequestFactoryBuilder()
+    -HttpComponentsClientHttpRequestFactoryBuilder(customizers: List<Consumer<HttpComponentsClientHttpRequestFactory>>, httpClientBuilder: HttpComponentsHttpClientBuilder)
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) HttpComponentsClientHttpRequestFactory
+    +withConnectionConfigCustomizer(connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withConnectionManagerCustomizer(connectionManagerCustomizer: Consumer<PoolingHttpClientConnectionManagerBuilder>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withCustomizer(customizer: Consumer<HttpComponentsClientHttpRequestFactory>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withCustomizers(customizers: Collection<Consumer<HttpComponentsClientHttpRequestFactory>>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withDefaultRequestConfigCustomizer(defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpClientBuilder>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withSocketConfigCustomizer(socketConfigCustomizer: Consumer<SocketConfig.Builder>) HttpComponentsClientHttpRequestFactoryBuilder
+    +withTlsSocketStrategyFactory(tlsSocketStrategyFactory: Function<SslBundle, TlsSocketStrategy>) HttpComponentsClientHttpRequestFactoryBuilder
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilder_Classes["HttpComponentsClientHttpRequestFactoryBuilder.Classes"] {
+    ~HTTP_CLIENTS : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilderTests["HttpComponentsClientHttpRequestFactoryBuilderTests"] {
+    ~HttpComponentsClientHttpRequestFactoryBuilderTests()
+    #connectTimeout(requestFactory: HttpComponentsClientHttpRequestFactory) long
+    -getConnectorConfig(requestFactory: HttpComponentsClientHttpRequestFactory) ConnectionConfig
+    #readTimeout(requestFactory: HttpComponentsClientHttpRequestFactory) long
+    ~withCustomizers()
+    ~withTlsSocketStrategyFactory()
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsHttpAsyncClientBuilder["HttpComponentsHttpAsyncClientBuilder"] {
+    -connectionConfigCustomizer : Consumer<ConnectionConfig.Builder>
+    -connectionManagerCustomizer : Consumer<PoolingAsyncClientConnectionManagerBuilder>
+    -customizer : Consumer<HttpAsyncClientBuilder>
+    -defaultRequestConfigCustomizer : Consumer<RequestConfig.Builder>
+    -tlsStrategyFactory : Function<SslBundle, TlsStrategy>
+    +HttpComponentsHttpAsyncClientBuilder()
+    -HttpComponentsHttpAsyncClientBuilder(customizer: Consumer<HttpAsyncClientBuilder>, connectionManagerCustomizer: Consumer<PoolingAsyncClientConnectionManagerBuilder>, connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>, defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>, tlsStrategyFactory: Function<SslBundle, TlsStrategy>)
+    +build(settings: HttpClientSettings) CloseableHttpAsyncClient
+    -createConnectionConfig(settings: HttpClientSettings) ConnectionConfig
+    -createConnectionManager(settings: HttpClientSettings) PoolingAsyncClientConnectionManager
+    -createDefaultRequestConfig() RequestConfig
+    +withConnectionConfigCustomizer(connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>) HttpComponentsHttpAsyncClientBuilder
+    +withConnectionManagerCustomizer(connectionManagerCustomizer: Consumer<PoolingAsyncClientConnectionManagerBuilder>) HttpComponentsHttpAsyncClientBuilder
+    +withCustomizer(customizer: Consumer<HttpAsyncClientBuilder>) HttpComponentsHttpAsyncClientBuilder
+    +withDefaultRequestConfigCustomizer(defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>) HttpComponentsHttpAsyncClientBuilder
+    +withTlsStrategyFactory(tlsStrategyFactory: Function<SslBundle, TlsStrategy>) HttpComponentsHttpAsyncClientBuilder
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsHttpClientBuilder["HttpComponentsHttpClientBuilder"] {
+    -connectionConfigCustomizer : Consumer<ConnectionConfig.Builder>
+    -connectionManagerCustomizer : Consumer<PoolingHttpClientConnectionManagerBuilder>
+    -customizer : Consumer<HttpClientBuilder>
+    -defaultRequestConfigCustomizer : Consumer<RequestConfig.Builder>
+    -socketConfigCustomizer : Consumer<SocketConfig.Builder>
+    -tlsSocketStrategyFactory : Function<SslBundle, TlsSocketStrategy>
+    +HttpComponentsHttpClientBuilder()
+    -HttpComponentsHttpClientBuilder(customizer: Consumer<HttpClientBuilder>, connectionManagerCustomizer: Consumer<PoolingHttpClientConnectionManagerBuilder>, socketConfigCustomizer: Consumer<SocketConfig.Builder>, connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>, defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>, tlsSocketStrategyFactory: Function<SslBundle, TlsSocketStrategy>)
+    +build(settings: HttpClientSettings) CloseableHttpClient
+    -createConnectionConfig(settings: HttpClientSettings) ConnectionConfig
+    -createConnectionManager(settings: HttpClientSettings) PoolingHttpClientConnectionManager
+    -createDefaultRequestConfig() RequestConfig
+    -createSocketConfig() SocketConfig
+    +withConnectionConfigCustomizer(connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>) HttpComponentsHttpClientBuilder
+    +withConnectionManagerCustomizer(connectionManagerCustomizer: Consumer<PoolingHttpClientConnectionManagerBuilder>) HttpComponentsHttpClientBuilder
+    +withCustomizer(customizer: Consumer<HttpClientBuilder>) HttpComponentsHttpClientBuilder
+    +withDefaultRequestConfigCustomizer(defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>) HttpComponentsHttpClientBuilder
+    +withSocketConfigCustomizer(socketConfigCustomizer: Consumer<SocketConfig.Builder>) HttpComponentsHttpClientBuilder
+    +withTlsSocketStrategyFactory(tlsSocketStrategyFactory: Function<SslBundle, TlsSocketStrategy>) HttpComponentsHttpClientBuilder
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsRedirectStrategy["HttpComponentsRedirectStrategy"] {
+    -HttpComponentsRedirectStrategy()
+    ~get(redirects: HttpRedirects) RedirectStrategy
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsRedirectStrategy_NoFollowRedirectStrategy["HttpComponentsRedirectStrategy.NoFollowRedirectStrategy"] {
+    -INSTANCE : RedirectStrategy
+    -NoFollowRedirectStrategy()
+    +getLocationURI(request: HttpRequest, response: HttpResponse, context: HttpContext) URI
+    +isRedirected(request: HttpRequest, response: HttpResponse, context: HttpContext) boolean
+  }
+  class java_org_springframework_boot_http_client_HttpComponentsSslBundleTlsStrategy["HttpComponentsSslBundleTlsStrategy"] {
+    -HttpComponentsSslBundleTlsStrategy()
+    ~get(sslBundle: SslBundle) DefaultClientTlsStrategy
+  }
+  class java_org_springframework_boot_http_client_HttpRedirects["HttpRedirects"]
+  class java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilder["JdkClientHttpRequestFactoryBuilder"] {
+    -httpClientBuilder : JdkHttpClientBuilder
+    ~JdkClientHttpRequestFactoryBuilder()
+    -JdkClientHttpRequestFactoryBuilder(customizers: List<Consumer<JdkClientHttpRequestFactory>>, httpClientBuilder: JdkHttpClientBuilder)
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) JdkClientHttpRequestFactory
+    +withCustomizer(customizer: Consumer<JdkClientHttpRequestFactory>) JdkClientHttpRequestFactoryBuilder
+    +withCustomizers(customizers: Collection<Consumer<JdkClientHttpRequestFactory>>) JdkClientHttpRequestFactoryBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpClient.Builder>) JdkClientHttpRequestFactoryBuilder
+  }
+  class java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilder_Classes["JdkClientHttpRequestFactoryBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilderTests["JdkClientHttpRequestFactoryBuilderTests"] {
+    ~JdkClientHttpRequestFactoryBuilderTests()
+    #connectTimeout(requestFactory: JdkClientHttpRequestFactory) long
+    #readTimeout(requestFactory: JdkClientHttpRequestFactory) long
+    ~withCustomizers()
+  }
+  class java_org_springframework_boot_http_client_JdkHttpClientBuilder["JdkHttpClientBuilder"] {
+    -customizer : Consumer<HttpClient.Builder>
+    +JdkHttpClientBuilder()
+    -JdkHttpClientBuilder(customizer: Consumer<HttpClient.Builder>)
+    -asHttpClientRedirect(redirects: HttpRedirects) Redirect
+    -asSslParameters(sslBundle: SslBundle) SSLParameters
+    +build(settings: HttpClientSettings) HttpClient
+    +withCustomizer(customizer: Consumer<HttpClient.Builder>) JdkHttpClientBuilder
+  }
+  class java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilder["JettyClientHttpRequestFactoryBuilder"] {
+    -httpClientBuilder : JettyHttpClientBuilder
+    ~JettyClientHttpRequestFactoryBuilder()
+    -JettyClientHttpRequestFactoryBuilder(customizers: List<Consumer<JettyClientHttpRequestFactory>>, httpClientBuilder: JettyHttpClientBuilder)
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) JettyClientHttpRequestFactory
+    +withClientConnectorCustomizerCustomizer(clientConnectorCustomizerCustomizer: Consumer<ClientConnector>) JettyClientHttpRequestFactoryBuilder
+    +withCustomizer(customizer: Consumer<JettyClientHttpRequestFactory>) JettyClientHttpRequestFactoryBuilder
+    +withCustomizers(customizers: Collection<Consumer<JettyClientHttpRequestFactory>>) JettyClientHttpRequestFactoryBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpClient>) JettyClientHttpRequestFactoryBuilder
+    +withHttpClientTransportCustomizer(httpClientTransportCustomizer: Consumer<HttpClientTransport>) JettyClientHttpRequestFactoryBuilder
+  }
+  class java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilder_Classes["JettyClientHttpRequestFactoryBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilderTests["JettyClientHttpRequestFactoryBuilderTests"] {
+    ~JettyClientHttpRequestFactoryBuilderTests()
+    #connectTimeout(requestFactory: JettyClientHttpRequestFactory) long
+    #readTimeout(requestFactory: JettyClientHttpRequestFactory) long
+    ~withCustomizers()
+  }
+  class java_org_springframework_boot_http_client_JettyHttpClientBuilder["JettyHttpClientBuilder"] {
+    -clientConnectorCustomizerCustomizer : Consumer<ClientConnector>
+    -customizer : Consumer<HttpClient>
+    -httpClientTransportCustomizer : Consumer<HttpClientTransport>
+    +JettyHttpClientBuilder()
+    -JettyHttpClientBuilder(customizer: Consumer<HttpClient>, httpClientTransportCustomizer: Consumer<HttpClientTransport>, clientConnectorCustomizerCustomizer: Consumer<ClientConnector>)
+    +build(settings: HttpClientSettings) HttpClient
+    -createClientConnector(sslBundle: SslBundle) ClientConnector
+    -createHttpClient(readTimeout: Duration, transport: HttpClientTransport) HttpClient
+    -createSslContextFactory(sslBundle: SslBundle) SslContextFactory.Client
+    -createTransport(settings: HttpClientSettings) HttpClientTransport
+    -followRedirects(redirects: HttpRedirects) boolean
+    +withClientConnectorCustomizerCustomizer(clientConnectorCustomizerCustomizer: Consumer<ClientConnector>) JettyHttpClientBuilder
+    +withCustomizer(customizer: Consumer<HttpClient>) JettyHttpClientBuilder
+    +withHttpClientTransportCustomizer(httpClientTransportCustomizer: Consumer<HttpClientTransport>) JettyHttpClientBuilder
+  }
+  class java_org_springframework_boot_http_client_JettyHttpClientBuilder_HttpClientWithReadTimeout["JettyHttpClientBuilder.HttpClientWithReadTimeout"] {
+    -readTimeout : Duration
+    ~HttpClientWithReadTimeout(transport: HttpClientTransport, readTimeout: Duration)
+    +newRequest(uri: java.net.URI) org.eclipse.jetty.client.Request
+  }
+  class java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilder["ReactorClientHttpRequestFactoryBuilder"] {
+    -httpClientBuilder : ReactorHttpClientBuilder
+    ~ReactorClientHttpRequestFactoryBuilder()
+    -ReactorClientHttpRequestFactoryBuilder(customizers: List<Consumer<ReactorClientHttpRequestFactory>>, httpClientBuilder: ReactorHttpClientBuilder)
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) ReactorClientHttpRequestFactory
+    +withCustomizer(customizer: Consumer<ReactorClientHttpRequestFactory>) ReactorClientHttpRequestFactoryBuilder
+    +withCustomizers(customizers: Collection<Consumer<ReactorClientHttpRequestFactory>>) ReactorClientHttpRequestFactoryBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: UnaryOperator<HttpClient>) ReactorClientHttpRequestFactoryBuilder
+    +withHttpClientFactory(factory: Supplier<HttpClient>) ReactorClientHttpRequestFactoryBuilder
+    +withReactorResourceFactory(reactorResourceFactory: ReactorResourceFactory) ReactorClientHttpRequestFactoryBuilder
+  }
+  class java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilder_Classes["ReactorClientHttpRequestFactoryBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilderTests["ReactorClientHttpRequestFactoryBuilderTests"] {
+    ~ReactorClientHttpRequestFactoryBuilderTests()
+    #connectTimeout(requestFactory: ReactorClientHttpRequestFactory) long
+    #readTimeout(requestFactory: ReactorClientHttpRequestFactory) long
+    ~withCustomizers()
+    ~withHttpClientFactory()
+    ~withReactorResourceFactory()
+  }
+  class java_org_springframework_boot_http_client_ReactorHttpClientBuilder["ReactorHttpClientBuilder"] {
+    -customizer : UnaryOperator<HttpClient>
+    -factory : Supplier<HttpClient>
+    +ReactorHttpClientBuilder()
+    -ReactorHttpClientBuilder(httpClientFactory: Supplier<HttpClient>, customizer: UnaryOperator<HttpClient>)
+    ~applyDefaults(httpClient: HttpClient) HttpClient
+    +build(settings: HttpClientSettings) HttpClient
+    -configureSsl(spec: SslContextSpec, sslBundle: SslBundle)
+    -followRedirects(redirects: HttpRedirects) boolean
+    -secure(httpClient: HttpClient, sslBundle: SslBundle) HttpClient
+    -setConnectTimeout(httpClient: HttpClient, timeout: Duration) HttpClient
+    +withHttpClientCustomizer(customizer: UnaryOperator<HttpClient>) ReactorHttpClientBuilder
+    +withHttpClientFactory(factory: Supplier<HttpClient>) ReactorHttpClientBuilder
+    +withReactorResourceFactory(reactorResourceFactory: ReactorResourceFactory) ReactorHttpClientBuilder
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilder["ReflectiveComponentsClientHttpRequestFactoryBuilder"] {
+    -requestFactorySupplier : Supplier<T>
+    ~ReflectiveComponentsClientHttpRequestFactoryBuilder(requestFactorySupplier: Supplier<T>)
+    ~ReflectiveComponentsClientHttpRequestFactoryBuilder(requestFactoryType: Class<T>)
+    +build(settings: ClientHttpRequestFactorySettings) T
+    -configure(requestFactory: ClientHttpRequestFactory, settings: ClientHttpRequestFactorySettings)
+    -createRequestFactory(requestFactory: Class<T>) T
+    -findMethod(requestFactory: ClientHttpRequestFactory, methodName: String) Method
+    -invoke(requestFactory: ClientHttpRequestFactory, method: Method)
+    -isPermittedDeprecatedMethod(requestFactory: ClientHttpRequestFactory, methodName: String) boolean
+    -setConnectTimeout(factory: ClientHttpRequestFactory, connectTimeout: Duration)
+    -setReadTimeout(factory: ClientHttpRequestFactory, readTimeout: Duration)
+    -tryFindMethod(requestFactory: ClientHttpRequestFactory, methodName: String) Method
+    -unwrapRequestFactoryIfNecessary(requestFactory: ClientHttpRequestFactory) ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests["ReflectiveComponentsClientHttpRequestFactoryBuilderTests"] {
+    ~ReflectiveComponentsClientHttpRequestFactoryBuilderTests()
+    ~buildWithClassCreatesFactory()
+    ~buildWithClassWhenDeprecatedMethodsTypeWithConnectTimeoutThrowsException()
+    ~buildWithClassWhenDeprecatedMethodsTypeWithReadTimeoutThrowsException()
+    ~buildWithClassWhenHasConnectTimeout()
+    ~buildWithClassWhenHasMultipleTimeoutSettersFavorsDurationMethods()
+    ~buildWithClassWhenHasReadTimeout()
+    ~buildWithClassWhenUnconfigurableTypeWithConnectTimeoutThrowsException()
+    ~buildWithClassWhenUnconfigurableTypeWithReadTimeoutThrowsException()
+    ~buildWithSupplierWhenWrappedRequestFactoryTypeWithConnectTimeout()
+    ~buildWithSupplierWhenWrappedRequestFactoryTypeWithReadTimeout()
+    #connectTimeout(requestFactory: ClientHttpRequestFactory) long
+    ~connectWithSslBundle(httpMethod: String)
+    ~connectWithSslBundleAndOptionsMismatch(httpMethod: String)
+    -ofDeprecatedMethodsRequestFactory() ClientHttpRequestFactoryBuilder<DeprecatedMethodsClientHttpRequestFactory>
+    -ofTestRequestFactory() ClientHttpRequestFactoryBuilder<TestClientHttpRequestFactory>
+    -ofUnconfigurableRequestFactory() ClientHttpRequestFactoryBuilder<UnconfigurableClientHttpRequestFactory>
+    #readTimeout(requestFactory: ClientHttpRequestFactory) long
+    ~redirectDontFollow(httpMethod: String)
+    ~redirectFollow(httpMethod: String)
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests_DeprecatedMethodsClientHttpRequestFactory["ReflectiveComponentsClientHttpRequestFactoryBuilderTests.DeprecatedMethodsClientHttpRequestFactory"] {
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +setBufferRequestBody(bufferRequestBody: boolean)
+    +setConnectTimeout(timeout: int)
+    +setReadTimeout(timeout: int)
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests_IntAndDurationTimeoutsClientHttpRequestFactory["ReflectiveComponentsClientHttpRequestFactoryBuilderTests.IntAndDurationTimeoutsClientHttpRequestFactory"] {
+    -connectTimeout : int
+    -connectTimeoutDuration : Duration
+    -readTimeout : int
+    -readTimeoutDuration : Duration
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +setConnectTimeout(timeout: Duration)
+    +setConnectTimeout(timeout: int)
+    +setReadTimeout(timeout: Duration)
+    +setReadTimeout(timeout: int)
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests_TestClientHttpRequestFactory["ReflectiveComponentsClientHttpRequestFactoryBuilderTests.TestClientHttpRequestFactory"] {
+    -connectTimeout : int
+    -readTimeout : int
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+    +setConnectTimeout(timeout: int)
+    +setReadTimeout(timeout: int)
+  }
+  class java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests_UnconfigurableClientHttpRequestFactory["ReflectiveComponentsClientHttpRequestFactoryBuilderTests.UnconfigurableClientHttpRequestFactory"] {
+    +createRequest(uri: URI, httpMethod: HttpMethod) ClientHttpRequest
+  }
+  class java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilder["SimpleClientHttpRequestFactoryBuilder"] {
+    ~SimpleClientHttpRequestFactoryBuilder()
+    -SimpleClientHttpRequestFactoryBuilder(customizers: List<Consumer<SimpleClientHttpRequestFactory>>)
+    #createClientHttpRequestFactory(settings: ClientHttpRequestFactorySettings) SimpleClientHttpRequestFactory
+    +withCustomizer(customizer: Consumer<SimpleClientHttpRequestFactory>) SimpleClientHttpRequestFactoryBuilder
+    +withCustomizers(customizers: Collection<Consumer<SimpleClientHttpRequestFactory>>) SimpleClientHttpRequestFactoryBuilder
+  }
+  class java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilder_SimpleClientHttpsRequestFactory["SimpleClientHttpRequestFactoryBuilder.SimpleClientHttpsRequestFactory"] {
+    -settings : ClientHttpRequestFactorySettings
+    ~SimpleClientHttpsRequestFactory(settings: ClientHttpRequestFactorySettings)
+    #prepareConnection(connection: HttpURLConnection, httpMethod: String)
+  }
+  class java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilderTests["SimpleClientHttpRequestFactoryBuilderTests"] {
+    ~SimpleClientHttpRequestFactoryBuilderTests()
+    #connectTimeout(requestFactory: SimpleClientHttpRequestFactory) long
+    ~connectWithSslBundleAndOptionsMismatch(httpMethod: String)
+    #getExpectedRedirect(httpMethod: HttpMethod) HttpStatus
+    #readTimeout(requestFactory: SimpleClientHttpRequestFactory) long
+    ~redirectDefault(httpMethod: String)
+    ~redirectDontFollow(httpMethod: String)
+    ~redirectFollow(httpMethod: String)
+  }
+  class java_org_springframework_boot_http_client_TestCustomizer["TestCustomizer"] {
+    -called : boolean
+    +accept(t: T)
+    ~assertCalled()
+  }
+  java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder ..|> java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests --> java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilder : builder
+  java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings --* java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings : defaults
+  java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings_Redirects --> java_org_springframework_boot_http_client_HttpRedirects : httpClientRedirects
+  java_org_springframework_boot_http_client_HttpClientSettings --* java_org_springframework_boot_http_client_HttpClientSettings : DEFAULTS
+  java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilder --> java_org_springframework_boot_http_client_HttpComponentsHttpClientBuilder : httpClientBuilder
+  java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilder --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_HttpComponentsClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests
+  java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilder --> java_org_springframework_boot_http_client_JdkHttpClientBuilder : httpClientBuilder
+  java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilder --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_JdkClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests
+  java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilder --> java_org_springframework_boot_http_client_JettyHttpClientBuilder : httpClientBuilder
+  java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilder --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_JettyClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests
+  java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilder --> java_org_springframework_boot_http_client_ReactorHttpClientBuilder : httpClientBuilder
+  java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilder --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_ReactorClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests
+  java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilder ..|> java_org_springframework_boot_http_client_ClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_ReflectiveComponentsClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests
+  java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilder --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilder
+  java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilder_SimpleClientHttpsRequestFactory --> java_org_springframework_boot_http_client_ClientHttpRequestFactorySettings : settings
+  java_org_springframework_boot_http_client_SimpleClientHttpRequestFactoryBuilderTests --|> java_org_springframework_boot_http_client_AbstractClientHttpRequestFactoryBuilderTests

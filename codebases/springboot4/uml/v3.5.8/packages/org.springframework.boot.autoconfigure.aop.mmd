@@ -1,0 +1,48 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfiguration["AopAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfiguration_AspectJAutoProxyingConfiguration["AopAutoConfiguration.AspectJAutoProxyingConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfiguration_AspectJAutoProxyingConfiguration_CglibAutoProxyConfiguration["AopAutoConfiguration.AspectJAutoProxyingConfiguration.CglibAutoProxyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfiguration_AspectJAutoProxyingConfiguration_JdkDynamicAutoProxyConfiguration["AopAutoConfiguration.AspectJAutoProxyingConfiguration.JdkDynamicAutoProxyConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfiguration_ClassProxyingConfiguration["AopAutoConfiguration.ClassProxyingConfiguration"] {
+    ~forceAutoProxyCreatorToUseClassProxying() BeanFactoryPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests["AopAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~aopDisabled()
+    ~aopWithDefaultSettings()
+    ~aopWithDisabledProxyTargetClass()
+    ~aopWithEnabledProxyTargetClass()
+    ~customConfigurationWithProxyTargetClassDefaultDoesNotDisableProxying()
+    -proxyTargetClassDisabled() ContextConsumer<AssertableApplicationContext>
+    -proxyTargetClassEnabled() ContextConsumer<AssertableApplicationContext>
+    ~whenGlobalMethodSecurityIsEnabledAndAspectJIsNotAvailableThenClassProxyingIsStillUsedByDefault()
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_CustomTestConfiguration["AopAutoConfigurationTests.CustomTestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_EnableGlobalMethodSecurityConfiguration["AopAutoConfigurationTests.EnableGlobalMethodSecurityConfiguration"]
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_ExampleController["AopAutoConfigurationTests.ExampleController"] {
+    ~demo() String
+    +foo()
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestAspect["AopAutoConfigurationTests.TestAspect"] {
+    -called : boolean
+    ~before()
+    ~isCalled() boolean
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestBean["AopAutoConfigurationTests.TestBean"] {
+    +foo()
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestConfiguration["AopAutoConfigurationTests.TestConfiguration"] {
+    ~aspect() TestAspect
+    ~bean() TestInterface
+  }
+  class java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestInterface["AopAutoConfigurationTests.TestInterface"] {
+    <<interface>>
+    ~foo()
+  }
+  class java_org_springframework_boot_autoconfigure_aop_NonAspectJAopAutoConfigurationTests["NonAspectJAopAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~whenAspectJIsAbsentAndProxyTargetClassIsDisabledNoProxyCreatorBeanIsDefined()
+    ~whenAspectJIsAbsentAndProxyTargetClassIsEnabledProxyCreatorBeanIsDefined()
+  }
+  java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_ExampleController ..|> java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestInterface
+  java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestBean ..|> java_org_springframework_boot_autoconfigure_aop_AopAutoConfigurationTests_TestInterface

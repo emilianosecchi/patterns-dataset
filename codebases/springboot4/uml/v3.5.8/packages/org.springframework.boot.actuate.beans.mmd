@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_springframework_boot_actuate_beans_BeansEndpoint["BeansEndpoint"] {
+    -context : ConfigurableApplicationContext
+    +BeansEndpoint(context: ConfigurableApplicationContext)
+    +beans() BeansDescriptor
+    -getConfigurableParent(context: ConfigurableApplicationContext) ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpoint_BeanDescriptor["BeansEndpoint.BeanDescriptor"] {
+    -aliases : String[]
+    -dependencies : String[]
+    -resource : String
+    -scope : String
+    -type : Class<?>
+    -BeanDescriptor(aliases: String[], scope: String, type: Class<?>, resource: String, dependencies: String[])
+    +getAliases() String[]
+    +getDependencies() String[]
+    +getResource() String
+    +getScope() String
+    +getType() Class<?>
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpoint_BeansDescriptor["BeansEndpoint.BeansDescriptor"] {
+    -contexts : Map<String, ContextBeansDescriptor>
+    -BeansDescriptor(contexts: Map<String, ContextBeansDescriptor>)
+    +getContexts() Map<String, ContextBeansDescriptor>
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpoint_ContextBeansDescriptor["BeansEndpoint.ContextBeansDescriptor"] {
+    -beans : Map<String, BeanDescriptor>
+    -parentId : String
+    -ContextBeansDescriptor(beans: Map<String, BeanDescriptor>, parentId: String)
+    -describeBean(name: String, definition: BeanDefinition, factory: ConfigurableListableBeanFactory) BeanDescriptor
+    -describeBeans(beanFactory: ConfigurableListableBeanFactory) Map<String, BeanDescriptor>
+    -describing(context: ConfigurableApplicationContext) ContextBeansDescriptor
+    +getBeans() Map<String, BeanDescriptor>
+    +getParentId() String
+    -isBeanEligible(beanName: String, bd: BeanDefinition, bf: ConfigurableBeanFactory) boolean
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpointTests["BeansEndpointTests"] {
+    ~beansAreFound()
+    ~beansInParentContextAreFound()
+    ~infrastructureBeansAreOmitted()
+    ~lazyBeansAreOmitted()
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpointTests_BeanConfiguration["BeansEndpointTests.BeanConfiguration"] {
+    ~bean() String
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpointTests_EndpointConfiguration["BeansEndpointTests.EndpointConfiguration"] {
+    ~endpoint(context: ConfigurableApplicationContext) BeansEndpoint
+  }
+  class java_org_springframework_boot_actuate_beans_BeansEndpointTests_LazyBeanConfiguration["BeansEndpointTests.LazyBeanConfiguration"] {
+    ~lazyBean() String
+  }
+  java_org_springframework_boot_actuate_beans_BeansEndpoint_BeansDescriptor --> java_org_springframework_boot_actuate_beans_BeansEndpoint_ContextBeansDescriptor : contexts
+  java_org_springframework_boot_actuate_beans_BeansEndpoint_ContextBeansDescriptor --> java_org_springframework_boot_actuate_beans_BeansEndpoint_BeanDescriptor : beans

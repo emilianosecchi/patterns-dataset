@@ -1,0 +1,32 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_neo4j_Neo4jDockerComposeConnectionDetailsFactory["Neo4jDockerComposeConnectionDetailsFactory"] {
+    -NEO4J_CONTAINER_NAMES : String[]
+    ~Neo4jDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) Neo4jConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_neo4j_Neo4jDockerComposeConnectionDetailsFactory_Neo4jDockerComposeConnectionDetails["Neo4jDockerComposeConnectionDetailsFactory.Neo4jDockerComposeConnectionDetails"] {
+    -BOLT_PORT : int
+    -authToken : AuthToken
+    -uri : URI
+    ~Neo4jDockerComposeConnectionDetails(service: RunningService)
+    +getAuthToken() AuthToken
+    +getUri() URI
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_neo4j_Neo4jDockerComposeConnectionDetailsFactoryIntegrationTests["Neo4jDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetailsWithPassword(connectionDetails: Neo4jConnectionDetails, password: String)
+    ~runCreatesConnectionDetailsThatCanAccessNeo4j(connectionDetails: Neo4jConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetailsThatCanAccessNeo4j(connectionDetails: Neo4jConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_neo4j_Neo4jEnvironment["Neo4jEnvironment"] {
+    -authToken : AuthToken
+    ~Neo4jEnvironment(env: Map<String, String>)
+    ~getAuthToken() AuthToken
+    -parse(neo4jAuth: String) AuthToken
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_neo4j_Neo4jEnvironmentTests["Neo4jEnvironmentTests"] {
+    ~whenNeo4jAuthAndPasswordAreNullThenAuthTokenIsNull()
+    ~whenNeo4jAuthIsNeitherNoneNorNeo4jSlashPasswordEnvironmentCreationThrows()
+    ~whenNeo4jAuthIsNeo4jSlashPasswordThenAuthTokenIsBasic()
+    ~whenNeo4jAuthIsNoneThenAuthTokenIsNone()
+    ~whenNeo4jPasswordIsProvidedThenAuthTokenIsBasic()
+  }

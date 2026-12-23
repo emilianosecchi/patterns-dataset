@@ -1,0 +1,87 @@
+classDiagram
+  class java_org_springframework_boot_availability_ApplicationAvailability["ApplicationAvailability"] {
+    <<interface>>
+    ~getLastChangeEvent(stateType: Class<S>) AvailabilityChangeEvent<S>
+    ~getLivenessState() LivenessState
+    ~getReadinessState() ReadinessState
+    ~getState(stateType: Class<S>) S
+    ~getState(stateType: Class<S>, defaultState: S) S
+  }
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBean["ApplicationAvailabilityBean"] {
+    -events : Map<Class<? extends AvailabilityState>, AvailabilityChangeEvent<?>>
+    -logger : Log
+    +ApplicationAvailabilityBean()
+    ~ApplicationAvailabilityBean(logger: Log)
+    +getLastChangeEvent(stateType: Class<S>) AvailabilityChangeEvent<S>
+    -getLogMessage(type: Class<S>, event: AvailabilityChangeEvent<?>) Object
+    -getSourceDescription(source: Object) String
+    +getState(stateType: Class<S>) S
+    +getState(stateType: Class<S>, defaultState: S) S
+    -getStateType(state: AvailabilityState) Class<? extends AvailabilityState>
+    +onApplicationEvent(event: AvailabilityChangeEvent<?>)
+  }
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests["ApplicationAvailabilityBeanTests"] {
+    -availability : ApplicationAvailabilityBean
+    -context : AnnotationConfigApplicationContext
+    -log : MockLog
+    ~getLastChangeEventWhenEventHasBeenPublishedReturnsPublishedState()
+    ~getLastChangeEventWhenNoEventHasBeenPublishedReturnsDefaultState()
+    ~getLivenessStateWhenEventHasBeenPublishedReturnsPublishedState()
+    ~getLivenessStateWhenNoEventHasBeenPublishedReturnsDefaultState()
+    ~getReadinessStateWhenEventHasBeenPublishedReturnsPublishedState()
+    ~getReadinessStateWhenNoEventHasBeenPublishedReturnsDefaultState()
+    ~getStateWhenEventHasBeenPublishedReturnsPublishedState()
+    ~getStateWhenNoEventHasBeenPublishedReturnsDefaultState()
+    ~setup()
+    ~stateChangesAreLogged()
+    ~stateChangesAreLoggedWithExceptionSource()
+    ~stateChangesAreLoggedWithOtherSource()
+  }
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests_CustomEventSource["ApplicationAvailabilityBeanTests.CustomEventSource"]
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests_MockLog["ApplicationAvailabilityBeanTests.MockLog"] {
+    <<interface>>
+    ~getLogged() List<String>
+  }
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests_TestConfiguration["ApplicationAvailabilityBeanTests.TestConfiguration"] {
+    ~applicationAvailabilityBean(log: MockLog) ApplicationAvailabilityBean
+    ~mockLog() MockLog
+  }
+  class java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests_TestState["ApplicationAvailabilityBeanTests.TestState"] {
+    ~test() String
+  }
+  class java_org_springframework_boot_availability_AvailabilityChangeEvent["AvailabilityChangeEvent"] {
+    +AvailabilityChangeEvent(source: Object, state: S)
+    +getResolvableType() ResolvableType
+    +getState() S
+    -getStateType() Class<?>
+    +publish(context: ApplicationContext, state: S)
+    +publish(publisher: ApplicationEventPublisher, source: Object, state: S)
+  }
+  class java_org_springframework_boot_availability_AvailabilityChangeEventTests["AvailabilityChangeEventTests"] {
+    -source : Object
+    ~createWhenStateIsNullThrowsException()
+    ~getResolvableType()
+    ~getResolvableTypeWhenSubclassedEnum()
+    ~getStateReturnsState()
+    ~publishEvenToContextConsidersGenericType()
+    ~publishPublishesEvent()
+  }
+  class java_org_springframework_boot_availability_AvailabilityChangeEventTests_Config["AvailabilityChangeEventTests.Config"] {
+    ~onLivenessAvailabilityChange(event: AvailabilityChangeEvent<LivenessState>)
+  }
+  class java_org_springframework_boot_availability_AvailabilityChangeEventTests_SubClassedEnum["AvailabilityChangeEventTests.SubClassedEnum"] {
+    ~getDescription() String
+  }
+  class java_org_springframework_boot_availability_AvailabilityState["AvailabilityState"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_availability_LivenessState["LivenessState"]
+  class java_org_springframework_boot_availability_ReadinessState["ReadinessState"]
+  java_org_springframework_boot_availability_ApplicationAvailabilityBean --> java_org_springframework_boot_availability_AvailabilityChangeEvent : events
+  java_org_springframework_boot_availability_ApplicationAvailabilityBean --> java_org_springframework_boot_availability_AvailabilityState : events
+  java_org_springframework_boot_availability_ApplicationAvailabilityBean ..|> java_org_springframework_boot_availability_ApplicationAvailability
+  java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests --> java_org_springframework_boot_availability_ApplicationAvailabilityBean : availability
+  java_org_springframework_boot_availability_ApplicationAvailabilityBeanTests_TestState ..|> java_org_springframework_boot_availability_AvailabilityState
+  java_org_springframework_boot_availability_AvailabilityChangeEventTests_SubClassedEnum ..|> java_org_springframework_boot_availability_AvailabilityState
+  java_org_springframework_boot_availability_LivenessState ..|> java_org_springframework_boot_availability_AvailabilityState
+  java_org_springframework_boot_availability_ReadinessState ..|> java_org_springframework_boot_availability_AvailabilityState

@@ -1,0 +1,148 @@
+classDiagram
+  class java_org_springframework_boot_web_embedded_netty_CompressionCustomizer["CompressionCustomizer"] {
+    -ALWAYS_COMPRESS : CompressionPredicate
+    -compression : Compression
+    ~CompressionCustomizer(compression: Compression)
+    +apply(server: HttpServer) HttpServer
+    -getExcludedUserAgentsPredicate(excludedUserAgents: String[]) CompressionPredicate
+    -getMimeTypesPredicate(mimeTypeValues: String[]) CompressionPredicate
+  }
+  class java_org_springframework_boot_web_embedded_netty_CompressionCustomizer_CompressionPredicate["CompressionCustomizer.CompressionPredicate"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_netty_GracefulShutdown["GracefulShutdown"] {
+    -disposableServer : Supplier<DisposableServer>
+    -logger : Log
+    -shutdownThread : Thread
+    -shuttingDown : boolean
+    ~GracefulShutdown(disposableServer: Supplier<DisposableServer>)
+    ~abort()
+    -doShutdown(callback: GracefulShutdownCallback, server: DisposableServer)
+    ~shutDownGracefully(callback: GracefulShutdownCallback)
+    -sleep(millis: long)
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactory["NettyReactiveWebServerFactory"] {
+    -lifecycleTimeout : Duration
+    -resourceFactory : ReactorResourceFactory
+    -routeProviders : List<NettyRouteProvider>
+    -serverCustomizers : Set<NettyServerCustomizer>
+    -shutdown : Shutdown
+    -useForwardHeaders : boolean
+    +NettyReactiveWebServerFactory()
+    +NettyReactiveWebServerFactory(port: int)
+    -addBundleUpdateHandler(serverName: String, bundleName: String, customizer: SslServerCustomizer)
+    +addRouteProviders()
+    +addServerCustomizers()
+    -applyCustomizers(server: HttpServer) HttpServer
+    -createHttpServer() HttpServer
+    ~createNettyWebServer(httpServer: HttpServer, handlerAdapter: ReactorHttpHandlerAdapter, lifecycleTimeout: Duration, shutdown: Shutdown) NettyWebServer
+    -customizeSslConfiguration(httpServer: HttpServer) HttpServer
+    -getListenAddress() InetSocketAddress
+    +getServerCustomizers() Collection<NettyServerCustomizer>
+    +getShutdown() Shutdown
+    +getWebServer(httpHandler: HttpHandler) WebServer
+    -listProtocols() HttpProtocol[]
+    +setLifecycleTimeout(lifecycleTimeout: Duration)
+    +setResourceFactory(resourceFactory: ReactorResourceFactory)
+    +setServerCustomizers(serverCustomizers: Collection<? extends NettyServerCustomizer>)
+    +setShutdown(shutdown: Shutdown)
+    +setUseForwardHeaders(useForwardHeaders: boolean)
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests["NettyReactiveWebServerFactoryTests"] {
+    #addConnector(port: int, factory: AbstractReactiveWebServerFactory)
+    -createSslBundle(key: String, certificate: String) SslBundle
+    -executeSslRequest() Mono<String>
+    #getFactory() NettyReactiveWebServerFactory
+    ~getPortWhenDisposableServerPortOperationIsUnsupportedReturnsMinusOne()
+    ~nettyCustomizers()
+    ~portInUseExceptionIsThrownWhenPortIsAlreadyInUse()
+    -portMatchesRequirement(exception: PortInUseException)
+    ~resourceFactoryAndWebServerLifecycle()
+    #startedLogMessage() String
+    #startedLogMessageWithMultiplePorts()
+    -testSslWithAlias(alias: String) Mono<String>
+    -testSslWithBundle(sslBundles: SslBundles, bundle: String) Mono<String>
+    ~useForwardedHeaders()
+    ~webServerExceptionIsThrownWhenAddressCannotBeAssigned()
+    ~whenServerIsShuttingDownGracefullyThenNewConnectionsCannotBeMade()
+    ~whenSslBundleIsUpdatedThenSslIsReloaded()
+    ~whenSslIsConfiguredWithAValidAliasARequestSucceeds()
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests_NoPortDisposableServer["NettyReactiveWebServerFactoryTests.NoPortDisposableServer"] {
+    -delegate : DisposableServer
+    ~NoPortDisposableServer(delegate: DisposableServer)
+    +address() SocketAddress
+    +channel() Channel
+    +dispose()
+    +disposeNow()
+    +disposeNow(timeout: Duration)
+    +disposeSubscriber() CoreSubscriber<Void>
+    +host() String
+    +isDisposed() boolean
+    +onDispose() Mono<Void>
+    +onDispose(onDispose: Disposable) DisposableChannel
+    +path() String
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests_NoPortNettyReactiveWebServerFactory["NettyReactiveWebServerFactoryTests.NoPortNettyReactiveWebServerFactory"] {
+    ~NoPortNettyReactiveWebServerFactory(port: int)
+    ~createNettyWebServer(httpServer: HttpServer, handlerAdapter: ReactorHttpHandlerAdapter, lifecycleTimeout: Duration, shutdown: Shutdown) NettyWebServer
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests_NoPortNettyWebServer["NettyReactiveWebServerFactoryTests.NoPortNettyWebServer"] {
+    ~NoPortNettyWebServer(httpServer: HttpServer, handlerAdapter: ReactorHttpHandlerAdapter, lifecycleTimeout: Duration, shutdown: Shutdown)
+    ~startHttpServer() DisposableServer
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyRouteProvider["NettyRouteProvider"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyServerCustomizer["NettyServerCustomizer"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_embedded_netty_NettyWebServer["NettyWebServer"] {
+    -ALWAYS : Predicate<HttpServerRequest>
+    -ERROR_ADDR_IN_USE : int
+    -ERROR_NO_EACCES : int
+    -disposableServer : DisposableServer
+    -gracefulShutdown : GracefulShutdown
+    -handler : BiFunction<? super HttpServerRequest, ? super HttpServerResponse, ? extends Publisher<Void>>
+    -httpServer : HttpServer
+    -lifecycleTimeout : Duration
+    -logger : Log
+    -resourceFactory : ReactorResourceFactory
+    -routeProviders : List<NettyRouteProvider>
+    +NettyWebServer(httpServer: HttpServer, handlerAdapter: ReactorHttpHandlerAdapter, lifecycleTimeout: Duration, shutdown: Shutdown, resourceFactory: ReactorResourceFactory)
+    -applyRouteProviders(routes: HttpServerRoutes)
+    +getPort() int
+    #getStartedLogMessage() String
+    -getStartedOnMessage(server: DisposableServer) String
+    -isPermissionDenied(bindExceptionCause: Throwable) boolean
+    +setRouteProviders(routeProviders: List<NettyRouteProvider>)
+    +shutDownGracefully(callback: GracefulShutdownCallback)
+    +start()
+    -startDaemonAwaitThread(disposableServer: DisposableServer)
+    ~startHttpServer() DisposableServer
+    +stop()
+    -tryAppend(message: StringBuilder, format: String, supplier: Supplier<Object>)
+  }
+  class java_org_springframework_boot_web_embedded_netty_SslServerCustomizer["SslServerCustomizer"] {
+    -clientAuth : ClientAuth
+    -http2 : Http2
+    -logger : Log
+    -serverNameSslProviders : Map<String, SslProvider>
+    -sslProvider : SslProvider
+    +SslServerCustomizer(http2: Http2, clientAuth: Ssl.ClientAuth, sslBundle: SslBundle, serverNameSslBundles: Map<String, SslBundle>)
+    +apply(server: HttpServer) HttpServer
+    -applySecurity(spec: SslContextSpec)
+    -createServerNameSslProviders(serverNameSslBundles: Map<String, SslBundle>) Map<String, SslProvider>
+    #createSslContextSpec(sslBundle: SslBundle) AbstractProtocolSslContextSpec<?>
+    -createSslProvider(sslBundle: SslBundle) SslProvider
+    ~updateSslBundle(serverName: String, sslBundle: SslBundle)
+  }
+  java_org_springframework_boot_web_embedded_netty_CompressionCustomizer --> java_org_springframework_boot_web_embedded_netty_CompressionCustomizer_CompressionPredicate : ALWAYS_COMPRESS
+  java_org_springframework_boot_web_embedded_netty_CompressionCustomizer ..|> java_org_springframework_boot_web_embedded_netty_NettyServerCustomizer
+  java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactory --> java_org_springframework_boot_web_embedded_netty_NettyRouteProvider : routeProviders
+  java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactory --> java_org_springframework_boot_web_embedded_netty_NettyServerCustomizer : serverCustomizers
+  java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests_NoPortNettyReactiveWebServerFactory --|> java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactory
+  java_org_springframework_boot_web_embedded_netty_NettyReactiveWebServerFactoryTests_NoPortNettyWebServer --|> java_org_springframework_boot_web_embedded_netty_NettyWebServer
+  java_org_springframework_boot_web_embedded_netty_NettyWebServer --> java_org_springframework_boot_web_embedded_netty_GracefulShutdown : gracefulShutdown
+  java_org_springframework_boot_web_embedded_netty_NettyWebServer --> java_org_springframework_boot_web_embedded_netty_NettyRouteProvider : routeProviders
+  java_org_springframework_boot_web_embedded_netty_SslServerCustomizer ..|> java_org_springframework_boot_web_embedded_netty_NettyServerCustomizer

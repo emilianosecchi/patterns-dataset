@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfiguration["GraphQlWebMvcAutoConfiguration"] {
+    -logger : Log
+    -acceptJson(headers: HttpHeaders)
+    +graphQlHttpHandler(webGraphQlHandler: WebGraphQlHandler) GraphQlHttpHandler
+    +graphQlRouterFunction(httpHandler: GraphQlHttpHandler, sseHandler: GraphQlSseHandler, graphQlSourceProvider: ObjectProvider<GraphQlSource>, properties: GraphQlProperties) RouterFunction<ServerResponse>
+    +graphQlSseHandler(webGraphQlHandler: WebGraphQlHandler, properties: GraphQlProperties) GraphQlSseHandler
+    -onlyAllowPost(headers: HttpHeaders)
+    -onlyAllowPost(request: ServerRequest) ServerResponse
+    -unsupportedMediaType(request: ServerRequest) ServerResponse
+    +webGraphQlHandler(service: ExecutionGraphQlService, interceptors: ObjectProvider<WebGraphQlInterceptor>) WebGraphQlHandler
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfiguration_GraphQlEndpointCorsConfiguration["GraphQlWebMvcAutoConfiguration.GraphQlEndpointCorsConfiguration"] {
+    ~corsProperties : GraphQlCorsProperties
+    ~graphQlProperties : GraphQlProperties
+    +GraphQlEndpointCorsConfiguration(graphQlProps: GraphQlProperties, corsProps: GraphQlCorsProperties)
+    +addCorsMappings(registry: CorsRegistry)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfiguration_GraphiQlResourceHints["GraphQlWebMvcAutoConfiguration.GraphiQlResourceHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfiguration_WebSocketConfiguration["GraphQlWebMvcAutoConfiguration.WebSocketConfiguration"] {
+    -asGenericHttpMessageConverter(converter: HttpMessageConverter<?>) GenericHttpMessageConverter<Object>
+    -canReadJsonMap(candidate: HttpMessageConverter<?>) boolean
+    -getJsonConverter(converters: HttpMessageConverters) GenericHttpMessageConverter<Object>
+    +graphQlWebSocketHandler(webGraphQlHandler: WebGraphQlHandler, properties: GraphQlProperties, converters: HttpMessageConverters) GraphQlWebSocketHandler
+    +graphQlWebSocketMapping(handler: GraphQlWebSocketHandler, properties: GraphQlProperties) HandlerMapping
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfigurationTests["GraphQlWebMvcAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~SseSubscriptionShouldWork()
+    ~httpGetQueryShouldBeRejected()
+    ~routerFunctionShouldHaveOrderZero()
+    ~shouldConfigureSseKeepAlive()
+    ~shouldConfigureSseTimeout()
+    ~shouldConfigureWebInterceptors()
+    ~shouldConfigureWebSocketBeans()
+    ~shouldConfigureWebSocketProperties()
+    ~shouldContributeDefaultBeans()
+    ~shouldExposeGraphiqlEndpoint()
+    ~shouldExposeSchemaEndpoint()
+    ~shouldRegisterHints()
+    ~shouldRejectMissingQuery()
+    ~shouldRejectQueryWithInvalidJson()
+    ~shouldSupportCors()
+    ~simpleQueryShouldWork()
+    ~unsupportedContentTypeShouldBeRejected()
+    -withMockMvc(mvc: ThrowingConsumer<MockMvcTester>)
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfigurationTests_CustomRouterFunctions["GraphQlWebMvcAutoConfigurationTests.CustomRouterFunctions"] {
+    ~after() RouterFunction<?>
+    ~before() RouterFunction<?>
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfigurationTests_CustomWebInterceptor["GraphQlWebMvcAutoConfigurationTests.CustomWebInterceptor"] {
+    ~customWebGraphQlInterceptor() WebGraphQlInterceptor
+  }
+  class java_org_springframework_boot_autoconfigure_graphql_servlet_GraphQlWebMvcAutoConfigurationTests_DataFetchersConfiguration["GraphQlWebMvcAutoConfigurationTests.DataFetchersConfiguration"] {
+    ~bookDataFetcher() RuntimeWiringConfigurer
+  }

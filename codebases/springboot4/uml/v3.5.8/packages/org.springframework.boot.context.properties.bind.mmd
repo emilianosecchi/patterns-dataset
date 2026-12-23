@@ -1,0 +1,1866 @@
+classDiagram
+  class java_org_springframework_boot_context_properties_bind_AbstractBindHandler["AbstractBindHandler"] {
+    <<abstract>>
+    -parent : BindHandler
+    +AbstractBindHandler()
+    +AbstractBindHandler(parent: BindHandler)
+    +onFailure(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, error: Exception) Object
+    +onFinish(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object)
+    +onStart(name: ConfigurationPropertyName, target: Bindable<T>, context: BindContext) Bindable<T>
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_AggregateBinder["AggregateBinder"] {
+    <<abstract>>
+    -context : Context
+    ~AggregateBinder(context: Context)
+    ~bind(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder) Object
+    #bindAggregate(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder) Object
+    #getContext() Context
+    #isAllowRecursiveBinding(source: ConfigurationPropertySource) boolean
+    #merge(existing: Supplier<T>, additional: T) T
+  }
+  class java_org_springframework_boot_context_properties_bind_AggregateBinder_AggregateSupplier["AggregateBinder.AggregateSupplier"] {
+    -supplied : T
+    -supplier : Supplier<T>
+    +AggregateSupplier(supplier: Supplier<T>)
+    +get() T
+    +wasSupplied() boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_AggregateElementBinder["AggregateElementBinder"] {
+    <<interface>>
+    ~bind(name: ConfigurationPropertyName, target: Bindable<?>) Object
+    ~bind(name: ConfigurationPropertyName, target: Bindable<?>, source: ConfigurationPropertySource) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_ArrayBinder["ArrayBinder"] {
+    ~ArrayBinder(context: Context)
+    #bindAggregate(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder) Object
+    #merge(existing: Supplier<Object>, additional: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_ArrayBinderTests["ArrayBinderTests"] {
+    -INTEGER_ARRAY : Bindable<Integer[]>
+    -INTEGER_LIST : Bindable<List<Integer>>
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~bindToArrayShouldBindCharArray()
+    ~bindToArrayShouldReturnArray()
+    ~bindToArrayShouldReturnPrimitiveArray()
+    ~bindToArrayShouldTriggerOnSuccess()
+    ~bindToArrayShouldUsePropertyEditor()
+    ~bindToArrayWhenCommaListAndIndexedShouldOnlyUseFirst()
+    ~bindToArrayWhenCommaListShouldReturnPopulatedArray()
+    ~bindToArrayWhenEmptyStringShouldReturnEmptyArray()
+    ~bindToArrayWhenHasExistingCollectionShouldReplaceAllContents()
+    ~bindToArrayWhenHasSpacesShouldTrim()
+    ~bindToArrayWhenIndexedAndCommaListShouldOnlyUseFirst()
+    ~bindToArrayWhenMultipleSourceShouldOnlyUseFirst()
+    ~bindToArrayWhenNestedListShouldReturnPopulatedArray()
+    ~bindToArrayWhenNestedShouldReturnPopulatedArray()
+    ~bindToArrayWhenNoValueShouldReturnUnbound()
+    ~bindToArrayWhenNonIterableShouldReturnPopulatedArray()
+    ~bindToArrayWhenNonSequentialShouldThrowException()
+    ~bindToArrayWhenNotInOrderShouldReturnPopulatedArray()
+    ~bindToArrayWhenStringShouldUsePropertyEditor()
+    ~bindToCollectionShouldTriggerOnSuccess()
+    -mockBindHandler() BindHandler
+  }
+  class java_org_springframework_boot_context_properties_bind_ArrayBinderTests_InvocationArgument["ArrayBinderTests.InvocationArgument"] {
+    -index : int
+    -InvocationArgument(index: int)
+    +answer(invocation: InvocationOnMock) T
+    -index(index: int) InvocationArgument<T>
+  }
+  class java_org_springframework_boot_context_properties_bind_BackCompatibilityBinderIntegrationTests["BackCompatibilityBinderIntegrationTests"] {
+    ~bindWhenBindingCamelCaseToEnvironmentWithExtractUnderscore()
+    ~bindWhenUsingSystemEnvironmentToOverride()
+  }
+  class java_org_springframework_boot_context_properties_bind_BackCompatibilityBinderIntegrationTests_ExampleCamelCaseBean["BackCompatibilityBinderIntegrationTests.ExampleCamelCaseBean"] {
+    -zkNodes : String
+    ~getZkNodes() String
+    ~setZkNodes(zkNodes: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BackCompatibilityBinderIntegrationTests_PasswordProperties["BackCompatibilityBinderIntegrationTests.PasswordProperties"] {
+    -password : String
+    ~getPassword() String
+    ~setPassword(password: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConstructorProvider["BindConstructorProvider"] {
+    <<interface>>
+    ~DEFAULT : BindConstructorProvider
+    ~getBindConstructor(bindable: Bindable<?>, isNestedConstructorBinding: boolean) Constructor<?>
+    ~getBindConstructor(type: Class<?>, isNestedConstructorBinding: boolean) Constructor<?>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindContext["BindContext"] {
+    <<interface>>
+    ~getBinder() Binder
+    ~getConfigurationProperty() ConfigurationProperty
+    ~getDepth() int
+    ~getSources() Iterable<ConfigurationPropertySource>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverter["BindConverter"] {
+    -delegates : List<ConversionService>
+    -sharedInstance : BindConverter
+    -BindConverter(conversionServices: List<ConversionService>, propertyEditorInitializer: Consumer<PropertyEditorRegistry>)
+    ~canConvert(source: Object, targetType: ResolvableType) boolean
+    -canConvert(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+    -convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    ~convert(source: Object, target: Bindable<T>) T
+    ~convert(source: Object, targetType: ResolvableType) T
+    ~get(conversionServices: List<ConversionService>, propertyEditorInitializer: Consumer<PropertyEditorRegistry>) BindConverter
+    -getSharedInstance() BindConverter
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverter_ResolvableTypeDescriptor["BindConverter.ResolvableTypeDescriptor"] {
+    ~ResolvableTypeDescriptor(resolvableType: ResolvableType, annotations: Annotation[])
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverter_TypeConverterConversionService["BindConverter.TypeConverterConversionService"] {
+    ~TypeConverterConversionService(initializer: Consumer<PropertyEditorRegistry>)
+    +canConvert(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverter_TypeConverterConverter["BindConverter.TypeConverterConverter"] {
+    -EXCLUDED_EDITORS : Set<Class<?>>
+    -initializer : Consumer<PropertyEditorRegistry>
+    -matchesOnlyTypeConverter : SimpleTypeConverter
+    ~TypeConverterConverter(initializer: Consumer<PropertyEditorRegistry>)
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    -createTypeConverter() SimpleTypeConverter
+    +getConvertibleTypes() Set<ConvertiblePair>
+    +matches(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests["BindConverterTests"] {
+    -propertyEditorInitializer : Consumer<PropertyEditorRegistry>
+    ~canConvertWhenConversionServiceCanConvertShouldReturnTrue()
+    ~canConvertWhenHasCustomEditorShouldReturnTrue()
+    ~canConvertWhenHasDefaultEditorShouldReturnTrue()
+    ~canConvertWhenHasEditorByConventionShouldReturnTrue()
+    ~canConvertWhenHasEditorForArrayElementShouldReturnTrue()
+    ~canConvertWhenHasEditorForCollectionElementShouldReturnTrue()
+    ~canConvertWhenNotPropertyEditorAndConversionServiceCannotConvertShouldReturnFalse()
+    ~convertWhenConversionFailsThrowsConversionFailedExceptionRatherThanConverterNotFoundException()
+    ~convertWhenConversionServiceCanConvertShouldConvert()
+    ~convertWhenConvertingToFileShouldExcludeFileEditor()
+    ~convertWhenHasCustomEditorShouldConvert()
+    ~convertWhenHasDefaultEditorShouldConvert()
+    ~convertWhenHasEditorByConventionShouldConvert()
+    ~convertWhenHasEditorForArrayElementShouldConvert()
+    ~convertWhenHasEditorForCollectionElementShouldConvert()
+    ~convertWhenNotPropertyEditorAndConversionServiceCannotConvertShouldThrowException()
+    ~convertWhenUsingTypeConverterConversionServiceFromMultipleThreads()
+    ~createWhenPropertyEditorInitializerIsNotNullShouldUseToInitialize()
+    ~createWhenPropertyEditorInitializerIsNullShouldCreate()
+    ~fallsBackToApplicationConversionService()
+    -getBindConverter(converter: Converter<?, ?>) BindConverter
+    -getPropertyEditorOnlyBindConverter(propertyEditorInitializer: Consumer<PropertyEditorRegistry>) BindConverter
+    -registerSampleTypeEditor(registry: PropertyEditorRegistry)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_ConventionType["BindConverterTests.ConventionType"] {
+    -text : String
+    ~getText() String
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_ConventionTypeEditor["BindConverterTests.ConventionTypeEditor"] {
+    +setAsText(text: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_SampleType["BindConverterTests.SampleType"] {
+    -text : String
+    ~getText() String
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_SampleTypeConverter["BindConverterTests.SampleTypeConverter"] {
+    +convert(source: String) SampleType
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_SampleTypePropertyEditor["BindConverterTests.SampleTypePropertyEditor"] {
+    +setAsText(text: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindConverterTests_ThrowingConversionService["BindConverterTests.ThrowingConversionService"] {
+    +canConvert(sourceType: Class<?>, targetType: Class<?>) boolean
+    +canConvert(sourceType: TypeDescriptor, targetType: TypeDescriptor) boolean
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +convert(source: Object, targetType: Class<T>) T
+  }
+  class java_org_springframework_boot_context_properties_bind_BindException["BindException"] {
+    -name : ConfigurationPropertyName
+    -property : ConfigurationProperty
+    -target : Bindable<?>
+    ~BindException(name: ConfigurationPropertyName, target: Bindable<?>, property: ConfigurationProperty, cause: Throwable)
+    -buildMessage(name: ConfigurationPropertyName, target: Bindable<?>) String
+    +getName() ConfigurationPropertyName
+    +getOrigin() Origin
+    +getProperty() ConfigurationProperty
+    +getTarget() Bindable<?>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindHandler["BindHandler"] {
+    <<interface>>
+    ~DEFAULT : BindHandler
+    ~onCreate(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+    ~onFailure(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, error: Exception) Object
+    ~onFinish(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object)
+    ~onStart(name: ConfigurationPropertyName, target: Bindable<T>, context: BindContext) Bindable<T>
+    ~onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_BindMethod["BindMethod"]
+  class java_org_springframework_boot_context_properties_bind_BindResult["BindResult"] {
+    -UNBOUND : BindResult<?>
+    -value : T
+    -BindResult(value: T)
+    +equals(obj: Object) boolean
+    +get() T
+    +hashCode() int
+    +ifBound(consumer: Consumer<? super T>)
+    +isBound() boolean
+    +map(mapper: Function<? super T, ? extends U>) BindResult<U>
+    ~of(value: T) BindResult<T>
+    +orElse(other: T) T
+    +orElseGet(other: Supplier<? extends T>) T
+    +orElseThrow(exceptionSupplier: Supplier<? extends X>) T
+  }
+  class java_org_springframework_boot_context_properties_bind_BindResultTests["BindResultTests"] {
+    -consumer : Consumer<String>
+    -mapper : Function<String, String>
+    -supplier : Supplier<String>
+    ~getWhenHasNoValueShouldThrowException()
+    ~getWhenHasValueShouldReturnValue()
+    ~hashCodeAndEquals()
+    ~ifBoundWhenConsumerIsNullShouldThrowException()
+    ~ifBoundWhenHasNoValueShouldNotCallConsumer()
+    ~ifBoundWhenHasValueShouldCallConsumer()
+    ~isBoundWhenHasNoValueShouldFalse()
+    ~isBoundWhenHasValueShouldReturnTrue()
+    ~mapWhenHasNoValueShouldNotCallMapper()
+    ~mapWhenHasValueShouldCallMapper()
+    ~mapWhenMapperIsNullShouldThrowException()
+    ~ofWhenHasValueShouldReturnBoundResultOfValue()
+    ~ofWhenValueIsNullShouldReturnUnbound()
+    ~orElseGetWhenHasValueNoShouldReturnOther()
+    ~orElseGetWhenHasValueShouldReturnValue()
+    ~orElseThrowWhenHasNoValueShouldThrowException()
+    ~orElseThrowWhenHasValueShouldReturnValue()
+    ~orElseWhenHasValueNoShouldReturnOther()
+    ~orElseWhenHasValueShouldReturnValue()
+  }
+  class java_org_springframework_boot_context_properties_bind_BindResultTests_ExampleBean["BindResultTests.ExampleBean"] {
+    -value : String
+    ~ExampleBean()
+    ~ExampleBean(value: String)
+    ~getValue() String
+  }
+  class java_org_springframework_boot_context_properties_bind_Bindable["Bindable"] {
+    -NO_ANNOTATIONS : Annotation[]
+    -NO_BIND_RESTRICTIONS : EnumSet<BindRestriction>
+    -annotations : Annotation[]
+    -bindMethod : BindMethod
+    -bindRestrictions : EnumSet<BindRestriction>
+    -boxedType : ResolvableType
+    -type : ResolvableType
+    -value : Supplier<T>
+    -Bindable(type: ResolvableType, boxedType: ResolvableType, value: Supplier<T>, annotations: Annotation[], bindRestrictions: EnumSet<BindRestriction>, bindMethod: BindMethod)
+    -box(type: ResolvableType) ResolvableType
+    +equals(obj: Object) boolean
+    +getAnnotation(type: Class<A>) A
+    +getAnnotations() Annotation[]
+    +getBindMethod() BindMethod
+    +getBoxedType() ResolvableType
+    +getType() ResolvableType
+    +getValue() Supplier<T>
+    +hasBindRestriction(bindRestriction: BindRestriction) boolean
+    +hashCode() int
+    +listOf(elementType: Class<E>) Bindable<List<E>>
+    +mapOf(keyType: Class<K>, valueType: Class<V>) Bindable<Map<K, V>>
+    -nullSafeEquals(o1: Object, o2: Object) boolean
+    +of(type: Class<T>) Bindable<T>
+    +of(type: ResolvableType) Bindable<T>
+    +ofInstance(instance: T) Bindable<T>
+    +setOf(elementType: Class<E>) Bindable<Set<E>>
+    +toString() String
+    +withAnnotations() Bindable<T>
+    +withBindMethod(bindMethod: BindMethod) Bindable<T>
+    +withBindRestrictions() Bindable<T>
+    +withExistingValue(existingValue: T) Bindable<T>
+    +withSuppliedValue(suppliedValue: Supplier<T>) Bindable<T>
+  }
+  class java_org_springframework_boot_context_properties_bind_Bindable_BindRestriction["Bindable.BindRestriction"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrar["BindableRuntimeHintsRegistrar"] {
+    -bindables : Bindable<?>[]
+    -logger : Log
+    #BindableRuntimeHintsRegistrar()
+    +forBindables() BindableRuntimeHintsRegistrar
+    +forBindables(bindables: Iterable<Bindable<?>>) BindableRuntimeHintsRegistrar
+    +forTypes() BindableRuntimeHintsRegistrar
+    +forTypes(types: Iterable<Class<?>>) BindableRuntimeHintsRegistrar
+    +registerHints(hints: RuntimeHints)
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrar_KotlinDelegate["BindableRuntimeHintsRegistrar.KotlinDelegate"] {
+    ~handleConstructor(hints: ReflectionHints, constructor: Constructor<?>)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrar_Processor["BindableRuntimeHintsRegistrar.Processor"] {
+    -bean : BeanProperties
+    -bindConstructor : Constructor<?>
+    -seen : Set<Class<?>>
+    -type : Class<?>
+    ~Processor(bindable: Bindable<?>)
+    -Processor(bindable: Bindable<?>, nestedType: boolean, seen: Set<Class<?>>)
+    -getComponentClass(type: ResolvableType) Class<?>
+    -getComponentType(type: ResolvableType) ResolvableType
+    -handleConstructor(hints: ReflectionHints)
+    -handleJavaBeanProperties(hints: ReflectionHints)
+    -handleProperty(hints: ReflectionHints, propertyName: String, propertyType: ResolvableType)
+    -handleValueObjectProperties(hints: ReflectionHints)
+    -hasNoParameters(candidate: Constructor<?>) boolean
+    -isCollection(type: ResolvableType) boolean
+    -isContainer(type: ResolvableType) boolean
+    -isJavaType(candidate: Class<?>) boolean
+    -isMap(type: ResolvableType) boolean
+    -isNested(type: Class<?>, candidate: Class<?>) boolean
+    -isNestedType(propertyName: String, propertyType: Class<?>) boolean
+    ~process(hints: ReflectionHints)
+    -processNested(type: Class<?>, hints: ReflectionHints)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests["BindableRuntimeHintsRegistrarTests"] {
+    -javaBeanBinding(type: Class<?>) JavaBeanBinding
+    -match(constructor: Constructor<?>) Consumer<ExecutableHint>
+    ~registerHints()
+    -registerHints() RuntimeHints
+    ~registerHintsDoesNotThrowWhenParameterInformationForConstructorBindingIsNotAvailable()
+    ~registerHintsViaForType()
+    ~registerHintsWhenHasComplexNestedProperties()
+    ~registerHintsWhenHasCrossReference()
+    ~registerHintsWhenHasInheritedNestedProperties()
+    ~registerHintsWhenHasMultipleNestedClasses()
+    ~registerHintsWhenHasNestedGenerics()
+    ~registerHintsWhenHasNestedTypeNotUsedIsIgnored()
+    ~registerHintsWhenHasPackagePrivateGettersAndSetters()
+    ~registerHintsWhenHasRecursiveType()
+    ~registerHintsWhenHasUnresolvedGeneric()
+    ~registerHintsWhenHasWellKnownTypes()
+    ~registerHintsWhenJavaBean()
+    ~registerHintsWhenJavaBeanWitArrayOfPojo()
+    ~registerHintsWhenJavaBeanWithListOfJavaType()
+    ~registerHintsWhenJavaBeanWithListOfPojo()
+    ~registerHintsWhenJavaBeanWithMapOfPojo()
+    ~registerHintsWhenJavaBeanWithSeveralConstructors()
+    ~registerHintsWhenNoClasses()
+    ~registerHintsWhenValueObject()
+    ~registerHintsWhenValueObjectWithRecursiveType()
+    ~registerHintsWhenValueObjectWithSeveralLayersOfPojo()
+    ~registerHintsWhenValueObjectWithSpecificConstructor()
+    ~registerHintsWhenWhenHasNestedExternalType()
+    ~registerHintsWithIterable()
+    -valueObjectBinding(type: Class<?>) Consumer<TypeHint>
+    -valueObjectBinding(type: Class<?>, constructor: Constructor<?>) Consumer<TypeHint>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Address["BindableRuntimeHintsRegistrarTests.Address"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_BaseProperties["BindableRuntimeHintsRegistrarTests.BaseProperties"] {
+    <<abstract>>
+    -inheritedNested : InheritedNested
+    +getInheritedNested() InheritedNested
+    +setInheritedNested(inheritedNested: InheritedNested)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_BaseProperties_InheritedNested["BindableRuntimeHintsRegistrarTests.BaseProperties.InheritedNested"] {
+    -alpha : String
+    +getAlpha() String
+    +setAlpha(alpha: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties["BindableRuntimeHintsRegistrarTests.ComplexNestedProperties"] {
+    -simple : Simple
+    +getSimple() Simple
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_ListenerRetry["BindableRuntimeHintsRegistrarTests.ComplexNestedProperties.ListenerRetry"] {
+    -stateless : boolean
+    +isStateless() boolean
+    +setStateless(stateless: boolean)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_Retry["BindableRuntimeHintsRegistrarTests.ComplexNestedProperties.Retry"] {
+    <<abstract>>
+    -count : int
+    +getCount() int
+    +setCount(count: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_Simple["BindableRuntimeHintsRegistrarTests.ComplexNestedProperties.Simple"] {
+    -retry : ListenerRetry
+    +getRetry() ListenerRetry
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceA["BindableRuntimeHintsRegistrarTests.CrossReferenceA"] {
+    -crossReferenceB : CrossReferenceB
+    +getCrossReferenceB() CrossReferenceB
+    +setCrossReferenceB(crossReferenceB: CrossReferenceB)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceB["BindableRuntimeHintsRegistrarTests.CrossReferenceB"] {
+    -crossReferenceA : CrossReferenceA
+    +getCrossReferenceA() CrossReferenceA
+    +setCrossReferenceA(crossReferenceA: CrossReferenceA)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ExtendingProperties["BindableRuntimeHintsRegistrarTests.ExtendingProperties"] {
+    -bravo : String
+    +getBravo() String
+    +setBravo(bravo: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_GenericObject["BindableRuntimeHintsRegistrarTests.GenericObject"] {
+    -value : T
+    ~GenericObject(value: T)
+    +getValue() T
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Immutable["BindableRuntimeHintsRegistrarTests.Immutable"] {
+    -name : String
+    ~Immutable(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableRecursive["BindableRuntimeHintsRegistrarTests.ImmutableRecursive"] {
+    -recursive : ImmutableRecursive
+    ~ImmutableRecursive(recursive: ImmutableRecursive)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableWithList["BindableRuntimeHintsRegistrarTests.ImmutableWithList"] {
+    -family : List<Person>
+    ~ImmutableWithList(family: List<Person>)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableWithRecursive["BindableRuntimeHintsRegistrarTests.ImmutableWithRecursive"] {
+    -recursive : ImmutableRecursive
+    ~ImmutableWithRecursive(recursive: ImmutableRecursive)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableWithSeveralConstructors["BindableRuntimeHintsRegistrarTests.ImmutableWithSeveralConstructors"] {
+    -name : String
+    ~ImmutableWithSeveralConstructors()
+    ~ImmutableWithSeveralConstructors(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_JavaBean["BindableRuntimeHintsRegistrarTests.JavaBean"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_JavaBeanBinding["BindableRuntimeHintsRegistrarTests.JavaBeanBinding"] {
+    -constructor : Constructor<?>
+    -expectedFields : List<String>
+    -expectedMethods : List<String>
+    -type : Class<?>
+    -JavaBeanBinding(type: Class<?>)
+    +accept(entry: TypeHint)
+    -constructor(constructor: Constructor<?>) JavaBeanBinding
+    -fields() JavaBeanBinding
+    -methods() JavaBeanBinding
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_NestedGenerics["BindableRuntimeHintsRegistrarTests.NestedGenerics"] {
+    -nested : Map<String, List<Nested>>
+    +getNested() Map<String, List<Nested>>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_NestedGenerics_Nested["BindableRuntimeHintsRegistrarTests.NestedGenerics.Nested"] {
+    -field : String
+    +getField() String
+    +setField(field: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_PackagePrivateGettersAndSetters["BindableRuntimeHintsRegistrarTests.PackagePrivateGettersAndSetters"] {
+    -alpha : String
+    -bravo : Map<String, String>
+    ~getAlpha() String
+    ~getBravo() Map<String, String>
+    ~setAlpha(alpha: String)
+    ~setBravo(bravo: Map<String, String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Person["BindableRuntimeHintsRegistrarTests.Person"] {
+    -address : Address
+    -firstName : String
+    -lastName : String
+    ~Person(firstName: String, lastName: String, address: Address)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Recursive["BindableRuntimeHintsRegistrarTests.Recursive"] {
+    -recursive : Recursive
+    +getRecursive() Recursive
+    +setRecursive(recursive: Recursive)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_SampleType["BindableRuntimeHintsRegistrarTests.SampleType"] {
+    -nested : Nested
+    +getNested() Nested
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_SampleType_Nested["BindableRuntimeHintsRegistrarTests.SampleType.Nested"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_TripleNested["BindableRuntimeHintsRegistrarTests.TripleNested"] {
+    -doubleNested : DoubleNested
+    +getDoubleNested() DoubleNested
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_TripleNested_DoubleNested["BindableRuntimeHintsRegistrarTests.TripleNested.DoubleNested"] {
+    -nested : Nested
+    +getNested() Nested
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_TripleNested_DoubleNested_Nested["BindableRuntimeHintsRegistrarTests.TripleNested.DoubleNested.Nested"] {
+    -field : String
+    +getField() String
+    +setField(field: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithArray["BindableRuntimeHintsRegistrarTests.WithArray"] {
+    +getAllAddresses() Address[]
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithCrossReference["BindableRuntimeHintsRegistrarTests.WithCrossReference"] {
+    -crossReferenceA : CrossReferenceA
+    +getCrossReferenceA() CrossReferenceA
+    +setCrossReferenceA(crossReferenceA: CrossReferenceA)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithExternalNested["BindableRuntimeHintsRegistrarTests.WithExternalNested"] {
+    -name : String
+    -sampleType : SampleType
+    +getName() String
+    +getSampleType() SampleType
+    +setName(name: String)
+    +setSampleType(sampleType: SampleType)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithGeneric["BindableRuntimeHintsRegistrarTests.WithGeneric"] {
+    -generic : GenericObject<?>
+    +getGeneric() GenericObject<?>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithList["BindableRuntimeHintsRegistrarTests.WithList"] {
+    +getAllAddresses() List<Address>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithMap["BindableRuntimeHintsRegistrarTests.WithMap"] {
+    +getAddresses() Map<String, Address>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithNested["BindableRuntimeHintsRegistrarTests.WithNested"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithNested_OneLevelDown["BindableRuntimeHintsRegistrarTests.WithNested.OneLevelDown"]
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithRecursive["BindableRuntimeHintsRegistrarTests.WithRecursive"] {
+    -recursive : Recursive
+    +getRecursive() Recursive
+    +setRecursive(recursive: Recursive)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithSeveralConstructors["BindableRuntimeHintsRegistrarTests.WithSeveralConstructors"] {
+    ~WithSeveralConstructors()
+    ~WithSeveralConstructors(ignored: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithSimpleList["BindableRuntimeHintsRegistrarTests.WithSimpleList"] {
+    +getNames() List<String>
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithWellKnownTypes["BindableRuntimeHintsRegistrarTests.WithWellKnownTypes"] {
+    -applicationContext : ApplicationContext
+    -environment : Environment
+    +getApplicationContext() ApplicationContext
+    +getEnvironment() Environment
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setEnvironment(environment: Environment)
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableTests["BindableTests"] {
+    ~equalsAndHashCode()
+    ~getAnnotationWhenMatchShouldReturnAnnotation()
+    ~getAnnotationWhenNoMatchShouldReturnNull()
+    ~getAnnotationsShouldReturnEmptyArray()
+    ~getBoxedTypeWhenNotBoxedShouldReturnType()
+    ~getBoxedTypeWhenPrimitiveArrayShouldReturnBoxedType()
+    ~getBoxedTypeWhenPrimitiveShouldReturnBoxedType()
+    ~hasBindRestrictionWhenDefaultReturnsFalse()
+    ~ofClassShouldSetType()
+    ~ofClassWhenTypeIsNullShouldThrowException()
+    ~ofClassWithExistingValueShouldSetTypeAndExistingValue()
+    ~ofInstanceShouldSetTypeAndExistingValue()
+    ~ofTypeShouldSetType()
+    ~ofTypeWhenExistingValueIsNotInstanceOfTypeShouldThrowException()
+    ~ofTypeWhenPrimitiveWithExistingValueWrapperShouldNotThrowException()
+    ~ofTypeWhenTypeIsNullShouldThrowException()
+    ~ofTypeWithExistingValueShouldSetTypeAndExistingValue()
+    ~toStringShouldShowDetails()
+    ~whenBindableHasExistingValueValueObjectBindMethodThrowsException()
+    ~whenBindableHasSuppliedValueValueObjectBindMethodThrowsException()
+    ~whenBindingIsValueObjectExistingValueThrowsException()
+    ~whenTypeCouldUseJavaBeanOrValueObjectExistingValueForcesJavaBeanBinding()
+    ~whenTypeCouldUseJavaBeanOrValueObjectJavaBeanBindingCanBeSpecified()
+    ~withAnnotationsShouldSetAnnotations()
+    ~withBindRestrictionAddsBindRestriction()
+    ~withExistingValueDoesNotForgetAnnotations()
+    ~withSuppliedValueDoesNotForgetAnnotations()
+  }
+  class java_org_springframework_boot_context_properties_bind_BindableTests_JavaBeanOrValueObject["BindableTests.JavaBeanOrValueObject"] {
+    -property : String
+    ~JavaBeanOrValueObject(property: String)
+    ~getProperty() String
+    ~setProperty(property: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_Binder["Binder"] {
+    -NON_BEAN_CLASSES : Set<Class<?>>
+    -bindConverter : BindConverter
+    -cache : Map<Object, Object>
+    -configurationPropertyCaching : ConfigurationPropertyCaching
+    -dataObjectBinders : Map<BindMethod, List<DataObjectBinder>>
+    -defaultBindHandler : BindHandler
+    -placeholdersResolver : PlaceholdersResolver
+    -sources : Iterable<ConfigurationPropertySource>
+    +Binder()
+    +Binder(sources: Iterable<ConfigurationPropertySource>)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver, conversionService: ConversionService)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver, conversionService: ConversionService, propertyEditorInitializer: Consumer<PropertyEditorRegistry>)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver, conversionService: ConversionService, propertyEditorInitializer: Consumer<PropertyEditorRegistry>, defaultBindHandler: BindHandler)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver, conversionService: ConversionService, propertyEditorInitializer: Consumer<PropertyEditorRegistry>, defaultBindHandler: BindHandler, constructorProvider: BindConstructorProvider)
+    +Binder(sources: Iterable<ConfigurationPropertySource>, placeholdersResolver: PlaceholdersResolver, conversionServices: List<ConversionService>, propertyEditorInitializer: Consumer<PropertyEditorRegistry>, defaultBindHandler: BindHandler, constructorProvider: BindConstructorProvider)
+    +bind(name: ConfigurationPropertyName, target: Bindable<T>) BindResult<T>
+    +bind(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler) BindResult<T>
+    -bind(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, context: Context, allowRecursiveBinding: boolean, create: boolean) T
+    -bind(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, create: boolean) T
+    +bind(name: String, target: Bindable<T>) BindResult<T>
+    +bind(name: String, target: Bindable<T>, handler: BindHandler) BindResult<T>
+    +bind(name: String, target: Class<T>) BindResult<T>
+    -bindAggregate(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, context: Context, aggregateBinder: AggregateBinder<?>) Object
+    -bindDataObject(name: ConfigurationPropertyName, target: Bindable<?>, handler: BindHandler, context: Context, allowRecursiveBinding: boolean) Object
+    -bindObject(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, context: Context, allowRecursiveBinding: boolean) Object
+    +bindOrCreate(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler) T
+    +bindOrCreate(name: String, target: Bindable<T>) T
+    +bindOrCreate(name: String, target: Bindable<T>, handler: BindHandler) T
+    +bindOrCreate(name: String, target: Class<T>) T
+    -bindProperty(target: Bindable<T>, context: Context, property: ConfigurationProperty) Object
+    -containsNoDescendantOf(sources: Iterable<ConfigurationPropertySource>, name: ConfigurationPropertyName) boolean
+    -findProperty(name: ConfigurationPropertyName, target: Bindable<T>, context: Context) ConfigurationProperty
+    -fromDataObjectBinders(bindMethod: BindMethod, operation: Function<DataObjectBinder, Object>) Object
+    +get(environment: Environment) Binder
+    +get(environment: Environment, defaultBindHandler: BindHandler) Binder
+    -getAggregateBinder(target: Bindable<?>, context: Context) AggregateBinder<?>
+    -handleBindError(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, context: Context, error: Exception) T
+    -handleBindResult(name: ConfigurationPropertyName, target: Bindable<T>, handler: BindHandler, context: Context, result: Object, create: boolean) T
+    -isUnbindableBean(name: ConfigurationPropertyName, target: Bindable<?>, context: Context) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_Binder_Context["Binder.Context"] {
+    -configurationProperty : ConfigurationProperty
+    -constructorBindings : Deque<Class<?>>
+    -dataObjectBindings : Deque<Class<?>>
+    -depth : int
+    -source : List<ConfigurationPropertySource>
+    -sourcePushCount : int
+    ~clearConfigurationProperty()
+    -decreaseDepth()
+    +getBinder() Binder
+    ~getCache() Map<Object, Object>
+    +getConfigurationProperty() ConfigurationProperty
+    ~getConverter() BindConverter
+    +getDepth() int
+    ~getPlaceholdersResolver() PlaceholdersResolver
+    +getSources() Iterable<ConfigurationPropertySource>
+    -increaseDepth()
+    -isBindingDataObject(type: Class<?>) boolean
+    ~isNestedConstructorBinding() boolean
+    ~popConstructorBoundTypes()
+    ~pushConstructorBoundTypes(value: Class<?>)
+    ~setConfigurationProperty(configurationProperty: ConfigurationProperty)
+    -withDataObject(type: Class<?>, supplier: Supplier<T>) T
+    -withIncreasedDepth(supplier: Supplier<T>) T
+    -withSource(source: ConfigurationPropertySource, supplier: Supplier<T>) T
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests["BinderTests"] {
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~bindOrCreateWhenBindSuccessfulShouldReturnBoundValue()
+    ~bindOrCreateWhenNotBoundShouldTriggerOnCreate()
+    ~bindOrCreateWhenUnboundShouldReturnCreatedValue()
+    ~bindToBeanWithCycle()
+    ~bindToBeanWithUnresolvableGenerics()
+    ~bindToJavaBeanShouldReturnPopulatedBean()
+    ~bindToJavaBeanShouldTriggerOnSuccess()
+    ~bindToJavaBeanWhenHandlerOnStartReturnsNullShouldReturnUnbound()
+    ~bindToJavaBeanWhenHasPropertyWithSameNameShouldStillBind()
+    ~bindToJavaBeanWhenNonIterableShouldReturnPopulatedBean()
+    ~bindToJavaBeanWithPublicConstructor()
+    -bindToJavaBeanWithPublicConstructor(bindable: Bindable<JavaBeanWithPublicConstructor>) JavaBeanWithPublicConstructor
+    ~bindToJavaBeanWithPublicConstructorWhenHasBindRestriction()
+    ~bindToValidatedBeanWithResourceAndNonEnumerablePropertySource()
+    ~bindToValueShouldReturnConvertedPropertyValue()
+    ~bindToValueShouldReturnPropertyValue()
+    ~bindToValueShouldReturnPropertyValueFromSecondSource()
+    ~bindToValueShouldTriggerOnSuccess()
+    ~bindToValueWhenMultipleCandidatesShouldReturnFirst()
+    ~bindToValueWhenPropertyIsMissingShouldReturnUnbound()
+    ~bindToValueWithCustomPropertyEditorShouldReturnConvertedValue()
+    ~bindToValueWithMissingPlaceholderShouldResolveToValueWithPlaceholder()
+    ~bindToValueWithPlaceholdersShouldResolve()
+    ~bindWhenHasAnnotationsShouldChangeConvertedValue()
+    ~bindWhenHasCustomDefaultHandlerShouldTriggerOnSuccess()
+    ~bindWhenHasMalformedDateShouldThrowException()
+    ~bindWhenNameIsNullShouldThrowException()
+    ~bindWhenTargetIsNullShouldThrowException()
+    ~bindWithEmptyPrefixShouldIgnorePropertiesWithEmptyName()
+    ~createWhenArraySourcesContainsNullElementShouldThrowException()
+    ~createWhenIterableSourcesContainsNullElementShouldThrowException()
+    ~createWhenSourcesIsNullArrayShouldThrowException()
+    ~createWhenSourcesIsNullIterableShouldThrowException()
+    -mockBindHandler() BindHandler
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean1["BinderTests.CycleBean1"] {
+    -two : CycleBean2
+    ~getTwo() CycleBean2
+    ~setTwo(two: CycleBean2)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean2["BinderTests.CycleBean2"] {
+    -one : CycleBean1
+    ~getOne() CycleBean1
+    ~setOne(one: CycleBean1)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_DefaultValuesBean["BinderTests.DefaultValuesBean"] {
+    -items : List<String>
+    -value : String
+    ~getItems() List<String>
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_ExampleEnum["BinderTests.ExampleEnum"]
+  class java_org_springframework_boot_context_properties_bind_BinderTests_GenericBean["BinderTests.GenericBean"] {
+    -bar : T
+    ~getBar() T
+    ~setBar(bar: T)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_InvocationArgument["BinderTests.InvocationArgument"] {
+    -index : int
+    -InvocationArgument(index: int)
+    +answer(invocation: InvocationOnMock) T
+    -index(index: int) InvocationArgument<T>
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_JavaBean["BinderTests.JavaBean"] {
+    -items : List<String>
+    -value : String
+    ~getItems() List<String>
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_JavaBeanPropertyEditor["BinderTests.JavaBeanPropertyEditor"] {
+    +setAsText(text: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_NestedJavaBean["BinderTests.NestedJavaBean"] {
+    -valuesBean : DefaultValuesBean
+    ~getValuesBean() DefaultValuesBean
+    ~setValuesBean(valuesBean: DefaultValuesBean)
+  }
+  class java_org_springframework_boot_context_properties_bind_BinderTests_ResourceBean["BinderTests.ResourceBean"] {
+    -resource : Resource
+    ~getResource() Resource
+    ~setResource(resource: Resource)
+  }
+  class java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandler["BoundPropertiesTrackingBindHandler"] {
+    -consumer : Consumer<ConfigurationProperty>
+    +BoundPropertiesTrackingBindHandler(consumer: Consumer<ConfigurationProperty>)
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandlerTests["BoundPropertiesTrackingBindHandlerTests"] {
+    -binder : Binder
+    -consumer : Consumer<ConfigurationProperty>
+    -handler : BoundPropertiesTrackingBindHandler
+    -sources : List<ConfigurationPropertySource>
+    ~handlerShouldCallRecordBindingIfConfigurationPropertyIsNotNull()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandlerTests_ExampleBean["BoundPropertiesTrackingBindHandlerTests.ExampleBean"] {
+    -age : int
+    ~getAge() int
+    ~setAge(age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinder["CollectionBinder"] {
+    ~CollectionBinder(context: Context)
+    #bindAggregate(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder) Object
+    -copyIfPossible(collection: Collection<Object>) Collection<Object>
+    -createNewCollection(collection: Collection<Object>) Collection<Object>
+    -getExistingIfPossible(existing: Supplier<Collection<Object>>) Collection<Object>
+    #merge(existing: Supplier<Collection<Object>>, additional: Collection<Object>) Collection<Object>
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests["CollectionBinderTests"] {
+    -INTEGER_LIST : Bindable<List<Integer>>
+    -STRING_LIST : Bindable<List<String>>
+    -STRING_SET : Bindable<Set<String>>
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~bindToBeanWithClonedArray()
+    ~bindToBeanWithEnumSetCollection()
+    ~bindToBeanWithExceptionInGetterForExistingValue()
+    ~bindToBeanWithNestedCollectionAndNonIterableSourceShouldNotFail()
+    ~bindToBeanWithNestedCollectionShouldPopulateCollection()
+    ~bindToCollectionShouldAlsoCallSetterIfPresent()
+    ~bindToCollectionShouldRespectCollectionType()
+    ~bindToCollectionShouldReturnPopulatedCollection()
+    ~bindToCollectionShouldUsePropertyEditor()
+    ~bindToCollectionWhenCommaListAndIndexedShouldOnlyUseFirst()
+    ~bindToCollectionWhenCommaListShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenCommaListWithPlaceholdersShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenEmptyStringShouldReturnEmptyCollection()
+    ~bindToCollectionWhenHasExistingCollectionButNoValueShouldReturnUnbound()
+    ~bindToCollectionWhenHasExistingCollectionShouldReplaceAllContents()
+    ~bindToCollectionWhenIndexedAndCommaListShouldOnlyUseFirst()
+    ~bindToCollectionWhenItemContainsCommasShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenMultipleSourceShouldOnlyUseFirst()
+    ~bindToCollectionWhenNestedShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenNoValueShouldReturnUnbound()
+    ~bindToCollectionWhenNonIterableShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenNonKnownIndexedChildNotBoundThrowsException()
+    ~bindToCollectionWhenNonSequentialShouldThrowException()
+    ~bindToCollectionWhenNotInOrderShouldReturnPopulatedCollection()
+    ~bindToCollectionWhenStringShouldUsePropertyEditor()
+    ~bindToCollectionWithDefaultConstructor()
+    ~bindToCollectionWithNoDefaultConstructor()
+    ~bindToImmutableCollectionShouldReturnPopulatedCollection()
+    ~bindToLegacySystemEnvironmentVariableProperty()
+    ~bindToListShouldAllowDuplicateValues()
+    ~bindToNestedCollectionWhenEmptyStringShouldReturnEmptyCollection()
+    ~bindToNestedCollectionWhenNonKnownIndexed()
+    ~bindToNonScalarCollectionShouldReturnPopulatedCollection()
+    ~bindToNonScalarCollectionWhenNonSequentialShouldThrowException()
+    ~bindToSetShouldNotAllowDuplicateValues()
+    ~bindToSetShouldReturnPopulatedCollection()
+    ~bindToWellFormedSystemEnvironmentVariableProperty()
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithCamelCaseNameList["CollectionBinderTests.BeanWithCamelCaseNameList"] {
+    -theNames : List<Name>
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithEnumSetCollection["CollectionBinderTests.BeanWithEnumSetCollection"] {
+    -values : List<EnumSet<ExampleEnum>>
+    ~getValues() List<EnumSet<ExampleEnum>>
+    ~setValues(values: List<EnumSet<ExampleEnum>>)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithGetterException["CollectionBinderTests.BeanWithGetterException"] {
+    -values : List<String>
+    ~getValues() List<String>
+    ~setValues(values: List<String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithNestedCollection["CollectionBinderTests.BeanWithNestedCollection"] {
+    -foos : List<BeanWithNestedCollection>
+    -value : String
+    ~getFoos() List<BeanWithNestedCollection>
+    ~getValue() String
+    ~setFoos(foos: List<BeanWithNestedCollection>)
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ClonedArrayBean["CollectionBinderTests.ClonedArrayBean"] {
+    -bar : String[]
+    ~getBar() String[]
+    ~setBar(bar: String[])
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ExampleCollectionBean["CollectionBinderTests.ExampleCollectionBean"] {
+    -items : List<String>
+    -itemsSet : Set<String>
+    -string : String
+    ~getItems() List<String>
+    ~getItemsSet() Set<String>
+    ~getString() String
+    ~setItems(items: List<String>)
+    ~setItemsSet(itemsSet: Set<String>)
+    ~setString(string: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ExampleCustomNoDefaultConstructorBean["CollectionBinderTests.ExampleCustomNoDefaultConstructorBean"] {
+    -items : MyCustomNoDefaultConstructorList
+    ~getItems() MyCustomNoDefaultConstructorList
+    ~setItems(items: MyCustomNoDefaultConstructorList)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ExampleCustomWithDefaultConstructorBean["CollectionBinderTests.ExampleCustomWithDefaultConstructorBean"] {
+    -items : MyCustomWithDefaultConstructorList
+    ~getItems() MyCustomWithDefaultConstructorList
+    ~setItems(items: MyCustomWithDefaultConstructorList)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_MyCustomNoDefaultConstructorList["CollectionBinderTests.MyCustomNoDefaultConstructorList"] {
+    ~MyCustomNoDefaultConstructorList(items: List<String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_MyCustomWithDefaultConstructorList["CollectionBinderTests.MyCustomWithDefaultConstructorList"]
+  class java_org_springframework_boot_context_properties_bind_CollectionBinderTests_Name["CollectionBinderTests.Name"] {
+    -first : String
+    -last : String
+  }
+  class java_org_springframework_boot_context_properties_bind_DataObjectBinder["DataObjectBinder"] {
+    <<interface>>
+    ~bind(name: ConfigurationPropertyName, target: Bindable<T>, context: Context, propertyBinder: DataObjectPropertyBinder) T
+    ~create(target: Bindable<T>, context: Context) T
+    ~onUnableToCreateInstance(target: Bindable<T>, context: Context, exception: RuntimeException)
+  }
+  class java_org_springframework_boot_context_properties_bind_DataObjectPropertyBinder["DataObjectPropertyBinder"] {
+    <<interface>>
+    ~bindProperty(propertyName: String, target: Bindable<?>) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_DataObjectPropertyName["DataObjectPropertyName"] {
+    <<abstract>>
+    -DataObjectPropertyName()
+    +toDashedForm(name: String) String
+  }
+  class java_org_springframework_boot_context_properties_bind_DataObjectPropertyNameTests["DataObjectPropertyNameTests"] {
+    ~toDashedCaseConvertsValue()
+    ~toDashedFormWhenContainsIndexedAddsNoDashToIndex()
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider["DefaultBindConstructorProvider"] {
+    +getBindConstructor(bindable: Bindable<?>, isNestedConstructorBinding: boolean) Constructor<?>
+    +getBindConstructor(type: Class<?>, isNestedConstructorBinding: boolean) Constructor<?>
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider_Constructors["DefaultBindConstructorProvider.Constructors"] {
+    -NONE : Constructors
+    -bind : Constructor<?>
+    -deducedBindConstructor : boolean
+    -hasAutowired : boolean
+    -immutableType : boolean
+    -Constructors(hasAutowired: boolean, bind: Constructor<?>, deducedBindConstructor: boolean, immutableType: boolean)
+    -deduceBindConstructor(type: Class<?>, candidates: Constructor<?>[]) Constructor<?>
+    -deduceKotlinBindConstructor(type: Class<?>) Constructor<?>
+    -getAnnotations(candidates: Constructor<?>[]) MergedAnnotations[]
+    ~getBind() Constructor<?>
+    -getCandidateConstructors(type: Class<?>) Constructor<?>[]
+    -getConstructorBindingAnnotated(type: Class<?>, candidates: Constructor<?>[], mergedAnnotations: MergedAnnotations[]) Constructor<?>
+    ~getConstructors(type: Class<?>, isNestedConstructorBinding: boolean) Constructors
+    ~hasAutowired() boolean
+    -isAutowiredPresent(type: Class<?>) boolean
+    ~isDeducedBindConstructor() boolean
+    ~isImmutableType() boolean
+    -isInnerClass(type: Class<?>) boolean
+    -isKotlinType(type: Class<?>) boolean
+    -isNonSynthetic(constructor: Constructor<?>) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests["DefaultBindConstructorProviderTests"] {
+    -provider : DefaultBindConstructorProvider
+    ~getBindConstructorFromProxiedClassWithOneAutowiredConstructorReturnsNull()
+    ~getBindConstructorWhenHasExistingValueAndOneConstructorWithConstructorBindingReturnsConstructor()
+    ~getBindConstructorWhenHasExistingValueAndOneConstructorWithoutAnnotationsReturnsNull()
+    ~getBindConstructorWhenHasExistingValueAndValueIsRecordReturnsConstructor()
+    ~getBindConstructorWhenHasMultipleAmbiguousConstructorsReturnsNull()
+    ~getBindConstructorWhenHasOneConstructorWithAutowiredReturnsNull()
+    ~getBindConstructorWhenHasOneConstructorWithConstructorBindingReturnsConstructor()
+    ~getBindConstructorWhenHasOnlyDefaultConstructorReturnsNull()
+    ~getBindConstructorWhenHasTwoConstructorsWithBothConstructorBindingThrowsException()
+    ~getBindConstructorWhenHasTwoConstructorsWithOneAutowiredAndOneConstructorBindingThrowsException()
+    ~getBindConstructorWhenHasTwoConstructorsWithOneAutowiredReturnsNull()
+    ~getBindConstructorWhenHasTwoConstructorsWithOneConstructorBindingReturnsConstructor()
+    ~getBindConstructorWhenIsMemberTypeWithPrivateConstructorReturnsNull()
+    ~getBindConstructorWhenIsTypeWithPrivateConstructorReturnsNull()
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_MemberTypeWithPrivateConstructor["DefaultBindConstructorProviderTests.MemberTypeWithPrivateConstructor"]
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_MemberTypeWithPrivateConstructor_Member["DefaultBindConstructorProviderTests.MemberTypeWithPrivateConstructor.Member"] {
+    -Member(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_MultipleAmbiguousConstructors["DefaultBindConstructorProviderTests.MultipleAmbiguousConstructors"] {
+    ~MultipleAmbiguousConstructors()
+    ~MultipleAmbiguousConstructors(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_OneConstructorOnRecord["DefaultBindConstructorProviderTests.OneConstructorOnRecord"] {
+    -age : int
+    -name : String
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_OneConstructorWithAutowired["DefaultBindConstructorProviderTests.OneConstructorWithAutowired"] {
+    ~OneConstructorWithAutowired(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_OneConstructorWithConstructorBinding["DefaultBindConstructorProviderTests.OneConstructorWithConstructorBinding"] {
+    ~OneConstructorWithConstructorBinding(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_OneConstructorWithoutAnnotations["DefaultBindConstructorProviderTests.OneConstructorWithoutAnnotations"] {
+    ~OneConstructorWithoutAnnotations(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_OnlyDefaultConstructor["DefaultBindConstructorProviderTests.OnlyDefaultConstructor"]
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_ProxiedWithOneConstructorWithAutowired["DefaultBindConstructorProviderTests.ProxiedWithOneConstructorWithAutowired"] {
+    ~ProxiedWithOneConstructorWithAutowired(environment: Environment)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_TwoConstructorsWithBothConstructorBinding["DefaultBindConstructorProviderTests.TwoConstructorsWithBothConstructorBinding"] {
+    ~TwoConstructorsWithBothConstructorBinding(name: String)
+    ~TwoConstructorsWithBothConstructorBinding(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_TwoConstructorsWithOneAutowired["DefaultBindConstructorProviderTests.TwoConstructorsWithOneAutowired"] {
+    ~TwoConstructorsWithOneAutowired(name: String)
+    ~TwoConstructorsWithOneAutowired(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_TwoConstructorsWithOneAutowiredAndOneConstructorBinding["DefaultBindConstructorProviderTests.TwoConstructorsWithOneAutowiredAndOneConstructorBinding"] {
+    ~TwoConstructorsWithOneAutowiredAndOneConstructorBinding(name: String)
+    ~TwoConstructorsWithOneAutowiredAndOneConstructorBinding(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_TwoConstructorsWithOneConstructorBinding["DefaultBindConstructorProviderTests.TwoConstructorsWithOneConstructorBinding"] {
+    ~TwoConstructorsWithOneConstructorBinding(name: String)
+    ~TwoConstructorsWithOneConstructorBinding(name: String, age: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests_TypeWithPrivateConstructor["DefaultBindConstructorProviderTests.TypeWithPrivateConstructor"] {
+    -TypeWithPrivateConstructor(environment: Environment)
+  }
+  class java_org_springframework_boot_context_properties_bind_IndexedElementsBinder["IndexedElementsBinder"] {
+    <<abstract>>
+    -INDEXES : String[]
+    ~IndexedElementsBinder(context: Context)
+    -appendIndex(root: ConfigurationPropertyName, i: int) ConfigurationPropertyName
+    -assertNoUnboundChildren(unboundIndexedChildren: Set<String>, source: IterableConfigurationPropertySource, root: ConfigurationPropertyName)
+    #bindIndexed(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder, aggregateType: ResolvableType, elementType: ResolvableType, result: IndexedCollectionSupplier)
+    -bindIndexed(source: ConfigurationPropertySource, root: ConfigurationPropertyName, elementBinder: AggregateElementBinder, collection: IndexedCollectionSupplier, elementType: ResolvableType)
+    -bindIndexed(source: ConfigurationPropertySource, root: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder, collection: IndexedCollectionSupplier, aggregateType: ResolvableType, elementType: ResolvableType)
+    -bindValue(target: Bindable<?>, collection: Collection<Object>, aggregateType: ResolvableType, elementType: ResolvableType, value: Object)
+    -convert(value: Object, type: ResolvableType) C
+    -getKnownIndexedChildren(source: IterableConfigurationPropertySource, root: ConfigurationPropertyName) Set<String>
+    #isAllowRecursiveBinding(source: ConfigurationPropertySource) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_IndexedElementsBinder_IndexedCollectionSupplier["IndexedElementsBinder.IndexedCollectionSupplier"] {
+    +IndexedCollectionSupplier(supplier: Supplier<Collection<Object>>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder["JavaBeanBinder"] {
+    -HAS_KNOWN_BINDABLE_PROPERTIES_CACHE : String
+    ~INSTANCE : JavaBeanBinder
+    -bind(beanSupplier: BeanSupplier<T>, propertyBinder: DataObjectPropertyBinder, property: BeanProperty) boolean
+    +bind(name: ConfigurationPropertyName, target: Bindable<T>, context: Context, propertyBinder: DataObjectPropertyBinder) T
+    -bind(propertyBinder: DataObjectPropertyBinder, bean: Bean<T>, beanSupplier: BeanSupplier<T>, context: Context) boolean
+    -computeHasKnownBindableProperties(name: ConfigurationPropertyName, context: Context) boolean
+    +create(target: Bindable<T>, context: Context) T
+    -determinePropertyName(property: BeanProperty) String
+    -getHasKnownBindablePropertiesCache(context: Context) Map<ConfigurationPropertyName, Boolean>
+    -hasKnownBindableProperties(name: ConfigurationPropertyName, context: Context) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder_Bean["JavaBeanBinder.Bean"] {
+    ~Bean(type: ResolvableType, resolvedType: Class<?>)
+    ~get(bindable: Bindable<T>, context: Context, canCallGetValue: boolean) Bean<T>
+    -getCache(context: Context) Map<CacheKey, Bean<?>>
+    ~getSupplier(target: Bindable<T>) BeanSupplier<T>
+    -isInstantiable(type: Class<?>) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder_Bean_CacheKey["JavaBeanBinder.Bean.CacheKey"] {
+    -resolvedType : Class<?>
+    -type : ResolvableType
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperties["JavaBeanBinder.BeanProperties"] {
+    -properties : Map<String, BeanProperty>
+    -resolvedType : Class<?>
+    -type : ResolvableType
+    ~BeanProperties(type: ResolvableType, resolvedType: Class<?>)
+    -addField(field: Field)
+    -addMethodIfPossible(method: Method, prefix: String, parameterCount: int, consumer: BiConsumer<BeanProperty, Method>)
+    #addProperties(declaredMethods: Method[], declaredFields: Field[])
+    -addProperties(type: Class<?>)
+    -getBeanProperty(name: String) BeanProperty
+    -getDeclaredMethods(type: Class<?>) Method[]
+    ~getProperties() Map<String, BeanProperty>
+    #getResolvedType() Class<?>
+    -getSorted(source: S, elements: Function<S, E[]>, name: Function<E, String>) E[]
+    #getType() ResolvableType
+    -isCandidate(method: Method) boolean
+    ~of(bindable: Bindable<?>) BeanProperties
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperty["JavaBeanBinder.BeanProperty"] {
+    -declaringClassType : ResolvableType
+    -field : Field
+    -getter : Method
+    -name : String
+    -setter : Method
+    ~BeanProperty(name: String, declaringClassType: ResolvableType)
+    ~addField(field: Field)
+    ~addGetter(getter: Method)
+    ~addSetter(setter: Method)
+    ~getAnnotations() Annotation[]
+    ~getField() Field
+    ~getGetter() Method
+    ~getName() String
+    ~getSetter() Method
+    ~getType() ResolvableType
+    ~getValue(instance: Supplier<?>) Supplier<Object>
+    -isBetterSetter(setter: Method) boolean
+    ~isSettable() boolean
+    -isUninitializedKotlinProperty(ex: Exception) boolean
+    ~setValue(instance: Supplier<?>, value: Object)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanSupplier["JavaBeanBinder.BeanSupplier"] {
+    -factory : Supplier<T>
+    -instance : T
+    ~BeanSupplier(factory: Supplier<T>)
+    +get() T
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests["JavaBeanBinderTests"] {
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~beanPropertiesPreferMatchingType()
+    ~bindOrCreateWithNestedShouldReturnCreatedValue()
+    ~bindRenamedPropertyToClassBean()
+    ~bindToClassShouldBindHierarchy()
+    ~bindToClassShouldBindNested()
+    ~bindToClassShouldBindToCollection()
+    ~bindToClassShouldBindToCollectionWithDelimiter()
+    ~bindToClassShouldBindToList()
+    ~bindToClassShouldBindToMap()
+    ~bindToClassShouldBindToSet()
+    ~bindToClassShouldCacheWithGenerics()
+    ~bindToClassShouldCreateBoundBean()
+    ~bindToClassShouldIgnoreInvalidAccessors()
+    ~bindToClassShouldIgnoreStaticAccessors()
+    ~bindToClassShouldLeaveDefaults()
+    ~bindToClassShouldNotInvokeExtraMethods()
+    ~bindToClassWhenHasNoPrefixShouldCreateBoundBean()
+    ~bindToClassWhenHasNoSetterAndImmutableShouldThrowException()
+    ~bindToClassWhenHasNoSetterShouldBindNested()
+    ~bindToClassWhenHasNoSetterShouldBindToCollection()
+    ~bindToClassWhenHasNoSetterShouldBindToList()
+    ~bindToClassWhenHasNoSetterShouldBindToMap()
+    ~bindToClassWhenHasNoSetterShouldBindToSet()
+    ~bindToClassWhenIterableShouldBindNestedBasedOnInstance()
+    ~bindToClassWhenMismatchedGetSetShouldBind()
+    ~bindToClassWhenNoDefaultConstructorShouldBind()
+    ~bindToClassWhenNotIterableShouldNotBindNestedBasedOnInstance()
+    ~bindToClassWhenPropertiesMissingShouldReturnUnbound()
+    ~bindToClassWhenPropertyCannotBeConvertedAndIgnoreErrorsShouldNotSetValue()
+    ~bindToClassWhenPropertyCannotBeConvertedShouldThrowException()
+    ~bindToClassWithOverloadedSetterShouldUseSetterThatMatchesField()
+    ~bindToClassWithOverriddenPropertyShouldSetSubclassProperty()
+    ~bindToClassWithSelfReferenceShouldBind()
+    ~bindToExistingInstanceShouldLeaveDefaults()
+    ~bindToInstanceShouldBindToInstance()
+    ~bindToInstanceWhenNoDefaultConstructorShouldBind()
+    ~bindToInstanceWhenNoNestedShouldLeaveNestedAsNull()
+    ~bindToInstanceWithExistingValueShouldReturnUnbound()
+    ~bindToInstanceWithNoPropertiesShouldReturnUnbound()
+    ~bindToListIfUnboundElementsPresentShouldThrowException()
+    ~bindUsesConsistentPropertyOrder()
+    ~bindWhenBeanWithGetIsMethodsFoundDoesNotUseIsGetter()
+    ~bindWhenBeanWithGetSetIsMethodsFoundUsesGetterThatMatchesSetter()
+    ~bindWhenHasBridgeMethods()
+    ~bindWhenHasPackagePrivateSetterShouldBind()
+    ~bindWhenValueIsConvertedWithPropertyEditorShouldBind()
+    ~bindWithAnnotations()
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeBaseType["JavaBeanBinderTests.BridgeBaseType"]
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeMethods["JavaBeanBinderTests.BridgeMethods"] {
+    ~getValue() BridgeType
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeMethodsBase["JavaBeanBinderTests.BridgeMethodsBase"] {
+    -value : T
+    ~getValue() T
+    ~setValue(value: T)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeType["JavaBeanBinderTests.BridgeType"] {
+    -value : String
+    ~BridgeType(value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ConverterAnnotatedExampleBean["JavaBeanBinderTests.ConverterAnnotatedExampleBean"] {
+    -date : LocalDate
+    ~getDate() LocalDate
+    ~setDate(date: LocalDate)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleCollectionBean["JavaBeanBinderTests.ExampleCollectionBean"] {
+    -collection : Collection<ExampleEnum>
+    ~getCollection() Collection<ExampleEnum>
+    ~setCollection(collection: Collection<ExampleEnum>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleCollectionBeanWithDelimiter["JavaBeanBinderTests.ExampleCollectionBeanWithDelimiter"] {
+    -collection : Collection<ExampleEnum>
+    ~getCollection() Collection<ExampleEnum>
+    ~setCollection(collection: Collection<ExampleEnum>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleCollectionBeanWithoutSetter["JavaBeanBinderTests.ExampleCollectionBeanWithoutSetter"] {
+    -collection : Collection<ExampleEnum>
+    ~getCollection() Collection<ExampleEnum>
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleDefaultsBean["JavaBeanBinderTests.ExampleDefaultsBean"] {
+    -bar : int
+    -foo : int
+    ~getBar() int
+    ~getFoo() int
+    ~setBar(bar: int)
+    ~setFoo(foo: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleEnum["JavaBeanBinderTests.ExampleEnum"]
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleImmutableNestedBeanWithoutSetter["JavaBeanBinderTests.ExampleImmutableNestedBeanWithoutSetter"] {
+    -nested : NestedImmutable
+    ~getNested() NestedImmutable
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleImmutableNestedBeanWithoutSetter_NestedImmutable["JavaBeanBinderTests.ExampleImmutableNestedBeanWithoutSetter.NestedImmutable"] {
+    ~getFoo() String
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleListBean["JavaBeanBinderTests.ExampleListBean"] {
+    -list : List<ExampleEnum>
+    ~getList() List<ExampleEnum>
+    ~setList(list: List<ExampleEnum>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleListBeanWithoutSetter["JavaBeanBinderTests.ExampleListBeanWithoutSetter"] {
+    -list : List<ExampleEnum>
+    ~getList() List<ExampleEnum>
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleMapBean["JavaBeanBinderTests.ExampleMapBean"] {
+    -map : Map<ExampleEnum, Integer>
+    ~getMap() Map<ExampleEnum, Integer>
+    ~setMap(map: Map<ExampleEnum, Integer>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleMapBeanWithoutSetter["JavaBeanBinderTests.ExampleMapBeanWithoutSetter"] {
+    -map : Map<ExampleEnum, Integer>
+    ~getMap() Map<ExampleEnum, Integer>
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleMismatchBean["JavaBeanBinderTests.ExampleMismatchBean"] {
+    -value : int
+    ~getValue() String
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedBean["JavaBeanBinderTests.ExampleNestedBean"] {
+    -valueBean : ExampleValueBean
+    ~getValueBean() ExampleValueBean
+    ~setValueBean(valueBean: ExampleValueBean)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedBeanWithoutSetter["JavaBeanBinderTests.ExampleNestedBeanWithoutSetter"] {
+    -valueBean : ExampleValueBean
+    ~getValueBean() ExampleValueBean
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedBeanWithoutSetterOrType["JavaBeanBinderTests.ExampleNestedBeanWithoutSetterOrType"] {
+    -valueBean : ExampleValueBean
+    ~getValueBean() Object
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedSubclassBean["JavaBeanBinderTests.ExampleNestedSubclassBean"] {
+    -valueBean : ExampleValueSubclassBean
+    ~getValueBean() ExampleValueSubclassBean
+    ~setValueBean(valueBean: ExampleValueSubclassBean)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedSubclassBean_ExampleValueSubclassBean["JavaBeanBinderTests.ExampleNestedSubclassBean.ExampleValueSubclassBean"] {
+    -subIntValue : int
+    ~getSubIntValue() int
+    ~setSubIntValue(intValue: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleRenamedPropertyBean["JavaBeanBinderTests.ExampleRenamedPropertyBean"] {
+    +exampleProperty : String
+    ~getExampleProperty() String
+    ~setExampleProperty(exampleProperty: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSetBean["JavaBeanBinderTests.ExampleSetBean"] {
+    -set : Set<ExampleEnum>
+    ~getSet() Set<ExampleEnum>
+    ~setSet(set: Set<ExampleEnum>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSetBeanWithoutSetter["JavaBeanBinderTests.ExampleSetBeanWithoutSetter"] {
+    -set : Set<ExampleEnum>
+    ~getSet() Set<ExampleEnum>
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSubclassBean["JavaBeanBinderTests.ExampleSubclassBean"] {
+    -longValue : long
+    ~getLongValue() long
+    ~setLongValue(longValue: long)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSuperClassBean["JavaBeanBinderTests.ExampleSuperClassBean"] {
+    -intValue : int
+    ~getIntValue() int
+    ~setIntValue(intValue: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleValueBean["JavaBeanBinderTests.ExampleValueBean"] {
+    -enumValue : ExampleEnum
+    -intValue : int
+    -longValue : long
+    -stringValue : String
+    ~getEnumValue() ExampleEnum
+    ~getIntValue() int
+    ~getLongValue() long
+    ~getStringValue() String
+    ~setEnumValue(enumValue: ExampleEnum)
+    ~setIntValue(intValue: int)
+    ~setLongValue(longValue: long)
+    ~setStringValue(stringValue: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithGenericMap["JavaBeanBinderTests.ExampleWithGenericMap"] {
+    -booleans : Map<String, GenericValue<Boolean>>
+    -integers : Map<String, GenericValue<Integer>>
+    ~getBooleans() Map<String, GenericValue<Boolean>>
+    ~getIntegers() Map<String, GenericValue<Integer>>
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithInvalidAccessors["JavaBeanBinderTests.ExampleWithInvalidAccessors"] {
+    -name : String
+    ~get() String
+    ~getName() String
+    ~is() boolean
+    ~setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithNonDefaultConstructor["JavaBeanBinderTests.ExampleWithNonDefaultConstructor"] {
+    -value : String
+    ~ExampleWithNonDefaultConstructor(value: String)
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithPropertyEditorType["JavaBeanBinderTests.ExampleWithPropertyEditorType"] {
+    -value : Class<? extends Throwable>
+    ~getValue() Class<? extends Throwable>
+    ~setValue(value: Class<? extends Throwable>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithSelfReference["JavaBeanBinderTests.ExampleWithSelfReference"] {
+    -self : ExampleWithSelfReference
+    -value : int
+    ~getSelf() ExampleWithSelfReference
+    ~getValue() int
+    ~setSelf(self: ExampleWithSelfReference)
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithStaticAccessors["JavaBeanBinderTests.ExampleWithStaticAccessors"] {
+    -counter : int
+    -name : String
+    ~getCounter() int
+    ~getName() String
+    ~setCounter(counter: int)
+    ~setName(name: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithThrowingGetters["JavaBeanBinderTests.ExampleWithThrowingGetters"] {
+    -value : int
+    ~getNames() List<String>
+    ~getNested() ExampleValueBean
+    ~getValue() int
+    ~setValue(value: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_GenericValue["JavaBeanBinderTests.GenericValue"] {
+    -value : T
+    ~getValue() T
+    ~setValue(value: T)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_JavaBeanWithGetIs["JavaBeanBinderTests.JavaBeanWithGetIs"] {
+    -names : List<String>
+    ~getNames() List<String>
+    ~isNames() boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_JavaBeanWithGetSetIs["JavaBeanBinderTests.JavaBeanWithGetSetIs"] {
+    -names : List<String>
+    ~getNames() List<String>
+    ~isNames() boolean
+    ~setNames(names: List<String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_NestedJavaBean["JavaBeanBinderTests.NestedJavaBean"] {
+    -nested : ExampleDefaultsBean
+    ~getNested() ExampleDefaultsBean
+    ~setNested(nested: ExampleDefaultsBean)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_PackagePrivateSetterBean["JavaBeanBinderTests.PackagePrivateSetterBean"] {
+    -property : String
+    ~getProperty() String
+    ~setProperty(property: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_PropertyOrderBean["JavaBeanBinderTests.PropertyOrderBean"] {
+    -alpha : int
+    ~atomic : AtomicInteger
+    -beta : int
+    -gamma : int
+    ~getAlpha() int
+    ~getBeta() int
+    ~getGamma() int
+    ~setAlpha(alpha: int)
+    ~setBeta(beta: int)
+    ~setGamma(gamma: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_PropertyWithOverloadedSetter["JavaBeanBinderTests.PropertyWithOverloadedSetter"] {
+    -property : String
+    ~getProperty() String
+    ~setProperty(property: String)
+    ~setProperty(property: int)
+  }
+  class java_org_springframework_boot_context_properties_bind_JavaBeanWithPublicConstructor["JavaBeanWithPublicConstructor"] {
+    -value : String
+    +JavaBeanWithPublicConstructor()
+    +JavaBeanWithPublicConstructor(value: String)
+    +getValue() String
+    +setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinder["MapBinder"] {
+    -STRING_STRING_MAP : Bindable<Map<String, String>>
+    ~MapBinder(context: Context)
+    #bindAggregate(name: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder) Object
+    -copyIfPossible(map: Map<Object, Object>) Map<Object, Object>
+    -createMap(target: Bindable<?>) Map<Object, Object>
+    -createNewMap(mapClass: Class<?>, map: Map<Object, Object>) Map<Object, Object>
+    -getExistingIfPossible(existing: Supplier<Map<Object, Object>>) Map<Object, Object>
+    -hasDescendants(name: ConfigurationPropertyName) boolean
+    #isAllowRecursiveBinding(source: ConfigurationPropertySource) boolean
+    #merge(existing: Supplier<Map<Object, Object>>, additional: Map<Object, Object>) Map<Object, Object>
+    -resolveTarget(target: Bindable<?>) Bindable<?>
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinder_EntryBinder["MapBinder.EntryBinder"] {
+    -bindableMapType : Bindable<Object>
+    -bindableValueType : Bindable<Object>
+    -elementBinder : AggregateElementBinder
+    -keyType : ResolvableType
+    -mapType : ResolvableType
+    -resolvedValueType : Class<?>
+    -root : ConfigurationPropertyName
+    -valueTreatedAsNestedMap : boolean
+    -valueType : ResolvableType
+    ~EntryBinder(root: ConfigurationPropertyName, target: Bindable<?>, elementBinder: AggregateElementBinder)
+    ~bindEntries(source: ConfigurationPropertySource, map: Map<Object, Object>)
+    -chopNameAtNumericIndex(name: ConfigurationPropertyName) ConfigurationPropertyName
+    -getEntryName(source: ConfigurationPropertySource, name: ConfigurationPropertyName) ConfigurationPropertyName
+    -getKeyName(name: ConfigurationPropertyName) String
+    -getValueBindable(name: ConfigurationPropertyName) Bindable<?>
+    -isParentOf(name: ConfigurationPropertyName) boolean
+    -isScalarValue(source: ConfigurationPropertySource, name: ConfigurationPropertyName) boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests["MapBinderTests"] {
+    -EXAMPLE_ENUM_STRING_ENUM_MAP : Bindable<EnumMap<ExampleEnum, String>>
+    -INTEGER_INTEGER_MAP : Bindable<Map<Integer, Integer>>
+    -STRING_ARRAY_MAP : Bindable<Map<String, String[]>>
+    -STRING_INTEGER_MAP : Bindable<Map<String, Integer>>
+    -STRING_OBJECT_MAP : Bindable<Map<String, Object>>
+    -STRING_STRING_MAP : Bindable<Map<String, String>>
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~bindToBeanWithExceptionInGetterForExistingValue()
+    ~bindToCustomMapWithoutCtorAndConverterShouldResolve()
+    ~bindToEnumMapShouldBind()
+    ~bindToImmutableMapShouldReturnPopulatedMap()
+    ~bindToListOfMaps()
+    ~bindToMapNonScalarCollectionShouldPopulateMap()
+    ~bindToMapNonScalarCollectionWithDotKeysShouldBind()
+    ~bindToMapShouldBeGreedyForScalars()
+    ~bindToMapShouldBeGreedyForStrings()
+    ~bindToMapShouldBindNestedMapValue()
+    ~bindToMapShouldBindToMapValue()
+    ~bindToMapShouldConvertKey()
+    ~bindToMapShouldConvertMapValue()
+    ~bindToMapShouldNotTreatClassWithStringConstructorAsScalar()
+    ~bindToMapShouldRespectMapType()
+    ~bindToMapShouldReturnPopulatedMap()
+    ~bindToMapShouldTriggerOnSuccess()
+    ~bindToMapStringArrayShouldTriggerOnSuccess()
+    ~bindToMapStringArrayWithDotKeysAndCommaSeparatedShouldPreserveDot()
+    ~bindToMapStringArrayWithDotKeysShouldPreserveDot()
+    ~bindToMapStringCollectionWithDotKeysShouldPreserveDot()
+    ~bindToMapWhenEmptyRootNameShouldBindMap()
+    ~bindToMapWhenHasExistingMapShouldReplaceOnlyNewContents()
+    ~bindToMapWhenMapValueIsObjectAndNoRootShouldBindNestedMapValue()
+    ~bindToMapWhenMapValueIsObjectShouldBindNestedMapValue()
+    ~bindToMapWhenMultipleCandidateShouldBindFirst()
+    ~bindToMapWhenMultipleInSameSourceCandidateShouldBindFirst()
+    ~bindToMapWhenNoValueShouldReturnUnbound()
+    ~bindToMapWithCustomConverter()
+    ~bindToMapWithCustomConverterAndChildElements()
+    ~bindToMapWithDefaultConstructor()
+    ~bindToMapWithEmptyPrefix()
+    ~bindToMapWithNoConverterForValue()
+    ~bindToMapWithNoDefaultConstructor()
+    ~bindToMapWithNoPropertiesShouldReturnUnbound()
+    ~bindToMapWithNumberKeyAndCommaSeparated()
+    ~bindToMapWithNumberKeyAndIndexed()
+    ~bindToMapWithPlaceholdersShouldBeGreedyForScalars()
+    ~bindToMapWithPlaceholdersShouldResolve()
+    ~bindToMapWithPropertyEditorForKey()
+    ~bindToMapWithPropertyEditorForValue()
+    ~bindToMapWithWildcardShouldConvertToTheRightType()
+    ~bindToPropertiesShouldBeEquivalentToMapOfStringString()
+    ~bindingWithSquareBracketMap()
+    -getListBindable(type: ResolvableType) Bindable<List<T>>
+    -getMapBindable(keyGeneric: Class<K>, valueType: ResolvableType) Bindable<Map<K, V>>
+    -mockBindHandler() BindHandler
+    ~nestedMapsShouldNotBindToNull()
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_BeanWithGetterException["MapBinderTests.BeanWithGetterException"] {
+    -values : Map<String, String>
+    ~getValues() Map<String, String>
+    ~setValues(values: Map<String, String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_CustomMapConverter["MapBinderTests.CustomMapConverter"] {
+    +convert(source: String) CustomMap
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_CustomMapWithoutDefaultCtor["MapBinderTests.CustomMapWithoutDefaultCtor"] {
+    -customMap : CustomMap
+    ~CustomMapWithoutDefaultCtor(customMap: CustomMap)
+    ~getCustomMap() CustomMap
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_CustomMapWithoutDefaultCtor_CustomMap["MapBinderTests.CustomMapWithoutDefaultCtor.CustomMap"] {
+    -source : String
+    ~CustomMap(source: String)
+    +entrySet() Set<Entry<String, Object>>
+    ~getSource() String
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_ExampleCustomNoDefaultConstructorBean["MapBinderTests.ExampleCustomNoDefaultConstructorBean"] {
+    -items : MyCustomNoDefaultConstructorMap
+    ~getItems() MyCustomNoDefaultConstructorMap
+    ~setItems(items: MyCustomNoDefaultConstructorMap)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_ExampleCustomWithDefaultConstructorBean["MapBinderTests.ExampleCustomWithDefaultConstructorBean"] {
+    -items : MyCustomWithDefaultConstructorMap
+    ~getItems() MyCustomWithDefaultConstructorMap
+    ~setItems(items: MyCustomWithDefaultConstructorMap)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_Foo["MapBinderTests.Foo"] {
+    -pattern : String
+    ~Foo()
+    ~Foo(pattern: String)
+    ~getPattern() String
+    ~setPattern(pattern: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_InvocationArgument["MapBinderTests.InvocationArgument"] {
+    -index : int
+    -InvocationArgument(index: int)
+    +answer(invocation: InvocationOnMock) T
+    -index(index: int) InvocationArgument<T>
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_MapConverter["MapBinderTests.MapConverter"] {
+    +convert(s: String) Map<String, String>
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_MapWithWildcardProperties["MapBinderTests.MapWithWildcardProperties"] {
+    -addresses : Map<String, ? extends List<? extends InetAddress>>
+    ~getAddresses() Map<String, ? extends List<? extends InetAddress>>
+    ~setAddresses(addresses: Map<String, ? extends List<? extends InetAddress>>)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_MyCustomNoDefaultConstructorMap["MapBinderTests.MyCustomNoDefaultConstructorMap"] {
+    ~MyCustomNoDefaultConstructorMap(items: Map<String, String>)
+  }
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_MyCustomWithDefaultConstructorMap["MapBinderTests.MyCustomWithDefaultConstructorMap"]
+  class java_org_springframework_boot_context_properties_bind_MapBinderTests_NestableFoo["MapBinderTests.NestableFoo"] {
+    -foos : Map<String, NestableFoo>
+    -value : String
+    ~getFoos() Map<String, NestableFoo>
+    ~getValue() String
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_PlaceholdersResolver["PlaceholdersResolver"] {
+    <<interface>>
+    ~NONE : PlaceholdersResolver
+    ~resolvePlaceholders(value: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolver["PropertySourcesPlaceholdersResolver"] {
+    -helper : PropertyPlaceholderHelper
+    -sources : Iterable<PropertySource<?>>
+    +PropertySourcesPlaceholdersResolver(environment: Environment)
+    +PropertySourcesPlaceholdersResolver(sources: Iterable<PropertySource<?>>)
+    +PropertySourcesPlaceholdersResolver(sources: Iterable<PropertySource<?>>, helper: PropertyPlaceholderHelper)
+    -getSources(environment: Environment) PropertySources
+    #resolvePlaceholder(placeholder: String) String
+    +resolvePlaceholders(value: Object) Object
+  }
+  class java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolverTests["PropertySourcesPlaceholdersResolverTests"] {
+    -resolver : PropertySourcesPlaceholdersResolver
+    -getPropertySources() MutablePropertySources
+    ~placeholderResolverIfEnvironmentNullShouldThrowException()
+    ~resolveIfHelperPresentShouldUseIt()
+    ~resolveIfPlaceholderAbsentAndNoDefaultUsesPlaceholder()
+    ~resolveIfPlaceholderAbsentUsesDefault()
+    ~resolveIfPlaceholderPresentResolvesProperty()
+  }
+  class java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolverTests_TestPropertyPlaceholderHelper["PropertySourcesPlaceholdersResolverTests.TestPropertyPlaceholderHelper"] {
+    ~TestPropertyPlaceholderHelper(placeholderPrefix: String, placeholderSuffix: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_UnboundConfigurationPropertiesException["UnboundConfigurationPropertiesException"] {
+    -unboundProperties : Set<ConfigurationProperty>
+    +UnboundConfigurationPropertiesException(unboundProperties: Set<ConfigurationProperty>)
+    -buildMessage(unboundProperties: Set<ConfigurationProperty>) String
+    +getUnboundProperties() Set<ConfigurationProperty>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder["ValueObjectBinder"] {
+    -constructorProvider : BindConstructorProvider
+    -logger : Log
+    ~ValueObjectBinder(constructorProvider: BindConstructorProvider)
+    +bind(name: ConfigurationPropertyName, target: Bindable<T>, context: Binder.Context, propertyBinder: DataObjectPropertyBinder) T
+    -convertDefaultValue(converter: BindConverter, defaultValue: String[], type: ResolvableType, annotations: Annotation[]) T
+    +create(target: Bindable<T>, context: Binder.Context) T
+    -getDefaultValue(context: Binder.Context, parameter: ConstructorParameter) T
+    -getNewDefaultValueInstanceIfPossible(context: Binder.Context, type: ResolvableType) T
+    -isAggregate(type: Class<?>) boolean
+    -isEmptyDefaultValueAllowed(type: Class<?>) boolean
+    +onUnableToCreateInstance(target: Bindable<T>, context: Context, exception: RuntimeException)
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_ConstructorParameter["ValueObjectBinder.ConstructorParameter"] {
+    -annotations : Annotation[]
+    -name : String
+    -type : ResolvableType
+    ~ConstructorParameter(name: String, type: ResolvableType, annotations: Annotation[])
+    ~bind(propertyBinder: DataObjectPropertyBinder) Object
+    ~getAnnotations() Annotation[]
+    ~getType() ResolvableType
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_DefaultValueObject["ValueObjectBinder.DefaultValueObject"] {
+    -constructorParameters : List<ConstructorParameter>
+    -DefaultValueObject(constructor: Constructor<T>, constructorParameters: List<ConstructorParameter>)
+    ~get(bindConstructor: Constructor<?>, type: ResolvableType, parameterNameDiscoverer: ParameterNameDiscoverer) ValueObject<T>
+    ~getConstructorParameters() List<ConstructorParameter>
+    -parseConstructorParameters(constructor: Constructor<?>, type: ResolvableType, names: String[]) List<ConstructorParameter>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_Discoverer["ValueObjectBinder.Discoverer"] {
+    -DEFAULT_DELEGATE : ParameterNameDiscoverer
+    -LENIENT : ParameterNameDiscoverer
+    -STRICT : ParameterNameDiscoverer
+    -delegate : ParameterNameDiscoverer
+    -noParameterNamesHandler : Consumer<LogMessage>
+    -Discoverer(delegate: ParameterNameDiscoverer, noParameterNamesHandler: Consumer<LogMessage>)
+    +getParameterNames(constructor: Constructor<?>) String[]
+    +getParameterNames(method: Method) String[]
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_KotlinValueObject["ValueObjectBinder.KotlinValueObject"] {
+    -ANNOTATION_ARRAY : Annotation[]
+    -constructorParameters : List<ConstructorParameter>
+    -KotlinValueObject(primaryConstructor: Constructor<T>, kotlinConstructor: KFunction<T>, type: ResolvableType)
+    ~get(bindConstructor: Constructor<T>, type: ResolvableType, parameterNameDiscoverer: ParameterNameDiscoverer) ValueObject<T>
+    ~getConstructorParameters() List<ConstructorParameter>
+    -getParameterName(parameter: KParameter) String
+    -parseConstructorParameters(kotlinConstructor: KFunction<T>, type: ResolvableType) List<ConstructorParameter>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_ValueObject["ValueObjectBinder.ValueObject"] {
+    <<abstract>>
+    -NONE : Object
+    -constructor : Constructor<T>
+    #ValueObject(constructor: Constructor<T>)
+    ~get(bindable: Bindable<T>, context: Binder.Context, constructorProvider: BindConstructorProvider, parameterNameDiscoverer: ParameterNameDiscoverer) ValueObject<T>
+    -get(bindable: Bindable<T>, context: Binder.Context, constructorProvider: BindConstructorProvider, parameterNameDiscoverer: ParameterNameDiscoverer, resolvedType: Class<T>) ValueObject<T>
+    -getCache(context: Context) Map<CacheKey, Object>
+    ~getConstructorParameters() List<ConstructorParameter>
+    ~instantiate(args: List<Object>) T
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinder_ValueObject_CacheKey["ValueObjectBinder.ValueObject.CacheKey"] {
+    -bindable : Bindable<?>
+    -constructorProvider : BindConstructorProvider
+    -parameterNameDiscoverer : ParameterNameDiscoverer
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests["ValueObjectBinderTests"] {
+    -binder : Binder
+    -sources : List<ConfigurationPropertySource>
+    ~bindToAbstractClassWithShouldNotBind()
+    ~bindToAnnotationNamedConstructorParameter()
+    ~bindToAnnotationNamedRecordComponent()
+    ~bindToClassShouldBindNested()
+    ~bindToClassShouldBindWithGenerics()
+    ~bindToClassShouldCreateBoundBean()
+    ~bindToClassWhenHasNoPrefixShouldCreateBoundBean()
+    ~bindToClassWhenHasPackagePrivateConstructorShouldBind()
+    ~bindToClassWhenNoParameterBoundShouldReturnNull()
+    ~bindToClassWithMultipleConstructorsAndFilterShouldBind()
+    ~bindToClassWithMultipleConstructorsShouldNotBind()
+    ~bindToClassWithMultipleConstructorsWhenOnlyOneIsNotPrivateShouldBind()
+    ~bindToClassWithNoValueAndDefaultValueShouldNotBind()
+    ~bindToClassWithNoValueForPrimitiveShouldUseDefault()
+    ~bindToClassWithOnlyDefaultConstructorShouldNotBind()
+    ~bindToRecordWithDefaultValue()
+    ~bindWhenAllPropertiesBoundShouldClearConfigurationProperty()
+    ~bindWhenArrayParameterWithEmptyDefaultValueShouldReturnEmptyInstance()
+    ~bindWhenBindingToPathTypeWithDefaultValue()
+    ~bindWhenBindingToPathTypeWithValue()
+    ~bindWhenCollectionParameterWithEmptyDefaultValueShouldReturnEmptyInstance()
+    ~bindWhenEnumMapParametersWithEmptyDefaultValueShouldReturnEmptyInstance()
+    ~bindWhenEnumParameterWithEmptyDefaultValueShouldThrowException()
+    ~bindWhenJavaLangParameterWithEmptyDefaultValueShouldThrowException()
+    ~bindWhenMapParametersWithEmptyDefaultValueShouldReturnEmptyInstance()
+    ~bindWhenNonExtractableParameterNamesOnPropertyAndNonIterablePropertySource()
+    ~bindWhenOptionalParameterWithEmptyDefaultValueShouldReturnEmptyInstance()
+    ~bindWhenParametersWithDefaultValueShouldReturnNonNullValues()
+    ~bindWhenPrimitiveParameterWithEmptyDefaultValueShouldThrowException()
+    ~bindWithAnnotations()
+    ~bindWithAnnotationsAndDefaultValue()
+    ~createShouldReturnCreatedValue()
+    ~createWhenNonExtractableParameterNamesOnPropertyAndNonIterablePropertySource()
+    ~createWithDefaultValuesAndAnnotationsShouldReturnCreatedWithDefaultValues()
+    ~createWithDefaultValuesShouldReturnCreatedWithDefaultValues()
+    ~createWithNestedShouldReturnCreatedValue()
+    -noConfigurationProperty(ex: BindException)
+    -verifyJsonPathParametersCannotBeResolved()
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ConverterAnnotatedExampleBean["ValueObjectBinderTests.ConverterAnnotatedExampleBean"] {
+    -bar : String
+    -date : LocalDate
+    ~ConverterAnnotatedExampleBean(date: LocalDate, bar: String)
+    ~getBar() String
+    ~getDate() LocalDate
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_DefaultConstructorBean["ValueObjectBinderTests.DefaultConstructorBean"] {
+    ~DefaultConstructorBean()
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleAbstractBean["ValueObjectBinderTests.ExampleAbstractBean"] {
+    <<abstract>>
+    -name : String
+    ~ExampleAbstractBean(name: String)
+    ~getName() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleDefaultValueBean["ValueObjectBinderTests.ExampleDefaultValueBean"] {
+    -customList : List<String>
+    -intValue : int
+    -stringsList : List<String>
+    ~ExampleDefaultValueBean(intValue: int, stringsList: List<String>, customList: List<String>)
+    ~getCustomList() List<String>
+    ~getIntValue() int
+    ~getStringsList() List<String>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleEnum["ValueObjectBinderTests.ExampleEnum"]
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleFailingConstructorBean["ValueObjectBinderTests.ExampleFailingConstructorBean"] {
+    -name : String
+    -value : Object
+    ~ExampleFailingConstructorBean(name: String, value: String)
+    ~getName() String
+    ~getValue() Object
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleNestedBean["ValueObjectBinderTests.ExampleNestedBean"] {
+    -valueBean : ExampleValueBean
+    ~ExampleNestedBean(valueBean: ExampleValueBean)
+    ~getValueBean() ExampleValueBean
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExamplePackagePrivateConstructorBean["ValueObjectBinderTests.ExamplePackagePrivateConstructorBean"] {
+    -property : String
+    ~ExamplePackagePrivateConstructorBean(property: String)
+    ~getProperty() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ExampleValueBean["ValueObjectBinderTests.ExampleValueBean"] {
+    -booleanValue : boolean
+    -enumValue : ExampleEnum
+    -intValue : int
+    -longValue : long
+    -stringValue : String
+    ~ExampleValueBean(intValue: int, longValue: long, booleanValue: boolean, stringValue: String, enumValue: ExampleEnum)
+    ~getEnumValue() ExampleEnum
+    ~getIntValue() int
+    ~getLongValue() long
+    ~getStringValue() String
+    ~isBooleanValue() boolean
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_GenericValue["ValueObjectBinderTests.GenericValue"] {
+    -value : T
+    ~GenericValue(value: T)
+    ~getValue() T
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_MultipleConstructorsBean["ValueObjectBinderTests.MultipleConstructorsBean"] {
+    -intValue : int
+    ~MultipleConstructorsBean(intValue: int)
+    ~MultipleConstructorsBean(intValue: int, longValue: long, stringValue: String)
+    ~getIntValue() int
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_MultipleConstructorsOnlyOneNotPrivateBean["ValueObjectBinderTests.MultipleConstructorsOnlyOneNotPrivateBean"] {
+    -intValue : int
+    -stringValue : String
+    ~MultipleConstructorsOnlyOneNotPrivateBean(intValue: int)
+    -MultipleConstructorsOnlyOneNotPrivateBean(intValue: int, longValue: long, stringValue: String)
+    ~getIntValue() int
+    ~getStringValue() String
+    ~withString(stringValue: String) MultipleConstructorsOnlyOneNotPrivateBean
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NamedConstructorParameter["ValueObjectBinderTests.NamedConstructorParameter"] {
+    -importName : String
+    ~NamedConstructorParameter(importName: String)
+    ~getImportName() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NamedRecordComponent["ValueObjectBinderTests.NamedRecordComponent"] {
+    -importName : String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithDefaultValue["ValueObjectBinderTests.NestedConstructorBeanWithDefaultValue"] {
+    -nestedImmutable : NestedImmutable
+    -nestedJavaBean : NestedJavaBean
+    ~NestedConstructorBeanWithDefaultValue(nestedImmutable: NestedImmutable, nestedJavaBean: NestedJavaBean)
+    ~getNestedImmutable() NestedImmutable
+    ~getNestedJavaBean() NestedJavaBean
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForArrayTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForArrayTypes"] {
+    -arrayValue : String[]
+    ~NestedConstructorBeanWithEmptyDefaultValueForArrayTypes(arrayValue: String[])
+    ~getArrayValue() String[]
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForCollectionTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForCollectionTypes"] {
+    -listValue : List<String>
+    ~NestedConstructorBeanWithEmptyDefaultValueForCollectionTypes(listValue: List<String>)
+    ~getListValue() List<String>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForEnumMapTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForEnumMapTypes"] {
+    -mapValue : EnumMap<ExampleEnum, String>
+    ~NestedConstructorBeanWithEmptyDefaultValueForEnumMapTypes(mapValue: EnumMap<ExampleEnum, String>)
+    ~getMapValue() EnumMap<ExampleEnum, String>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForEnumTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForEnumTypes"] {
+    -foo : Foo
+    ~NestedConstructorBeanWithEmptyDefaultValueForEnumTypes(foo: Foo)
+    ~getFoo() Foo
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForEnumTypes_Foo["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForEnumTypes.Foo"]
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForJavaLangTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForJavaLangTypes"] {
+    -stringValue : String
+    ~NestedConstructorBeanWithEmptyDefaultValueForJavaLangTypes(stringValue: String)
+    ~getStringValue() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForMapTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForMapTypes"] {
+    -mapValue : Map<String, String>
+    ~NestedConstructorBeanWithEmptyDefaultValueForMapTypes(mapValue: Map<String, String>)
+    ~getMapValue() Map<String, String>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForOptionalTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForOptionalTypes"] {
+    -optionalValue : Optional<String>
+    ~NestedConstructorBeanWithEmptyDefaultValueForOptionalTypes(optionalValue: Optional<String>)
+    ~getOptionalValue() Optional<String>
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedConstructorBeanWithEmptyDefaultValueForPrimitiveTypes["ValueObjectBinderTests.NestedConstructorBeanWithEmptyDefaultValueForPrimitiveTypes"] {
+    -intValue : int
+    ~NestedConstructorBeanWithEmptyDefaultValueForPrimitiveTypes(intValue: int)
+    ~getIntValue() int
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedImmutable["ValueObjectBinderTests.NestedImmutable"] {
+    -bar : String
+    -foo : String
+    ~NestedImmutable(foo: String, bar: String)
+    ~getBar() String
+    ~getFoo() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NestedJavaBean["ValueObjectBinderTests.NestedJavaBean"] {
+    -value : String
+    ~getValue() String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_NonExtractableParameterName["ValueObjectBinderTests.NonExtractableParameterName"] {
+    -jsonPath : JsonPath
+    -value : String
+    ~getJsonPath() JsonPath
+    ~getValue() String
+    ~setJsonPath(jsonPath: JsonPath)
+    ~setValue(value: String)
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_PathBean["ValueObjectBinderTests.PathBean"] {
+    -name : String
+    -path : Path
+    ~PathBean(name: String, path: Path)
+    ~getName() String
+    ~getPath() Path
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_RecordProperties["ValueObjectBinderTests.RecordProperties"] {
+    -property1 : String
+    -property2 : String
+  }
+  class java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests_ValidatingConstructorBean["ValueObjectBinderTests.ValidatingConstructorBean"] {
+    -bar : String
+    -foo : String
+    ~ValidatingConstructorBean(foo: String, bar: String)
+    ~getBar() String
+    ~getFoo() String
+  }
+  java_org_springframework_boot_context_properties_bind_AbstractBindHandler --> java_org_springframework_boot_context_properties_bind_BindHandler : parent
+  java_org_springframework_boot_context_properties_bind_AbstractBindHandler ..|> java_org_springframework_boot_context_properties_bind_BindHandler
+  java_org_springframework_boot_context_properties_bind_AggregateBinder --> java_org_springframework_boot_context_properties_bind_Binder_Context : context
+  java_org_springframework_boot_context_properties_bind_ArrayBinder --|> java_org_springframework_boot_context_properties_bind_IndexedElementsBinder
+  java_org_springframework_boot_context_properties_bind_ArrayBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : INTEGER_ARRAY
+  java_org_springframework_boot_context_properties_bind_ArrayBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : INTEGER_LIST
+  java_org_springframework_boot_context_properties_bind_ArrayBinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_BindConstructorProvider --> java_org_springframework_boot_context_properties_bind_BindConstructorProvider : DEFAULT
+  java_org_springframework_boot_context_properties_bind_BindConverter --> java_org_springframework_boot_context_properties_bind_BindConverter : sharedInstance
+  java_org_springframework_boot_context_properties_bind_BindException --> java_org_springframework_boot_context_properties_bind_Bindable : target
+  java_org_springframework_boot_context_properties_bind_BindHandler --* java_org_springframework_boot_context_properties_bind_BindHandler : DEFAULT
+  java_org_springframework_boot_context_properties_bind_BindResult --* java_org_springframework_boot_context_properties_bind_BindResult : UNBOUND
+  java_org_springframework_boot_context_properties_bind_Bindable --> java_org_springframework_boot_context_properties_bind_BindMethod : bindMethod
+  java_org_springframework_boot_context_properties_bind_Bindable --> java_org_springframework_boot_context_properties_bind_Bindable_BindRestriction : NO_BIND_RESTRICTIONS
+  java_org_springframework_boot_context_properties_bind_Bindable --> java_org_springframework_boot_context_properties_bind_Bindable_BindRestriction : bindRestrictions
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrar --> java_org_springframework_boot_context_properties_bind_Bindable : bindables
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrar_Processor --> java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperties : bean
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_BaseProperties --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_BaseProperties_InheritedNested : inheritedNested
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties --* java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_Simple : simple
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_ListenerRetry --|> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_Retry
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_Simple --* java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ComplexNestedProperties_ListenerRetry : retry
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceA --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceB : crossReferenceB
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceB --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceA : crossReferenceA
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableRecursive --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableRecursive : recursive
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableWithRecursive --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_ImmutableRecursive : recursive
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Recursive --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Recursive : recursive
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_TripleNested --* java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_TripleNested_DoubleNested : doubleNested
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithCrossReference --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_CrossReferenceA : crossReferenceA
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithGeneric --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_GenericObject : generic
+  java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_WithRecursive --> java_org_springframework_boot_context_properties_bind_BindableRuntimeHintsRegistrarTests_Recursive : recursive
+  java_org_springframework_boot_context_properties_bind_Binder --> java_org_springframework_boot_context_properties_bind_BindConverter : bindConverter
+  java_org_springframework_boot_context_properties_bind_Binder --> java_org_springframework_boot_context_properties_bind_BindHandler : defaultBindHandler
+  java_org_springframework_boot_context_properties_bind_Binder --> java_org_springframework_boot_context_properties_bind_BindMethod : dataObjectBinders
+  java_org_springframework_boot_context_properties_bind_Binder --> java_org_springframework_boot_context_properties_bind_DataObjectBinder : dataObjectBinders
+  java_org_springframework_boot_context_properties_bind_Binder --> java_org_springframework_boot_context_properties_bind_PlaceholdersResolver : placeholdersResolver
+  java_org_springframework_boot_context_properties_bind_Binder_Context ..|> java_org_springframework_boot_context_properties_bind_BindContext
+  java_org_springframework_boot_context_properties_bind_BinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean1 --> java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean2 : two
+  java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean2 --> java_org_springframework_boot_context_properties_bind_BinderTests_CycleBean1 : one
+  java_org_springframework_boot_context_properties_bind_BinderTests_NestedJavaBean --* java_org_springframework_boot_context_properties_bind_BinderTests_DefaultValuesBean : valuesBean
+  java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandler --|> java_org_springframework_boot_context_properties_bind_AbstractBindHandler
+  java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandlerTests --> java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandlerTests --> java_org_springframework_boot_context_properties_bind_BoundPropertiesTrackingBindHandler : handler
+  java_org_springframework_boot_context_properties_bind_CollectionBinder --|> java_org_springframework_boot_context_properties_bind_IndexedElementsBinder
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : INTEGER_LIST
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_LIST
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_SET
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithEnumSetCollection --> java_org_springframework_boot_context_properties_bind_BinderTests_ExampleEnum : values
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithNestedCollection --> java_org_springframework_boot_context_properties_bind_CollectionBinderTests_BeanWithNestedCollection : foos
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ExampleCustomNoDefaultConstructorBean --* java_org_springframework_boot_context_properties_bind_CollectionBinderTests_MyCustomNoDefaultConstructorList : items
+  java_org_springframework_boot_context_properties_bind_CollectionBinderTests_ExampleCustomWithDefaultConstructorBean --* java_org_springframework_boot_context_properties_bind_CollectionBinderTests_MyCustomWithDefaultConstructorList : items
+  java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider ..|> java_org_springframework_boot_context_properties_bind_BindConstructorProvider
+  java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider_Constructors --* java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider_Constructors : NONE
+  java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProviderTests --* java_org_springframework_boot_context_properties_bind_DefaultBindConstructorProvider : provider
+  java_org_springframework_boot_context_properties_bind_IndexedElementsBinder --|> java_org_springframework_boot_context_properties_bind_AggregateBinder
+  java_org_springframework_boot_context_properties_bind_IndexedElementsBinder_IndexedCollectionSupplier --|> java_org_springframework_boot_context_properties_bind_AggregateBinder_AggregateSupplier
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinder --* java_org_springframework_boot_context_properties_bind_JavaBeanBinder : INSTANCE
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinder ..|> java_org_springframework_boot_context_properties_bind_DataObjectBinder
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinder_Bean --|> java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperties
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperties --> java_org_springframework_boot_context_properties_bind_JavaBeanBinder_BeanProperty : properties
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeMethods --|> java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeMethodsBase
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeType --|> java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_BridgeBaseType
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedSubclassBean --> java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleNestedSubclassBean_ExampleValueSubclassBean : valueBean
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSubclassBean --|> java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleSuperClassBean
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithSelfReference --> java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleWithSelfReference : self
+  java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_NestedJavaBean --* java_org_springframework_boot_context_properties_bind_JavaBeanBinderTests_ExampleDefaultsBean : nested
+  java_org_springframework_boot_context_properties_bind_MapBinder --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_STRING_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinder --|> java_org_springframework_boot_context_properties_bind_AggregateBinder
+  java_org_springframework_boot_context_properties_bind_MapBinder_EntryBinder --> java_org_springframework_boot_context_properties_bind_AggregateElementBinder : elementBinder
+  java_org_springframework_boot_context_properties_bind_MapBinder_EntryBinder --> java_org_springframework_boot_context_properties_bind_Bindable : bindableMapType
+  java_org_springframework_boot_context_properties_bind_MapBinder_EntryBinder --> java_org_springframework_boot_context_properties_bind_Bindable : bindableValueType
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : EXAMPLE_ENUM_STRING_ENUM_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : INTEGER_INTEGER_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_ARRAY_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_INTEGER_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_OBJECT_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_Bindable : STRING_STRING_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --> java_org_springframework_boot_context_properties_bind_BinderTests_ExampleEnum : EXAMPLE_ENUM_STRING_ENUM_MAP
+  java_org_springframework_boot_context_properties_bind_MapBinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder
+  java_org_springframework_boot_context_properties_bind_MapBinderTests_CustomMapWithoutDefaultCtor --> java_org_springframework_boot_context_properties_bind_MapBinderTests_CustomMapWithoutDefaultCtor_CustomMap : customMap
+  java_org_springframework_boot_context_properties_bind_MapBinderTests_ExampleCustomNoDefaultConstructorBean --* java_org_springframework_boot_context_properties_bind_MapBinderTests_MyCustomNoDefaultConstructorMap : items
+  java_org_springframework_boot_context_properties_bind_MapBinderTests_ExampleCustomWithDefaultConstructorBean --* java_org_springframework_boot_context_properties_bind_MapBinderTests_MyCustomWithDefaultConstructorMap : items
+  java_org_springframework_boot_context_properties_bind_MapBinderTests_NestableFoo --> java_org_springframework_boot_context_properties_bind_MapBinderTests_NestableFoo : foos
+  java_org_springframework_boot_context_properties_bind_PlaceholdersResolver --> java_org_springframework_boot_context_properties_bind_PlaceholdersResolver : NONE
+  java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolver ..|> java_org_springframework_boot_context_properties_bind_PlaceholdersResolver
+  java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolverTests --> java_org_springframework_boot_context_properties_bind_PropertySourcesPlaceholdersResolver : resolver
+  java_org_springframework_boot_context_properties_bind_ValueObjectBinder --> java_org_springframework_boot_context_properties_bind_BindConstructorProvider : constructorProvider
+  java_org_springframework_boot_context_properties_bind_ValueObjectBinder ..|> java_org_springframework_boot_context_properties_bind_DataObjectBinder
+  java_org_springframework_boot_context_properties_bind_ValueObjectBinder_DefaultValueObject --> java_org_springframework_boot_context_properties_bind_ValueObjectBinder_ConstructorParameter : constructorParameters
+  java_org_springframework_boot_context_properties_bind_ValueObjectBinder_KotlinValueObject --> java_org_springframework_boot_context_properties_bind_ValueObjectBinder_ConstructorParameter : constructorParameters
+  java_org_springframework_boot_context_properties_bind_ValueObjectBinderTests --* java_org_springframework_boot_context_properties_bind_Binder : binder

@@ -1,0 +1,65 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestContextBootstrapper["DataNeo4jTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestIntegrationTests["DataNeo4jTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -exampleRepository : ExampleRepository
+    ~neo4j : Neo4jContainer<?>
+    -neo4jTemplate : Neo4jTemplate
+    ~didNotInjectExampleService()
+    ~serviceConnectionAutoConfigurationWasImported()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestPropertiesIntegrationTests["DataNeo4jTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~neo4j : Neo4jContainer<?>
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestPropertiesIntegrationTests_NestedTests["DataNeo4jTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestReactiveIntegrationTests["DataNeo4jTestReactiveIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -exampleRepository : ExampleReactiveRepository
+    ~neo4j : Neo4jContainer<?>
+    -neo4jTemplate : ReactiveNeo4jTemplate
+    ~didNotInjectExampleService()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestReactiveIntegrationTests_ReactiveTransactionManagerConfiguration["DataNeo4jTestReactiveIntegrationTests.ReactiveTransactionManagerConfiguration"] {
+    ~reactiveTransactionManager(driver: Driver, databaseNameProvider: ReactiveDatabaseSelectionProvider) ReactiveNeo4jTransactionManager
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestWithIncludeFilterIntegrationTests["DataNeo4jTestWithIncludeFilterIntegrationTests"] {
+    ~neo4j : Neo4jContainer<?>
+    -service : ExampleService
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTypeExcludeFilter["DataNeo4jTypeExcludeFilter"] {
+    ~DataNeo4jTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleGraph["ExampleGraph"] {
+    -description : String
+    -id : Long
+    +ExampleGraph(description: String)
+    +getDescription() String
+    +getId() Long
+    +setDescription(description: String)
+    +setId(id: Long)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleNeo4jApplication["ExampleNeo4jApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleReactiveRepository["ExampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleService["ExampleService"] {
+    -neo4jTemplate : Neo4jTemplate
+    +ExampleService(neo4jTemplate: Neo4jTemplate)
+    +hasNode(type: Class<?>) boolean
+  }
+  java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestReactiveIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleReactiveRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_neo4j_DataNeo4jTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_neo4j_ExampleService : service

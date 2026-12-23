@@ -1,0 +1,56 @@
+classDiagram
+  class java_org_springframework_boot_jdbc_init_DataSourceScriptDatabaseInitializer["DataSourceScriptDatabaseInitializer"] {
+    -dataSource : DataSource
+    -logger : Log
+    +DataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings)
+    #customize(populator: ResourceDatabasePopulator)
+    #getDataSource() DataSource
+    #isEmbeddedDatabase() boolean
+    #runScripts(scripts: Scripts)
+  }
+  class java_org_springframework_boot_jdbc_init_DataSourceScriptDatabaseInitializerDetector["DataSourceScriptDatabaseInitializerDetector"] {
+    ~PRECEDENCE : int
+    #getDatabaseInitializerBeanTypes() Set<Class<?>>
+    +getOrder() int
+  }
+  class java_org_springframework_boot_jdbc_init_DataSourceScriptDatabaseInitializerTests["DataSourceScriptDatabaseInitializerTests"] {
+    -embeddedDataSource : HikariDataSource
+    -standaloneDataSource : HikariDataSource
+    #assertDatabaseAccessed(accessed: boolean, initializer: DataSourceScriptDatabaseInitializer)
+    ~closeDataSource()
+    #createEmbeddedDatabaseInitializer(settings: DatabaseInitializationSettings) DataSourceScriptDatabaseInitializer
+    #createStandaloneDatabaseInitializer(settings: DatabaseInitializationSettings) DataSourceScriptDatabaseInitializer
+    #numberOfEmbeddedRows(sql: String) int
+    -numberOfRows(dataSource: DataSource, sql: String) int
+    #numberOfStandaloneRows(sql: String) int
+    ~whenCustomizeIsOverriddenThenDatabasePopulatorIsConfiguredAccordingly()
+    ~whenDatabaseIsInaccessibleThenItIsAssumedNotToBeEmbedded()
+  }
+  class java_org_springframework_boot_jdbc_init_PlatformPlaceholderDatabaseDriverResolver["PlatformPlaceholderDatabaseDriverResolver"] {
+    -driverMappings : Map<DatabaseDriver, String>
+    -placeholder : String
+    +PlatformPlaceholderDatabaseDriverResolver()
+    +PlatformPlaceholderDatabaseDriverResolver(placeholder: String)
+    -PlatformPlaceholderDatabaseDriverResolver(placeholder: String, driverMappings: Map<DatabaseDriver, String>)
+    -determinePlatform(dataSource: DataSource) String
+    ~getDatabaseDriver(dataSource: DataSource) DatabaseDriver
+    +resolveAll(dataSource: DataSource) List<String>
+    +resolveAll(platform: String) List<String>
+    -resolveAll(platformProvider: Supplier<String>) List<String>
+    +withDriverPlatform(driver: DatabaseDriver, platform: String) PlatformPlaceholderDatabaseDriverResolver
+  }
+  class java_org_springframework_boot_jdbc_init_PlatformPlaceholderDatabaseDriverResolverTests["PlatformPlaceholderDatabaseDriverResolverTests"] {
+    -dataSourceWithProductName(productName: String) DataSource
+    ~resolveAllWithDataSourceWhenDriverIsUnknownShouldThrow()
+    ~resolveAllWithDataSourceWhenDriverMappingsAreCustomizedShouldResolvePlaceholderUsingCustomMapping()
+    ~resolveAllWithDataSourceWhenPlaceholderIsCustomizedShouldResolvePlaceholders()
+    ~resolveAllWithDataSourceWhenThereAreNoValuesShouldReturnEmptyList()
+    ~resolveAllWithDataSourceWhenValueDoesNotContainPlaceholderShouldNotInteractWithDataSource()
+    ~resolveAllWithDataSourceWhenValueDoesNotContainPlaceholderShouldReturnValueUnchanged()
+    ~resolveAllWithDataSourceWhenValueIsAnEmptyStringShouldReturnValueUnchanged()
+    ~resolveAllWithDataSourceWhenValuesContainPlaceholdersShouldReturnValuesWithPlaceholdersReplaced()
+    ~resolveAllWithFailingDataSourceWhenValuesContainPlaceholdersShouldThrowNestedCause()
+    ~resolveAllWithPlatformWhenThereAreNoValuesShouldReturnEmptyList()
+    ~resolveAllWithPlatformWhenValueDoesNotContainPlaceholderShouldReturnValueUnchanged()
+    ~resolveAllWithPlatformWhenValuesContainPlaceholdersShouldReturnValuesWithPlaceholdersReplaced()
+  }

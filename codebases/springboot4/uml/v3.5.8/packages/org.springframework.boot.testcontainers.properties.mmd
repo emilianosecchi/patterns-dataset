@@ -1,0 +1,81 @@
+classDiagram
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySource["TestcontainersPropertySource"] {
+    ~NAME : String
+    -eventPublishers : Set<ApplicationEventPublisher>
+    -logger : Log
+    -registry : DynamicPropertyRegistry
+    ~TestcontainersPropertySource(registryInjection: DynamicPropertyRegistryInjection)
+    -TestcontainersPropertySource(valueSuppliers: Map<String, Supplier<Object>>, registryInjection: DynamicPropertyRegistryInjection)
+    -addEventPublisher(eventPublisher: ApplicationEventPublisher)
+    ~attach(applicationContext: ConfigurableApplicationContext) DynamicPropertyRegistry
+    +attach(environment: Environment) DynamicPropertyRegistry
+    -attach(environment: Environment, eventPublisher: ApplicationEventPublisher, registry: BeanDefinitionRegistry) DynamicPropertyRegistry
+    +attach(environment: Environment, registry: BeanDefinitionRegistry) DynamicPropertyRegistry
+    ~getOrAdd(environment: ConfigurableEnvironment) TestcontainersPropertySource
+    +getProperty(name: String) Object
+    -getProperty(name: String, valueSupplier: Object) Object
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySource_DynamicPropertyRegistryInjection["TestcontainersPropertySource.DynamicPropertyRegistryInjection"]
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySource_DynamicPropertyRegistryInjectionException["TestcontainersPropertySource.DynamicPropertyRegistryInjectionException"] {
+    -DynamicPropertyRegistryInjectionException(propertyName: String)
+    -throwIfNecessary(propertyName: String, registryInjection: DynamicPropertyRegistryInjection)
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySource_EventPublisherRegistrar["TestcontainersPropertySource.EventPublisherRegistrar"] {
+    ~NAME : String
+    -environment : Environment
+    -eventPublisher : ApplicationEventPublisher
+    ~EventPublisherRegistrar(environment: Environment)
+    +postProcessBeanFactory(beanFactory: ConfigurableListableBeanFactory)
+    +setApplicationEventPublisher(eventPublisher: ApplicationEventPublisher)
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfiguration["TestcontainersPropertySourceAutoConfiguration"] {
+    ~dynamicPropertyRegistrarBeanInitializer() DynamicPropertyRegistrarBeanInitializer
+    ~dynamicPropertyRegistry(applicationContext: ConfigurableApplicationContext) DynamicPropertyRegistry
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationTests["TestcontainersPropertySourceAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~dynamicPropertyRegistrarBeanContributesProperties(output: CapturedOutput)
+    ~registeringADynamicPropertyCanBePermittedAndContributeProperty(output: CapturedOutput)
+    ~registeringADynamicPropertyCanLogAWarningAndContributeProperty(output: CapturedOutput)
+    ~registeringADynamicPropertyFailsByDefault()
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationTests_ContainerAndPropertiesConfiguration["TestcontainersPropertySourceAutoConfigurationTests.ContainerAndPropertiesConfiguration"] {
+    ~redisContainer(properties: DynamicPropertyRegistry) RedisContainer
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationTests_ContainerAndPropertyRegistrarConfiguration["TestcontainersPropertySourceAutoConfigurationTests.ContainerAndPropertyRegistrarConfiguration"] {
+    ~redisContainer() RedisContainer
+    ~redisProperties(container: RedisContainer) DynamicPropertyRegistrar
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationTests_ContainerProperties["TestcontainersPropertySourceAutoConfigurationTests.ContainerProperties"] {
+    -port : int
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationTests_TestBean["TestcontainersPropertySourceAutoConfigurationTests.TestBean"] {
+    -usingPort : int
+    ~TestBean(containerProperties: ContainerProperties)
+    ~getUsingPort() int
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationWithSpringBootTestIntegrationTest["TestcontainersPropertySourceAutoConfigurationWithSpringBootTestIntegrationTest"] {
+    -environment : Environment
+    ~callsRegistrars()
+    ~injectsRegistryIntoBeanMethod()
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceAutoConfigurationWithSpringBootTestIntegrationTest_TestConfig["TestcontainersPropertySourceAutoConfigurationWithSpringBootTestIntegrationTest.TestConfig"] {
+    ~example(registry: DynamicPropertyRegistry) String
+    ~propertyRegistrar() DynamicPropertyRegistrar
+  }
+  class java_org_springframework_boot_testcontainers_properties_TestcontainersPropertySourceTests["TestcontainersPropertySourceTests"] {
+    -context : GenericApplicationContext
+    -environment : MockEnvironment
+    ~TestcontainersPropertySourceTests()
+    ~attachToEnvironmentAndContextWhenAlreadyAttachedReturnsExisting()
+    ~attachToEnvironmentAndContextWhenNotAttachedAttaches()
+    ~attachToEnvironmentWhenAlreadyAttachedReturnsExisting()
+    ~attachToEnvironmentWhenNotAttachedAttaches()
+    ~containsPropertyWhenHasNoPropertyReturnsFalse()
+    ~containsPropertyWhenHasPropertyReturnsTrue()
+    ~getPropertyNamesReturnsNames()
+    ~getPropertyPublishesEvent()
+    ~getPropertyWhenHasNoValueSupplierReturnsNull()
+    ~getPropertyWhenHasValueSupplierReturnsSuppliedValue()
+    ~getSourceReturnsImmutableSource()
+  }

@@ -1,0 +1,24 @@
+classDiagram
+  class java_org_springframework_boot_actuate_audit_listener_AbstractAuditListener["AbstractAuditListener"] {
+    <<abstract>>
+    +onApplicationEvent(event: AuditApplicationEvent)
+    #onAuditEvent(event: AuditEvent)
+  }
+  class java_org_springframework_boot_actuate_audit_listener_AuditApplicationEvent["AuditApplicationEvent"] {
+    -auditEvent : AuditEvent
+    +AuditApplicationEvent(auditEvent: AuditEvent)
+    +AuditApplicationEvent(principal: String, type: String)
+    +AuditApplicationEvent(principal: String, type: String, data: Map<String, Object>)
+    +AuditApplicationEvent(timestamp: Instant, principal: String, type: String, data: Map<String, Object>)
+    +getAuditEvent() AuditEvent
+  }
+  class java_org_springframework_boot_actuate_audit_listener_AuditListener["AuditListener"] {
+    -auditEventRepository : AuditEventRepository
+    -logger : Log
+    +AuditListener(auditEventRepository: AuditEventRepository)
+    #onAuditEvent(event: AuditEvent)
+  }
+  class java_org_springframework_boot_actuate_audit_listener_AuditListenerTests["AuditListenerTests"] {
+    ~testStoredEvents()
+  }
+  java_org_springframework_boot_actuate_audit_listener_AuditListener --|> java_org_springframework_boot_actuate_audit_listener_AbstractAuditListener

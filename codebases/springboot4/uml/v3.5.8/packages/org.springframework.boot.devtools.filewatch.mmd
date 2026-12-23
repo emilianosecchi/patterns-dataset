@@ -1,0 +1,209 @@
+classDiagram
+  class java_org_springframework_boot_devtools_filewatch_ChangedFile["ChangedFile"] {
+    -file : File
+    -sourceDirectory : File
+    -type : Type
+    +ChangedFile(sourceDirectory: File, file: File, type: Type)
+    +equals(obj: Object) boolean
+    +getFile() File
+    +getRelativeName() String
+    +getType() Type
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_filewatch_ChangedFile_Type["ChangedFile.Type"]
+  class java_org_springframework_boot_devtools_filewatch_ChangedFileTests["ChangedFileTests"] {
+    ~tempDir : File
+    ~fileMustNotBeNull()
+    ~getFile()
+    ~getRelativeName()
+    ~getType()
+    ~sourceDirectoryMustNotBeNull()
+    ~typeMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_filewatch_ChangedFiles["ChangedFiles"] {
+    -files : Set<ChangedFile>
+    -sourceDirectory : File
+    +ChangedFiles(sourceDirectory: File, files: Set<ChangedFile>)
+    +equals(obj: Object) boolean
+    +getFiles() Set<ChangedFile>
+    +getSourceDirectory() File
+    +hashCode() int
+    +iterator() Iterator<ChangedFile>
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_filewatch_DirectorySnapshot["DirectorySnapshot"] {
+    -DOTS : Set<String>
+    -directory : File
+    -files : Set<FileSnapshot>
+    -time : Date
+    ~DirectorySnapshot(directory: File)
+    -acceptChangedFile(triggerFilter: FileFilter, file: FileSnapshot) boolean
+    -collectFiles(source: File, result: Set<FileSnapshot>)
+    +equals(obj: Object) boolean
+    ~equals(other: DirectorySnapshot, filter: FileFilter) boolean
+    -filter(source: Set<FileSnapshot>, filter: FileFilter) Set<FileSnapshot>
+    ~getChangedFiles(snapshot: DirectorySnapshot, triggerFilter: FileFilter) ChangedFiles
+    ~getDirectory() File
+    -getFilesMap() Map<File, FileSnapshot>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_filewatch_DirectorySnapshotTests["DirectorySnapshotTests"] {
+    -directory : File
+    -initialSnapshot : DirectorySnapshot
+    ~tempDir : File
+    -createTestDirectoryStructure() File
+    ~directoryDoesNotHaveToExist()
+    ~directoryMustNotBeFile()
+    ~directoryMustNotBeNull()
+    ~equalsWhenNothingHasChanged()
+    -getChangedFile(changedFiles: ChangedFiles, file: File) ChangedFile
+    ~getChangedFilesSnapshotMustBeTheSameSourceDirectory()
+    ~getChangedFilesSnapshotMustNotBeNull()
+    ~getChangedFilesWhenAFileIsAddedAndDeletedAndChanged()
+    ~getChangedFilesWhenNothingHasChanged()
+    ~notEqualsWhenAFileIsAdded()
+    ~notEqualsWhenAFileIsDeleted()
+    ~notEqualsWhenAFileIsModified()
+    ~setup()
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileChangeListener["FileChangeListener"] {
+    <<interface>>
+    ~onChange(changeSet: Set<ChangedFiles>)
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSnapshot["FileSnapshot"] {
+    -exists : boolean
+    -file : File
+    -lastModified : long
+    -length : long
+    ~FileSnapshot(file: File)
+    +equals(obj: Object) boolean
+    ~getFile() File
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSnapshotTests["FileSnapshotTests"] {
+    -MODIFIED : long
+    -TWO_MINS : long
+    ~tempDir : File
+    -createNewFile(content: String, lastModified: long) File
+    ~equalsIfTheSame()
+    ~fileMustNotBeADirectory()
+    ~fileMustNotBeNull()
+    ~notEqualsIfDeleted()
+    ~notEqualsIfLastModifiedChanges()
+    ~notEqualsIfLengthChanges()
+    -setupFile(file: File, content: String, lastModified: long)
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSystemWatcher["FileSystemWatcher"] {
+    -DEFAULT_POLL_INTERVAL : Duration
+    -DEFAULT_QUIET_PERIOD : Duration
+    -daemon : boolean
+    -directories : Map<File, DirectorySnapshot>
+    -listeners : List<FileChangeListener>
+    -monitor : Object
+    -pollInterval : long
+    -quietPeriod : long
+    -remainingScans : AtomicInteger
+    -snapshotStateRepository : SnapshotStateRepository
+    -triggerFilter : FileFilter
+    -watchThread : Thread
+    +FileSystemWatcher()
+    +FileSystemWatcher(daemon: boolean, pollInterval: Duration, quietPeriod: Duration)
+    +FileSystemWatcher(daemon: boolean, pollInterval: Duration, quietPeriod: Duration, snapshotStateRepository: SnapshotStateRepository)
+    +addListener(fileChangeListener: FileChangeListener)
+    +addSourceDirectories(directories: Iterable<File>)
+    +addSourceDirectory(directory: File)
+    -checkNotStarted()
+    -createOrRestoreInitialSnapshots()
+    +setTriggerFilter(triggerFilter: FileFilter)
+    +start()
+    +stop()
+    ~stopAfter(remainingScans: int)
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSystemWatcher_Watcher["FileSystemWatcher.Watcher"] {
+    -directories : Map<File, DirectorySnapshot>
+    -listeners : List<FileChangeListener>
+    -pollInterval : long
+    -quietPeriod : long
+    -remainingScans : AtomicInteger
+    -snapshotStateRepository : SnapshotStateRepository
+    -triggerFilter : FileFilter
+    -Watcher(remainingScans: AtomicInteger, listeners: List<FileChangeListener>, triggerFilter: FileFilter, pollInterval: long, quietPeriod: long, directories: Map<File, DirectorySnapshot>, snapshotStateRepository: SnapshotStateRepository)
+    -fireListeners(changeSet: Set<ChangedFiles>)
+    -getCurrentSnapshots() Map<File, DirectorySnapshot>
+    -isDifferent(previous: Map<File, DirectorySnapshot>, current: Map<File, DirectorySnapshot>) boolean
+    +run()
+    -scan()
+    -updateSnapshots(snapshots: Collection<DirectorySnapshot>)
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSystemWatcherFactory["FileSystemWatcherFactory"] {
+    <<interface>>
+    ~getFileSystemWatcher() FileSystemWatcher
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSystemWatcherTests["FileSystemWatcherTests"] {
+    -changes : List<Set<ChangedFiles>>
+    ~tempDir : File
+    -watcher : FileSystemWatcher
+    ~addFile()
+    ~addNestedFile()
+    ~cannotAddListenerToStartedListener()
+    ~cannotAddSourceDirectoryToStartedListener()
+    ~createSourceDirectoryAndAddFile()
+    -getAllFileChanges() Set<ChangedFile>
+    -getAllFileChanges(changes: List<Set<ChangedFiles>>) Set<ChangedFile>
+    ~listenerMustNotBeNull()
+    ~modifyDeleteAndAdd()
+    ~multipleListeners()
+    ~multipleSources()
+    ~pollIntervalMustBeGreaterThanQuietPeriod()
+    ~pollIntervalMustBePositive()
+    ~quietPeriodMustBePositive()
+    ~setup()
+    -setupWatcher(pollingInterval: long, quietPeriod: long)
+    -setupWatcher(pollingInterval: long, quietPeriod: long, snapshotStateRepository: SnapshotStateRepository)
+    ~sourceDirectoryMustNotBeAFile()
+    ~sourceDirectoryMustNotBeNull()
+    -startWithNewDirectory() File
+    -touch(file: File) File
+    ~waitsForPollingInterval()
+    ~waitsForQuietPeriod()
+    ~withExistingFiles()
+    ~withSnapshotRepository()
+    ~withTriggerFilter()
+  }
+  class java_org_springframework_boot_devtools_filewatch_FileSystemWatcherTests_TestSnapshotStateRepository["FileSystemWatcherTests.TestSnapshotStateRepository"] {
+    -state : Object
+    +restore() Object
+    +save(state: Object)
+  }
+  class java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository["SnapshotStateRepository"] {
+    <<interface>>
+    ~NONE : SnapshotStateRepository
+    ~STATIC : SnapshotStateRepository
+    ~restore() Object
+    ~save(state: Object)
+  }
+  class java_org_springframework_boot_devtools_filewatch_StaticSnapshotStateRepository["StaticSnapshotStateRepository"] {
+    ~INSTANCE : StaticSnapshotStateRepository
+    -state : Object
+    +restore() Object
+    +save(state: Object)
+  }
+  java_org_springframework_boot_devtools_filewatch_ChangedFiles --> java_org_springframework_boot_devtools_filewatch_ChangedFile : files
+  java_org_springframework_boot_devtools_filewatch_DirectorySnapshot --> java_org_springframework_boot_devtools_filewatch_FileSnapshot : files
+  java_org_springframework_boot_devtools_filewatch_DirectorySnapshotTests --> java_org_springframework_boot_devtools_filewatch_DirectorySnapshot : initialSnapshot
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher --> java_org_springframework_boot_devtools_filewatch_DirectorySnapshot : directories
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher --> java_org_springframework_boot_devtools_filewatch_FileChangeListener : listeners
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher --> java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository : snapshotStateRepository
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher_Watcher --> java_org_springframework_boot_devtools_filewatch_DirectorySnapshot : directories
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher_Watcher --> java_org_springframework_boot_devtools_filewatch_FileChangeListener : listeners
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcher_Watcher --> java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository : snapshotStateRepository
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcherTests --> java_org_springframework_boot_devtools_filewatch_ChangedFiles : changes
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcherTests --> java_org_springframework_boot_devtools_filewatch_FileSystemWatcher : watcher
+  java_org_springframework_boot_devtools_filewatch_FileSystemWatcherTests_TestSnapshotStateRepository ..|> java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository
+  java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository --> java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository : STATIC
+  java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository --* java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository : NONE
+  java_org_springframework_boot_devtools_filewatch_StaticSnapshotStateRepository --* java_org_springframework_boot_devtools_filewatch_StaticSnapshotStateRepository : INSTANCE
+  java_org_springframework_boot_devtools_filewatch_StaticSnapshotStateRepository ..|> java_org_springframework_boot_devtools_filewatch_SnapshotStateRepository

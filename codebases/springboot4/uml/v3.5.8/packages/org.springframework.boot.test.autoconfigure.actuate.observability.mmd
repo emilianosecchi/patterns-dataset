@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilityMissingIntegrationTests["AutoConfigureObservabilityMissingIntegrationTests"] {
+    ~customizerRunsAndOnlyEnablesSimpleMeterRegistryWhenNoAnnotationPresent(applicationContext: ApplicationContext)
+    ~customizerRunsAndSetsExclusionPropertiesWhenNoAnnotationPresent(environment: Environment)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilityPresentIntegrationTests["AutoConfigureObservabilityPresentIntegrationTests"] {
+    ~customizerDoesNotDisableAvailableMeterRegistriesWhenAnnotationPresent(applicationContext: ApplicationContext)
+    ~customizerDoesNotSetExclusionPropertiesWhenAnnotationPresent(environment: Environment)
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilitySlicedIntegrationTests["AutoConfigureObservabilitySlicedIntegrationTests"] {
+    -context : ApplicationContext
+    ~shouldHaveMeterRegistry()
+    ~shouldHaveObservationRegistry()
+    ~shouldHaveTracer()
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_AutoConfigureObservabilitySpringBootApplication["AutoConfigureObservabilitySpringBootApplication"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory["ObservabilityContextCustomizerFactory"] {
+    ~AUTO_CONFIGURE_PROPERTY : String
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory_DisableObservabilityContextCustomizer["ObservabilityContextCustomizerFactory.DisableObservabilityContextCustomizer"] {
+    -annotation : AutoConfigureObservability
+    ~DisableObservabilityContextCustomizer(annotation: AutoConfigureObservability)
+    -areMetricsDisabled(environment: Environment) boolean
+    +customizeContext(context: ConfigurableApplicationContext, mergedContextConfiguration: MergedContextConfiguration)
+    +equals(o: Object) boolean
+    +hashCode() int
+    -isTracingDisabled(environment: Environment) boolean
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests["ObservabilityContextCustomizerFactoryTests"] {
+    -factory : ObservabilityContextCustomizerFactory
+    ~annotationTakesPrecedenceOverDisabledProperty()
+    ~annotationTakesPrecedenceOverEnabledProperty()
+    -applyCustomizerToContext(customizer: ContextCustomizer, context: ConfigurableApplicationContext)
+    -assertThatMetricsAreDisabled(context: ConfigurableApplicationContext)
+    -assertThatMetricsAreEnabled(context: ConfigurableApplicationContext)
+    -assertThatTracingIsDisabled(context: ConfigurableApplicationContext)
+    -assertThatTracingIsEnabled(context: ConfigurableApplicationContext)
+    -createContextCustomizer(testClass: Class<?>) ContextCustomizer
+    ~equals()
+    ~metricsAndTracingCanBeDisabledViaProperty()
+    ~metricsAndTracingCanBeEnabledViaProperty()
+    ~notEquals()
+    ~shouldDisableBothWhenNotAnnotated()
+    ~shouldDisableOnlyMetrics()
+    ~shouldDisableOnlyTracing()
+    ~shouldEnableBothWhenAnnotated()
+  }
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_NoAnnotation["ObservabilityContextCustomizerFactoryTests.NoAnnotation"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_OnlyMetrics["ObservabilityContextCustomizerFactoryTests.OnlyMetrics"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_OnlyTracing["ObservabilityContextCustomizerFactoryTests.OnlyTracing"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_WithAnnotation["ObservabilityContextCustomizerFactoryTests.WithAnnotation"]
+  class java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests_WithDisabledAnnotation["ObservabilityContextCustomizerFactoryTests.WithDisabledAnnotation"]
+  java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactoryTests --* java_org_springframework_boot_test_autoconfigure_actuate_observability_ObservabilityContextCustomizerFactory : factory

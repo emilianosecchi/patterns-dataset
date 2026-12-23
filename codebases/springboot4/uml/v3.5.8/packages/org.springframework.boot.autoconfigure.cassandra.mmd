@@ -1,0 +1,236 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration["CassandraAutoConfiguration"] {
+    -SPRING_BOOT_DEFAULTS : Config
+    -properties : CassandraProperties
+    ~CassandraAutoConfiguration(properties: CassandraProperties)
+    -cassandraConfiguration(connectionDetails: CassandraConnectionDetails) Config
+    ~cassandraConnectionDetails(sslBundles: ObjectProvider<SslBundles>) PropertiesCassandraConnectionDetails
+    +cassandraDriverConfigLoader(connectionDetails: CassandraConnectionDetails, builderCustomizers: ObjectProvider<DriverConfigLoaderBuilderCustomizer>) DriverConfigLoader
+    +cassandraSession(cqlSessionBuilder: CqlSessionBuilder) CqlSession
+    +cassandraSessionBuilder(driverConfigLoader: DriverConfigLoader, connectionDetails: CassandraConnectionDetails, builderCustomizers: ObjectProvider<CqlSessionBuilderCustomizer>) CqlSessionBuilder
+    -configureAuthentication(builder: CqlSessionBuilder, connectionDetails: CassandraConnectionDetails)
+    -configureSsl(builder: CqlSessionBuilder, connectionDetails: CassandraConnectionDetails)
+    -loadConfig(resource: Resource) Config
+    -mapConfig(connectionDetails: CassandraConnectionDetails) Config
+    -mapConnectionOptions(options: CassandraDriverOptions)
+    -mapContactPoints(connectionDetails: CassandraConnectionDetails) List<String>
+    -mapControlConnectionOptions(options: CassandraDriverOptions)
+    -mapPoolingOptions(options: CassandraDriverOptions)
+    -mapRequestOptions(options: CassandraDriverOptions)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration_CassandraDriverOptions["CassandraAutoConfiguration.CassandraDriverOptions"] {
+    -options : Map<String, String>
+    -add(option: DriverOption, value: Enum<?>) CassandraDriverOptions
+    -add(option: DriverOption, value: String) CassandraDriverOptions
+    -add(option: DriverOption, value: int) CassandraDriverOptions
+    -add(option: DriverOption, values: List<String>) CassandraDriverOptions
+    -build() Config
+    -createKeyFor(option: DriverOption) String
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration_PropertiesCassandraConnectionDetails["CassandraAutoConfiguration.PropertiesCassandraConnectionDetails"] {
+    -properties : CassandraProperties
+    -sslBundles : SslBundles
+    -PropertiesCassandraConnectionDetails(properties: CassandraProperties, sslBundles: SslBundles)
+    -asNode(contactPoint: String) Node
+    -asPort(value: String) Integer
+    +getContactPoints() List<Node>
+    +getLocalDatacenter() String
+    +getPassword() String
+    +getSslBundle() SslBundle
+    +getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationIntegrationTests["CassandraAutoConfigurationIntegrationTests"] {
+    ~cassandra : CassandraContainer
+    -contextRunner : ApplicationContextRunner
+    ~whenTheContextIsClosedThenTheDriverConfigLoaderIsClosed()
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationIntegrationTests_DriverConfigLoaderSpyConfiguration["CassandraAutoConfigurationIntegrationTests.DriverConfigLoaderSpyConfiguration"] {
+    ~driverConfigLoaderSpy() BeanPostProcessor
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationTests["CassandraAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -cassandraConnectionDetails() CassandraConnectionDetails
+    ~cqlSessionBuildHasScopePrototype()
+    ~cqlSessionBuilderWithInvalidSslBundle()
+    ~cqlSessionBuilderWithNoSslConfiguration()
+    ~cqlSessionBuilderWithSslBundle()
+    ~cqlSessionBuilderWithSslBundleAndSslDisabled()
+    ~cqlSessionBuilderWithSslEnabled()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~driverConfigLoaderCustomizeConcurrencyLimitingRequestThrottler()
+    ~driverConfigLoaderCustomizeConnectionOptions()
+    ~driverConfigLoaderCustomizeControlConnectionOptions()
+    ~driverConfigLoaderCustomizePoolOptions()
+    ~driverConfigLoaderCustomizeRateLimitingRequestThrottler()
+    ~driverConfigLoaderCustomizeRequestOptions()
+    ~driverConfigLoaderUsePassThroughLimitingRequestThrottlerByDefault()
+    ~driverConfigLoaderWithConfigComplementSettings()
+    ~driverConfigLoaderWithConfigCreateProfiles()
+    ~driverConfigLoaderWithConfigOverridesDefaults()
+    ~driverConfigLoaderWithContactPointAndNoPort()
+    ~driverConfigLoaderWithContactPointAndNoPortAndCustomPort()
+    ~driverConfigLoaderWithContactPoints()
+    ~driverConfigLoaderWithCustomSessionName()
+    ~driverConfigLoaderWithCustomSessionNameAndCustomizer()
+    ~driverConfigLoaderWithDefaultConfiguration()
+    ~driverConfigLoaderWithRateLimitingRequiresExtraConfiguration()
+    ~placeholdersInReferenceConfAreResolvedAgainstConfigDerivedFromSpringCassandraProperties()
+    ~shouldUseCustomConnectionDetailsWhenDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationTests_SimpleDriverConfigLoaderBuilderCustomizerConfig["CassandraAutoConfigurationTests.SimpleDriverConfigLoaderBuilderCustomizerConfig"] {
+    ~customizer() DriverConfigLoaderBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests["CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests"] {
+    ~cassandra : CassandraContainer
+    -contextRunner : ApplicationContextRunner
+    ~authenticationWithInvalidCredentials()
+    ~authenticationWithValidUsernameAndPassword()
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests_CassandraWaitStrategy["CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests.CassandraWaitStrategy"] {
+    -cqlSessionBuilder() CqlSessionBuilder
+    #waitUntilReady()
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests_PasswordAuthenticatorCassandraContainer["CassandraAutoConfigurationWithPasswordAuthenticationIntegrationTests.PasswordAuthenticatorCassandraContainer"] {
+    ~PasswordAuthenticatorCassandraContainer(dockerImageName: DockerImageName)
+    #containerIsCreated(containerId: String)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraConnectionDetails["CassandraConnectionDetails"] {
+    <<interface>>
+    ~getContactPoints() List<Node>
+    ~getLocalDatacenter() String
+    ~getPassword() String
+    ~getSslBundle() SslBundle
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraConnectionDetails_Node["CassandraConnectionDetails.Node"] {
+    -host : String
+    -port : int
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties["CassandraProperties"] {
+    -compression : Compression
+    -config : Resource
+    -connection : Connection
+    -contactPoints : List<String>
+    -controlconnection : Controlconnection
+    -keyspaceName : String
+    -localDatacenter : String
+    -password : String
+    -pool : Pool
+    -port : int
+    -request : Request
+    -schemaAction : String
+    -sessionName : String
+    -ssl : Ssl
+    -username : String
+    +getCompression() Compression
+    +getConfig() Resource
+    +getConnection() Connection
+    +getContactPoints() List<String>
+    +getControlconnection() Controlconnection
+    +getKeyspaceName() String
+    +getLocalDatacenter() String
+    +getPassword() String
+    +getPool() Pool
+    +getPort() int
+    +getRequest() Request
+    +getSchemaAction() String
+    +getSessionName() String
+    +getSsl() Ssl
+    +getUsername() String
+    +setCompression(compression: Compression)
+    +setConfig(config: Resource)
+    +setContactPoints(contactPoints: List<String>)
+    +setKeyspaceName(keyspaceName: String)
+    +setLocalDatacenter(localDatacenter: String)
+    +setPassword(password: String)
+    +setPort(port: int)
+    +setSchemaAction(schemaAction: String)
+    +setSessionName(sessionName: String)
+    +setSsl(ssl: Ssl)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Compression["CassandraProperties.Compression"]
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Connection["CassandraProperties.Connection"] {
+    -connectTimeout : Duration
+    -initQueryTimeout : Duration
+    +getConnectTimeout() Duration
+    +getInitQueryTimeout() Duration
+    +setConnectTimeout(connectTimeout: Duration)
+    +setInitQueryTimeout(initQueryTimeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Controlconnection["CassandraProperties.Controlconnection"] {
+    -timeout : Duration
+    +getTimeout() Duration
+    +setTimeout(timeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Pool["CassandraProperties.Pool"] {
+    -heartbeatInterval : Duration
+    -idleTimeout : Duration
+    +getHeartbeatInterval() Duration
+    +getIdleTimeout() Duration
+    +setHeartbeatInterval(heartbeatInterval: Duration)
+    +setIdleTimeout(idleTimeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Request["CassandraProperties.Request"] {
+    -consistency : DefaultConsistencyLevel
+    -pageSize : Integer
+    -serialConsistency : DefaultConsistencyLevel
+    -throttler : Throttler
+    -timeout : Duration
+    +getConsistency() DefaultConsistencyLevel
+    +getPageSize() Integer
+    +getSerialConsistency() DefaultConsistencyLevel
+    +getThrottler() Throttler
+    +getTimeout() Duration
+    +setConsistency(consistency: DefaultConsistencyLevel)
+    +setPageSize(pageSize: int)
+    +setSerialConsistency(serialConsistency: DefaultConsistencyLevel)
+    +setTimeout(timeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Ssl["CassandraProperties.Ssl"] {
+    -bundle : String
+    -enabled : Boolean
+    +getBundle() String
+    +isEnabled() boolean
+    +setBundle(bundle: String)
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Throttler["CassandraProperties.Throttler"] {
+    -drainInterval : Duration
+    -maxConcurrentRequests : Integer
+    -maxQueueSize : Integer
+    -maxRequestsPerSecond : Integer
+    -type : ThrottlerType
+    +getDrainInterval() Duration
+    +getMaxConcurrentRequests() Integer
+    +getMaxQueueSize() Integer
+    +getMaxRequestsPerSecond() Integer
+    +getType() ThrottlerType
+    +setDrainInterval(drainInterval: Duration)
+    +setMaxConcurrentRequests(maxConcurrentRequests: int)
+    +setMaxQueueSize(maxQueueSize: int)
+    +setMaxRequestsPerSecond(maxRequestsPerSecond: int)
+    +setType(type: ThrottlerType)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_ThrottlerType["CassandraProperties.ThrottlerType"] {
+    -type : String
+    ~ThrottlerType(type: String)
+    +type() String
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CassandraPropertiesTests["CassandraPropertiesTests"] {
+    ~defaultValuesInManualMetadataAreConsistent()
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_CqlSessionBuilderCustomizer["CqlSessionBuilderCustomizer"] {
+    <<interface>>
+    ~customize(cqlSessionBuilder: CqlSessionBuilder)
+  }
+  class java_org_springframework_boot_autoconfigure_cassandra_DriverConfigLoaderBuilderCustomizer["DriverConfigLoaderBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: ProgrammaticDriverConfigLoaderBuilder)
+  }
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration --> java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties : properties
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration_PropertiesCassandraConnectionDetails --> java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties : properties
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraAutoConfiguration_PropertiesCassandraConnectionDetails ..|> java_org_springframework_boot_autoconfigure_cassandra_CassandraConnectionDetails
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties --* java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Controlconnection : controlconnection
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Request --* java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Throttler : throttler
+  java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_Throttler --> java_org_springframework_boot_autoconfigure_cassandra_CassandraProperties_ThrottlerType : type

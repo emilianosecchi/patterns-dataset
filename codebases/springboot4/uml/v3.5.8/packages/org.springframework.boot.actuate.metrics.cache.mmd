@@ -1,0 +1,91 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_cache_Cache2kCacheMeterBinderProvider["Cache2kCacheMeterBinderProvider"] {
+    +getMeterBinder(cache: SpringCache2kCache, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_Cache2kCacheMeterBinderProviderTests["Cache2kCacheMeterBinderProviderTests"] {
+    ~cache2kCacheProvider()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider["CacheMeterBinderProvider"] {
+    <<interface>>
+    ~getMeterBinder(cache: C, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CacheMetricsRegistrar["CacheMetricsRegistrar"] {
+    -binderProviders : Collection<CacheMeterBinderProvider<?>>
+    -registry : MeterRegistry
+    +CacheMetricsRegistrar(registry: MeterRegistry, binderProviders: Collection<CacheMeterBinderProvider<?>>)
+    +bindCacheToRegistry(cache: Cache) boolean
+    #getAdditionalTags(cache: Cache) Iterable<Tag>
+    -getMeterBinder(cache: Cache, tags: Tags) MeterBinder
+    -unwrapIfNecessary(cache: Cache) Cache
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CacheMetricsRegistrar_TransactionAwareCacheDecoratorHandler["CacheMetricsRegistrar.TransactionAwareCacheDecoratorHandler"] {
+    -unwrapIfNecessary(cache: Cache) Cache
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CacheMetricsRegistrarTests["CacheMetricsRegistrarTests"] {
+    -meterRegistry : MeterRegistry
+    ~bindToSupportedCache()
+    ~bindToSupportedCacheWrappedInTransactionProxy()
+    ~bindToUnsupportedCache()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CaffeineCacheMeterBinderProvider["CaffeineCacheMeterBinderProvider"] {
+    +getMeterBinder(cache: CaffeineCache, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_CaffeineCacheMeterBinderProviderTests["CaffeineCacheMeterBinderProviderTests"] {
+    ~caffeineCacheProvider()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_HazelcastCacheMeterBinderProvider["HazelcastCacheMeterBinderProvider"] {
+    -createHazelcast4CacheMetrics(cache: HazelcastCache, tags: Iterable<Tag>) MeterBinder
+    +getMeterBinder(cache: HazelcastCache, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_HazelcastCacheMeterBinderProvider_HazelcastCacheMeterBinderProviderRuntimeHints["HazelcastCacheMeterBinderProvider.HazelcastCacheMeterBinderProviderRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_HazelcastCacheMeterBinderProviderTests["HazelcastCacheMeterBinderProviderTests"] {
+    ~hazelcastCacheProvider()
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_JCacheCacheMeterBinderProvider["JCacheCacheMeterBinderProvider"] {
+    -registerCacheRemovalsAsFunctionCounter : boolean
+    +JCacheCacheMeterBinderProvider()
+    +JCacheCacheMeterBinderProvider(registerCacheRemovalsAsFunctionCounter: boolean)
+    +getMeterBinder(cache: JCacheCache, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_JCacheCacheMeterBinderProviderTests["JCacheCacheMeterBinderProviderTests"] {
+    -nativeCache : javax.cache.Cache<Object, Object>
+    ~jCacheCacheProvider()
+    ~jCacheCacheProviderRegisteringRemovalsAsAFunctionCounter()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_RedisCacheMeterBinderProvider["RedisCacheMeterBinderProvider"] {
+    +getMeterBinder(cache: RedisCache, tags: Iterable<Tag>) MeterBinder
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_RedisCacheMeterBinderProviderTests["RedisCacheMeterBinderProviderTests"] {
+    ~redisCacheProvider()
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_RedisCacheMetrics["RedisCacheMetrics"] {
+    -cache : RedisCache
+    +RedisCacheMetrics(cache: RedisCache, tags: Iterable<Tag>)
+    #bindImplementationSpecificMetrics(registry: MeterRegistry)
+    #evictionCount() Long
+    #hitCount() long
+    #missCount() Long
+    #putCount() long
+    #size() Long
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_RedisCacheMetricsTests["RedisCacheMetricsTests"] {
+    -TAGS : Tags
+    -contextRunner : ApplicationContextRunner
+    ~redis : RedisContainer
+    ~cacheHitsAreExposed()
+    ~cacheMetricsMatchCacheStatistics()
+    ~cacheMissesAreExposed()
+    ~cacheStatisticsAreExposed()
+    -getTestCache(context: AssertableApplicationContext) RedisCache
+    -withCacheMetrics(stats: BiConsumer<RedisCache, MeterRegistry>) ContextConsumer<AssertableApplicationContext>
+  }
+  class java_org_springframework_boot_actuate_metrics_cache_RedisCacheMetricsTests_CachingConfiguration["RedisCacheMetricsTests.CachingConfiguration"]
+  java_org_springframework_boot_actuate_metrics_cache_Cache2kCacheMeterBinderProvider ..|> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider
+  java_org_springframework_boot_actuate_metrics_cache_CacheMetricsRegistrar --> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider : binderProviders
+  java_org_springframework_boot_actuate_metrics_cache_CaffeineCacheMeterBinderProvider ..|> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider
+  java_org_springframework_boot_actuate_metrics_cache_HazelcastCacheMeterBinderProvider ..|> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider
+  java_org_springframework_boot_actuate_metrics_cache_JCacheCacheMeterBinderProvider ..|> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider
+  java_org_springframework_boot_actuate_metrics_cache_RedisCacheMeterBinderProvider ..|> java_org_springframework_boot_actuate_metrics_cache_CacheMeterBinderProvider

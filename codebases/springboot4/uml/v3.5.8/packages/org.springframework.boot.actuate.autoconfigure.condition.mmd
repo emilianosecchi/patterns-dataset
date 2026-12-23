@@ -1,0 +1,69 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint["ConditionsReportEndpoint"] {
+    -context : ConfigurableApplicationContext
+    +ConditionsReportEndpoint(context: ConfigurableApplicationContext)
+    +conditions() ConditionsDescriptor
+    -getConfigurableParent(context: ConfigurableApplicationContext) ConfigurableApplicationContext
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ConditionsDescriptor["ConditionsReportEndpoint.ConditionsDescriptor"] {
+    -contexts : Map<String, ContextConditionsDescriptor>
+    -ConditionsDescriptor(contexts: Map<String, ContextConditionsDescriptor>)
+    +getContexts() Map<String, ContextConditionsDescriptor>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ContextConditionsDescriptor["ConditionsReportEndpoint.ContextConditionsDescriptor"] {
+    -exclusions : List<String>
+    -negativeMatches : Map<String, MessageAndConditionsDescriptor>
+    -parentId : String
+    -positiveMatches : MultiValueMap<String, MessageAndConditionDescriptor>
+    -unconditionalClasses : Set<String>
+    +ContextConditionsDescriptor(context: ConfigurableApplicationContext)
+    -add(source: String, conditionAndOutcomes: ConditionAndOutcomes)
+    +getExclusions() List<String>
+    +getNegativeMatches() Map<String, MessageAndConditionsDescriptor>
+    +getParentId() String
+    +getPositiveMatches() Map<String, List<MessageAndConditionDescriptor>>
+    +getUnconditionalClasses() Set<String>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionDescriptor["ConditionsReportEndpoint.MessageAndConditionDescriptor"] {
+    -condition : String
+    -message : String
+    +MessageAndConditionDescriptor(conditionAndOutcome: ConditionAndOutcome)
+    +getCondition() String
+    +getMessage() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionsDescriptor["ConditionsReportEndpoint.MessageAndConditionsDescriptor"] {
+    -matched : List<MessageAndConditionDescriptor>
+    -notMatched : List<MessageAndConditionDescriptor>
+    +MessageAndConditionsDescriptor(conditionAndOutcomes: ConditionAndOutcomes)
+    +getMatched() List<MessageAndConditionDescriptor>
+    +getNotMatched() List<MessageAndConditionDescriptor>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointAutoConfiguration["ConditionsReportEndpointAutoConfiguration"] {
+    +conditionsReportEndpoint(context: ConfigurableApplicationContext) ConditionsReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointAutoConfigurationTests["ConditionsReportEndpointAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~runShouldHaveEndpointBean()
+    ~runWhenEnabledPropertyIsFalseShouldNotHaveEndpointBean()
+    ~runWhenNotExposedShouldNotHaveEndpointBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointDocumentationTests["ConditionsReportEndpointDocumentationTests"] {
+    ~conditions()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointDocumentationTests_TestConfiguration["ConditionsReportEndpointDocumentationTests.TestConfiguration"] {
+    ~autoConfigurationReportEndpoint(context: ConfigurableApplicationContext) ConditionsReportEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointTests["ConditionsReportEndpointTests"] {
+    ~invoke()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpointTests_Config["ConditionsReportEndpointTests.Config"] {
+    -context : ConfigurableApplicationContext
+    ~Config(context: ConfigurableApplicationContext)
+    ~endpoint() ConditionsReportEndpoint
+    ~setupAutoConfigurationReport()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ConditionsDescriptor --> java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ContextConditionsDescriptor : contexts
+  java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ContextConditionsDescriptor --> java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionDescriptor : positiveMatches
+  java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_ContextConditionsDescriptor --> java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionsDescriptor : negativeMatches
+  java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionsDescriptor --> java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionDescriptor : matched
+  java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionsDescriptor --> java_org_springframework_boot_actuate_autoconfigure_condition_ConditionsReportEndpoint_MessageAndConditionDescriptor : notMatched

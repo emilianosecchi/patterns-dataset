@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_springframework_boot_rsocket_netty_NettyRSocketServer["NettyRSocketServer"] {
+    -channel : CloseableChannel
+    -lifecycleTimeout : Duration
+    -logger : Log
+    -starter : Mono<CloseableChannel>
+    +NettyRSocketServer(starter: Mono<CloseableChannel>, lifecycleTimeout: Duration)
+    +address() InetSocketAddress
+    -block(mono: Mono<T>, timeout: Duration) T
+    +start()
+    -startDaemonAwaitThread(channel: CloseableChannel)
+    +stop()
+  }
+  class java_org_springframework_boot_rsocket_netty_NettyRSocketServerFactory["NettyRSocketServerFactory"] {
+    -address : InetAddress
+    -fragmentSize : DataSize
+    -lifecycleTimeout : Duration
+    -port : int
+    -rSocketServerCustomizers : List<RSocketServerCustomizer>
+    -resourceFactory : ReactorResourceFactory
+    -ssl : Ssl
+    -sslBundles : SslBundles
+    -transport : RSocketServer.Transport
+    +addRSocketServerCustomizers()
+    -configureServer(server: io.rsocket.core.RSocketServer)
+    +create(socketAcceptor: SocketAcceptor) NettyRSocketServer
+    -createTcpTransport() ServerTransport<CloseableChannel>
+    -createTransport() ServerTransport<CloseableChannel>
+    -createWebSocketTransport() ServerTransport<CloseableChannel>
+    -customizeSslConfiguration(httpServer: HttpServer) HttpServer
+    -getBundle(serverNameSslBundle: ServerNameSslBundle) SslBundle
+    -getListenAddress() InetSocketAddress
+    #getServerNameSslBundles() Map<String, SslBundle>
+    -getSslBundle() SslBundle
+    +setAddress(address: InetAddress)
+    +setFragmentSize(fragmentSize: DataSize)
+    +setLifecycleTimeout(lifecycleTimeout: Duration)
+    +setPort(port: int)
+    +setRSocketServerCustomizers(rSocketServerCustomizers: Collection<? extends RSocketServerCustomizer>)
+    +setResourceFactory(resourceFactory: ReactorResourceFactory)
+    +setSsl(ssl: Ssl)
+    +setSslBundles(sslBundles: SslBundles)
+    +setTransport(transport: RSocketServer.Transport)
+  }
+  class java_org_springframework_boot_rsocket_netty_NettyRSocketServerFactory_TcpSslServerCustomizer["NettyRSocketServerFactory.TcpSslServerCustomizer"] {
+    -sslBundle : SslBundle
+    -TcpSslServerCustomizer(clientAuth: ClientAuth, sslBundle: SslBundle, serverNameSslBundles: Map<String, SslBundle>)
+    -apply(server: TcpServer) TcpServer
+  }
+  class java_org_springframework_boot_rsocket_netty_NettyRSocketServerFactoryTests["NettyRSocketServerFactoryTests"] {
+    -requester : RSocketRequester
+    -server : NettyRSocketServer
+    -checkEchoRequest()
+    -createHttpClient() HttpClient
+    -createRSocketRequesterBuilder() RSocketRequester.Builder
+    -createRSocketTcpClient() RSocketRequester
+    -createRSocketWebSocketClient() RSocketRequester
+    -createSecureHttpClient() HttpClient
+    -createSecureRSocketTcpClient() RSocketRequester
+    -createSecureRSocketWebSocketClient() RSocketRequester
+    -createSecureTcpClient() TcpClient
+    -createTcpClient() TcpClient
+    -doWithRetry(action: Callable<T>) T
+    -getFactory() NettyRSocketServerFactory
+    ~serverCustomizers()
+    ~specificPort()
+    ~tcpTransportBasicSslCertificateFromClassPath()
+    ~tcpTransportBasicSslCertificateFromClassPathWithBundle()
+    ~tcpTransportBasicSslCertificateFromFileSystem(testCert: String, testKey: String)
+    ~tcpTransportBasicSslCertificateFromFileSystemWithBundle(testCert: String, testKey: String)
+    ~tcpTransportBasicSslFromClassPath()
+    ~tcpTransportBasicSslFromClassPathWithBundle()
+    ~tcpTransportBasicSslFromFileSystem(keyStore: String)
+    ~tcpTransportBasicSslFromFileSystemWithBundle(keyStore: String)
+    ~tcpTransportSslRejectsInsecureClient()
+    ~tearDown()
+    -testBasicSslWithKeyStore(keyStore: String, keyPassword: String, transport: Transport)
+    -testBasicSslWithKeyStoreFromBundle(keyStore: String, keyPassword: String, transport: Transport)
+    -testBasicSslWithPemCertificate(certificate: String, certificatePrivateKey: String, trustCertificate: String, transport: Transport)
+    -testBasicSslWithPemCertificateFromBundle(certificate: String, certificatePrivateKey: String, trustCertificate: String, transport: Transport)
+    ~websocketTransport()
+    ~websocketTransportBasicSslCertificateFromClassPath()
+    ~websocketTransportBasicSslCertificateFromClassPathWithBundle()
+    ~websocketTransportBasicSslCertificateFromFileSystem(testCert: String, testKey: String)
+    ~websocketTransportBasicSslCertificateFromFileSystemWithBundle(testCert: String, testKey: String)
+    ~websocketTransportBasicSslFromClassPath()
+    ~websocketTransportBasicSslFromClassPathWithBundle()
+    ~websocketTransportBasicSslFromFileSystem(keyStore: String)
+    ~websocketTransportBasicSslFromFileSystemWithBundle(keyStore: String)
+    ~websocketTransportWithReactorResource()
+  }
+  class java_org_springframework_boot_rsocket_netty_NettyRSocketServerFactoryTests_EchoRequestResponseAcceptor["NettyRSocketServerFactoryTests.EchoRequestResponseAcceptor"] {
+    +accept(setupPayload: ConnectionSetupPayload, rSocket: RSocket) Mono<RSocket>
+  }
+  java_org_springframework_boot_rsocket_netty_NettyRSocketServerFactoryTests --> java_org_springframework_boot_rsocket_netty_NettyRSocketServer : server

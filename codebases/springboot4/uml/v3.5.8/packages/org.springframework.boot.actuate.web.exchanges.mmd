@@ -1,0 +1,183 @@
+classDiagram
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange["HttpExchange"] {
+    -principal : Principal
+    -request : Request
+    -response : Response
+    -session : Session
+    -timeTaken : Duration
+    -timestamp : Instant
+    +HttpExchange(timestamp: Instant, request: Request, response: Response, principal: Principal, session: Session, timeTaken: Duration)
+    +getPrincipal() Principal
+    +getRequest() Request
+    +getResponse() Response
+    +getSession() Session
+    +getTimeTaken() Duration
+    +getTimestamp() Instant
+    +start(clock: Clock, request: RecordableHttpRequest) Started
+    +start(request: RecordableHttpRequest) Started
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_HeadersFilter["HttpExchange.HeadersFilter"] {
+    -filteredHeaderNames : Set<String>
+    -includes : Set<Include>
+    -requiredInclude : Include
+    ~HeadersFilter(includes: Set<Include>, requiredInclude: Include)
+    ~apply(headers: Map<String, List<String>>) Map<String, List<String>>
+    ~excludeUnless(header: String, exception: Include)
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal["HttpExchange.Principal"] {
+    -name : String
+    +Principal(name: String)
+    ~from(principalSupplier: Supplier<java.security.Principal>) Principal
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Request["HttpExchange.Request"] {
+    -headers : Map<String, List<String>>
+    -method : String
+    -remoteAddress : String
+    -uri : URI
+    -Request(request: RecordableHttpRequest, includes: Set<Include>)
+    +Request(uri: URI, remoteAddress: String, method: String, headers: Map<String, List<String>>)
+    -filterHeaders(headers: Map<String, List<String>>, includes: Set<Include>) Map<String, List<String>>
+    +getHeaders() Map<String, List<String>>
+    +getMethod() String
+    +getRemoteAddress() String
+    +getUri() URI
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Response["HttpExchange.Response"] {
+    -headers : Map<String, List<String>>
+    -status : int
+    -Response(request: RecordableHttpResponse, includes: Set<Include>)
+    +Response(status: int, headers: Map<String, List<String>>)
+    -filterHeaders(headers: Map<String, List<String>>, includes: Set<Include>) Map<String, List<String>>
+    +getHeaders() Map<String, List<String>>
+    +getStatus() int
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Session["HttpExchange.Session"] {
+    -id : String
+    +Session(id: String)
+    ~from(sessionIdSupplier: Supplier<String>) Session
+    +getId() String
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Started["HttpExchange.Started"] {
+    -request : RecordableHttpRequest
+    -timestamp : Instant
+    -Started(clock: Clock, request: RecordableHttpRequest)
+    +finish(clock: Clock, response: RecordableHttpResponse, principalSupplier: Supplier<java.security.Principal>, sessionIdSupplier: Supplier<String>) HttpExchange
+    +finish(clock: Clock, response: RecordableHttpResponse, principalSupplier: Supplier<java.security.Principal>, sessionIdSupplier: Supplier<String>, includes: Set<Include>) HttpExchange
+    +finish(response: RecordableHttpResponse, principalSupplier: Supplier<java.security.Principal>, sessionIdSupplier: Supplier<String>) HttpExchange
+    +finish(response: RecordableHttpResponse, principalSupplier: Supplier<java.security.Principal>, sessionIdSupplier: Supplier<String>, includes: Set<Include>) HttpExchange
+    -getIfIncluded(includes: Set<Include>, include: Include, supplier: Supplier<T>) T
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchangeRepository["HttpExchangeRepository"] {
+    <<interface>>
+    ~add(httpExchange: HttpExchange)
+    ~findAll() List<HttpExchange>
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchangeTests["HttpExchangeTests"] {
+    -AUTHORIZATION_HEADER : Map<String, List<String>>
+    -COOKIE_HEADER : Map<String, List<String>>
+    -NO_PRINCIPAL : Supplier<Principal>
+    -NO_SESSION_ID : Supplier<String>
+    -SET_COOKIE_HEADER : Map<String, List<String>>
+    -WITH_PRINCIPAL : Supplier<Principal>
+    -WITH_SESSION_ID : Supplier<String>
+    -createRequest() RecordableHttpRequest
+    -createRequest(headers: Map<String, List<String>>) RecordableHttpRequest
+    -createResponse() RecordableHttpResponse
+    -createResponse(headers: Map<String, List<String>>) RecordableHttpResponse
+    ~defaultIncludes()
+    ~getPrincipalWhenIncludesPrincipalReturnsPrincipal()
+    ~getPrincipalWhenUsingDefaultIncludesReturnsNull()
+    ~getRequestHeadersWhenIncludedReturnsHeaders()
+    ~getRequestHeadersWhenIncludesAuthorizationHeaderAndInDifferentCaseReturnsHeaders()
+    ~getRequestHeadersWhenIncludesAuthorizationHeaderReturnsHeaders()
+    ~getRequestHeadersWhenIncludesCookieHeaderAndInDifferentCaseReturnsHeaders()
+    ~getRequestHeadersWhenIncludesCookieHeaderReturnsHeaders()
+    ~getRequestHeadersWhenNotIncludedReturnsEmptyHeaders()
+    ~getRequestHeadersWhenUsingDefaultIncludesFiltersAuthorizeHeader()
+    ~getRequestHeadersWhenUsingDefaultIncludesFiltersCookieHeader()
+    ~getRequestHeadersWhenUsingDefaultIncludesReturnsHeaders()
+    ~getRequestMethodReturnsHttpMethod()
+    ~getRequestRemoteAddressWhenIncludedReturnsRemoteAddress()
+    ~getRequestRemoteAddressWhenUsingDefaultIncludesReturnsNull()
+    ~getRequestUriReturnsUri()
+    ~getResponseHeadersIncludedReturnsHeaders()
+    ~getResponseHeadersWhenIncludesCookieHeaderAndInDifferentCaseReturnsHeaders()
+    ~getResponseHeadersWhenIncludesCookieHeaderReturnsHeaders()
+    ~getResponseHeadersWhenNotIncludedReturnsEmptyHeaders()
+    ~getResponseHeadersWhenUsingDefaultIncludesFiltersSetCookieHeader()
+    ~getResponseHeadersWhenUsingDefaultIncludesReturnsHeaders()
+    ~getResponseStatusReturnsStatus()
+    ~getSessionIdWhenIncludesSessionReturnsSessionId()
+    ~getSessionIdWhenUsingDefaultIncludesReturnsNull()
+    ~getTimeTakenWhenIncludesTimeTakenReturnsTimeTaken()
+    ~getTimeTakenWhenNotIncludedReturnsNull()
+    ~getTimeTakenWhenUsingDefaultIncludesReturnsTimeTaken()
+    ~getTimestampReturnsTimestamp()
+    -mixedCase(headers: Map<String, List<String>>) Map<String, List<String>>
+    -mixedCase(input: String) String
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpoint["HttpExchangesEndpoint"] {
+    -repository : HttpExchangeRepository
+    +HttpExchangesEndpoint(repository: HttpExchangeRepository)
+    +httpExchanges() HttpExchangesDescriptor
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpoint_HttpExchangesDescriptor["HttpExchangesEndpoint.HttpExchangesDescriptor"] {
+    -exchanges : List<HttpExchange>
+    -HttpExchangesDescriptor(exchanges: List<HttpExchange>)
+    +getExchanges() List<HttpExchange>
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpointTests["HttpExchangesEndpointTests"] {
+    -NO_PRINCIPAL : Supplier<Principal>
+    -NO_SESSION_ID : Supplier<String>
+    -createRequest(method: String) RecordableHttpRequest
+    -createResponse() RecordableHttpResponse
+    ~httpExchanges()
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepository["InMemoryHttpExchangeRepository"] {
+    -capacity : int
+    -httpExchanges : List<HttpExchange>
+    -reverse : boolean
+    +add(exchange: HttpExchange)
+    +findAll() List<HttpExchange>
+    +setCapacity(capacity: int)
+    +setReverse(reverse: boolean)
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepositoryTests["InMemoryHttpExchangeRepositoryTests"] {
+    -NO_PRINCIPAL : Supplier<Principal>
+    -NO_SESSION_ID : Supplier<String>
+    -repository : InMemoryHttpExchangeRepository
+    ~adWhenHasLimitedCapacityRestrictsSize()
+    ~addWhenReverseFalseReturnsInCorrectOrder()
+    -createHttpExchange(method: String) HttpExchange
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_Include["Include"] {
+    -DEFAULT_INCLUDES : Set<Include>
+    +defaultIncludes() Set<Include>
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_RecordableHttpRequest["RecordableHttpRequest"] {
+    <<interface>>
+    ~getHeaders() Map<String, List<String>>
+    ~getMethod() String
+    ~getRemoteAddress() String
+    ~getUri() URI
+  }
+  class java_org_springframework_boot_actuate_web_exchanges_RecordableHttpResponse["RecordableHttpResponse"] {
+    <<interface>>
+    ~getHeaders() Map<String, List<String>>
+    ~getStatus() int
+  }
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchange --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal : principal
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchange_HeadersFilter --> java_org_springframework_boot_actuate_web_exchanges_Include : includes
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchange_HeadersFilter --> java_org_springframework_boot_actuate_web_exchanges_Include : requiredInclude
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Started --> java_org_springframework_boot_actuate_web_exchanges_RecordableHttpRequest : request
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchangeTests --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal : NO_PRINCIPAL
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchangeTests --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal : WITH_PRINCIPAL
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpoint --> java_org_springframework_boot_actuate_web_exchanges_HttpExchangeRepository : repository
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpoint_HttpExchangesDescriptor --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange : exchanges
+  java_org_springframework_boot_actuate_web_exchanges_HttpExchangesEndpointTests --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal : NO_PRINCIPAL
+  java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepository --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange : httpExchanges
+  java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepository ..|> java_org_springframework_boot_actuate_web_exchanges_HttpExchangeRepository
+  java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepositoryTests --> java_org_springframework_boot_actuate_web_exchanges_HttpExchange_Principal : NO_PRINCIPAL
+  java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepositoryTests --* java_org_springframework_boot_actuate_web_exchanges_InMemoryHttpExchangeRepository : repository
+  java_org_springframework_boot_actuate_web_exchanges_Include --> java_org_springframework_boot_actuate_web_exchanges_Include : DEFAULT_INCLUDES

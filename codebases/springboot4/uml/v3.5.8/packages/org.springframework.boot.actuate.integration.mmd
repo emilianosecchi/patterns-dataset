@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_springframework_boot_actuate_integration_IntegrationGraphEndpoint["IntegrationGraphEndpoint"] {
+    -graphServer : IntegrationGraphServer
+    +IntegrationGraphEndpoint(graphServer: IntegrationGraphServer)
+    +graph() GraphDescriptor
+    +rebuild()
+  }
+  class java_org_springframework_boot_actuate_integration_IntegrationGraphEndpoint_GraphDescriptor["IntegrationGraphEndpoint.GraphDescriptor"] {
+    -contentDescriptor : Map<String, Object>
+    -links : Collection<LinkNode>
+    -nodes : Collection<IntegrationNode>
+    ~GraphDescriptor(graph: Graph)
+    +getContentDescriptor() Map<String, Object>
+    +getLinks() Collection<LinkNode>
+    +getNodes() Collection<IntegrationNode>
+  }
+  class java_org_springframework_boot_actuate_integration_IntegrationGraphEndpointTests["IntegrationGraphEndpointTests"] {
+    -endpoint : IntegrationGraphEndpoint
+    -server : IntegrationGraphServer
+    ~readOperationShouldReturnGraph()
+    ~writeOperationShouldRebuildGraph()
+  }
+  class java_org_springframework_boot_actuate_integration_IntegrationGraphEndpointWebIntegrationTests["IntegrationGraphEndpointWebIntegrationTests"] {
+    ~graph(client: WebTestClient)
+    ~rebuild(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_integration_IntegrationGraphEndpointWebIntegrationTests_TestConfiguration["IntegrationGraphEndpointWebIntegrationTests.TestConfiguration"] {
+    ~endpoint(integrationGraphServer: IntegrationGraphServer) IntegrationGraphEndpoint
+    ~integrationGraphServer() IntegrationGraphServer
+  }
+  java_org_springframework_boot_actuate_integration_IntegrationGraphEndpointTests --* java_org_springframework_boot_actuate_integration_IntegrationGraphEndpoint : endpoint

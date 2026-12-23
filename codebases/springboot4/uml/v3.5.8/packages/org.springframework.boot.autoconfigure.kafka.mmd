@@ -1,0 +1,693 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurer["ConcurrentKafkaListenerContainerFactoryConfigurer"] {
+    -afterRollbackProcessor : AfterRollbackProcessor<Object, Object>
+    -batchInterceptor : BatchInterceptor<Object, Object>
+    -batchMessageConverter : BatchMessageConverter
+    -commonErrorHandler : CommonErrorHandler
+    -listenerTaskExecutor : SimpleAsyncTaskExecutor
+    -properties : KafkaProperties
+    -rebalanceListener : ConsumerAwareRebalanceListener
+    -recordFilterStrategy : RecordFilterStrategy<Object, Object>
+    -recordInterceptor : RecordInterceptor<Object, Object>
+    -recordMessageConverter : RecordMessageConverter
+    -replyTemplate : KafkaTemplate<Object, Object>
+    -threadNameSupplier : Function<MessageListenerContainer, String>
+    -transactionManager : KafkaAwareTransactionManager<Object, Object>
+    +configure(listenerFactory: ConcurrentKafkaListenerContainerFactory<Object, Object>, consumerFactory: ConsumerFactory<Object, Object>)
+    -configureContainer(container: ContainerProperties)
+    -configureListenerFactory(factory: ConcurrentKafkaListenerContainerFactory<Object, Object>)
+    ~setAfterRollbackProcessor(afterRollbackProcessor: AfterRollbackProcessor<Object, Object>)
+    ~setBatchInterceptor(batchInterceptor: BatchInterceptor<Object, Object>)
+    ~setBatchMessageConverter(batchMessageConverter: BatchMessageConverter)
+    +setCommonErrorHandler(commonErrorHandler: CommonErrorHandler)
+    ~setKafkaProperties(properties: KafkaProperties)
+    ~setListenerTaskExecutor(listenerTaskExecutor: SimpleAsyncTaskExecutor)
+    ~setRebalanceListener(rebalanceListener: ConsumerAwareRebalanceListener)
+    ~setRecordFilterStrategy(recordFilterStrategy: RecordFilterStrategy<Object, Object>)
+    ~setRecordInterceptor(recordInterceptor: RecordInterceptor<Object, Object>)
+    ~setRecordMessageConverter(recordMessageConverter: RecordMessageConverter)
+    ~setReplyTemplate(replyTemplate: KafkaTemplate<Object, Object>)
+    ~setThreadNameSupplier(threadNameSupplier: Function<MessageListenerContainer, String>)
+    ~setTransactionManager(transactionManager: KafkaAwareTransactionManager<Object, Object>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurerTests["ConcurrentKafkaListenerContainerFactoryConfigurerTests"] {
+    -configurer : ConcurrentKafkaListenerContainerFactoryConfigurer
+    -consumerFactory : ConsumerFactory<Object, Object>
+    -factory : ConcurrentKafkaListenerContainerFactory<Object, Object>
+    -properties : KafkaProperties
+    ~setUp()
+    ~shouldApplyAuthExceptionRetryInterval()
+    ~shouldApplyChangeConsumerThreadName()
+    ~shouldApplyListenerTaskExecutor()
+    ~shouldApplyThreadNameSupplier()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_DefaultKafkaConsumerFactoryCustomizer["DefaultKafkaConsumerFactoryCustomizer"] {
+    <<interface>>
+    ~customize(consumerFactory: DefaultKafkaConsumerFactory<?, ?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_DefaultKafkaProducerFactoryCustomizer["DefaultKafkaProducerFactoryCustomizer"] {
+    <<interface>>
+    ~customize(producerFactory: DefaultKafkaProducerFactory<?, ?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration["KafkaAnnotationDrivenConfiguration"] {
+    -afterRollbackProcessor : AfterRollbackProcessor<Object, Object>
+    -batchInterceptor : BatchInterceptor<Object, Object>
+    -batchMessageConverter : BatchMessageConverter
+    -commonErrorHandler : CommonErrorHandler
+    -kafkaTemplate : KafkaTemplate<Object, Object>
+    -properties : KafkaProperties
+    -rebalanceListener : ConsumerAwareRebalanceListener
+    -recordFilterStrategy : RecordFilterStrategy<Object, Object>
+    -recordInterceptor : RecordInterceptor<Object, Object>
+    -recordMessageConverter : RecordMessageConverter
+    -threadNameSupplier : Function<MessageListenerContainer, String>
+    -transactionManager : KafkaAwareTransactionManager<Object, Object>
+    ~KafkaAnnotationDrivenConfiguration(properties: KafkaProperties, recordMessageConverter: ObjectProvider<RecordMessageConverter>, recordFilterStrategy: ObjectProvider<RecordFilterStrategy<Object, Object>>, batchMessageConverter: ObjectProvider<BatchMessageConverter>, kafkaTemplate: ObjectProvider<KafkaTemplate<Object, Object>>, kafkaTransactionManager: ObjectProvider<KafkaAwareTransactionManager<Object, Object>>, rebalanceListener: ObjectProvider<ConsumerAwareRebalanceListener>, commonErrorHandler: ObjectProvider<CommonErrorHandler>, afterRollbackProcessor: ObjectProvider<AfterRollbackProcessor<Object, Object>>, recordInterceptor: ObjectProvider<RecordInterceptor<Object, Object>>, batchInterceptor: ObjectProvider<BatchInterceptor<Object, Object>>, threadNameSupplier: ObjectProvider<Function<MessageListenerContainer, String>>)
+    -configurer() ConcurrentKafkaListenerContainerFactoryConfigurer
+    ~kafkaListenerContainerFactory(configurer: ConcurrentKafkaListenerContainerFactoryConfigurer, kafkaConsumerFactory: ObjectProvider<ConsumerFactory<Object, Object>>, kafkaContainerCustomizer: ObjectProvider<ContainerCustomizer<Object, Object, ConcurrentMessageListenerContainer<Object, Object>>>) ConcurrentKafkaListenerContainerFactory<?, ?>
+    ~kafkaListenerContainerFactoryConfigurer() ConcurrentKafkaListenerContainerFactoryConfigurer
+    ~kafkaListenerContainerFactoryConfigurerVirtualThreads() ConcurrentKafkaListenerContainerFactoryConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration_EnableKafkaConfiguration["KafkaAnnotationDrivenConfiguration.EnableKafkaConfiguration"]
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfiguration["KafkaAutoConfiguration"] {
+    -properties : KafkaProperties
+    ~KafkaAutoConfiguration(properties: KafkaProperties)
+    -applyKafkaConnectionDetailsForAdmin(properties: Map<String, Object>, connectionDetails: KafkaConnectionDetails)
+    -applyKafkaConnectionDetailsForConsumer(properties: Map<String, Object>, connectionDetails: KafkaConnectionDetails)
+    -applyKafkaConnectionDetailsForProducer(properties: Map<String, Object>, connectionDetails: KafkaConnectionDetails)
+    ~applySecurityProtocol(properties: Map<String, Object>, securityProtocol: String)
+    ~applySslBundle(properties: Map<String, Object>, sslBundle: SslBundle)
+    ~kafkaAdmin(connectionDetails: KafkaConnectionDetails) KafkaAdmin
+    ~kafkaConnectionDetails(sslBundles: ObjectProvider<SslBundles>) PropertiesKafkaConnectionDetails
+    ~kafkaConsumerFactory(connectionDetails: KafkaConnectionDetails, customizers: ObjectProvider<DefaultKafkaConsumerFactoryCustomizer>) DefaultKafkaConsumerFactory<?, ?>
+    +kafkaJaasInitializer() KafkaJaasLoginModuleInitializer
+    ~kafkaProducerFactory(connectionDetails: KafkaConnectionDetails, customizers: ObjectProvider<DefaultKafkaProducerFactoryCustomizer>) DefaultKafkaProducerFactory<?, ?>
+    +kafkaProducerListener() LoggingProducerListener<Object, Object>
+    +kafkaRetryTopicConfiguration(kafkaTemplate: KafkaTemplate<?, ?>) RetryTopicConfiguration
+    +kafkaTemplate(kafkaProducerFactory: ProducerFactory<Object, Object>, kafkaProducerListener: ProducerListener<Object, Object>, messageConverter: ObjectProvider<RecordMessageConverter>) KafkaTemplate<?, ?>
+    +kafkaTransactionManager(producerFactory: ProducerFactory<?, ?>) KafkaTransactionManager<?, ?>
+    -setBackOffPolicy(builder: RetryTopicConfigurationBuilder, retryTopicBackoff: Backoff)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfiguration_KafkaRuntimeHints["KafkaAutoConfiguration.KafkaRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests["KafkaAutoConfigurationIntegrationTests"] {
+    -ADMIN_CREATED_TOPIC : String
+    ~TEST_RETRY_TOPIC : String
+    ~TEST_TOPIC : String
+    -context : AnnotationConfigApplicationContext
+    ~close()
+    -doLoad(configs: Class<?>[]) AnnotationConfigApplicationContext
+    -getEmbeddedKafkaBrokersAsString() String
+    -load(config: Class<?>)
+    ~testEndToEnd()
+    ~testEndToEndWithRetryTopics()
+    ~testStreams()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_KafkaConfig["KafkaAutoConfigurationIntegrationTests.KafkaConfig"] {
+    ~adminCreated() NewTopic
+    ~listener() Listener
+    ~retryListener() RetryListener
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_KafkaStreamsConfig["KafkaAutoConfigurationIntegrationTests.KafkaStreamsConfig"] {
+    ~table(builder: StreamsBuilder) KTable<?, ?>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_Listener["KafkaAutoConfigurationIntegrationTests.Listener"] {
+    -key : String
+    -latch : CountDownLatch
+    -received : String
+    ~listen(foo: String, key: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationIntegrationTests_RetryListener["KafkaAutoConfigurationIntegrationTests.RetryListener"] {
+    -key : String
+    -latch : CountDownLatch
+    -received : String
+    -topics : List<String>
+    -getKey() String
+    -getReceived() String
+    -getTopics() List<String>
+    ~listen(foo: String, key: String, topic: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests["KafkaAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~adminProperties()
+    -assertRetryTopicConfiguration(configuration: Consumer<RetryTopicConfiguration>) ContextConsumer<AssertableApplicationContext>
+    ~connectionDetailsAreAppliedToAdmin()
+    ~connectionDetailsAreAppliedToConsumer()
+    ~connectionDetailsAreAppliedToProducer()
+    ~connectionDetailsAreAppliedToStreams()
+    ~connectionDetailsWithSslBundleAreAppliedToAdmin()
+    ~connectionDetailsWithSslBundleAreAppliedToConsumer()
+    ~connectionDetailsWithSslBundleAreAppliedToProducer()
+    ~connectionDetailsWithSslBundleAreAppliedToStreams()
+    ~consumerProperties()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    -kafkaConnectionDetails() KafkaConnectionDetails
+    ~listenerProperties()
+    ~producerProperties()
+    ~retryTopicConfigurationIsNotEnabledByDefault()
+    ~retryTopicConfigurationWithDefaultProperties()
+    ~retryTopicConfigurationWithExponentialBackOff()
+    ~retryTopicConfigurationWithExponentialBackOffUsingDeprecatedProperties()
+    ~retryTopicConfigurationWithFixedBackOff()
+    ~retryTopicConfigurationWithFixedBackOffUsingDeprecatedProperties()
+    ~retryTopicConfigurationWithNoBackOff()
+    ~retryTopicConfigurationWithNoBackOffUsingDeprecatedProperties()
+    ~shouldRegisterRuntimeHints()
+    ~shouldUsePlatformThreadsByDefault()
+    ~shouldUseVirtualThreadsIfEnabled()
+    ~specificSecurityProtocolOverridesCommonSecurityProtocol()
+    ~streamsApplicationIdIsMandatory()
+    ~streamsApplicationIdIsNotMandatoryIfEnableKafkaStreamsIsNotSet()
+    ~streamsApplicationIdUsesMainApplicationNameByDefault()
+    ~streamsProperties()
+    ~streamsWithCleanupConfig()
+    ~streamsWithCustomKafkaConfiguration()
+    ~streamsWithSeveralStreamsBuilderFactoryBeans()
+    ~testConcurrentKafkaListenerContainerFactoryAutoStartup(autoStartup: boolean)
+    ~testConcurrentKafkaListenerContainerFactoryInBatchModeWithCustomMessageConverter()
+    ~testConcurrentKafkaListenerContainerFactoryInBatchModeWithNoMessageConverter()
+    ~testConcurrentKafkaListenerContainerFactoryInBatchModeWrapsCustomMessageConverter()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomAfterRollbackProcessor()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomBatchInterceptor()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomCommonErrorHandler()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomConsumerFactory()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomContainerCustomizer()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomMessageConverter()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomRebalanceListener()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomRecordFilterStrategy()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomRecordInterceptor()
+    ~testConcurrentKafkaListenerContainerFactoryWithCustomTransactionManager()
+    ~testConcurrentKafkaListenerContainerFactoryWithDefaultRecordFilterStrategy()
+    ~testConcurrentKafkaListenerContainerFactoryWithDefaultTransactionManager()
+    ~testConcurrentKafkaListenerContainerFactoryWithKafkaTemplate()
+    ~testKafkaTemplateRecordMessageConverters()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_AfterRollbackProcessorConfiguration["KafkaAutoConfigurationTests.AfterRollbackProcessorConfiguration"] {
+    ~afterRollbackProcessor() AfterRollbackProcessor<Object, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_BatchInterceptorConfiguration["KafkaAutoConfigurationTests.BatchInterceptorConfiguration"] {
+    ~batchInterceptor() BatchInterceptor<Object, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_BatchMessageConverterConfiguration["KafkaAutoConfigurationTests.BatchMessageConverterConfiguration"] {
+    ~myBatchMessageConverter() BatchMessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_ConsumerFactoryConfiguration["KafkaAutoConfigurationTests.ConsumerFactoryConfiguration"] {
+    -consumerFactory : ConsumerFactory<String, Object>
+    ~myConsumerFactory() ConsumerFactory<String, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_EnableKafkaStreamsConfiguration["KafkaAutoConfigurationTests.EnableKafkaStreamsConfiguration"]
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_MessageConverterConfiguration["KafkaAutoConfigurationTests.MessageConverterConfiguration"] {
+    ~myMessageConverter() RecordMessageConverter
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_ObservationEnabledContainerCustomizerConfiguration["KafkaAutoConfigurationTests.ObservationEnabledContainerCustomizerConfiguration"] {
+    ~myContainerCustomizer() ContainerCustomizer<Object, Object, ConcurrentMessageListenerContainer<Object, Object>>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_RebalanceListenerConfiguration["KafkaAutoConfigurationTests.RebalanceListenerConfiguration"] {
+    ~rebalanceListener() ConsumerAwareRebalanceListener
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_RecordFilterStrategyConfiguration["KafkaAutoConfigurationTests.RecordFilterStrategyConfiguration"] {
+    ~recordFilterStrategy() RecordFilterStrategy<Object, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_RecordInterceptorConfiguration["KafkaAutoConfigurationTests.RecordInterceptorConfiguration"] {
+    ~recordInterceptor() RecordInterceptor<Object, Object>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_TestKafkaStreamsConfiguration["KafkaAutoConfigurationTests.TestKafkaStreamsConfiguration"] {
+    ~kafkaStreamsConfiguration() KafkaStreamsConfiguration
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfigurationTests_TestStreamsBuilderFactoryBeanConfiguration["KafkaAutoConfigurationTests.TestStreamsBuilderFactoryBeanConfiguration"] {
+    ~firstStreamsBuilderFactoryBean() StreamsBuilderFactoryBean
+    ~secondStreamsBuilderFactoryBean() StreamsBuilderFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaConnectionDetails["KafkaConnectionDetails"] {
+    <<interface>>
+    ~getAdmin() Configuration
+    ~getAdminBootstrapServers() List<String>
+    ~getBootstrapServers() List<String>
+    ~getConsumer() Configuration
+    ~getConsumerBootstrapServers() List<String>
+    ~getProducer() Configuration
+    ~getProducerBootstrapServers() List<String>
+    ~getSecurityProtocol() String
+    ~getSslBundle() SslBundle
+    ~getStreams() Configuration
+    ~getStreamsBootstrapServers() List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaConnectionDetails_Configuration["KafkaConnectionDetails.Configuration"] {
+    <<interface>>
+    ~getBootstrapServers() List<String>
+    ~getSecurityProtocol() String
+    ~getSslBundle() SslBundle
+    ~of(bootstrapServers: List<String>) Configuration
+    ~of(bootstrapServers: List<String>, sslBundle: SslBundle) Configuration
+    ~of(bootstrapServers: List<String>, sslBundle: SslBundle, securityProtocol: String) Configuration
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties["KafkaProperties"] {
+    -admin : Admin
+    -bootstrapServers : List<String>
+    -clientId : String
+    -consumer : Consumer
+    -jaas : Jaas
+    -listener : Listener
+    -producer : Producer
+    -properties : Map<String, String>
+    -retry : Retry
+    -security : Security
+    -ssl : Ssl
+    -streams : Streams
+    -template : Template
+    +buildAdminProperties(sslBundles: SslBundles) Map<String, Object>
+    -buildCommonProperties(sslBundles: SslBundles) Map<String, Object>
+    +buildConsumerProperties() Map<String, Object>
+    +buildConsumerProperties(sslBundles: SslBundles) Map<String, Object>
+    +buildProducerProperties() Map<String, Object>
+    +buildProducerProperties(sslBundles: SslBundles) Map<String, Object>
+    +buildStreamsProperties(sslBundles: SslBundles) Map<String, Object>
+    +getAdmin() Admin
+    +getBootstrapServers() List<String>
+    +getClientId() String
+    +getConsumer() Consumer
+    +getJaas() Jaas
+    +getListener() Listener
+    +getProducer() Producer
+    +getProperties() Map<String, String>
+    +getRetry() Retry
+    +getSecurity() Security
+    +getSsl() Ssl
+    +getStreams() Streams
+    +getTemplate() Template
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setClientId(clientId: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Admin["KafkaProperties.Admin"] {
+    -autoCreate : boolean
+    -clientId : String
+    -closeTimeout : Duration
+    -failFast : boolean
+    -modifyTopicConfigs : boolean
+    -operationTimeout : Duration
+    -properties : Map<String, String>
+    -security : Security
+    -ssl : Ssl
+    +buildProperties(sslBundles: SslBundles) Map<String, Object>
+    +getClientId() String
+    +getCloseTimeout() Duration
+    +getOperationTimeout() Duration
+    +getProperties() Map<String, String>
+    +getSecurity() Security
+    +getSsl() Ssl
+    +isAutoCreate() boolean
+    +isFailFast() boolean
+    +isModifyTopicConfigs() boolean
+    +setAutoCreate(autoCreate: boolean)
+    +setClientId(clientId: String)
+    +setCloseTimeout(closeTimeout: Duration)
+    +setFailFast(failFast: boolean)
+    +setModifyTopicConfigs(modifyTopicConfigs: boolean)
+    +setOperationTimeout(operationTimeout: Duration)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Cleanup["KafkaProperties.Cleanup"] {
+    -onShutdown : boolean
+    -onStartup : boolean
+    +isOnShutdown() boolean
+    +isOnStartup() boolean
+    +setOnShutdown(onShutdown: boolean)
+    +setOnStartup(onStartup: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Consumer["KafkaProperties.Consumer"] {
+    -autoCommitInterval : Duration
+    -autoOffsetReset : String
+    -bootstrapServers : List<String>
+    -clientId : String
+    -enableAutoCommit : Boolean
+    -fetchMaxWait : Duration
+    -fetchMinSize : DataSize
+    -groupId : String
+    -heartbeatInterval : Duration
+    -isolationLevel : IsolationLevel
+    -keyDeserializer : Class<?>
+    -maxPollInterval : Duration
+    -maxPollRecords : Integer
+    -properties : Map<String, String>
+    -security : Security
+    -ssl : Ssl
+    -valueDeserializer : Class<?>
+    +buildProperties(sslBundles: SslBundles) Map<String, Object>
+    +getAutoCommitInterval() Duration
+    +getAutoOffsetReset() String
+    +getBootstrapServers() List<String>
+    +getClientId() String
+    +getEnableAutoCommit() Boolean
+    +getFetchMaxWait() Duration
+    +getFetchMinSize() DataSize
+    +getGroupId() String
+    +getHeartbeatInterval() Duration
+    +getIsolationLevel() IsolationLevel
+    +getKeyDeserializer() Class<?>
+    +getMaxPollInterval() Duration
+    +getMaxPollRecords() Integer
+    +getProperties() Map<String, String>
+    +getSecurity() Security
+    +getSsl() Ssl
+    +getValueDeserializer() Class<?>
+    +setAutoCommitInterval(autoCommitInterval: Duration)
+    +setAutoOffsetReset(autoOffsetReset: String)
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setClientId(clientId: String)
+    +setEnableAutoCommit(enableAutoCommit: Boolean)
+    +setFetchMaxWait(fetchMaxWait: Duration)
+    +setFetchMinSize(fetchMinSize: DataSize)
+    +setGroupId(groupId: String)
+    +setHeartbeatInterval(heartbeatInterval: Duration)
+    +setIsolationLevel(isolationLevel: IsolationLevel)
+    +setKeyDeserializer(keyDeserializer: Class<?>)
+    +setMaxPollInterval(maxPollInterval: Duration)
+    +setMaxPollRecords(maxPollRecords: Integer)
+    +setValueDeserializer(valueDeserializer: Class<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_IsolationLevel["KafkaProperties.IsolationLevel"] {
+    -id : byte
+    ~IsolationLevel(id: byte)
+    +id() byte
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Jaas["KafkaProperties.Jaas"] {
+    -controlFlag : KafkaJaasLoginModuleInitializer.ControlFlag
+    -enabled : boolean
+    -loginModule : String
+    -options : Map<String, String>
+    +getControlFlag() KafkaJaasLoginModuleInitializer.ControlFlag
+    +getLoginModule() String
+    +getOptions() Map<String, String>
+    +isEnabled() boolean
+    +setControlFlag(controlFlag: KafkaJaasLoginModuleInitializer.ControlFlag)
+    +setEnabled(enabled: boolean)
+    +setLoginModule(loginModule: String)
+    +setOptions(options: Map<String, String>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Listener["KafkaProperties.Listener"] {
+    -ackCount : Integer
+    -ackMode : AckMode
+    -ackTime : Duration
+    -asyncAcks : Boolean
+    -authExceptionRetryInterval : Duration
+    -autoStartup : boolean
+    -changeConsumerThreadName : Boolean
+    -clientId : String
+    -concurrency : Integer
+    -idleBetweenPolls : Duration
+    -idleEventInterval : Duration
+    -idlePartitionEventInterval : Duration
+    -immediateStop : boolean
+    -logContainerConfig : Boolean
+    -missingTopicsFatal : boolean
+    -monitorInterval : Duration
+    -noPollThreshold : Float
+    -observationEnabled : boolean
+    -pollTimeout : Duration
+    -type : Type
+    +getAckCount() Integer
+    +getAckMode() AckMode
+    +getAckTime() Duration
+    +getAsyncAcks() Boolean
+    +getAuthExceptionRetryInterval() Duration
+    +getChangeConsumerThreadName() Boolean
+    +getClientId() String
+    +getConcurrency() Integer
+    +getIdleBetweenPolls() Duration
+    +getIdleEventInterval() Duration
+    +getIdlePartitionEventInterval() Duration
+    +getLogContainerConfig() Boolean
+    +getMonitorInterval() Duration
+    +getNoPollThreshold() Float
+    +getPollTimeout() Duration
+    +getType() Type
+    +isAutoStartup() boolean
+    +isImmediateStop() boolean
+    +isMissingTopicsFatal() boolean
+    +isObservationEnabled() boolean
+    +setAckCount(ackCount: Integer)
+    +setAckMode(ackMode: AckMode)
+    +setAckTime(ackTime: Duration)
+    +setAsyncAcks(asyncAcks: Boolean)
+    +setAuthExceptionRetryInterval(authExceptionRetryInterval: Duration)
+    +setAutoStartup(autoStartup: boolean)
+    +setChangeConsumerThreadName(changeConsumerThreadName: Boolean)
+    +setClientId(clientId: String)
+    +setConcurrency(concurrency: Integer)
+    +setIdleBetweenPolls(idleBetweenPolls: Duration)
+    +setIdleEventInterval(idleEventInterval: Duration)
+    +setIdlePartitionEventInterval(idlePartitionEventInterval: Duration)
+    +setImmediateStop(immediateStop: boolean)
+    +setLogContainerConfig(logContainerConfig: Boolean)
+    +setMissingTopicsFatal(missingTopicsFatal: boolean)
+    +setMonitorInterval(monitorInterval: Duration)
+    +setNoPollThreshold(noPollThreshold: Float)
+    +setObservationEnabled(observationEnabled: boolean)
+    +setPollTimeout(pollTimeout: Duration)
+    +setType(type: Type)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Listener_Type["KafkaProperties.Listener.Type"]
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Producer["KafkaProperties.Producer"] {
+    -acks : String
+    -batchSize : DataSize
+    -bootstrapServers : List<String>
+    -bufferMemory : DataSize
+    -clientId : String
+    -compressionType : String
+    -keySerializer : Class<?>
+    -properties : Map<String, String>
+    -retries : Integer
+    -security : Security
+    -ssl : Ssl
+    -transactionIdPrefix : String
+    -valueSerializer : Class<?>
+    +buildProperties(sslBundles: SslBundles) Map<String, Object>
+    +getAcks() String
+    +getBatchSize() DataSize
+    +getBootstrapServers() List<String>
+    +getBufferMemory() DataSize
+    +getClientId() String
+    +getCompressionType() String
+    +getKeySerializer() Class<?>
+    +getProperties() Map<String, String>
+    +getRetries() Integer
+    +getSecurity() Security
+    +getSsl() Ssl
+    +getTransactionIdPrefix() String
+    +getValueSerializer() Class<?>
+    +setAcks(acks: String)
+    +setBatchSize(batchSize: DataSize)
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setBufferMemory(bufferMemory: DataSize)
+    +setClientId(clientId: String)
+    +setCompressionType(compressionType: String)
+    +setKeySerializer(keySerializer: Class<?>)
+    +setRetries(retries: Integer)
+    +setTransactionIdPrefix(transactionIdPrefix: String)
+    +setValueSerializer(valueSerializer: Class<?>)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Properties["KafkaProperties.Properties"] {
+    ~in(key: String) java.util.function.Consumer<V>
+    ~with(ssl: Ssl, security: Security, properties: Map<String, String>, sslBundles: SslBundles) Properties
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Retry["KafkaProperties.Retry"] {
+    -topic : Topic
+    +getTopic() Topic
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Retry_Topic["KafkaProperties.Retry.Topic"] {
+    -attempts : int
+    -backoff : Backoff
+    -enabled : boolean
+    +getAttempts() int
+    +getBackoff() Backoff
+    +getDelay() Duration
+    +getMaxDelay() Duration
+    +getMultiplier() double
+    +isEnabled() boolean
+    +isRandomBackOff() boolean
+    +setAttempts(attempts: int)
+    +setDelay(delay: Duration)
+    +setEnabled(enabled: boolean)
+    +setMaxDelay(maxDelay: Duration)
+    +setMultiplier(multiplier: double)
+    +setRandomBackOff(randomBackOff: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Retry_Topic_Backoff["KafkaProperties.Retry.Topic.Backoff"] {
+    -delay : Duration
+    -maxDelay : Duration
+    -multiplier : double
+    -random : boolean
+    +getDelay() Duration
+    +getMaxDelay() Duration
+    +getMultiplier() double
+    +isRandom() boolean
+    +setDelay(delay: Duration)
+    +setMaxDelay(maxDelay: Duration)
+    +setMultiplier(multiplier: double)
+    +setRandom(random: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Security["KafkaProperties.Security"] {
+    -protocol : String
+    +buildProperties() Map<String, Object>
+    +getProtocol() String
+    +setProtocol(protocol: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Ssl["KafkaProperties.Ssl"] {
+    -bundle : String
+    -keyPassword : String
+    -keyStoreCertificateChain : String
+    -keyStoreKey : String
+    -keyStoreLocation : Resource
+    -keyStorePassword : String
+    -keyStoreType : String
+    -protocol : String
+    -trustStoreCertificates : String
+    -trustStoreLocation : Resource
+    -trustStorePassword : String
+    -trustStoreType : String
+    +buildProperties() Map<String, Object>
+    +buildProperties(sslBundles: SslBundles) Map<String, Object>
+    +getBundle() String
+    +getKeyPassword() String
+    +getKeyStoreCertificateChain() String
+    +getKeyStoreKey() String
+    +getKeyStoreLocation() Resource
+    +getKeyStorePassword() String
+    +getKeyStoreType() String
+    +getProtocol() String
+    +getTrustStoreCertificates() String
+    +getTrustStoreLocation() Resource
+    +getTrustStorePassword() String
+    +getTrustStoreType() String
+    -hasValue(value: Object) boolean
+    -resourceToPath(resource: Resource) String
+    +setBundle(bundle: String)
+    +setKeyPassword(keyPassword: String)
+    +setKeyStoreCertificateChain(keyStoreCertificateChain: String)
+    +setKeyStoreKey(keyStoreKey: String)
+    +setKeyStoreLocation(keyStoreLocation: Resource)
+    +setKeyStorePassword(keyStorePassword: String)
+    +setKeyStoreType(keyStoreType: String)
+    +setProtocol(protocol: String)
+    +setTrustStoreCertificates(trustStoreCertificates: String)
+    +setTrustStoreLocation(trustStoreLocation: Resource)
+    +setTrustStorePassword(trustStorePassword: String)
+    +setTrustStoreType(trustStoreType: String)
+    -validate()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Streams["KafkaProperties.Streams"] {
+    -applicationId : String
+    -autoStartup : boolean
+    -bootstrapServers : List<String>
+    -cleanup : Cleanup
+    -clientId : String
+    -properties : Map<String, String>
+    -replicationFactor : Integer
+    -security : Security
+    -ssl : Ssl
+    -stateDir : String
+    -stateStoreCacheMaxSize : DataSize
+    +buildProperties(sslBundles: SslBundles) Map<String, Object>
+    +getApplicationId() String
+    +getBootstrapServers() List<String>
+    +getCleanup() Cleanup
+    +getClientId() String
+    +getProperties() Map<String, String>
+    +getReplicationFactor() Integer
+    +getSecurity() Security
+    +getSsl() Ssl
+    +getStateDir() String
+    +getStateStoreCacheMaxSize() DataSize
+    +isAutoStartup() boolean
+    +setApplicationId(applicationId: String)
+    +setAutoStartup(autoStartup: boolean)
+    +setBootstrapServers(bootstrapServers: List<String>)
+    +setClientId(clientId: String)
+    +setReplicationFactor(replicationFactor: Integer)
+    +setStateDir(stateDir: String)
+    +setStateStoreCacheMaxSize(stateStoreCacheMaxSize: DataSize)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Template["KafkaProperties.Template"] {
+    -defaultTopic : String
+    -observationEnabled : boolean
+    -transactionIdPrefix : String
+    +getDefaultTopic() String
+    +getTransactionIdPrefix() String
+    +isObservationEnabled() boolean
+    +setDefaultTopic(defaultTopic: String)
+    +setObservationEnabled(observationEnabled: boolean)
+    +setTransactionIdPrefix(transactionIdPrefix: String)
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaPropertiesTests["KafkaPropertiesTests"] {
+    -sslBundle : SslBundle
+    ~adminDefaultValuesAreConsistent()
+    ~cleanupConfigDefaultValuesAreConsistent()
+    ~isolationLevelEnumConsistentWithKafkaVersion()
+    ~listenerDefaultValuesAreConsistent()
+    ~sslBundleConfiguration()
+    ~sslPemConfiguration()
+    ~sslPemConfigurationWithEmptyBundle()
+    ~sslPropertiesWhenKeyStoreKeyAndBundleSetShouldThrowException()
+    ~sslPropertiesWhenKeyStoreLocationAndBundleSetShouldThrowException()
+    ~sslPropertiesWhenKeyStoreLocationAndKeySetShouldThrowException()
+    ~sslPropertiesWhenTrustStoreCertificatesAndBundleSetShouldThrowException()
+    ~sslPropertiesWhenTrustStoreLocationAndBundleSetShouldThrowException()
+    ~sslPropertiesWhenTrustStoreLocationAndCertificatesSetShouldThrowException()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaStreamsAnnotationDrivenConfiguration["KafkaStreamsAnnotationDrivenConfiguration"] {
+    -properties : KafkaProperties
+    ~KafkaStreamsAnnotationDrivenConfiguration(properties: KafkaProperties)
+    -applyKafkaConnectionDetailsForStreams(properties: Map<String, Object>, connectionDetails: KafkaConnectionDetails)
+    ~defaultKafkaStreamsConfig(environment: Environment, connectionDetails: KafkaConnectionDetails) KafkaStreamsConfiguration
+    ~kafkaStreamsFactoryBeanConfigurer(factoryBean: StreamsBuilderFactoryBean, customizers: ObjectProvider<StreamsBuilderFactoryBeanCustomizer>) KafkaStreamsFactoryBeanConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_KafkaStreamsAnnotationDrivenConfiguration_KafkaStreamsFactoryBeanConfigurer["KafkaStreamsAnnotationDrivenConfiguration.KafkaStreamsFactoryBeanConfigurer"] {
+    -factoryBean : StreamsBuilderFactoryBean
+    -properties : KafkaProperties
+    ~KafkaStreamsFactoryBeanConfigurer(properties: KafkaProperties, factoryBean: StreamsBuilderFactoryBean)
+    +afterPropertiesSet()
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_PropertiesKafkaConnectionDetails["PropertiesKafkaConnectionDetails"] {
+    -properties : KafkaProperties
+    -sslBundles : SslBundles
+    ~PropertiesKafkaConnectionDetails(properties: KafkaProperties, sslBundles: SslBundles)
+    +getAdmin() Configuration
+    +getBootstrapServers() List<String>
+    -getBundle(ssl: Ssl) SslBundle
+    +getConsumer() Configuration
+    +getProducer() Configuration
+    +getSecurityProtocol() String
+    +getSslBundle() SslBundle
+    +getStreams() Configuration
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_SslBundleSslEngineFactory["SslBundleSslEngineFactory"] {
+    -SSL_BUNDLE_CONFIG_NAME : String
+    -configs : Map<String, ?>
+    -sslBundle : SslBundle
+    +close()
+    +configure(configs: Map<String, ?>)
+    +createClientSslEngine(peerHost: String, peerPort: int, endpointIdentification: String) SSLEngine
+    +createServerSslEngine(peerHost: String, peerPort: int) SSLEngine
+    +keystore() KeyStore
+    +reconfigurableConfigs() Set<String>
+    +shouldBeRebuilt(nextConfigs: Map<String, Object>) boolean
+    +truststore() KeyStore
+  }
+  class java_org_springframework_boot_autoconfigure_kafka_StreamsBuilderFactoryBeanCustomizer["StreamsBuilderFactoryBeanCustomizer"] {
+    <<interface>>
+    ~customize(factoryBean: StreamsBuilderFactoryBean)
+  }
+  java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurer --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurerTests --> java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurer : configurer
+  java_org_springframework_boot_autoconfigure_kafka_ConcurrentKafkaListenerContainerFactoryConfigurerTests --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaAutoConfiguration --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaProperties --* java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Jaas : jaas
+  java_org_springframework_boot_autoconfigure_kafka_KafkaProperties --* java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Streams : streams
+  java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Consumer --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_IsolationLevel : isolationLevel
+  java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Retry_Topic --* java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Retry_Topic_Backoff : backoff
+  java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Streams --* java_org_springframework_boot_autoconfigure_kafka_KafkaProperties_Cleanup : cleanup
+  java_org_springframework_boot_autoconfigure_kafka_KafkaStreamsAnnotationDrivenConfiguration --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_KafkaStreamsAnnotationDrivenConfiguration_KafkaStreamsFactoryBeanConfigurer --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_PropertiesKafkaConnectionDetails --> java_org_springframework_boot_autoconfigure_kafka_KafkaProperties : properties
+  java_org_springframework_boot_autoconfigure_kafka_PropertiesKafkaConnectionDetails ..|> java_org_springframework_boot_autoconfigure_kafka_KafkaConnectionDetails

@@ -1,0 +1,136 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_AbstractErrorWebExceptionHandler["AbstractErrorWebExceptionHandler"] {
+    <<abstract>>
+    -applicationContext : ApplicationContext
+    -errorAttributes : ErrorAttributes
+    -logger : Log
+    -messageReaders : List<HttpMessageReader<?>>
+    -messageWriters : List<HttpMessageWriter<?>>
+    -resources : Resources
+    -templateAvailabilityProviders : TemplateAvailabilityProviders
+    -viewResolvers : List<ViewResolver>
+    +AbstractErrorWebExceptionHandler(errorAttributes: ErrorAttributes, resources: Resources, applicationContext: ApplicationContext)
+    +afterPropertiesSet()
+    -formatError(ex: Throwable, request: ServerRequest) String
+    -formatRequest(request: ServerRequest) String
+    -getBooleanParameter(request: ServerRequest, parameterName: String) boolean
+    #getError(request: ServerRequest) Throwable
+    #getErrorAttributes(request: ServerRequest, options: ErrorAttributeOptions) Map<String, Object>
+    #getRoutingFunction(errorAttributes: ErrorAttributes) RouterFunction<ServerResponse>
+    +handle(exchange: ServerWebExchange, throwable: Throwable) Mono<Void>
+    -htmlEscape(input: Object) String
+    #isBindingErrorsEnabled(request: ServerRequest) boolean
+    -isDisconnectedClientError(ex: Throwable) boolean
+    #isMessageEnabled(request: ServerRequest) boolean
+    #isPathEnabled(request: ServerRequest) boolean
+    -isTemplateAvailable(viewName: String) boolean
+    #isTraceEnabled(request: ServerRequest) boolean
+    #logError(request: ServerRequest, response: ServerResponse, throwable: Throwable)
+    #renderDefaultErrorView(responseBody: ServerResponse.BodyBuilder, error: Map<String, Object>) Mono<ServerResponse>
+    #renderErrorView(viewName: String, responseBody: ServerResponse.BodyBuilder, error: Map<String, Object>) Mono<ServerResponse>
+    -resolveResource(viewName: String) Resource
+    +setMessageReaders(messageReaders: List<HttpMessageReader<?>>)
+    +setMessageWriters(messageWriters: List<HttpMessageWriter<?>>)
+    +setViewResolvers(viewResolvers: List<ViewResolver>)
+    -write(exchange: ServerWebExchange, response: ServerResponse) Mono<? extends Void>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_AbstractErrorWebExceptionHandler_ResponseContext["AbstractErrorWebExceptionHandler.ResponseContext"] {
+    +messageWriters() List<HttpMessageWriter<?>>
+    +viewResolvers() List<ViewResolver>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandler["DefaultErrorWebExceptionHandler"] {
+    -ONLY_STATUS : ErrorAttributeOptions
+    -SERIES_VIEWS : Map<HttpStatus.Series, String>
+    -TEXT_HTML_UTF8 : MediaType
+    -defaultErrorAttributes : DefaultErrorAttributes
+    -errorProperties : ErrorProperties
+    +DefaultErrorWebExceptionHandler(errorAttributes: ErrorAttributes, resources: Resources, errorProperties: ErrorProperties, applicationContext: ApplicationContext)
+    #acceptsTextHtml() RequestPredicate
+    -getData(errorStatus: int) List<String>
+    #getErrorAttributeOptions(request: ServerRequest, mediaType: MediaType) ErrorAttributeOptions
+    -getErrorAttributes(request: ServerRequest, mediaType: MediaType) Map<String, Object>
+    #getHttpStatus(errorAttributes: Map<String, Object>) int
+    -getHttpStatus(request: ServerRequest, errorAttributes: Map<String, Object>) int
+    #getRoutingFunction(errorAttributes: ErrorAttributes) RouterFunction<ServerResponse>
+    #isIncludeBindingErrors(request: ServerRequest, produces: MediaType) boolean
+    #isIncludeMessage(request: ServerRequest, produces: MediaType) boolean
+    #isIncludePath(request: ServerRequest, produces: MediaType) boolean
+    #isIncludeStackTrace(request: ServerRequest, produces: MediaType) boolean
+    #renderErrorResponse(request: ServerRequest) Mono<ServerResponse>
+    #renderErrorView(request: ServerRequest) Mono<ServerResponse>
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests["DefaultErrorWebExceptionHandlerIntegrationTests"] {
+    -TEXT_HTML_UTF8 : MediaType
+    -contextRunner : ReactiveWebApplicationContextRunner
+    -logIdFilter : LogIdFilter
+    ~alwaysIncludeMessage()
+    ~alwaysIncludeStackTrace()
+    ~bindingResultError()
+    ~bindingResultErrorIncludeMessageAndErrors()
+    ~clearReactorSchedulers()
+    ~customErrorAttributesWithoutStatus()
+    ~customErrorWebExceptionHandlerWithoutStatus()
+    ~defaultErrorAttributesSubclassUsingDelegation()
+    ~defaultErrorAttributesSubclassWithoutDelegation()
+    ~defaultErrorView()
+    ~escapeHtmlInDefaultErrorView()
+    ~exactStatusTemplateErrorPage()
+    -getErrorTemplatesLocation() String
+    -getWebClient(context: AssertableReactiveWebApplicationContext) WebTestClient
+    ~htmlError()
+    ~includeMessageOnParam()
+    ~includeStackTraceOnParam()
+    ~invalidAcceptMediaType()
+    ~jsonError(output: CapturedOutput)
+    ~neverIncludeMessage()
+    ~neverIncludeStackTrace()
+    ~notFound()
+    ~responseCommitted()
+    ~seriesStatusTemplateErrorPage()
+    ~statusException()
+    ~testExceptionWithNullMessage()
+    ~whitelabelDisabled()
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_Application["DefaultErrorWebExceptionHandlerIntegrationTests.Application"]
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_Application_ErrorController["DefaultErrorWebExceptionHandlerIntegrationTests.Application.ErrorController"] {
+    ~badRequest() Mono<String>
+    ~bodyValidation(body: DummyBody) String
+    ~commit(exchange: ServerWebExchange) Mono<Void>
+    ~home() String
+    ~htmlEscape() String
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_CustomErrorAttributesWithDelegation["DefaultErrorWebExceptionHandlerIntegrationTests.CustomErrorAttributesWithDelegation"] {
+    ~errorAttributes() ErrorAttributes
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_CustomErrorAttributesWithoutDelegation["DefaultErrorWebExceptionHandlerIntegrationTests.CustomErrorAttributesWithoutDelegation"] {
+    ~errorAttributes() ErrorAttributes
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_CustomErrorAttributesWithoutStatus["DefaultErrorWebExceptionHandlerIntegrationTests.CustomErrorAttributesWithoutStatus"] {
+    ~errorAttributes() ErrorAttributes
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_CustomErrorWebExceptionHandlerWithoutStatus["DefaultErrorWebExceptionHandlerIntegrationTests.CustomErrorWebExceptionHandlerWithoutStatus"] {
+    ~errorWebExceptionHandler(serverProperties: ServerProperties, errorAttributes: ErrorAttributes, webProperties: WebProperties, viewResolvers: ObjectProvider<ViewResolver>, serverCodecConfigurer: ServerCodecConfigurer, applicationContext: ApplicationContext) ErrorWebExceptionHandler
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_LogIdFilter["DefaultErrorWebExceptionHandlerIntegrationTests.LogIdFilter"] {
+    -logId : String
+    +filter(exchange: ServerWebExchange, chain: WebFilterChain) Mono<Void>
+    ~getLogId() String
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerTests["DefaultErrorWebExceptionHandlerTests"] {
+    ~acceptsTextHtmlShouldNotConsiderMediaAllEvenWithQuality()
+    ~nonStandardErrorStatusCodeShouldNotFail()
+    -setupViewResolver(exceptionHandler: DefaultErrorWebExceptionHandler)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_DummyBody["DummyBody"] {
+    -content : String
+    +getContent() String
+    +setContent(content: String)
+  }
+  class java_org_springframework_boot_autoconfigure_web_reactive_error_ErrorWebFluxAutoConfiguration["ErrorWebFluxAutoConfiguration"] {
+    -serverProperties : ServerProperties
+    +ErrorWebFluxAutoConfiguration(serverProperties: ServerProperties)
+    +errorAttributes() DefaultErrorAttributes
+    +errorWebExceptionHandler(errorAttributes: ErrorAttributes, webProperties: WebProperties, viewResolvers: ObjectProvider<ViewResolver>, serverCodecConfigurer: ServerCodecConfigurer, applicationContext: ApplicationContext) ErrorWebExceptionHandler
+  }
+  java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandler --|> java_org_springframework_boot_autoconfigure_web_reactive_error_AbstractErrorWebExceptionHandler
+  java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests --* java_org_springframework_boot_autoconfigure_web_reactive_error_DefaultErrorWebExceptionHandlerIntegrationTests_LogIdFilter : logIdFilter

@@ -1,0 +1,178 @@
+classDiagram
+  class java_org_springframework_boot_context_logging_LoggingApplicationListener["LoggingApplicationListener"] {
+    +CONFIG_PROPERTY : String
+    -DEFAULT_GROUP_LOGGERS : Map<String, List<String>>
+    +DEFAULT_ORDER : int
+    -EVENT_TYPES : Class<?>[]
+    +LOGGER_GROUPS_BEAN_NAME : String
+    -LOGGING_GROUP : ConfigurationPropertyName
+    -LOGGING_LEVEL : ConfigurationPropertyName
+    -LOGGING_LIFECYCLE_BEAN_NAME : String
+    +LOGGING_SYSTEM_BEAN_NAME : String
+    +LOG_FILE_BEAN_NAME : String
+    +REGISTER_SHUTDOWN_HOOK_PROPERTY : String
+    -SOURCE_TYPES : Class<?>[]
+    -SPRING_BOOT_LOGGING_LOGGERS : Map<LogLevel, List<String>>
+    -STRING_LOGLEVEL_MAP : Bindable<Map<String, LogLevel>>
+    -STRING_STRINGS_MAP : Bindable<Map<String, List<String>>>
+    -logFile : LogFile
+    -logger : Log
+    -loggerGroups : LoggerGroups
+    -loggingSystem : LoggingSystem
+    -order : int
+    -parseArgs : boolean
+    -shutdownHookRegistered : AtomicBoolean
+    -springBootLogging : LogLevel
+    -bindLoggerGroups(environment: ConfigurableEnvironment)
+    ~cleanupLoggingSystem()
+    -configureLogLevel(name: String, level: LogLevel, configurer: BiConsumer<String, LogLevel>)
+    -getLogLevelConfigurer(system: LoggingSystem) BiConsumer<String, LogLevel>
+    -getLoggingSystemProperties(environment: ConfigurableEnvironment) LoggingSystemProperties
+    +getOrder() int
+    -ignoreLogConfig(logConfig: String) boolean
+    #initialize(environment: ConfigurableEnvironment, classLoader: ClassLoader)
+    -initializeEarlyLoggingLevel(environment: ConfigurableEnvironment)
+    -initializeFinalLoggingLevels(environment: ConfigurableEnvironment, system: LoggingSystem)
+    #initializeSpringBootLogging(system: LoggingSystem, springBootLogging: LogLevel)
+    -initializeSystem(environment: ConfigurableEnvironment, system: LoggingSystem, logFile: LogFile)
+    -isAssignableFrom(type: Class<?>) boolean
+    -isSet(environment: ConfigurableEnvironment, property: String) boolean
+    -onApplicationEnvironmentPreparedEvent(event: ApplicationEnvironmentPreparedEvent)
+    +onApplicationEvent(event: ApplicationEvent)
+    -onApplicationFailedEvent()
+    -onApplicationPreparedEvent(event: ApplicationPreparedEvent)
+    -onApplicationStartingEvent(event: ApplicationStartingEvent)
+    -onContextClosedEvent(event: ContextClosedEvent)
+    ~registerShutdownHook(shutdownHandler: Runnable)
+    -registerShutdownHookIfNecessary(environment: Environment, loggingSystem: LoggingSystem)
+    #setLogLevels(system: LoggingSystem, environment: ConfigurableEnvironment)
+    +setOrder(order: int)
+    +setParseArgs(parseArgs: boolean)
+    +setSpringBootLogging(springBootLogging: LogLevel)
+    +supportsEventType(resolvableType: ResolvableType) boolean
+    +supportsSourceType(sourceType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListener_Lifecycle["LoggingApplicationListener.Lifecycle"] {
+    -running : boolean
+    +getPhase() int
+    +isRunning() boolean
+    +start()
+    +stop()
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerIntegrationTests["LoggingApplicationListenerIntegrationTests"] {
+    ~logFileRegisteredInTheContextWhenApplicable(tempDir: File)
+    ~loggingPerformedDuringChildApplicationStartIsNotLost(output: CapturedOutput)
+    ~loggingSystemRegisteredInTheContext()
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerIntegrationTests_Config["LoggingApplicationListenerIntegrationTests.Config"]
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerIntegrationTests_SampleService["LoggingApplicationListenerIntegrationTests.SampleService"] {
+    -logFile : LogFile
+    -loggingSystem : LoggingSystem
+    ~SampleService(loggingSystem: LoggingSystem, logFile: ObjectProvider<LogFile>)
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests["LoggingApplicationListenerTests"] {
+    -NO_ARGS : String[]
+    -bootstrapContext : DefaultBootstrapContext
+    -context : GenericApplicationContext
+    -listener : LoggingApplicationListener
+    -logFile : File
+    -logger : ch.qos.logback.classic.Logger
+    -loggerContext : LoggerContext
+    -output : CapturedOutput
+    -springApplication : SpringApplication
+    -systemPropertyNames : Set<Object>
+    +tempDir : Path
+    ~addLogFileProperty()
+    ~addLogFilePropertyWithDefault()
+    ~addLogPathProperty()
+    -addPropertiesToEnvironment(context: ConfigurableApplicationContext)
+    ~applicationFailedEventCleansUpLoggingSystem()
+    -assertTraceEnabled(name: String, expected: boolean)
+    ~azureDefaultLoggingConfigDoesNotCauseAFailure()
+    ~baseConfigLocation()
+    -bridgeHandlerInstalled() boolean
+    ~bridgeHandlerLifecycle()
+    ~cleanupOccursAfterWebServerShutdown()
+    ~clear()
+    ~closingChildContextDoesNotCleanUpLoggingSystem()
+    ~closingContextCleansUpLoggingSystem()
+    ~defaultExceptionConversionWord()
+    ~disableDebugArg()
+    -disableDebugTraceArg()
+    ~disableTraceArg()
+    ~environmentPropertiesIgnoreUnresolvablePlaceholders()
+    ~environmentPropertiesResolvePlaceholders()
+    -getSystemProperty(property: LoggingSystemProperty) String
+    ~init(output: CapturedOutput)
+    ~logFilePropertiesCanReferenceSystemProperties()
+    ~loggingGroupsCanBeDefined()
+    ~loggingGroupsDefaultsAreApplied()
+    ~lowPriorityPropertySourceShouldNotOverrideRootLoggerConfig()
+    -multicastEvent(event: ApplicationEvent)
+    -multicastEvent(listener: ApplicationListener<?>, event: ApplicationEvent)
+    ~overrideConfigBroken()
+    ~overrideConfigDoesNotExist()
+    ~overrideConfigLocation()
+    ~overrideExceptionConversionWord()
+    ~parseArgsDisabled()
+    ~parseArgsDoesntReplace()
+    ~parseDebugArg()
+    ~parseDebugArgExpandGroups()
+    ~parseLevels()
+    ~parseLevelsCaseInsensitive()
+    ~parseLevelsFails()
+    ~parseLevelsMapsFalseToOff()
+    ~parseLevelsNone()
+    ~parseLevelsTrimsWhitespace()
+    ~parseLevelsWithPlaceholder()
+    ~parseTraceArg()
+    ~shutdownHookIsRegisteredByDefault()
+    ~shutdownHookRegistrationCanBeDisabled()
+    ~systemPropertiesAreSetForLoggingConfiguration()
+    ~throwableFromInitializeResultsInGracefulFailure(output: CapturedOutput)
+    ~tomcatNopLoggingConfigDoesNotCauseAFailure()
+    ~trailingWhitespaceInLoggingConfigShouldBeTrimmed()
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_BrokenInitializationLoggingSystem["LoggingApplicationListenerTests.BrokenInitializationLoggingSystem"] {
+    ~BrokenInitializationLoggingSystem(classLoader: ClassLoader)
+    +beforeInitialize()
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_TestCleanupLoggingSystem["LoggingApplicationListenerTests.TestCleanupLoggingSystem"] {
+    -cleanedUp : boolean
+    ~TestCleanupLoggingSystem(classLoader: ClassLoader)
+    +beforeInitialize()
+    +cleanUp()
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_TestConfiguration["LoggingApplicationListenerTests.TestConfiguration"]
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_TestLoggingApplicationListener["LoggingApplicationListenerTests.TestLoggingApplicationListener"] {
+    -shutdownHook : Runnable
+    ~registerShutdownHook(shutdownHook: Runnable)
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_TestShutdownHandlerLoggingSystem["LoggingApplicationListenerTests.TestShutdownHandlerLoggingSystem"] {
+    -shutdownLatch : CountDownLatch
+    ~TestShutdownHandlerLoggingSystem(classLoader: ClassLoader)
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_WebServerStyleLifecycle["LoggingApplicationListenerTests.WebServerStyleLifecycle"] {
+    ~onStop : Runnable
+    -running : boolean
+    +getPhase() int
+    +isRunning() boolean
+    +start()
+    +stop()
+  }
+  java_org_springframework_boot_context_logging_LoggingApplicationListenerTests --* java_org_springframework_boot_context_logging_LoggingApplicationListener : listener
+  java_org_springframework_boot_context_logging_LoggingApplicationListenerTests_TestLoggingApplicationListener --|> java_org_springframework_boot_context_logging_LoggingApplicationListener

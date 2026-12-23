@@ -1,0 +1,92 @@
+classDiagram
+  class java_org_springframework_boot_loader_tools_layer_ApplicationContentFilter["ApplicationContentFilter"] {
+    -MATCHER : AntPathMatcher
+    -pattern : String
+    +ApplicationContentFilter(pattern: String)
+    +matches(path: String) boolean
+  }
+  class java_org_springframework_boot_loader_tools_layer_ApplicationContentFilterTests["ApplicationContentFilterTests"] {
+    ~createWhenPatternIsEmptyThrowsException()
+    ~createWhenPatternIsNullThrowsException()
+    ~matchesWhenWildcardPatternDoesNotMatchReturnsFalse()
+    ~matchesWhenWildcardPatternMatchesReturnsTrue()
+  }
+  class java_org_springframework_boot_loader_tools_layer_ContentFilter["ContentFilter"] {
+    <<interface>>
+    ~matches(item: T) boolean
+  }
+  class java_org_springframework_boot_loader_tools_layer_ContentSelector["ContentSelector"] {
+    <<interface>>
+    ~contains(item: T) boolean
+    ~getLayer() Layer
+  }
+  class java_org_springframework_boot_loader_tools_layer_CustomLayers["CustomLayers"] {
+    -applicationSelectors : List<ContentSelector<String>>
+    -layers : List<Layer>
+    -librarySelectors : List<ContentSelector<Library>>
+    +CustomLayers(layers: List<Layer>, applicationSelectors: List<ContentSelector<String>>, librarySelectors: List<ContentSelector<Library>>)
+    +getLayer(library: Library) Layer
+    +getLayer(resourceName: String) Layer
+    +iterator() Iterator<Layer>
+    -selectLayer(item: T, selectors: List<ContentSelector<T>>, name: Supplier<String>) Layer
+    +stream() Stream<Layer>
+    -validateSelectorLayers(selector: ContentSelector<?>, layers: List<Layer>)
+    -validateSelectorLayers(selectors: List<ContentSelector<T>>, layers: List<Layer>)
+  }
+  class java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelector["IncludeExcludeContentSelector"] {
+    -excludes : List<ContentFilter<T>>
+    -includes : List<ContentFilter<T>>
+    -layer : Layer
+    +IncludeExcludeContentSelector(layer: Layer, includes: List<ContentFilter<T>>, excludes: List<ContentFilter<T>>)
+    +IncludeExcludeContentSelector(layer: Layer, includes: List<S>, excludes: List<S>, filterFactory: Function<S, ContentFilter<T>>)
+    -adapt(list: List<S>, mapper: Function<S, ContentFilter<T>>) List<ContentFilter<T>>
+    +contains(item: T) boolean
+    +getLayer() Layer
+    -isExcluded(item: T) boolean
+    -isIncluded(item: T) boolean
+  }
+  class java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelectorTests["IncludeExcludeContentSelectorTests"] {
+    -LAYER : Layer
+    ~containsWhenEmptyIncludesAndEmptyExcludesReturnsTrue()
+    ~containsWhenEmptyIncludesAndExcludedReturnsFalse()
+    ~containsWhenEmptyIncludesAndNotExcludedReturnsTrue()
+    ~containsWhenIncludedAndEmptyExcludesReturnsTrue()
+    ~containsWhenIncludedAndExcludedReturnsFalse()
+    ~containsWhenIncludedAndNotExcludedReturnsTrue()
+    ~containsWhenNullIncludesAndEmptyExcludesReturnsTrue()
+    ~createWhenFactoryIsNullThrowsException()
+    ~createWhenLayerIsNullThrowsException()
+    ~getLayerReturnsLayer()
+  }
+  class java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelectorTests_TestContentsFilter["IncludeExcludeContentSelectorTests.TestContentsFilter"] {
+    -match : String
+    ~TestContentsFilter(match: String)
+    +matches(item: String) boolean
+  }
+  class java_org_springframework_boot_loader_tools_layer_LibraryContentFilter["LibraryContentFilter"] {
+    -pattern : Pattern
+    +LibraryContentFilter(coordinatesPattern: String)
+    +matches(library: Library) boolean
+  }
+  class java_org_springframework_boot_loader_tools_layer_LibraryContentFilterTests["LibraryContentFilterTests"] {
+    ~createWhenCoordinatesPatternIsEmptyThrowsException()
+    ~createWhenCoordinatesPatternIsNullThrowsException()
+    ~matchesWhenArtifactIdIsNullAndToMatchHasWildcardReturnsTrue()
+    ~matchesWhenArtifactIdMatchesReturnsTrue()
+    ~matchesWhenGroupIdDoesNotMatchReturnsFalse()
+    ~matchesWhenGroupIdIsNullAndToMatchHasWildcardReturnsTrue()
+    ~matchesWhenVersionDoesNotMatchReturnsFalse()
+    ~matchesWhenVersionIsNullAndToMatchHasWildcardReturnsTrue()
+    ~matchesWhenVersionMatchesReturnsTrue()
+    ~matchesWhenWhenArtifactIdDoesNotMatchReturnsFalse()
+    -mockLibrary(coordinates: LibraryCoordinates) Library
+    -mockLibrary(groupId: String, artifactId: String, version: String) Library
+  }
+  java_org_springframework_boot_loader_tools_layer_ApplicationContentFilter ..|> java_org_springframework_boot_loader_tools_layer_ContentFilter
+  java_org_springframework_boot_loader_tools_layer_CustomLayers --> java_org_springframework_boot_loader_tools_layer_ContentSelector : applicationSelectors
+  java_org_springframework_boot_loader_tools_layer_CustomLayers --> java_org_springframework_boot_loader_tools_layer_ContentSelector : librarySelectors
+  java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelector --> java_org_springframework_boot_loader_tools_layer_ContentFilter : excludes
+  java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelector --> java_org_springframework_boot_loader_tools_layer_ContentFilter : includes
+  java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelector ..|> java_org_springframework_boot_loader_tools_layer_ContentSelector
+  java_org_springframework_boot_loader_tools_layer_IncludeExcludeContentSelectorTests_TestContentsFilter ..|> java_org_springframework_boot_loader_tools_layer_ContentFilter
+  java_org_springframework_boot_loader_tools_layer_LibraryContentFilter ..|> java_org_springframework_boot_loader_tools_layer_ContentFilter

@@ -1,0 +1,40 @@
+classDiagram
+  class java_smoketest_data_mongo_SampleDocument["SampleDocument"] {
+    -id : String
+    -text : String
+    +getId() String
+    +getText() String
+    +setId(id: String)
+    +setText(text: String)
+  }
+  class java_smoketest_data_mongo_SampleMongoApplication["SampleMongoApplication"]
+  class java_smoketest_data_mongo_SampleMongoApplicationReactiveSslTests["SampleMongoApplicationReactiveSslTests"] {
+    -exampleRepository : SampleReactiveRepository
+    ~mongoDb : MongoDBContainer
+    -mongoTemplate : ReactiveMongoTemplate
+    ~testRepository()
+  }
+  class java_smoketest_data_mongo_SampleMongoApplicationSslTests["SampleMongoApplicationSslTests"] {
+    -exampleRepository : SampleRepository
+    ~mongoDb : MongoDBContainer
+    -mongoTemplate : MongoTemplate
+    ~testRepository()
+  }
+  class java_smoketest_data_mongo_SampleReactiveRepository["SampleReactiveRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_mongo_SampleRepository["SampleRepository"] {
+    <<interface>>
+  }
+  class java_smoketest_data_mongo_SampleService["SampleService"] {
+    -mongoTemplate : MongoTemplate
+    +SampleService(mongoTemplate: MongoTemplate)
+    +hasCollection(collectionName: String) boolean
+  }
+  class java_smoketest_data_mongo_SecureMongoContainer["SecureMongoContainer"] {
+    ~SecureMongoContainer(dockerImageName: DockerImageName)
+    +configure()
+    #containerIsStarted(containerInfo: InspectContainerResponse, reused: boolean)
+  }
+  java_smoketest_data_mongo_SampleMongoApplicationReactiveSslTests --> java_smoketest_data_mongo_SampleReactiveRepository : exampleRepository
+  java_smoketest_data_mongo_SampleMongoApplicationSslTests --> java_smoketest_data_mongo_SampleRepository : exampleRepository

@@ -1,0 +1,471 @@
+classDiagram
+  class java_org_springframework_boot_json_AbstractJsonParser["AbstractJsonParser"] {
+    <<abstract>>
+    #parseList(json: String, parser: Function<String, List<Object>>) List<Object>
+    #parseMap(json: String, parser: Function<String, Map<String, Object>>) Map<String, Object>
+    #trimParse(json: String, prefix: String, parser: Function<String, T>) T
+    #tryParse(parser: Callable<T>, check: Class<? extends Exception>) T
+  }
+  class java_org_springframework_boot_json_AbstractJsonParserTests["AbstractJsonParserTests"] {
+    <<abstract>>
+    -parser : JsonParser
+    ~deeplyNestedMap(input: String)
+    ~doubleValue()
+    ~emptyList()
+    ~emptyMap()
+    ~escapeDoubleQuote()
+    #getParser() JsonParser
+    ~largeMalformed(input: String)
+    ~listOfMaps()
+    ~listWithEmptyStringThrowsARuntimeException()
+    ~listWithLeadingWhitespace()
+    ~listWithLeadingWhitespaceMapThrowsARuntimeException()
+    ~listWithMalformedMap()
+    ~listWithMapThrowsARuntimeException()
+    ~listWithNullThrowsARuntimeException()
+    ~listWithRepeatedOpenArray(input: String)
+    ~mapOfLists()
+    ~mapWithEmptyStringThrowsARuntimeException()
+    ~mapWithKeyAndNoValue()
+    ~mapWithLeadingWhitespace()
+    ~mapWithLeadingWhitespaceListThrowsARuntimeException()
+    ~mapWithListThrowsARuntimeException()
+    ~mapWithNullThrowsARuntimeException()
+    ~nestedLeadingAndTrailingWhitespace()
+    ~simpleList()
+    ~simpleMap()
+    ~stringContainingComma()
+    ~stringContainingNumber()
+  }
+  class java_org_springframework_boot_json_BasicJsonParser["BasicJsonParser"] {
+    -MAX_DEPTH : int
+    -parseInternal(nesting: int, json: String) Object
+    +parseList(json: String) List<Object>
+    -parseListInternal(nesting: int, json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+    -parseMapInternal(nesting: int, json: String) Map<String, Object>
+    -parseNumber(json: String) Object
+    -tokenize(json: String) List<String>
+    -trimEdges(string: String, leadingChar: char, trailingChar: char) String
+    -trimLeadingCharacter(string: String, c: char) String
+    -trimTrailingCharacter(string: String, c: char) String
+  }
+  class java_org_springframework_boot_json_BasicJsonParser_Tracked["BasicJsonParser.Tracked"]
+  class java_org_springframework_boot_json_BasicJsonParser_Tracking["BasicJsonParser.Tracking"] {
+    -counts : int[]
+    -get(tracked: Tracked) int
+    ~in() boolean
+    ~set(tracked: Tracked, count: int)
+    ~toggle(tracked: Tracked)
+    ~update(tracked: Tracked, delta: int)
+  }
+  class java_org_springframework_boot_json_BasicJsonParserTests["BasicJsonParserTests"] {
+    #getParser() JsonParser
+  }
+  class java_org_springframework_boot_json_GsonJsonParser["GsonJsonParser"] {
+    -LIST_TYPE : TypeToken<?>
+    -MAP_TYPE : TypeToken<?>
+    -gson : Gson
+    +parseList(json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_GsonJsonParser_ListTypeToken["GsonJsonParser.ListTypeToken"]
+  class java_org_springframework_boot_json_GsonJsonParser_MapTypeToken["GsonJsonParser.MapTypeToken"]
+  class java_org_springframework_boot_json_GsonJsonParserTests["GsonJsonParserTests"] {
+    #getParser() JsonParser
+    ~listWithRepeatedOpenArray(input: String)
+  }
+  class java_org_springframework_boot_json_JacksonJsonParser["JacksonJsonParser"] {
+    -LIST_TYPE : ListTypeReference
+    -MAP_TYPE : MapTypeReference
+    -objectMapper : ObjectMapper
+    +JacksonJsonParser()
+    +JacksonJsonParser(objectMapper: ObjectMapper)
+    -getObjectMapper() ObjectMapper
+    +parseList(json: String) List<Object>
+    +parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_JacksonJsonParser_ListTypeReference["JacksonJsonParser.ListTypeReference"]
+  class java_org_springframework_boot_json_JacksonJsonParser_MapTypeReference["JacksonJsonParser.MapTypeReference"]
+  class java_org_springframework_boot_json_JacksonJsonParserTests["JacksonJsonParserTests"] {
+    #getParser() JsonParser
+    ~instanceWithSpecificObjectMapper()
+    ~listWithRepeatedOpenArray(input: String)
+  }
+  class java_org_springframework_boot_json_JacksonRuntimeHints["JacksonRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+    -registerSerializers(hints: ReflectionHints)
+  }
+  class java_org_springframework_boot_json_JacksonRuntimeHintsTests["JacksonRuntimeHintsTests"] {
+    -registerHints() ReflectionHints
+    ~shouldRegisterSerializerConstructors()
+  }
+  class java_org_springframework_boot_json_JsonParseException["JsonParseException"] {
+    +JsonParseException()
+    +JsonParseException(cause: Throwable)
+  }
+  class java_org_springframework_boot_json_JsonParser["JsonParser"] {
+    <<interface>>
+    ~parseList(json: String) List<Object>
+    ~parseMap(json: String) Map<String, Object>
+  }
+  class java_org_springframework_boot_json_JsonParserFactory["JsonParserFactory"] {
+    <<abstract>>
+    +getJsonParser() JsonParser
+  }
+  class java_org_springframework_boot_json_JsonValueWriter["JsonValueWriter"] {
+    -DEFAULT_MAX_NESTING_DEPTH : int
+    -activeSeries : Deque<ActiveSeries>
+    -filtersAndProcessors : Deque<JsonWriterFiltersAndProcessors>
+    -maxNestingDepth : int
+    -out : Appendable
+    -path : MemberPath
+    ~JsonValueWriter(out: Appendable)
+    ~JsonValueWriter(out: Appendable, maxNestingDepth: int)
+    -append(ch: char)
+    -append(value: String)
+    -canWriteAsArray(iterable: Iterable<?>) boolean
+    ~end(series: Series)
+    -isFilteredPath() boolean
+    ~popProcessors()
+    -processName(name: String) String
+    -processName(name: String, nameProcessor: NameProcessor) String
+    -processValue(value: V) V
+    -processValue(value: V, valueProcessor: ValueProcessor<?>) V
+    ~pushProcessors(jsonProcessors: JsonWriterFiltersAndProcessors)
+    ~start(series: Series)
+    ~write(name: N, value: V)
+    ~write(value: V)
+    ~writeArray(elements: Consumer<Consumer<E>>)
+    ~writeElement(element: E)
+    ~writeElements(elements: Consumer<Consumer<E>>)
+    ~writeObject(pairs: Consumer<BiConsumer<N, V>>)
+    -writePair(name: N, value: V)
+    ~writePairs(pairs: Consumer<BiConsumer<N, V>>)
+    -writeString(value: Object)
+  }
+  class java_org_springframework_boot_json_JsonValueWriter_ActiveSeries["JsonValueWriter.ActiveSeries"] {
+    -index : int
+    -names : Set<String>
+    -series : Series
+    -ActiveSeries(series: Series)
+    ~addName(processedName: String) boolean
+    ~incrementIndexAndAddCommaIfRequired()
+    ~restorePath(path: MemberPath) MemberPath
+    ~updatePath(path: MemberPath) MemberPath
+  }
+  class java_org_springframework_boot_json_JsonValueWriter_Series["JsonValueWriter.Series"] {
+    ~closeChar : char
+    ~openChar : char
+    ~Series(openChar: char, closeChar: char)
+  }
+  class java_org_springframework_boot_json_JsonValueWriterTests["JsonValueWriterTests"] {
+    -doWrite(action: Consumer<JsonValueWriter>) String
+    ~endWhenNotStartedThrowsException()
+    ~illegalStateExceptionShouldBeThrownWhenCollectionExceededNestingDepth()
+    ~illegalStateExceptionShouldBeThrownWhenIterableExceededNestingDepth()
+    ~illegalStateExceptionShouldBeThrownWhenMapExceededNestingDepth()
+    -quoted(string: String) String
+    ~shouldNotEscapeForwardSlash()
+    ~startAndEndWithNull()
+    -write(value: V) String
+    ~writeArray()
+    ~writeElements()
+    ~writeJavaNioPathShouldBeSerializedAsString()
+    ~writeJavaNioPathShouldBeSerializedAsStringOnWindows()
+    ~writeJavaNioPathWhenSingleElementShouldBeSerializedAsString()
+    ~writeNameAndValueWhenNameIsNotNull()
+    ~writeNameAndValueWhenNameIsNull()
+    ~writeObject()
+    ~writePairs()
+    ~writePairsWhenDuplicateThrowsException()
+    ~writeWhenArrayWithMixedElementTypes()
+    ~writeWhenArrayWithNullElements()
+    ~writeWhenBoolean()
+    ~writeWhenBooleanArray()
+    ~writeWhenCollection()
+    ~writeWhenMap()
+    ~writeWhenMapWithMixedValueTypes()
+    ~writeWhenMapWithNumericalKeys()
+    ~writeWhenNull()
+    ~writeWhenNumber()
+    ~writeWhenNumberArray()
+    ~writeWhenString()
+    ~writeWhenStringArray()
+    ~writeWhenStringRequiringEscape()
+    ~writeWhenWritableJson()
+  }
+  class java_org_springframework_boot_json_JsonWriter["JsonWriter"] {
+    <<interface>>
+    ~of(members: Consumer<Members<T>>) JsonWriter<T>
+    ~standard() JsonWriter<T>
+    ~withNewLineAtEnd() JsonWriter<T>
+    ~withSuffix(suffix: String) JsonWriter<T>
+    ~write(instance: T) WritableJson
+    ~write(instance: T, out: Appendable)
+    ~writeToString(instance: T) String
+  }
+  class java_org_springframework_boot_json_JsonWriter_Member["JsonWriter.Member"] {
+    -extractor : Extractor<T>
+    -index : int
+    -members : Members<T>
+    -name : String
+    -pairs : BiConsumer<T, BiConsumer<?, ?>>
+    ~Member(index: int, name: String, extractor: Extractor<T>)
+    +as(adapter: Function<T, R>) Member<R>
+    ~contributesPair() boolean
+    -getValueToWrite(extracted: T, valueWriter: JsonValueWriter) Object
+    +toString() String
+    +usingExtractedPairs(elements: BiConsumer<T, Consumer<E>>, extractor: PairExtractor<E>) Member<T>
+    +usingExtractedPairs(elements: BiConsumer<T, Consumer<E>>, nameExtractor: Function<E, N>, valueExtractor: Function<E, V>) Member<T>
+    +usingMembers(members: Consumer<Members<T>>) Member<T>
+    +usingPairs(pairs: BiConsumer<T, BiConsumer<N, V>>) Member<T>
+    +when(predicate: Predicate<T>) Member<T>
+    +whenHasLength() Member<T>
+    +whenNot(predicate: Predicate<T>) Member<T>
+    +whenNotEmpty() Member<T>
+    +whenNotNull() Member<T>
+    +whenNotNull(extractor: Function<T, ?>) Member<T>
+    ~write(instance: Object, valueWriter: JsonValueWriter)
+  }
+  class java_org_springframework_boot_json_JsonWriter_Member_Extractor["JsonWriter.Member.Extractor"] {
+    <<interface>>
+    ~SKIP : Object
+    -apply(extracted: T, function: Function<T, R>) R
+    ~as(adapter: Function<T, R>) Extractor<R>
+    ~extract(instance: Object) T
+    ~of(extractor: Function<S, T>) Extractor<T>
+    ~skip(extracted: T) boolean
+    -test(extracted: T, predicate: Predicate<T>) T
+    ~when(predicate: Predicate<T>) Extractor<T>
+  }
+  class java_org_springframework_boot_json_JsonWriter_MemberPath["JsonWriter.MemberPath"] {
+    -ESCAPED : String[]
+    ~ROOT : MemberPath
+    +UNINDEXED : int
+    -index : int
+    -name : String
+    -parent : MemberPath
+    +child(index: int) MemberPath
+    +child(name: String) MemberPath
+    -escape(name: String) String
+    +of(value: String) MemberPath
+    +toString() String
+    -toString(escape: boolean) String
+    +toUnescapedString() String
+  }
+  class java_org_springframework_boot_json_JsonWriter_Members["JsonWriter.Members"] {
+    -contributesPair : boolean
+    -jsonProcessors : JsonWriterFiltersAndProcessors
+    -members : List<Member<?>>
+    -series : Series
+    ~Members(members: Consumer<Members<T>>, contributesToExistingSeries: boolean)
+    +add() Member<T>
+    +add(name: String) Member<T>
+    +add(name: String, extractor: Function<T, V>) Member<V>
+    +add(name: String, supplier: Supplier<V>) Member<V>
+    +add(name: String, value: V) Member<V>
+    +addMapEntries(extractor: Function<T, M>) Member<M>
+    -addMember(name: String, extractor: Function<T, V>) Member<V>
+    +applyingNameProcessor(nameProcessor: NameProcessor)
+    +applyingPathFilter(predicate: Predicate<MemberPath>)
+    +applyingValueProcessor(valueProcessor: ValueProcessor<?>)
+    ~contributesPair() boolean
+    +from(extractor: Function<T, V>) Member<V>
+    +from(supplier: Supplier<V>) Member<V>
+    +from(value: V) Member<V>
+    ~write(instance: T, valueWriter: JsonValueWriter)
+  }
+  class java_org_springframework_boot_json_JsonWriter_NameProcessor["JsonWriter.NameProcessor"] {
+    <<interface>>
+    ~of(operation: UnaryOperator<String>) NameProcessor
+    ~processName(path: MemberPath, existingName: String) String
+  }
+  class java_org_springframework_boot_json_JsonWriter_PairExtractor["JsonWriter.PairExtractor"] {
+    <<interface>>
+    ~getName(element: E) N
+    ~getValue(element: E) V
+    ~of(nameExtractor: Function<T, ?>, valueExtractor: Function<T, ?>) PairExtractor<T>
+  }
+  class java_org_springframework_boot_json_JsonWriter_ValueProcessor["JsonWriter.ValueProcessor"] {
+    <<interface>>
+    ~of(action: UnaryOperator<T>) ValueProcessor<T>
+    ~of(type: Class<? extends T>, action: UnaryOperator<T>) ValueProcessor<T>
+    ~processValue(path: MemberPath, value: T) T
+    ~when(predicate: Predicate<T>) ValueProcessor<T>
+    ~whenHasPath(path: String) ValueProcessor<T>
+    ~whenHasPath(predicate: Predicate<MemberPath>) ValueProcessor<T>
+    ~whenHasUnescapedPath(path: String) ValueProcessor<T>
+    ~whenInstanceOf(type: Class<?>) ValueProcessor<T>
+  }
+  class java_org_springframework_boot_json_JsonWriterFiltersAndProcessors["JsonWriterFiltersAndProcessors"] {
+    -nameProcessors : List<NameProcessor>
+    -pathFilters : List<Predicate<MemberPath>>
+    -valueProcessors : List<ValueProcessor<?>>
+    ~JsonWriterFiltersAndProcessors()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests["JsonWriterTests"] {
+    -PERSON : Person
+    ~ofAddExtractor()
+    ~ofAddMapEntries()
+    ~ofAddSupplier()
+    ~ofAddValue()
+    ~ofAddingNamedSelf()
+    ~ofAddingUnnamedSelf()
+    -ofFormatString(json: String) JsonWriter<T>
+    ~ofFromExtractor()
+    ~ofFromSupplier()
+    ~ofFromValue()
+    ~ofWhenNoMembersAddedThrowsException()
+    ~ofWhenOneContributesPairByNameAndOneHasNoNameThrowsException()
+    ~ofWhenOneContributesPairByUsingMembersAndOneHasNoNameThrowsException()
+    ~ofWhenOneContributesPairByUsingPairsAndOneHasNoNameThrowsException()
+    -quoted(value: String) String
+    ~withNewLineAtEndAddsNewLineToWrittenString()
+    ~withSuffixAddsSuffixToWrittenString()
+    ~withSuffixWhenSuffixIsEmptyReturnsExistingWriter()
+    ~withSuffixWhenSuffixIsNullReturnsExistingWriter()
+    ~writeReturnsWritableJson()
+    ~writeToStringWritesToString()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_Couple["JsonWriterTests.Couple"] {
+    -person1 : Person
+    -person2 : Person
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_MemberPathTests["JsonWriterTests.MemberPathTests"] {
+    -assertOfFromToString(path: MemberPath)
+    ~childWithIndexCreatesChild()
+    ~childWithNameCreatesChild()
+    ~childWithNameWhenNameSpecialChars()
+    ~createWhenIndexAndNamedThrowException()
+    ~ofParsesPaths()
+    ~toStringReturnsUsefulString()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_MembersTest["JsonWriterTests.MembersTest"] {
+    ~as()
+    ~asWhenValueIsNullDoesNotCallAdapter()
+    ~chainedAs()
+    ~chainedAsAndPredicates()
+    ~chainedPredicates()
+    ~usingExtractedPairs()
+    ~usingExtractedPairsWithExtractor()
+    ~usingMembers()
+    ~usingMembersWhenAlreadyDeclaredThrowsException()
+    ~usingMembersWhenUsingPairsThrowsException()
+    ~usingMembersWithoutName()
+    ~usingMembersWithoutNameAtAll()
+    ~usingMembersWithoutNameInMember()
+    ~usingPairs()
+    ~usingPairsWhenAlreadyDeclaredThrowsException()
+    ~usingPairsWhenUsingMembersThrowsException()
+    ~when()
+    ~whenHasLength()
+    ~whenHasLengthOnNonString()
+    ~whenNot()
+    ~whenNotEmpty()
+    ~whenNotNull()
+    ~whenNotNullExtracted()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_NameProcessorTests["JsonWriterTests.NameProcessorTests"] {
+    ~processNameWhenDeeplyNestedUsesCompoundPaths()
+    ~processNameWhenHasNestedMembers()
+    ~processNameWhenHasNestedMembersWithAdditionalValueProcessor()
+    ~processNameWhenInMap()
+    ~processNameWhenInNestedMap()
+    ~processNameWhenInPairs()
+    ~processNameWhenMember()
+    ~processNameWhenReturnsEmptyStringThrowsException()
+    ~processNameWhenReturnsNullThrowsException()
+    ~processNameWhenSimpleValue()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_PathFilterTests["JsonWriterTests.PathFilterTests"] {
+    ~filteringInMap()
+    ~filteringMember()
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_Person["JsonWriterTests.Person"] {
+    -age : int
+    -firstName : String
+    -lastName : String
+    +toString() String
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_StandardWriterTests["JsonWriterTests.StandardWriterTests"] {
+    ~whenArray()
+    ~whenMap()
+    ~whenPrimitive()
+    -write(instance: T) String
+  }
+  class java_org_springframework_boot_json_JsonWriterTests_ValueProcessorTests["JsonWriterTests.ValueProcessorTests"] {
+    ~of()
+    ~ofWhenNull()
+    ~processValueUsesUnprocessedNameInPath()
+    ~processValueWhen()
+    ~processValueWhenCalledWithMultipleTypesIgnoresLambdaErrors()
+    ~processValueWhenDeeplyNestedUsesCompoundPaths()
+    ~processValueWhenHasNestedMembers()
+    ~processValueWhenHasNestedMembersWithAdditionalValueProcessor()
+    ~processValueWhenInMap()
+    ~processValueWhenInNestedMap()
+    ~processValueWhenInPairs()
+    ~processValueWhenLimitedToPath()
+    ~processValueWhenMemberValue()
+    ~processValueWhenSimpleValue()
+    ~processValueWhenUsingListUsesIndexedPaths()
+    -simpleWriterWithUppercaseProcessor() JsonWriter<String>
+    ~whenHasPathWithPredicateWhenPathDoesNotMatch()
+    ~whenHasPathWithPredicateWhenPathMatches()
+    ~whenHasPathWithStringWhenPathDoesNotMatch()
+    ~whenHasPathWithStringWhenPathMatches()
+    ~whenInstanceOfWhenInstanceDoesNotMatch()
+    ~whenInstanceOfWhenInstanceMatches()
+    ~whenWhenPredicateDoesNotMatch()
+    ~whenWhenPredicateMatches()
+  }
+  class java_org_springframework_boot_json_WritableJson["WritableJson"] {
+    <<interface>>
+    ~of(writableJson: WritableJson) WritableJson
+    ~to(out: Appendable)
+    ~toByteArray() byte[]
+    ~toByteArray(charset: Charset) byte[]
+    ~toJsonString() String
+    ~toOutputStream(out: OutputStream)
+    ~toOutputStream(out: OutputStream, charset: Charset)
+    ~toResource(out: WritableResource)
+    ~toResource(out: WritableResource, charset: Charset)
+    ~toWriter(out: Writer)
+  }
+  class java_org_springframework_boot_json_WritableJsonTests["WritableJsonTests"] {
+    ~temp : File
+    ~ofReturnsInstanceWithSensibleToString()
+    ~toByteArrayReturnsByteArray()
+    ~toJsonStringReturnsString()
+    ~toJsonStringWhenIOExceptionIsThrownThrowsUncheckedIOException()
+    ~toOutputStreamWithCharsetWhenCharsetIsNullThrowsException()
+    ~toOutputStreamWithCharsetWhenOutIsNullThrowsException()
+    ~toOutputStreamWithCharsetWritesJson()
+    ~toOutputStreamWritesJson()
+    ~toResourceWithCharsetWhenCharsetIsNullThrowsException()
+    ~toResourceWithCharsetWhenOutIsNullThrowsException()
+    ~toResourceWithCharsetWritesJson()
+    ~toResourceWritesJson()
+    ~toWriterWhenWriterIsNullThrowsException()
+    ~toWriterWritesJson()
+  }
+  java_org_springframework_boot_json_AbstractJsonParser ..|> java_org_springframework_boot_json_JsonParser
+  java_org_springframework_boot_json_AbstractJsonParserTests --> java_org_springframework_boot_json_JsonParser : parser
+  java_org_springframework_boot_json_BasicJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_BasicJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests
+  java_org_springframework_boot_json_GsonJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_GsonJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests
+  java_org_springframework_boot_json_JacksonJsonParser --* java_org_springframework_boot_json_JacksonJsonParser_ListTypeReference : LIST_TYPE
+  java_org_springframework_boot_json_JacksonJsonParser --* java_org_springframework_boot_json_JacksonJsonParser_MapTypeReference : MAP_TYPE
+  java_org_springframework_boot_json_JacksonJsonParser --|> java_org_springframework_boot_json_AbstractJsonParser
+  java_org_springframework_boot_json_JacksonJsonParserTests --|> java_org_springframework_boot_json_AbstractJsonParserTests
+  java_org_springframework_boot_json_JsonValueWriter --> java_org_springframework_boot_json_JsonValueWriter_ActiveSeries : activeSeries
+  java_org_springframework_boot_json_JsonValueWriter --> java_org_springframework_boot_json_JsonWriter_MemberPath : path
+  java_org_springframework_boot_json_JsonValueWriter --> java_org_springframework_boot_json_JsonWriterFiltersAndProcessors : filtersAndProcessors
+  java_org_springframework_boot_json_JsonValueWriter_ActiveSeries --> java_org_springframework_boot_json_JsonValueWriter_Series : series
+  java_org_springframework_boot_json_JsonWriter_Member --> java_org_springframework_boot_json_JsonWriter_Member_Extractor : extractor
+  java_org_springframework_boot_json_JsonWriter_Member --> java_org_springframework_boot_json_JsonWriter_Members : members
+  java_org_springframework_boot_json_JsonWriter_MemberPath --* java_org_springframework_boot_json_JsonWriter_MemberPath : ROOT
+  java_org_springframework_boot_json_JsonWriter_Members --> java_org_springframework_boot_json_JsonValueWriter_Series : series
+  java_org_springframework_boot_json_JsonWriter_Members --* java_org_springframework_boot_json_JsonWriterFiltersAndProcessors : jsonProcessors

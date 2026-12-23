@@ -1,0 +1,454 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfiguration["AbstractCompositeHealthContributorConfiguration"] {
+    <<abstract>>
+    -indicatorFactory : Function<B, I>
+    #AbstractCompositeHealthContributorConfiguration(indicatorFactory: Function<B, I>)
+    #createComposite(beans: Map<String, B>) C
+    #createContributor(beanFactory: ConfigurableListableBeanFactory, beanType: Class<B>) C
+    #createContributor(beans: Map<String, B>) C
+    #createIndicator(bean: B) I
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests["AbstractCompositeHealthContributorConfigurationTests"] {
+    <<abstract>>
+    -indicatorType : Class<?>
+    ~AbstractCompositeHealthContributorConfigurationTests()
+    ~createContributorWhenBeanFactoryHasMultipleBeansCreatesComposite()
+    ~createContributorWhenBeanFactoryHasNoBeansThrowsException()
+    ~createContributorWhenBeanFactoryHasSingleBeanCreatesIndicator()
+    ~createContributorWhenBeansHasMultipleElementsCreatesComposite()
+    ~createContributorWhenBeansHasSingleElementCreatesIndicator()
+    ~createContributorWhenBeansIsEmptyThrowsException()
+    #newComposite() AbstractCompositeHealthContributorConfiguration<C, I, TestBean>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests_MultipleBeansConfiguration["AbstractCompositeHealthContributorConfigurationTests.MultipleBeansConfiguration"] {
+    ~nonAutowire() TestBean
+    ~nonDefault() TestBean
+    ~standard() TestBean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests_SingleBeanConfiguration["AbstractCompositeHealthContributorConfigurationTests.SingleBeanConfiguration"] {
+    ~nonAutowire() TestBean
+    ~standard() TestBean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests_TestBean["AbstractCompositeHealthContributorConfigurationTests.TestBean"]
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthContributorRegistry["AutoConfiguredHealthContributorRegistry"] {
+    -groupNames : Collection<String>
+    ~AutoConfiguredHealthContributorRegistry(contributors: Map<String, HealthContributor>, groupNames: Collection<String>)
+    -assertDoesNotClashWithGroup(name: String)
+    +registerContributor(name: String, contributor: HealthContributor)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthContributorRegistryTests["AutoConfiguredHealthContributorRegistryTests"] {
+    ~createWhenContributorsClashesWithGroupNameThrowsException()
+    ~registerContributorWithGroupNameThrowsException()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroup["AutoConfiguredHealthEndpointGroup"] {
+    -additionalPath : AdditionalHealthEndpointPath
+    -httpCodeStatusMapper : HttpCodeStatusMapper
+    -members : Predicate<String>
+    -roles : Collection<String>
+    -showComponents : Show
+    -showDetails : Show
+    -statusAggregator : StatusAggregator
+    ~AutoConfiguredHealthEndpointGroup(members: Predicate<String>, statusAggregator: StatusAggregator, httpCodeStatusMapper: HttpCodeStatusMapper, showComponents: Show, showDetails: Show, roles: Collection<String>, additionalPath: AdditionalHealthEndpointPath)
+    +getAdditionalPath() AdditionalHealthEndpointPath
+    +getHttpCodeStatusMapper() HttpCodeStatusMapper
+    +getStatusAggregator() StatusAggregator
+    +isMember(name: String) boolean
+    +showComponents(securityContext: SecurityContext) boolean
+    +showDetails(securityContext: SecurityContext) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupTests["AutoConfiguredHealthEndpointGroupTests"] {
+    -httpCodeStatusMapper : HttpCodeStatusMapper
+    -principal : Principal
+    -securityContext : SecurityContext
+    -statusAggregator : StatusAggregator
+    ~getHttpCodeStatusMapperReturnsHttpCodeStatusMapper()
+    ~getStatusAggregatorReturnsStatusAggregator()
+    ~isMemberWhenMemberPredicateMatchesAcceptsTrue()
+    ~isMemberWhenMemberPredicateRejectsReturnsTrue()
+    ~showComponentsWhenShowComponentsIsAlwaysReturnsTrue()
+    ~showComponentsWhenShowComponentsIsNeverReturnsFalse()
+    ~showComponentsWhenShowComponentsIsNullDelegatesToShowDetails()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndPrincipalIsNullReturnsFalse()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndRolesAreEmptyReturnsTrue()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndUseIsInRoleReturnsTrue()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndUserDoesNotHaveRightAuthoritiesReturnsFalse()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndUserHasRightAuthoritiesReturnsTrue()
+    ~showComponentsWhenShowComponentsIsWhenAuthorizedAndUserIsNotInRoleReturnsFalse()
+    ~showDetailsWhenShowDetailsIsAlwaysReturnsTrue()
+    ~showDetailsWhenShowDetailsIsNeverReturnsFalse()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndPrincipalIsNullReturnsFalse()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndRolesAreEmptyReturnsTrue()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndUseIsInRoleReturnsTrue()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndUserDoesNotHaveRightAuthoritiesReturnsFalse()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndUserHasRightAuthorityReturnsTrue()
+    ~showDetailsWhenShowDetailsIsWhenAuthorizedAndUserIsNotInRoleReturnsFalse()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroups["AutoConfiguredHealthEndpointGroups"] {
+    -ALL : Predicate<String>
+    -groups : Map<String, HealthEndpointGroup>
+    -primaryGroup : HealthEndpointGroup
+    ~AutoConfiguredHealthEndpointGroups(applicationContext: ApplicationContext, properties: HealthEndpointProperties)
+    -createGroups(groupProperties: Map<String, Group>, beanFactory: BeanFactory, defaultStatusAggregator: StatusAggregator, defaultHttpCodeStatusMapper: HttpCodeStatusMapper, defaultShowComponents: Show, defaultShowDetails: Show, defaultRoles: Set<String>) Map<String, HealthEndpointGroup>
+    +get(name: String) HealthEndpointGroup
+    +getAdditionalPaths(endpointId: EndpointId, webServerNamespace: WebServerNamespace) List<String>
+    +getNames() Set<String>
+    -getNonQualifiedBean(beanFactory: ListableBeanFactory, type: Class<T>) T
+    +getPrimary() HealthEndpointGroup
+    -getQualifiedBean(beanFactory: BeanFactory, type: Class<T>, qualifier: String, fallback: Supplier<T>) T
+    -streamAllGroups() Stream<HealthEndpointGroup>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests["AutoConfiguredHealthEndpointGroupsTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~createWhenGroupWithNoShowDetailsOverrideInheritsShowDetails()
+    ~createWhenHasGroupSpecificHttpCodeStatusMapperPropertyAndGroupQualifiedBeanReturnsInstanceWithBeanUsedForExpectedGroups()
+    ~createWhenHasGroupSpecificStatusAggregatorPropertyAndGroupQualifiedBeanReturnsInstanceWithBeanUsedForExpectedGroups()
+    ~createWhenHasHttpCodeStatusMapperBeanAndGroupSpecificPropertyReturnsInstanceThatUsesBeanOnlyForUnconfiguredGroups()
+    ~createWhenHasHttpCodeStatusMapperBeanReturnsInstanceWithMapperUsedForAllGroups()
+    ~createWhenHasHttpCodeStatusMapperPropertyAndGroupQualifiedBeanReturnsInstanceWithBeanUsedForExpectedGroups()
+    ~createWhenHasHttpCodeStatusMapperPropertyAndGroupSpecificPropertyReturnsInstanceWithPropertyUsedForExpectedGroups()
+    ~createWhenHasHttpCodeStatusMapperPropertyReturnsInstanceWithPropertyUsedForAllGroups()
+    ~createWhenHasStatusAggregatorBeanAndGroupSpecificPropertyReturnsInstanceThatUsesBeanOnlyForUnconfiguredGroups()
+    ~createWhenHasStatusAggregatorBeanReturnsInstanceWithAggregatorUsedForAllGroups()
+    ~createWhenHasStatusAggregatorPropertyAndGroupQualifiedBeanReturnsInstanceWithBeanUsedForExpectedGroups()
+    ~createWhenHasStatusAggregatorPropertyAndGroupSpecificPropertyReturnsInstanceWithPropertyUsedForExpectedGroups()
+    ~createWhenHasStatusAggregatorPropertyReturnsInstanceWithPropertyUsedForAllGroups()
+    ~createWhenNoDefinedBeansAdaptsProperties()
+    ~getAdditionalPathsReturnsAllAdditionalPaths()
+    ~getGroupWhenGroupDoesNotExistReturnsNull()
+    ~getGroupWhenGroupExistsReturnsGroup()
+    ~getNamesReturnsGroupNames()
+    ~getPrimaryGroupMatchesAllMembers()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests_AutoConfiguredHealthEndpointGroupsTestConfiguration["AutoConfiguredHealthEndpointGroupsTests.AutoConfiguredHealthEndpointGroupsTestConfiguration"] {
+    ~healthEndpointGroups(applicationContext: ConfigurableApplicationContext, properties: HealthEndpointProperties) AutoConfiguredHealthEndpointGroups
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests_CustomHttpCodeStatusMapperConfiguration["AutoConfiguredHealthEndpointGroupsTests.CustomHttpCodeStatusMapperConfiguration"] {
+    ~httpCodeStatusMapper() HttpCodeStatusMapper
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests_CustomHttpCodeStatusMapperGroupAConfiguration["AutoConfiguredHealthEndpointGroupsTests.CustomHttpCodeStatusMapperGroupAConfiguration"] {
+    ~httpCodeStatusMapper() HttpCodeStatusMapper
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests_CustomStatusAggregatorConfiguration["AutoConfiguredHealthEndpointGroupsTests.CustomStatusAggregatorConfiguration"] {
+    ~statusAggregator() StatusAggregator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredHealthEndpointGroupsTests_CustomStatusAggregatorGroupAConfiguration["AutoConfiguredHealthEndpointGroupsTests.CustomStatusAggregatorGroupAConfiguration"] {
+    ~statusAggregator() StatusAggregator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredReactiveHealthContributorRegistry["AutoConfiguredReactiveHealthContributorRegistry"] {
+    -groupNames : Collection<String>
+    ~AutoConfiguredReactiveHealthContributorRegistry(contributors: Map<String, ReactiveHealthContributor>, groupNames: Collection<String>)
+    -assertDoesNotClashWithGroup(name: String)
+    +registerContributor(name: String, contributor: ReactiveHealthContributor)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_AutoConfiguredReactiveHealthContributorRegistryTests["AutoConfiguredReactiveHealthContributorRegistryTests"] {
+    ~createWhenContributorsClashesWithGroupNameThrowsException()
+    ~registerContributorWithGroupNameThrowsException()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfiguration["CompositeHealthContributorConfiguration"] {
+    <<abstract>>
+    +CompositeHealthContributorConfiguration(indicatorFactory: Function<B, I>)
+    #createComposite(beans: Map<String, B>) HealthContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfigurationTests["CompositeHealthContributorConfigurationTests"] {
+    #newComposite() AbstractCompositeHealthContributorConfiguration<HealthContributor, TestHealthIndicator, TestBean>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfigurationTests_TestCompositeHealthContributorConfiguration["CompositeHealthContributorConfigurationTests.TestCompositeHealthContributorConfiguration"] {
+    ~TestCompositeHealthContributorConfiguration()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfigurationTests_TestHealthIndicator["CompositeHealthContributorConfigurationTests.TestHealthIndicator"] {
+    ~TestHealthIndicator(testBean: TestBean)
+    #doHealthCheck(builder: Builder)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfiguration["CompositeReactiveHealthContributorConfiguration"] {
+    <<abstract>>
+    +CompositeReactiveHealthContributorConfiguration(indicatorFactory: Function<B, I>)
+    #createComposite(beans: Map<String, B>) ReactiveHealthContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfigurationTests["CompositeReactiveHealthContributorConfigurationTests"] {
+    #newComposite() AbstractCompositeHealthContributorConfiguration<ReactiveHealthContributor, TestReactiveHealthIndicator, TestBean>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfigurationTests_TestCompositeReactiveHealthContributorConfiguration["CompositeReactiveHealthContributorConfigurationTests.TestCompositeReactiveHealthContributorConfiguration"] {
+    ~TestCompositeReactiveHealthContributorConfiguration()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfigurationTests_TestReactiveHealthIndicator["CompositeReactiveHealthContributorConfigurationTests.TestReactiveHealthIndicator"] {
+    ~TestReactiveHealthIndicator(testBean: TestBean)
+    #doHealthCheck(builder: Builder) Mono<Health>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthContributorAutoConfiguration["HealthContributorAutoConfiguration"] {
+    +pingHealthContributor() PingHealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthContributorAutoConfigurationTests["HealthContributorAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~runWhenHasDefaultsDisabledAndPingIndicatorEnabledCreatesPingHealthIndicator()
+    ~runWhenHasDefaultsDisabledDoesNotCreatePingHealthIndicator()
+    ~runWhenHasDefinedIndicatorCreatesPingHealthIndicator()
+    ~runWhenNoOtherIndicatorsCreatesPingHealthIndicator()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthContributorAutoConfigurationTests_CustomHealthIndicator["HealthContributorAutoConfigurationTests.CustomHealthIndicator"] {
+    +health() Health
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthContributorAutoConfigurationTests_CustomHealthIndicatorConfiguration["HealthContributorAutoConfigurationTests.CustomHealthIndicatorConfiguration"] {
+    ~customHealthIndicator() HealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfiguration["HealthEndpointAutoConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests["HealthEndpointAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    -reactiveContextRunner : ReactiveWebApplicationContextRunner
+    ~additionalHealthEndpointsPathsTolerateHealthEndpointThatIsNotWebExposed()
+    ~additionalJerseyHealthEndpointsPathsTolerateHealthEndpointThatIsNotWebExposed()
+    ~additionalReactiveHealthEndpointsPathsTolerateHealthEndpointThatIsNotWebExposed()
+    ~runCreatesHealthContributorRegistryContainingHealthBeans()
+    ~runCreatesHealthEndpoint()
+    ~runCreatesHealthEndpointGroupThatIncludesContributorThatDoesNotExistWhenValidationIsDisabled()
+    ~runCreatesHealthEndpointGroups()
+    ~runCreatesHealthEndpointWebExtension()
+    ~runCreatesHttpCodeStatusMapperFromProperties()
+    ~runCreatesReactiveHealthContributorRegistryContainingAdaptedBeans()
+    ~runCreatesReactiveHealthEndpointWebExtension()
+    ~runCreatesStatusAggregatorFromProperties()
+    ~runFailsWhenHealthEndpointGroupExcludesContributorThatDoesNotExist()
+    ~runFailsWhenHealthEndpointGroupIncludesContributorThatDoesNotExist()
+    ~runWhenHasHealthContributorRegistryBeanDoesNotCreateAdditionalRegistry()
+    ~runWhenHasHealthEndpointBeanDoesNotCreateAdditionalHealthEndpoint()
+    ~runWhenHasHealthEndpointGroupsBeanDoesNotCreateAdditionalHealthEndpointGroups()
+    ~runWhenHasHealthEndpointGroupsPostProcessorPerformsProcessing()
+    ~runWhenHasHealthEndpointWebExtensionBeanDoesNotCreateExtraHealthEndpointWebExtension()
+    ~runWhenHasHttpCodeStatusMapperBeanIgnoresProperties()
+    ~runWhenHasReactiveHealthContributorRegistryBeanDoesNotCreateAdditionalReactiveHealthContributorRegistry()
+    ~runWhenHasReactiveHealthEndpointWebExtensionBeanDoesNotCreateExtraReactiveHealthEndpointWebExtension()
+    ~runWhenHasStatusAggregatorBeanIgnoresProperties()
+    ~runWhenHealthEndpointIsDisabledDoesNotCreateBeans()
+    ~runWhenNoReactorCreatesHealthContributorRegistryContainingHealthBeans()
+    ~runWithIndicatorsInParentContextFindsIndicators()
+    ~runWithReactiveContextAndIndicatorsInParentContextFindsIndicators()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_CompositeHealthIndicatorConfiguration["HealthEndpointAutoConfigurationTests.CompositeHealthIndicatorConfiguration"] {
+    ~compositeHealthIndicator() CompositeHealthContributor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HealthContributorRegistryConfiguration["HealthEndpointAutoConfigurationTests.HealthContributorRegistryConfiguration"] {
+    ~healthContributorRegistry() HealthContributorRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HealthEndpointConfiguration["HealthEndpointAutoConfigurationTests.HealthEndpointConfiguration"] {
+    ~healthEndpoint() HealthEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HealthEndpointGroupsConfiguration["HealthEndpointAutoConfigurationTests.HealthEndpointGroupsConfiguration"] {
+    ~healthEndpointGroups() HealthEndpointGroups
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HealthEndpointWebExtensionConfiguration["HealthEndpointAutoConfigurationTests.HealthEndpointWebExtensionConfiguration"] {
+    ~healthEndpointWebExtension() HealthEndpointWebExtension
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HealthIndicatorsConfiguration["HealthEndpointAutoConfigurationTests.HealthIndicatorsConfiguration"] {
+    ~additionalHealthIndicator() HealthIndicator
+    ~reactiveHealthIndicator() ReactiveHealthIndicator
+    ~simpleHealthIndicator() HealthIndicator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_HttpCodeStatusMapperConfiguration["HealthEndpointAutoConfigurationTests.HttpCodeStatusMapperConfiguration"] {
+    ~httpCodeStatusMapper() HttpCodeStatusMapper
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_ReactiveHealthContributorRegistryConfiguration["HealthEndpointAutoConfigurationTests.ReactiveHealthContributorRegistryConfiguration"] {
+    ~reactiveHealthContributorRegistry() ReactiveHealthContributorRegistry
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_ReactiveHealthEndpointWebExtensionConfiguration["HealthEndpointAutoConfigurationTests.ReactiveHealthEndpointWebExtensionConfiguration"] {
+    ~reactiveHealthEndpointWebExtension() ReactiveHealthEndpointWebExtension
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_StatusAggregatorConfiguration["HealthEndpointAutoConfigurationTests.StatusAggregatorConfiguration"] {
+    ~statusAggregator() StatusAggregator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointAutoConfigurationTests_TestHealthEndpointGroupsPostProcessor["HealthEndpointAutoConfigurationTests.TestHealthEndpointGroupsPostProcessor"] {
+    +postProcessHealthEndpointGroups(groups: HealthEndpointGroups) HealthEndpointGroups
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration["HealthEndpointConfiguration"] {
+    ~healthContributorRegistry(applicationContext: ApplicationContext, groups: HealthEndpointGroups, healthContributors: Map<String, HealthContributor>, reactiveHealthContributors: Map<String, ReactiveHealthContributor>) HealthContributorRegistry
+    ~healthEndpoint(registry: HealthContributorRegistry, groups: HealthEndpointGroups, properties: HealthEndpointProperties) HealthEndpoint
+    ~healthEndpointGroupMembershipValidator(properties: HealthEndpointProperties, healthContributorRegistry: HealthContributorRegistry) HealthEndpointGroupMembershipValidator
+    ~healthEndpointGroups(applicationContext: ApplicationContext, properties: HealthEndpointProperties) AutoConfiguredHealthEndpointGroups
+    ~healthEndpointGroupsBeanPostProcessor(healthEndpointGroupsPostProcessors: ObjectProvider<HealthEndpointGroupsPostProcessor>) HealthEndpointGroupsBeanPostProcessor
+    ~healthHttpCodeStatusMapper(properties: HealthEndpointProperties) HttpCodeStatusMapper
+    ~healthStatusAggregator(properties: HealthEndpointProperties) StatusAggregator
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration_AdaptedReactiveHealthContributors["HealthEndpointConfiguration.AdaptedReactiveHealthContributors"] {
+    -adapted : Map<String, HealthContributor>
+    ~AdaptedReactiveHealthContributors(reactiveContributors: Map<String, ReactiveHealthContributor>)
+    -adapt(composite: CompositeReactiveHealthContributor) CompositeHealthContributor
+    -adapt(contributor: ReactiveHealthContributor) HealthContributor
+    -adapt(indicator: ReactiveHealthIndicator) HealthIndicator
+    ~get() Map<String, HealthContributor>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration_HealthEndpointGroupMembershipValidator["HealthEndpointConfiguration.HealthEndpointGroupMembershipValidator"] {
+    -properties : HealthEndpointProperties
+    -registry : HealthContributorRegistry
+    ~HealthEndpointGroupMembershipValidator(properties: HealthEndpointProperties, registry: HealthContributorRegistry)
+    +afterSingletonsInstantiated()
+    -contributorExists(path: String[]) boolean
+    -validate(names: Set<String>, type: String, group: String)
+    -validateGroups()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration_HealthEndpointGroupMembershipValidator_NoSuchHealthContributorException["HealthEndpointConfiguration.HealthEndpointGroupMembershipValidator.NoSuchHealthContributorException"] {
+    ~NoSuchHealthContributorException(type: String, name: String, group: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration_HealthEndpointGroupsBeanPostProcessor["HealthEndpointConfiguration.HealthEndpointGroupsBeanPostProcessor"] {
+    -postProcessors : ObjectProvider<HealthEndpointGroupsPostProcessor>
+    ~HealthEndpointGroupsBeanPostProcessor(postProcessors: ObjectProvider<HealthEndpointGroupsPostProcessor>)
+    -applyPostProcessors(bean: HealthEndpointGroups) Object
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointDocumentationTests["HealthEndpointDocumentationTests"] {
+    -componentFields : List<FieldDescriptor>
+    ~health()
+    ~healthComponent()
+    ~healthComponentInstance()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointDocumentationTests_TestConfiguration["HealthEndpointDocumentationTests.TestConfiguration"] {
+    ~brokerHealthContributor() CompositeHealthContributor
+    ~dbHealthIndicator(dataSource: DataSource) DataSourceHealthIndicator
+    ~diskSpaceHealthIndicator() DiskSpaceHealthIndicator
+    ~healthEndpoint(healthContributors: Map<String, HealthContributor>) HealthEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointDocumentationTests_TestHealthEndpointGroup["HealthEndpointDocumentationTests.TestHealthEndpointGroup"] {
+    -httpCodeStatusMapper : HttpCodeStatusMapper
+    -statusAggregator : StatusAggregator
+    +getAdditionalPath() AdditionalHealthEndpointPath
+    +getHttpCodeStatusMapper() HttpCodeStatusMapper
+    +getStatusAggregator() StatusAggregator
+    +isMember(name: String) boolean
+    +showComponents(securityContext: SecurityContext) boolean
+    +showDetails(securityContext: SecurityContext) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties["HealthEndpointProperties"] {
+    -group : Map<String, Group>
+    -logging : Logging
+    -showDetails : Show
+    +getGroup() Map<String, Group>
+    +getLogging() Logging
+    +getShowDetails() Show
+    +setShowDetails(showDetails: Show)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties_Group["HealthEndpointProperties.Group"] {
+    +MANAGEMENT_PREFIX : String
+    +SERVER_PREFIX : String
+    -additionalPath : String
+    -exclude : Set<String>
+    -include : Set<String>
+    -showDetails : Show
+    +getAdditionalPath() String
+    +getExclude() Set<String>
+    +getInclude() Set<String>
+    +getShowDetails() Show
+    +setAdditionalPath(additionalPath: String)
+    +setExclude(exclude: Set<String>)
+    +setInclude(include: Set<String>)
+    +setShowDetails(showDetails: Show)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties_Logging["HealthEndpointProperties.Logging"] {
+    -slowIndicatorThreshold : Duration
+    +getSlowIndicatorThreshold() Duration
+    +setSlowIndicatorThreshold(slowIndicatorThreshold: Duration)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointReactiveWebExtensionConfiguration["HealthEndpointReactiveWebExtensionConfiguration"] {
+    ~reactiveHealthEndpointWebExtension(reactiveHealthContributorRegistry: ReactiveHealthContributorRegistry, groups: HealthEndpointGroups, properties: HealthEndpointProperties) ReactiveHealthEndpointWebExtension
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointReactiveWebExtensionConfiguration_WebFluxAdditionalHealthEndpointPathsConfiguration["HealthEndpointReactiveWebExtensionConfiguration.WebFluxAdditionalHealthEndpointPathsConfiguration"] {
+    ~healthEndpointWebFluxHandlerMapping(webEndpointsSupplier: WebEndpointsSupplier, groups: HealthEndpointGroups) AdditionalHealthEndpointPathsWebFluxHandlerMapping
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointWebExtensionConfiguration["HealthEndpointWebExtensionConfiguration"] {
+    -getHealthEndpoint(webEndpointsSupplier: WebEndpointsSupplier) ExposableWebEndpoint
+    ~healthEndpointWebExtension(healthContributorRegistry: HealthContributorRegistry, groups: HealthEndpointGroups, properties: HealthEndpointProperties) HealthEndpointWebExtension
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointWebExtensionConfiguration_JerseyAdditionalHealthEndpointPathsConfiguration["HealthEndpointWebExtensionConfiguration.JerseyAdditionalHealthEndpointPathsConfiguration"] {
+    ~jerseyAdditionalHealthEndpointPathsResourcesRegistrar(webEndpointsSupplier: WebEndpointsSupplier, healthEndpointGroups: HealthEndpointGroups) JerseyAdditionalHealthEndpointPathsResourcesRegistrar
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointWebExtensionConfiguration_JerseyAdditionalHealthEndpointPathsConfiguration_JerseyInfrastructureConfiguration["HealthEndpointWebExtensionConfiguration.JerseyAdditionalHealthEndpointPathsConfiguration.JerseyInfrastructureConfiguration"] {
+    ~jerseyApplicationPath(properties: JerseyProperties, config: ResourceConfig) JerseyApplicationPath
+    ~jerseyServletRegistration(jerseyApplicationPath: JerseyApplicationPath, resourceConfig: ResourceConfig) ServletRegistrationBean<ServletContainer>
+    ~resourceConfig(resourceConfigCustomizers: ObjectProvider<ResourceConfigCustomizer>) ResourceConfig
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointWebExtensionConfiguration_JerseyAdditionalHealthEndpointPathsResourcesRegistrar["HealthEndpointWebExtensionConfiguration.JerseyAdditionalHealthEndpointPathsResourcesRegistrar"] {
+    -endpoint : ExposableWebEndpoint
+    -groups : HealthEndpointGroups
+    ~JerseyAdditionalHealthEndpointPathsResourcesRegistrar(endpoint: ExposableWebEndpoint, groups: HealthEndpointGroups)
+    +customize(config: ResourceConfig)
+    -register(config: ResourceConfig)
+    -register(resources: Collection<Resource>, config: ResourceConfig)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointWebExtensionConfiguration_MvcAdditionalHealthEndpointPathsConfiguration["HealthEndpointWebExtensionConfiguration.MvcAdditionalHealthEndpointPathsConfiguration"] {
+    ~healthEndpointWebMvcHandlerMapping(webEndpointsSupplier: WebEndpointsSupplier, groups: HealthEndpointGroups) AdditionalHealthEndpointPathsWebMvcHandlerMapping
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthProperties["HealthProperties"] {
+    <<abstract>>
+    -roles : Set<String>
+    -showComponents : Show
+    -status : Status
+    +getRoles() Set<String>
+    +getShowComponents() Show
+    +getShowDetails() Show
+    +getStatus() Status
+    +setRoles(roles: Set<String>)
+    +setShowComponents(showComponents: Show)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_HealthProperties_Status["HealthProperties.Status"] {
+    -httpMapping : Map<String, Integer>
+    -order : List<String>
+    +getHttpMapping() Map<String, Integer>
+    +getOrder() List<String>
+    +setOrder(statusOrder: List<String>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_IncludeExcludeGroupMemberPredicate["IncludeExcludeGroupMemberPredicate"] {
+    -exclude : Set<String>
+    -include : Set<String>
+    ~IncludeExcludeGroupMemberPredicate(include: Set<String>, exclude: Set<String>)
+    -clean(name: String) String
+    -clean(names: Set<String>) Set<String>
+    -isExcluded(name: String) boolean
+    -isExcludedName(name: String) boolean
+    -isIncluded(name: String) boolean
+    -isIncludedName(name: String) boolean
+    +test(name: String) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_IncludeExcludeGroupMemberPredicateTests["IncludeExcludeGroupMemberPredicateTests"] {
+    -include() Builder
+    ~specifiedExcludeShouldExcludeNestedChildren()
+    ~specifiedIncludeShouldIncludeNested()
+    ~specifiedIncludeShouldNotIncludeExcludedNested()
+    ~testWhenCamelCaseIncludeAcceptsOnlyIncluded()
+    ~testWhenEmptyIncludeAndExcludeAcceptsAll()
+    ~testWhenEmptyIncludeAndNonEmptyExcludeAcceptsAllButExclude()
+    ~testWhenExtraWhitespaceAcceptsTrimmedVersion()
+    ~testWhenHyphenCaseIncludeAcceptsOnlyIncluded()
+    ~testWhenSpecificIncludeAcceptsOnlyIncluded()
+    ~testWhenSpecifiedIncludeAndSpecifiedExcludeAcceptsAsExpected()
+    ~testWhenSpecifiedIncludeAndStarExcludeRejectsAll()
+    ~testWhenSpecifiedIncludeWithSlash()
+    ~testWhenStarIncludeAndEmptyExcludeAcceptsAll()
+    ~testWhenStarIncludeAndSpecificExcludeDoesNotAcceptExclude()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_IncludeExcludeGroupMemberPredicateTests_Builder["IncludeExcludeGroupMemberPredicateTests.Builder"] {
+    -include : String[]
+    ~Builder(include: String[])
+    -asSet(names: String[]) Set<String>
+    ~exclude() Predicate<String>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_NoSuchHealthContributorFailureAnalyzer["NoSuchHealthContributorFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: NoSuchHealthContributorException) FailureAnalysis
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_NoSuchHealthContributorFailureAnalyzerTests["NoSuchHealthContributorFailureAnalyzerTests"] {
+    -runner : ApplicationContextRunner
+    ~analyzesMissingRequiredConfiguration()
+    -createFailure() Throwable
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_OnEnabledHealthIndicatorCondition["OnEnabledHealthIndicatorCondition"] {
+    ~OnEnabledHealthIndicatorCondition()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_health_ReactiveHealthEndpointConfiguration["ReactiveHealthEndpointConfiguration"] {
+    ~reactiveHealthContributorRegistry(healthContributors: Map<String, HealthContributor>, reactiveHealthContributors: Map<String, ReactiveHealthContributor>, groups: HealthEndpointGroups) ReactiveHealthContributorRegistry
+  }
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfiguration --|> java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfiguration
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfigurationTests --|> java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfigurationTests_TestCompositeHealthContributorConfiguration --|> java_org_springframework_boot_actuate_autoconfigure_health_CompositeHealthContributorConfiguration
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfiguration --|> java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfiguration
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfigurationTests --|> java_org_springframework_boot_actuate_autoconfigure_health_AbstractCompositeHealthContributorConfigurationTests
+  java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfigurationTests_TestCompositeReactiveHealthContributorConfiguration --|> java_org_springframework_boot_actuate_autoconfigure_health_CompositeReactiveHealthContributorConfiguration
+  java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointConfiguration_HealthEndpointGroupMembershipValidator --> java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties --> java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties_Group : group
+  java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties --* java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties_Logging : logging
+  java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties --|> java_org_springframework_boot_actuate_autoconfigure_health_HealthProperties
+  java_org_springframework_boot_actuate_autoconfigure_health_HealthEndpointProperties_Group --|> java_org_springframework_boot_actuate_autoconfigure_health_HealthProperties

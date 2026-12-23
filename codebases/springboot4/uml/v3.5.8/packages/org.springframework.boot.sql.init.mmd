@@ -1,0 +1,86 @@
+classDiagram
+  class java_org_springframework_boot_sql_init_AbstractScriptDatabaseInitializer["AbstractScriptDatabaseInitializer"] {
+    <<abstract>>
+    -OPTIONAL_LOCATION_PREFIX : String
+    -resourceLoader : ResourceLoader
+    -settings : DatabaseInitializationSettings
+    #AbstractScriptDatabaseInitializer(settings: DatabaseInitializationSettings)
+    +afterPropertiesSet()
+    -applyDataScripts(locationResolver: ScriptLocationResolver) boolean
+    -applySchemaScripts(locationResolver: ScriptLocationResolver) boolean
+    -applyScripts(locations: List<String>, type: String, locationResolver: ScriptLocationResolver) boolean
+    -doGetResources(location: String, locationResolver: ScriptLocationResolver) List<Resource>
+    -getScripts(locations: List<String>, type: String, locationResolver: ScriptLocationResolver) List<Resource>
+    +initializeDatabase() boolean
+    #isEmbeddedDatabase() boolean
+    -isEnabled() boolean
+    -runScripts(resources: List<Resource>)
+    #runScripts(scripts: Scripts)
+    +setResourceLoader(resourceLoader: ResourceLoader)
+  }
+  class java_org_springframework_boot_sql_init_AbstractScriptDatabaseInitializer_ScriptLocationResolver["AbstractScriptDatabaseInitializer.ScriptLocationResolver"] {
+    -resourcePatternResolver : ResourcePatternResolver
+    ~ScriptLocationResolver(resourceLoader: ResourceLoader)
+    -resolve(location: String) List<Resource>
+  }
+  class java_org_springframework_boot_sql_init_AbstractScriptDatabaseInitializer_Scripts["AbstractScriptDatabaseInitializer.Scripts"] {
+    -continueOnError : boolean
+    -encoding : Charset
+    -resources : List<Resource>
+    -separator : String
+    +Scripts(resources: List<Resource>)
+    +continueOnError(continueOnError: boolean) Scripts
+    +encoding(encoding: Charset) Scripts
+    +getEncoding() Charset
+    +getSeparator() String
+    +isContinueOnError() boolean
+    +iterator() Iterator<Resource>
+    +separator(separator: String) Scripts
+  }
+  class java_org_springframework_boot_sql_init_AbstractScriptDatabaseInitializerTests["AbstractScriptDatabaseInitializerTests"] {
+    <<abstract>>
+    #assertDatabaseAccessed(accessed: boolean, initializer: T)
+    -assertThatDatabaseWasAccessed(initializer: T)
+    -assertThatDatabaseWasNotAccessed(initializer: T)
+    #createEmbeddedDatabaseInitializer(settings: DatabaseInitializationSettings) T
+    #createStandaloneDatabaseInitializer(settings: DatabaseInitializationSettings) T
+    #numberOfEmbeddedRows(sql: String) int
+    #numberOfStandaloneRows(sql: String) int
+    ~whenContinueOnErrorIsFalseThenInitializationFailsOnError()
+    ~whenContinueOnErrorIsTrueThenInitializationDoesNotFailOnError()
+    ~whenDatabaseIsInitializedThenSchemaAndDataScriptsAreApplied()
+    ~whenDatabaseIsInitializedWithDirectoryLocationsThenFailureIsHelpful()
+    ~whenModeIsAlwaysThenEmbeddedDatabaseIsInitialized()
+    ~whenModeIsAlwaysThenStandaloneDatabaseIsInitialized()
+    ~whenModeIsEmbeddedThenEmbeddedDatabaseIsInitialized()
+    ~whenModeIsEmbeddedThenStandaloneDatabaseIsNotInitialized()
+    ~whenModeIsNeverThenEmbeddedDatabaseIsNotInitialized()
+    ~whenModeIsNeverThenStandaloneDatabaseIsNotInitialized()
+    ~whenNoScriptsExistAtADataLocationThenInitializationFails()
+    ~whenNoScriptsExistAtASchemaLocationThenInitializationFails()
+    ~whenNoScriptsExistAtAnOptionalDataLocationThenDatabaseIsNotAccessed()
+    ~whenNoScriptsExistAtAnOptionalSchemaLocationThenDatabaseIsNotAccessed()
+  }
+  class java_org_springframework_boot_sql_init_DatabaseInitializationMode["DatabaseInitializationMode"]
+  class java_org_springframework_boot_sql_init_DatabaseInitializationSettings["DatabaseInitializationSettings"] {
+    -continueOnError : boolean
+    -dataLocations : List<String>
+    -encoding : Charset
+    -mode : DatabaseInitializationMode
+    -schemaLocations : List<String>
+    -separator : String
+    +getDataLocations() List<String>
+    +getEncoding() Charset
+    +getMode() DatabaseInitializationMode
+    +getSchemaLocations() List<String>
+    +getSeparator() String
+    +isContinueOnError() boolean
+    +setContinueOnError(continueOnError: boolean)
+    +setDataLocations(dataLocations: List<String>)
+    +setEncoding(encoding: Charset)
+    +setMode(mode: DatabaseInitializationMode)
+    +setSchemaLocations(schemaLocations: List<String>)
+    +setSeparator(separator: String)
+  }
+  java_org_springframework_boot_sql_init_AbstractScriptDatabaseInitializer --> java_org_springframework_boot_sql_init_DatabaseInitializationSettings : settings
+  java_org_springframework_boot_sql_init_DatabaseInitializationSettings --> java_org_springframework_boot_sql_init_DatabaseInitializationMode : mode

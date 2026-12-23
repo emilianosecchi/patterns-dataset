@@ -1,0 +1,51 @@
+classDiagram
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcher["ApplicationContextRequestMatcher"] {
+    <<abstract>>
+    -contextClass : Class<? extends C>
+    -initializeLock : Object
+    -initialized : boolean
+    +ApplicationContextRequestMatcher(contextClass: Class<? extends C>)
+    -getContext(webApplicationContext: WebApplicationContext) C
+    #ignoreApplicationContext(webApplicationContext: WebApplicationContext) boolean
+    #initialized(context: Supplier<C>)
+    +matches(request: HttpServletRequest) boolean
+    #matches(request: HttpServletRequest, context: Supplier<C>) boolean
+  }
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests["ApplicationContextRequestMatcherTests"] {
+    -createWebApplicationContext() StaticWebApplicationContext
+    ~createWhenContextClassIsNullShouldThrowException()
+    ~initializeAndMatchesAreNotCalledIfContextIsIgnored()
+    -join(thread: Thread)
+    ~matchesWhenCalledWithDifferentApplicationContextDoesNotCache()
+    ~matchesWhenConcurrentlyCalledWaitsForInitialize()
+    ~matchesWhenContextClassIsApplicationContextShouldProvideContext()
+    ~matchesWhenContextClassIsBeanThatDoesNotExistShouldSupplyException()
+    ~matchesWhenContextClassIsExistingBeanShouldProvideBean()
+  }
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_AssertingUncaughtExceptionHandler["ApplicationContextRequestMatcherTests.AssertingUncaughtExceptionHandler"] {
+    -ex : Throwable
+    ~assertNoExceptions()
+    +uncaughtException(thread: Thread, ex: Throwable)
+  }
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_ConcurrentApplicationContextRequestMatcher["ApplicationContextRequestMatcherTests.ConcurrentApplicationContextRequestMatcher"] {
+    -initialized : AtomicBoolean
+    ~ConcurrentApplicationContextRequestMatcher()
+    #initialized(context: Supplier<Object>)
+    #matches(request: HttpServletRequest, context: Supplier<Object>) boolean
+  }
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_ExistingBean["ApplicationContextRequestMatcherTests.ExistingBean"]
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_NewBean["ApplicationContextRequestMatcherTests.NewBean"] {
+    -bean : ExistingBean
+    ~NewBean(bean: ExistingBean)
+    ~getBean() ExistingBean
+  }
+  class java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_TestApplicationContextRequestMatcher["ApplicationContextRequestMatcherTests.TestApplicationContextRequestMatcher"] {
+    -providedContext : Supplier<C>
+    ~TestApplicationContextRequestMatcher(context: Class<? extends C>)
+    ~callMatchesAndReturnProvidedContext(context: WebApplicationContext) Supplier<C>
+    ~callMatchesAndReturnProvidedContext(request: HttpServletRequest) Supplier<C>
+    ~getProvidedContext() Supplier<C>
+    #matches(request: HttpServletRequest, context: Supplier<C>) boolean
+  }
+  java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_ConcurrentApplicationContextRequestMatcher --|> java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcher
+  java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcherTests_TestApplicationContextRequestMatcher --|> java_org_springframework_boot_security_servlet_ApplicationContextRequestMatcher

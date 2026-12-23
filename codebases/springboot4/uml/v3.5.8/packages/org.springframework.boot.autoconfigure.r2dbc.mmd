@@ -1,0 +1,272 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryBeanCreationFailureAnalyzer["ConnectionFactoryBeanCreationFailureAnalyzer"] {
+    -environment : Environment
+    ~ConnectionFactoryBeanCreationFailureAnalyzer(environment: Environment)
+    #analyze(rootFailure: Throwable, cause: ConnectionFactoryBeanCreationException) FailureAnalysis
+    -getAction(cause: ConnectionFactoryBeanCreationException) String
+    -getActiveProfiles() String
+    -getDescription(cause: ConnectionFactoryBeanCreationException) String
+    -getFailureAnalysis(cause: ConnectionFactoryBeanCreationException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryBeanCreationFailureAnalyzerTests["ConnectionFactoryBeanCreationFailureAnalyzerTests"] {
+    -environment : MockEnvironment
+    -createFailure(configuration: Class<?>) BeanCreationException
+    ~failureAnalysisIsPerformed()
+    ~failureAnalysisIsPerformedWithActiveProfiles()
+    -performAnalysis(configuration: Class<?>) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryBeanCreationFailureAnalyzerTests_TestConfiguration["ConnectionFactoryBeanCreationFailureAnalyzerTests.TestConfiguration"]
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryConfigurations["ConnectionFactoryConfigurations"] {
+    <<abstract>>
+    #createConnectionFactory(properties: R2dbcProperties, connectionDetails: R2dbcConnectionDetails, classLoader: ClassLoader, optionsCustomizers: List<ConnectionFactoryOptionsBuilderCustomizer>, decorators: List<ConnectionFactoryDecorator>) ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryConfigurations_GenericConfiguration["ConnectionFactoryConfigurations.GenericConfiguration"] {
+    ~connectionFactory(properties: R2dbcProperties, connectionDetails: ObjectProvider<R2dbcConnectionDetails>, resourceLoader: ResourceLoader, customizers: ObjectProvider<ConnectionFactoryOptionsBuilderCustomizer>, decorators: ObjectProvider<ConnectionFactoryDecorator>) ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryConfigurations_PoolConfiguration["ConnectionFactoryConfigurations.PoolConfiguration"]
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryConfigurations_PoolConfiguration_PooledConnectionFactoryConfiguration["ConnectionFactoryConfigurations.PoolConfiguration.PooledConnectionFactoryConfiguration"] {
+    ~connectionFactory(properties: R2dbcProperties, connectionDetails: ObjectProvider<R2dbcConnectionDetails>, resourceLoader: ResourceLoader, customizers: ObjectProvider<ConnectionFactoryOptionsBuilderCustomizer>, decorators: ObjectProvider<ConnectionFactoryDecorator>) ConnectionPool
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryConfigurations_PooledConnectionFactoryCondition["ConnectionFactoryConfigurations.PooledConnectionFactoryCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -hasPoolUrl(environment: Environment) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryDependentConfiguration["ConnectionFactoryDependentConfiguration"] {
+    ~r2dbcDatabaseClient(connectionFactory: ConnectionFactory) DatabaseClient
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryOptionsBuilderCustomizer["ConnectionFactoryOptionsBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryOptionsInitializer["ConnectionFactoryOptionsInitializer"] {
+    -connectionFactoryBeanCreationException(message: String, r2dbcUrl: String, embeddedDatabaseConnection: EmbeddedDatabaseConnection) ConnectionFactoryBeanCreationException
+    -determineDatabaseName(properties: R2dbcProperties) String
+    -determineEmbeddedDatabaseName(properties: R2dbcProperties) String
+    -determineEmbeddedUsername(properties: R2dbcProperties) String
+    -ifHasText(candidate: String) String
+    ~initialize(properties: R2dbcProperties, connectionDetails: R2dbcConnectionDetails, embeddedDatabaseConnection: Supplier<EmbeddedDatabaseConnection>) ConnectionFactoryOptions.Builder
+    -initializeEmbeddedOptions(properties: R2dbcProperties, embeddedDatabaseConnection: EmbeddedDatabaseConnection) Builder
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ConnectionFactoryOptionsInitializer_ConnectionFactoryBeanCreationException["ConnectionFactoryOptionsInitializer.ConnectionFactoryBeanCreationException"] {
+    -embeddedDatabaseConnection : EmbeddedDatabaseConnection
+    -url : String
+    ~ConnectionFactoryBeanCreationException(message: String, url: String, embeddedDatabaseConnection: EmbeddedDatabaseConnection)
+    ~getEmbeddedDatabaseConnection() EmbeddedDatabaseConnection
+    ~getUrl() String
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MissingR2dbcPoolDependencyException["MissingR2dbcPoolDependencyException"] {
+    ~MissingR2dbcPoolDependencyException()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MissingR2dbcPoolDependencyFailureAnalyzer["MissingR2dbcPoolDependencyFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: MissingR2dbcPoolDependencyException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MissingR2dbcPoolDependencyFailureAnalyzerTests["MissingR2dbcPoolDependencyFailureAnalyzerTests"] {
+    -failureAnalyzer : MissingR2dbcPoolDependencyFailureAnalyzer
+    ~analyzeWhenDifferentFailureShouldReturnNull()
+    ~analyzeWhenMissingR2dbcPoolDependencyShouldReturnAnalysis()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MultipleConnectionPoolConfigurationsException["MultipleConnectionPoolConfigurationsException"] {
+    ~MultipleConnectionPoolConfigurationsException()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MultipleConnectionPoolConfigurationsFailureAnalyzer["MultipleConnectionPoolConfigurationsFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: MultipleConnectionPoolConfigurationsException) FailureAnalysis
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_MultipleConnectionPoolConfigurationsFailureAnalyzerTests["MultipleConnectionPoolConfigurationsFailureAnalyzerTests"] {
+    -failureAnalyzer : MultipleConnectionPoolConfigurationsFailureAnalyzer
+    ~analyzeWhenDifferentFailureShouldReturnNull()
+    ~analyzeWhenMultipleConnectionPoolConfigurationsShouldReturnAnalysis()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_NoConnectionFactoryBeanFailureAnalyzer["NoConnectionFactoryBeanFailureAnalyzer"] {
+    -classLoader : ClassLoader
+    ~NoConnectionFactoryBeanFailureAnalyzer()
+    ~NoConnectionFactoryBeanFailureAnalyzer(classLoader: ClassLoader)
+    #analyze(rootFailure: Throwable, cause: NoSuchBeanDefinitionException) FailureAnalysis
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_NoConnectionFactoryBeanFailureAnalyzerTests["NoConnectionFactoryBeanFailureAnalyzerTests"] {
+    ~analyzeWhenNoSuchBeanDefinitionExceptionAndNoProviderShouldAnalyze()
+    ~analyzeWhenNoSuchBeanDefinitionExceptionButProviderIsAvailableShouldReturnNull()
+    ~analyzeWhenNoSuchBeanDefinitionExceptionForDifferentTypeShouldReturnNull()
+    ~analyzeWhenNotNoSuchBeanDefinitionExceptionShouldReturnNull()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_ProxyConnectionFactoryCustomizer["ProxyConnectionFactoryCustomizer"] {
+    <<interface>>
+    ~customize(builder: Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfiguration["R2dbcAutoConfiguration"] {
+    ~propertiesR2dbcConnectionDetails(properties: R2dbcProperties) PropertiesR2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfiguration_PropertiesR2dbcConnectionDetails["R2dbcAutoConfiguration.PropertiesR2dbcConnectionDetails"] {
+    -properties : R2dbcProperties
+    ~PropertiesR2dbcConnectionDetails(properties: R2dbcProperties)
+    -configureIf(optionsBuilder: Builder, originalOptions: ConnectionFactoryOptions, option: Option<T>, valueSupplier: Supplier<T>, setIf: Predicate<T>)
+    -determineDatabaseName(properties: R2dbcProperties) String
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfigurationTests["R2dbcAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~configureWithDataSourceAutoConfigurationDoesNotCreateDataSource()
+    ~configureWithInvalidUrlThrowsAppropriateException()
+    ~configureWithPoolDisabledCreateGenericConnectionFactory()
+    ~configureWithPoolEnabledCreateConnectionPool()
+    ~configureWithPoolInvokeOptionCustomizer()
+    ~configureWithPoolShouldApplyAdditionalProperties()
+    ~configureWithUrlAndDefaultDoNotOverrideDefaultTimeouts()
+    ~configureWithUrlAndPoolPropertiesApplyProperties()
+    ~configureWithUrlCreateConnectionPoolByDefault()
+    ~configureWithUrlPoolAndNoPoolPropertiesCreatesPool()
+    ~configureWithUrlPoolAndPoolPropertiesFails()
+    ~configureWithUrlPoolAndPropertyBasedPoolingDisabledFails()
+    ~configureWithUsernamePasswordAndUrlWithUserInfoUsesUserInfo()
+    ~configureWithUsernamePasswordAndUrlWithoutUserInfoUsesUsernameAndPassword()
+    ~configureWithoutPoolInvokeOptionCustomizer()
+    ~configureWithoutPoolShouldApplyAdditionalProperties()
+    ~configureWithoutSpringJdbcCreateConnectionFactory()
+    ~configureWithoutUrlAndEmbeddedCandidateFails()
+    ~configureWithoutUrlAndNoConnectionFactoryProviderBacksOff()
+    ~configureWithoutUrlAndPollPoolDisabledCreateGenericConnectionFactory()
+    ~configureWithoutUrlAndSprigJdbcCreateEmbeddedConnectionFactory()
+    ~configureWithoutUrlShouldCreateEmbeddedConnectionPoolByDefault()
+    ~databaseClientBacksOffIfSpringR2dbcIsNotAvailable()
+    ~databaseClientIsConfigured()
+    -randomDatabaseName() String
+    ~shouldUseCustomConnectionDetailsIfAvailable()
+    -type(type: Class<T>) InstanceOfAssertFactory<T, ObjectAssert<T>>
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfigurationTests_ConnectionDetailsConfiguration["R2dbcAutoConfigurationTests.ConnectionDetailsConfiguration"] {
+    ~r2dbcConnectionDetails() R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfigurationTests_CustomizerConfiguration["R2dbcAutoConfigurationTests.CustomizerConfiguration"] {
+    ~customizer() ConnectionFactoryOptionsBuilderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfigurationTests_DisableEmbeddedDatabaseClassLoader["R2dbcAutoConfigurationTests.DisableEmbeddedDatabaseClassLoader"] {
+    ~DisableEmbeddedDatabaseClassLoader()
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfigurationWithoutConnectionPoolTests["R2dbcAutoConfigurationWithoutConnectionPoolTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~configureWithoutR2dbcPoolAndPoolEnabledShouldFail()
+    ~configureWithoutR2dbcPoolAndPoolUrlShouldFail()
+    ~configureWithoutR2dbcPoolCreateGenericConnectionFactory()
+    -randomDatabaseName() String
+    -type(type: Class<T>) InstanceOfAssertFactory<T, ObjectAssert<T>>
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcConnectionDetails["R2dbcConnectionDetails"] {
+    <<interface>>
+    ~getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProperties["R2dbcProperties"] {
+    -generateUniqueName : boolean
+    -name : String
+    -password : String
+    -pool : Pool
+    -properties : Map<String, String>
+    -uniqueName : String
+    -url : String
+    -username : String
+    +determineUniqueName() String
+    +getName() String
+    +getPassword() String
+    +getPool() Pool
+    +getProperties() Map<String, String>
+    +getUrl() String
+    +getUsername() String
+    +isGenerateUniqueName() boolean
+    +setGenerateUniqueName(generateUniqueName: boolean)
+    +setName(name: String)
+    +setPassword(password: String)
+    +setUrl(url: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProperties_Pool["R2dbcProperties.Pool"] {
+    -acquireRetry : int
+    -enabled : boolean
+    -initialSize : int
+    -maxAcquireTime : Duration
+    -maxCreateConnectionTime : Duration
+    -maxIdleTime : Duration
+    -maxLifeTime : Duration
+    -maxSize : int
+    -maxValidationTime : Duration
+    -minIdle : int
+    -validationDepth : ValidationDepth
+    -validationQuery : String
+    +getAcquireRetry() int
+    +getInitialSize() int
+    +getMaxAcquireTime() Duration
+    +getMaxCreateConnectionTime() Duration
+    +getMaxIdleTime() Duration
+    +getMaxLifeTime() Duration
+    +getMaxSize() int
+    +getMaxValidationTime() Duration
+    +getMinIdle() int
+    +getValidationDepth() ValidationDepth
+    +getValidationQuery() String
+    +isEnabled() boolean
+    +setAcquireRetry(acquireRetry: int)
+    +setEnabled(enabled: boolean)
+    +setInitialSize(initialSize: int)
+    +setMaxAcquireTime(maxAcquireTime: Duration)
+    +setMaxCreateConnectionTime(maxCreateConnectionTime: Duration)
+    +setMaxIdleTime(maxIdleTime: Duration)
+    +setMaxLifeTime(maxLifeTime: Duration)
+    +setMaxSize(maxSize: int)
+    +setMaxValidationTime(maxValidationTime: Duration)
+    +setMinIdle(minIdle: int)
+    +setValidationDepth(validationDepth: ValidationDepth)
+    +setValidationQuery(validationQuery: String)
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProxyAutoConfiguration["R2dbcProxyAutoConfiguration"] {
+    ~connectionFactoryDecorator(customizers: ObjectProvider<ProxyConnectionFactoryCustomizer>) ConnectionFactoryDecorator
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProxyAutoConfigurationTests["R2dbcProxyAutoConfigurationTests"] {
+    -runner : ApplicationContextRunner
+    ~shouldApplyCustomizers()
+    ~shouldNotSupplyBeansIfR2dbcProxyIsNotOnClasspath()
+    ~shouldNotSupplyBeansIfR2dbcSpiIsNotOnClasspath()
+    ~shouldSupplyConnectionFactoryDecorator()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProxyAutoConfigurationTests_ProxyConnectionFactoryCustomizerConfig["R2dbcProxyAutoConfigurationTests.ProxyConnectionFactoryCustomizerConfig"] {
+    -called : List<String>
+    ~first() ProxyConnectionFactoryCustomizer
+    ~second() ProxyConnectionFactoryCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfiguration["R2dbcTransactionManagerAutoConfiguration"] {
+    +connectionFactoryTransactionManager(connectionFactory: ConnectionFactory) R2dbcTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfigurationTests["R2dbcTransactionManagerAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~noTransactionManager()
+    ~singleTransactionManager()
+    ~transactionManagerEnabled()
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfigurationTests_BaseConfiguration["R2dbcTransactionManagerAutoConfigurationTests.BaseConfiguration"] {
+    ~transactionalService() TransactionalService
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfigurationTests_SingleConnectionFactoryConfiguration["R2dbcTransactionManagerAutoConfigurationTests.SingleConnectionFactoryConfiguration"] {
+    ~connectionFactory() ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfigurationTests_TransactionalService["R2dbcTransactionManagerAutoConfigurationTests.TransactionalService"] {
+    <<interface>>
+    ~isTransactionActive() Mono<Boolean>
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_R2dbcTransactionManagerAutoConfigurationTests_TransactionalServiceImpl["R2dbcTransactionManagerAutoConfigurationTests.TransactionalServiceImpl"] {
+    +isTransactionActive() Mono<Boolean>
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_SimpleBindMarkerFactoryProvider["SimpleBindMarkerFactoryProvider"] {
+    +getBindMarkers(connectionFactory: ConnectionFactory) BindMarkersFactory
+    -unwrapIfNecessary(connectionFactory: ConnectionFactory) ConnectionFactory
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_SimpleConnectionFactoryProvider["SimpleConnectionFactoryProvider"] {
+    +create(connectionFactoryOptions: ConnectionFactoryOptions) ConnectionFactory
+    +getDriver() String
+    +supports(connectionFactoryOptions: ConnectionFactoryOptions) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_r2dbc_SimpleConnectionFactoryProvider_SimpleTestConnectionFactory["SimpleConnectionFactoryProvider.SimpleTestConnectionFactory"] {
+    +create() Publisher<? extends Connection>
+    +getMetadata() ConnectionFactoryMetadata
+  }
+  java_org_springframework_boot_autoconfigure_r2dbc_MissingR2dbcPoolDependencyFailureAnalyzerTests --* java_org_springframework_boot_autoconfigure_r2dbc_MissingR2dbcPoolDependencyFailureAnalyzer : failureAnalyzer
+  java_org_springframework_boot_autoconfigure_r2dbc_MultipleConnectionPoolConfigurationsFailureAnalyzerTests --* java_org_springframework_boot_autoconfigure_r2dbc_MultipleConnectionPoolConfigurationsFailureAnalyzer : failureAnalyzer
+  java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfiguration_PropertiesR2dbcConnectionDetails --> java_org_springframework_boot_autoconfigure_r2dbc_R2dbcProperties : properties
+  java_org_springframework_boot_autoconfigure_r2dbc_R2dbcAutoConfiguration_PropertiesR2dbcConnectionDetails ..|> java_org_springframework_boot_autoconfigure_r2dbc_R2dbcConnectionDetails

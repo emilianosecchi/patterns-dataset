@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_springframework_boot_deployment_AbstractDeploymentTests["AbstractDeploymentTests"] {
+    <<abstract>>
+    #DEFAULT_PORT : int
+    ~conditionalOnWarShouldBeTrue()
+    ~getContainer() WarDeploymentContainer
+    -getDeployedApplication() DeployedApplication
+    #getPort() int
+    ~health()
+    ~home()
+  }
+  class java_org_springframework_boot_deployment_AbstractDeploymentTests_DeployedApplication["AbstractDeploymentTests.DeployedApplication"] {
+    -container : WarDeploymentContainer
+    -port : int
+    ~DeployedApplication(container: WarDeploymentContainer, port: int)
+    -test(consumer: Consumer<TestRestTemplate>)
+  }
+  class java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer["AbstractDeploymentTests.WarDeploymentContainer"] {
+    ~WarDeploymentContainer(baseImage: String, deploymentLocation: String, port: int)
+    ~WarDeploymentContainer(baseImage: String, deploymentLocation: String, port: int, dockerfileCustomizer: Consumer<DockerfileBuilder>)
+    -findWarToDeploy() File
+  }
+  class java_org_springframework_boot_deployment_OpenLibertyDeploymentTests["OpenLibertyDeploymentTests"] {
+    -PORT : int
+    ~container : WarDeploymentContainer
+    ~getContainer() WarDeploymentContainer
+    #getPort() int
+  }
+  class java_org_springframework_boot_deployment_TomEEDeploymentTests["TomEEDeploymentTests"] {
+    ~container : WarDeploymentContainer
+    ~getContainer() WarDeploymentContainer
+  }
+  class java_org_springframework_boot_deployment_TomcatDeploymentTests["TomcatDeploymentTests"] {
+    ~container : WarDeploymentContainer
+    ~getContainer() WarDeploymentContainer
+  }
+  class java_org_springframework_boot_deployment_WildflyDeploymentTests["WildflyDeploymentTests"] {
+    ~container : WarDeploymentContainer
+    ~getContainer() WarDeploymentContainer
+  }
+  java_org_springframework_boot_deployment_AbstractDeploymentTests_DeployedApplication --> java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer : container
+  java_org_springframework_boot_deployment_OpenLibertyDeploymentTests --* java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer : container
+  java_org_springframework_boot_deployment_OpenLibertyDeploymentTests --|> java_org_springframework_boot_deployment_AbstractDeploymentTests
+  java_org_springframework_boot_deployment_TomEEDeploymentTests --* java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer : container
+  java_org_springframework_boot_deployment_TomEEDeploymentTests --|> java_org_springframework_boot_deployment_AbstractDeploymentTests
+  java_org_springframework_boot_deployment_TomcatDeploymentTests --* java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer : container
+  java_org_springframework_boot_deployment_TomcatDeploymentTests --|> java_org_springframework_boot_deployment_AbstractDeploymentTests
+  java_org_springframework_boot_deployment_WildflyDeploymentTests --* java_org_springframework_boot_deployment_AbstractDeploymentTests_WarDeploymentContainer : container
+  java_org_springframework_boot_deployment_WildflyDeploymentTests --|> java_org_springframework_boot_deployment_AbstractDeploymentTests

@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint["LiquibaseEndpoint"] {
+    -context : ApplicationContext
+    +LiquibaseEndpoint(context: ApplicationContext)
+    -createReport(liquibase: SpringLiquibase, factory: DatabaseFactory) LiquibaseBeanDescriptor
+    +liquibaseBeans() LiquibaseBeansDescriptor
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ChangeSetDescriptor["LiquibaseEndpoint.ChangeSetDescriptor"] {
+    -author : String
+    -changeLog : String
+    -checksum : String
+    -comments : String
+    -contexts : Set<String>
+    -dateExecuted : Instant
+    -deploymentId : String
+    -description : String
+    -execType : ExecType
+    -id : String
+    -labels : Set<String>
+    -orderExecuted : Integer
+    -tag : String
+    +ChangeSetDescriptor(ranChangeSet: RanChangeSet)
+    +getAuthor() String
+    +getChangeLog() String
+    +getChecksum() String
+    +getComments() String
+    +getContexts() Set<String>
+    +getDateExecuted() Instant
+    +getDeploymentId() String
+    +getDescription() String
+    +getExecType() ExecType
+    +getId() String
+    +getLabels() Set<String>
+    +getOrderExecuted() Integer
+    +getTag() String
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ContextExpressionDescriptor["LiquibaseEndpoint.ContextExpressionDescriptor"] {
+    -contexts : Set<String>
+    +ContextExpressionDescriptor(contexts: Set<String>)
+    +getContexts() Set<String>
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ContextLiquibaseBeansDescriptor["LiquibaseEndpoint.ContextLiquibaseBeansDescriptor"] {
+    -liquibaseBeans : Map<String, LiquibaseBeanDescriptor>
+    -parentId : String
+    -ContextLiquibaseBeansDescriptor(liquibaseBeans: Map<String, LiquibaseBeanDescriptor>, parentId: String)
+    +getLiquibaseBeans() Map<String, LiquibaseBeanDescriptor>
+    +getParentId() String
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_LiquibaseBeanDescriptor["LiquibaseEndpoint.LiquibaseBeanDescriptor"] {
+    -changeSets : List<ChangeSetDescriptor>
+    +LiquibaseBeanDescriptor(changeSets: List<ChangeSetDescriptor>)
+    +getChangeSets() List<ChangeSetDescriptor>
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_LiquibaseBeansDescriptor["LiquibaseEndpoint.LiquibaseBeansDescriptor"] {
+    -contexts : Map<String, ContextLiquibaseBeansDescriptor>
+    -LiquibaseBeansDescriptor(contexts: Map<String, ContextLiquibaseBeansDescriptor>)
+    +getContexts() Map<String, ContextLiquibaseBeansDescriptor>
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpointTests["LiquibaseEndpointTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~connectionAutoCommitPropertyIsReset()
+    -getAutoCommit(dataSource: DataSource) boolean
+    -hasEndpointWithInitializedSchema() ContextConsumer<AssertableApplicationContext>
+    ~invokeWithCustomDefaultSchema()
+    ~invokeWithCustomDefaultSchemaFailsIfItDoesNotExist()
+    ~invokeWithCustomTables()
+    ~invokeWithLiquibaseSchema()
+    ~invokeWithLiquibaseSchemaFailsIfItDoesNotExist()
+    ~liquibaseReportIsReturned()
+    ~liquibaseReportIsReturnedForContextHierarchy()
+    ~whenMultipleLiquibaseBeansArePresentChangeSetsAreCorrectlyReportedForEachBean()
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpointTests_Config["LiquibaseEndpointTests.Config"] {
+    ~endpoint(context: ApplicationContext) LiquibaseEndpoint
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpointTests_DataSourceWithSchemaConfiguration["LiquibaseEndpointTests.DataSourceWithSchemaConfiguration"] {
+    ~dataSource() DataSource
+  }
+  class java_org_springframework_boot_actuate_liquibase_LiquibaseEndpointTests_MultipleDataSourceLiquibaseConfiguration["LiquibaseEndpointTests.MultipleDataSourceLiquibaseConfiguration"] {
+    -createEmbeddedDatabase() DataSource
+    -createSpringLiquibase(changeLog: String, dataSource: DataSource) SpringLiquibase
+    ~dataSource() DataSource
+    ~dataSourceBackup() DataSource
+    ~liquibase(dataSource: DataSource) SpringLiquibase
+    ~liquibaseBackup(dataSourceBackup: DataSource) SpringLiquibase
+  }
+  java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ContextLiquibaseBeansDescriptor --> java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_LiquibaseBeanDescriptor : liquibaseBeans
+  java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_LiquibaseBeanDescriptor --> java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ChangeSetDescriptor : changeSets
+  java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_LiquibaseBeansDescriptor --> java_org_springframework_boot_actuate_liquibase_LiquibaseEndpoint_ContextLiquibaseBeansDescriptor : contexts

@@ -1,0 +1,142 @@
+classDiagram
+  class java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploader["ClassPathChangeUploader"] {
+    -TYPE_MAPPINGS : Map<ChangedFile.Type, ClassLoaderFile.Kind>
+    -logger : Log
+    -requestFactory : ClientHttpRequestFactory
+    -uri : URI
+    +ClassPathChangeUploader(url: String, requestFactory: ClientHttpRequestFactory)
+    -asClassLoaderFile(changedFile: ChangedFile) ClassLoaderFile
+    -getClassLoaderFiles(event: ClassPathChangedEvent) ClassLoaderFiles
+    -logUpload(event: ClassPathChangedEvent)
+    +onApplicationEvent(event: ClassPathChangedEvent)
+    -performUpload(bytes: byte[], event: ClassPathChangedEvent)
+    -serialize(classLoaderFiles: ClassLoaderFiles) byte[]
+  }
+  class java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploaderTests["ClassPathChangeUploaderTests"] {
+    -requestFactory : MockClientHttpRequestFactory
+    -uploader : ClassPathChangeUploader
+    -assertClassFile(file: ClassLoaderFile, content: String, kind: Kind)
+    -createClassPathChangedEvent(sourceDirectory: File) ClassPathChangedEvent
+    -createFile(sourceDirectory: File, name: String) File
+    -deserialize(bytes: byte[]) ClassLoaderFiles
+    ~requestFactoryMustNotBeNull()
+    ~retriesOnSocketException(sourceDirectory: File)
+    ~sendsClassLoaderFiles(sourceDirectory: File)
+    ~setup()
+    ~urlMustNotBeEmpty()
+    ~urlMustNotBeMalformed()
+    ~urlMustNotBeNull()
+    -verifyUploadRequest(sourceDirectory: File, request: MockClientHttpRequest)
+  }
+  class java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTrigger["DelayedLiveReloadTrigger"] {
+    -SHUTDOWN_TIME : long
+    -SLEEP_TIME : long
+    -TIMEOUT : long
+    -liveReloadServer : OptionalLiveReloadServer
+    -logger : Log
+    -requestFactory : ClientHttpRequestFactory
+    -shutdownTime : long
+    -sleepTime : long
+    -timeout : long
+    -uri : URI
+    ~DelayedLiveReloadTrigger(liveReloadServer: OptionalLiveReloadServer, requestFactory: ClientHttpRequestFactory, url: String)
+    -createRequest() ClientHttpRequest
+    -isUp() boolean
+    +run()
+    #setTimings(shutdown: long, sleep: long, timeout: long)
+  }
+  class java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTriggerTests["DelayedLiveReloadTriggerTests"] {
+    -URL : String
+    -errorRequest : ClientHttpRequest
+    -errorResponse : ClientHttpResponse
+    -liveReloadServer : OptionalLiveReloadServer
+    -okRequest : ClientHttpRequest
+    -okResponse : ClientHttpResponse
+    -requestFactory : ClientHttpRequestFactory
+    -trigger : DelayedLiveReloadTrigger
+    ~liveReloadServerMustNotBeNull()
+    ~requestFactoryMustNotBeNull()
+    ~setup()
+    ~timeout()
+    ~triggerReloadOnStatus()
+    ~urlMustNotBeEmpty()
+    ~urlMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptor["HttpHeaderInterceptor"] {
+    -name : String
+    -value : String
+    +HttpHeaderInterceptor(name: String, value: String)
+    +intercept(request: HttpRequest, body: byte[], execution: ClientHttpRequestExecution) ClientHttpResponse
+  }
+  class java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptorTests["HttpHeaderInterceptorTests"] {
+    -body : byte[]
+    -execution : ClientHttpRequestExecution
+    -httpRequest : MockHttpServletRequest
+    -interceptor : HttpHeaderInterceptor
+    -name : String
+    -request : HttpRequest
+    -response : ClientHttpResponse
+    -value : String
+    ~constructorEmptyHeaderName()
+    ~constructorEmptyHeaderValue()
+    ~constructorNullHeaderName()
+    ~constructorNullHeaderValue()
+    ~intercept()
+    ~setup()
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration["RemoteClientConfiguration"] {
+    -logger : Log
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    +RemoteClientConfiguration(properties: DevToolsProperties)
+    +afterPropertiesSet()
+    +clientHttpRequestFactory() ClientHttpRequestFactory
+    -getSecurityInterceptor() ClientHttpRequestInterceptor
+    -logWarnings()
+    +propertySourcesPlaceholderConfigurer() PropertySourcesPlaceholderConfigurer
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration_LiveReloadConfiguration["RemoteClientConfiguration.LiveReloadConfiguration"] {
+    -clientHttpRequestFactory : ClientHttpRequestFactory
+    -executor : ExecutorService
+    -properties : DevToolsProperties
+    -remoteUrl : String
+    ~LiveReloadConfiguration(properties: DevToolsProperties, clientHttpRequestFactory: ClientHttpRequestFactory, remoteUrl: String)
+    ~getExecutor() ExecutorService
+    ~liveReloadServer() LiveReloadServer
+    ~liveReloadTriggeringClassPathChangedEventListener(optionalLiveReloadServer: OptionalLiveReloadServer) ApplicationListener<ClassPathChangedEvent>
+    ~optionalLiveReloadServer(liveReloadServer: ObjectProvider<LiveReloadServer>) OptionalLiveReloadServer
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfiguration_RemoteRestartClientConfiguration["RemoteClientConfiguration.RemoteRestartClientConfiguration"] {
+    -properties : DevToolsProperties
+    ~RemoteRestartClientConfiguration(properties: DevToolsProperties)
+    ~classPathChangeUploader(requestFactory: ClientHttpRequestFactory, remoteUrl: String) ClassPathChangeUploader
+    ~classPathFileSystemWatcher(fileSystemWatcherFactory: FileSystemWatcherFactory, classPathRestartStrategy: ClassPathRestartStrategy) ClassPathFileSystemWatcher
+    ~classPathRestartStrategy() ClassPathRestartStrategy
+    ~getFileSystemWatcherFactory() FileSystemWatcherFactory
+    -newFileSystemWatcher() FileSystemWatcher
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfigurationTests["RemoteClientConfigurationTests"] {
+    -clientContext : AnnotationConfigApplicationContext
+    -context : AnnotationConfigServletWebServerApplicationContext
+    ~cleanup()
+    -configure()
+    -configure(remoteUrl: String, setSecret: boolean)
+    ~doesntWarnIfUsingHttps(output: CapturedOutput)
+    ~failIfNoSecret()
+    ~liveReloadDisabled()
+    ~liveReloadOnClassPathChanged()
+    ~remoteRestartDisabled()
+    ~warnIfNotHttps(output: CapturedOutput)
+    ~warnIfRestartDisabled(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfigurationTests_ClientConfig["RemoteClientConfigurationTests.ClientConfig"] {
+    ~liveReloadServer() LiveReloadServer
+  }
+  class java_org_springframework_boot_devtools_remote_client_RemoteClientConfigurationTests_Config["RemoteClientConfigurationTests.Config"] {
+    ~dispatcher() Dispatcher
+    ~dispatcherFilter() DispatcherFilter
+    ~tomcat() TomcatServletWebServerFactory
+  }
+  java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploaderTests --> java_org_springframework_boot_devtools_remote_client_ClassPathChangeUploader : uploader
+  java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTriggerTests --> java_org_springframework_boot_devtools_remote_client_DelayedLiveReloadTrigger : trigger
+  java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptorTests --> java_org_springframework_boot_devtools_remote_client_HttpHeaderInterceptor : interceptor

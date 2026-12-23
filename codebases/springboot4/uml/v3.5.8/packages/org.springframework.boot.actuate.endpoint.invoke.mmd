@@ -1,0 +1,44 @@
+classDiagram
+  class java_org_springframework_boot_actuate_endpoint_invoke_MissingParametersException["MissingParametersException"] {
+    -missingParameters : Set<OperationParameter>
+    +MissingParametersException(missingParameters: Set<OperationParameter>)
+    +getMissingParameters() Set<OperationParameter>
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_OperationInvoker["OperationInvoker"] {
+    <<interface>>
+    ~invoke(context: InvocationContext) Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_OperationInvokerAdvisor["OperationInvokerAdvisor"] {
+    <<interface>>
+    ~apply(endpointId: EndpointId, operationType: OperationType, parameters: OperationParameters, invoker: OperationInvoker) OperationInvoker
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_OperationParameter["OperationParameter"] {
+    <<interface>>
+    ~getAnnotation(annotation: Class<T>) T
+    ~getName() String
+    ~getType() Class<?>
+    ~isMandatory() boolean
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_OperationParameters["OperationParameters"] {
+    <<interface>>
+    ~get(index: int) OperationParameter
+    ~getParameterCount() int
+    ~hasMandatoryParameter() boolean
+    ~hasParameters() boolean
+    ~stream() Stream<OperationParameter>
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_ParameterMappingException["ParameterMappingException"] {
+    -parameter : OperationParameter
+    -value : Object
+    +ParameterMappingException(parameter: OperationParameter, value: Object, cause: Throwable)
+    +getParameter() OperationParameter
+    +getValue() Object
+  }
+  class java_org_springframework_boot_actuate_endpoint_invoke_ParameterValueMapper["ParameterValueMapper"] {
+    <<interface>>
+    ~NONE : ParameterValueMapper
+    ~mapParameterValue(parameter: OperationParameter, value: Object) Object
+  }
+  java_org_springframework_boot_actuate_endpoint_invoke_MissingParametersException --> java_org_springframework_boot_actuate_endpoint_invoke_OperationParameter : missingParameters
+  java_org_springframework_boot_actuate_endpoint_invoke_ParameterMappingException --> java_org_springframework_boot_actuate_endpoint_invoke_OperationParameter : parameter
+  java_org_springframework_boot_actuate_endpoint_invoke_ParameterValueMapper --> java_org_springframework_boot_actuate_endpoint_invoke_ParameterValueMapper : NONE

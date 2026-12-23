@@ -1,0 +1,132 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointAutoConfiguration["LogFileWebEndpointAutoConfiguration"] {
+    +logFileWebEndpoint(logFile: ObjectProvider<LogFile>, properties: LogFileWebEndpointProperties) LogFileWebEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointAutoConfiguration_LogFileCondition["LogFileWebEndpointAutoConfiguration.LogFileCondition"] {
+    -getLogFileConfig(environment: Environment, configName: String) String
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointAutoConfigurationTests["LogFileWebEndpointAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~logFileWebEndpointCanBeDisabled()
+    ~logFileWebEndpointIsAutoConfiguredWhenExternalFileIsSet()
+    ~logFileWebEndpointUsesConfiguredExternalFile(temp: Path)
+    ~runWhenLoggingFileIsSetAndExposedShouldHaveEndpointBean()
+    ~runWhenLoggingFileIsSetAndNotExposedShouldNotHaveEndpointBean()
+    ~runWhenLoggingPathIsSetAndExposedShouldHaveEndpointBean()
+    ~runWhenLoggingPathIsSetAndNotExposedShouldNotHaveEndpointBean()
+    ~runWithOnlyExposedShouldNotHaveEndpointBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointDocumentationTests["LogFileWebEndpointDocumentationTests"] {
+    ~logFile()
+    ~logFileRange()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointDocumentationTests_TestConfiguration["LogFileWebEndpointDocumentationTests.TestConfiguration"] {
+    ~endpoint() LogFileWebEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LogFileWebEndpointProperties["LogFileWebEndpointProperties"] {
+    -externalFile : File
+    +getExternalFile() File
+    +setExternalFile(externalFile: File)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointAutoConfiguration["LoggersEndpointAutoConfiguration"] {
+    +loggersEndpoint(loggingSystem: LoggingSystem, springBootLoggerGroups: ObjectProvider<LoggerGroups>) LoggersEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointAutoConfiguration_OnEnabledLoggingSystemCondition["LoggersEndpointAutoConfiguration.OnEnabledLoggingSystemCondition"] {
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointAutoConfigurationTests["LoggersEndpointAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~runShouldHaveEndpointBean()
+    ~runWhenEnabledPropertyIsFalseShouldNotHaveEndpointBean()
+    ~runWhenNotExposedShouldNotHaveEndpointBean()
+    ~runWithNoneLoggingSystemShouldNotHaveEndpointBean()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointAutoConfigurationTests_LoggingConfiguration["LoggersEndpointAutoConfigurationTests.LoggingConfiguration"] {
+    ~loggingSystem() LoggingSystem
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointDocumentationTests["LoggersEndpointDocumentationTests"] {
+    -groupLevelFields : List<FieldDescriptor>
+    -levelFields : List<FieldDescriptor>
+    -loggerGroups : LoggerGroups
+    -loggingSystem : LoggingSystem
+    ~allLoggers()
+    ~clearLogLevel()
+    ~logger()
+    ~loggerGroups()
+    -resetLogger()
+    ~setLogLevel()
+    ~setLogLevelOfLoggerGroup()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_LoggersEndpointDocumentationTests_TestConfiguration["LoggersEndpointDocumentationTests.TestConfiguration"] {
+    ~endpoint(loggingSystem: LoggingSystem, groups: LoggerGroups) LoggersEndpoint
+    -getLoggerGroups() Map<String, List<String>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OnEnabledLoggingExportCondition["OnEnabledLoggingExportCondition"] {
+    -EXPORTER_PROPERTY : String
+    -GLOBAL_PROPERTY : String
+    -getExporterName(metadata: AnnotatedTypeMetadata) String
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OnEnabledLoggingExportConditionTests["OnEnabledLoggingExportConditionTests"] {
+    -GLOBAL_PROPERTY_NAME : String
+    -OTLP_PROPERTY_NAME : String
+    ~exporterPropertyShouldOverrideGlobalPropertyIfFalse()
+    ~exporterPropertyShouldOverrideGlobalPropertyIfTrue()
+    -mockConditionContext() ConditionContext
+    -mockConditionContext(properties: Map<String, String>) ConditionContext
+    -mockMetadata(exporter: String) AnnotatedTypeMetadata
+    ~shouldMatchIfExporterPropertyIsTrue()
+    ~shouldMatchIfGlobalPropertyIsTrue()
+    ~shouldMatchIfNoPropertyIsSet()
+    ~shouldNotMatchIfExporterPropertyIsFalse()
+    ~shouldNotMatchIfGlobalPropertyIsFalse()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfiguration["OpenTelemetryLoggingAutoConfiguration"] {
+    ~batchLogRecordProcessor(logRecordExporters: ObjectProvider<LogRecordExporter>) BatchLogRecordProcessor
+    ~otelSdkLoggerProvider(resource: Resource, logRecordProcessors: ObjectProvider<LogRecordProcessor>, customizers: ObjectProvider<SdkLoggerProviderBuilderCustomizer>) SdkLoggerProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests["OpenTelemetryLoggingAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~OpenTelemetryLoggingAutoConfigurationTests()
+    ~shouldAllowMultipleLogRecordExporters()
+    ~shouldAllowMultipleLogRecordProcessorsInAdditionToBatchLogRecordProcessor()
+    ~shouldAllowMultipleSdkLoggerProviderBuilderCustomizers()
+    ~shouldBackOffOnCustomBeans()
+    ~shouldNotSupplyBeansIfDependencyIsMissing(packageName: String)
+    ~shouldSupplyBeans()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_CustomConfig["OpenTelemetryLoggingAutoConfigurationTests.CustomConfig"] {
+    +customBatchLogRecordProcessor() BatchLogRecordProcessor
+    +customSdkLoggerProvider() SdkLoggerProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_MultipleLogRecordExportersConfig["OpenTelemetryLoggingAutoConfigurationTests.MultipleLogRecordExportersConfig"] {
+    +customLogRecordExporter1() LogRecordExporter
+    +customLogRecordExporter2() LogRecordExporter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_MultipleLogRecordProcessorsConfig["OpenTelemetryLoggingAutoConfigurationTests.MultipleLogRecordProcessorsConfig"] {
+    +customLogRecordProcessor1() LogRecordProcessor
+    +customLogRecordProcessor2() LogRecordProcessor
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_MultipleSdkLoggerProviderBuilderCustomizersConfig["OpenTelemetryLoggingAutoConfigurationTests.MultipleSdkLoggerProviderBuilderCustomizersConfig"] {
+    +customSdkLoggerProviderBuilderCustomizer1() SdkLoggerProviderBuilderCustomizer
+    +customSdkLoggerProviderBuilderCustomizer2() SdkLoggerProviderBuilderCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_NoopLogRecordExporter["OpenTelemetryLoggingAutoConfigurationTests.NoopLogRecordExporter"] {
+    +export(logs: Collection<LogRecordData>) CompletableResultCode
+    +flush() CompletableResultCode
+    +shutdown() CompletableResultCode
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_NoopLogRecordProcessor["OpenTelemetryLoggingAutoConfigurationTests.NoopLogRecordProcessor"] {
+    +onEmit(context: Context, logRecord: ReadWriteLogRecord)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_NoopSdkLoggerProviderBuilderCustomizer["OpenTelemetryLoggingAutoConfigurationTests.NoopSdkLoggerProviderBuilderCustomizer"] {
+    ~called : AtomicInteger
+    ~called() int
+    +customize(builder: SdkLoggerProviderBuilder)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_logging_SdkLoggerProviderBuilderCustomizer["SdkLoggerProviderBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: SdkLoggerProviderBuilder)
+  }
+  java_org_springframework_boot_actuate_autoconfigure_logging_OpenTelemetryLoggingAutoConfigurationTests_NoopSdkLoggerProviderBuilderCustomizer ..|> java_org_springframework_boot_actuate_autoconfigure_logging_SdkLoggerProviderBuilderCustomizer

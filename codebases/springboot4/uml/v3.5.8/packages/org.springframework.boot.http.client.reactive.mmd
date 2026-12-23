@@ -1,0 +1,195 @@
+classDiagram
+  class java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder["AbstractClientHttpConnectorBuilder"] {
+    <<abstract>>
+    -customizers : List<Consumer<T>>
+    #AbstractClientHttpConnectorBuilder(customizers: List<Consumer<T>>)
+    #asHttpClientSettings(settings: ClientHttpConnectorSettings) HttpClientSettings
+    +build(settings: ClientHttpConnectorSettings) T
+    #createClientHttpConnector(settings: ClientHttpConnectorSettings) T
+    #getCustomizers() List<Consumer<T>>
+    -merge(list: Collection<E>, additional: Collection<? extends E>) List<E>
+    #mergedCustomizers(customizer: Consumer<T>) List<Consumer<T>>
+    #mergedCustomizers(customizers: Collection<Consumer<T>>) List<Consumer<T>>
+  }
+  class java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests["AbstractClientHttpConnectorBuilderTests"] {
+    <<abstract>>
+    -ALWAYS_FOUND : Function<HttpMethod, HttpStatus>
+    -builder : ClientHttpConnectorBuilder<T>
+    -connectorType : Class<T>
+    ~AbstractClientHttpConnectorBuilderTests(connectorType: Class<T>, builder: ClientHttpConnectorBuilder<T>)
+    ~buildReturnsConnectorOfExpectedType()
+    ~buildWhenHadReadTimeout()
+    ~buildWhenHasConnectTimeout()
+    #connectTimeout(connector: T) long
+    ~connectWithSslBundle(httpMethod: String)
+    ~connectWithSslBundleAndOptionsMismatch(httpMethod: String)
+    -createRequest(httpMethod: HttpMethod, uri: URI) ClientRequest
+    -createRequest(httpMethod: String, uri: URI) ClientRequest
+    #getExpectedRedirect(httpMethod: HttpMethod) HttpStatus
+    -getResponse(connector: ClientHttpConnector, request: ClientRequest) ClientResponse
+    #readTimeout(connector: T) long
+    ~redirectDefault(httpMethod: String)
+    ~redirectDontFollow(httpMethod: String)
+    ~redirectFollow(httpMethod: String)
+    -ssl() Ssl
+    #sslBundle() SslBundle
+    #sslBundle(sslOptions: SslOptions) SslBundle
+    #testRedirect(settings: ClientHttpConnectorSettings, httpMethod: HttpMethod, expectedStatusForMethod: Function<HttpMethod, HttpStatus>)
+  }
+  class java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests_TestServlet["AbstractClientHttpConnectorBuilderTests.TestServlet"] {
+    +service(req: HttpServletRequest, res: HttpServletResponse)
+  }
+  class java_org_springframework_boot_http_client_reactive_ClientHttpConnectorBuilder["ClientHttpConnectorBuilder"] {
+    <<interface>>
+    ~build() T
+    ~build(settings: ClientHttpConnectorSettings) T
+    ~detect() ClientHttpConnectorBuilder<? extends ClientHttpConnector>
+    ~detect(classLoader: ClassLoader) ClientHttpConnectorBuilder<? extends ClientHttpConnector>
+    ~httpComponents() HttpComponentsClientHttpConnectorBuilder
+    ~jdk() JdkClientHttpConnectorBuilder
+    ~jetty() JettyClientHttpConnectorBuilder
+    ~of(clientHttpConnectorType: Class<T>) ClientHttpConnectorBuilder<T>
+    ~reactor() ReactorClientHttpConnectorBuilder
+    ~withCustomizer(customizer: Consumer<T>) ClientHttpConnectorBuilder<T>
+    ~withCustomizers(customizers: Collection<Consumer<T>>) ClientHttpConnectorBuilder<T>
+  }
+  class java_org_springframework_boot_http_client_reactive_ClientHttpConnectorBuilderTests["ClientHttpConnectorBuilderTests"] {
+    ~detectWhenHttpComponents()
+    ~detectWhenJdk()
+    ~detectWhenJetty()
+    ~detectWhenReactor()
+    ~httpComponentsReturnsHttpComponentsFactoryBuilder()
+    ~jdkReturnsJdkFactoryBuilder()
+    ~jettyReturnsJettyFactoryBuilder()
+    ~ofWhenExactlyClientHttpRequestFactoryTypeThrowsException()
+    ~ofWhenHttpComponentsFactoryReturnsHttpComponentsFactoryBuilder()
+    ~ofWhenJdkFactoryReturnsJdkFactoryBuilder()
+    ~ofWhenJettyFactoryReturnsReactorFactoryBuilder()
+    ~ofWhenReactorFactoryReturnsReactorFactoryBuilder()
+    ~ofWhenUnknownTypeThrowsException()
+    ~reactorReturnsReactorFactoryBuilder()
+    -setJdkReadTimeout(factory: JdkClientHttpConnector)
+    ~withCustomizerAppliesCustomizers()
+    ~withCustomizersAppliesCustomizers()
+  }
+  class java_org_springframework_boot_http_client_reactive_ClientHttpConnectorBuilderTests_TestClientHttpConnector["ClientHttpConnectorBuilderTests.TestClientHttpConnector"] {
+    +connect(method: HttpMethod, uri: URI, requestCallback: Function<? super ClientHttpRequest, Mono<Void>>) Mono<ClientHttpResponse>
+  }
+  class java_org_springframework_boot_http_client_reactive_ClientHttpConnectorSettings["ClientHttpConnectorSettings"] {
+    -connectTimeout : Duration
+    -defaults : ClientHttpConnectorSettings
+    -readTimeout : Duration
+    -redirects : HttpRedirects
+    -sslBundle : SslBundle
+    +defaults() ClientHttpConnectorSettings
+    +ofSslBundle(sslBundle: SslBundle) ClientHttpConnectorSettings
+    +withConnectTimeout(connectTimeout: Duration) ClientHttpConnectorSettings
+    +withReadTimeout(readTimeout: Duration) ClientHttpConnectorSettings
+    +withRedirects(redirects: HttpRedirects) ClientHttpConnectorSettings
+    +withSslBundle(sslBundle: SslBundle) ClientHttpConnectorSettings
+    +withTimeouts(connectTimeout: Duration, readTimeout: Duration) ClientHttpConnectorSettings
+  }
+  class java_org_springframework_boot_http_client_reactive_HttpComponentsClientHttpConnectorBuilder["HttpComponentsClientHttpConnectorBuilder"] {
+    -httpClientBuilder : HttpComponentsHttpAsyncClientBuilder
+    ~HttpComponentsClientHttpConnectorBuilder()
+    -HttpComponentsClientHttpConnectorBuilder(customizers: List<Consumer<HttpComponentsClientHttpConnector>>, httpClientBuilder: HttpComponentsHttpAsyncClientBuilder)
+    #createClientHttpConnector(settings: ClientHttpConnectorSettings) HttpComponentsClientHttpConnector
+    +withConnectionConfigCustomizer(connectionConfigCustomizer: Consumer<ConnectionConfig.Builder>) HttpComponentsClientHttpConnectorBuilder
+    +withConnectionManagerCustomizer(connectionManagerCustomizer: Consumer<PoolingAsyncClientConnectionManagerBuilder>) HttpComponentsClientHttpConnectorBuilder
+    +withDefaultRequestConfigCustomizer(defaultRequestConfigCustomizer: Consumer<RequestConfig.Builder>) HttpComponentsClientHttpConnectorBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpAsyncClientBuilder>) HttpComponentsClientHttpConnectorBuilder
+    +withTlsSocketStrategyFactory(tlsStrategyFactory: Function<SslBundle, TlsStrategy>) HttpComponentsClientHttpConnectorBuilder
+  }
+  class java_org_springframework_boot_http_client_reactive_HttpComponentsClientHttpConnectorBuilder_Classes["HttpComponentsClientHttpConnectorBuilder.Classes"] {
+    ~HTTP_CLIENTS : String
+    ~REACTIVE_RESPONSE_CONSUMER : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_reactive_HttpComponentsClientHttpConnectorBuilderTests["HttpComponentsClientHttpConnectorBuilderTests"] {
+    ~HttpComponentsClientHttpConnectorBuilderTests()
+    #connectTimeout(connector: HttpComponentsClientHttpConnector) long
+    -getConnectorConfig(connector: HttpComponentsClientHttpConnector) ConnectionConfig
+    #readTimeout(connector: HttpComponentsClientHttpConnector) long
+    ~withCustomizers()
+    ~withTlsSocketStrategyFactory()
+  }
+  class java_org_springframework_boot_http_client_reactive_JdkClientHttpConnectorBuilder["JdkClientHttpConnectorBuilder"] {
+    -httpClientBuilder : JdkHttpClientBuilder
+    ~JdkClientHttpConnectorBuilder()
+    -JdkClientHttpConnectorBuilder(customizers: List<Consumer<JdkClientHttpConnector>>, httpClientBuilder: JdkHttpClientBuilder)
+    #createClientHttpConnector(settings: ClientHttpConnectorSettings) JdkClientHttpConnector
+    +withCustomizer(customizer: Consumer<JdkClientHttpConnector>) JdkClientHttpConnectorBuilder
+    +withCustomizers(customizers: Collection<Consumer<JdkClientHttpConnector>>) JdkClientHttpConnectorBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpClient.Builder>) JdkClientHttpConnectorBuilder
+  }
+  class java_org_springframework_boot_http_client_reactive_JdkClientHttpConnectorBuilder_Classes["JdkClientHttpConnectorBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_reactive_JdkClientHttpConnectorBuilderTests["JdkClientHttpConnectorBuilderTests"] {
+    ~JdkClientHttpConnectorBuilderTests()
+    #connectTimeout(connector: JdkClientHttpConnector) long
+    #readTimeout(connector: JdkClientHttpConnector) long
+    ~withCustomizers()
+  }
+  class java_org_springframework_boot_http_client_reactive_JettyClientHttpConnectorBuilder["JettyClientHttpConnectorBuilder"] {
+    -httpClientBuilder : JettyHttpClientBuilder
+    ~JettyClientHttpConnectorBuilder()
+    -JettyClientHttpConnectorBuilder(customizers: List<Consumer<JettyClientHttpConnector>>, httpClientBuilder: JettyHttpClientBuilder)
+    #createClientHttpConnector(settings: ClientHttpConnectorSettings) JettyClientHttpConnector
+    +withClientConnectorCustomizerCustomizer(clientConnectorCustomizerCustomizer: Consumer<ClientConnector>) JettyClientHttpConnectorBuilder
+    +withCustomizer(customizer: Consumer<JettyClientHttpConnector>) JettyClientHttpConnectorBuilder
+    +withCustomizers(customizers: Collection<Consumer<JettyClientHttpConnector>>) JettyClientHttpConnectorBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: Consumer<HttpClient>) JettyClientHttpConnectorBuilder
+    +withHttpClientTransportCustomizer(httpClientTransportCustomizer: Consumer<HttpClientTransport>) JettyClientHttpConnectorBuilder
+  }
+  class java_org_springframework_boot_http_client_reactive_JettyClientHttpConnectorBuilder_Classes["JettyClientHttpConnectorBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~REACTIVE_REQUEST : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_reactive_JettyClientHttpConnectorBuilderTests["JettyClientHttpConnectorBuilderTests"] {
+    ~JettyClientHttpConnectorBuilderTests()
+    #connectTimeout(connector: JettyClientHttpConnector) long
+    #readTimeout(connector: JettyClientHttpConnector) long
+    ~withCustomizers()
+  }
+  class java_org_springframework_boot_http_client_reactive_ReactorClientHttpConnectorBuilder["ReactorClientHttpConnectorBuilder"] {
+    -httpClientBuilder : ReactorHttpClientBuilder
+    ~ReactorClientHttpConnectorBuilder()
+    -ReactorClientHttpConnectorBuilder(customizers: List<Consumer<ReactorClientHttpConnector>>, httpClientBuilder: ReactorHttpClientBuilder)
+    #createClientHttpConnector(settings: ClientHttpConnectorSettings) ReactorClientHttpConnector
+    +withCustomizer(customizer: Consumer<ReactorClientHttpConnector>) ReactorClientHttpConnectorBuilder
+    +withCustomizers(customizers: Collection<Consumer<ReactorClientHttpConnector>>) ReactorClientHttpConnectorBuilder
+    +withHttpClientCustomizer(httpClientCustomizer: UnaryOperator<HttpClient>) ReactorClientHttpConnectorBuilder
+    +withHttpClientFactory(factory: Supplier<HttpClient>) ReactorClientHttpConnectorBuilder
+    +withReactorResourceFactory(reactorResourceFactory: ReactorResourceFactory) ReactorClientHttpConnectorBuilder
+  }
+  class java_org_springframework_boot_http_client_reactive_ReactorClientHttpConnectorBuilder_Classes["ReactorClientHttpConnectorBuilder.Classes"] {
+    ~HTTP_CLIENT : String
+    ~present(classLoader: ClassLoader) boolean
+  }
+  class java_org_springframework_boot_http_client_reactive_ReactorClientHttpConnectorBuilderTests["ReactorClientHttpConnectorBuilderTests"] {
+    ~ReactorClientHttpConnectorBuilderTests()
+    #connectTimeout(connector: ReactorClientHttpConnector) long
+    #readTimeout(connector: ReactorClientHttpConnector) long
+    ~withCustomizers()
+    ~withHttpClientFactory()
+    ~withReactorResourceFactory()
+  }
+  class java_org_springframework_boot_http_client_reactive_TestCustomizer["TestCustomizer"] {
+    -called : boolean
+    +accept(t: T)
+    ~assertCalled()
+  }
+  java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder ..|> java_org_springframework_boot_http_client_reactive_ClientHttpConnectorBuilder
+  java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests --> java_org_springframework_boot_http_client_reactive_ClientHttpConnectorBuilder : builder
+  java_org_springframework_boot_http_client_reactive_ClientHttpConnectorSettings --* java_org_springframework_boot_http_client_reactive_ClientHttpConnectorSettings : defaults
+  java_org_springframework_boot_http_client_reactive_HttpComponentsClientHttpConnectorBuilder --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder
+  java_org_springframework_boot_http_client_reactive_HttpComponentsClientHttpConnectorBuilderTests --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests
+  java_org_springframework_boot_http_client_reactive_JdkClientHttpConnectorBuilder --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder
+  java_org_springframework_boot_http_client_reactive_JdkClientHttpConnectorBuilderTests --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests
+  java_org_springframework_boot_http_client_reactive_JettyClientHttpConnectorBuilder --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder
+  java_org_springframework_boot_http_client_reactive_JettyClientHttpConnectorBuilderTests --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests
+  java_org_springframework_boot_http_client_reactive_ReactorClientHttpConnectorBuilder --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilder
+  java_org_springframework_boot_http_client_reactive_ReactorClientHttpConnectorBuilderTests --|> java_org_springframework_boot_http_client_reactive_AbstractClientHttpConnectorBuilderTests

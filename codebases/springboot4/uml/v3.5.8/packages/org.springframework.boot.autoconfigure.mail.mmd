@@ -1,0 +1,113 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_mail_MailProperties["MailProperties"] {
+    -DEFAULT_CHARSET : Charset
+    -defaultEncoding : Charset
+    -host : String
+    -jndiName : String
+    -password : String
+    -port : Integer
+    -properties : Map<String, String>
+    -protocol : String
+    -ssl : Ssl
+    -username : String
+    +getDefaultEncoding() Charset
+    +getHost() String
+    +getJndiName() String
+    +getPassword() String
+    +getPort() Integer
+    +getProperties() Map<String, String>
+    +getProtocol() String
+    +getSsl() Ssl
+    +getUsername() String
+    +setDefaultEncoding(defaultEncoding: Charset)
+    +setHost(host: String)
+    +setJndiName(jndiName: String)
+    +setPassword(password: String)
+    +setPort(port: Integer)
+    +setProtocol(protocol: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailProperties_Ssl["MailProperties.Ssl"] {
+    -bundle : String
+    -enabled : boolean
+    +getBundle() String
+    +isEnabled() boolean
+    +setBundle(bundle: String)
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration["MailSenderAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition["MailSenderAutoConfiguration.MailSenderCondition"] {
+    ~MailSenderCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition_HostProperty["MailSenderAutoConfiguration.MailSenderCondition.HostProperty"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfiguration_MailSenderCondition_JndiNameProperty["MailSenderAutoConfiguration.MailSenderCondition.JndiNameProperty"]
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationIntegrationTests["MailSenderAutoConfigurationIntegrationTests"] {
+    -assertMessagesContainSubject(session: Session, subject: String)
+    -createMessage(subject: String) SimpleMailMessage
+    -getSubject(message: Message) String
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationIntegrationTests_ImplicitTlsTests["MailSenderAutoConfigurationIntegrationTests.ImplicitTlsTests"] {
+    -contextRunner : ApplicationContextRunner
+    -mailpit : MailpitContainer
+    ~sendEmailWithSslEnabledAndCert()
+    ~sendEmailWithSslEnabledWithoutCert()
+    ~sendEmailWithoutSslWithCert()
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationIntegrationTests_StarttlsTests["MailSenderAutoConfigurationIntegrationTests.StarttlsTests"] {
+    ~contextRunner : ApplicationContextRunner
+    -mailpit : MailpitContainer
+    ~sendEmailWithStarttlsAndCertAndSslDisabled()
+    ~sendEmailWithStarttlsAndCertAndSslEnabled()
+    ~sendEmailWithStarttlsWithoutCert()
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests["MailSenderAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -initialContextFactory : String
+    -threadContextClassLoader : ClassLoader
+    ~close()
+    -configureJndiSession(name: String) Session
+    ~connectionOnStartup()
+    ~connectionOnStartupNotCalled()
+    ~defaultEncodingWithJndi()
+    ~defaultEncodingWithProperties()
+    ~jndiSessionAvailable()
+    ~jndiSessionAvailableWithResourceRef()
+    ~jndiSessionIgnoredIfJndiNameNotSet()
+    ~jndiSessionNotAvailableWithJndiName()
+    ~jndiSessionNotUsedIfJndiNameNotSet()
+    ~jndiSessionTakesPrecedenceOverProperties()
+    ~mailSenderBackOff()
+    ~setupJndi()
+    ~smtpHostNotSet()
+    ~smtpHostSet()
+    ~smtpHostWithJavaMailProperties()
+    ~smtpHostWithSettings()
+    ~smtpSslBundle()
+    ~smtpSslEnabled()
+    ~smtpsSslBundle()
+    ~smtpsSslEnabled()
+    -testJndiSessionLookup(session: Session, jndiName: String)
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests_ManualMailConfiguration["MailSenderAutoConfigurationTests.ManualMailConfiguration"] {
+    ~customMailSender() JavaMailSender
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderAutoConfigurationTests_MockMailConfiguration["MailSenderAutoConfigurationTests.MockMailConfiguration"] {
+    ~mockMailSender() JavaMailSenderImpl
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderJndiConfiguration["MailSenderJndiConfiguration"] {
+    -properties : MailProperties
+    ~MailSenderJndiConfiguration(properties: MailProperties)
+    ~mailSender(session: Session) JavaMailSenderImpl
+    ~session() Session
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderPropertiesConfiguration["MailSenderPropertiesConfiguration"] {
+    -applyProperties(properties: MailProperties, sender: JavaMailSenderImpl, sslBundles: SslBundles)
+    -asProperties(source: Map<String, String>) Properties
+    ~mailSender(properties: MailProperties, sslBundles: ObjectProvider<SslBundles>) JavaMailSenderImpl
+  }
+  class java_org_springframework_boot_autoconfigure_mail_MailSenderValidatorAutoConfiguration["MailSenderValidatorAutoConfiguration"] {
+    -mailSender : JavaMailSenderImpl
+    +MailSenderValidatorAutoConfiguration(mailSender: JavaMailSenderImpl)
+    +validateConnection()
+  }
+  java_org_springframework_boot_autoconfigure_mail_MailSenderJndiConfiguration --> java_org_springframework_boot_autoconfigure_mail_MailProperties : properties

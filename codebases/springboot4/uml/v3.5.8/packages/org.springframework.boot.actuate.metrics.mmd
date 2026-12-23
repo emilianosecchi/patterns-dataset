@@ -1,0 +1,99 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_AutoTimer["AutoTimer"] {
+    <<interface>>
+    ~DISABLED : AutoTimer
+    ~ENABLED : AutoTimer
+    ~apply(autoTimer: AutoTimer, metricName: String, annotations: Set<Timed>, action: Consumer<Timer.Builder>)
+    ~apply(builder: Timer.Builder)
+    ~builder(name: String) Timer.Builder
+    ~builder(supplier: Supplier<Timer.Builder>) Timer.Builder
+    ~isEnabled() boolean
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpoint["MetricsEndpoint"] {
+    -registry : MeterRegistry
+    +MetricsEndpoint(registry: MeterRegistry)
+    -asList(map: Map<K, V>, mapper: BiFunction<K, V, T>) List<T>
+    -collectNames(names: Set<String>, registry: MeterRegistry)
+    -findFirstMatchingMeters(composite: CompositeMeterRegistry, name: String, tags: Iterable<Tag>) Collection<Meter>
+    -findFirstMatchingMeters(registry: MeterRegistry, name: String, tags: Iterable<Tag>) Collection<Meter>
+    -getAvailableTags(meters: Collection<Meter>) Map<String, Set<String>>
+    -getName(meter: Meter) String
+    -getSamples(meters: Collection<Meter>) Map<Statistic, Double>
+    +listNames() MetricNamesDescriptor
+    -merge(set1: Set<T>, set2: Set<T>) Set<T>
+    -mergeAvailableTags(availableTags: Map<String, Set<String>>, meter: Meter)
+    -mergeFunction(statistic: Statistic) BiFunction<Double, Double, Double>
+    -mergeMeasurements(samples: Map<Statistic, Double>, meter: Meter)
+    +metric(requiredMetricName: String, tag: List<String>) MetricDescriptor
+    -parseTag(tag: String) Tag
+    -parseTags(tags: List<String>) List<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpoint_AvailableTag["MetricsEndpoint.AvailableTag"] {
+    -tag : String
+    -values : Set<String>
+    ~AvailableTag(tag: String, values: Set<String>)
+    +getTag() String
+    +getValues() Set<String>
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpoint_MetricDescriptor["MetricsEndpoint.MetricDescriptor"] {
+    -availableTags : List<AvailableTag>
+    -baseUnit : String
+    -description : String
+    -measurements : List<Sample>
+    -name : String
+    ~MetricDescriptor(name: String, description: String, baseUnit: String, measurements: List<Sample>, availableTags: List<AvailableTag>)
+    +getAvailableTags() List<AvailableTag>
+    +getBaseUnit() String
+    +getDescription() String
+    +getMeasurements() List<Sample>
+    +getName() String
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpoint_MetricNamesDescriptor["MetricsEndpoint.MetricNamesDescriptor"] {
+    -names : Set<String>
+    ~MetricNamesDescriptor(names: Set<String>)
+    +getNames() Set<String>
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpoint_Sample["MetricsEndpoint.Sample"] {
+    -statistic : Statistic
+    -value : Double
+    ~Sample(statistic: Statistic, value: Double)
+    +getStatistic() Statistic
+    +getValue() Double
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpointTests["MetricsEndpointTests"] {
+    -endpoint : MetricsEndpoint
+    -registry : MeterRegistry
+    -assertMetricHasStatisticEqualTo(registry: MeterRegistry, metricName: String, stat: Statistic, value: Double)
+    -availableTagKeys(response: MetricsEndpoint.MetricDescriptor) Stream<String>
+    ~countAggregation()
+    ~findFirstMatchingMetersFromNestedRegistries()
+    -getCount(response: MetricsEndpoint.MetricDescriptor) Optional<Double>
+    ~listNamesHandlesEmptyListOfMeters()
+    ~listNamesProducesListOfUniqueMeterNames()
+    ~listNamesResponseOverCompositeRegistries()
+    ~matchingMeterNotFoundInNestedRegistries()
+    ~maxAggregation()
+    ~metricPresentInOneRegistryOfACompositeAndNotAnother()
+    ~metricTagValuesAreDeduplicated()
+    ~metricValuesAreTheSumOfAllTimeSeriesMatchingTags()
+    ~metricWithInvalidTag()
+    ~metricWithSpaceInTagValue()
+    ~nonExistentMetric()
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpointWebIntegrationTests["MetricsEndpointWebIntegrationTests"] {
+    -mapper : ObjectMapper
+    -registry : MeterRegistry
+    ~listNames(client: WebTestClient)
+    ~selectByName(client: WebTestClient)
+    ~selectByTag(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_metrics_MetricsEndpointWebIntegrationTests_TestConfiguration["MetricsEndpointWebIntegrationTests.TestConfiguration"] {
+    ~jvmMemoryMetrics(meterRegistry: MeterRegistry) JvmMemoryMetrics
+    ~metricsEndpoint(meterRegistry: MeterRegistry) MetricsEndpoint
+    ~registry() MeterRegistry
+  }
+  java_org_springframework_boot_actuate_metrics_AutoTimer --> java_org_springframework_boot_actuate_metrics_AutoTimer : ENABLED
+  java_org_springframework_boot_actuate_metrics_AutoTimer --* java_org_springframework_boot_actuate_metrics_AutoTimer : DISABLED
+  java_org_springframework_boot_actuate_metrics_MetricsEndpoint_MetricDescriptor --> java_org_springframework_boot_actuate_metrics_MetricsEndpoint_AvailableTag : availableTags
+  java_org_springframework_boot_actuate_metrics_MetricsEndpointTests --* java_org_springframework_boot_actuate_metrics_MetricsEndpoint : endpoint

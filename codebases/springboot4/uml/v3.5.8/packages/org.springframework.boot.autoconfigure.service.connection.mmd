@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetails["ConnectionDetails"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactories["ConnectionDetailsFactories"] {
+    -logger : Log
+    -registrations : List<Registration<?, ?>>
+    +ConnectionDetailsFactories()
+    +ConnectionDetailsFactories(classLoader: ClassLoader)
+    ~ConnectionDetailsFactories(loader: SpringFactoriesLoader)
+    +getConnectionDetails(source: S, required: boolean) Map<Class<?>, ConnectionDetails>
+    ~getRegistrations(source: S, required: boolean) List<Registration<S, ?>>
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactories_Registration["ConnectionDetailsFactories.Registration"] {
+    -connectionDetailsType : Class<D>
+    -factory : ConnectionDetailsFactory<S, D>
+    -sourceType : Class<S>
+    -get(factory: ConnectionDetailsFactory<S, D>) Registration<S, D>
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests["ConnectionDetailsFactoriesTests"] {
+    -loader : MockSpringFactoriesLoader
+    ~factoryLoadFailureDoesNotPreventOtherFactoriesFromLoading()
+    ~getConnectionDetailsWhenDuplicatesThrowsException()
+    ~getConnectionDetailsWhenSourceHasMultipleMatchesReturnsMultipleResults()
+    ~getConnectionDetailsWhenSourceHasOneMatchReturnsSingleResult()
+    ~getOptionalConnectionDetailsWhenNoFactoryForSourceThrowsException()
+    ~getOptionalConnectionDetailsWhenSourceHasNoMatchReturnsEmptyMap()
+    ~getRegistrationsReturnsOrderedDelegates()
+    ~getRequiredConnectionDetailsWhenNoFactoryForSourceThrowsException()
+    ~getRequiredConnectionDetailsWhenSourceHasNoMatchTheowsException()
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_NullResultTestConnectionDetailsFactory["ConnectionDetailsFactoriesTests.NullResultTestConnectionDetailsFactory"] {
+    +getConnectionDetails(source: String) TestConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetails["ConnectionDetailsFactoriesTests.OtherConnectionDetails"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetailsFactory["ConnectionDetailsFactoriesTests.OtherConnectionDetailsFactory"] {
+    +getConnectionDetails(source: String) OtherConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetailsImpl["ConnectionDetailsFactoriesTests.OtherConnectionDetailsImpl"]
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_TestConnectionDetails["ConnectionDetailsFactoriesTests.TestConnectionDetails"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_TestConnectionDetailsFactory["ConnectionDetailsFactoriesTests.TestConnectionDetailsFactory"] {
+    -order : int
+    -TestConnectionDetailsFactory()
+    -TestConnectionDetailsFactory(order: int)
+    +getConnectionDetails(source: String) TestConnectionDetails
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_TestConnectionDetailsImpl["ConnectionDetailsFactoriesTests.TestConnectionDetailsImpl"]
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactory["ConnectionDetailsFactory"] {
+    <<interface>>
+    ~getConnectionDetails(source: S) D
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoryNotFoundException["ConnectionDetailsFactoryNotFoundException"] {
+    +ConnectionDetailsFactoryNotFoundException(message: String)
+    +ConnectionDetailsFactoryNotFoundException(message: String, cause: Throwable)
+    ~ConnectionDetailsFactoryNotFoundException(source: S)
+  }
+  class java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsNotFoundException["ConnectionDetailsNotFoundException"] {
+    +ConnectionDetailsNotFoundException(message: String)
+    +ConnectionDetailsNotFoundException(message: String, cause: Throwable)
+    ~ConnectionDetailsNotFoundException(source: S)
+  }
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_NullResultTestConnectionDetailsFactory ..|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactory
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetails --|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetails
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetailsFactory ..|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactory
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetailsImpl ..|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_OtherConnectionDetails
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_TestConnectionDetails --|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetails
+  java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactoriesTests_TestConnectionDetailsFactory ..|> java_org_springframework_boot_autoconfigure_service_connection_ConnectionDetailsFactory

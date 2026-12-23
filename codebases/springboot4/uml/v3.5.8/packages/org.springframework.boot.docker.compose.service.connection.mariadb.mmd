@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbEnvironment["MariaDbEnvironment"] {
+    -database : String
+    -password : String
+    -username : String
+    ~MariaDbEnvironment(env: Map<String, String>)
+    -extractDatabase(env: Map<String, String>) String
+    -extractPassword(env: Map<String, String>) String
+    -extractUsername(env: Map<String, String>) String
+    ~getDatabase() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbEnvironmentTests["MariaDbEnvironmentTests"] {
+    ~createWhenHasMariadbRandomRootPasswordThrowsException()
+    ~createWhenHasMariadbRootPasswordHashThrowsException()
+    ~createWhenHasMysqlRandomRootPasswordThrowsException()
+    ~createWhenHasNoDatabaseThrowsException()
+    ~createWhenHasNoPasswordThrowsException()
+    ~getDatabaseWhenHasMariadbAndMysqlDatabase()
+    ~getDatabaseWhenHasMariadbDatabase()
+    ~getDatabaseWhenHasMysqlDatabase()
+    ~getPasswordWhenHasMariadbPassword()
+    ~getPasswordWhenHasMariadbPasswordAndMysqlPassword()
+    ~getPasswordWhenHasMariadbPasswordAndMysqlRootPassword()
+    ~getPasswordWhenHasMysqlPassword()
+    ~getPasswordWhenHasMysqlRootPassword()
+    ~getPasswordWhenHasNoPasswordAndAllowEmptyPassword()
+    ~getPasswordWhenHasNoPasswordAndMariadbAllowEmptyPassword()
+    ~getPasswordWhenHasNoPasswordAndMysqlAllowEmptyPassword()
+    ~getUsernameWhenHasMariadbUser()
+    ~getUsernameWhenHasMariadbUserAndMysqlUser()
+    ~getUsernameWhenHasMysqlUser()
+    ~getUsernameWhenHasNoMariadbUserOrMysqlUser()
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbJdbcDockerComposeConnectionDetailsFactory["MariaDbJdbcDockerComposeConnectionDetailsFactory"] {
+    -MARIADB_CONTAINER_NAMES : String[]
+    #MariaDbJdbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbJdbcDockerComposeConnectionDetailsFactory_MariaDbJdbcDockerComposeConnectionDetails["MariaDbJdbcDockerComposeConnectionDetailsFactory.MariaDbJdbcDockerComposeConnectionDetails"] {
+    -environment : MariaDbEnvironment
+    -jdbcUrl : String
+    -jdbcUrlBuilder : JdbcUrlBuilder
+    ~MariaDbJdbcDockerComposeConnectionDetails(service: RunningService)
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbJdbcDockerComposeConnectionDetailsFactoryIntegrationTests["MariaDbJdbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: JdbcConnectionDetails)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbR2dbcDockerComposeConnectionDetailsFactory["MariaDbR2dbcDockerComposeConnectionDetailsFactory"] {
+    -MARIADB_CONTAINER_NAMES : String[]
+    ~MariaDbR2dbcDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) R2dbcConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbR2dbcDockerComposeConnectionDetailsFactory_MariaDbR2dbcDockerComposeConnectionDetails["MariaDbR2dbcDockerComposeConnectionDetailsFactory.MariaDbR2dbcDockerComposeConnectionDetails"] {
+    -connectionFactoryOptions : ConnectionFactoryOptions
+    -connectionFactoryOptionsBuilder : ConnectionFactoryOptionsBuilder
+    ~MariaDbR2dbcDockerComposeConnectionDetails(service: RunningService)
+    +getConnectionFactoryOptions() ConnectionFactoryOptions
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests["MariaDbR2dbcDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    -assertConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+    ~runWithBitnamiImageCreatesConnectionDetails(connectionDetails: R2dbcConnectionDetails)
+  }
+  java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbJdbcDockerComposeConnectionDetailsFactory_MariaDbJdbcDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_mariadb_MariaDbEnvironment : environment

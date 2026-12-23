@@ -1,0 +1,28 @@
+classDiagram
+  class java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastDockerComposeConnectionDetailsFactory["HazelcastDockerComposeConnectionDetailsFactory"] {
+    -DEFAULT_PORT : int
+    #HazelcastDockerComposeConnectionDetailsFactory()
+    #getDockerComposeConnectionDetails(source: DockerComposeConnectionSource) HazelcastConnectionDetails
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastDockerComposeConnectionDetailsFactory_HazelcastDockerComposeConnectionDetails["HazelcastDockerComposeConnectionDetailsFactory.HazelcastDockerComposeConnectionDetails"] {
+    -environment : HazelcastEnvironment
+    -host : String
+    -port : int
+    ~HazelcastDockerComposeConnectionDetails(service: RunningService)
+    +getClientConfig() ClientConfig
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastDockerComposeConnectionDetailsFactoryIntegrationTests["HazelcastDockerComposeConnectionDetailsFactoryIntegrationTests"] {
+    ~runCreatesConnectionDetails(connectionDetails: HazelcastConnectionDetails)
+    ~runCreatesConnectionDetailsCustomClusterName(connectionDetails: HazelcastConnectionDetails)
+    -verifyConnection(config: ClientConfig)
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastEnvironment["HazelcastEnvironment"] {
+    -clusterName : String
+    ~HazelcastEnvironment(env: Map<String, String>)
+    ~getClusterName() String
+  }
+  class java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastEnvironmentTests["HazelcastEnvironmentTests"] {
+    ~getClusterNameWhenHasNoHzClusterNameSet()
+    ~getClusterNameWhenHzClusterNameSet()
+  }
+  java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastDockerComposeConnectionDetailsFactory_HazelcastDockerComposeConnectionDetails --> java_org_springframework_boot_docker_compose_service_connection_hazelcast_HazelcastEnvironment : environment

@@ -1,0 +1,348 @@
+classDiagram
+  class java_org_springframework_boot_loader_AbstractExecutableArchiveLauncherTests["AbstractExecutableArchiveLauncherTests"] {
+    <<abstract>>
+    ~tempDir : File
+    -addNestedJars(entryPrefix: String, lib: String, jarOutputStream: JarOutputStream)
+    #createJarArchive(name: String, entryPrefix: String) File
+    #createJarArchive(name: String, entryPrefix: String, indexed: boolean, extraLibs: List<String>) File
+    #createJarArchive(name: String, manifest: Manifest, entryPrefix: String, indexed: boolean, extraLibs: List<String>) File
+    #explode(archive: File) File
+    #getUrls(archives: List<Archive>) Set<URL>
+    #toUrl(file: File) URL
+  }
+  class java_org_springframework_boot_loader_ClassPathIndexFile["ClassPathIndexFile"] {
+    -lines : List<String>
+    -root : File
+    -ClassPathIndexFile(root: File, lines: List<String>)
+    -asFile(url: URL) File
+    -asUrl(line: String) URL
+    ~containsEntry(name: String) boolean
+    -extractName(line: String) String
+    ~getUrls() List<URL>
+    -loadIfPossible(root: File, indexFile: File) ClassPathIndexFile
+    -loadIfPossible(root: File, location: String) ClassPathIndexFile
+    ~loadIfPossible(root: URL, location: String) ClassPathIndexFile
+    -loadLines(inputStream: InputStream) List<String>
+    ~size() int
+  }
+  class java_org_springframework_boot_loader_ClassPathIndexFileTests["ClassPathIndexFileTests"] {
+    ~temp : File
+    -copyAndLoadTestIndexFile() ClassPathIndexFile
+    -copyTestIndexFile()
+    ~getUrlsReturnsUrls()
+    ~loadIfPossibleReturnsInstance()
+    ~loadIfPossibleWhenRootDoesNotExistReturnsNull()
+    ~loadIfPossibleWhenRootIsDirectoryThrowsException()
+    ~loadIfPossibleWhenRootIsNotFileReturnsNull()
+    ~sizeReturnsNumberOfLines()
+    -toUrl(file: File) URL
+  }
+  class java_org_springframework_boot_loader_ExecutableArchiveLauncher["ExecutableArchiveLauncher"] {
+    <<abstract>>
+    #BOOT_CLASSPATH_INDEX_ATTRIBUTE : String
+    #DEFAULT_CLASSPATH_INDEX_FILE_NAME : String
+    -START_CLASS_ATTRIBUTE : String
+    -archive : Archive
+    -classPathIndex : ClassPathIndexFile
+    +ExecutableArchiveLauncher()
+    #ExecutableArchiveLauncher(archive: Archive)
+    -applyClassPathArchivePostProcessing(archives: Iterator<Archive>) Iterator<Archive>
+    #createClassLoader(archives: Iterator<Archive>) ClassLoader
+    #getArchive() Archive
+    #getArchiveEntryPathPrefix() String
+    #getClassPathArchivesIterator() Iterator<Archive>
+    #getClassPathIndex(archive: Archive) ClassPathIndexFile
+    -getClassPathIndexFileLocation(archive: Archive) String
+    #getMainClass() String
+    -guessClassPathSize() int
+    -isEntryIndexed(entry: Archive.Entry) boolean
+    #isExploded() boolean
+    #isNestedArchive(entry: Archive.Entry) boolean
+    #isPostProcessingClassPathArchives() boolean
+    #isSearchCandidate(entry: Archive.Entry) boolean
+    #postProcessClassPathArchives(archives: List<Archive>)
+  }
+  class java_org_springframework_boot_loader_JarLauncher["JarLauncher"] {
+    ~NESTED_ARCHIVE_ENTRY_FILTER : EntryFilter
+    +JarLauncher()
+    #JarLauncher(archive: Archive)
+    #getArchiveEntryPathPrefix() String
+    #isNestedArchive(entry: Archive.Entry) boolean
+    #isPostProcessingClassPathArchives() boolean
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_loader_JarLauncherTests["JarLauncherTests"] {
+    ~archivedJarHasOnlyBootInfClassesAndContentsOfBootInfLibOnClasspath()
+    ~explodedJarDefinedPackagesIncludeManifestAttributes()
+    ~explodedJarHasOnlyBootInfClassesAndContentsOfBootInfLibOnClasspath()
+    ~explodedJarShouldPreserveClasspathOrderWhenIndexPresent()
+    #getExpectedFileUrls(explodedRoot: File) URL[]
+    #getExpectedFiles(parent: File) List<File>
+    #getExpectedFilesWithExtraLibs(parent: File) List<File>
+    ~jarFilesPresentInBootInfLibsAndNotInClasspathIndexShouldBeAddedAfterBootInfClasses()
+  }
+  class java_org_springframework_boot_loader_LaunchedURLClassLoader["LaunchedURLClassLoader"] {
+    -BUFFER_SIZE : int
+    -definePackageCallType : DefinePackageCallType
+    -exploded : boolean
+    -packageLock : Object
+    -rootArchive : Archive
+    +LaunchedURLClassLoader(exploded: boolean, rootArchive: Archive, urls: URL[], parent: ClassLoader)
+    +LaunchedURLClassLoader(exploded: boolean, urls: URL[], parent: ClassLoader)
+    +LaunchedURLClassLoader(urls: URL[], parent: ClassLoader)
+    +clearCache()
+    -clearCache(connection: URLConnection)
+    -definePackage(className: String, packageName: String)
+    #definePackage(name: String, man: Manifest, url: URL) Package
+    #definePackage(name: String, specTitle: String, specVersion: String, specVendor: String, implTitle: String, implVersion: String, implVendor: String, sealBase: URL) Package
+    -definePackageIfNecessary(className: String)
+    -doDefinePackage(type: DefinePackageCallType, call: Supplier<T>) T
+    +findResource(name: String) URL
+    +findResources(name: String) Enumeration<URL>
+    -getManifest(archive: Archive) Manifest
+    #loadClass(name: String, resolve: boolean) Class<?>
+    -loadClassInLaunchedClassLoader(name: String) Class<?>
+  }
+  class java_org_springframework_boot_loader_LaunchedURLClassLoader_DefinePackageCallType["LaunchedURLClassLoader.DefinePackageCallType"]
+  class java_org_springframework_boot_loader_LaunchedURLClassLoader_UseFastConnectionExceptionsEnumeration["LaunchedURLClassLoader.UseFastConnectionExceptionsEnumeration"] {
+    -delegate : Enumeration<URL>
+    ~UseFastConnectionExceptionsEnumeration(delegate: Enumeration<URL>)
+    +hasMoreElements() boolean
+    +nextElement() URL
+  }
+  class java_org_springframework_boot_loader_LaunchedURLClassLoaderTests["LaunchedURLClassLoaderTests"] {
+    ~tempDir : File
+    ~resolveFromNested()
+    ~resolveFromNestedWhileThreadIsInterrupted()
+    ~resolveResourceFromArchive()
+    ~resolveResourcesFromArchive()
+    ~resolveRootPathFromArchive()
+    ~resolveRootResourcesFromArchive()
+  }
+  class java_org_springframework_boot_loader_Launcher["Launcher"] {
+    <<abstract>>
+    -JAR_MODE_LAUNCHER : String
+    #createArchive() Archive
+    #createClassLoader(archives: Iterator<Archive>) ClassLoader
+    #createClassLoader(urls: URL[]) ClassLoader
+    #createMainMethodRunner(mainClass: String, args: String[], classLoader: ClassLoader) MainMethodRunner
+    #getArchive() Archive
+    #getClassPathArchivesIterator() Iterator<Archive>
+    #getMainClass() String
+    #isExploded() boolean
+    #launch(args: String[])
+    #launch(args: String[], launchClass: String, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_loader_LoaderIntegrationTests_1ce483d4["LoaderIntegrationTests"] {
+    -output : ToStringConsumer
+    -command() String[]
+    -createContainer(javaRuntime: JavaRuntime, name: String, classifier: String) GenericContainer<?>
+    -findApplication(name: String, classifier: String) MountableFile
+    -findJarFile(name: String, classifier: String) File
+    ~javaRuntimes() Stream<JavaRuntime>
+    ~runJar(javaRuntime: JavaRuntime)
+    ~runSignedJar(javaRuntime: JavaRuntime)
+    ~runSignedJarWhenUnpack(javaRuntime: JavaRuntime)
+  }
+  class java_org_springframework_boot_loader_LoaderIntegrationTests_f2486c77["LoaderIntegrationTests"] {
+    -output : ToStringConsumer
+    -command() String[]
+    -createContainer(javaRuntime: JavaRuntime) GenericContainer<?>
+    -findApplication() File
+    ~javaRuntimes() Stream<JavaRuntime>
+    ~readUrlsWithoutWarning(javaRuntime: JavaRuntime)
+  }
+  class java_org_springframework_boot_loader_LoaderIntegrationTests_JavaRuntime_1ce483d4["LoaderIntegrationTests.JavaRuntime"] {
+    -container : Supplier<GenericContainer<?>>
+    -name : String
+    -version : JavaVersion
+    -JavaRuntime(name: String, version: JavaVersion, container: Supplier<GenericContainer<?>>)
+    ~getContainer() GenericContainer<?>
+    -isCompatible() boolean
+    ~openJdk(version: JavaVersion) JavaRuntime
+    ~openJdkEarlyAccess(version: JavaVersion) JavaRuntime
+    ~oracleJdk17() JavaRuntime
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_LoaderIntegrationTests_JavaRuntime_f2486c77["LoaderIntegrationTests.JavaRuntime"] {
+    -container : Supplier<GenericContainer<?>>
+    -name : String
+    -version : JavaVersion
+    -JavaRuntime(name: String, version: JavaVersion, container: Supplier<GenericContainer<?>>)
+    ~getContainer() GenericContainer<?>
+    -isCompatible() boolean
+    ~openJdk(version: JavaVersion) JavaRuntime
+    ~openJdkEarlyAccess(version: JavaVersion) JavaRuntime
+    ~oracleJdk17() JavaRuntime
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_MainMethodRunner["MainMethodRunner"] {
+    -args : String[]
+    -mainClassName : String
+    +MainMethodRunner(mainClass: String, args: String[])
+    +run()
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncher["PropertiesLauncher"] {
+    +ARGS : String
+    +CONFIG_LOCATION : String
+    +CONFIG_NAME : String
+    -DEBUG : String
+    +HOME : String
+    +MAIN : String
+    -NESTED_ARCHIVE_SEPARATOR : String
+    -NO_PARAMS : Class<?>[]
+    -NO_URLS : URL[]
+    -PARENT_ONLY_PARAMS : Class<?>[]
+    +PATH : String
+    +SET_SYSTEM_PROPERTIES : String
+    -URLS_AND_PARENT_PARAMS : Class<?>[]
+    -WORD_SEPARATOR : Pattern
+    -classPathArchives : ClassPathArchives
+    -home : File
+    -parent : Archive
+    -paths : List<String>
+    -properties : Properties
+    +PropertiesLauncher()
+    -capitalize(str: String) String
+    -cleanupPath(path: String) String
+    ~close()
+    #createClassLoader(archives: Iterator<Archive>) ClassLoader
+    -debug(message: String)
+    -exists(url: URL) boolean
+    #getArgs() String[]
+    #getClassPathArchivesIterator() Iterator<Archive>
+    -getClasspathResource(config: String) InputStream
+    -getFileResource(config: String) InputStream
+    #getHomeDirectory() File
+    #getMainClass() String
+    -getProperty(propertyKey: String) String
+    -getProperty(propertyKey: String, manifestKey: String) String
+    -getProperty(propertyKey: String, manifestKey: String, defaultValue: String) String
+    -getPropertyWithDefault(propertyKey: String, defaultValue: String) String
+    -getResource(config: String) InputStream
+    -getURLResource(config: String) InputStream
+    -handleUrl(path: String) String
+    -initializePaths()
+    -initializeProperties()
+    -isUrl(config: String) boolean
+    -loadResource(resource: InputStream)
+    +main(args: String[])
+    -newClassLoader(loaderClass: Class<ClassLoader>, parameterTypes: Class<?>[]) ClassLoader
+    -parsePathsProperty(commaSeparatedPaths: String) List<String>
+    +toCamelCase(string: CharSequence) String
+    -wrapWithCustomClassLoader(parent: ClassLoader, className: String) ClassLoader
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncher_ArchiveEntryFilter["PropertiesLauncher.ArchiveEntryFilter"] {
+    -DOT_JAR : String
+    -DOT_ZIP : String
+    +matches(entry: Entry) boolean
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncher_ClassPathArchives["PropertiesLauncher.ClassPathArchives"] {
+    -classPathArchives : List<Archive>
+    -jarFileArchives : List<JarFileArchive>
+    ~ClassPathArchives()
+    -addClassPathArchive(archive: Archive)
+    -addNestedEntries()
+    -asList(iterator: Iterator<Archive>) List<Archive>
+    ~close()
+    -getArchive(file: File) Archive
+    -getClassPathArchives(path: String) List<Archive>
+    -getJarFileArchive(file: File) JarFileArchive
+    -getNestedArchives(path: String) List<Archive>
+    -isAbsolutePath(root: String) boolean
+    -isNestedArchivePath(file: File) boolean
+    +iterator() Iterator<Archive>
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncher_PrefixMatchingArchiveFilter["PropertiesLauncher.PrefixMatchingArchiveFilter"] {
+    -filter : ArchiveEntryFilter
+    -prefix : String
+    -PrefixMatchingArchiveFilter(prefix: String)
+    +matches(entry: Entry) boolean
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncherTests["PropertiesLauncherTests"] {
+    -contextClassLoader : ClassLoader
+    -launcher : PropertiesLauncher
+    -output : CapturedOutput
+    ~tempDir : File
+    -archive(url: String) Archive
+    -archives() Iterator<Archive>
+    -clearHandlerCache()
+    ~close()
+    ~encodedFileUrlLoaderPathIsHandledCorrectly()
+    -endingWith(value: String) Condition<Archive>
+    ~loadResourceFromJarFile()
+    ~setup(capturedOutput: CapturedOutput)
+    ~testAlternateHome()
+    ~testArgsEnhanced()
+    ~testCustomClassLoaderCreation()
+    ~testDefaultHome()
+    ~testLoadPathCustomizedUsingManifest()
+    ~testManifestWithPlaceholders()
+    ~testNonExistentHome()
+    ~testRootOfClasspathFirst()
+    ~testSystemPropertiesSet()
+    ~testSystemPropertySpecifiedMain()
+    ~testUserSpecifiedClassLoader()
+    ~testUserSpecifiedClassPathOrder()
+    ~testUserSpecifiedConfigName()
+    ~testUserSpecifiedConfigPathWins()
+    ~testUserSpecifiedDirectoryContainingJarFileWithNestedArchives()
+    ~testUserSpecifiedDotPath()
+    ~testUserSpecifiedJarFileWithNestedArchives()
+    ~testUserSpecifiedJarPath()
+    ~testUserSpecifiedJarPathWithDot()
+    ~testUserSpecifiedMain()
+    ~testUserSpecifiedNestedJarPath()
+    ~testUserSpecifiedRootOfJarPath()
+    ~testUserSpecifiedRootOfJarPathWithDot()
+    ~testUserSpecifiedRootOfJarPathWithDotAndJarPrefix()
+    ~testUserSpecifiedSlashPath()
+    ~testUserSpecifiedWildcardPath()
+    -waitFor(value: String)
+  }
+  class java_org_springframework_boot_loader_PropertiesLauncherTests_TestLoader["PropertiesLauncherTests.TestLoader"] {
+    ~TestLoader(parent: ClassLoader)
+    #findClass(name: String) Class<?>
+  }
+  class java_org_springframework_boot_loader_TestJarCreator["TestJarCreator"] {
+    <<abstract>>
+    -BASE_VERSION : int
+    -RUNTIME_VERSION : int
+    +createTestJar(file: File)
+    +createTestJar(file: File, unpackNested: boolean)
+    -getNestedJarData(multiRelease: boolean) byte[]
+    -writeDirEntry(jarOutputStream: JarOutputStream, name: String)
+    -writeEntry(jarOutputStream: JarOutputStream, name: String, data: int)
+    -writeManifest(jarOutputStream: JarOutputStream, name: String)
+    -writeManifest(jarOutputStream: JarOutputStream, name: String, multiRelease: boolean)
+    -writeNestedEntry(name: String, unpackNested: boolean, jarOutputStream: JarOutputStream)
+    -writeNestedEntry(name: String, unpackNested: boolean, jarOutputStream: JarOutputStream, multiRelease: boolean)
+    -writeNestedMultiReleaseEntry(name: String, unpackNested: boolean, jarOutputStream: JarOutputStream)
+  }
+  class java_org_springframework_boot_loader_WarLauncher["WarLauncher"] {
+    +WarLauncher()
+    #WarLauncher(archive: Archive)
+    #getArchiveEntryPathPrefix() String
+    +isNestedArchive(entry: Archive.Entry) boolean
+    #isPostProcessingClassPathArchives() boolean
+    +main(args: String[])
+  }
+  class java_org_springframework_boot_loader_WarLauncherTests["WarLauncherTests"] {
+    ~archivedWarHasOnlyWebInfClassesAndContentsOfWebInfLibOnClasspath()
+    ~explodedWarHasOnlyWebInfClassesAndContentsOfWebInfLibOnClasspath()
+    ~explodedWarShouldPreserveClasspathOrderWhenIndexPresent()
+    #getExpectedFileUrls(explodedRoot: File) URL[]
+    #getExpectedFiles(parent: File) List<File>
+    #getExpectedFilesWithExtraLibs(parent: File) List<File>
+    ~warFilesPresentInWebInfLibsAndNotInClasspathIndexShouldBeAddedAfterWebInfClasses()
+  }
+  java_org_springframework_boot_loader_ExecutableArchiveLauncher --> java_org_springframework_boot_loader_ClassPathIndexFile : classPathIndex
+  java_org_springframework_boot_loader_ExecutableArchiveLauncher --|> java_org_springframework_boot_loader_Launcher
+  java_org_springframework_boot_loader_JarLauncher --|> java_org_springframework_boot_loader_ExecutableArchiveLauncher
+  java_org_springframework_boot_loader_JarLauncherTests --|> java_org_springframework_boot_loader_AbstractExecutableArchiveLauncherTests
+  java_org_springframework_boot_loader_PropertiesLauncher --> java_org_springframework_boot_loader_PropertiesLauncher_ClassPathArchives : classPathArchives
+  java_org_springframework_boot_loader_PropertiesLauncher --|> java_org_springframework_boot_loader_Launcher
+  java_org_springframework_boot_loader_PropertiesLauncher_PrefixMatchingArchiveFilter --* java_org_springframework_boot_loader_PropertiesLauncher_ArchiveEntryFilter : filter
+  java_org_springframework_boot_loader_PropertiesLauncherTests --> java_org_springframework_boot_loader_PropertiesLauncher : launcher
+  java_org_springframework_boot_loader_WarLauncher --|> java_org_springframework_boot_loader_ExecutableArchiveLauncher
+  java_org_springframework_boot_loader_WarLauncherTests --|> java_org_springframework_boot_loader_AbstractExecutableArchiveLauncherTests

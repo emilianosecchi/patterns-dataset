@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfiguration["EmbeddedLdapAutoConfiguration"] {
+    -PROPERTY_SOURCE_NAME : String
+    -embeddedProperties : EmbeddedLdapProperties
+    -server : InMemoryDirectoryServer
+    +EmbeddedLdapAutoConfiguration(embeddedProperties: EmbeddedLdapProperties)
+    +destroy()
+    +directoryServer(applicationContext: ApplicationContext) InMemoryDirectoryServer
+    -getLdapPorts(sources: MutablePropertySources) Map<String, Object>
+    -importLdif(applicationContext: ApplicationContext)
+    -setPortProperty(context: ApplicationContext, port: int)
+    -setSchema(config: InMemoryDirectoryServerConfig)
+    -setSchema(config: InMemoryDirectoryServerConfig, resource: Resource)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfiguration_EmbeddedLdapAutoConfigurationRuntimeHints["EmbeddedLdapAutoConfiguration.EmbeddedLdapAutoConfigurationRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfiguration_EmbeddedLdapCondition["EmbeddedLdapAutoConfiguration.EmbeddedLdapCondition"] {
+    -STRING_LIST : Bindable<List<String>>
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfiguration_EmbeddedLdapContextConfiguration["EmbeddedLdapAutoConfiguration.EmbeddedLdapContextConfiguration"] {
+    ~ldapContextSource(environment: Environment, properties: LdapProperties, embeddedProperties: EmbeddedLdapProperties) LdapContextSource
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfigurationTests["EmbeddedLdapAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~ldapContextIsCreatedWithBase()
+    ~ldapContextSourceWithCredentialsIsCreated()
+    ~ldapContextSourceWithoutCredentialsIsCreated()
+    ~ldapContextWithoutSpringLdapIsNotCreated()
+    ~testCustomSchemaValidation()
+    ~testDisableSchemaValidation()
+    ~testMultiBaseDn()
+    ~testQueryEmbeddedLdap()
+    ~testRandomPortWithEnvironment()
+    ~testRandomPortWithValueAnnotation()
+    ~testSetCredentials()
+    ~testSetDefaultPort()
+    ~testSetLdifFile()
+    ~testSetPartitionSuffix()
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfigurationTests_LdapClientConfiguration["EmbeddedLdapAutoConfigurationTests.LdapClientConfiguration"] {
+    ~ldapConnection(port: int) LDAPConnection
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties["EmbeddedLdapProperties"] {
+    -baseDn : List<String>
+    -credential : Credential
+    -ldif : String
+    -port : int
+    -validation : Validation
+    +getBaseDn() List<String>
+    +getCredential() Credential
+    +getLdif() String
+    +getPort() int
+    +getValidation() Validation
+    +setBaseDn(baseDn: List<String>)
+    +setCredential(credential: Credential)
+    +setLdif(ldif: String)
+    +setPort(port: int)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties_Credential["EmbeddedLdapProperties.Credential"] {
+    -password : String
+    -username : String
+    +getPassword() String
+    +getUsername() String
+    ~isAvailable() boolean
+    +setPassword(password: String)
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties_Validation["EmbeddedLdapProperties.Validation"] {
+    -enabled : boolean
+    -schema : Resource
+    +getSchema() Resource
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setSchema(schema: Resource)
+  }
+  java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapAutoConfiguration --> java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties : embeddedProperties
+  java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties --* java_org_springframework_boot_autoconfigure_ldap_embedded_EmbeddedLdapProperties_Validation : validation

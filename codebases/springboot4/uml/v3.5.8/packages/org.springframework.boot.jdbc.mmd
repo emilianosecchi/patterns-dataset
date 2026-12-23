@@ -1,0 +1,389 @@
+classDiagram
+  class java_org_springframework_boot_jdbc_DataSourceBuilder["DataSourceBuilder"] {
+    -classLoader : ClassLoader
+    -deriveFrom : DataSource
+    -type : Class<T>
+    -values : Map<DataSourceProperty, String>
+    -DataSourceBuilder(classLoader: ClassLoader)
+    -DataSourceBuilder(deriveFrom: T)
+    +build() T
+    +create() DataSourceBuilder<?>
+    +create(classLoader: ClassLoader) DataSourceBuilder<?>
+    +derivedFrom(dataSource: DataSource) DataSourceBuilder<?>
+    +driverClassName(driverClassName: String) DataSourceBuilder<T>
+    +findType(classLoader: ClassLoader) Class<? extends DataSource>
+    -getDeriveFromProperties() DataSourceProperties<DataSource>
+    +password(password: String) DataSourceBuilder<T>
+    -set(property: DataSourceProperty, value: String)
+    +type(type: Class<D>) DataSourceBuilder<D>
+    -unwrap(dataSource: DataSource) DataSource
+    +url(url: String) DataSourceBuilder<T>
+    +username(username: String) DataSourceBuilder<T>
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_ComboPooledDataSourceProperties["DataSourceBuilder.ComboPooledDataSourceProperties"] {
+    ~ComboPooledDataSourceProperties()
+    -setDriverClass(dataSource: ComboPooledDataSource, driverClass: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperties["DataSourceBuilder.DataSourceProperties"] {
+    <<interface>>
+    ~canSet(property: DataSourceProperty) boolean
+    ~forType(classLoader: ClassLoader, type: Class<T>) DataSourceProperties<T>
+    ~get(dataSource: T, property: DataSourceProperty) String
+    ~getDataSourceInstanceType() Class<? extends T>
+    ~set(dataSource: T, property: DataSourceProperty, value: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty["DataSourceBuilder.DataSourceProperty"] {
+    -names : String[]
+    -optional : boolean
+    ~DataSourceProperty(optional: boolean)
+    ~findGetter(type: Class<?>) Method
+    -findMethod(prefix: String, type: Class<?>) Method
+    ~findSetter(type: Class<?>) Method
+    ~isOptional() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_Getter["DataSourceBuilder.Getter"] {
+    <<interface>>
+    ~get(instance: T) V
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_H2DataSourceProperties["DataSourceBuilder.H2DataSourceProperties"] {
+    ~H2DataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_HikariDataSourceProperties["DataSourceBuilder.HikariDataSourceProperties"] {
+    ~HikariDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties["DataSourceBuilder.MappedDataSourceProperties"] {
+    -dataSourceType : Class<T>
+    -mappedProperties : Map<DataSourceProperty, MappedDataSourceProperty<T, ?>>
+    ~MappedDataSourceProperties()
+    #add(property: DataSourceProperty, getter: Getter<T, String>, setter: Setter<T, String>)
+    #add(property: DataSourceProperty, type: Class<V>, getter: Getter<T, V>, setter: Setter<T, V>)
+    -allPresent(classLoader: ClassLoader, dataSourceClassName: String, requiredClassNames: String[]) boolean
+    +canSet(property: DataSourceProperty) boolean
+    ~forType(classLoader: ClassLoader, type: Class<T>) MappedDataSourceProperties<T>
+    +get(dataSource: T, property: DataSourceProperty) String
+    +getDataSourceInstanceType() Class<? extends T>
+    -getMapping(property: DataSourceProperty) MappedDataSourceProperty<T, ?>
+    -lookup(classLoader: ClassLoader, dataSourceType: Class<T>, existing: MappedDataSourceProperties<T>, dataSourceClassName: String, propertyMappingsSupplier: Supplier<MappedDataSourceProperties<?>>) MappedDataSourceProperties<T>
+    -lookupBasic(classLoader: ClassLoader, dataSourceType: Class<T>) MappedDataSourceProperties<T>
+    -lookupPooled(classLoader: ClassLoader, type: Class<T>) MappedDataSourceProperties<T>
+    +set(dataSource: T, property: DataSourceProperty, value: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperty["DataSourceBuilder.MappedDataSourceProperty"] {
+    -getter : Getter<T, V>
+    -property : DataSourceProperty
+    -setter : Setter<T, V>
+    -type : Class<V>
+    ~MappedDataSourceProperty(property: DataSourceProperty, type: Class<V>, getter: Getter<T, V>, setter: Setter<T, V>)
+    -convertFromString(value: String) V
+    -convertToString(value: V) String
+    ~get(dataSource: T) String
+    ~set(dataSource: T, value: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDbcp2DataSource["DataSourceBuilder.MappedDbcp2DataSource"] {
+    ~MappedDbcp2DataSource()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_OracleDataSourceProperties["DataSourceBuilder.OracleDataSourceProperties"] {
+    ~OracleDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_OraclePoolDataSourceProperties["DataSourceBuilder.OraclePoolDataSourceProperties"] {
+    ~OraclePoolDataSourceProperties()
+    +getDataSourceInstanceType() Class<? extends PoolDataSource>
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_PostgresDataSourceProperties["DataSourceBuilder.PostgresDataSourceProperties"] {
+    ~PostgresDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_ReflectionDataSourceProperties["DataSourceBuilder.ReflectionDataSourceProperties"] {
+    -dataSourceType : Class<T>
+    -getters : Map<DataSourceProperty, Method>
+    -setters : Map<DataSourceProperty, Method>
+    ~ReflectionDataSourceProperties(dataSourceType: Class<T>)
+    +canSet(property: DataSourceProperty) boolean
+    +get(dataSource: T, property: DataSourceProperty) String
+    +getDataSourceInstanceType() Class<T>
+    -getMethod(property: DataSourceProperty, methods: Map<DataSourceProperty, Method>) Method
+    -putIfNotNull(map: Map<DataSourceProperty, Method>, property: DataSourceProperty, method: Method)
+    +set(dataSource: T, property: DataSourceProperty, value: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_Setter["DataSourceBuilder.Setter"] {
+    <<interface>>
+    ~set(instance: T, value: V)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_SimpleDataSourceProperties["DataSourceBuilder.SimpleDataSourceProperties"] {
+    ~SimpleDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_TomcatPoolDataSourceProperties["DataSourceBuilder.TomcatPoolDataSourceProperties"] {
+    ~TomcatPoolDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilder_ViburDataSourceProperties["DataSourceBuilder.ViburDataSourceProperties"] {
+    ~ViburDataSourceProperties()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderNoHikariTests["DataSourceBuilderNoHikariTests"] {
+    ~createAndBuildReturnsTomcatDataSource()
+    ~findTypeReturnsTomcatDataSource()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderRuntimeHints["DataSourceBuilderRuntimeHints"] {
+    -TYPE_NAMES : List<String>
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderRuntimeHintsTests["DataSourceBuilderRuntimeHintsTests"] {
+    -registerHints() ReflectionHints
+    ~shouldRegisterDataSourceConstructors()
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests["DataSourceBuilderTests"] {
+    -dataSource : DataSource
+    ~buildWhenC3P0TypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenCustomSubclassTypeSpecifiedReturnsDataSourceWithOnlyBasePropertiesSet()
+    ~buildWhenCustomTypeSpecifiedAndNoSuitableMandatorySetterThrowsException()
+    ~buildWhenCustomTypeSpecifiedAndNoSuitableOptionalSetterBuilds()
+    ~buildWhenCustomTypeSpecifiedReturnsDataSourceWithPropertiesSetViaReflection()
+    ~buildWhenDbcp2DataSourceWithNullPasswordReturnsDbcp2DataSource()
+    ~buildWhenDerivedFromCustomType()
+    ~buildWhenDerivedFromCustomTypeDeriveDriverClassNameFromOverridenUrl()
+    ~buildWhenDerivedFromCustomTypeDeriveDriverClassNameFromUrl()
+    ~buildWhenDerivedFromCustomTypeWithTypeChange()
+    ~buildWhenDerivedFromEmbeddedDatabase()
+    ~buildWhenDerivedFromExistingDatabaseWithTypeChange()
+    ~buildWhenDerivedFromOracleDataSourceWithPasswordNotSetThrowsException()
+    ~buildWhenDerivedFromOracleDataSourceWithPasswordSetReturnsDataSource()
+    ~buildWhenDerivedFromOracleUcpWithPasswordNotSetThrowsException()
+    ~buildWhenDerivedFromOracleUcpWithPasswordSetReturnsDataSource()
+    ~buildWhenDerivedFromSimpleDriverDataSourceAndDriverNotSetBuilds()
+    ~buildWhenDerivedFromWrappedDataSource()
+    ~buildWhenDerivedWithNewUrlReturnsNewDataSource()
+    ~buildWhenDerivedWithNewUsernameAndPasswordReturnsNewDataSource()
+    ~buildWhenH2TypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenH2TypeSpecifiedWithDriverClassReturnsExpectedDataSource()
+    ~buildWhenHikariAndTomcatAndDbcpNotAvailableReturnsOracleUcpDataSource()
+    ~buildWhenHikariAndTomcatNotAvailableReturnsDbcp2DataSource()
+    ~buildWhenHikariAvailableReturnsHikariDataSource()
+    ~buildWhenHikariDataSourceWithNullPasswordReturnsHikariDataSource()
+    ~buildWhenHikariNotAvailableReturnsTomcatDataSource()
+    ~buildWhenHikariTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenJdbcUrlIsFromUnknownDriverLeavesDriverClassNameUnset()
+    ~buildWhenMappedTypeSpecifiedAndNoSuitableOptionalMappingBuilds()
+    ~buildWhenOracleTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenOracleTypeSpecifiedWithDriverClassReturnsExpectedDataSource()
+    ~buildWhenOracleUcpTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenPostgresTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenPostgresTypeSpecifiedWithDriverClassReturnsExpectedDataSource()
+    ~buildWhenSimpleDriverTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenSqlServerTypeSpecifiedReturnsExpectedDataSource()
+    ~buildWhenTomcatDataSourceWithNullPasswordReturnsDataSource()
+    ~buildWhenViburTypeSpecifiedReturnsExpectedDataSource()
+    ~shutdownDataSource()
+    -wrap(target: DataSource) DataSource
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_CustomDataSource["DataSourceBuilderTests.CustomDataSource"] {
+    -driverClassName : String
+    -url : String
+    ~getDriverClassName() String
+    ~getUrl() String
+    ~setDriverClassName(driverClassName: String)
+    ~setUrl(url: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_CustomTomcatDataSource["DataSourceBuilderTests.CustomTomcatDataSource"] {
+    -driverClass : String
+    -jdbcUrl : String
+    -user : String
+    ~getDriverClass() String
+    ~getJdbcUrl() String
+    ~getUser() String
+    ~setDriverClass(driverClass: String)
+    ~setJdbcUrl(jdbcUrl: String)
+    ~setUser(user: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_DataSourceWrapper["DataSourceBuilderTests.DataSourceWrapper"] {
+    -delegate : DataSource
+    -DataSourceWrapper(delegate: DataSource)
+    +getConnection() Connection
+    +getConnection(username: String, password: String) Connection
+    +getLogWriter() PrintWriter
+    +getLoginTimeout() int
+    +getParentLogger() Logger
+    +isWrapperFor(iface: Class<?>) boolean
+    +setLogWriter(out: PrintWriter)
+    +setLoginTimeout(seconds: int)
+    +unwrap(iface: Class<T>) T
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_HidePackagesClassLoader["DataSourceBuilderTests.HidePackagesClassLoader"] {
+    -hiddenPackages : String[]
+    ~HidePackagesClassLoader()
+    #loadClass(name: String, resolve: boolean) Class<?>
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_LimitedCustomDataSource["DataSourceBuilderTests.LimitedCustomDataSource"] {
+    -password : String
+    -username : String
+    +getConnection() Connection
+    +getConnection(username: String, password: String) Connection
+    ~getPassword() String
+    ~getUsername() String
+    ~setPassword(password: String)
+    ~setUsername(username: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceBuilderTests_NoDriverClassNameDataSource["DataSourceBuilderTests.NoDriverClassNameDataSource"] {
+    -url : String
+    ~getUrl() String
+    ~setUrl(url: String)
+  }
+  class java_org_springframework_boot_jdbc_DataSourceUnwrapper["DataSourceUnwrapper"] {
+    -DELEGATING_DATA_SOURCE_PRESENT : boolean
+    -DataSourceUnwrapper()
+    -safeUnwrap(wrapper: Wrapper, target: Class<S>) S
+    +unwrap(dataSource: DataSource, target: Class<T>) T
+    +unwrap(dataSource: DataSource, unwrapInterface: Class<I>, target: Class<T>) T
+  }
+  class java_org_springframework_boot_jdbc_DataSourceUnwrapper_DelegatingDataSourceUnwrapper["DataSourceUnwrapper.DelegatingDataSourceUnwrapper"] {
+    -getTargetDataSource(dataSource: DataSource) DataSource
+  }
+  class java_org_springframework_boot_jdbc_DataSourceUnwrapperNoSpringJdbcTests["DataSourceUnwrapperNoSpringJdbcTests"] {
+    ~unwrapDataSourceProxy()
+    ~unwrapWithProxy()
+    -wrapInProxy(dataSource: DataSource) DataSource
+  }
+  class java_org_springframework_boot_jdbc_DataSourceUnwrapperTests["DataSourceUnwrapperTests"] {
+    ~unwrapDataSourceProxy()
+    ~unwrapWithDelegate()
+    ~unwrapWithProxy()
+    ~unwrapWithProxyAndDelegate()
+    ~unwrapWithSeveralLevelOfWrapping()
+    ~unwrapWithTarget()
+    ~unwrapWithWrongTarget()
+    ~unwrappingIsNotAttemptedWhenDataSourceIsNotWrapperForTarget()
+    ~unwrappingIsNotAttemptedWhenTargetIsNotAnInterface()
+    -wrapInDelegate(dataSource: DataSource) DataSource
+    -wrapInProxy(dataSource: DataSource) DataSource
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriver["DatabaseDriver"] {
+    -driverClassName : String
+    -productName : String
+    -validationQuery : String
+    -xaDataSourceClassName : String
+    ~DatabaseDriver(productName: String, driverClassName: String)
+    ~DatabaseDriver(productName: String, driverClassName: String, xaDataSourceClassName: String)
+    ~DatabaseDriver(productName: String, driverClassName: String, xaDataSourceClassName: String, validationQuery: String)
+    +fromJdbcUrl(url: String) DatabaseDriver
+    +fromProductName(productName: String) DatabaseDriver
+    +getDriverClassName() String
+    +getId() String
+    #getUrlPrefixes() Collection<String>
+    +getValidationQuery() String
+    +getXaDataSourceClassName() String
+    #matchProductName(productName: String) boolean
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriverClassNameTests["DatabaseDriverClassNameTests"] {
+    -EXCLUDED_DRIVERS : Set<DatabaseDriver>
+    -argumentsForType(type: Class<?>, classNameExtractor: Function<DatabaseDriver, String>) Stream<? extends Arguments>
+    -argumentsForType(type: Class<?>, predicate: Predicate<DatabaseDriver>, classNameExtractor: Function<DatabaseDriver, String>) Stream<? extends Arguments>
+    ~databaseClassIsOfRequiredType() Stream<? extends Arguments>
+    ~databaseClassIsOfRequiredType(driver: DatabaseDriver, className: String, requiredType: Class<?>)
+    -getInterfaceNames(className: String) List<String>
+  }
+  class java_org_springframework_boot_jdbc_DatabaseDriverTests["DatabaseDriverTests"] {
+    ~classNameForKnownDatabase()
+    ~databaseJdbcUrlLookups()
+    ~databaseProductNameLookups()
+    ~failureOnMalformedJdbcUrl()
+    ~nullClassNameForUnknownDatabase()
+    ~unknownOnNullJdbcUrl()
+    ~unknownOnNullProductName()
+  }
+  class java_org_springframework_boot_jdbc_EmbeddedDatabaseConnection["EmbeddedDatabaseConnection"] {
+    -alternativeDriverClass : String
+    -url : String
+    ~EmbeddedDatabaseConnection(fallbackDriverClass: String, url: String)
+    ~EmbeddedDatabaseConnection(url: String)
+    +get(classLoader: ClassLoader) EmbeddedDatabaseConnection
+    +getDriverClassName() String
+    -getEmbeddedDatabaseConnection(driverClass: String) EmbeddedDatabaseConnection
+    +getType() EmbeddedDatabaseType
+    +getUrl(databaseName: String) String
+    ~isDriverCompatible(driverClass: String) boolean
+    +isEmbedded(dataSource: DataSource) boolean
+    +isEmbedded(driverClass: String, url: String) boolean
+    ~isEmbeddedUrl(url: String) boolean
+  }
+  class java_org_springframework_boot_jdbc_EmbeddedDatabaseConnection_IsEmbedded["EmbeddedDatabaseConnection.IsEmbedded"] {
+    +applyWithException(connection: Connection) Boolean
+  }
+  class java_org_springframework_boot_jdbc_EmbeddedDatabaseConnectionTests["EmbeddedDatabaseConnectionTests"] {
+    ~derbyCustomDatabaseName()
+    ~embeddedDriverAndUrlParameters() Object[]
+    ~getUrlWithEmptyDatabaseNameForHsqldb()
+    ~getUrlWithNullDatabaseNameForHsqldb()
+    ~h2CustomDatabaseName()
+    ~hsqldbCustomDatabaseName()
+    ~isEmbeddedWithDerbyDataSource()
+    ~isEmbeddedWithDriverAndUrl(driverClassName: String, url: String, embedded: boolean)
+    ~isEmbeddedWithH2DataSource()
+    ~isEmbeddedWithH2File()
+    ~isEmbeddedWithHsqlDataSource()
+    ~isEmbeddedWithMissingDriverClassMetadata()
+    ~isEmbeddedWithMissingUrlMetadata()
+    ~isEmbeddedWithUnknownDataSource()
+    ~mockDataSource(productName: String, connectionUrl: String) DataSource
+    ~testEmbeddedDatabase(database: EmbeddedDatabase)
+  }
+  class java_org_springframework_boot_jdbc_HikariCheckpointRestoreLifecycle["HikariCheckpointRestoreLifecycle"] {
+    -CLOSE_CONNECTION_EXECUTOR : Field
+    -applicationContext : ConfigurableApplicationContext
+    -dataSource : HikariDataSource
+    -hasOpenConnections : Function<HikariPool, Boolean>
+    -logger : Log
+    +HikariCheckpointRestoreLifecycle(dataSource: DataSource)
+    +HikariCheckpointRestoreLifecycle(dataSource: DataSource, applicationContext: ConfigurableApplicationContext)
+    -closeConnections(shutdownTimeout: Duration)
+    +isRunning() boolean
+    +start()
+    +stop()
+    -waitForConnectionsToClose()
+  }
+  class java_org_springframework_boot_jdbc_HikariCheckpointRestoreLifecycleTests["HikariCheckpointRestoreLifecycleTests"] {
+    -dataSource : HikariDataSource
+    -lifecycle : HikariCheckpointRestoreLifecycle
+    ~HikariCheckpointRestoreLifecycleTests()
+    ~startHasNoEffectWhenDataSourceIsNotAHikariDataSource()
+    ~startedWhenStartedShouldSucceed()
+    ~stopHasNoEffectWhenDataSourceIsNotAHikariDataSource()
+    ~stopWhenStoppedShouldSucceed()
+    ~whenDataSourceIsClosedThenStartShouldThrow()
+    ~whenStoppedAndStartedDataSourceShouldPauseAndResume()
+  }
+  class java_org_springframework_boot_jdbc_SchemaManagement["SchemaManagement"]
+  class java_org_springframework_boot_jdbc_SchemaManagementProvider["SchemaManagementProvider"] {
+    <<interface>>
+    ~getSchemaManagement(dataSource: DataSource) SchemaManagement
+  }
+  class java_org_springframework_boot_jdbc_SpringJdbcDependsOnDatabaseInitializationDetector["SpringJdbcDependsOnDatabaseInitializationDetector"] {
+    #getDependsOnDatabaseInitializationBeanTypes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_jdbc_UnsupportedDataSourcePropertyException["UnsupportedDataSourcePropertyException"] {
+    ~UnsupportedDataSourcePropertyException(message: String)
+    ~throwIf(test: boolean, message: Supplier<String>)
+  }
+  class java_org_springframework_boot_jdbc_XADataSourceWrapper["XADataSourceWrapper"] {
+    <<interface>>
+    ~wrapDataSource(dataSource: XADataSource) DataSource
+  }
+  java_org_springframework_boot_jdbc_DataSourceBuilder --> java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty : values
+  java_org_springframework_boot_jdbc_DataSourceBuilder_ComboPooledDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_H2DataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_HikariDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties --> java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty : mappedProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties --> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperty : mappedProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperty --> java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty : property
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperty --> java_org_springframework_boot_jdbc_DataSourceBuilder_Getter : getter
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperty --> java_org_springframework_boot_jdbc_DataSourceBuilder_Setter : setter
+  java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDbcp2DataSource --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_OracleDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_OraclePoolDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_PostgresDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_ReflectionDataSourceProperties --> java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty : getters
+  java_org_springframework_boot_jdbc_DataSourceBuilder_ReflectionDataSourceProperties --> java_org_springframework_boot_jdbc_DataSourceBuilder_DataSourceProperty : setters
+  java_org_springframework_boot_jdbc_DataSourceBuilder_SimpleDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_TomcatPoolDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilder_ViburDataSourceProperties --|> java_org_springframework_boot_jdbc_DataSourceBuilder_MappedDataSourceProperties
+  java_org_springframework_boot_jdbc_DataSourceBuilderTests_CustomDataSource --|> java_org_springframework_boot_jdbc_DataSourceBuilderTests_LimitedCustomDataSource
+  java_org_springframework_boot_jdbc_DataSourceBuilderTests_NoDriverClassNameDataSource --|> java_org_springframework_boot_jdbc_DataSourceBuilderTests_LimitedCustomDataSource
+  java_org_springframework_boot_jdbc_DatabaseDriverClassNameTests --> java_org_springframework_boot_jdbc_DatabaseDriver : EXCLUDED_DRIVERS
+  java_org_springframework_boot_jdbc_HikariCheckpointRestoreLifecycleTests --> java_org_springframework_boot_jdbc_HikariCheckpointRestoreLifecycle : lifecycle

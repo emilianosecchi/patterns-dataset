@@ -1,0 +1,37 @@
+classDiagram
+  class java_org_springframework_boot_cli_command_options_OptionHandler["OptionHandler"] {
+    -argumentProcessor : Function<String, String>
+    -help : String
+    -optionHelp : Collection<OptionHelp>
+    -parser : OptionParser
+    +OptionHandler()
+    +OptionHandler(argumentProcessor: Function<String, String>)
+    +getHelp() String
+    +getOptionsHelp() Collection<OptionHelp>
+    +getParser() OptionParser
+    +option(aliases: List<String>, description: String) OptionSpecBuilder
+    +option(name: String, description: String) OptionSpecBuilder
+    #options()
+    +run() ExitStatus
+    #run(options: OptionSet) ExitStatus
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpAdapter["OptionHandler.OptionHelpAdapter"] {
+    -description : String
+    -options : Set<String>
+    ~OptionHelpAdapter(descriptor: OptionDescriptor)
+    +getOptions() Set<String>
+    +getUsageHelp() String
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpFormatter["OptionHandler.OptionHelpFormatter"] {
+    -help : List<OptionHelp>
+    +format(options: Map<String, ? extends OptionDescriptor>) String
+    ~getOptionHelp() Collection<OptionHelp>
+  }
+  class java_org_springframework_boot_cli_command_options_OptionHelp["OptionHelp"] {
+    <<interface>>
+    ~getOptions() Set<String>
+    ~getUsageHelp() String
+  }
+  java_org_springframework_boot_cli_command_options_OptionHandler --> java_org_springframework_boot_cli_command_options_OptionHelp : optionHelp
+  java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpAdapter ..|> java_org_springframework_boot_cli_command_options_OptionHelp
+  java_org_springframework_boot_cli_command_options_OptionHandler_OptionHelpFormatter --> java_org_springframework_boot_cli_command_options_OptionHelp : help

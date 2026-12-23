@@ -1,0 +1,435 @@
+classDiagram
+  class java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory["AbstractConfigurableWebServerFactory"] {
+    <<abstract>>
+    -address : InetAddress
+    -compression : Compression
+    -errorPages : Set<ErrorPage>
+    -http2 : Http2
+    -port : int
+    -serverHeader : String
+    -shutdown : Shutdown
+    -ssl : Ssl
+    -sslBundles : SslBundles
+    +AbstractConfigurableWebServerFactory()
+    +AbstractConfigurableWebServerFactory(port: int)
+    +addErrorPages()
+    #createTempDir(prefix: String) File
+    +getAddress() InetAddress
+    +getCompression() Compression
+    +getErrorPages() Set<ErrorPage>
+    +getHttp2() Http2
+    +getPort() int
+    +getServerHeader() String
+    #getServerNameSslBundles() Map<String, SslBundle>
+    +getShutdown() Shutdown
+    +getSsl() Ssl
+    #getSslBundle() SslBundle
+    +getSslBundles() SslBundles
+    +setAddress(address: InetAddress)
+    +setCompression(compression: Compression)
+    +setErrorPages(errorPages: Set<? extends ErrorPage>)
+    +setHttp2(http2: Http2)
+    +setPort(port: int)
+    +setServerHeader(serverHeader: String)
+    +setShutdown(shutdown: Shutdown)
+    +setSsl(ssl: Ssl)
+    +setSslBundles(sslBundles: SslBundles)
+  }
+  class java_org_springframework_boot_web_server_Compression["Compression"] {
+    -enabled : boolean
+    -excludedUserAgents : String[]
+    -mimeTypes : String[]
+    -minResponseSize : DataSize
+    +getEnabled() boolean
+    +getExcludedUserAgents() String[]
+    +getMimeTypes() String[]
+    +getMinResponseSize() DataSize
+    +setEnabled(enabled: boolean)
+    +setExcludedUserAgents(excludedUserAgents: String[])
+    +setMimeTypes(mimeTypes: String[])
+    +setMinResponseSize(minSize: DataSize)
+  }
+  class java_org_springframework_boot_web_server_CompressionTests["CompressionTests"] {
+    ~defaultCompressibleMimeTypesMatchesTomcatsDefault()
+    -getTomcatDefaultCompressibleMimeTypes() String[]
+  }
+  class java_org_springframework_boot_web_server_ConfigurableWebServerFactory["ConfigurableWebServerFactory"] {
+    <<interface>>
+    ~setAddress(address: InetAddress)
+    ~setCompression(compression: Compression)
+    ~setErrorPages(errorPages: Set<? extends ErrorPage>)
+    ~setHttp2(http2: Http2)
+    ~setPort(port: int)
+    ~setServerHeader(serverHeader: String)
+    ~setShutdown(shutdown: Shutdown)
+    ~setSsl(ssl: Ssl)
+    ~setSslBundles(sslBundles: SslBundles)
+  }
+  class java_org_springframework_boot_web_server_Cookie["Cookie"] {
+    -domain : String
+    -httpOnly : Boolean
+    -maxAge : Duration
+    -name : String
+    -partitioned : Boolean
+    -path : String
+    -sameSite : SameSite
+    -secure : Boolean
+    +getDomain() String
+    +getHttpOnly() Boolean
+    +getMaxAge() Duration
+    +getName() String
+    +getPartitioned() Boolean
+    +getPath() String
+    +getSameSite() SameSite
+    +getSecure() Boolean
+    +setDomain(domain: String)
+    +setHttpOnly(httpOnly: Boolean)
+    +setMaxAge(maxAge: Duration)
+    +setName(name: String)
+    +setPartitioned(partitioned: Boolean)
+    +setPath(path: String)
+    +setSameSite(sameSite: SameSite)
+    +setSecure(secure: Boolean)
+  }
+  class java_org_springframework_boot_web_server_Cookie_SameSite["Cookie.SameSite"] {
+    -attributeValue : String
+    ~SameSite(attributeValue: String)
+    +attributeValue() String
+  }
+  class java_org_springframework_boot_web_server_ErrorPage["ErrorPage"] {
+    -exception : Class<? extends Throwable>
+    -path : String
+    -status : HttpStatus
+    +ErrorPage(exception: Class<? extends Throwable>, path: String)
+    +ErrorPage(path: String)
+    +ErrorPage(status: HttpStatus, path: String)
+    +equals(obj: Object) boolean
+    +getException() Class<? extends Throwable>
+    +getExceptionName() String
+    +getPath() String
+    +getStatus() HttpStatus
+    +getStatusCode() int
+    +hashCode() int
+    +isGlobal() boolean
+  }
+  class java_org_springframework_boot_web_server_ErrorPageRegistrar["ErrorPageRegistrar"] {
+    <<interface>>
+    ~registerErrorPages(registry: ErrorPageRegistry)
+  }
+  class java_org_springframework_boot_web_server_ErrorPageRegistrarBeanPostProcessor["ErrorPageRegistrarBeanPostProcessor"] {
+    -beanFactory : ListableBeanFactory
+    -registrars : List<ErrorPageRegistrar>
+    -getRegistrars() Collection<ErrorPageRegistrar>
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -postProcessBeforeInitialization(registry: ErrorPageRegistry)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_web_server_ErrorPageRegistry["ErrorPageRegistry"] {
+    <<interface>>
+    ~addErrorPages()
+  }
+  class java_org_springframework_boot_web_server_GracefulShutdownCallback["GracefulShutdownCallback"] {
+    <<interface>>
+    ~shutdownComplete(result: GracefulShutdownResult)
+  }
+  class java_org_springframework_boot_web_server_GracefulShutdownResult["GracefulShutdownResult"]
+  class java_org_springframework_boot_web_server_Http2["Http2"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_web_server_MimeMappings["MimeMappings"] {
+    +DEFAULT : MimeMappings
+    -map : Map<String, Mapping>
+    +MimeMappings()
+    +MimeMappings(mappings: Map<String, String>)
+    +MimeMappings(mappings: MimeMappings)
+    ~MimeMappings(mappings: MimeMappings, mutable: boolean)
+    +add(extension: String, mimeType: String) String
+    +equals(obj: Object) boolean
+    +get(extension: String) String
+    +getAll() Collection<Mapping>
+    ~getMap() Map<String, Mapping>
+    +hashCode() int
+    +iterator() Iterator<Mapping>
+    +lazyCopy(mappings: MimeMappings) MimeMappings
+    +remove(extension: String) String
+    +unmodifiableMappings(mappings: MimeMappings) MimeMappings
+  }
+  class java_org_springframework_boot_web_server_MimeMappings_DefaultMimeMappings["MimeMappings.DefaultMimeMappings"] {
+    -COMMON : MimeMappings
+    ~MIME_MAPPINGS_PROPERTIES : String
+    -loaded : Map<String, Mapping>
+    ~DefaultMimeMappings()
+    +get(extension: String) String
+    -get(mappings: Map<String, Mapping>, extension: String) String
+    +getAll() Collection<Mapping>
+    ~getMap() Map<String, Mapping>
+    -load() Map<String, Mapping>
+  }
+  class java_org_springframework_boot_web_server_MimeMappings_LazyMimeMappingsCopy["MimeMappings.LazyMimeMappingsCopy"] {
+    -copied : AtomicBoolean
+    -source : MimeMappings
+    ~LazyMimeMappingsCopy(source: MimeMappings)
+    +add(extension: String, mimeType: String) String
+    -copyIfNecessary()
+    +get(extension: String) String
+    +getAll() Collection<Mapping>
+    ~getMap() Map<String, Mapping>
+    +remove(extension: String) String
+  }
+  class java_org_springframework_boot_web_server_MimeMappings_Mapping["MimeMappings.Mapping"] {
+    -extension : String
+    -mimeType : String
+    +Mapping(extension: String, mimeType: String)
+    +equals(obj: Object) boolean
+    +getExtension() String
+    +getMimeType() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_web_server_MimeMappings_MimeMappingsRuntimeHints["MimeMappings.MimeMappingsRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_web_server_MimeMappingsTests["MimeMappingsTests"] {
+    ~addNew()
+    ~addReplacesExisting()
+    ~commonMappingsAreSubsetOfAllMappings()
+    ~createFromExisting()
+    ~createFromMap()
+    ~defaultsCannotBeModified()
+    ~get()
+    ~getAll()
+    ~getCommonTypeOnDefaultMimeMappingsDoesNotLoadMappings()
+    ~getExoticTypeOnDefaultMimeMappingsLoadsMappings()
+    ~getMissing()
+    ~iterate()
+    ~iterateOnDefaultMimeMappingsLoadsMappings()
+    ~lazyCopyWhenMutatedCreatesCopy()
+    ~lazyCopyWhenMutatedCreatesCopyOnlyOnce()
+    ~lazyCopyWhenNotMutatedDelegates()
+    ~makeUnmodifiable()
+    ~mimeMappingsMatchesTomcatDefaults()
+    ~mimeTypesInDefaultMappingsAreCorrectlyStructured()
+    ~remove()
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_web_server_PortInUseException["PortInUseException"] {
+    -port : int
+    +PortInUseException(port: int)
+    +PortInUseException(port: int, cause: Throwable)
+    +getPort() int
+    +ifCausedBy(ex: Exception, causedBy: Class<E>, action: Consumer<E>)
+    +ifPortBindingException(ex: Exception, action: Consumer<BindException>)
+    +throwIfPortBindingException(ex: Exception, port: IntSupplier)
+  }
+  class java_org_springframework_boot_web_server_Shutdown["Shutdown"]
+  class java_org_springframework_boot_web_server_Ssl["Ssl"] {
+    -bundle : String
+    -certificate : String
+    -certificatePrivateKey : String
+    -ciphers : String[]
+    -clientAuth : ClientAuth
+    -enabled : boolean
+    -enabledProtocols : String[]
+    -keyAlias : String
+    -keyPassword : String
+    -keyStore : String
+    -keyStorePassword : String
+    -keyStoreProvider : String
+    -keyStoreType : String
+    -protocol : String
+    -serverNameBundles : List<ServerNameSslBundle>
+    -trustCertificate : String
+    -trustCertificatePrivateKey : String
+    -trustStore : String
+    -trustStorePassword : String
+    -trustStoreProvider : String
+    -trustStoreType : String
+    +forBundle(bundle: String) Ssl
+    +getBundle() String
+    +getCertificate() String
+    +getCertificatePrivateKey() String
+    +getCiphers() String[]
+    +getClientAuth() ClientAuth
+    +getEnabledProtocols() String[]
+    +getKeyAlias() String
+    +getKeyPassword() String
+    +getKeyStore() String
+    +getKeyStorePassword() String
+    +getKeyStoreProvider() String
+    +getKeyStoreType() String
+    +getProtocol() String
+    +getServerNameBundles() List<ServerNameSslBundle>
+    +getTrustCertificate() String
+    +getTrustCertificatePrivateKey() String
+    +getTrustStore() String
+    +getTrustStorePassword() String
+    +getTrustStoreProvider() String
+    +getTrustStoreType() String
+    +isEnabled() boolean
+    +isEnabled(ssl: Ssl) boolean
+    +setBundle(bundle: String)
+    +setCertificate(certificate: String)
+    +setCertificatePrivateKey(certificatePrivateKey: String)
+    +setCiphers(ciphers: String[])
+    +setClientAuth(clientAuth: ClientAuth)
+    +setEnabled(enabled: boolean)
+    +setEnabledProtocols(enabledProtocols: String[])
+    +setKeyAlias(keyAlias: String)
+    +setKeyPassword(keyPassword: String)
+    +setKeyStore(keyStore: String)
+    +setKeyStorePassword(keyStorePassword: String)
+    +setKeyStoreProvider(keyStoreProvider: String)
+    +setKeyStoreType(keyStoreType: String)
+    +setProtocol(protocol: String)
+    +setServerNameBundles(serverNameBundles: List<ServerNameSslBundle>)
+    +setTrustCertificate(trustCertificate: String)
+    +setTrustCertificatePrivateKey(trustCertificatePrivateKey: String)
+    +setTrustStore(trustStore: String)
+    +setTrustStorePassword(trustStorePassword: String)
+    +setTrustStoreProvider(trustStoreProvider: String)
+    +setTrustStoreType(trustStoreType: String)
+  }
+  class java_org_springframework_boot_web_server_Ssl_ClientAuth["Ssl.ClientAuth"] {
+    +map(clientAuth: ClientAuth, none: R, want: R, need: R) R
+  }
+  class java_org_springframework_boot_web_server_Ssl_ServerNameSslBundle["Ssl.ServerNameSslBundle"] {
+    -bundle : String
+    -serverName : String
+  }
+  class java_org_springframework_boot_web_server_WebServer["WebServer"] {
+    <<interface>>
+    ~destroy()
+    ~getPort() int
+    ~shutDownGracefully(callback: GracefulShutdownCallback)
+    ~start()
+    ~stop()
+  }
+  class java_org_springframework_boot_web_server_WebServerException["WebServerException"] {
+    +WebServerException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_web_server_WebServerFactory["WebServerFactory"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizer["WebServerFactoryCustomizer"] {
+    <<interface>>
+    ~customize(factory: T)
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessor["WebServerFactoryCustomizerBeanPostProcessor"] {
+    -beanFactory : ListableBeanFactory
+    -customizers : List<WebServerFactoryCustomizer<?>>
+    -getCustomizers() Collection<WebServerFactoryCustomizer<?>>
+    -getWebServerFactoryCustomizerBeans() Collection<WebServerFactoryCustomizer<?>>
+    +postProcessAfterInitialization(bean: Object, beanName: String) Object
+    +postProcessBeforeInitialization(bean: Object, beanName: String) Object
+    -postProcessBeforeInitialization(webServerFactory: WebServerFactory)
+    +setBeanFactory(beanFactory: BeanFactory)
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests["WebServerFactoryCustomizerBeanPostProcessorTests"] {
+    -beanFactory : ListableBeanFactory
+    -processor : WebServerFactoryCustomizerBeanPostProcessor
+    -addInterfaceBeans() Map<String, Object>
+    -addLambdaBeans(called: List<String>)
+    -addMockBeans(beans: Map<String, ?>)
+    ~postProcessAfterShouldCallInterfaceCustomizers()
+    ~postProcessAfterShouldCallLambdaCustomizers()
+    ~postProcessAfterShouldReturnBean()
+    ~postProcessAfterWhenWebServerFactoryOneShouldCallInterfaceCustomizers()
+    ~postProcessAfterWhenWebServerFactoryOneShouldCallLambdaCustomizers()
+    ~postProcessAfterWhenWebServerFactoryTwoShouldCallInterfaceCustomizers()
+    ~postProcessAfterWhenWebServerFactoryTwoShouldCallLambdaCustomizers()
+    -postProcessBeforeInitialization(type: Class<?>)
+    ~postProcessBeforeShouldReturnBean()
+    ~setBeanFactoryWhenNotListableShouldThrowException()
+    ~setup()
+    -wasCalled(beans: Map<String, ?>, name: String) boolean
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_MockWebServerFactoryCustomizer["WebServerFactoryCustomizerBeanPostProcessorTests.MockWebServerFactoryCustomizer"] {
+    -called : boolean
+    +customize(factory: T)
+    ~wasCalled() boolean
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryAllCustomizer["WebServerFactoryCustomizerBeanPostProcessorTests.WebServerFactoryAllCustomizer"]
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryOne["WebServerFactoryCustomizerBeanPostProcessorTests.WebServerFactoryOne"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryOneCustomizer["WebServerFactoryCustomizerBeanPostProcessorTests.WebServerFactoryOneCustomizer"]
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryTwo["WebServerFactoryCustomizerBeanPostProcessorTests.WebServerFactoryTwo"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryTwoCustomizer["WebServerFactoryCustomizerBeanPostProcessorTests.WebServerFactoryTwoCustomizer"]
+  class java_org_springframework_boot_web_server_WebServerSslBundle["WebServerSslBundle"] {
+    -key : SslBundleKey
+    -managers : SslManagerBundle
+    -options : SslOptions
+    -protocol : String
+    -stores : SslStoreBundle
+    -WebServerSslBundle(stores: SslStoreBundle, keyPassword: String, ssl: Ssl)
+    -createJksKeyStoreBundle(ssl: Ssl) SslStoreBundle
+    -createJksTrustStoreBundle(ssl: Ssl) SslStoreBundle
+    -createKeyStore(ssl: Ssl) KeyStore
+    -createPemKeyStoreBundle(ssl: Ssl) SslStoreBundle
+    -createPemTrustStoreBundle(ssl: Ssl) SslStoreBundle
+    -createStoreBundle(ssl: Ssl) SslStoreBundle
+    -createTrustStore(ssl: Ssl) KeyStore
+    +get(ssl: Ssl) SslBundle
+    +get(ssl: Ssl, sslBundles: SslBundles) SslBundle
+    +getKey() SslBundleKey
+    +getManagers() SslManagerBundle
+    +getOptions() SslOptions
+    +getProtocol() String
+    +getStores() SslStoreBundle
+    -hasJksKeyStoreProperties(ssl: Ssl) boolean
+    -hasJksTrustStoreProperties(ssl: Ssl) boolean
+    -hasPemKeyStoreProperties(ssl: Ssl) boolean
+    -hasPemTrustStoreProperties(ssl: Ssl) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_web_server_WebServerSslBundle_WebServerSslStoreBundle["WebServerSslBundle.WebServerSslStoreBundle"] {
+    -keyStore : KeyStore
+    -keyStorePassword : String
+    -trustStore : KeyStore
+    -WebServerSslStoreBundle(keyStore: KeyStore, trustStore: KeyStore, keyStorePassword: String)
+    +getKeyStore() KeyStore
+    +getKeyStorePassword() String
+    +getTrustStore() KeyStore
+    +toString() String
+  }
+  class java_org_springframework_boot_web_server_WebServerSslBundleTests["WebServerSslBundleTests"] {
+    ~whenFromJksProperties()
+    ~whenFromJksPropertiesWithPkcs11StoreType(keyStorePath: String)
+    ~whenFromPemProperties()
+    ~whenFromPkcs11Properties()
+    ~whenJksKeyStoreAndPemTrustStoreProperties()
+    ~whenMissingPropertiesThrowsException()
+    ~whenPemKeyStoreAndJksTrustStoreProperties()
+    ~whenSslDisabledThrowsException()
+  }
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory --> java_org_springframework_boot_web_server_Compression : compression
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory --> java_org_springframework_boot_web_server_ErrorPage : errorPages
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory --> java_org_springframework_boot_web_server_Http2 : http2
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory --> java_org_springframework_boot_web_server_Shutdown : shutdown
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory --> java_org_springframework_boot_web_server_Ssl : ssl
+  java_org_springframework_boot_web_server_AbstractConfigurableWebServerFactory ..|> java_org_springframework_boot_web_server_ConfigurableWebServerFactory
+  java_org_springframework_boot_web_server_ConfigurableWebServerFactory --|> java_org_springframework_boot_web_server_ErrorPageRegistry
+  java_org_springframework_boot_web_server_ConfigurableWebServerFactory --|> java_org_springframework_boot_web_server_WebServerFactory
+  java_org_springframework_boot_web_server_Cookie --> java_org_springframework_boot_web_server_Cookie_SameSite : sameSite
+  java_org_springframework_boot_web_server_ErrorPageRegistrarBeanPostProcessor --> java_org_springframework_boot_web_server_ErrorPageRegistrar : registrars
+  java_org_springframework_boot_web_server_MimeMappings --> java_org_springframework_boot_web_server_MimeMappings : DEFAULT
+  java_org_springframework_boot_web_server_MimeMappings_DefaultMimeMappings --> java_org_springframework_boot_web_server_MimeMappings : COMMON
+  java_org_springframework_boot_web_server_MimeMappings_DefaultMimeMappings --|> java_org_springframework_boot_web_server_MimeMappings
+  java_org_springframework_boot_web_server_MimeMappings_LazyMimeMappingsCopy --> java_org_springframework_boot_web_server_MimeMappings : source
+  java_org_springframework_boot_web_server_MimeMappings_LazyMimeMappingsCopy --|> java_org_springframework_boot_web_server_MimeMappings
+  java_org_springframework_boot_web_server_PortInUseException --|> java_org_springframework_boot_web_server_WebServerException
+  java_org_springframework_boot_web_server_Ssl --> java_org_springframework_boot_web_server_Ssl_ClientAuth : clientAuth
+  java_org_springframework_boot_web_server_Ssl --> java_org_springframework_boot_web_server_Ssl_ServerNameSslBundle : serverNameBundles
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessor --> java_org_springframework_boot_web_server_WebServerFactoryCustomizer : customizers
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests --* java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessor : processor
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_MockWebServerFactoryCustomizer ..|> java_org_springframework_boot_web_server_WebServerFactoryCustomizer
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryAllCustomizer --|> java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_MockWebServerFactoryCustomizer
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryOne --|> java_org_springframework_boot_web_server_WebServerFactory
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryOneCustomizer --|> java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_MockWebServerFactoryCustomizer
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryTwo --|> java_org_springframework_boot_web_server_WebServerFactory
+  java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_WebServerFactoryTwoCustomizer --|> java_org_springframework_boot_web_server_WebServerFactoryCustomizerBeanPostProcessorTests_MockWebServerFactoryCustomizer

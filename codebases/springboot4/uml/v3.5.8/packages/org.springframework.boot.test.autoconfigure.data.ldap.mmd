@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestContextBootstrapper["DataLdapTestContextBootstrapper"] {
+    #getProperties(testClass: Class<?>) String[]
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestDockerTests["DataLdapTestDockerTests"] {
+    -applicationContext : ApplicationContext
+    -ldapTemplate : LdapTemplate
+    ~openLdap : OpenLdapContainer
+    ~connectionCanBeMadeToLdapContainer()
+    ~serviceConnectionAutoConfigurationWasImported()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestIntegrationTests["DataLdapTestIntegrationTests"] {
+    -applicationContext : ApplicationContext
+    -exampleRepository : ExampleRepository
+    -ldapTemplate : LdapTemplate
+    ~didNotInjectExampleService()
+    ~testRepository()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestPropertiesIntegrationTests["DataLdapTestPropertiesIntegrationTests"] {
+    -environment : Environment
+    ~environmentWithNewProfile()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestPropertiesIntegrationTests_NestedTests["DataLdapTestPropertiesIntegrationTests.NestedTests"] {
+    -innerEnvironment : Environment
+    ~propertiesFromEnclosingClassAffectNestedTests()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestWithIncludeFilterIntegrationTests["DataLdapTestWithIncludeFilterIntegrationTests"] {
+    -service : ExampleService
+    ~testService()
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTypeExcludeFilter["DataLdapTypeExcludeFilter"] {
+    ~DataLdapTypeExcludeFilter(testClass: Class<?>)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleEntry["ExampleEntry"] {
+    -dn : Name
+    +getDn() Name
+    +setDn(dn: Name)
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleLdapApplication["ExampleLdapApplication"]
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleRepository["ExampleRepository"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleService["ExampleService"] {
+    -ldapTemplate : LdapTemplate
+    +ExampleService(ldapTemplate: LdapTemplate)
+    +hasEntry(query: LdapQuery) boolean
+  }
+  java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleRepository : exampleRepository
+  java_org_springframework_boot_test_autoconfigure_data_ldap_DataLdapTestWithIncludeFilterIntegrationTests --> java_org_springframework_boot_test_autoconfigure_data_ldap_ExampleService : service

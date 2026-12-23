@@ -1,0 +1,375 @@
+classDiagram
+  class java_org_springframework_boot_logging_structured_CommonStructuredLogFormat["CommonStructuredLogFormat"] {
+    -id : String
+    ~CommonStructuredLogFormat(id: String)
+    ~forId(id: String) CommonStructuredLogFormat
+    ~getId() String
+  }
+  class java_org_springframework_boot_logging_structured_CommonStructuredLogFormatTests["CommonStructuredLogFormatTests"] {
+    ~forIdReturnsCommonStructuredLogFormat()
+    ~forIdWhenIdIsInDifferentCaseReturnsCommonStructuredLogFormat()
+    ~forIdWhenNotKnownReturnsNull()
+  }
+  class java_org_springframework_boot_logging_structured_ContextPairs["ContextPairs"] {
+    -include : boolean
+    -prefix : String
+    ~ContextPairs(include: boolean, prefix: String)
+    +flat(delimeter: String, pairs: Consumer<Pairs<T>>) BiConsumer<T, BiConsumer<String, Object>>
+    +flat(joiner: BinaryOperator<String>, pairs: Consumer<Pairs<T>>) BiConsumer<T, BiConsumer<String, Object>>
+    -joinWith(delimeter: String) BinaryOperator<String>
+    +nested(pairs: Consumer<Pairs<T>>) BiConsumer<T, BiConsumer<String, Object>>
+    -none() BiConsumer<T, BiConsumer<String, V>>
+  }
+  class java_org_springframework_boot_logging_structured_ContextPairs_Pairs["ContextPairs.Pairs"] {
+    -addedPairs : List<BiConsumer<T, BiConsumer<String, ?>>>
+    -joiner : BinaryOperator<String>
+    ~Pairs(joiner: BinaryOperator<String>, pairs: Consumer<Pairs<T>>)
+    +add(elementsExtractor: Function<T, Iterable<E>>, nameExtractor: Function<E, String>, valueExtractor: Function<E, V>)
+    +add(elementsExtractor: Function<T, Iterable<E>>, pairExtractor: PairExtractor<E>)
+    +add(pairs: BiConsumer<T, BiConsumer<String, V>>)
+    +addMapEntries(extractor: Function<T, Map<String, V>>)
+    ~flat(item: T, pairs: BiConsumer<String, Object>)
+    -joining(pairs: BiConsumer<String, V>) BiConsumer<String, V>
+    ~nested(item: T, pairs: BiConsumer<String, Object>)
+  }
+  class java_org_springframework_boot_logging_structured_ContextPairsTests["ContextPairsTests"] {
+    ~apply(action: BiConsumer<?, BiConsumer<String, Object>>) Map<String, Object>
+    ~flatIncludesName()
+    ~flatWhenIncludeFalseDoesNothing()
+    ~flatWhenJoinerJoins()
+    ~flatWhenJoinerReturnsNullFilters()
+    ~flatWhenPrefixAndNameStartingWithDelimeterAppliesPrefix()
+    ~flatWhenPrefixAppliesPrefix()
+    ~flatWhenPrefixEndingWithDelimeterAppliesPrefix()
+    ~nestedExpandsNames()
+    ~nestedWhenDuplicateInLeafThrowsException()
+    ~nestedWhenDuplicateInParentThrowsException()
+    ~nestedWhenIncludeFalseDoesNothing()
+    ~nestedWhenPrefixAppliesPrefix()
+  }
+  class java_org_springframework_boot_logging_structured_ElasticCommonSchemaProperties["ElasticCommonSchemaProperties"] {
+    ~NONE : ElasticCommonSchemaProperties
+    -service : Service
+    +get(environment: Environment) ElasticCommonSchemaProperties
+    +jsonMembers(members: JsonWriter.Members<?>)
+    ~withDefaults(environment: Environment) ElasticCommonSchemaProperties
+    ~withFallbackProperty(environment: Environment, value: String, property: String) String
+  }
+  class java_org_springframework_boot_logging_structured_ElasticCommonSchemaProperties_ElasticCommonSchemaPropertiesRuntimeHints["ElasticCommonSchemaProperties.ElasticCommonSchemaPropertiesRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_logging_structured_ElasticCommonSchemaProperties_Service["ElasticCommonSchemaProperties.Service"] {
+    ~NONE : Service
+    -environment : String
+    -name : String
+    -nodeName : String
+    -version : String
+    ~jsonMembers(members: Members<?>)
+    ~withDefaults(environment: Environment) Service
+  }
+  class java_org_springframework_boot_logging_structured_ElasticCommonSchemaPropertiesTests["ElasticCommonSchemaPropertiesTests"] {
+    ~addToJsonMembersCreatesValidJson()
+    ~elasticCommonSchemaPropertiesRuntimeHintsIsRegistered()
+    ~getBindsFromEnvironment()
+    ~getWhenNoPropertiesToBind()
+    ~getWhenNoServiceNameUsesApplicationName()
+    ~getWhenNoServiceVersionUsesApplicationVersion()
+    ~shouldRegisterRuntimeHints()
+  }
+  class java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatProperties["GraylogExtendedLogFormatProperties"] {
+    ~NONE : GraylogExtendedLogFormatProperties
+    -host : String
+    -service : Service
+    +GraylogExtendedLogFormatProperties(host: String, service: Service)
+    +get(environment: Environment) GraylogExtendedLogFormatProperties
+    +jsonMembers(members: JsonWriter.Members<?>)
+    ~withDefaults(environment: Environment) GraylogExtendedLogFormatProperties
+    ~withFallbackProperty(environment: Environment, value: String, property: String) String
+  }
+  class java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatProperties_GraylogExtendedLogFormatPropertiesRuntimeHints["GraylogExtendedLogFormatProperties.GraylogExtendedLogFormatPropertiesRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatProperties_Service["GraylogExtendedLogFormatProperties.Service"] {
+    ~NONE : Service
+    -version : String
+    ~jsonMembers(members: JsonWriter.Members<?>)
+    ~withDefaults(environment: Environment) Service
+  }
+  class java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatPropertiesTests["GraylogExtendedLogFormatPropertiesTests"] {
+    ~addToJsonMembersCreatesValidJson()
+    ~getBindsFromEnvironment()
+    ~getBindsFromEnvironmentWhenHostIsPresentAndServiceIsMissing()
+    ~getBindsFromEnvironmentWhenHostIsPresentAndServiceIsMissingUsesApplicationVersion()
+    ~getBindsFromEnvironmentWhenVersionIsPresentAndHostIsMissingUsesApplicationName()
+    ~getWhenNoPropertiesToBind()
+    ~getWhenNoServiceNameUsesApplicationName()
+    ~getWhenNoServiceVersionUsesApplicationVersion()
+    ~graylogExtendedLogFormatPropertiesRuntimeHintsIsRegistered()
+    ~shouldRegisterRuntimeHints()
+  }
+  class java_org_springframework_boot_logging_structured_JsonWriterStructuredLogFormatter["JsonWriterStructuredLogFormatter"] {
+    <<abstract>>
+    -jsonWriter : JsonWriter<E>
+    #JsonWriterStructuredLogFormatter(jsonWriter: JsonWriter<E>)
+    #JsonWriterStructuredLogFormatter(members: Consumer<Members<E>>, customizer: StructuredLoggingJsonMembersCustomizer<?>)
+    -customizeWith(customizer: StructuredLoggingJsonMembersCustomizer<?>) Consumer<Members<E>>
+    -customized(members: Consumer<Members<E>>, customizer: StructuredLoggingJsonMembersCustomizer<?>) Consumer<Members<E>>
+    +format(event: E) String
+    +formatAsBytes(event: E, charset: Charset) byte[]
+  }
+  class java_org_springframework_boot_logging_structured_MockStructuredLoggingJsonMembersCustomizerBuilder["MockStructuredLoggingJsonMembersCustomizerBuilder"] {
+    -customizerSupplier : Supplier<StructuredLoggingJsonMembersCustomizer<T>>
+    -nested : boolean
+    +MockStructuredLoggingJsonMembersCustomizerBuilder(customizerSupplier: Supplier<StructuredLoggingJsonMembersCustomizer<T>>)
+    +build() StructuredLoggingJsonMembersCustomizer<T>
+    +isNested() boolean
+    +nested(nested: boolean) Builder<T>
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatter["StructuredLogFormatter"] {
+    <<interface>>
+    ~format(event: E) String
+    ~formatAsBytes(event: E, charset: Charset) byte[]
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory["StructuredLogFormatterFactory"] {
+    -commonFormatters : CommonFormatters<E>
+    -factoriesLoader : SpringFactoriesLoader
+    -failureHandler : FailureHandler
+    -instantiator : Instantiator<?>
+    -logEventType : Class<E>
+    ~StructuredLogFormatterFactory(factoriesLoader: SpringFactoriesLoader, logEventType: Class<E>, environment: Environment, availableParameters: Consumer<AvailableParameters>, commonFormatters: Consumer<CommonFormatters<E>>)
+    +StructuredLogFormatterFactory(logEventType: Class<E>, environment: Environment, availableParameters: Consumer<AvailableParameters>, commonFormatters: Consumer<CommonFormatters<E>>)
+    -checkTypeArgument(formatter: Object)
+    +get(format: String) StructuredLogFormatter<E>
+    -getContextPairs(properties: StructuredLoggingJsonProperties) ContextPairs
+    -getStackTracePrinter(properties: StructuredLoggingJsonProperties) StackTracePrinter
+    -getUsingClassName(className: String) StructuredLogFormatter<E>
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatterFactory["StructuredLogFormatterFactory.CommonFormatterFactory"] {
+    <<interface>>
+    ~createFormatter(instantiator: Instantiator<?>) StructuredLogFormatter<E>
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatters["StructuredLogFormatterFactory.CommonFormatters"] {
+    -factories : Map<CommonStructuredLogFormat, CommonFormatterFactory<E>>
+    +add(format: CommonStructuredLogFormat, factory: CommonFormatterFactory<E>)
+    ~get(instantiator: Instantiator<?>, format: String) StructuredLogFormatter<E>
+    ~getCommonNames() Collection<String>
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_JsonMembersCustomizerBuilder["StructuredLogFormatterFactory.JsonMembersCustomizerBuilder"] {
+    -nested : boolean
+    -properties : StructuredLoggingJsonProperties
+    ~JsonMembersCustomizerBuilder(properties: StructuredLoggingJsonProperties)
+    +build() StructuredLoggingJsonMembersCustomizer<E>
+    -invokeCustomizers(members: Members<E>, customizers: List<StructuredLoggingJsonMembersCustomizer<?>>)
+    -loadStructuredLoggingJsonMembersCustomizers() List<StructuredLoggingJsonMembersCustomizer<?>>
+    +nested(nested: boolean) JsonMembersCustomizerBuilder
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests["StructuredLogFormatterFactoryTests"] {
+    -environment : MockEnvironment
+    -factory : StructuredLogFormatterFactory<LogEvent>
+    ~StructuredLogFormatterFactoryTests()
+    -addAvailableParameters(availableParameters: AvailableParameters)
+    -addCommonFormatters(commonFormatters: CommonFormatters<LogEvent>)
+    ~getInjectObjectMembersCustomizer()
+    ~getInjectStringMembersCustomizer()
+    ~getUsingClassName()
+    ~getUsingClassNameInjectsCustomParameter()
+    ~getUsingClassNameInjectsEnvironment()
+    ~getUsingClassNameInjectsStackTracePrinter()
+    ~getUsingClassNameWhenHasGenericMismatch()
+    ~getUsingClassNameWhenNoSuchClass()
+    ~getUsingCommonFormat()
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_CustomizedFormatter["StructuredLogFormatterFactoryTests.CustomizedFormatter"] {
+    ~CustomizedFormatter(customizer: StructuredLoggingJsonMembersCustomizer<?>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_DifferentFormatter["StructuredLogFormatterFactoryTests.DifferentFormatter"] {
+    +format(event: DifferentLogEvent) String
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_DifferentLogEvent["StructuredLogFormatterFactoryTests.DifferentLogEvent"]
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_ExtendedTestEcsFormatter["StructuredLogFormatterFactoryTests.ExtendedTestEcsFormatter"] {
+    ~ExtendedTestEcsFormatter(environment: Environment, stackTracePrinter: StackTracePrinter, custom: StringBuilder)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_LogEvent["StructuredLogFormatterFactoryTests.LogEvent"]
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_ObjectMembersStructuredLoggingJsonMembersCustomizer["StructuredLogFormatterFactoryTests.ObjectMembersStructuredLoggingJsonMembersCustomizer"] {
+    +customize(members: Members<Object>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_StringMembersStructuredLoggingJsonMembersCustomizer["StructuredLogFormatterFactoryTests.StringMembersStructuredLoggingJsonMembersCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_TestEcsFormatter["StructuredLogFormatterFactoryTests.TestEcsFormatter"] {
+    -custom : StringBuilder
+    -environment : Environment
+    -stackTracePrinter : StackTracePrinter
+    ~TestEcsFormatter(environment: Environment, stackTracePrinter: StackTracePrinter, custom: StringBuilder)
+    +format(event: LogEvent) String
+    ~getCustom() StringBuilder
+    ~getEnvironment() Environment
+    ~getStackTracePrinter() StackTracePrinter
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer["StructuredLoggingJsonMembersCustomizer"] {
+    <<interface>>
+    ~customize(members: JsonWriter.Members<T>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer_Builder["StructuredLoggingJsonMembersCustomizer.Builder"] {
+    <<interface>>
+    ~build() StructuredLoggingJsonMembersCustomizer<T>
+    ~nested() Builder<T>
+    ~nested(nested: boolean) Builder<T>
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties["StructuredLoggingJsonProperties"] {
+    -add : Map<String, String>
+    -context : Context
+    -customizer : Set<Class<? extends StructuredLoggingJsonMembersCustomizer<?>>>
+    -exclude : Set<String>
+    -include : Set<String>
+    -rename : Map<String, String>
+    -stackTrace : StackTrace
+    ~customizers(instantiator: Instantiator<?>) Collection<StructuredLoggingJsonMembersCustomizer<Object>>
+    ~get(environment: Environment) StructuredLoggingJsonProperties
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties_Context["StructuredLoggingJsonProperties.Context"] {
+    -include : boolean
+    -prefix : String
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties_StackTrace["StructuredLoggingJsonProperties.StackTrace"] {
+    -includeCommonFrames : Boolean
+    -includeHashes : Boolean
+    -maxLength : Integer
+    -maxThrowableDepth : Integer
+    -printer : String
+    -root : Root
+    -apply(action: UnaryOperator<StandardStackTracePrinter>) BiFunction<StandardStackTracePrinter, Boolean, StandardStackTracePrinter>
+    ~createPrinter() StackTracePrinter
+    -createStandardPrinter() StandardStackTracePrinter
+    -hasAnyOtherProperty() boolean
+    ~hasCustomPrinter() boolean
+    -sanitizePrinter() String
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties_StackTrace_Root["StructuredLoggingJsonProperties.StackTrace.Root"]
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties_StructuredLoggingJsonPropertiesRuntimeHints["StructuredLoggingJsonProperties.StructuredLoggingJsonPropertiesRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessor["StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessor"] {
+    -ENVIRONMENT_BEAN_NAME : String
+    -getCustomStackTracePrinter(properties: StructuredLoggingJsonProperties) String
+    +processAheadOfTime(beanFactory: ConfigurableListableBeanFactory) BeanFactoryInitializationAotContribution
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessor_AotContribution["StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessor.AotContribution"] {
+    -classLoader : ClassLoader
+    -customizers : Set<Class<? extends StructuredLoggingJsonMembersCustomizer<?>>>
+    -stackTracePrinter : String
+    -AotContribution(classLoader: ClassLoader, customizers: Set<Class<? extends StructuredLoggingJsonMembersCustomizer<?>>>, stackTracePrinter: String)
+    +applyTo(generationContext: GenerationContext, beanFactoryInitializationCode: BeanFactoryInitializationCode)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests["StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests"] {
+    -getContribution(environment: ConfigurableEnvironment) BeanFactoryInitializationAotContribution
+    -getRuntimeHints(contribution: BeanFactoryInitializationAotContribution) RuntimeHints
+    ~shouldNotRegisterRuntimeHintsWhenCustomizerAndPrinterAreNotSet()
+    ~shouldNotRegisterRuntimeHintsWhenPropertiesAreNotSet()
+    ~shouldNotRegisterRuntimeHintsWhenStackTracePrinterIsNotCustomImplementation(printer: String)
+    ~shouldRegisterRuntimeHintsWhenCustomStackTracePrinterIsPresent()
+    ~shouldRegisterRuntimeHintsWhenCustomizerIsPresent()
+    ~structuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorIsRegistered()
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests_TestCustomizer["StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests.TestCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests_TestStackTracePrinter["StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests.TestStackTracePrinter"] {
+    +printStackTrace(throwable: Throwable, out: Appendable)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizer["StructuredLoggingJsonPropertiesJsonMembersCustomizer"] {
+    -instantiator : Instantiator<?>
+    -nested : boolean
+    -properties : StructuredLoggingJsonProperties
+    ~StructuredLoggingJsonPropertiesJsonMembersCustomizer(instantiator: Instantiator<?>, properties: StructuredLoggingJsonProperties, nested: boolean)
+    +customize(members: Members<Object>)
+    ~filterPath(path: MemberPath) boolean
+    ~renameJsonMembers(path: MemberPath, existingName: String) String
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests["StructuredLoggingJsonPropertiesJsonMembersCustomizerTests"] {
+    -instantiator : Instantiator
+    ~customizeWhenHasAddAddsMember()
+    ~customizeWhenHasCustomizerCustomizesMember()
+    ~customizeWhenHasCustomizersCustomizesMember()
+    ~customizeWhenHasExcludeFiltersMember()
+    ~customizeWhenHasIncludeAndExcludeFiltersMembers()
+    ~customizeWhenHasIncludeFiltersOtherMembers()
+    ~customizeWhenHasNestedAddAddsMember()
+    ~customizeWhenHasRenameRenamesMember()
+    -writeSampleJson(customizer: StructuredLoggingJsonMembersCustomizer) String
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_BarCustomizer["StructuredLoggingJsonPropertiesJsonMembersCustomizerTests.BarCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_FooCustomizer["StructuredLoggingJsonPropertiesJsonMembersCustomizerTests.FooCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_TestCustomizer["StructuredLoggingJsonPropertiesJsonMembersCustomizerTests.TestCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests["StructuredLoggingJsonPropertiesTests"] {
+    ~getWhenHasNoStackTracePropertiesBindsFromEnvironment()
+    ~getWhenHasStackTracePropertiesBindsFromEnvironment()
+    ~getWhenNoBoundPropertiesReturnsNull()
+    -setupJsonProperties(environment: MockEnvironment)
+    ~shouldRegisterRuntimeHints()
+    ~structuredLoggingJsonPropertiesRuntimeHintsIsRegistered()
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests_StackTraceTests["StructuredLoggingJsonPropertiesTests.StackTraceTests"] {
+    ~createPrinterWhenClassNameCreatesPrinter()
+    ~createPrinterWhenClassNameInjectsConfiguredPrinter()
+    ~createPrinterWhenEmptyReturnsNull()
+    ~createPrinterWhenLoggingSystemRelaxedReturnsNull()
+    ~createPrinterWhenLoggingSystemReturnsNull()
+    ~createPrinterWhenNoPrinterAndNotEmptyReturnsStandard()
+    ~createPrinterWhenStandardAppliesCustomizations()
+    ~createPrinterWhenStandardRelaxedReturnsStandardPrinter()
+    ~createPrinterWhenStandardReturnsStandardPrinter()
+    ~createPrinterWhenStandardWithHashesPrintsHash()
+    ~hasCustomPrinterShouldReturnFalseWhenPrinterHasLoggingSystem()
+    ~hasCustomPrinterShouldReturnFalseWhenPrinterHasStandard()
+    ~hasCustomPrinterShouldReturnFalseWhenPrinterIsEmpty()
+    ~hasCustomPrinterShouldReturnTrueWhenPrinterHasCustom()
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests_TestCustomizer["StructuredLoggingJsonPropertiesTests.TestCustomizer"] {
+    +customize(members: Members<String>)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests_TestStackTracePrinter["StructuredLoggingJsonPropertiesTests.TestStackTracePrinter"] {
+    +printStackTrace(throwable: Throwable, out: Appendable)
+  }
+  class java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests_TestStackTracePrinterCustomized["StructuredLoggingJsonPropertiesTests.TestStackTracePrinterCustomized"] {
+    -printer : StandardStackTracePrinter
+    ~TestStackTracePrinterCustomized(printer: StandardStackTracePrinter)
+    +printStackTrace(throwable: Throwable, out: Appendable)
+  }
+  class java_org_springframework_boot_logging_structured_TestContextPairs["TestContextPairs"] {
+    -TestContextPairs()
+    +include() ContextPairs
+    +of(include: boolean, prefix: String) ContextPairs
+  }
+  java_org_springframework_boot_logging_structured_ElasticCommonSchemaProperties --* java_org_springframework_boot_logging_structured_ElasticCommonSchemaProperties : NONE
+  java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatProperties --* java_org_springframework_boot_logging_structured_GraylogExtendedLogFormatProperties : NONE
+  java_org_springframework_boot_logging_structured_JsonWriterStructuredLogFormatter ..|> java_org_springframework_boot_logging_structured_StructuredLogFormatter
+  java_org_springframework_boot_logging_structured_MockStructuredLoggingJsonMembersCustomizerBuilder --> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer : customizerSupplier
+  java_org_springframework_boot_logging_structured_MockStructuredLoggingJsonMembersCustomizerBuilder ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer_Builder
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory --> java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatters : commonFormatters
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatters --> java_org_springframework_boot_logging_structured_CommonStructuredLogFormat : factories
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatters --> java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_CommonFormatterFactory : factories
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_JsonMembersCustomizerBuilder --> java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties : properties
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory_JsonMembersCustomizerBuilder ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer_Builder
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests --> java_org_springframework_boot_logging_structured_StructuredLogFormatterFactory : factory
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests --> java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_LogEvent : factory
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_CustomizedFormatter --|> java_org_springframework_boot_logging_structured_JsonWriterStructuredLogFormatter
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_DifferentFormatter ..|> java_org_springframework_boot_logging_structured_StructuredLogFormatter
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_ExtendedTestEcsFormatter --|> java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_TestEcsFormatter
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_ObjectMembersStructuredLoggingJsonMembersCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_StringMembersStructuredLoggingJsonMembersCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLogFormatterFactoryTests_TestEcsFormatter ..|> java_org_springframework_boot_logging_structured_StructuredLogFormatter
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessor_AotContribution --> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer : customizers
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesBeanFactoryInitializationAotProcessorTests_TestCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizer --> java_org_springframework_boot_logging_structured_StructuredLoggingJsonProperties : properties
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_BarCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_FooCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesJsonMembersCustomizerTests_TestCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer
+  java_org_springframework_boot_logging_structured_StructuredLoggingJsonPropertiesTests_TestCustomizer ..|> java_org_springframework_boot_logging_structured_StructuredLoggingJsonMembersCustomizer

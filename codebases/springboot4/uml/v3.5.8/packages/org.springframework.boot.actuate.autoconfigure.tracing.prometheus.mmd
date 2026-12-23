@@ -1,0 +1,47 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_LazyTracingSpanContextTests["LazyTracingSpanContextTests"] {
+    -objectProvider : ObjectProvider<Tracer>
+    -spanContext : LazyTracingSpanContext
+    -tracer : Tracer
+    ~whenCurrentSpanHasDeferredSamplingThenSampledIsFalse()
+    ~whenCurrentSpanHasNoSpanIdThenSpanIdIsNull()
+    ~whenCurrentSpanHasNoTraceIdThenTraceIdIsNull()
+    ~whenCurrentSpanHasSpanIdThenSpanIdIsFromSpan()
+    ~whenCurrentSpanHasTraceIdThenTraceIdIsFromSpan()
+    ~whenCurrentSpanIsNotSampledThenSampledIsFalse()
+    ~whenCurrentSpanIsNullThenSampledIsFalse()
+    ~whenCurrentSpanIsNullThenSpanIdIsNull()
+    ~whenCurrentSpanIsNullThenTraceIdIsNull()
+    ~whenCurrentSpanIsSampledThenSampledIsTrue()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration["PrometheusExemplarsAutoConfiguration"] {
+    ~spanContext(tracerProvider: ObjectProvider<Tracer>) SpanContext
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration_LazyTracingSpanContext["PrometheusExemplarsAutoConfiguration.LazyTracingSpanContext"] {
+    -tracer : SingletonSupplier<Tracer>
+    ~LazyTracingSpanContext(tracerProvider: ObjectProvider<Tracer>)
+    -currentSpan() Span
+    +getCurrentSpanId() String
+    +getCurrentTraceId() String
+    +isCurrentSpanSampled() boolean
+    +markCurrentSpanAsExemplar()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfigurationTests["PrometheusExemplarsAutoConfigurationTests"] {
+    -BUCKET_TRACE_INFO_PATTERN : Pattern
+    -COUNT_TRACE_INFO_PATTERN : Pattern
+    -contextRunner : ApplicationContextRunner
+    ~prometheusOpenMetricsOutputShouldContainExemplars()
+    ~prometheusOpenMetricsOutputWithoutExemplarsOnHistogramCount()
+    ~shouldNotSupplyBeansIfMicrometerTracingIsMissing()
+    ~shouldNotSupplyBeansIfPrometheusSupportIsMissing()
+    ~shouldSupplyCustomBeans()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfigurationTests_CustomConfiguration["PrometheusExemplarsAutoConfigurationTests.CustomConfiguration"] {
+    ~SPAN_CONTEXT : SpanContext
+    ~customSpanContext() SpanContext
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfigurationTests_TraceInfo["PrometheusExemplarsAutoConfigurationTests.TraceInfo"] {
+    -spanId : String
+    -traceId : String
+  }
+  java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_LazyTracingSpanContextTests --* java_org_springframework_boot_actuate_autoconfigure_tracing_prometheus_PrometheusExemplarsAutoConfiguration_LazyTracingSpanContext : spanContext

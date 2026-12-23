@@ -1,0 +1,116 @@
+classDiagram
+  class java_org_springframework_boot_loader_net_protocol_nested_Handler["Handler"] {
+    -PREFIX : String
+    +assertUrlIsNotMalformed(url: String)
+    +clearCache()
+    #getHostAddress(url: URL) InetAddress
+    #openConnection(url: URL) URLConnection
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_HandlerTests["HandlerTests"] {
+    ~temp : File
+    ~assertUrlIsNotMalformedWhenUrlIsNotNestedThrowsException()
+    ~assertUrlIsNotMalformedWhenUrlIsNullThrowsException()
+    ~assertUrlIsNotMalformedWhenUrlIsValidDoesNotThrowException()
+    ~getHostAddressIsNull()
+    ~openConnectionReturnsNestedUrlConnection()
+    ~registerHandlers()
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedLocation["NestedLocation"] {
+    -locationCache : Map<String, NestedLocation>
+    -nestedEntryName : String
+    -path : Path
+    -pathCache : Map<String, Path>
+    +NestedLocation(path: Path, nestedEntryName: String)
+    -asPath(locationPath: String) Path
+    ~clearCache()
+    -create(location: String) NestedLocation
+    -fixWindowsLocationPath(locationPath: String) String
+    +fromUri(uri: URI) NestedLocation
+    +fromUrl(url: URL) NestedLocation
+    -isWindows() boolean
+    ~parse(location: String) NestedLocation
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedLocationTests["NestedLocationTests"] {
+    ~temp : File
+    ~createWhenNestedEntryNameIsEmpty()
+    ~createWhenNestedEntryNameIsNull()
+    ~createWhenPathIsNullThrowsException()
+    ~fromUriReturnsNestedLocation()
+    ~fromUriWhenNoSeparator()
+    ~fromUriWhenNotNestedProtocolThrowsException()
+    ~fromUriWhenUrlIsNullThrowsException()
+    ~fromUrlReturnsNestedLocation()
+    ~fromUrlWhenNoPathThrowsException()
+    ~fromUrlWhenNoSeparator()
+    ~fromUrlWhenNotNestedProtocolThrowsException()
+    ~fromUrlWhenUrlIsNullThrowsException()
+    ~registerHandlers()
+    ~windowsUncPathIsHandledCorrectly()
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnection["NestedUrlConnection"] {
+    -CONTENT_TYPE : String
+    -RFC_1123_DATE_TIME : DateTimeFormatter
+    -cleanup : Cleanable
+    -headerFields : Map<String, List<String>>
+    -lastModified : long
+    -permission : FilePermission
+    -resources : NestedUrlConnectionResources
+    ~NestedUrlConnection(url: URL)
+    ~NestedUrlConnection(url: URL, cleaner: Cleaner)
+    +connect()
+    +getContentLength() int
+    +getContentLengthLong() long
+    +getContentType() String
+    -getHeaderEntry(n: int) Entry<String, List<String>>
+    +getHeaderField(n: int) String
+    +getHeaderField(name: String) String
+    +getHeaderFieldKey(n: int) String
+    +getHeaderFields() Map<String, List<String>>
+    +getInputStream() InputStream
+    +getLastModified() long
+    +getPermission() Permission
+    -parseNestedLocation(url: URL) NestedLocation
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnection_ConnectionInputStream["NestedUrlConnection.ConnectionInputStream"] {
+    -closing : boolean
+    ~ConnectionInputStream(in: InputStream)
+    +close()
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnectionResources["NestedUrlConnectionResources"] {
+    -inputStream : InputStream
+    -location : NestedLocation
+    -size : long
+    -zipContent : ZipContent
+    ~NestedUrlConnectionResources(location: NestedLocation)
+    -addToExceptionChain(exceptionChain: IOException, ex: IOException) IOException
+    ~connect()
+    -connectData()
+    ~getContentLength() long
+    ~getInputStream() InputStream
+    ~getLocation() NestedLocation
+    -releaseAll()
+    +run()
+  }
+  class java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnectionTests["NestedUrlConnectionTests"] {
+    -jarFile : File
+    ~temp : File
+    -url : URL
+    -assertHasSameContentAsNestedJar(connection: NestedUrlConnection)
+    ~createDecodesUrlPath()
+    ~getContentLengthGetsContentLength()
+    ~getContentLengthLongReturnsContentLength()
+    ~getContentLengthWhenContentLengthMoreThanMaxIntReturnsMinusOne()
+    ~getContentTypeReturnsJavaJar()
+    ~getInputStreamReturnsContentOfNestedJar()
+    ~getLastModifiedHeaderReturnsFileModifiedTime()
+    ~getLastModifiedReturnsFileLastModified()
+    ~getLastModifiedReturnsFileModifiedTime()
+    ~getPermissionReturnsFilePermission()
+    ~inputStreamCloseCleansResource()
+    ~registerHandlers()
+    ~setup()
+    -withoutNanos(epochMilli: long) long
+  }
+  java_org_springframework_boot_loader_net_protocol_nested_NestedLocation --> java_org_springframework_boot_loader_net_protocol_nested_NestedLocation : locationCache
+  java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnection --> java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnectionResources : resources
+  java_org_springframework_boot_loader_net_protocol_nested_NestedUrlConnectionResources --> java_org_springframework_boot_loader_net_protocol_nested_NestedLocation : location

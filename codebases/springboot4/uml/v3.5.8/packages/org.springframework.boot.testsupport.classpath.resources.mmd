@@ -1,0 +1,113 @@
+classDiagram
+  class java_org_springframework_boot_testsupport_classpath_resources_OnClassWithPackageResourcesTests["OnClassWithPackageResourcesTests"] {
+    ~whenWithPackageResourcesIsUsedOnAClassThenResourcesAreAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_OnClassWithResourceTests["OnClassWithResourceTests"] {
+    ~whenWithResourceIsUsedOnAClassThenResourceIsAvailable()
+    ~whenWithResourceIsUsedOnClassAndMethodThenBothResourcesAreAvailable()
+    ~whenWithResourceIsUsedOnClassAndRepeatedOnMethodThenAllResourcesAreAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_OnClassWithResourceTests_NestedTests["OnClassWithResourceTests.NestedTests"] {
+    ~whenWithResourceIsUsedOnEnclosingClassThenResourceIsAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_OnClassWithResourceTests_WithResourceNestedTests["OnClassWithResourceTests.WithResourceNestedTests"] {
+    ~whenWithResourceIsUsedOnEnclosingClassAndClassThenBothResourcesAreAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_OnSuperClassWithPackageResourcesTests["OnSuperClassWithPackageResourcesTests"] {
+    ~whenWithPackageResourcesIsUsedOnASuperClassThenResourcesAreAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_OnSuperClassWithResourceTests["OnSuperClassWithResourceTests"] {
+    ~whenWithResourceIsUsedOnASuperClassAndMethodThenBothResourcesAreAvailable()
+    ~whenWithResourceIsUsedOnASuperClassAndRepeatedOnMethodThenAllResourcesAreAvailable()
+    ~whenWithResourceIsUsedOnASuperClassThenResourceIsAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_Resource["Resource"] {
+    -additional : boolean
+    -path : Path
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_Resources["Resources"] {
+    -resources : Map<String, Resource>
+    -root : Path
+    ~Resources(root: Path)
+    ~addDirectory(name: String) Resources
+    ~addPackage(root: Package, resourceNames: String[]) Resources
+    ~addResource(name: String, content: String, additional: boolean) Resources
+    ~delete()
+    ~find(name: String) Resource
+    ~getRoot() Path
+    -processContent(content: String) String
+    -register(name: String, resource: Resource)
+    -register(name: String, resourcePath: Path, additional: boolean)
+    -withPathsForPackage(packageName: String, consumer: ThrowingConsumer<Path>)
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_ResourcesClassLoader["ResourcesClassLoader"] {
+    -resources : Resources
+    ~ResourcesClassLoader(parent: ClassLoader, resources: Resources)
+    +getOriginalClassLoader() ClassLoader
+    +getResource(name: String) URL
+    +getResources(name: String) Enumeration<URL>
+    +publicDefineClass(name: String, b: byte[], protectionDomain: ProtectionDomain) Class<?>
+    -urlOf(resource: Resource) URL
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_ResourcesExtension["ResourcesExtension"] {
+    -RESOURCES_KEY : String
+    -TCCL_KEY : String
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    -getResources(extensionContext: ExtensionContext) Resources
+    -packageResourcesOf(method: Method, context: ExtensionContext) List<WithPackageResources>
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    -resolveResourceContent(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    -resolveResourcePath(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    -resolveResourcesRoot(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    -resourceDirectoriesOf(method: Method) List<WithResourceDirectory>
+    -resourcesOf(method: Method) List<WithResource>
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+    -withAnnotationsOf(method: Method, annotationType: Class<A>) List<A>
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_ResourcesTests["ResourcesTests"] {
+    -resources : Resources
+    -root : Path
+    ~setUp()
+    ~whenAddDirectoryAndDirectoryAlreadyExistsThenDoesNotThrow()
+    ~whenAddDirectoryAndResourceAlreadyExistsThenIllegalStateExceptionIsThrown()
+    ~whenAddDirectoryThenDirectoryIsCreatedAndCanBeFound()
+    ~whenAddDirectoryWithPathThenDirectoryIsCreatedAndItAndItsAncestorsCanBeFound()
+    ~whenAddPackageAndDeleteThenResourcesDoNotExistAndCannotBeFound()
+    ~whenAddPackageThenNamedResourcesFromPackageAreCreatedAndCanBeFound()
+    ~whenAddResourceAndDeleteThenResourceDoesNotExistAndCannotBeFound()
+    ~whenAddResourceAndDirectoryAlreadyExistsThenIllegalStateExceptionIsThrown()
+    ~whenAddResourceAndResourceAlreadyExistsThenResourcesIsOverwritten()
+    ~whenAddResourceHasContentReferencingResourceRootThenResourceIsCreatedWithReferenceToRoot()
+    ~whenAddResourceThenResourceIsCreatedAndCanBeFound()
+    ~whenAddResourceWithPathThenResourceIsCreatedAndItAndItsAncestorsCanBeFound()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_WithPackageResourcesClass["WithPackageResourcesClass"]
+  class java_org_springframework_boot_testsupport_classpath_resources_WithPackageResourcesTests["WithPackageResourcesTests"] {
+    ~whenWithPackageResourcesIsUsedOnAMethodThenResourcesAreAvailable()
+    ~whenWithPackageResourcesOnlyIncludesSomeResourcesThenOnlyIncludedResourcesAreAvailable()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_WithResourceClass["WithResourceClass"]
+  class java_org_springframework_boot_testsupport_classpath_resources_WithResourceDirectoryTests["WithResourceDirectoryTests"] {
+    ~whenWithResourceDirectoryIsRepeatedOnAMethodThenAllResourceDirectoriesAreCreated()
+    ~whenWithResourceDirectoryIsUsedOnAMethodThenDirectoryIsCreated()
+    ~whenWithResourceDirectoryNamesANestedDirectoryThenDirectoryIsCreated()
+  }
+  class java_org_springframework_boot_testsupport_classpath_resources_WithResourceTests["WithResourceTests"] {
+    ~whenWithResourceCreatesResourceThatIsAvailableElsewhereBothResourcesCanBeLoaded()
+    ~whenWithResourceCreatesResourceThatIsNotAdditionalThenResourceThatIsAvailableElsewhereCannotBeLoaded()
+    ~whenWithResourceIsRepeatedOnAMethodThenAllResourcesAreAvailable()
+    ~whenWithResourceIsUsedOnAMethodThenResourceContentIsAvailableAsAString(content: String)
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailable()
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailableFromFileResourcePath(resource: File)
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailableFromFileResourcesRoot(root: File)
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailableFromPathResourcePath(resource: Path)
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailableFromPathResourcesRoot(root: Path)
+    ~whenWithResourceIsUsedOnAMethodThenResourceIsAvailableFromStringResourcePath(resource: String)
+    ~whenWithResourceNameIncludesADirectoryThenResourceIsAvailable()
+  }
+  java_org_springframework_boot_testsupport_classpath_resources_OnSuperClassWithPackageResourcesTests --|> java_org_springframework_boot_testsupport_classpath_resources_WithPackageResourcesClass
+  java_org_springframework_boot_testsupport_classpath_resources_OnSuperClassWithResourceTests --|> java_org_springframework_boot_testsupport_classpath_resources_WithResourceClass
+  java_org_springframework_boot_testsupport_classpath_resources_Resources --> java_org_springframework_boot_testsupport_classpath_resources_Resource : resources
+  java_org_springframework_boot_testsupport_classpath_resources_ResourcesClassLoader --> java_org_springframework_boot_testsupport_classpath_resources_Resources : resources
+  java_org_springframework_boot_testsupport_classpath_resources_ResourcesTests --> java_org_springframework_boot_testsupport_classpath_resources_Resources : resources

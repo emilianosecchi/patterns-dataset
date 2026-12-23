@@ -1,0 +1,97 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_JettyWebSocketServletWebServerCustomizer["JettyWebSocketServletWebServerCustomizer"] {
+    +customize(factory: JettyServletWebServerFactory)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_TomcatWebSocketServletWebServerCustomizer["TomcatWebSocketServletWebServerCustomizer"] {
+    +customize(factory: TomcatServletWebServerFactory)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_UndertowWebSocketServletWebServerCustomizer["UndertowWebSocketServletWebServerCustomizer"] {
+    +customize(factory: UndertowServletWebServerFactory)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_UndertowWebSocketServletWebServerCustomizer_WebsocketDeploymentInfoCustomizer["UndertowWebSocketServletWebServerCustomizer.WebsocketDeploymentInfoCustomizer"] {
+    +customize(deploymentInfo: DeploymentInfo)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfiguration["WebSocketMessagingAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfiguration_WebSocketMessageConverterConfiguration["WebSocketMessagingAutoConfiguration.WebSocketMessageConverterConfiguration"] {
+    -executor : AsyncTaskExecutor
+    -objectMapper : ObjectMapper
+    ~WebSocketMessageConverterConfiguration(objectMapper: ObjectMapper, taskExecutors: Map<String, AsyncTaskExecutor>)
+    +configureClientInboundChannel(registration: ChannelRegistration)
+    +configureClientOutboundChannel(registration: ChannelRegistration)
+    +configureMessageConverters(messageConverters: List<MessageConverter>) boolean
+    -determineAsyncTaskExecutor(taskExecutors: Map<String, AsyncTaskExecutor>) AsyncTaskExecutor
+    ~eagerStompWebSocketHandlerMapping() LazyInitializationExcludeFilter
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests["WebSocketMessagingAutoConfigurationTests"] {
+    -context : AnnotationConfigServletWebServerApplicationContext
+    -sockJsClient : SockJsClient
+    ~basicMessagingWithJsonResponse()
+    ~basicMessagingWithStringResponse()
+    ~customizedConverterTypesMatchDefaultConverterTypes()
+    -getCustomizedConverters() List<MessageConverter>
+    -getDefaultConverters() List<MessageConverter>
+    -performStompSubscription(topic: String) Object
+    ~predefinedThreadExecutorIsSelectedForInboundChannel()
+    ~predefinedThreadExecutorIsSelectedForOutboundChannel()
+    ~setup()
+    ~tearDown()
+    ~webSocketMessageBrokerConfigurerOrdering()
+    ~whenLazyInitializationIsEnabledThenBasicMessagingWorks()
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests_CustomHighWebSocketMessageBrokerConfigurer["WebSocketMessagingAutoConfigurationTests.CustomHighWebSocketMessageBrokerConfigurer"]
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests_CustomLowWebSocketMessageBrokerConfigurer["WebSocketMessagingAutoConfigurationTests.CustomLowWebSocketMessageBrokerConfigurer"]
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests_Data["WebSocketMessagingAutoConfigurationTests.Data"] {
+    -bar : String
+    -foo : int
+    ~Data(foo: int, bar: String)
+    +getBar() String
+    +getFoo() int
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests_MessagingController["WebSocketMessagingAutoConfigurationTests.MessagingController"] {
+    ~json() Data
+    ~string() String
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketMessagingAutoConfigurationTests_WebSocketMessagingConfiguration["WebSocketMessagingAutoConfigurationTests.WebSocketMessagingConfiguration"] {
+    +configureMessageBroker(registry: MessageBrokerRegistry)
+    ~messagingController() MessagingController
+    +registerStompEndpoints(registry: StompEndpointRegistry)
+    ~tomcat() TomcatServletWebServerFactory
+    ~tomcatCustomizer() TomcatWebSocketServletWebServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfiguration["WebSocketServletAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfiguration_JettyWebSocketConfiguration["WebSocketServletAutoConfiguration.JettyWebSocketConfiguration"] {
+    ~websocketServletWebServerCustomizer() JettyWebSocketServletWebServerCustomizer
+    ~websocketUpgradeFilterWebServerCustomizer() WebServerFactoryCustomizer<JettyServletWebServerFactory>
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfiguration_TomcatWebSocketConfiguration["WebSocketServletAutoConfiguration.TomcatWebSocketConfiguration"] {
+    ~websocketServletWebServerCustomizer() TomcatWebSocketServletWebServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfiguration_UndertowWebSocketConfiguration["WebSocketServletAutoConfiguration.UndertowWebSocketConfiguration"] {
+    ~websocketServletWebServerCustomizer() UndertowWebSocketServletWebServerCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests["WebSocketServletAutoConfigurationTests"] {
+    ~jettyWebSocketUpgradeFilterIsAddedToServletContextOfJettyServer()
+    ~jettyWebSocketUpgradeFilterIsNotAddedToServletContextOfTomcatServer()
+    ~jettyWebSocketUpgradeFilterIsNotExposedAsABean()
+    ~jettyWebSocketUpgradeFilterServletContextInitializerBacksOffWhenBeanWithSameNameIsDefined()
+    ~serverContainerIsAvailableFromTheServletContext(server: String)
+    ~testConfiguration() Stream<Arguments>
+    ~webSocketUpgradeDoesNotPreventAFilterFromRejectingTheRequest(server: String)
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests_CommonConfiguration["WebSocketServletAutoConfigurationTests.CommonConfiguration"] {
+    ~servletWebServerCustomizerBeanPostProcessor() WebServerFactoryCustomizerBeanPostProcessor
+    ~unauthorizedFilter() FilterRegistrationBean<Filter>
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests_CustomWebSocketUpgradeFilterServletContextInitializerConfiguration["WebSocketServletAutoConfigurationTests.CustomWebSocketUpgradeFilterServletContextInitializerConfiguration"] {
+    ~websocketUpgradeFilterServletContextInitializer() ServletContextInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests_JettyConfiguration["WebSocketServletAutoConfigurationTests.JettyConfiguration"] {
+    ~webServerFactory() ServletWebServerFactory
+  }
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests_TestEndpoint["WebSocketServletAutoConfigurationTests.TestEndpoint"]
+  class java_org_springframework_boot_autoconfigure_websocket_servlet_WebSocketServletAutoConfigurationTests_TomcatConfiguration["WebSocketServletAutoConfigurationTests.TomcatConfiguration"] {
+    ~webServerFactory() ServletWebServerFactory
+  }

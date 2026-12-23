@@ -1,0 +1,318 @@
+classDiagram
+  class java_org_springframework_boot_loader_nio_file_NestedByteChannel["NestedByteChannel"] {
+    -cleanup : Cleanable
+    -closed : boolean
+    -position : long
+    -resources : Resources
+    -size : long
+    ~NestedByteChannel(path: Path, nestedEntryName: String)
+    ~NestedByteChannel(path: Path, nestedEntryName: String, cleaner: Cleaner)
+    -assertNotClosed()
+    +close()
+    +isOpen() boolean
+    +position() long
+    +position(position: long) SeekableByteChannel
+    +read(dst: ByteBuffer) int
+    +size() long
+    +truncate(size: long) SeekableByteChannel
+    +write(src: ByteBuffer) int
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedByteChannel_Resources["NestedByteChannel.Resources"] {
+    -data : CloseableDataBlock
+    -zipContent : ZipContent
+    ~Resources(path: Path, nestedEntryName: String)
+    ~getData() DataBlock
+    -releaseAll()
+    +run()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedByteChannelTests["NestedByteChannelTests"] {
+    -channel : NestedByteChannel
+    -file : File
+    ~temp : File
+    ~cleanup()
+    ~closeCleansResources()
+    ~closeWhenAlreadyClosedDoesNothing()
+    ~isOpenWhenClosedReturnsFalse()
+    ~isOpenWhenOpenReturnsTrue()
+    ~positionWhenClosedThrowsException()
+    ~positionWhenOpenReturnsPosition()
+    ~positionWithLongWhenClosedThrowsException()
+    ~positionWithLongWhenEqualToSizeThrowsException()
+    ~positionWithLongWhenLessThanZeroThrowsException()
+    ~positionWithLongWhenOpenUpdatesPosition()
+    ~readReadsAsManyBytesAsPossible()
+    ~readReadsBytesAndIncrementsPosition()
+    ~setup()
+    ~sizeWhenClosedThrowsException()
+    ~sizeWhenOpenReturnsSize()
+    ~writeThrowsException()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileStore["NestedFileStore"] {
+    -fileSystem : NestedFileSystem
+    ~NestedFileStore(fileSystem: NestedFileSystem)
+    +getAttribute(attribute: String) Object
+    +getFileStoreAttributeView(type: Class<V>) V
+    #getJarPathFileStore() FileStore
+    +getTotalSpace() long
+    +getUnallocatedSpace() long
+    +getUsableSpace() long
+    +isReadOnly() boolean
+    +name() String
+    +supportsFileAttributeView(name: String) boolean
+    +supportsFileAttributeView(type: Class<? extends FileAttributeView>) boolean
+    +type() String
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileStoreTests["NestedFileStoreTests"] {
+    -fileStore : TestNestedFileStore
+    -fileSystem : NestedFileSystem
+    -jarPath : Path
+    -provider : NestedFileSystemProvider
+    ~temp : File
+    ~getAttributeDelegatesToJarPathFileStore()
+    ~getFileStoreAttributeViewDelegatesToJarPathFileStore()
+    ~getTotalSpaceReturnsZero()
+    ~getUnallocatedSpaceReturnsZero()
+    ~getUsableSpaceReturnsZero()
+    ~isReadOnlyReturnsTrue()
+    ~nameReturnsName()
+    ~setup()
+    ~supportsFileAttributeViewWithClassDelegatesToJarPathFileStore()
+    ~supportsFileAttributeViewWithStringDelegatesToJarPathFileStore()
+    ~typeReturnsNestedFs()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileStoreTests_TestFileStoreAttributeView["NestedFileStoreTests.TestFileStoreAttributeView"] {
+    <<abstract>>
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileStoreTests_TestNestedFileStore["NestedFileStoreTests.TestNestedFileStore"] {
+    -jarPathFileStore : FileStore
+    ~TestNestedFileStore(fileSystem: NestedFileSystem)
+    #getJarPathFileStore() FileStore
+    ~setJarPathFileStore(jarPathFileStore: FileStore)
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystem["NestedFileSystem"] {
+    -EXISTING_FILE_SYSTEM : Object
+    -FILE_SYSTEMS_CLASS_NAME : String
+    -SUPPORTED_FILE_ATTRIBUTE_VIEWS : Set<String>
+    -closed : boolean
+    -jarPath : Path
+    -provider : NestedFileSystemProvider
+    -zipFileSystems : Map<String, Object>
+    ~NestedFileSystem(provider: NestedFileSystemProvider, jarPath: Path)
+    -assertNotClosed()
+    +close()
+    -closeZipFileSystem(zipFileSystem: FileSystem)
+    +equals(obj: Object) boolean
+    +getFileStores() Iterable<FileStore>
+    ~getJarPath() Path
+    +getPath(first: String) Path
+    +getPathMatcher(syntaxAndPattern: String) PathMatcher
+    +getRootDirectories() Iterable<Path>
+    +getSeparator() String
+    +getUserPrincipalLookupService() UserPrincipalLookupService
+    -hasFileSystem(uri: URI) boolean
+    +hashCode() int
+    ~installZipFileSystemIfNecessary(nestedEntryName: String)
+    -isCreatingNewFileSystem() boolean
+    +isOpen() boolean
+    +isReadOnly() boolean
+    +newWatchService() WatchService
+    +provider() FileSystemProvider
+    +supportedFileAttributeViews() Set<String>
+    +toString() String
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider["NestedFileSystemProvider"] {
+    -fileSystems : Map<Path, NestedFileSystem>
+    +checkAccess(path: Path)
+    +copy(source: Path, target: Path)
+    +createDirectory(dir: Path)
+    +delete(path: Path)
+    +getFileAttributeView(path: Path, type: Class<V>) V
+    +getFileStore(path: Path) FileStore
+    +getFileSystem(uri: URI) FileSystem
+    #getJarPath(path: Path) Path
+    +getPath(uri: URI) Path
+    +getScheme() String
+    +isHidden(path: Path) boolean
+    +isSameFile(path: Path, path2: Path) boolean
+    +move(source: Path, target: Path)
+    +newByteChannel(path: Path, options: Set<? extends OpenOption>) SeekableByteChannel
+    +newDirectoryStream(dir: Path, filter: Filter<? super Path>) DirectoryStream<Path>
+    +newFileSystem(uri: URI, env: Map<String, ?>) FileSystem
+    +readAttributes(path: Path, attributes: String) Map<String, Object>
+    +readAttributes(path: Path, type: Class<A>) A
+    ~removeFileSystem(fileSystem: NestedFileSystem)
+    +setAttribute(path: Path, attribute: String, value: Object)
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystemProviderTests["NestedFileSystemProviderTests"] {
+    -file : File
+    -provider : TestNestedFileSystemProvider
+    ~temp : File
+    -uriPrefix : String
+    ~checkAccessDelegatesToJarPath()
+    ~copyThrowsException()
+    ~createDirectoryThrowsException()
+    ~deleteThrowsException()
+    ~getFileAttributeViewDelegatesToJarPath()
+    ~getFileStoreReturnsFileStore()
+    ~getFileStoreWhenFileDoesNotExistThrowsException()
+    ~getFileSystemReturnsFileSystem()
+    ~getFileSystemWhenBadUrlThrowsException()
+    ~getFileSystemWhenNotCreatedThrowsException()
+    ~getPathWhenFileSystemDoesNtExistReturnsPath()
+    ~getPathWhenFileSystemExistsReturnsPath()
+    ~getSchemeReturnsScheme()
+    ~isHiddenReturnsFalse()
+    ~isSameFileWhenDifferentReturnsFalse()
+    ~isSameFileWhenSameReturnsTrue()
+    -mockJarPath() Path
+    ~moveThrowsException()
+    ~newByteChannelReturnsByteChannel()
+    ~newDirectoryStreamThrowsException()
+    ~newFileSystemReturnsFileSystem()
+    ~newFileSystemWhenAlreadyExistsThrowsException()
+    ~newFilesSystemWhenBadUrlThrowsException()
+    ~readAttributesWithNameDelegatesToJarPath()
+    ~readAttributesWithTypeDelegatesToJarPath()
+    ~setAttributeThrowsException()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystemProviderTests_TestNestedFileSystemProvider["NestedFileSystemProviderTests.TestNestedFileSystemProvider"] {
+    -mockJarPath : Path
+    #getJarPath(path: Path) Path
+    ~setMockJarPath(mockJarPath: Path)
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystemTests["NestedFileSystemTests"] {
+    -fileSystem : NestedFileSystem
+    -jarPath : Path
+    -provider : NestedFileSystemProvider
+    ~temp : File
+    ~closeClosesFileSystem()
+    ~closeWhenAlreadyClosedDoesNothing()
+    ~equalsAndHashCode()
+    ~getJarPathReturnsJarPath()
+    ~getPathMatchThrowsException()
+    ~getPathReturnsPath()
+    ~getPathWhenClosedThrowsException()
+    ~getPathWhenFirstIsBlank()
+    ~getPathWhenFirstIsNull()
+    ~getPathWhenMoreIsNotEmptyThrowsException()
+    ~getRootDirectoryWhenClosedThrowsException()
+    ~getRootDirectoryWhenOpenReturnsEmptyIterable()
+    ~getSeparatorReturnsSeparator()
+    ~getUserPrincipalLookupServiceThrowsException()
+    ~isOpenWhenClosedReturnsFalse()
+    ~isOpenWhenOpenReturnsTrue()
+    ~isReadOnlyReturnsTrue()
+    ~newWatchServiceThrowsException()
+    ~providerReturnsProvider()
+    ~setup()
+    ~supportedFileAttributeViewsWhenClosedThrowsException()
+    ~supportedFileAttributeViewsWhenOpenReturnsBasic()
+    ~toStringReturnsString()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedFileSystemZipFileSystemIntegrationTests["NestedFileSystemZipFileSystemIntegrationTests"] {
+    ~temp : File
+    ~nestedZip()
+    ~nestedZipSplitAndRestore()
+    ~nestedZipWithoutNewFileSystem()
+    ~zip()
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedPath["NestedPath"] {
+    -entryExists : Boolean
+    -fileSystem : NestedFileSystem
+    -nestedEntryName : String
+    ~NestedPath(fileSystem: NestedFileSystem, nestedEntryName: String)
+    ~assertExists()
+    ~cast(path: Path) NestedPath
+    +compareTo(other: Path) int
+    +endsWith(other: Path) boolean
+    +equals(obj: Object) boolean
+    +getFileName() Path
+    +getFileSystem() NestedFileSystem
+    ~getJarPath() Path
+    +getName(index: int) Path
+    +getNameCount() int
+    ~getNestedEntryName() String
+    +getParent() Path
+    +getRoot() Path
+    +hashCode() int
+    +isAbsolute() boolean
+    +normalize() Path
+    +register(watcher: WatchService, events: Kind<?>[]) WatchKey
+    +relativize(other: Path) Path
+    +resolve(other: Path) Path
+    +startsWith(other: Path) boolean
+    +subpath(beginIndex: int, endIndex: int) Path
+    +toAbsolutePath() Path
+    +toRealPath() Path
+    +toString() String
+    +toUri() URI
+  }
+  class java_org_springframework_boot_loader_nio_file_NestedPathTests["NestedPathTests"] {
+    -fileSystem : NestedFileSystem
+    -jarPath : Path
+    -path : NestedPath
+    -provider : NestedFileSystemProvider
+    ~temp : File
+    ~assertExistsWhenDoesNotExistThrowsException()
+    ~assertExistsWhenExists()
+    ~castWhenNestedPathReturnsNestedPath()
+    ~castWhenNotNestedPathThrowsException()
+    ~castWhenNullThrowsException()
+    ~compareToComparesOnNestedEntryName()
+    ~endsWithWhenEndsWithReturnsTrue()
+    ~endsWithWhenNotEndsWithReturnsFalse()
+    ~getFileNameReturnsPath()
+    ~getFileSystemReturnsFileSystem()
+    ~getJarPathReturnsJarPath()
+    ~getNameCountReturnsOne()
+    ~getNestedEntryNameReturnsNestedEntryName()
+    ~getParentReturnsNull()
+    ~getRootReturnsNull()
+    ~hashCodeAndEquals()
+    ~isAbsoluteReturnsTrue()
+    ~normalizeReturnsPath()
+    ~registerThrowsException()
+    ~relativizeThrowsException()
+    ~resolveThrowsException()
+    ~setup()
+    ~startsWithWhenNotStartsWithReturnsFalse()
+    ~startsWithWhenStartsWithReturnsTrue()
+    ~subPathThenEndIndexNotOneThrowsException()
+    ~subPathWhenBeginIndexNotZeroThrowsException()
+    ~subPathWhenBeginZeroEndOneReturnsPath()
+    ~toAbsolutePathReturnsPath()
+    ~toRealPathReturnsPath()
+    ~toStringReturnsString()
+    ~toUriReturnsUri()
+    ~toUriWhenHasSpecialCharsReturnsEncodedUri()
+  }
+  class java_org_springframework_boot_loader_nio_file_UriPathEncoder["UriPathEncoder"] {
+    -ALLOWED : char[]
+    -UriPathEncoder()
+    -encode(bytes: byte[]) String
+    ~encode(path: String) String
+    -isAllowed(ch: int) boolean
+    -isAlpha(ch: int) boolean
+    -isDigit(ch: int) boolean
+  }
+  class java_org_springframework_boot_loader_nio_file_UriPathEncoderTests["UriPathEncoderTests"] {
+    ~encodePath()
+    ~encodePathWhenNoEncodingIsRequiredReturnsSameInstance()
+  }
+  java_org_springframework_boot_loader_nio_file_NestedByteChannelTests --> java_org_springframework_boot_loader_nio_file_NestedByteChannel : channel
+  java_org_springframework_boot_loader_nio_file_NestedFileStore --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystem
+  java_org_springframework_boot_loader_nio_file_NestedFileStoreTests --> java_org_springframework_boot_loader_nio_file_NestedFileStoreTests_TestNestedFileStore : fileStore
+  java_org_springframework_boot_loader_nio_file_NestedFileStoreTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystem
+  java_org_springframework_boot_loader_nio_file_NestedFileStoreTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider : provider
+  java_org_springframework_boot_loader_nio_file_NestedFileStoreTests_TestNestedFileStore --|> java_org_springframework_boot_loader_nio_file_NestedFileStore
+  java_org_springframework_boot_loader_nio_file_NestedFileSystem --> java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider : provider
+  java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystems
+  java_org_springframework_boot_loader_nio_file_NestedFileSystemProviderTests --* java_org_springframework_boot_loader_nio_file_NestedFileSystemProviderTests_TestNestedFileSystemProvider : provider
+  java_org_springframework_boot_loader_nio_file_NestedFileSystemProviderTests_TestNestedFileSystemProvider --|> java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider
+  java_org_springframework_boot_loader_nio_file_NestedFileSystemTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystem
+  java_org_springframework_boot_loader_nio_file_NestedFileSystemTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider : provider
+  java_org_springframework_boot_loader_nio_file_NestedPath --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystem
+  java_org_springframework_boot_loader_nio_file_NestedPathTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystem : fileSystem
+  java_org_springframework_boot_loader_nio_file_NestedPathTests --> java_org_springframework_boot_loader_nio_file_NestedFileSystemProvider : provider
+  java_org_springframework_boot_loader_nio_file_NestedPathTests --> java_org_springframework_boot_loader_nio_file_NestedPath : path

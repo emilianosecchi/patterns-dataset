@@ -1,0 +1,164 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_web_client_AutoConfiguredRestClientSsl["AutoConfiguredRestClientSsl"] {
+    -builder : ClientHttpRequestFactoryBuilder<?>
+    -settings : ClientHttpRequestFactorySettings
+    -sslBundles : SslBundles
+    ~AutoConfiguredRestClientSsl(clientHttpRequestFactoryBuilder: ClientHttpRequestFactoryBuilder<?>, clientHttpRequestFactorySettings: ClientHttpRequestFactorySettings, sslBundles: SslBundles)
+    +fromBundle(bundle: SslBundle) Consumer<RestClient.Builder>
+    +fromBundle(bundleName: String) Consumer<RestClient.Builder>
+    -requestFactory(bundle: SslBundle) ClientHttpRequestFactory
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_AutoConfiguredRestClientSslTests["AutoConfiguredRestClientSslTests"] {
+    -factory : ClientHttpRequestFactory
+    -factoryBuilder : ClientHttpRequestFactoryBuilder<ClientHttpRequestFactory>
+    -restClientSsl : AutoConfiguredRestClientSsl
+    -settings : ClientHttpRequestFactorySettings
+    -sslBundles : SslBundles
+    -build(customizer: Consumer<RestClient.Builder>) RestClient
+    ~setup()
+    ~shouldConfigureRestClientUsingBundle()
+    ~shouldConfigureRestClientUsingBundleName()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_HttpMessageConvertersRestClientCustomizer["HttpMessageConvertersRestClientCustomizer"] {
+    -messageConverters : Iterable<? extends HttpMessageConverter<?>>
+    +HttpMessageConvertersRestClientCustomizer()
+    ~HttpMessageConvertersRestClientCustomizer(messageConverters: HttpMessageConverters)
+    -configureMessageConverters(messageConverters: List<HttpMessageConverter<?>>)
+    +customize(restClientBuilder: RestClient.Builder)
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_HttpMessageConvertersRestClientCustomizerTests["HttpMessageConvertersRestClientCustomizerTests"] {
+    -apply(customizer: HttpMessageConvertersRestClientCustomizer) List<HttpMessageConverter<?>>
+    ~createWhenNullMessageConvertersArrayThrowsException()
+    ~createWhenNullMessageConvertersDoesNotCustomize()
+    ~customizeConfiguresMessageConverters()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_NotReactiveWebApplicationCondition["NotReactiveWebApplicationCondition"] {
+    ~NotReactiveWebApplicationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_NotReactiveWebApplicationCondition_ReactiveWebApplication["NotReactiveWebApplicationCondition.ReactiveWebApplication"]
+  class java_org_springframework_boot_autoconfigure_web_client_NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition["NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition"] {
+    ~NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition_NotReactiveWebApplication["NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition.NotReactiveWebApplication"]
+  class java_org_springframework_boot_autoconfigure_web_client_NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition_VirtualThreadsExecutorEnabled["NotReactiveWebApplicationOrVirtualThreadsExecutorEnabledCondition.VirtualThreadsExecutorEnabled"]
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfiguration["RestClientAutoConfiguration"] {
+    ~httpMessageConvertersRestClientCustomizer(messageConverters: ObjectProvider<HttpMessageConverters>) HttpMessageConvertersRestClientCustomizer
+    ~restClientBuilder(restClientBuilderConfigurer: RestClientBuilderConfigurer) RestClient.Builder
+    ~restClientBuilderConfigurer(clientHttpRequestFactoryBuilder: ObjectProvider<ClientHttpRequestFactoryBuilder<?>>, clientHttpRequestFactorySettings: ObjectProvider<ClientHttpRequestFactorySettings>, customizerProvider: ObjectProvider<RestClientCustomizer>) RestClientBuilderConfigurer
+    ~restClientSsl(clientHttpRequestFactoryBuilder: ObjectProvider<ClientHttpRequestFactoryBuilder<?>>, clientHttpRequestFactorySettings: ObjectProvider<ClientHttpRequestFactorySettings>, sslBundles: SslBundles) AutoConfiguredRestClientSsl
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests["RestClientAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~configurerShouldCallCustomizers()
+    ~restClientShouldApplyCustomizers()
+    ~restClientWhenHasCustomMessageConvertersShouldHaveMessageConverters()
+    ~restClientWhenMessageConvertersDefinedShouldHaveMessageConverters()
+    ~restClientWhenNoMessageConvertersDefinedShouldHaveDefaultMessageConverters()
+    ~shouldCreateBuilder()
+    ~shouldGetPrototypeScopedBean()
+    ~shouldNotCreateClientBuilderIfAlreadyPresent()
+    ~shouldSupplyBeans()
+    ~shouldSupplyRestClientBuilderConfigurerWithAutoConfiguredHttpSettings()
+    ~shouldSupplyRestClientBuilderConfigurerWithCustomSettings()
+    ~shouldSupplyRestClientSslIfSslBundlesIsThereWithAutoConfiguredHttpSettingsAndBuilder()
+    ~shouldSupplyRestClientSslIfSslBundlesIsThereWithCustomHttpSettingsAndBuilder()
+    ~whenHasFactoryProperty()
+    ~whenReactiveWebApplicationAndVirtualThreadsDisabled()
+    ~whenReactiveWebApplicationAndVirtualThreadsEnabledAndNoTaskExecutorBean()
+    ~whenReactiveWebApplicationAndVirtualThreadsEnabledAndTaskExecutorBean()
+    ~whenReactiveWebApplicationRestClientIsNotConfigured()
+    ~whenServletWebApplicationRestClientIsConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests_CustomHttpMessageConverter["RestClientAutoConfigurationTests.CustomHttpMessageConverter"]
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests_CustomRestClientBuilderConfig["RestClientAutoConfigurationTests.CustomRestClientBuilderConfig"] {
+    ~myRestClientBuilder() MyRestClientBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests_MyRestClientBuilder["RestClientAutoConfigurationTests.MyRestClientBuilder"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests_RestClientConfig["RestClientAutoConfigurationTests.RestClientConfig"] {
+    ~restClient(restClientBuilder: RestClient.Builder) RestClient
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientAutoConfigurationTests_RestClientCustomizerConfig["RestClientAutoConfigurationTests.RestClientCustomizerConfig"] {
+    ~restClientCustomizer() RestClientCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientBuilderConfigurer["RestClientBuilderConfigurer"] {
+    -customizers : List<RestClientCustomizer>
+    -requestFactoryBuilder : ClientHttpRequestFactoryBuilder<?>
+    -requestFactorySettings : ClientHttpRequestFactorySettings
+    +RestClientBuilderConfigurer()
+    ~RestClientBuilderConfigurer(requestFactoryBuilder: ClientHttpRequestFactoryBuilder<?>, requestFactorySettings: ClientHttpRequestFactorySettings, customizers: List<RestClientCustomizer>)
+    -applyCustomizers(builder: Builder)
+    +configure(builder: RestClient.Builder) RestClient.Builder
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientBuilderConfigurerTests["RestClientBuilderConfigurerTests"] {
+    -clientHttpRequestFactory : ClientHttpRequestFactory
+    -clientHttpRequestFactoryBuilder : ClientHttpRequestFactoryBuilder<ClientHttpRequestFactory>
+    ~shouldConfigureRestClientBuilder()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestClientSsl["RestClientSsl"] {
+    <<interface>>
+    ~fromBundle(bundle: SslBundle) Consumer<RestClient.Builder>
+    ~fromBundle(bundleName: String) Consumer<RestClient.Builder>
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfiguration["RestTemplateAutoConfiguration"] {
+    +restTemplateBuilder(restTemplateBuilderConfigurer: RestTemplateBuilderConfigurer) RestTemplateBuilder
+    +restTemplateBuilderConfigurer(clientHttpRequestFactoryBuilder: ObjectProvider<ClientHttpRequestFactoryBuilder<?>>, clientHttpRequestFactorySettings: ObjectProvider<ClientHttpRequestFactorySettings>, messageConverters: ObjectProvider<HttpMessageConverters>, restTemplateCustomizers: ObjectProvider<RestTemplateCustomizer>, restTemplateRequestCustomizers: ObjectProvider<RestTemplateRequestCustomizer<?>>) RestTemplateBuilderConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests["RestTemplateAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~builderShouldBeFreshForEachUse()
+    ~restTemplateBuilderConfigurerShouldBeLazilyDefined()
+    ~restTemplateBuilderShouldBeLazilyDefined()
+    ~restTemplateShouldApplyCustomizer()
+    ~restTemplateShouldApplyRequestCustomizer()
+    ~restTemplateWhenHasCustomBuilderCouldReuseBuilderConfigurer()
+    ~restTemplateWhenHasCustomBuilderShouldUseCustomBuilder()
+    ~restTemplateWhenHasCustomMessageConvertersShouldHaveMessageConverters()
+    ~restTemplateWhenMessageConvertersDefinedShouldHaveMessageConverters()
+    ~restTemplateWhenNoMessageConvertersDefinedShouldHaveDefaultMessageConverters()
+    ~shouldFailOnCustomRestTemplateBuilderConfigurer()
+    ~whenHasFactoryProperty()
+    ~whenReactiveWebApplicationRestTemplateBuilderIsNotConfigured()
+    ~whenServletWebApplicationRestTemplateBuilderIsConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_CustomHttpMessageConverter["RestTemplateAutoConfigurationTests.CustomHttpMessageConverter"]
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_CustomRestTemplateBuilderConfig["RestTemplateAutoConfigurationTests.CustomRestTemplateBuilderConfig"] {
+    ~restTemplateBuilder() RestTemplateBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_CustomRestTemplateBuilderWithConfigurerConfig["RestTemplateAutoConfigurationTests.CustomRestTemplateBuilderWithConfigurerConfig"] {
+    ~restTemplateBuilder(configurer: RestTemplateBuilderConfigurer) RestTemplateBuilder
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_DirtyRestTemplateConfig["RestTemplateAutoConfigurationTests.DirtyRestTemplateConfig"] {
+    -breakBuilderOnNextCall(builder: RestTemplateBuilder)
+    ~restTemplateOne(builder: RestTemplateBuilder) RestTemplate
+    ~restTemplateTwo(builder: RestTemplateBuilder) RestTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_RestTemplateBuilderConfigurerConfig["RestTemplateAutoConfigurationTests.RestTemplateBuilderConfigurerConfig"] {
+    ~restTemplateBuilderConfigurer() RestTemplateBuilderConfigurer
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_RestTemplateConfig["RestTemplateAutoConfigurationTests.RestTemplateConfig"] {
+    ~restTemplate(builder: RestTemplateBuilder) RestTemplate
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_RestTemplateCustomizerConfig["RestTemplateAutoConfigurationTests.RestTemplateCustomizerConfig"] {
+    ~restTemplateCustomizer() RestTemplateCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateAutoConfigurationTests_RestTemplateRequestCustomizerConfig["RestTemplateAutoConfigurationTests.RestTemplateRequestCustomizerConfig"] {
+    ~restTemplateRequestCustomizer() RestTemplateRequestCustomizer<?>
+  }
+  class java_org_springframework_boot_autoconfigure_web_client_RestTemplateBuilderConfigurer["RestTemplateBuilderConfigurer"] {
+    -httpMessageConverters : HttpMessageConverters
+    -requestFactoryBuilder : ClientHttpRequestFactoryBuilder<?>
+    -requestFactorySettings : ClientHttpRequestFactorySettings
+    -restTemplateCustomizers : List<RestTemplateCustomizer>
+    -restTemplateRequestCustomizers : List<RestTemplateRequestCustomizer<?>>
+    -addCustomizers(builder: RestTemplateBuilder, customizers: List<T>, method: BiFunction<RestTemplateBuilder, Collection<T>, RestTemplateBuilder>) RestTemplateBuilder
+    +configure(builder: RestTemplateBuilder) RestTemplateBuilder
+    ~setHttpMessageConverters(httpMessageConverters: HttpMessageConverters)
+    ~setRequestFactoryBuilder(requestFactoryBuilder: ClientHttpRequestFactoryBuilder<?>)
+    ~setRequestFactorySettings(requestFactorySettings: ClientHttpRequestFactorySettings)
+    ~setRestTemplateCustomizers(restTemplateCustomizers: List<RestTemplateCustomizer>)
+    ~setRestTemplateRequestCustomizers(restTemplateRequestCustomizers: List<RestTemplateRequestCustomizer<?>>)
+  }
+  java_org_springframework_boot_autoconfigure_web_client_AutoConfiguredRestClientSsl ..|> java_org_springframework_boot_autoconfigure_web_client_RestClientSsl
+  java_org_springframework_boot_autoconfigure_web_client_AutoConfiguredRestClientSslTests --> java_org_springframework_boot_autoconfigure_web_client_AutoConfiguredRestClientSsl : restClientSsl

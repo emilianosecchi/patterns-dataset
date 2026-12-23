@@ -1,0 +1,464 @@
+classDiagram
+  class java_org_springframework_boot_loader_net_protocol_jar_Canonicalizer["Canonicalizer"] {
+    -Canonicalizer()
+    ~canonicalize(path: String) String
+    ~canonicalizeAfter(path: String, pos: int) String
+    -removeEmbeddedSlashDotDotSlash(path: String) String
+    -removeEmbeddedSlashDotSlash(path: String) String
+    -removeTrailingSlashDot(path: String) String
+    -removeTrailingSlashDotDot(path: String) String
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_CanonicalizerTests["CanonicalizerTests"] {
+    ~canonicalizeAfterOnlyChangesAfterPos()
+    ~canonicalizeWhenHasEmbeddedSlashDotDotSlash()
+    ~canonicalizeWhenHasEmbeddedSlashDotSlash()
+    ~canonicalizeWhenHasTrailingSlashDot()
+    ~canonicalizeWhenHasTrailingSlashDotDot()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_Handler["Handler"] {
+    ~INSTANCE : Handler
+    -PROTOCOL : String
+    -SEPARATOR : String
+    -assertInnerUrlIsNotMalformed(spec: String, innerUrl: String)
+    +clearCache()
+    -extractAbsolutePath(spec: String, start: int, limit: int) String
+    -extractAnchorOnlyPath(url: URL) String
+    -extractContextPath(url: URL, spec: String, start: int) String
+    -extractPath(url: URL, spec: String, start: int, limit: int, anchorIndex: int) String
+    -extractRelativePath(url: URL, spec: String, start: int, limit: int) String
+    #hashCode(url: URL) int
+    ~indexOfSeparator(spec: String) int
+    ~indexOfSeparator(spec: String, start: int, limit: int) int
+    #openConnection(url: URL) URLConnection
+    #parseURL(url: URL, spec: String, start: int, limit: int)
+    #sameFile(url1: URL, url2: URL) boolean
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_HandlerTests["HandlerTests"] {
+    -handler : Handler
+    -createJarUrl(file: String) URL
+    ~hashCodeGeneratesHashCode()
+    ~hashCodeWhenMalformedInnerUrlGeneratesHashCode()
+    ~indexOfSeparator()
+    ~indexOfSeparatorWhenHasStartAndLimit()
+    ~parseUrlWhenAbsoluteParses()
+    ~parseUrlWhenAbsoluteWithAnchorParses()
+    ~parseUrlWhenAbsoluteWithMalformedInnerUrlThrowsException()
+    ~parseUrlWhenAbsoluteWithNoSeparatorThrowsException()
+    ~parseUrlWhenAnchorOnly()
+    ~parseUrlWhenRelativeWithLeadingSlashAndAnchorParses()
+    ~parseUrlWhenRelativeWithLeadingSlashAndNoSeparator()
+    ~parseUrlWhenRelativeWithLeadingSlashParses()
+    ~parseUrlWhenRelativeWithoutLeadingSlashAndWithoutContextSlashThrowsException()
+    ~parseUrlWhenRelativeWithoutLeadingSlashAndWithoutTrailingSlashParses()
+    ~parseUrlWhenRelativeWithoutLeadingSlashParses()
+    ~parseUrlWhenSpecIsEmpty()
+    ~sameFileWhenDifferentEntryReturnsFalse()
+    ~sameFileWhenDifferentInnerUrlReturnsFalse()
+    ~sameFileWhenDifferentMalformedInnerUrlReturnsFalse()
+    ~sameFileWhenMissingSeparatorReturnsFalse()
+    ~sameFileWhenSameMalformedInnerUrlReturnsTrue()
+    ~sameFileWhenSameReturnsTrue()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarFileUrlKey["JarFileUrlKey"] {
+    -file : String
+    -host : String
+    -port : int
+    -protocol : String
+    -runtimeRef : boolean
+    ~JarFileUrlKey(url: URL)
+    +equals(obj: Object) boolean
+    -equalsIgnoringCase(s1: String, s2: String) boolean
+    +hashCode() int
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarFileUrlKeyTests["JarFileUrlKeyTests"] {
+    ~equalsAndHashCode()
+    ~equalsWhenHasHostAndPort()
+    ~equalsWhenHasNoFile()
+    ~equalsWhenHasNoPortUsesDefaultPort()
+    ~equalsWhenHasOtherRefIgnoresRefs()
+    ~equalsWhenHasRuntimeRef()
+    ~equalsWhenHasUppercaseAndLowercaseHost()
+    ~equalsWhenUppercaseAndLowercaseProtocol()
+    -key(spec: String) JarFileUrlKey
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrl["JarUrl"] {
+    -JarUrl()
+    +create(file: File) URL
+    +create(file: File, nestedEntry: JarEntry) URL
+    +create(file: File, nestedEntryName: String) URL
+    +create(file: File, nestedEntryName: String, path: String) URL
+    -getJarReference(file: File, nestedEntryName: String) String
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoader["JarUrlClassLoader"] {
+    <<abstract>>
+    -hasJarUrls : boolean
+    -jarFiles : Map<URL, JarFile>
+    -undefinablePackages : Set<String>
+    -urls : URL[]
+    +JarUrlClassLoader(urls: URL[], parent: ClassLoader)
+    +clearCache()
+    -clearCache(connection: JarURLConnection)
+    -clearCache(url: URL)
+    -clearJarFiles()
+    +close()
+    -definePackage(className: String, packageName: String)
+    #definePackageIfNecessary(className: String)
+    +findResource(name: String) URL
+    +findResources(name: String) Enumeration<URL>
+    -getJarFile(url: URL) JarFile
+    -hasEntry(jarFile: JarFile, name: String) boolean
+    -isJarUrl(url: URL) boolean
+    #loadClass(name: String, resolve: boolean) Class<?>
+    -tolerateRaceConditionDueToBeingParallelCapable(ex: IllegalArgumentException, packageName: String)
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoader_OptimizedEnumeration["JarUrlClassLoader.OptimizedEnumeration"] {
+    -delegate : Enumeration<URL>
+    ~OptimizedEnumeration(delegate: Enumeration<URL>)
+    +hasMoreElements() boolean
+    +nextElement() URL
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoaderTests["JarUrlClassLoaderTests"] {
+    -APP_JAR : URL
+    ~tempDir : File
+    ~loadClass()
+    ~loadClassFromNested()
+    ~resolveFromNested()
+    ~resolveResourceFromArchive()
+    ~resolveResourcesFromArchive()
+    ~resolveRootPathFromArchive()
+    ~resolveRootResourcesFromArchive()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoaderTests_TestJarUrlClassLoader["JarUrlClassLoaderTests.TestJarUrlClassLoader"] {
+    ~TestJarUrlClassLoader()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection["JarUrlConnection"] {
+    ~FILE_NOT_FOUND_EXCEPTION : FileNotFoundException
+    ~NOT_FOUND_CONNECTION : JarUrlConnection
+    -NOT_FOUND_URL : URL
+    -contentType : String
+    ~emptyInputStream : InputStream
+    -entryName : String
+    -jarEntry : JarEntry
+    -jarFile : JarFile
+    -jarFileConnection : URLConnection
+    ~jarFiles : UrlJarFiles
+    -notFound : Supplier<FileNotFoundException>
+    -JarUrlConnection(notFound: Supplier<FileNotFoundException>)
+    -JarUrlConnection(url: URL)
+    +addRequestProperty(key: String, value: String)
+    -assertCachedJarFileHasEntry(jarFileURL: URL, entryName: String)
+    ~clearCache()
+    +connect()
+    -deduceContentType() String
+    -deduceContentTypeFromEntryName() String
+    -deduceContentTypeFromStream() String
+    +getAllowUserInteraction() boolean
+    +getContent() Object
+    +getContentLength() int
+    +getContentLengthLong() long
+    +getContentType() String
+    +getDefaultUseCaches() boolean
+    +getHeaderField(name: String) String
+    +getInputStream() InputStream
+    +getJarEntry() JarEntry
+    -getJarEntry(jarFileUrl: URL) JarEntry
+    +getJarFile() JarFile
+    +getLastModified() long
+    +getPermission() Permission
+    +getRequestProperties() Map<String, List<String>>
+    +getRequestProperty(key: String) String
+    +getUseCaches() boolean
+    -hasEntry(jarFile: JarFile, name: String) boolean
+    -notFoundConnection(jarFileName: String, entryName: String) JarUrlConnection
+    ~open(url: URL) JarUrlConnection
+    +setAllowUserInteraction(allowUserInteraction: boolean)
+    +setDefaultUseCaches(defaultUseCaches: boolean)
+    +setIfModifiedSince(ifModifiedSince: long)
+    +setRequestProperty(key: String, value: String)
+    +setUseCaches(useCaches: boolean)
+    -throwFileNotFound()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection_ConnectionInputStream["JarUrlConnection.ConnectionInputStream"] {
+    +close()
+    #getDelegateInputStream() InputStream
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection_EmptyUrlStreamHandler["JarUrlConnection.EmptyUrlStreamHandler"] {
+    #openConnection(url: URL) URLConnection
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnectionTests["JarUrlConnectionTests"] {
+    -file : File
+    ~temp : File
+    -url : URL
+    ~addRequestPropertyDelegatesToJarFileConnection()
+    ~connectWhenAddedToCacheReconnects()
+    ~connectWhenConnectedDoesNotReconnect()
+    ~connectWhenEntryDoesNotExistAndNoOptimizationsEnabledThrowsException()
+    ~connectWhenEntryDoesNotExistAndOptimizationsEnabledThrowsException()
+    ~connectWhenEntryExists()
+    ~connectWhenHasNoEntryConnects()
+    ~connectWhenHasNotFoundSupplierThrowsException()
+    ~connectWhenOptimizationsEnabledAndHasCachedJarWithoutEntryThrowsException()
+    ~getAllowUserInteractionDelegatesToJarFileConnection()
+    ~getContentLengthLongWhenCannotConnectReturnsMinusOne()
+    ~getContentLengthLongWhenHasEntryReturnsEntrySize()
+    ~getContentLengthLongWhenHasNoEntryReturnsSizeOfJar()
+    ~getContentLengthReturnsContentLength()
+    ~getContentLengthWhenLengthIsLargerThanMaxIntReturnsMinusOne()
+    ~getContentTypeWhenCannotBeDeducedReturnsContentUnknown()
+    ~getContentTypeWhenHasKnownStreamReturnsDeducedType()
+    ~getContentTypeWhenHasNoEntryReturnsJavaJar()
+    ~getContentTypeWhenNotKnownInStreamButKnownNameReturnsDeducedType()
+    ~getContentWhenHasEntryReturnsContentFromEntry()
+    ~getContentWhenHasNoEntryReturnsJarFile()
+    ~getDefaultUseCachesDelegatesToJarFileConnection()
+    ~getHeaderFieldDelegatesToJarFileConnection()
+    ~getInputStreamReturnsInputStream()
+    ~getInputStreamWhenNoCachedClosesJarFileOnClose()
+    ~getInputStreamWhenNoEntryAndNestedReturnsFullJarInputStream()
+    ~getInputStreamWhenNoEntryAndNotOptimizedThrowsException()
+    ~getInputStreamWhenNoEntryAndOptimizedThrowsException()
+    ~getInputStreamWhenNotNestedAndHasNoEntryThrowsException()
+    ~getInputStreamWhenOptimizedWithoutReadAndHasCachedJarWithEntryReturnsEmptyInputStream()
+    ~getJarEntryReturnsJarEntry()
+    ~getJarEntryWhenHasNoEntryNameReturnsNull()
+    ~getJarFileReturnsJarFile()
+    ~getJarFileWhenInFolderWithEncodedCharsReturnsJarFile()
+    ~getLastModifiedHeaderReturnsFileModifiedTime()
+    ~getLastModifiedReturnsFileModifiedTime()
+    ~getPermissionReturnJarConnectionPermission()
+    ~getRequestPropertiesDelegatesToJarFileConnection()
+    ~getRequestPropertyDelegatesToJarFileConnection()
+    ~getUseCachesDelegatesToJarFileConnection()
+    ~openReturnsConnection()
+    ~openWhenNestedAndInCachedWithoutEntryAndOptimizationsEnabledReturnsNoFoundConnection()
+    ~registerHandlers()
+    ~reset()
+    ~setAllowUserInteractionDelegatesToJarFileConnection()
+    ~setDefaultUseCachesDelegatesToJarFileConnection()
+    ~setIfModifiedSinceDelegatesToJarFileConnection()
+    ~setRequestPropertyDelegatesToJarFileConnection()
+    ~setUseCachesDelegatesToJarFileConnection()
+    ~setup()
+    -withoutNanos(epochMilli: long) long
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_JarUrlTests["JarUrlTests"] {
+    ~jarFile : File
+    ~jarFileUrlPath : String
+    ~temp : File
+    ~createWithFileAndEntryReturnsUrl()
+    ~createWithFileAndNameReturnsUrl()
+    ~createWithFileAndNullEntryReturnsUrl()
+    ~createWithFileAndNullNameReturnsUrl()
+    ~createWithFileNameAndPathReturnsUrl()
+    ~createWithFileReturnsUrl()
+    ~createWithReservedCharsInName()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStream["LazyDelegatingInputStream"] {
+    <<abstract>>
+    -in : InputStream
+    +available() int
+    +close()
+    #getDelegateInputStream() InputStream
+    -in() InputStream
+    +mark(readLimit: int)
+    +markSupported() boolean
+    +read() int
+    +read(b: byte[]) int
+    +read(b: byte[], off: int, len: int) int
+    +reset()
+    +skip(n: long) long
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStreamTests["LazyDelegatingInputStreamTests"] {
+    -delegate : InputStream
+    -inputStream : TestLazyDelegatingInputStream
+    ~availableDelegatesToInputStream()
+    ~closeDelegatesToInputStream()
+    ~closeWhenDelegateNotCreatedDoesNothing()
+    ~getDelegateInputStreamIsOnlyCalledOnce()
+    ~markDelegatesToInputStream()
+    ~markSupportedDelegatesToInputStream()
+    ~noOperationsDoesNotGetDelegateInputStream()
+    ~readDelegatesToInputStream()
+    ~readWithByteArrayAndOffsetAndLenDelegatesToInputStream()
+    ~readWithByteArrayDelegatesToInputStream()
+    ~resetDelegatesToInputStream()
+    ~skipDelegatesToInputStream()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStreamTests_TestLazyDelegatingInputStream["LazyDelegatingInputStreamTests.TestLazyDelegatingInputStream"] {
+    -count : int
+    #getDelegateInputStream() InputStream
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_Optimizations["Optimizations"] {
+    -status : ThreadLocal<Boolean>
+    -Optimizations()
+    ~disable()
+    ~enable(readContents: boolean)
+    ~isEnabled() boolean
+    ~isEnabled(readContents: boolean) boolean
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_OptimizationsTests["OptimizationsTests"] {
+    ~defaultIsNotEnabled()
+    ~disableDisables()
+    ~enableIsByThread()
+    ~enableWithReadContentsEnables()
+    ~enableWithoutReadContentsEnables()
+    ~reset()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarEntry["UrlJarEntry"] {
+    -manifest : UrlJarManifest
+    -UrlJarEntry(entry: JarEntry, manifest: UrlJarManifest)
+    +getAttributes() Attributes
+    ~of(entry: ZipEntry, manifest: UrlJarManifest) UrlJarEntry
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarEntryTests["UrlJarEntryTests"] {
+    ~getAttributesDelegatesToUrlJarManifest()
+    ~ofReturnsUrlJarEntry()
+    ~ofWhenEntryIsNullReturnsNull()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFile["UrlJarFile"] {
+    -closeAction : Consumer<JarFile>
+    -manifest : UrlJarManifest
+    ~UrlJarFile(file: File, version: Runtime.Version, closeAction: Consumer<JarFile>)
+    +close()
+    +getEntry(name: String) ZipEntry
+    +getManifest() Manifest
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactory["UrlJarFileFactory"] {
+    ~createJarFile(jarFileUrl: URL, closeAction: Consumer<JarFile>) JarFile
+    -createJarFileForLocalFile(url: URL, version: Runtime.Version, closeAction: Consumer<JarFile>) JarFile
+    -createJarFileForNested(url: URL, version: Runtime.Version, closeAction: Consumer<JarFile>) JarFile
+    -createJarFileForStream(in: InputStream, version: Version, closeAction: Consumer<JarFile>) JarFile
+    -createJarFileForStream(url: URL, version: Version, closeAction: Consumer<JarFile>) JarFile
+    -deleteIfPossible(local: Path, cause: Throwable)
+    -getVersion(url: URL) Runtime.Version
+    -isLocal(host: String) boolean
+    -isLocalFileUrl(url: URL) boolean
+    ~isNestedUrl(url: URL) boolean
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactoryTests["UrlJarFileFactoryTests"] {
+    -closeAction : Consumer<JarFile>
+    -factory : UrlJarFileFactory
+    ~temp : File
+    ~createJarFileWhenLocalFile()
+    ~createJarFileWhenNested()
+    ~createJarFileWhenStream()
+    ~createWhenHasRuntimeRef()
+    ~registerHandlers()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileTests["UrlJarFileTests"] {
+    -closeAction : Consumer<JarFile>
+    -jarFile : UrlJarFile
+    ~temp : File
+    ~cleanup()
+    ~closeCallsCloseAction()
+    ~getEntryWhenFoundReturnsUrlJarEntry()
+    ~getEntryWhenNotfoundReturnsNull()
+    ~getManifestReturnsNewCopy()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles["UrlJarFiles"] {
+    -cache : Cache
+    -factory : UrlJarFileFactory
+    ~UrlJarFiles()
+    ~UrlJarFiles(factory: UrlJarFileFactory)
+    ~cacheIfAbsent(useCaches: boolean, jarFileUrl: URL, jarFile: JarFile) boolean
+    ~clearCache()
+    ~closeIfNotCached(jarFileUrl: URL, jarFile: JarFile)
+    ~getCached(jarFileUrl: URL) JarFile
+    ~getOrCreate(useCaches: boolean, jarFileUrl: URL) JarFile
+    -onClose(jarFile: JarFile)
+    -openConnection(jarFile: JarFile) URLConnection
+    ~reconnect(jarFile: JarFile, existingConnection: URLConnection) URLConnection
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles_Cache["UrlJarFiles.Cache"] {
+    -jarFileToJarFileUrl : Map<JarFile, URL>
+    -jarFileUrlToJarFile : Map<JarFileUrlKey, JarFile>
+    ~clear()
+    ~get(jarFile: JarFile) URL
+    ~get(jarFileUrl: URL) JarFile
+    ~putIfAbsent(jarFileUrl: URL, jarFile: JarFile) boolean
+    ~remove(jarFile: JarFile)
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarFilesTests["UrlJarFilesTests"] {
+    -factory : UrlJarFileFactory
+    -file : File
+    -jarFiles : UrlJarFiles
+    ~temp : File
+    -url : URL
+    ~cacheIfAbsentWhenNotUsingCachesDoesNotCacheAndReturnsFalse()
+    ~cacheIfAbsentWhenUsingCachingAndAlreadyCachedLeavesCacheAndReturnsFalse()
+    ~cacheIfAbsentWhenUsingCachingAndNotAlreadyCachedCachesAndReturnsTrue()
+    ~closeIfNotCachedWhenCachedDoesNotCloseJarFile()
+    ~closeIfNotCachedWhenNotCachedClosesJarFile()
+    ~getCachedWhenCachedReturnsCachedJar()
+    ~getCachedWhenNotCachedReturnsNull()
+    ~getOrCreateWhenNotUsingCachesAlwaysCreatesNewJarFile()
+    ~getOrCreateWhenUsingCachingReturnsCachedWhenAvailable()
+    ~reconnectReconnectsAndAppliesUseCaches()
+    ~reconnectWhenExistingConnectionIsNullReconnects()
+    ~registerHandlers()
+    ~setup()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest["UrlJarManifest"] {
+    -NONE : Object
+    -supplied : Object
+    -supplier : ManifestSupplier
+    ~UrlJarManifest(supplier: ManifestSupplier)
+    -cloneAttributes(attributes: Attributes) Attributes
+    ~get() Manifest
+    ~getEntryAttributes(entry: JarEntry) Attributes
+    -supply() Manifest
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest_ManifestSupplier["UrlJarManifest.ManifestSupplier"] {
+    <<interface>>
+    ~getManifest() Manifest
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifestTests["UrlJarManifestTests"] {
+    ~getAlwaysReturnsDeepCopy()
+    ~getEntryAttributesReturnsDeepCopy()
+    ~getEntryAttributesWhenSuppliedManifestIsNullReturnsNull()
+    ~getWhenSuppliedManifestIsNullReturnsNull()
+    ~supplierIsOnlyCalledOnce()
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlNestedJarFile["UrlNestedJarFile"] {
+    -closeAction : Consumer<JarFile>
+    -manifest : UrlJarManifest
+    ~UrlNestedJarFile(file: File, nestedEntryName: String, version: Version, closeAction: Consumer<JarFile>)
+    +close()
+    +getEntry(name: String) JarEntry
+    +getManifest() Manifest
+  }
+  class java_org_springframework_boot_loader_net_protocol_jar_UrlNestedJarFileTests["UrlNestedJarFileTests"] {
+    -closeAction : Consumer<JarFile>
+    -jarFile : UrlNestedJarFile
+    ~temp : File
+    ~cleanup()
+    ~closeCallsCloseAction()
+    ~getEntryWhenFoundReturnsUrlJarEntry()
+    ~getEntryWhenNotfoundReturnsNull()
+    ~getManifestReturnsNewCopy()
+    ~setup()
+  }
+  java_org_springframework_boot_loader_net_protocol_jar_Handler --* java_org_springframework_boot_loader_net_protocol_jar_Handler : INSTANCE
+  java_org_springframework_boot_loader_net_protocol_jar_HandlerTests --* java_org_springframework_boot_loader_net_protocol_jar_Handler : handler
+  java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoaderTests_TestJarUrlClassLoader --|> java_org_springframework_boot_loader_net_protocol_jar_JarUrlClassLoader
+  java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection --> java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection : NOT_FOUND_CONNECTION
+  java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection --* java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles : jarFiles
+  java_org_springframework_boot_loader_net_protocol_jar_JarUrlConnection_ConnectionInputStream --|> java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStream
+  java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStreamTests --* java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStreamTests_TestLazyDelegatingInputStream : inputStream
+  java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStreamTests_TestLazyDelegatingInputStream --|> java_org_springframework_boot_loader_net_protocol_jar_LazyDelegatingInputStream
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarEntry --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest : manifest
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFile --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest : manifest
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactoryTests --* java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactory : factory
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileTests --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarFile : jarFile
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactory : factory
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles_Cache --> java_org_springframework_boot_loader_net_protocol_jar_JarFileUrlKey : jarFileUrlToJarFile
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFilesTests --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarFileFactory : factory
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarFilesTests --* java_org_springframework_boot_loader_net_protocol_jar_UrlJarFiles : jarFiles
+  java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest_ManifestSupplier : supplier
+  java_org_springframework_boot_loader_net_protocol_jar_UrlNestedJarFile --> java_org_springframework_boot_loader_net_protocol_jar_UrlJarManifest : manifest
+  java_org_springframework_boot_loader_net_protocol_jar_UrlNestedJarFileTests --> java_org_springframework_boot_loader_net_protocol_jar_UrlNestedJarFile : jarFile

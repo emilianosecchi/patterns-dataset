@@ -1,0 +1,55 @@
+classDiagram
+  class java_org_springframework_boot_admin_SpringApplicationAdminMXBean["SpringApplicationAdminMXBean"] {
+    <<interface>>
+    ~getProperty(key: String) String
+    ~isEmbeddedWebApplication() boolean
+    ~isReady() boolean
+    ~shutdown()
+  }
+  class java_org_springframework_boot_admin_SpringApplicationAdminMXBeanRegistrar["SpringApplicationAdminMXBeanRegistrar"] {
+    -applicationContext : ConfigurableApplicationContext
+    -embeddedWebApplication : boolean
+    -environment : Environment
+    -logger : Log
+    -objectName : ObjectName
+    -ready : boolean
+    +SpringApplicationAdminMXBeanRegistrar(name: String)
+    +afterPropertiesSet()
+    +destroy()
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEvent)
+    ~onApplicationReadyEvent(event: ApplicationReadyEvent)
+    ~onWebServerInitializedEvent(event: WebServerInitializedEvent)
+    +setApplicationContext(applicationContext: ApplicationContext)
+    +setEnvironment(environment: Environment)
+    +supportsEventType(eventType: ResolvableType) boolean
+    +supportsSourceType(sourceType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_admin_SpringApplicationAdminMXBeanRegistrar_SpringApplicationAdmin["SpringApplicationAdminMXBeanRegistrar.SpringApplicationAdmin"] {
+    +getProperty(key: String) String
+    +isEmbeddedWebApplication() boolean
+    +isReady() boolean
+    +shutdown()
+  }
+  class java_org_springframework_boot_admin_SpringApplicationAdminMXBeanRegistrarTests["SpringApplicationAdminMXBeanRegistrarTests"] {
+    -OBJECT_NAME : String
+    -context : ConfigurableApplicationContext
+    -mBeanServer : MBeanServer
+    ~closeContext()
+    -createObjectName(jmxName: String) ObjectName
+    ~environmentIsExposed()
+    ~eventsFromOtherContextsAreIgnored()
+    -getAttribute(objectName: ObjectName, type: Class<T>, attribute: String) T
+    -getProperty(objectName: ObjectName, key: String) String
+    -invokeShutdown(objectName: ObjectName)
+    -isApplicationEmbeddedWebApplication(objectName: ObjectName) Boolean
+    -isApplicationReady(objectName: ObjectName) Boolean
+    -isApplicationReady(registrar: SpringApplicationAdminMXBeanRegistrar) boolean
+    ~setup()
+    ~shutdownApp()
+    ~validateReadyFlag()
+  }
+  class java_org_springframework_boot_admin_SpringApplicationAdminMXBeanRegistrarTests_Config["SpringApplicationAdminMXBeanRegistrarTests.Config"] {
+    ~springApplicationAdminRegistrar() SpringApplicationAdminMXBeanRegistrar
+  }
+  java_org_springframework_boot_admin_SpringApplicationAdminMXBeanRegistrar_SpringApplicationAdmin ..|> java_org_springframework_boot_admin_SpringApplicationAdminMXBean

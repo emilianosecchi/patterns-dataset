@@ -1,0 +1,137 @@
+classDiagram
+  class java_org_springframework_boot_actuate_sbom_SbomEndpoint["SbomEndpoint"] {
+    ~APPLICATION_SBOM_ID : String
+    -AUTODETECTED_SBOMS : List<AutodetectedSbom>
+    -properties : SbomProperties
+    -resourceLoader : ResourceLoader
+    -sboms : Map<String, Resource>
+    +SbomEndpoint(properties: SbomProperties, resourceLoader: ResourceLoader)
+    -addAdditionalSboms(result: Map<String, Resource>)
+    -addAutodetectedSboms(sboms: Map<String, Resource>)
+    -addConfiguredApplicationSbom(sboms: Map<String, Resource>)
+    -loadResource(location: String) Resource
+    -loadSboms() Map<String, Resource>
+    ~sbom(id: String) Resource
+    ~sboms() Sboms
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpoint_AutodetectedSbom["SbomEndpoint.AutodetectedSbom"] {
+    -id : String
+    -needsHints : boolean
+    -resource : String
+    ~registerHintsIfNeeded(hints: RuntimeHints)
+    -stripClasspathPrefix(location: String) String
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpoint_Location["SbomEndpoint.Location"] {
+    -OPTIONAL_PREFIX : String
+    -location : String
+    -optional : boolean
+    -isOptional(location: String) boolean
+    ~of(location: String) Location
+    -stripOptionalPrefix(location: String) String
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpoint_SbomEndpointRuntimeHints["SbomEndpoint.SbomEndpointRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpoint_Sboms["SbomEndpoint.Sboms"] {
+    -ids : Collection<String>
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointCycloneDxWebIntegrationTests["SbomEndpointCycloneDxWebIntegrationTests"] {
+    ~shouldReturnSbomContent(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointCycloneDxWebIntegrationTests_TestConfiguration["SbomEndpointCycloneDxWebIntegrationTests.TestConfiguration"] {
+    ~sbomEndpoint(properties: SbomProperties, resourceLoader: ResourceLoader) SbomEndpoint
+    ~sbomEndpointWebExtension(sbomEndpoint: SbomEndpoint, properties: SbomProperties) SbomEndpointWebExtension
+    ~sbomProperties() SbomProperties
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointSpdxWebIntegrationTests["SbomEndpointSpdxWebIntegrationTests"] {
+    ~shouldReturnSbomContent(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointSpdxWebIntegrationTests_TestConfiguration["SbomEndpointSpdxWebIntegrationTests.TestConfiguration"] {
+    ~sbomEndpoint(properties: SbomProperties, resourceLoader: ResourceLoader) SbomEndpoint
+    ~sbomEndpointWebExtension(sbomEndpoint: SbomEndpoint, properties: SbomProperties) SbomEndpointWebExtension
+    ~sbomProperties() SbomProperties
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointSyftWebIntegrationTests["SbomEndpointSyftWebIntegrationTests"] {
+    ~shouldReturnSbomContent(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointSyftWebIntegrationTests_TestConfiguration["SbomEndpointSyftWebIntegrationTests.TestConfiguration"] {
+    ~sbomEndpoint(properties: SbomProperties, resourceLoader: ResourceLoader) SbomEndpoint
+    ~sbomEndpointWebExtension(sbomEndpoint: SbomEndpoint, properties: SbomProperties) SbomEndpointWebExtension
+    ~sbomProperties() SbomProperties
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointTests["SbomEndpointTests"] {
+    -properties : SbomProperties
+    -createEndpoint() SbomEndpoint
+    -sbom(location: String) Sbom
+    ~setUp()
+    ~shouldFailIfDuplicateSbomIdIsRegistered()
+    ~shouldFailIfNonExistingLocationIsGiven()
+    ~shouldListSboms()
+    ~shouldNotFailIfNonExistingOptionalLocationIsGiven()
+    ~shouldRegisterHints()
+    ~shouldUseLocationFromProperties()
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension["SbomEndpointWebExtension"] {
+    -detectedMediaTypeCache : Map<String, SbomType>
+    -properties : SbomProperties
+    -sbomEndpoint : SbomEndpoint
+    +SbomEndpointWebExtension(sbomEndpoint: SbomEndpoint, properties: SbomProperties)
+    -detectSbomType(resource: Resource) SbomType
+    -getMediaType(id: String, resource: Resource) MimeType
+    ~sbom(id: String) WebEndpointResponse<Resource>
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension_SbomType["SbomEndpointWebExtension.SbomType"] {
+    -mediaType : MimeType
+    ~SbomType(mediaType: MimeType)
+    ~getMediaType() MimeType
+    ~matches(content: String) boolean
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtensionTests["SbomEndpointWebExtensionTests"] {
+    -properties : SbomProperties
+    -createWebExtension() SbomEndpointWebExtension
+    -getSbomContent(type: SbomType) String
+    -readResource(resource: String) String
+    -sbom(location: String, mediaType: MimeType) Sbom
+    ~setUp()
+    ~shouldAutoDetectContentTypeForCycloneDx()
+    ~shouldAutoDetectContentTypeForSpdx()
+    ~shouldAutoDetectContentTypeForSyft()
+    ~shouldAutodetectFormats(type: SbomType)
+    ~shouldReturnHttpOk()
+    ~shouldReturnNotFoundIfResourceDoesntExist()
+    ~shouldSupportUnknownFiles()
+    ~shouldUseContentTypeForAdditionalSbomsIfSet()
+    ~shouldUseContentTypeIfSet()
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointWebIntegrationTests["SbomEndpointWebIntegrationTests"] {
+    ~shouldReturnSboms(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomEndpointWebIntegrationTests_TestConfiguration["SbomEndpointWebIntegrationTests.TestConfiguration"] {
+    ~sbomEndpoint(properties: SbomProperties, resourceLoader: ResourceLoader) SbomEndpoint
+    ~sbomEndpointWebExtension(sbomEndpoint: SbomEndpoint, properties: SbomProperties) SbomEndpointWebExtension
+    ~sbomProperties() SbomProperties
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomProperties["SbomProperties"] {
+    -additional : Map<String, Sbom>
+    -application : Sbom
+    +getAdditional() Map<String, Sbom>
+    +getApplication() Sbom
+    +setAdditional(additional: Map<String, Sbom>)
+  }
+  class java_org_springframework_boot_actuate_sbom_SbomProperties_Sbom["SbomProperties.Sbom"] {
+    -location : String
+    -mediaType : MimeType
+    +getLocation() String
+    +getMediaType() MimeType
+    +setLocation(location: String)
+    +setMediaType(mediaType: MimeType)
+  }
+  java_org_springframework_boot_actuate_sbom_SbomEndpoint --> java_org_springframework_boot_actuate_sbom_SbomProperties : properties
+  java_org_springframework_boot_actuate_sbom_SbomEndpoint --* java_org_springframework_boot_actuate_sbom_SbomEndpoint_AutodetectedSbom : AUTODETECTED_SBOMS
+  java_org_springframework_boot_actuate_sbom_SbomEndpointTests --> java_org_springframework_boot_actuate_sbom_SbomProperties : properties
+  java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension --> java_org_springframework_boot_actuate_sbom_SbomEndpoint : sbomEndpoint
+  java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension --> java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension_SbomType : detectedMediaTypeCache
+  java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtension --> java_org_springframework_boot_actuate_sbom_SbomProperties : properties
+  java_org_springframework_boot_actuate_sbom_SbomEndpointWebExtensionTests --> java_org_springframework_boot_actuate_sbom_SbomProperties : properties
+  java_org_springframework_boot_actuate_sbom_SbomProperties --> java_org_springframework_boot_actuate_sbom_SbomProperties_Sbom : additional
+  java_org_springframework_boot_actuate_sbom_SbomProperties --* java_org_springframework_boot_actuate_sbom_SbomProperties_Sbom : application

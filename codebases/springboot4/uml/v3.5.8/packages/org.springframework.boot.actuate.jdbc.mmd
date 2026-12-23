@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_springframework_boot_actuate_jdbc_DataSourceHealthIndicator["DataSourceHealthIndicator"] {
+    -dataSource : DataSource
+    -jdbcTemplate : JdbcTemplate
+    -query : String
+    +DataSourceHealthIndicator()
+    +DataSourceHealthIndicator(dataSource: DataSource)
+    +DataSourceHealthIndicator(dataSource: DataSource, query: String)
+    +afterPropertiesSet()
+    -doDataSourceHealthCheck(builder: Health.Builder)
+    #doHealthCheck(builder: Health.Builder)
+    -getProduct() String
+    -getProduct(connection: Connection) String
+    +getQuery() String
+    -isConnectionValid() Boolean
+    -isConnectionValid(connection: Connection) Boolean
+    +setDataSource(dataSource: DataSource)
+    +setQuery(query: String)
+  }
+  class java_org_springframework_boot_actuate_jdbc_DataSourceHealthIndicator_SingleColumnRowMapper["DataSourceHealthIndicator.SingleColumnRowMapper"] {
+    +mapRow(rs: ResultSet, rowNum: int) Object
+  }
+  class java_org_springframework_boot_actuate_jdbc_DataSourceHealthIndicatorTests["DataSourceHealthIndicatorTests"] {
+    -dataSource : SingleConnectionDataSource
+    -indicator : DataSourceHealthIndicator
+    ~close()
+    ~healthIndicatorCloseConnection()
+    ~healthIndicatorWithConnectionValidationFailure()
+    ~healthIndicatorWithCustomValidationQuery()
+    ~healthIndicatorWithDefaultSettings()
+    ~healthIndicatorWithInvalidValidationQuery()
+    ~init()
+  }
+  java_org_springframework_boot_actuate_jdbc_DataSourceHealthIndicatorTests --* java_org_springframework_boot_actuate_jdbc_DataSourceHealthIndicator : indicator

@@ -1,0 +1,88 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_http_client_AbstractHttpClientProperties["AbstractHttpClientProperties"] {
+    <<abstract>>
+    -connectTimeout : Duration
+    -readTimeout : Duration
+    -redirects : HttpRedirects
+    -ssl : Ssl
+    +getConnectTimeout() Duration
+    +getReadTimeout() Duration
+    +getRedirects() HttpRedirects
+    +getSsl() Ssl
+    +setConnectTimeout(connectTimeout: Duration)
+    +setReadTimeout(readTimeout: Duration)
+    +setRedirects(redirects: HttpRedirects)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_AbstractHttpClientProperties_Ssl["AbstractHttpClientProperties.Ssl"] {
+    -bundle : String
+    +getBundle() String
+    +setBundle(bundle: String)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_AbstractHttpRequestFactoryProperties["AbstractHttpRequestFactoryProperties"] {
+    <<abstract>>
+    -factory : Factory
+    +getFactory() Factory
+    +setFactory(factory: Factory)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_AbstractHttpRequestFactoryProperties_Factory["AbstractHttpRequestFactoryProperties.Factory"] {
+    -builderSupplier : Supplier<ClientHttpRequestFactoryBuilder<?>>
+    ~Factory(builderSupplier: Supplier<ClientHttpRequestFactoryBuilder<?>>)
+    ~builder() ClientHttpRequestFactoryBuilder<?>
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_ClientHttpRequestFactories["ClientHttpRequestFactories"] {
+    -orderedProperties : AbstractHttpRequestFactoryProperties[]
+    -sslBundles : ObjectProvider<SslBundles>
+    ~ClientHttpRequestFactories(sslBundles: ObjectProvider<SslBundles>)
+    ~builder(classLoader: ClassLoader) ClientHttpRequestFactoryBuilder<?>
+    -getProperty(accessor: Function<AbstractHttpRequestFactoryProperties, P>, extractor: Function<P, T>, predicate: Predicate<T>) T
+    -getProperty(accessor: Function<AbstractHttpRequestFactoryProperties, T>) T
+    ~settings() ClientHttpRequestFactorySettings
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_ClientHttpRequestFactoryBuilderCustomizer["ClientHttpRequestFactoryBuilderCustomizer"] {
+    <<interface>>
+    ~customize(builder: B) B
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientAutoConfiguration["HttpClientAutoConfiguration"] {
+    -beanClassLoader : ClassLoader
+    -factories : ClientHttpRequestFactories
+    ~HttpClientAutoConfiguration(sslBundles: ObjectProvider<SslBundles>, properties: HttpClientProperties)
+    ~clientHttpRequestFactoryBuilder(clientHttpRequestFactoryBuilderCustomizers: ObjectProvider<ClientHttpRequestFactoryBuilderCustomizer<?>>) ClientHttpRequestFactoryBuilder<?>
+    ~clientHttpRequestFactorySettings() ClientHttpRequestFactorySettings
+    -customize(builder: ClientHttpRequestFactoryBuilder<?>, customizers: List<ClientHttpRequestFactoryBuilderCustomizer<?>>) ClientHttpRequestFactoryBuilder<?>
+    +setBeanClassLoader(classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientAutoConfigurationTests["HttpClientAutoConfigurationTests"] {
+    -autoConfigurations : AutoConfigurations
+    -contextRunner : ApplicationContextRunner
+    ~clientHttpRequestFactoryBuilderCustomizersAreApplied()
+    ~configuresClientHttpRequestFactorySettings()
+    ~configuresClientHttpRequestFactorySettingsUsingDeprecatedProperties()
+    ~configuresDefinedClientHttpRequestFactoryBuilder()
+    ~configuresDetectedClientHttpRequestFactoryBuilder()
+    -sslPropertyValues() List<String>
+    ~whenHttpComponentsAndJettyAndReactorAreUnavailableThenJdkClientBeansAreDefined()
+    ~whenHttpComponentsAndJettyAreUnavailableThenReactorClientBeansAreDefined()
+    ~whenHttpComponentsIsUnavailableThenJettyClientBeansAreDefined()
+    ~whenReactiveWebApplicationBeansAreNotConfigured()
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientAutoConfigurationTests_ClientHttpRequestFactoryBuilderCustomizersConfiguration["HttpClientAutoConfigurationTests.ClientHttpRequestFactoryBuilderCustomizersConfiguration"] {
+    ~httpComponentsCustomizer() ClientHttpRequestFactoryBuilderCustomizer<HttpComponentsClientHttpRequestFactoryBuilder>
+    ~jettyCustomizer() ClientHttpRequestFactoryBuilderCustomizer<JettyClientHttpRequestFactoryBuilder>
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientProperties["HttpClientProperties"]
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientPropertiesTests["HttpClientPropertiesTests"]
+  class java_org_springframework_boot_autoconfigure_http_client_HttpClientPropertiesTests_FactoryTests["HttpClientPropertiesTests.FactoryTests"] {
+    ~httpComponentsBuilder()
+    ~jdkBuilder()
+    ~jettyBuilder()
+    ~reactorBuilder()
+    ~simpleBuilder()
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_NotReactiveWebApplicationCondition["NotReactiveWebApplicationCondition"] {
+    ~NotReactiveWebApplicationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_http_client_NotReactiveWebApplicationCondition_ReactiveWebApplication["NotReactiveWebApplicationCondition.ReactiveWebApplication"]
+  java_org_springframework_boot_autoconfigure_http_client_AbstractHttpRequestFactoryProperties --|> java_org_springframework_boot_autoconfigure_http_client_AbstractHttpClientProperties
+  java_org_springframework_boot_autoconfigure_http_client_ClientHttpRequestFactories --> java_org_springframework_boot_autoconfigure_http_client_AbstractHttpRequestFactoryProperties : orderedProperties
+  java_org_springframework_boot_autoconfigure_http_client_HttpClientAutoConfiguration --> java_org_springframework_boot_autoconfigure_http_client_ClientHttpRequestFactories : factories
+  java_org_springframework_boot_autoconfigure_http_client_HttpClientProperties --|> java_org_springframework_boot_autoconfigure_http_client_AbstractHttpRequestFactoryProperties

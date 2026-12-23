@@ -1,0 +1,522 @@
+classDiagram
+  class java_org_springframework_boot_logging_log4j2_AbstractStructuredLoggingTests["AbstractStructuredLoggingTests"] {
+    <<abstract>>
+    ~EVENT_TIME : Instant
+    -OBJECT_MAPPER : ObjectMapper
+    ~customizer : StructuredLoggingJsonMembersCustomizer<?>
+    ~customizerBuilder : MockStructuredLoggingJsonMembersCustomizerBuilder<?>
+    #createEvent() MutableLogEvent
+    #createEvent(thrown: Throwable) MutableLogEvent
+    #deserialize(json: String) Map<String, Object>
+    #map() Map<String, Object>
+  }
+  class java_org_springframework_boot_logging_log4j2_ColorConverter["ColorConverter"] {
+    -ELEMENTS : Map<String, AnsiElement>
+    -LEVELS : Map<Integer, AnsiElement>
+    -formatters : List<PatternFormatter>
+    -styling : AnsiElement
+    -ColorConverter(formatters: List<PatternFormatter>, styling: AnsiElement)
+    #appendAnsiString(toAppendTo: StringBuilder, in: String, element: AnsiElement)
+    +format(event: LogEvent, toAppendTo: StringBuilder)
+    +handlesThrowable() boolean
+    +newInstance(config: Configuration, options: String[]) ColorConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_ColorConverterTests["ColorConverterTests"] {
+    -event : TestLogEvent
+    -in : String
+    ~black()
+    ~blue()
+    ~brightBlack()
+    ~brightBlue()
+    ~brightCyan()
+    ~brightGreen()
+    ~brightMagenta()
+    ~brightRed()
+    ~brightWhite()
+    ~brightYellow()
+    ~cyan()
+    ~faint()
+    ~green()
+    ~highlightDebug()
+    ~highlightError()
+    ~highlightFatal()
+    ~highlightTrace()
+    ~highlightWarn()
+    ~magenta()
+    -newConverter(styling: String) ColorConverter
+    ~red()
+    ~resetAnsi()
+    ~setUp()
+    ~setupAnsi()
+    ~white()
+    ~yellow()
+  }
+  class java_org_springframework_boot_logging_log4j2_ColorConverterTests_TestLogEvent["ColorConverterTests.TestLogEvent"] {
+    -level : Level
+    +getLevel() Level
+    ~setLevel(level: Level)
+  }
+  class java_org_springframework_boot_logging_log4j2_CorrelationIdConverter["CorrelationIdConverter"] {
+    -formatter : CorrelationIdFormatter
+    -CorrelationIdConverter(formatter: CorrelationIdFormatter)
+    +format(event: LogEvent, toAppendTo: StringBuilder)
+    +newInstance(options: String[]) CorrelationIdConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_CorrelationIdConverterTests["CorrelationIdConverterTests"] {
+    -converter : CorrelationIdConverter
+    -event : LogEvent
+    ~customPattern()
+    ~defaultPattern()
+  }
+  class java_org_springframework_boot_logging_log4j2_CorrelationIdConverterTests_TestLogEvent["CorrelationIdConverterTests.TestLogEvent"] {
+    +getContextData() ReadOnlyStringMap
+  }
+  class java_org_springframework_boot_logging_log4j2_ElasticCommonSchemaStructuredLogFormatter["ElasticCommonSchemaStructuredLogFormatter"] {
+    ~ElasticCommonSchemaStructuredLogFormatter(environment: Environment, stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, customizerBuilder: StructuredLoggingJsonMembersCustomizer.Builder<?>)
+    -addContextDataPairs(contextPairs: Pairs<ReadOnlyStringMap>)
+    -addMarkers(result: Set<String>, marker: Marker)
+    -asTimestamp(instant: Instant) java.time.Instant
+    -getMarkers(marker: Marker) Set<String>
+    -jsonMembers(environment: Environment, stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, members: JsonWriter.Members<LogEvent>)
+  }
+  class java_org_springframework_boot_logging_log4j2_ElasticCommonSchemaStructuredLogFormatterTests["ElasticCommonSchemaStructuredLogFormatterTests"] {
+    -environment : MockEnvironment
+    -formatter : ElasticCommonSchemaStructuredLogFormatter
+    ~callsCustomizer()
+    ~callsNestedOnCustomizerBuilder()
+    ~setUp()
+    ~shouldFormat()
+    ~shouldFormatException()
+    ~shouldFormatExceptionUsingStackTracePrinter()
+    ~shouldFormatMarkersAsTags()
+    ~shouldFormatStructuredMessage()
+  }
+  class java_org_springframework_boot_logging_log4j2_EnclosedInSquareBracketsConverter["EnclosedInSquareBracketsConverter"] {
+    -formatters : List<PatternFormatter>
+    -EnclosedInSquareBracketsConverter(formatters: List<PatternFormatter>)
+    +format(event: LogEvent, toAppendTo: StringBuilder)
+    +newInstance(config: Configuration, options: String[]) EnclosedInSquareBracketsConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_EnclosedInSquareBracketsConverterTests["EnclosedInSquareBracketsConverterTests"] {
+    -event : TestLogEvent
+    -newConverter(in: String) EnclosedInSquareBracketsConverter
+    ~transformWhenEmpty()
+    ~transformWhenName()
+  }
+  class java_org_springframework_boot_logging_log4j2_ExtendedWhitespaceThrowablePatternConverter["ExtendedWhitespaceThrowablePatternConverter"] {
+    -delegate : ExtendedThrowablePatternConverter
+    -ExtendedWhitespaceThrowablePatternConverter(configuration: Configuration, options: String[])
+    +format(event: LogEvent, buffer: StringBuilder)
+    +newInstance(configuration: Configuration, options: String[]) ExtendedWhitespaceThrowablePatternConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_ExtendedWhitespaceThrowablePatternConverterTests["ExtendedWhitespaceThrowablePatternConverterTests"] {
+    -converter : ThrowablePatternConverter
+    ~noStackTrace()
+    ~withStackTrace()
+  }
+  class java_org_springframework_boot_logging_log4j2_Extractor["Extractor"] {
+    -stackTracePrinter : StackTracePrinter
+    ~Extractor(stackTracePrinter: StackTracePrinter)
+    ~messageAndStackTrace(event: LogEvent) String
+    ~stackTrace(event: LogEvent) String
+    ~stackTrace(throwableProxy: ThrowableProxy) String
+  }
+  class java_org_springframework_boot_logging_log4j2_ExtractorTests["ExtractorTests"] {
+    -createEvent() LogEvent
+    ~messageAndStackTraceWhenNoPrinterPrintsUsingLoggingSystem()
+    ~messageAndStackTraceWhenPrinterPrintsUsingPrinter()
+    ~stackTraceWhenNoPrinterPrintsUsingLoggingSystem()
+    ~stackTraceWhenPrinterPrintsUsingPrinter()
+  }
+  class java_org_springframework_boot_logging_log4j2_GraylogExtendedLogFormatStructuredLogFormatter["GraylogExtendedLogFormatStructuredLogFormatter"] {
+    -ADDITIONAL_FIELD_ILLEGAL_KEYS : Set<String>
+    -FIELD_NAME_VALID_PATTERN : Pattern
+    -logger : Log
+    ~GraylogExtendedLogFormatStructuredLogFormatter(environment: Environment, stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, customizer: StructuredLoggingJsonMembersCustomizer<?>)
+    -addContextDataPairs(contextPairs: ContextPairs.Pairs<ReadOnlyStringMap>)
+    -additionalFieldJoiner() BinaryOperator<String>
+    -convertLevel(event: LogEvent) int
+    -formatTimeStamp(timeStamp: Instant) WritableJson
+    -getMessageText(message: Message) String
+    -jsonMembers(environment: Environment, stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, members: JsonWriter.Members<LogEvent>)
+    -throwableMembers(members: Members<LogEvent>, extractor: Extractor)
+  }
+  class java_org_springframework_boot_logging_log4j2_GraylogExtendedLogFormatStructuredLogFormatterTests["GraylogExtendedLogFormatStructuredLogFormatterTests"] {
+    -environment : MockEnvironment
+    -formatter : GraylogExtendedLogFormatStructuredLogFormatter
+    ~callsCustomizer()
+    ~setUp()
+    ~shouldFormat()
+    ~shouldFormatException()
+    ~shouldFormatExceptionUsingStackTracePrinter()
+    ~shouldFormatMillisecondsInTimestamp()
+    ~shouldNotAddDoubleUnderscoreToCustomFields()
+    ~shouldNotAllowIllegalFieldNames(output: CapturedOutput)
+    ~shouldNotAllowInvalidFieldNames(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem["Log4J2LoggingSystem"] {
+    ~ENVIRONMENT_KEY : String
+    -FILTER : Filter
+    -LEVELS : LogLevels<Level>
+    -LOG4J_BRIDGE_HANDLER : String
+    -LOG4J_LOG_MANAGER : String
+    -OPTIONAL_PREFIX : String
+    ~STATUS_LISTENER_KEY : String
+    -propertySource : SpringEnvironmentPropertySource
+    +Log4J2LoggingSystem(classLoader: ClassLoader)
+    -addLogger(loggers: Map<String, LoggerConfig>, name: String)
+    +beforeInitialize()
+    +cleanUp()
+    -clearLogLevel(loggerName: String, logger: LoggerConfig)
+    -configureJdkLoggingBridgeHandler() boolean
+    -convertLoggerConfig(name: String, loggerConfig: LoggerConfig) LoggerConfiguration
+    -findLogger(name: String) LoggerConfig
+    -getAllLoggers() Map<String, LoggerConfig>
+    #getDefaultLogCorrelationPattern() String
+    +getEnvironment(loggerContext: LoggerContext) Environment
+    -getLevelConfiguration(level: Level) LevelConfiguration
+    -getLogger(name: String) LoggerConfig
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    -getLoggerContext() LoggerContext
+    -getOverrides(initializationContext: LoggingInitializationContext) List<String>
+    +getShutdownHandler() Runnable
+    #getStandardConfigLocations() String[]
+    -getSubName(name: String) String
+    +getSupportedLogLevels() Set<LogLevel>
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    -isAlreadyInitialized(loggerContext: LoggerContext) boolean
+    #isClassAvailable(className: String) boolean
+    -isJulUsingASingleConsoleHandlerAtMost() boolean
+    -isLog4jBridgeHandlerAvailable() boolean
+    -isLog4jLogManagerInstalled() boolean
+    -load(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    -load(resource: Resource, context: LoggerContext) Configuration
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadConfiguration(location: String, logFile: LogFile, overrides: List<String>)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    -loadOverride(resourceLoader: ResourceLoader, location: String, context: LoggerContext) Configuration
+    -markAsInitialized(loggerContext: LoggerContext)
+    -markAsUninitialized(loggerContext: LoggerContext)
+    -mergeConfigurations(configurations: List<Configuration>) Configuration
+    #reinitialize(initializationContext: LoggingInitializationContext)
+    -reinitializeWithOverrides(overrides: List<String>)
+    -removeDefaultRootHandler()
+    -removeLog4jBridgeHandler()
+    -setLogLevel(loggerName: String, level: Level)
+    +setLogLevel(loggerName: String, logLevel: LogLevel)
+    -setLogLevel(loggerName: String, logger: LoggerConfig, level: Level)
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem_Factory["Log4J2LoggingSystem.Factory"] {
+    -PRESENT : boolean
+    +getLoggingSystem(classLoader: ClassLoader) LoggingSystem
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem_LevelSetLoggerConfig["Log4J2LoggingSystem.LevelSetLoggerConfig"] {
+    ~LevelSetLoggerConfig(name: String, level: Level, additive: boolean)
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests["Log4J2LoggingSystemTests"] {
+    -configuration : Configuration
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Logger
+    -loggingSystem : TestLog4J2LoggingSystem
+    ~applicationGroupLoggingToConsoleWhenDisabled(output: CapturedOutput)
+    ~applicationGroupLoggingToConsoleWhenHasApplicationGroup(output: CapturedOutput)
+    ~applicationGroupLoggingToConsoleWhenHasApplicationGroupWithParenthesis(output: CapturedOutput)
+    ~applicationGroupLoggingToFileWhenDisabled()
+    ~applicationGroupLoggingToFileWhenHasApplicationGroup()
+    ~applicationGroupLoggingToFileWhenHasApplicationGroupWithParenthesis()
+    ~applicationNameLoggingToConsoleWhenDisabled(output: CapturedOutput)
+    ~applicationNameLoggingToConsoleWhenHasApplicationName(output: CapturedOutput)
+    ~applicationNameLoggingToConsoleWhenHasApplicationNameWithParenthesis(output: CapturedOutput)
+    ~applicationNameLoggingToFileWhenDisabled()
+    ~applicationNameLoggingToFileWhenHasApplicationName()
+    ~applicationNameLoggingToFileWhenHasApplicationNameWithParenthesis()
+    -assertIsPresent(loggerName: String, loggers: Map<String, LogLevel>, logLevel: LogLevel)
+    ~beforeInitializeFilterDisablesErrorLogging()
+    ~cleanUp()
+    ~compositeConfigurationWithCustomBaseConfiguration()
+    ~compositeConfigurationWithStandardConfigLocationConfiguration()
+    ~configLocationsWithConfigurationFileSystemProperty()
+    ~configLocationsWithJacksonDatabind()
+    ~configLocationsWithJacksonDatabindAndDataformatYaml()
+    ~configLocationsWithJacksonDataformatYaml()
+    ~configLocationsWithNoExtraDependencies()
+    ~correlationLoggingToConsoleWhenExpectCorrelationIdFalseAndMdcContent(output: CapturedOutput)
+    ~correlationLoggingToConsoleWhenExpectCorrelationIdTrueAndMdcContent(output: CapturedOutput)
+    ~correlationLoggingToConsoleWhenExpectCorrelationIdTrueAndNoMdcContent(output: CapturedOutput)
+    ~correlationLoggingToConsoleWhenHasCorrelationPattern(output: CapturedOutput)
+    ~correlationLoggingToFileWhenExpectCorrelationIdTrueAndMdcContent()
+    ~customExceptionConversionWord(output: CapturedOutput)
+    ~environmentIsUpdatedUponReinitialization()
+    ~exceptionsIncludeClassPackaging(output: CapturedOutput)
+    ~getLoggerConfiguration()
+    ~getLoggerConfigurationForNonExistentLoggerShouldReturnNull()
+    ~getLoggerConfigurationShouldReturnLoggerWithNullConfiguredLevel()
+    ~getLoggerConfigurationWhenHasCustomLevel()
+    ~getLoggerConfigurationWithResetLevelReturnsNull()
+    ~getLoggerConfigurationWithResetLevelWhenAlreadyConfiguredReturnsParentConfiguredLevel()
+    ~getLoggerConfigurations()
+    ~getLoggerConfigurationsShouldReturnAllLoggers()
+    -getRelativeClasspathLocation(fileName: String) String
+    ~getSupportedLevels()
+    ~initializationIsOnlyPerformedOnceUntilCleanedUp()
+    ~initializeAddsSpringEnvironmentPropertySource()
+    ~initializeAttachesEnvironmentToLoggerContext()
+    ~initializeRegisterStatusListenerAndAttachToLoggerContext()
+    ~loadOptionalOverrideConfiguration()
+    ~loadOptionalOverrideConfigurationUponReinitialization()
+    ~loadOptionalOverrideConfigurationWhenDoesNotExist()
+    ~loadOptionalOverrideConfigurationWhenDoesNotExistUponReinitialization()
+    ~log4jLevelsArePropagatedToJul()
+    ~loggingThatUsesJulIsCaptured(output: CapturedOutput)
+    ~noFile(output: CapturedOutput)
+    ~nonFileUrlsAreResolvedUsingLog4J2UrlConnectionFactory()
+    ~setLevel(output: CapturedOutput)
+    ~setLevelOfUnconfiguredLoggerDoesNotAffectRootConfiguration(output: CapturedOutput)
+    ~setLevelToNull(output: CapturedOutput)
+    ~setup()
+    ~shouldNotContainAnsiEscapeCodes(output: CapturedOutput)
+    ~shutdownHookIsDisabled()
+    ~springConfigLocations()
+    ~statusListenerIsUpdatedUponReinitialization()
+    ~testNonDefaultConfigLocation(output: CapturedOutput)
+    ~testNonexistentConfigLocation()
+    ~withFile(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests_Nested["Log4J2LoggingSystemTests.Nested"] {
+    -logger : Log
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4j2FileXmlTests["Log4j2FileXmlTests"] {
+    ~temp : File
+    -fileAppenderPattern() String
+    #getConfigFileName() String
+    #prepareConfiguration()
+    ~stopConfiguration()
+    ~whenLogDateformatPatternIsSetThenFileAppenderUsesIt()
+    ~whenLogExceptionConversionWordIsNotConfiguredThenFileAppenderUsesDefault()
+    ~whenLogExceptionConversionWordIsSetThenFileAppenderUsesIt()
+    ~whenLogLDateformatPatternIsNotConfiguredThenFileAppenderUsesDefault()
+    ~whenLogLevelPatternIsNotConfiguredThenFileAppenderUsesDefault()
+    ~whenLogLevelPatternIsSetThenFileAppenderUsesIt()
+  }
+  class java_org_springframework_boot_logging_log4j2_Log4j2XmlTests["Log4j2XmlTests"] {
+    #configuration : Configuration
+    -configurationSource() ConfigurationSource
+    -consolePattern() String
+    #getConfigFileName() String
+    #initializeConfiguration() Configuration
+    #prepareConfiguration()
+    ~stopConfiguration()
+    ~whenLogDateformatPatternIsSetThenConsoleUsesIt()
+    ~whenLogExceptionConversionWordIsNotConfiguredThenConsoleUsesDefault()
+    ~whenLogExceptionConversionWordIsSetThenConsoleUsesIt()
+    ~whenLogLDateformatPatternIsNotConfiguredThenConsoleUsesDefault()
+    ~whenLogLevelPatternIsNotConfiguredThenConsoleUsesDefault()
+    ~whenLogLevelPatternIsSetThenConsoleUsesIt()
+    #withSystemProperty(name: String, value: String, action: Runnable)
+  }
+  class java_org_springframework_boot_logging_log4j2_LogstashStructuredLogFormatter["LogstashStructuredLogFormatter"] {
+    ~LogstashStructuredLogFormatter(stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, customizer: StructuredLoggingJsonMembersCustomizer<?>)
+    -addContextDataPairs(contextPairs: ContextPairs.Pairs<ReadOnlyStringMap>)
+    -addMarkers(result: Set<String>, marker: Marker)
+    -asTimestamp(instant: Instant) String
+    -getMarkers(marker: Marker) Set<String>
+    -jsonMembers(stackTracePrinter: StackTracePrinter, contextPairs: ContextPairs, members: JsonWriter.Members<LogEvent>)
+  }
+  class java_org_springframework_boot_logging_log4j2_LogstashStructuredLogFormatterTests["LogstashStructuredLogFormatterTests"] {
+    -formatter : LogstashStructuredLogFormatter
+    ~callsCustomizer()
+    ~setUp()
+    ~shouldFormat()
+    ~shouldFormatException()
+    ~shouldFormatExceptionWithStackTracePrinter()
+    ~shouldFormatStructuredMessage()
+  }
+  class java_org_springframework_boot_logging_log4j2_SimpleStackTracePrinter["SimpleStackTracePrinter"] {
+    +printStackTrace(throwable: Throwable, out: Appendable)
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringBootConfigurationFactory["SpringBootConfigurationFactory"] {
+    -TYPES : String[]
+    +getConfiguration(loggerContext: LoggerContext, source: ConfigurationSource) Configuration
+    #getSupportedTypes() String[]
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringBootPropertySource["SpringBootPropertySource"] {
+    -PREFIX : String
+    -properties : Map<String, String>
+    +containsProperty(key: String) boolean
+    +forEach(action: BiConsumer<String, String>)
+    +getNormalForm(tokens: Iterable<? extends CharSequence>) CharSequence
+    +getPriority() int
+    +getProperty(key: String) String
+    +getPropertyNames() Collection<String>
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringBootPropertySourceTests["SpringBootPropertySourceTests"] {
+    ~allDefaultMethodsAreImplemented()
+    ~propertySourceHasDisabledShutdownHook()
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringEnvironmentLookup["SpringEnvironmentLookup"] {
+    -environment : Environment
+    +lookup(event: LogEvent, key: String) String
+    +lookup(key: String) String
+    +setLoggerContext(loggerContext: LoggerContext)
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringEnvironmentLookupTests["SpringEnvironmentLookupTests"] {
+    -environment : MockEnvironment
+    -loggerContext : LoggerContext
+    ~cleanup()
+    -createLookup(context: LoggerContext) Interpolator
+    ~lookupWhenFoundInEnvironmentReturnsValue()
+    ~lookupWhenNoSpringEnvironmentThrowsException()
+    ~lookupWhenNotFoundInEnvironmentReturnsNull()
+    ~setup()
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringEnvironmentPropertySource["SpringEnvironmentPropertySource"] {
+    -PRIORITY : int
+    -environment : Environment
+    +containsProperty(key: String) boolean
+    +getPriority() int
+    +getProperty(key: String) String
+    ~setEnvironment(environment: Environment)
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringEnvironmentPropertySourceTests["SpringEnvironmentPropertySourceTests"] {
+    -environment : MockEnvironment
+    -propertySource : SpringEnvironmentPropertySource
+    ~containsPropertyWhenEnvironmentIsNullReturnsFalse()
+    ~containsPropertyWhenInEnvironmentReturnsTrue()
+    ~containsPropertyWhenNotInEnvironmentReturnsFalse()
+    ~getPriorityIsOrderedCorrectly()
+    ~getPropertyWhenEnvironmentIsNullReturnsNull()
+    ~getPropertyWhenInEnvironmentReturnsValue()
+    ~getPropertyWhenNotInEnvironmentReturnsNull()
+    ~setup()
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringProfileArbiter["SpringProfileArbiter"] {
+    -environment : Environment
+    -profiles : Profiles
+    -SpringProfileArbiter(environment: Environment, profiles: String[])
+    +isCondition() boolean
+    ~newBuilder() Builder
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringProfileArbiter_Builder["SpringProfileArbiter.Builder"] {
+    -configuration : Configuration
+    -loggerContext : LoggerContext
+    -name : String
+    -statusLogger : Logger
+    -Builder()
+    +build() SpringProfileArbiter
+    ~setName(name: String) Builder
+  }
+  class java_org_springframework_boot_logging_log4j2_SpringProfileArbiterTests["SpringProfileArbiterTests"] {
+    -configuration : Configuration
+    -environment : MockEnvironment
+    -initializationContext : LoggingInitializationContext
+    -logger : Logger
+    -loggingSystem : TestLog4J2LoggingSystem
+    -output : CapturedOutput
+    ~cleanUp()
+    -cleanUpPropertySources()
+    -initialize(config: String)
+    ~multipleNamesFirstProfileActive()
+    ~multipleNamesSecondProfileActive()
+    ~profileActive()
+    ~profileExpressionMatchFirst()
+    ~profileExpressionMatchSecond()
+    ~profileExpressionNoMatch()
+    ~profileNotActive()
+    ~setup(output: CapturedOutput)
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayout["StructuredLogLayout"] {
+    -formatter : StructuredLogFormatter<LogEvent>
+    -StructuredLogLayout(charset: Charset, formatter: StructuredLogFormatter<LogEvent>)
+    ~newBuilder() StructuredLogLayout.Builder
+    +toByteArray(event: LogEvent) byte[]
+    +toSerializable(event: LogEvent) String
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayout_Builder["StructuredLogLayout.Builder"] {
+    -charset : String
+    -format : String
+    -loggerContext : LoggerContext
+    -addCommonFormatters(commonFormatters: CommonFormatters<LogEvent>)
+    +build() StructuredLogLayout
+    -createEcsFormatter(instantiator: Instantiator<?>) ElasticCommonSchemaStructuredLogFormatter
+    -createGraylogFormatter(instantiator: Instantiator<?>) GraylogExtendedLogFormatStructuredLogFormatter
+    -createLogstashFormatter(instantiator: Instantiator<?>) LogstashStructuredLogFormatter
+    ~setCharset(charset: String) Builder
+    ~setFormat(format: String) Builder
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests["StructuredLogLayoutTests"] {
+    -environment : MockEnvironment
+    -loggerContext : LoggerContext
+    ~cleanup()
+    -newBuilder() Builder
+    ~setup()
+    ~shouldCheckTypeArgument()
+    ~shouldCheckTypeArgumentWithRawType()
+    ~shouldFailIfNoCommonOrCustomFormatIsSet()
+    ~shouldInjectCustomFormatConstructorParameters()
+    ~shouldOutputNestedAdditionalEcsJson()
+    ~shouldSupportCustomFormat()
+    ~shouldSupportEcsCommonFormat()
+    ~shouldSupportGelfCommonFormat()
+    ~shouldSupportLogstashCommonFormat()
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests_CustomLog4j2StructuredLoggingFormatter["StructuredLogLayoutTests.CustomLog4j2StructuredLoggingFormatter"] {
+    +format(event: LogEvent) String
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests_CustomLog4j2StructuredLoggingFormatterRawType["StructuredLogLayoutTests.CustomLog4j2StructuredLoggingFormatterRawType"] {
+    +format(event: Object) String
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests_CustomLog4j2StructuredLoggingFormatterWithInjection["StructuredLogLayoutTests.CustomLog4j2StructuredLoggingFormatterWithInjection"] {
+    -environment : Environment
+    ~CustomLog4j2StructuredLoggingFormatterWithInjection(environment: Environment)
+    +format(event: LogEvent) String
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests_CustomLog4j2StructuredLoggingFormatterWrongType["StructuredLogLayoutTests.CustomLog4j2StructuredLoggingFormatterWrongType"] {
+    +format(event: String) String
+  }
+  class java_org_springframework_boot_logging_log4j2_StructuredMessage["StructuredMessage"] {
+    -JSON : String[]
+    -JSON2 : String
+    -StructuredMessage()
+    -formatTo(message: MultiFormatStringBuilderFormattable, out: Appendable)
+    ~get(message: Message) Object
+    -hasJsonFormat(message: MultiFormatStringBuilderFormattable) boolean
+  }
+  class java_org_springframework_boot_logging_log4j2_TestLog4J2LoggingSystem["TestLog4J2LoggingSystem"] {
+    -availableClasses : List<String>
+    -standardConfigLocations : String[]
+    ~TestLog4J2LoggingSystem()
+    ~availableClasses()
+    ~getConfiguration() Configuration
+    -getLoggerContext() LoggerContext
+    #getStandardConfigLocations() String[]
+    #isClassAvailable(className: String) boolean
+    ~setStandardConfigLocations(standardConfigLocations: String[])
+    ~setStandardConfigLocations(standardConfigLocations: boolean)
+  }
+  class java_org_springframework_boot_logging_log4j2_WhitespaceThrowablePatternConverter["WhitespaceThrowablePatternConverter"] {
+    -WhitespaceThrowablePatternConverter(configuration: Configuration, options: String[])
+    +format(event: LogEvent, buffer: StringBuilder)
+    +newInstance(configuration: Configuration, options: String[]) WhitespaceThrowablePatternConverter
+  }
+  class java_org_springframework_boot_logging_log4j2_WhitespaceThrowablePatternConverterTests["WhitespaceThrowablePatternConverterTests"] {
+    -converter : ThrowablePatternConverter
+    ~noStackTrace()
+    ~withStackTrace()
+  }
+  java_org_springframework_boot_logging_log4j2_CorrelationIdConverterTests --> java_org_springframework_boot_logging_log4j2_CorrelationIdConverter : converter
+  java_org_springframework_boot_logging_log4j2_ElasticCommonSchemaStructuredLogFormatterTests --> java_org_springframework_boot_logging_log4j2_ElasticCommonSchemaStructuredLogFormatter : formatter
+  java_org_springframework_boot_logging_log4j2_ElasticCommonSchemaStructuredLogFormatterTests --|> java_org_springframework_boot_logging_log4j2_AbstractStructuredLoggingTests
+  java_org_springframework_boot_logging_log4j2_EnclosedInSquareBracketsConverterTests --> java_org_springframework_boot_logging_log4j2_ColorConverterTests_TestLogEvent : event
+  java_org_springframework_boot_logging_log4j2_GraylogExtendedLogFormatStructuredLogFormatterTests --> java_org_springframework_boot_logging_log4j2_GraylogExtendedLogFormatStructuredLogFormatter : formatter
+  java_org_springframework_boot_logging_log4j2_GraylogExtendedLogFormatStructuredLogFormatterTests --|> java_org_springframework_boot_logging_log4j2_AbstractStructuredLoggingTests
+  java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem --* java_org_springframework_boot_logging_log4j2_SpringEnvironmentPropertySource : propertySource
+  java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystemTests --> java_org_springframework_boot_logging_log4j2_TestLog4J2LoggingSystem : loggingSystem
+  java_org_springframework_boot_logging_log4j2_Log4j2FileXmlTests --|> java_org_springframework_boot_logging_log4j2_Log4j2XmlTests
+  java_org_springframework_boot_logging_log4j2_LogstashStructuredLogFormatterTests --> java_org_springframework_boot_logging_log4j2_LogstashStructuredLogFormatter : formatter
+  java_org_springframework_boot_logging_log4j2_LogstashStructuredLogFormatterTests --|> java_org_springframework_boot_logging_log4j2_AbstractStructuredLoggingTests
+  java_org_springframework_boot_logging_log4j2_SpringEnvironmentPropertySourceTests --> java_org_springframework_boot_logging_log4j2_SpringEnvironmentPropertySource : propertySource
+  java_org_springframework_boot_logging_log4j2_SpringProfileArbiterTests --* java_org_springframework_boot_logging_log4j2_TestLog4J2LoggingSystem : loggingSystem
+  java_org_springframework_boot_logging_log4j2_StructuredLogLayoutTests --|> java_org_springframework_boot_logging_log4j2_AbstractStructuredLoggingTests
+  java_org_springframework_boot_logging_log4j2_TestLog4J2LoggingSystem --|> java_org_springframework_boot_logging_log4j2_Log4J2LoggingSystem

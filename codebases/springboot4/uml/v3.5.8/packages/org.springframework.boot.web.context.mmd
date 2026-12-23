@@ -1,0 +1,83 @@
+classDiagram
+  class java_org_springframework_boot_web_context_ConfigurableWebServerApplicationContext["ConfigurableWebServerApplicationContext"] {
+    <<interface>>
+    ~setServerNamespace(serverNamespace: String)
+  }
+  class java_org_springframework_boot_web_context_MissingWebServerFactoryBeanException["MissingWebServerFactoryBeanException"] {
+    -webApplicationType : WebApplicationType
+    +MissingWebServerFactoryBeanException(webServerApplicationContextClass: Class<? extends WebServerApplicationContext>, webServerFactoryClass: Class<? extends WebServerFactory>, webApplicationType: WebApplicationType)
+    +getWebApplicationType() WebApplicationType
+  }
+  class java_org_springframework_boot_web_context_MissingWebServerFactoryBeanFailureAnalyzer["MissingWebServerFactoryBeanFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: MissingWebServerFactoryBeanException) FailureAnalysis
+  }
+  class java_org_springframework_boot_web_context_MissingWebServerFactoryBeanFailureAnalyzerTests["MissingWebServerFactoryBeanFailureAnalyzerTests"] {
+    -createFailure(context: ConfigurableApplicationContext) ApplicationContextException
+    ~missingReactiveWebServerFactoryBeanFailure()
+    ~missingServletWebServerFactoryBeanFailure()
+  }
+  class java_org_springframework_boot_web_context_ServerPortInfoApplicationContextInitializer["ServerPortInfoApplicationContextInitializer"] {
+    -PROPERTY_SOURCE_NAME : String
+    -getName(context: WebServerApplicationContext) String
+    +initialize(applicationContext: ConfigurableApplicationContext)
+    +onApplicationEvent(event: WebServerInitializedEvent)
+    -setPortProperty(context: ApplicationContext, propertyName: String, port: int)
+    -setPortProperty(environment: ConfigurableEnvironment, propertyName: String, port: int)
+  }
+  class java_org_springframework_boot_web_context_WebServerApplicationContext["WebServerApplicationContext"] {
+    <<interface>>
+    ~getServerNamespace() String
+    ~getServerNamespace(context: ApplicationContext) String
+    ~getWebServer() WebServer
+    ~hasServerNamespace(context: ApplicationContext, serverNamespace: String) boolean
+  }
+  class java_org_springframework_boot_web_context_WebServerApplicationContextTests["WebServerApplicationContextTests"] {
+    ~hasServerNamespaceWhenContextIsNotWebServerApplicationContextReturnsFalse()
+    ~hasServerNamespaceWhenContextIsWebServerApplicationContextAndNamespaceDoesNotMatchReturnsFalse()
+    ~hasServerNamespaceWhenContextIsWebServerApplicationContextAndNamespaceMatchesReturnsTrue()
+  }
+  class java_org_springframework_boot_web_context_WebServerGracefulShutdownLifecycle["WebServerGracefulShutdownLifecycle"] {
+    +SMART_LIFECYCLE_PHASE : int
+    -running : boolean
+    -webServer : WebServer
+    +WebServerGracefulShutdownLifecycle(webServer: WebServer)
+    +getPhase() int
+    +isRunning() boolean
+    +start()
+    +stop()
+    +stop(callback: Runnable)
+  }
+  class java_org_springframework_boot_web_context_WebServerInitializedEvent["WebServerInitializedEvent"] {
+    <<abstract>>
+    #WebServerInitializedEvent(webServer: WebServer)
+    +getApplicationContext() WebServerApplicationContext
+    +getSource() WebServer
+    +getWebServer() WebServer
+  }
+  class java_org_springframework_boot_web_context_WebServerPortFileWriter["WebServerPortFileWriter"] {
+    -DEFAULT_FILE_NAME : String
+    -PROPERTY_VARIABLES : String[]
+    -file : File
+    -logger : Log
+    +WebServerPortFileWriter()
+    +WebServerPortFileWriter(file: File)
+    +WebServerPortFileWriter(filename: String)
+    -createParentDirectory(file: File)
+    #getPortFile(applicationContext: ApplicationContext) File
+    -getServerNamespace(applicationContext: ApplicationContext) String
+    -isUpperCase(name: String) boolean
+    +onApplicationEvent(event: WebServerInitializedEvent)
+  }
+  class java_org_springframework_boot_web_context_WebServerPortFileWriterTests["WebServerPortFileWriterTests"] {
+    ~tempDir : File
+    -collectFileNames(directory: File) Set<String>
+    ~createManagementPortFile()
+    ~createPortFile()
+    ~createUpperCaseManagementPortFile()
+    ~getPortFileWhenPortFileNameDoesNotHaveExtension()
+    -mockEvent(namespace: String, port: int) WebServerInitializedEvent
+    ~overridePortFileWithDefault()
+    ~overridePortFileWithExplicitFile()
+    ~reset()
+  }
+  java_org_springframework_boot_web_context_ConfigurableWebServerApplicationContext --|> java_org_springframework_boot_web_context_WebServerApplicationContext

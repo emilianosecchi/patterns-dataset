@@ -1,0 +1,166 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_quartz_JobStoreType["JobStoreType"]
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfiguration["QuartzAutoConfiguration"] {
+    -asProperties(source: Map<String, String>) Properties
+    +quartzScheduler(properties: QuartzProperties, customizers: ObjectProvider<SchedulerFactoryBeanCustomizer>, jobDetails: ObjectProvider<JobDetail>, calendars: Map<String, Calendar>, triggers: ObjectProvider<Trigger>, applicationContext: ApplicationContext) SchedulerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfiguration_JdbcStoreTypeConfiguration["QuartzAutoConfiguration.JdbcStoreTypeConfiguration"] {
+    +dataSourceCustomizer(properties: QuartzProperties, dataSource: DataSource, quartzDataSource: ObjectProvider<DataSource>, transactionManager: ObjectProvider<PlatformTransactionManager>, quartzTransactionManager: ObjectProvider<PlatformTransactionManager>) SchedulerFactoryBeanCustomizer
+    -getDataSource(dataSource: DataSource, quartzDataSource: ObjectProvider<DataSource>) DataSource
+    -getTransactionManager(transactionManager: ObjectProvider<PlatformTransactionManager>, quartzTransactionManager: ObjectProvider<PlatformTransactionManager>) PlatformTransactionManager
+    +quartzDataSourceScriptDatabaseInitializer(dataSource: DataSource, quartzDataSource: ObjectProvider<DataSource>, properties: QuartzProperties) QuartzDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfiguration_JdbcStoreTypeConfiguration_OnQuartzDatasourceInitializationCondition["QuartzAutoConfiguration.JdbcStoreTypeConfiguration.OnQuartzDatasourceInitializationCondition"] {
+    ~OnQuartzDatasourceInitializationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests["QuartzAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    -assertDataSourceInitialized(dataSourceName: String) ContextConsumer<AssertableApplicationContext>
+    -assertDataSourceInitializedByDataSourceDatabaseScriptInitializer(dataSourceName: String) ContextConsumer<AssertableApplicationContext>
+    -assertSchedulerName(schedulerName: String) ContextConsumer<AssertableApplicationContext>
+    ~dataSourceWithQuartzDataSourceQualifierUsedWhenMultiplePresent()
+    ~schedulerNameUseBeanNameByDefault()
+    ~schedulerNameWithDedicatedProperty()
+    ~schedulerNameWithDedicatedPropertyTakesPrecedence()
+    ~schedulerNameWithQuartzProperty()
+    ~transactionManagerWithQuartzTransactionManagerUsedWhenMultiplePresent()
+    ~validateDefaultProperties()
+    ~whenTheUserDefinesTheirOwnDatabaseInitializerThenTheAutoConfiguredQuartzInitializerRemains()
+    ~whenTheUserDefinesTheirOwnQuartzDatabaseInitializerThenTheAutoConfiguredInitializerBacksOff()
+    ~withConfiguredCalendars()
+    ~withConfiguredJobAndTrigger(output: CapturedOutput)
+    ~withCustomConfiguration()
+    ~withCustomizer()
+    ~withDataSource()
+    ~withDataSourceAndInMemoryStoreDoesNotInitializeDataSource()
+    ~withDataSourceNoTransactionManager()
+    ~withDataSourceUseMemoryByDefault()
+    ~withFlyway(flywayLocation: Path)
+    ~withLiquibase()
+    ~withNoDataSource()
+    ~withOverwriteExistingJobs()
+    ~withQuartzProperties()
+    ~withTaskExecutor()
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration["QuartzAutoConfigurationTests.BaseQuartzConfiguration"]
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_ComponentThatUsesScheduler["QuartzAutoConfigurationTests.ComponentThatUsesScheduler"] {
+    ~ComponentThatUsesScheduler(scheduler: Scheduler)
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_CustomDatabaseInitializerConfiguration["QuartzAutoConfigurationTests.CustomDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource) DataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_CustomQuartzDatabaseInitializerConfiguration["QuartzAutoConfigurationTests.CustomQuartzDatabaseInitializerConfiguration"] {
+    ~customInitializer(dataSource: DataSource, properties: QuartzProperties) QuartzDataSourceScriptDatabaseInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_FooJob["QuartzAutoConfigurationTests.FooJob"] {
+    -env : Environment
+    -jobDataKey : String
+    #executeInternal(context: JobExecutionContext)
+    +setJobDataKey(jobDataKey: String)
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_ManualSchedulerConfiguration["QuartzAutoConfigurationTests.ManualSchedulerConfiguration"] {
+    ~quartzScheduler() SchedulerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MockExecutorConfiguration["QuartzAutoConfigurationTests.MockExecutorConfiguration"] {
+    ~executor() Executor
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MultipleDataSourceConfiguration["QuartzAutoConfigurationTests.MultipleDataSourceConfiguration"] {
+    ~applicationDataSource() DataSource
+    -createTestDataSource() DataSource
+    ~quartzDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MultipleTransactionManagersConfiguration["QuartzAutoConfigurationTests.MultipleTransactionManagersConfiguration"] {
+    -primaryDataSource : DataSource
+    -quartzDataSource : DataSource
+    ~applicationDataSource() DataSource
+    ~applicationTransactionManager() PlatformTransactionManager
+    -createTestDataSource() DataSource
+    ~quartzDataSource() DataSource
+    ~quartzTransactionManager() PlatformTransactionManager
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_OverwriteTriggerConfiguration["QuartzAutoConfigurationTests.OverwriteTriggerConfiguration"] {
+    ~anotherFooTrigger(fooJob: JobDetail) Trigger
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzCalendarsConfiguration["QuartzAutoConfigurationTests.QuartzCalendarsConfiguration"] {
+    ~monthly() Calendar
+    ~weekly() Calendar
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzCustomConfiguration["QuartzAutoConfigurationTests.QuartzCustomConfiguration"] {
+    ~customizer() SchedulerFactoryBeanCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzFullConfiguration["QuartzAutoConfigurationTests.QuartzFullConfiguration"] {
+    ~fooJob() JobDetail
+    ~fooTrigger(jobDetail: JobDetail) Trigger
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzJobsConfiguration["QuartzAutoConfigurationTests.QuartzJobsConfiguration"] {
+    ~barJob() JobDetail
+    ~fooJob() JobDetail
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzDataSourceScriptDatabaseInitializer["QuartzDataSourceScriptDatabaseInitializer"] {
+    -commentPrefixes : List<String>
+    +QuartzDataSourceScriptDatabaseInitializer(dataSource: DataSource, properties: QuartzProperties)
+    +QuartzDataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings)
+    -QuartzDataSourceScriptDatabaseInitializer(dataSource: DataSource, settings: DatabaseInitializationSettings, commentPrefixes: List<String>)
+    #customize(populator: ResourceDatabasePopulator)
+    +getSettings(dataSource: DataSource, properties: QuartzProperties) DatabaseInitializationSettings
+    -resolveSchemaLocations(dataSource: DataSource, properties: QuartzProperties.Jdbc) List<String>
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzDataSourceScriptDatabaseInitializerTests["QuartzDataSourceScriptDatabaseInitializerTests"] {
+    ~customizeSetCommentPrefixes()
+    ~getSettingsWithPlatformDoesNotTouchDataSource()
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzProperties["QuartzProperties"] {
+    -autoStartup : boolean
+    -jdbc : Jdbc
+    -jobStoreType : JobStoreType
+    -overwriteExistingJobs : boolean
+    -properties : Map<String, String>
+    -schedulerName : String
+    -startupDelay : Duration
+    -waitForJobsToCompleteOnShutdown : boolean
+    +getJdbc() Jdbc
+    +getJobStoreType() JobStoreType
+    +getProperties() Map<String, String>
+    +getSchedulerName() String
+    +getStartupDelay() Duration
+    +isAutoStartup() boolean
+    +isOverwriteExistingJobs() boolean
+    +isWaitForJobsToCompleteOnShutdown() boolean
+    +setAutoStartup(autoStartup: boolean)
+    +setJobStoreType(jobStoreType: JobStoreType)
+    +setOverwriteExistingJobs(overwriteExistingJobs: boolean)
+    +setSchedulerName(schedulerName: String)
+    +setStartupDelay(startupDelay: Duration)
+    +setWaitForJobsToCompleteOnShutdown(waitForJobsToCompleteOnShutdown: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_QuartzProperties_Jdbc["QuartzProperties.Jdbc"] {
+    -DEFAULT_SCHEMA_LOCATION : String
+    -commentPrefix : List<String>
+    -initializeSchema : DatabaseInitializationMode
+    -platform : String
+    -schema : String
+    +getCommentPrefix() List<String>
+    +getInitializeSchema() DatabaseInitializationMode
+    +getPlatform() String
+    +getSchema() String
+    +setCommentPrefix(commentPrefix: List<String>)
+    +setInitializeSchema(initializeSchema: DatabaseInitializationMode)
+    +setPlatform(platform: String)
+    +setSchema(schema: String)
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_SchedulerDependsOnDatabaseInitializationDetector["SchedulerDependsOnDatabaseInitializationDetector"] {
+    #getDependsOnDatabaseInitializationBeanTypes() Set<Class<?>>
+  }
+  class java_org_springframework_boot_autoconfigure_quartz_SchedulerFactoryBeanCustomizer["SchedulerFactoryBeanCustomizer"] {
+    <<interface>>
+    ~customize(schedulerFactoryBean: SchedulerFactoryBean)
+  }
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MockExecutorConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MultipleDataSourceConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_MultipleTransactionManagersConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_OverwriteTriggerConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzCalendarsConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzCustomConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzFullConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_QuartzJobsConfiguration --|> java_org_springframework_boot_autoconfigure_quartz_QuartzAutoConfigurationTests_BaseQuartzConfiguration
+  java_org_springframework_boot_autoconfigure_quartz_QuartzProperties --> java_org_springframework_boot_autoconfigure_quartz_JobStoreType : jobStoreType

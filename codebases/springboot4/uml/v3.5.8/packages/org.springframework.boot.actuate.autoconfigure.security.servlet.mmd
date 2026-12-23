@@ -1,0 +1,267 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests["AbstractEndpointRequestIntegrationTests"] {
+    <<abstract>>
+    #createContextRunner() WebApplicationContextRunner
+    #expectedStatusWithTrailingSlash() HttpStatus
+    ~getBasicAuth() String
+    #getContextRunner() WebApplicationContextRunner
+    #getWebTestClient(context: AssertableWebApplicationContext) WebTestClient
+    ~toAllEndpointsShouldMatch()
+    ~toEndpointPostShouldMatch()
+    ~toEndpointShouldMatch()
+    ~toLinksShouldMatch()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_BaseConfiguration["AbstractEndpointRequestIntegrationTests.BaseConfiguration"] {
+    ~endpoint1() TestEndpoint1
+    ~endpoint2() TestEndpoint2
+    ~endpoint3() TestEndpoint3
+    ~servletEndpoint() TestServletEndpoint
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_ExampleServlet["AbstractEndpointRequestIntegrationTests.ExampleServlet"] {
+    #doGet(req: HttpServletRequest, resp: HttpServletResponse)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_SecurityConfiguration["AbstractEndpointRequestIntegrationTests.SecurityConfiguration"] {
+    ~securityFilterChain(http: HttpSecurity) SecurityFilterChain
+    ~userDetailsManager() InMemoryUserDetailsManager
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_TestEndpoint1["AbstractEndpointRequestIntegrationTests.TestEndpoint1"] {
+    ~getAll() Object
+    ~setAll()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_TestEndpoint2["AbstractEndpointRequestIntegrationTests.TestEndpoint2"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_TestEndpoint3["AbstractEndpointRequestIntegrationTests.TestEndpoint3"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests_TestServletEndpoint["AbstractEndpointRequestIntegrationTests.TestServletEndpoint"] {
+    +get() org.springframework.boot.actuate.endpoint.web.EndpointServlet
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest["EndpointRequest"] {
+    -EMPTY_MATCHER : RequestMatcher
+    -EndpointRequest()
+    +to() EndpointRequestMatcher
+    +toAdditionalPaths(webServerNamespace: WebServerNamespace) AdditionalPathsEndpointRequestMatcher
+    +toAnyEndpoint() EndpointRequestMatcher
+    +toLinks() LinksRequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AbstractRequestMatcher["EndpointRequest.AbstractRequestMatcher"] {
+    <<abstract>>
+    -delegate : RequestMatcher
+    -managementPortType : ManagementPortType
+    ~AbstractRequestMatcher()
+    -createDelegate(context: WebApplicationContext) RequestMatcher
+    #createDelegate(context: WebApplicationContext, requestMatcherFactory: RequestMatcherFactory) RequestMatcher
+    -getAndAdaptDeprecatedRequestMatcherProviderBean(context: WebApplicationContext) RequestMatcherProvider
+    #getDelegateMatchers(requestMatcherFactory: RequestMatcherFactory, matcherProvider: RequestMatcherProvider, paths: Set<String>, httpMethod: HttpMethod) List<RequestMatcher>
+    -getEndpointId(source: Class<?>) EndpointId
+    #getEndpointId(source: Object) EndpointId
+    #getLinksMatchers(requestMatcherFactory: RequestMatcherFactory, matcherProvider: RequestMatcherProvider, basePath: String) List<RequestMatcher>
+    #getRequestMatcherProvider(context: WebApplicationContext) RequestMatcherProvider
+    -getRequestMatcherProviderBean(context: WebApplicationContext) RequestMatcherProvider
+    -hasImplicitServerNamespace(applicationContext: ApplicationContext, webServerNamespace: WebServerNamespace) boolean
+    #hasWebServerNamespace(applicationContext: ApplicationContext, webServerNamespace: WebServerNamespace) boolean
+    #ignoreApplicationContext(applicationContext: WebApplicationContext) boolean
+    #ignoreApplicationContext(applicationContext: WebApplicationContext, managementPortType: ManagementPortType) boolean
+    #initialized(context: Supplier<WebApplicationContext>)
+    #matches(request: HttpServletRequest, context: Supplier<WebApplicationContext>) boolean
+    #toString(endpoints: List<Object>, emptyValue: String) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AdditionalPathsEndpointRequestMatcher["EndpointRequest.AdditionalPathsEndpointRequestMatcher"] {
+    -endpoints : List<Object>
+    -httpMethod : HttpMethod
+    -webServerNamespace : WebServerNamespace
+    ~AdditionalPathsEndpointRequestMatcher(webServerNamespace: WebServerNamespace)
+    -AdditionalPathsEndpointRequestMatcher(webServerNamespace: WebServerNamespace, endpoints: List<Object>, httpMethod: HttpMethod)
+    #createDelegate(context: WebApplicationContext, requestMatcherFactory: RequestMatcherFactory) RequestMatcher
+    #ignoreApplicationContext(applicationContext: WebApplicationContext, managementPortType: ManagementPortType) boolean
+    -streamAdditionalPaths(pathMappedEndpoints: PathMappedEndpoints, endpointId: EndpointId) Stream<String>
+    +toString() String
+    +withHttpMethod(httpMethod: HttpMethod) AdditionalPathsEndpointRequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_EndpointRequestMatcher["EndpointRequest.EndpointRequestMatcher"] {
+    -excludes : List<Object>
+    -httpMethod : HttpMethod
+    -includeLinks : boolean
+    -includes : List<Object>
+    -EndpointRequestMatcher(endpoints: Class<?>[], includeLinks: boolean)
+    -EndpointRequestMatcher(endpoints: String[], includeLinks: boolean)
+    -EndpointRequestMatcher(includeLinks: boolean)
+    -EndpointRequestMatcher(includes: List<Object>, excludes: List<Object>, includeLinks: boolean, httpMethod: HttpMethod)
+    #createDelegate(context: WebApplicationContext, requestMatcherFactory: RequestMatcherFactory) RequestMatcher
+    +excluding() EndpointRequestMatcher
+    +excludingLinks() EndpointRequestMatcher
+    -streamPaths(source: List<Object>, endpoints: PathMappedEndpoints) Stream<String>
+    +toString() String
+    +withHttpMethod(httpMethod: HttpMethod) EndpointRequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_LinksRequestMatcher["EndpointRequest.LinksRequestMatcher"] {
+    #createDelegate(context: WebApplicationContext, requestMatcherFactory: RequestMatcherFactory) RequestMatcher
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_RequestMatcherFactory["EndpointRequest.RequestMatcherFactory"] {
+    ~antPath(matcherProvider: RequestMatcherProvider, httpMethod: HttpMethod) RequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests["EndpointRequestTests"] {
+    -assertMatcher(matcher: RequestMatcher) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, basePath: String) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, pathMappedEndpoints: PathMappedEndpoints) RequestMatcherAssert
+    -assertMatcher(matcher: RequestMatcher, pathMappedEndpoints: PathMappedEndpoints, matcherProvider: RequestMatcherProvider, namespace: WebServerNamespace) RequestMatcherAssert
+    ~endpointRequestMatcherShouldUseCustomRequestMatcherProvider()
+    ~excludeByClassShouldNotMatchExcluded()
+    ~excludeByClassShouldNotMatchLinksIfExcluded()
+    ~excludeByIdShouldNotMatchExcluded()
+    ~excludeByIdShouldNotMatchLinksIfExcluded()
+    ~excludeLinksShouldNotMatchBasePath()
+    ~excludeLinksShouldNotMatchBasePathIfEmptyAndExcluded()
+    ~linksRequestMatcherShouldUseCustomRequestMatcherProvider()
+    -mockEndpoint(id: EndpointId, rootPath: String) TestEndpoint
+    -mockEndpoint(id: EndpointId, rootPath: String, webServerNamespace: WebServerNamespace) TestEndpoint
+    -mockPathMappedEndpoints(basePath: String) PathMappedEndpoints
+    ~noEndpointPathsBeansShouldNeverMatch()
+    ~toAdditionalPathsWithEndpointClassShouldMatchAdditionalPath()
+    ~toAdditionalPathsWithEndpointClassShouldNotMatchOtherNamespace()
+    ~toAdditionalPathsWithEndpointClassShouldNotMatchOtherPaths()
+    ~toAdditionalPathsWithEndpointIdShouldMatchAdditionalPath()
+    ~toAnyEndpointShouldMatchEndpointPath()
+    ~toAnyEndpointShouldMatchEndpointPathWithTrailingSlash()
+    ~toAnyEndpointShouldNotMatchOtherPath()
+    ~toAnyEndpointWhenBasePathIsEmptyShouldNotMatchLinks()
+    ~toAnyEndpointWhenDispatcherServletPathProviderNotAvailableUsesEmptyPath()
+    ~toAnyEndpointWhenEndpointPathMappedToRootIsExcludedShouldNotMatchRoot()
+    ~toAnyEndpointWithHttpMethodShouldRespectRequestMethod()
+    ~toEndpointClassShouldMatchEndpointPath()
+    ~toEndpointClassShouldNotMatchOtherPath()
+    ~toEndpointIdShouldMatchEndpointPath()
+    ~toEndpointIdShouldNotMatchOtherPath()
+    ~toEndpointWhenEndpointPathMappedToRootShouldMatchRoot()
+    ~toLinksShouldOnlyMatchLinks()
+    ~toLinksWhenBasePathEmptyShouldNotMatch()
+    ~toStringWhenEmptyIncludedEndpoints()
+    ~toStringWhenIncludedEndpoints()
+    ~toStringWhenIncludedEndpointsClasses()
+    ~toStringWhenIncludedExcludedEndpoints()
+    ~toStringWhenToAdditionalPaths()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests_BazServletEndpoint["EndpointRequestTests.BazServletEndpoint"]
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests_FooEndpoint["EndpointRequestTests.FooEndpoint"]
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests_NamedStaticWebApplicationContext["EndpointRequestTests.NamedStaticWebApplicationContext"] {
+    -webServerNamespace : WebServerNamespace
+    ~NamedStaticWebApplicationContext(webServerNamespace: WebServerNamespace)
+    +getServerNamespace() String
+    +getWebServer() WebServer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests_RequestMatcherAssert["EndpointRequestTests.RequestMatcherAssert"] {
+    -context : WebApplicationContext
+    -matcher : RequestMatcher
+    ~RequestMatcherAssert(context: WebApplicationContext, matcher: RequestMatcher)
+    ~doesNotMatch(httpMethod: HttpMethod, requestUri: String)
+    -doesNotMatch(request: HttpServletRequest)
+    ~doesNotMatch(requestUri: String)
+    -getRequestPath(request: HttpServletRequest) String
+    ~matches(httpMethod: HttpMethod, servletPath: String)
+    -matches(request: HttpServletRequest)
+    ~matches(servletPath: String)
+    -mockRequest(httpMethod: HttpMethod, requestUri: String) MockHttpServletRequest
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequestTests_TestEndpoint["EndpointRequestTests.TestEndpoint"] {
+    <<interface>>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_JerseyEndpointRequestIntegrationTests["JerseyEndpointRequestIntegrationTests"] {
+    #createContextRunner() WebApplicationContextRunner
+    #expectedStatusWithTrailingSlash() HttpStatus
+    ~toAnyEndpointShouldMatchServletEndpoint()
+    ~toAnyEndpointWhenApplicationPathSetShouldMatch()
+    ~toAnyEndpointWhenApplicationPathSetShouldMatchServletEndpoint()
+    ~toEndpointWhenApplicationPathSetShouldMatch()
+    ~toLinksWhenApplicationPathSetShouldMatch()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_JerseyEndpointRequestIntegrationTests_JerseyEndpointConfiguration["JerseyEndpointRequestIntegrationTests.JerseyEndpointConfiguration"] {
+    ~resourceConfig() ResourceConfig
+    ~tomcat() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfiguration["ManagementWebSecurityAutoConfiguration"] {
+    -additionalHealthPathsMatcher() RequestMatcher
+    -healthMatcher() RequestMatcher
+    ~managementSecurityFilterChain(environment: Environment, http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfigurationTests["ManagementWebSecurityAutoConfigurationTests"] {
+    -MANAGEMENT_SECURITY_FILTER_CHAIN_BEAN : String
+    -contextRunner : WebApplicationContextRunner
+    ~autoConfigIsConditionalOnSecurityFilterChainClass()
+    ~backOffIfCustomSecurityIsAdded()
+    ~backOffIfOAuth2ResourceServerAutoConfigurationPresent()
+    ~backOffIfRemoteDevToolsSecurityFilterChainIsPresent()
+    ~backOffIfSaml2RelyingPartyAutoConfigurationPresent()
+    ~backsOffIfSecurityFilterChainBeanIsPresent()
+    -contextSupplier() Supplier<ConfigurableWebApplicationContext>
+    -getResponseStatus(context: AssertableWebApplicationContext, path: String) HttpStatus
+    ~permitAllForHealth()
+    ~securesEverythingElse()
+    ~usesMatchersBasedOffConfiguredActuatorBasePath()
+    ~withAdditionalPathsOnDifferentPort()
+    ~withAdditionalPathsOnSamePort()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfigurationTests_CustomSecurityConfiguration["ManagementWebSecurityAutoConfigurationTests.CustomSecurityConfiguration"] {
+    ~securityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfigurationTests_MockWebServerApplicationContext["ManagementWebSecurityAutoConfigurationTests.MockWebServerApplicationContext"] {
+    +getServerNamespace() String
+    +getWebServer() WebServer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfigurationTests_TestRemoteDevToolsSecurityFilterChainConfig["ManagementWebSecurityAutoConfigurationTests.TestRemoteDevToolsSecurityFilterChainConfig"] {
+    ~testRemoteDevToolsSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_ManagementWebSecurityAutoConfigurationTests_TestSecurityFilterChainConfig["ManagementWebSecurityAutoConfigurationTests.TestSecurityFilterChainConfig"] {
+    ~testSecurityFilterChain(http: HttpSecurity) SecurityFilterChain
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_MvcEndpointRequestIntegrationTests["MvcEndpointRequestIntegrationTests"] {
+    #createContextRunner() WebApplicationContextRunner
+    ~toAnyEndpointShouldMatchServletEndpoint()
+    ~toAnyEndpointWhenServletPathSetShouldMatch()
+    ~toAnyEndpointWhenServletPathSetShouldMatchServletEndpoint()
+    ~toEndpointWhenServletPathSetShouldMatch()
+    ~toLinksWhenServletPathSetShouldMatch()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_MvcEndpointRequestIntegrationTests_WebMvcEndpointConfiguration["MvcEndpointRequestIntegrationTests.WebMvcEndpointConfiguration"] {
+    ~tomcat() TomcatServletWebServerFactory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_PathPatternRequestMatcherProvider["PathPatternRequestMatcherProvider"] {
+    -pathFactory : Function<String, String>
+    ~PathPatternRequestMatcherProvider(pathFactory: Function<String, String>)
+    +getRequestMatcher(pattern: String, httpMethod: HttpMethod) RequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_RequestMatcherProvider["RequestMatcherProvider"] {
+    <<interface>>
+    ~getRequestMatcher(pattern: String, httpMethod: HttpMethod) RequestMatcher
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfiguration["SecurityRequestMatchersManagementContextConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfiguration_JerseyRequestMatcherConfiguration["SecurityRequestMatchersManagementContextConfiguration.JerseyRequestMatcherConfiguration"] {
+    +requestMatcherProvider(applicationPath: JerseyApplicationPath) RequestMatcherProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfiguration_MvcRequestMatcherConfiguration["SecurityRequestMatchersManagementContextConfiguration.MvcRequestMatcherConfiguration"] {
+    +requestMatcherProvider(servletPath: DispatcherServletPath) RequestMatcherProvider
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfigurationTests["SecurityRequestMatchersManagementContextConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~configurationConditionalOnRequestMatcherClass()
+    ~configurationConditionalOnWebApplication()
+    ~jerseyRequestMatcherProviderConditionalOnJerseyApplicationPathBean()
+    ~jerseyRequestMatcherProviderConditionalOnResourceConfigClass()
+    ~mvcRequestMatcherProviderConditionalOnDispatcherServletClass()
+    ~mvcRequestMatcherProviderConditionalOnDispatcherServletPathBean()
+    ~registersRequestMatcherForJerseyProviderIfJerseyPresentAndMvcAbsent()
+    ~registersRequestMatcherProviderIfMvcPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfigurationTests_TestJerseyConfiguration["SecurityRequestMatchersManagementContextConfigurationTests.TestJerseyConfiguration"] {
+    ~jerseyApplicationPath() JerseyApplicationPath
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_security_servlet_SecurityRequestMatchersManagementContextConfigurationTests_TestMvcConfiguration["SecurityRequestMatchersManagementContextConfigurationTests.TestMvcConfiguration"] {
+    ~dispatcherServletPath() DispatcherServletPath
+  }
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AdditionalPathsEndpointRequestMatcher --|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AbstractRequestMatcher
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_EndpointRequestMatcher --|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AbstractRequestMatcher
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_LinksRequestMatcher --|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_EndpointRequest_AbstractRequestMatcher
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_JerseyEndpointRequestIntegrationTests --|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_MvcEndpointRequestIntegrationTests --|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_AbstractEndpointRequestIntegrationTests
+  java_org_springframework_boot_actuate_autoconfigure_security_servlet_PathPatternRequestMatcherProvider ..|> java_org_springframework_boot_actuate_autoconfigure_security_servlet_RequestMatcherProvider

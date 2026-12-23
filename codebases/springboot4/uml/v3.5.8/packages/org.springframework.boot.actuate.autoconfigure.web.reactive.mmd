@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration["ReactiveManagementChildContextConfiguration"] {
+    +httpHandler(applicationContext: ApplicationContext, properties: ManagementServerProperties) HttpHandler
+    +reactiveManagementWebServerFactoryCustomizer(beanFactory: ListableBeanFactory) ManagementWebServerFactoryCustomizer<ConfigurableWebServerFactory>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_AccessLogCustomizer["ReactiveManagementChildContextConfiguration.AccessLogCustomizer"] {
+    <<abstract>>
+    -prefix : String
+    ~AccessLogCustomizer(prefix: String)
+    #customizePrefix(existingPrefix: String) String
+    +getOrder() int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_JettyAccessLogCustomizer["ReactiveManagementChildContextConfiguration.JettyAccessLogCustomizer"] {
+    ~JettyAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: JettyReactiveWebServerFactory)
+    -customizeRequestLog(requestLog: CustomRequestLog)
+    -customizeRequestLogWriter(writer: RequestLogWriter)
+    -customizeServer(server: Server)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_JettyAccessLogCustomizerConfiguration["ReactiveManagementChildContextConfiguration.JettyAccessLogCustomizerConfiguration"] {
+    ~jettyManagementAccessLogCustomizer(properties: ManagementServerProperties) JettyAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_TomcatAccessLogCustomizer["ReactiveManagementChildContextConfiguration.TomcatAccessLogCustomizer"] {
+    ~TomcatAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: TomcatReactiveWebServerFactory)
+    -findAccessLogValve(factory: TomcatReactiveWebServerFactory) AccessLogValve
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_TomcatAccessLogCustomizerConfiguration["ReactiveManagementChildContextConfiguration.TomcatAccessLogCustomizerConfiguration"] {
+    ~tomcatManagementAccessLogCustomizer(properties: ManagementServerProperties) TomcatAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_UndertowAccessLogCustomizer["ReactiveManagementChildContextConfiguration.UndertowAccessLogCustomizer"] {
+    ~UndertowAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: UndertowReactiveWebServerFactory)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfiguration_UndertowAccessLogCustomizerConfiguration["ReactiveManagementChildContextConfiguration.UndertowAccessLogCustomizerConfiguration"] {
+    ~undertowManagementAccessLogCustomizer(properties: ManagementServerProperties) UndertowAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfigurationIntegrationTests["ReactiveManagementChildContextConfigurationIntegrationTests"] {
+    -runner : ReactiveWebApplicationContextRunner
+    ~temp : Path
+    -webServers : List<WebServer>
+    ~accessLogHasManagementServerSpecificPrefix()
+    -addConfigTreePropertySource(applicationContext: ConfigurableApplicationContext)
+    ~endpointsAreBeneathActuatorByDefault()
+    -findAccessLogValve() AccessLogValve
+    ~whenManagementServerBasePathIsConfiguredThenEndpointsAreBeneathThatPath()
+    ~whenManagementServerPortLoadedFromConfigTree()
+    -withWebTestClient(webClient: Consumer<WebClient>) ContextConsumer<AssertableReactiveWebApplicationContext>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfigurationIntegrationTests_SucceedingEndpoint["ReactiveManagementChildContextConfigurationIntegrationTests.SucceedingEndpoint"] {
+    ~fail() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementChildContextConfigurationTests["ReactiveManagementChildContextConfigurationTests"] {
+    ~accessLogCustomizer()
+    ~accessLogCustomizerWithNullPrefix()
+    ~failsWithoutManagementServerPropertiesBeanFromParent()
+    ~succeedsWithManagementServerPropertiesBeanFromParent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_reactive_ReactiveManagementContextAutoConfiguration["ReactiveManagementContextAutoConfiguration"] {
+    +reactiveWebChildContextFactory() ManagementContextFactory
+  }

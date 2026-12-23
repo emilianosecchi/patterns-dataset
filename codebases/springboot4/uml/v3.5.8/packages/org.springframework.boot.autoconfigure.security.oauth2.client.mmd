@@ -1,0 +1,117 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_ClientsConfiguredCondition["ClientsConfiguredCondition"] {
+    -STRING_REGISTRATION_MAP : Bindable<Map<String, OAuth2ClientProperties.Registration>>
+    +getMatchOutcome(context: ConditionContext, metadata: AnnotatedTypeMetadata) ConditionOutcome
+    -getRegistrations(environment: Environment) Map<String, OAuth2ClientProperties.Registration>
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientAutoConfiguration["OAuth2ClientAutoConfiguration"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientAutoConfiguration_NonReactiveWebApplicationCondition["OAuth2ClientAutoConfiguration.NonReactiveWebApplicationCondition"] {
+    ~NonReactiveWebApplicationCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientAutoConfiguration_NonReactiveWebApplicationCondition_ReactiveWebApplicationCondition["OAuth2ClientAutoConfiguration.NonReactiveWebApplicationCondition.ReactiveWebApplicationCondition"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientConfigurations["OAuth2ClientConfigurations"]
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientConfigurations_ClientRegistrationRepositoryConfiguration["OAuth2ClientConfigurations.ClientRegistrationRepositoryConfiguration"] {
+    ~clientRegistrationRepository(properties: OAuth2ClientProperties) InMemoryClientRegistrationRepository
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientConfigurations_OAuth2AuthorizedClientServiceConfiguration["OAuth2ClientConfigurations.OAuth2AuthorizedClientServiceConfiguration"] {
+    ~authorizedClientService(clientRegistrationRepository: ClientRegistrationRepository) OAuth2AuthorizedClientService
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties["OAuth2ClientProperties"] {
+    -provider : Map<String, Provider>
+    -registration : Map<String, Registration>
+    +afterPropertiesSet()
+    +getProvider() Map<String, Provider>
+    +getRegistration() Map<String, Registration>
+    +validate()
+    -validateRegistration(id: String, registration: Registration)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties_Provider["OAuth2ClientProperties.Provider"] {
+    -authorizationUri : String
+    -issuerUri : String
+    -jwkSetUri : String
+    -tokenUri : String
+    -userInfoAuthenticationMethod : String
+    -userInfoUri : String
+    -userNameAttribute : String
+    +getAuthorizationUri() String
+    +getIssuerUri() String
+    +getJwkSetUri() String
+    +getTokenUri() String
+    +getUserInfoAuthenticationMethod() String
+    +getUserInfoUri() String
+    +getUserNameAttribute() String
+    +setAuthorizationUri(authorizationUri: String)
+    +setIssuerUri(issuerUri: String)
+    +setJwkSetUri(jwkSetUri: String)
+    +setTokenUri(tokenUri: String)
+    +setUserInfoAuthenticationMethod(userInfoAuthenticationMethod: String)
+    +setUserInfoUri(userInfoUri: String)
+    +setUserNameAttribute(userNameAttribute: String)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties_Registration["OAuth2ClientProperties.Registration"] {
+    -authorizationGrantType : String
+    -clientAuthenticationMethod : String
+    -clientId : String
+    -clientName : String
+    -clientSecret : String
+    -provider : String
+    -redirectUri : String
+    -scope : Set<String>
+    +getAuthorizationGrantType() String
+    +getClientAuthenticationMethod() String
+    +getClientId() String
+    +getClientName() String
+    +getClientSecret() String
+    +getProvider() String
+    +getRedirectUri() String
+    +getScope() Set<String>
+    +setAuthorizationGrantType(authorizationGrantType: String)
+    +setClientAuthenticationMethod(clientAuthenticationMethod: String)
+    +setClientId(clientId: String)
+    +setClientName(clientName: String)
+    +setClientSecret(clientSecret: String)
+    +setProvider(provider: String)
+    +setRedirectUri(redirectUri: String)
+    +setScope(scope: Set<String>)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientPropertiesMapper["OAuth2ClientPropertiesMapper"] {
+    -properties : OAuth2ClientProperties
+    +OAuth2ClientPropertiesMapper(properties: OAuth2ClientProperties)
+    +asClientRegistrations() Map<String, ClientRegistration>
+    -getBuilder(builder: Builder, provider: Provider) Builder
+    -getBuilder(registrationId: String, configuredProviderId: String, providers: Map<String, Provider>) Builder
+    -getBuilderFromIssuerIfPossible(registrationId: String, configuredProviderId: String, providers: Map<String, Provider>) Builder
+    -getClientRegistration(registrationId: String, properties: OAuth2ClientProperties.Registration, providers: Map<String, Provider>) ClientRegistration
+    -getCommonProvider(providerId: String) CommonOAuth2Provider
+    -getErrorMessage(configuredProviderId: String, registrationId: String) String
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientPropertiesMapperTests["OAuth2ClientPropertiesMapperTests"] {
+    -server : MockWebServer
+    ~cleanup()
+    -createProvider() Provider
+    -createRegistration(provider: String) OAuth2ClientProperties.Registration
+    ~getClientRegistrationsWhenProviderNotSpecifiedAndUnknownProviderShouldThrowException()
+    ~getClientRegistrationsWhenProviderNotSpecifiedShouldUseRegistrationId()
+    ~getClientRegistrationsWhenUnknownProviderShouldThrowException()
+    ~getClientRegistrationsWhenUsingCommonProviderShouldAdapt()
+    ~getClientRegistrationsWhenUsingCommonProviderWithOverrideShouldAdapt()
+    ~getClientRegistrationsWhenUsingDefinedProviderShouldAdapt()
+    -getResponse(issuer: String) Map<String, Object>
+    ~issuerUriConfigurationTriesOAuthMetadataUriThird()
+    ~issuerUriConfigurationTriesOidcRfc8414UriSecond()
+    ~oidcProviderConfigurationWhenProviderNotSpecifiedOnRegistration()
+    ~oidcProviderConfigurationWhenProviderSpecifiedOnRegistration()
+    ~oidcProviderConfigurationWithCustomConfigurationOverridesProviderDefaults()
+    -setupMockResponse(issuer: String)
+    -setupMockResponsesWithErrors(issuer: String, errorResponseCount: int)
+    -testIssuerConfiguration(registration: OAuth2ClientProperties.Registration, providerId: String, errorResponseCount: int, numberOfRequests: int)
+  }
+  class java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientPropertiesTests["OAuth2ClientPropertiesTests"] {
+    -properties : OAuth2ClientProperties
+    ~clientIdAbsentThrowsException()
+    ~clientSecretAbsentShouldNotThrowException()
+  }
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_ClientsConfiguredCondition --> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties_Registration : STRING_REGISTRATION_MAP
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties --> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties_Provider : provider
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientPropertiesMapper --> java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties : properties
+  java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientPropertiesTests --* java_org_springframework_boot_autoconfigure_security_oauth2_client_OAuth2ClientProperties : properties

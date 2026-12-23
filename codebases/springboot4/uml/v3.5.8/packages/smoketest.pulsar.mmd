@@ -1,0 +1,39 @@
+classDiagram
+  class java_smoketest_pulsar_ImperativeAppConfig["ImperativeAppConfig"] {
+    -TOPIC : String
+    -logger : Log
+    ~consumeMessagesFromPulsarTopic(msg: SampleMessage)
+    ~pulsarTestTopic() PulsarTopic
+    ~sendMessagesToPulsarTopic(template: PulsarTemplate<SampleMessage>) ApplicationRunner
+  }
+  class java_smoketest_pulsar_ReactiveAppConfig["ReactiveAppConfig"] {
+    -TOPIC : String
+    -logger : Log
+    ~consumeMessagesFromPulsarTopic(msg: SampleMessage) Mono<Void>
+    ~pulsarTestTopic() PulsarTopic
+    ~sendMessagesToPulsarTopic(template: ReactivePulsarTemplate<SampleMessage>) ApplicationRunner
+  }
+  class java_smoketest_pulsar_SampleMessage["SampleMessage"] {
+    -content : String
+    -id : Integer
+  }
+  class java_smoketest_pulsar_SamplePulsarApplication["SamplePulsarApplication"] {
+    +main(args: String[])
+  }
+  class java_smoketest_pulsar_SamplePulsarApplicationTests["SamplePulsarApplicationTests"] {
+    ~pulsar : PulsarContainer
+  }
+  class java_smoketest_pulsar_SamplePulsarApplicationTests_ImperativePulsarApplication["SamplePulsarApplicationTests.ImperativePulsarApplication"] {
+    ~ImperativePulsarApplication()
+  }
+  class java_smoketest_pulsar_SamplePulsarApplicationTests_PulsarApplication["SamplePulsarApplicationTests.PulsarApplication"] {
+    <<abstract>>
+    -type : String
+    ~PulsarApplication(type: String)
+    ~appProducesAndConsumesMessages(output: CapturedOutput)
+  }
+  class java_smoketest_pulsar_SamplePulsarApplicationTests_ReactivePulsarApplication["SamplePulsarApplicationTests.ReactivePulsarApplication"] {
+    ~ReactivePulsarApplication()
+  }
+  java_smoketest_pulsar_SamplePulsarApplicationTests_ImperativePulsarApplication --|> java_smoketest_pulsar_SamplePulsarApplicationTests_PulsarApplication
+  java_smoketest_pulsar_SamplePulsarApplicationTests_ReactivePulsarApplication --|> java_smoketest_pulsar_SamplePulsarApplicationTests_PulsarApplication

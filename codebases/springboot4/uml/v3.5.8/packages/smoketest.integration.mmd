@@ -1,0 +1,48 @@
+classDiagram
+  class java_smoketest_integration_HelloWorldService["HelloWorldService"] {
+    -configuration : ServiceProperties
+    +HelloWorldService(configuration: ServiceProperties)
+    +getHelloMessage(name: String) String
+  }
+  class java_smoketest_integration_SampleApplicationRunner["SampleApplicationRunner"] {
+    -gateway : SampleMessageGateway
+    +SampleApplicationRunner(gateway: SampleMessageGateway)
+    +run(args: ApplicationArguments)
+  }
+  class java_smoketest_integration_SampleEndpoint["SampleEndpoint"] {
+    -helloWorldService : HelloWorldService
+    +SampleEndpoint(helloWorldService: HelloWorldService)
+    +hello(input: File) String
+  }
+  class java_smoketest_integration_SampleIntegrationApplication["SampleIntegrationApplication"] {
+    -serviceProperties : ServiceProperties
+    +SampleIntegrationApplication(serviceProperties: ServiceProperties)
+    +fileReader() FileReadingMessageSource
+    +fileWriter() FileWritingMessageHandler
+    +inputChannel() DirectChannel
+    +integrationFlow(endpoint: SampleEndpoint) IntegrationFlow
+    +main(args: String[])
+    +outputChannel() DirectChannel
+  }
+  class java_smoketest_integration_SampleIntegrationApplication_FixedRatePoller["SampleIntegrationApplication.FixedRatePoller"] {
+    +accept(spec: SourcePollingChannelAdapterSpec)
+  }
+  class java_smoketest_integration_SampleMessageGateway["SampleMessageGateway"] {
+    <<interface>>
+    ~echo(message: String)
+  }
+  class java_smoketest_integration_ServiceProperties["ServiceProperties"] {
+    -greeting : String
+    -inputDir : File
+    -outputDir : File
+    +getGreeting() String
+    +getInputDir() File
+    +getOutputDir() File
+    +setGreeting(greeting: String)
+    +setInputDir(inputDir: File)
+    +setOutputDir(outputDir: File)
+  }
+  java_smoketest_integration_HelloWorldService --> java_smoketest_integration_ServiceProperties : configuration
+  java_smoketest_integration_SampleApplicationRunner --> java_smoketest_integration_SampleMessageGateway : gateway
+  java_smoketest_integration_SampleEndpoint --> java_smoketest_integration_HelloWorldService : helloWorldService
+  java_smoketest_integration_SampleIntegrationApplication --> java_smoketest_integration_ServiceProperties : serviceProperties

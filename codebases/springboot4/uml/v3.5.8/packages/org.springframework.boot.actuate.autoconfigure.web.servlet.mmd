@@ -1,0 +1,187 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerAdapter["CompositeHandlerAdapter"] {
+    -adapters : List<HandlerAdapter>
+    -beanFactory : ListableBeanFactory
+    ~CompositeHandlerAdapter(beanFactory: ListableBeanFactory)
+    -extractAdapters() List<HandlerAdapter>
+    -getAdapter(handler: Object) Optional<HandlerAdapter>
+    +getLastModified(request: HttpServletRequest, handler: Object) long
+    +handle(request: HttpServletRequest, response: HttpServletResponse, handler: Object) ModelAndView
+    +supports(handler: Object) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerExceptionResolver["CompositeHandlerExceptionResolver"] {
+    -beanFactory : ListableBeanFactory
+    -resolvers : List<HandlerExceptionResolver>
+    -collectResolverBeans(resolvers: List<HandlerExceptionResolver>, beanFactory: BeanFactory)
+    -getResolvers() List<HandlerExceptionResolver>
+    +resolveException(request: HttpServletRequest, response: HttpServletResponse, handler: Object, ex: Exception) ModelAndView
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerExceptionResolverTests["CompositeHandlerExceptionResolverTests"] {
+    -context : AnnotationConfigApplicationContext
+    -request : MockHttpServletRequest
+    -response : MockHttpServletResponse
+    -load()
+    ~resolverShouldAddDefaultResolverIfNonePresent()
+    ~resolverShouldDelegateToOtherResolversInContext()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerExceptionResolverTests_BaseConfiguration["CompositeHandlerExceptionResolverTests.BaseConfiguration"] {
+    ~compositeHandlerExceptionResolver() CompositeHandlerExceptionResolver
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerExceptionResolverTests_TestConfiguration["CompositeHandlerExceptionResolverTests.TestConfiguration"] {
+    ~testResolver() HandlerExceptionResolver
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerExceptionResolverTests_TestHandlerExceptionResolver["CompositeHandlerExceptionResolverTests.TestHandlerExceptionResolver"] {
+    +resolveException(request: HttpServletRequest, response: HttpServletResponse, handler: Object, ex: Exception) ModelAndView
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_CompositeHandlerMapping["CompositeHandlerMapping"] {
+    -beanFactory : ListableBeanFactory
+    -mappings : List<HandlerMapping>
+    -extractMappings() List<HandlerMapping>
+    +getHandler(request: HttpServletRequest) HandlerExecutionChain
+    -getMappings() List<HandlerMapping>
+    +usesPathPatterns() boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ManagementErrorEndpoint["ManagementErrorEndpoint"] {
+    -errorAttributes : ErrorAttributes
+    -errorProperties : ErrorProperties
+    +ManagementErrorEndpoint(errorAttributes: ErrorAttributes, errorProperties: ErrorProperties)
+    #getBooleanParameter(request: ServletWebRequest, parameterName: String) boolean
+    -getErrorAttributeOptions(request: ServletWebRequest) ErrorAttributeOptions
+    -includeBindingErrors(request: ServletWebRequest) boolean
+    -includeMessage(request: ServletWebRequest) boolean
+    -includePath(request: ServletWebRequest) boolean
+    -includeStackTrace(request: ServletWebRequest) boolean
+    +invoke(request: ServletWebRequest) Map<String, Object>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ManagementErrorEndpointTests["ManagementErrorEndpointTests"] {
+    -errorAttributes : ErrorAttributes
+    -errorProperties : ErrorProperties
+    -request : MockHttpServletRequest
+    ~errorResponseAlwaysDetails()
+    ~errorResponseNeverDetails()
+    ~errorResponseParamsAbsent()
+    ~errorResponseParamsFalse()
+    ~errorResponseParamsTrue()
+    ~errorResponseWithCustomErrorAttributesUsingDeprecatedApi()
+    ~errorResponseWithDefaultErrorAttributesSubclassUsingDelegation()
+    ~errorResponseWithDefaultErrorAttributesSubclassWithoutDelegation()
+    ~setUp()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ManagementServletContext["ManagementServletContext"] {
+    <<interface>>
+    ~getServletPath() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration["ServletManagementChildContextConfiguration"] {
+    ~servletManagementWebServerFactoryCustomizer(beanFactory: ListableBeanFactory) ServletManagementWebServerFactoryCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_AccessLogCustomizer["ServletManagementChildContextConfiguration.AccessLogCustomizer"] {
+    <<abstract>>
+    -prefix : String
+    ~AccessLogCustomizer(prefix: String)
+    #customizePrefix(existingPrefix: String) String
+    +getOrder() int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_JettyAccessLogCustomizer["ServletManagementChildContextConfiguration.JettyAccessLogCustomizer"] {
+    ~JettyAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: JettyServletWebServerFactory)
+    -customizeRequestLog(requestLog: CustomRequestLog)
+    -customizeRequestLogWriter(writer: RequestLogWriter)
+    -customizeServer(server: Server)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_JettyConfiguration["ServletManagementChildContextConfiguration.JettyConfiguration"] {
+    ~jettyManagementAccessLogCustomizer(properties: ManagementServerProperties) JettyAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_ServletManagementContextSecurityConfiguration["ServletManagementChildContextConfiguration.ServletManagementContextSecurityConfiguration"] {
+    ~securityFilterChainRegistration(beanFactory: HierarchicalBeanFactory) DelegatingFilterProxyRegistrationBean
+    ~springSecurityFilterChain(beanFactory: HierarchicalBeanFactory) Filter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_ServletManagementWebServerFactoryCustomizer["ServletManagementChildContextConfiguration.ServletManagementWebServerFactoryCustomizer"] {
+    ~ServletManagementWebServerFactoryCustomizer(beanFactory: ListableBeanFactory)
+    #customize(webServerFactory: ConfigurableServletWebServerFactory, managementServerProperties: ManagementServerProperties, serverProperties: ServerProperties)
+    -getContextPath(managementServerProperties: ManagementServerProperties) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_TomcatAccessLogCustomizer["ServletManagementChildContextConfiguration.TomcatAccessLogCustomizer"] {
+    ~TomcatAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: TomcatServletWebServerFactory)
+    -findAccessLogValve(factory: TomcatServletWebServerFactory) AccessLogValve
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_TomcatConfiguration["ServletManagementChildContextConfiguration.TomcatConfiguration"] {
+    ~tomcatManagementAccessLogCustomizer(properties: ManagementServerProperties) TomcatAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_UndertowAccessLogCustomizer["ServletManagementChildContextConfiguration.UndertowAccessLogCustomizer"] {
+    ~UndertowAccessLogCustomizer(properties: ManagementServerProperties)
+    +customize(factory: UndertowServletWebServerFactory)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfiguration_UndertowConfiguration["ServletManagementChildContextConfiguration.UndertowConfiguration"] {
+    ~undertowManagementAccessLogCustomizer(properties: ManagementServerProperties) UndertowAccessLogCustomizer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementChildContextConfigurationTests["ServletManagementChildContextConfigurationTests"] {
+    ~accessLogCustomizer()
+    ~accessLogCustomizerWithNullPrefix()
+    ~failsWithoutManagementServerPropertiesBeanFromParent()
+    ~succeedsWithManagementServerPropertiesBeanFromParent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementContextAutoConfiguration["ServletManagementContextAutoConfiguration"] {
+    +managementServletContext(properties: WebEndpointProperties) ManagementServletContext
+    +servletWebChildContextFactory() ManagementContextFactory
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_ServletManagementContextAutoConfiguration_ApplicationContextFilterConfiguration["ServletManagementContextAutoConfiguration.ApplicationContextFilterConfiguration"] {
+    +applicationContextIdFilter(context: ApplicationContext) ApplicationContextHeaderFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfiguration["WebMvcEndpointChildContextConfiguration"] {
+    ~compositeHandlerAdapter(beanFactory: ListableBeanFactory) CompositeHandlerAdapter
+    ~compositeHandlerExceptionResolver() CompositeHandlerExceptionResolver
+    ~compositeHandlerMapping() CompositeHandlerMapping
+    ~dispatcherServlet() DispatcherServlet
+    ~dispatcherServletRegistrationBean(dispatcherServlet: DispatcherServlet) DispatcherServletRegistrationBean
+    ~errorEndpoint(errorAttributes: ErrorAttributes, serverProperties: ServerProperties) ManagementErrorEndpoint
+    ~managementErrorPageCustomizer(serverProperties: ServerProperties) ManagementErrorPageCustomizer
+    ~requestContextFilter() RequestContextFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfiguration_ManagementErrorPageCustomizer["WebMvcEndpointChildContextConfiguration.ManagementErrorPageCustomizer"] {
+    -properties : ServerProperties
+    ~ManagementErrorPageCustomizer(properties: ServerProperties)
+    +customize(factory: ConfigurableServletWebServerFactory)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationIntegrationTests["WebMvcEndpointChildContextConfigurationIntegrationTests"] {
+    -runner : WebApplicationContextRunner
+    ~temp : Path
+    -addConfigTreePropertySource(applicationContext: ConfigurableApplicationContext)
+    ~errorEndpointIsUsedWithEndpoint()
+    ~errorEndpointIsUsedWithRestControllerEndpoint()
+    ~errorEndpointIsUsedWithRestControllerEndpointOnBindingError()
+    ~errorPageAndErrorControllerIncludeDetails()
+    -toResponseBody() ExchangeFunction<Map<String, ?>>
+    ~whenManagementServerBasePathIsConfiguredThenEndpointsAreBeneathThatPath()
+    ~whenManagementServerPortLoadedFromConfigTree()
+    -withRestClient(restClient: Consumer<RestClient>) ContextConsumer<AssertableWebApplicationContext>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationIntegrationTests_FailingControllerEndpoint["WebMvcEndpointChildContextConfigurationIntegrationTests.FailingControllerEndpoint"] {
+    ~bodyValidation(body: TestBody) String
+    ~fail() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationIntegrationTests_FailingEndpoint["WebMvcEndpointChildContextConfigurationIntegrationTests.FailingEndpoint"] {
+    ~fail() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationIntegrationTests_SucceedingEndpoint["WebMvcEndpointChildContextConfigurationIntegrationTests.SucceedingEndpoint"] {
+    ~fail() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationIntegrationTests_TestBody["WebMvcEndpointChildContextConfigurationIntegrationTests.TestBody"] {
+    -content : String
+    +getContent() String
+    +setContent(content: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationTests["WebMvcEndpointChildContextConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~contextShouldConfigureDispatcherServletPathWithRootPath()
+    ~contextShouldConfigureRequestContextFilter()
+    ~contextShouldNotConfigureRequestContextFilterWhenPresent()
+    ~contextShouldNotConfigureRequestContextFilterWhenRequestContextListenerPresent()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationTests_ExistingConfig["WebMvcEndpointChildContextConfigurationTests.ExistingConfig"] {
+    ~testRequestContextFilter() RequestContextFilter
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_web_servlet_WebMvcEndpointChildContextConfigurationTests_RequestContextListenerConfig["WebMvcEndpointChildContextConfigurationTests.RequestContextListenerConfig"] {
+    ~testRequestContextListener() RequestContextListener
+  }

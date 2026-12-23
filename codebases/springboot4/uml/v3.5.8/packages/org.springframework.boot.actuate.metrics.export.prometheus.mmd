@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusOutputFormat["PrometheusOutputFormat"] {
+    -mimeType : MimeType
+    ~PrometheusOutputFormat(mimeType: String)
+    +getProducedMimeType() MimeType
+    ~write(expositionFormats: ExpositionFormats, outputStream: OutputStream, snapshots: MetricSnapshots)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManager["PrometheusPushGatewayManager"] {
+    -logger : Log
+    -pushGateway : PushGateway
+    -scheduled : ScheduledFuture<?>
+    -scheduler : TaskScheduler
+    -shutdownOperation : ShutdownOperation
+    +PrometheusPushGatewayManager(pushGateway: PushGateway, pushRate: Duration, shutdownOperation: ShutdownOperation)
+    ~PrometheusPushGatewayManager(pushGateway: PushGateway, scheduler: TaskScheduler, pushRate: Duration, shutdownOperation: ShutdownOperation)
+    -delete()
+    -post()
+    -put()
+    +shutdown()
+    -shutdown(shutdownOperation: ShutdownOperation)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManager_PushGatewayTaskScheduler["PrometheusPushGatewayManager.PushGatewayTaskScheduler"] {
+    ~PushGatewayTaskScheduler()
+    +getScheduledExecutor() ScheduledExecutorService
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManager_ShutdownOperation["PrometheusPushGatewayManager.ShutdownOperation"]
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManagerTests["PrometheusPushGatewayManagerTests"] {
+    -future : ScheduledFuture<Object>
+    -pushGateway : PushGateway
+    -pushRate : Duration
+    -scheduler : TaskScheduler
+    -task : ArgumentCaptor<Runnable>
+    ~createShouldSchedulePushAsFixedRate()
+    ~createWhenPushGatewayIsNullThrowsException()
+    ~createWhenPushRateIsNullThrowsException()
+    ~createWhenSchedulerIsNullThrowsException()
+    -givenScheduleAtFixedRateWillReturnFuture(scheduler: T) T
+    -givenScheduleAtFixedRateWithReturnFuture()
+    ~pushDoesNotThrowException()
+    ~shutdownWhenDoesNotOwnSchedulerDoesNotShutDownScheduler()
+    ~shutdownWhenOwnsSchedulerDoesShutDownScheduler()
+    ~shutdownWhenShutdownOperationIsDeletePerformsDeleteOnShutdown()
+    ~shutdownWhenShutdownOperationIsNoneDoesNothing()
+    ~shutdownWhenShutdownOperationIsPostPerformsPushAddOnShutdown()
+    ~shutdownWhenShutdownOperationIsPutPerformsPushOnShutdown()
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusScrapeEndpoint["PrometheusScrapeEndpoint"] {
+    -METRICS_SCRAPE_CHARS_EXTRA : int
+    -expositionFormats : ExpositionFormats
+    -nextMetricsScrapeSize : int
+    -prometheusRegistry : PrometheusRegistry
+    +PrometheusScrapeEndpoint(prometheusRegistry: PrometheusRegistry, exporterProperties: Properties)
+    +scrape(format: PrometheusOutputFormat, includedNames: Set<String>) WebEndpointResponse<byte[]>
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusScrapeEndpointIntegrationTests["PrometheusScrapeEndpointIntegrationTests"] {
+    ~scrapeCanProduceOpenMetrics100(client: WebTestClient)
+    ~scrapeCanProducePrometheusProtobuf(client: WebTestClient)
+    ~scrapeHasContentTypeText004ByDefault(client: WebTestClient)
+    ~scrapeHasContentTypeText004ByDefaultWhenClientAcceptsWildcardWithParameter(client: WebTestClient)
+    ~scrapePrefersToProduceOpenMetrics100(client: WebTestClient)
+    ~scrapeWithIncludedNames(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusScrapeEndpointIntegrationTests_TestConfiguration["PrometheusScrapeEndpointIntegrationTests.TestConfiguration"] {
+    ~prometheusRegistry() PrometheusRegistry
+    ~prometheusScrapeEndpoint(prometheusRegistry: PrometheusRegistry) PrometheusScrapeEndpoint
+    ~registry(prometheusRegistry: PrometheusRegistry) MeterRegistry
+  }
+  java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManager --> java_org_springframework_boot_actuate_metrics_export_prometheus_PrometheusPushGatewayManager_ShutdownOperation : shutdownOperation

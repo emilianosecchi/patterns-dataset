@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfiguration["CodecsAutoConfiguration"] {
+    -EMPTY_MIME_TYPES : MimeType[]
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfiguration_DefaultCodecsConfiguration["CodecsAutoConfiguration.DefaultCodecsConfiguration"] {
+    ~defaultCodecCustomizer(codecProperties: org.springframework.boot.autoconfigure.codec.CodecProperties, httpCodecProperties: HttpCodecsProperties, environment: Environment) DefaultCodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfiguration_DefaultCodecsConfiguration_DefaultCodecCustomizer["CodecsAutoConfiguration.DefaultCodecsConfiguration.DefaultCodecCustomizer"] {
+    -logRequestDetails : boolean
+    -maxInMemorySize : DataSize
+    ~DefaultCodecCustomizer(logRequestDetails: boolean, maxInMemorySize: DataSize)
+    +customize(configurer: CodecConfigurer)
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfiguration_JacksonCodecConfiguration["CodecsAutoConfiguration.JacksonCodecConfiguration"] {
+    ~jacksonCodecCustomizer(objectMapper: ObjectMapper) CodecCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfigurationTests["CodecsAutoConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~autoConfigShouldProvideALoggingRequestDetailsCustomizer()
+    ~defaultCodecCustomizerBeanShouldHaveOrderZero()
+    -defaultCodecs(context: AssertableWebApplicationContext) DefaultCodecs
+    ~jacksonCodecCustomizerBacksOffWhenThereIsNoObjectMapper()
+    ~jacksonCodecCustomizerIsAutoConfiguredWhenObjectMapperIsPresent()
+    ~logRequestDetailsShouldGivePriorityToHttpCodecProperty()
+    ~loggingRequestDetailsCustomizerShouldUseCodecProperties()
+    ~loggingRequestDetailsCustomizerShouldUseHttpCodecsProperties()
+    ~maxInMemorySizeEnforcedInDefaultCodecs()
+    ~maxInMemorySizeShouldGivePriorityToHttpCodecProperty()
+    ~maxInMemorySizeShouldUseCodecProperties()
+    ~maxInMemorySizeShouldUseHttpCodecProperties()
+    ~userProvidedCustomizerCanOverrideJacksonCodecCustomizer()
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfigurationTests_CodecCustomizerConfiguration["CodecsAutoConfigurationTests.CodecCustomizerConfiguration"] {
+    ~codecCustomizer() CodecCustomizer
+    ~codecCustomizers(customizers: List<CodecCustomizer>) CodecCustomizers
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfigurationTests_CodecCustomizers["CodecsAutoConfigurationTests.CodecCustomizers"] {
+    -codecCustomizers : List<CodecCustomizer>
+    -CodecCustomizers(codecCustomizers: List<CodecCustomizer>)
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfigurationTests_ObjectMapperConfiguration["CodecsAutoConfigurationTests.ObjectMapperConfiguration"] {
+    ~objectMapper() ObjectMapper
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_CodecsAutoConfigurationTests_TestCodecCustomizer["CodecsAutoConfigurationTests.TestCodecCustomizer"] {
+    +customize(configurer: CodecConfigurer)
+  }
+  class java_org_springframework_boot_autoconfigure_http_codec_HttpCodecsProperties["HttpCodecsProperties"] {
+    -logRequestDetails : boolean
+    -logRequestDetailsBound : boolean
+    -maxInMemorySize : DataSize
+    -maxInMemorySizeBound : boolean
+    +getMaxInMemorySize() DataSize
+    ~getMaxInMemorySize(fallback: Supplier<DataSize>) DataSize
+    +isLogRequestDetails() boolean
+    ~isLogRequestDetails(fallback: Supplier<Boolean>) boolean
+    +setLogRequestDetails(logRequestDetails: boolean)
+    +setMaxInMemorySize(maxInMemorySize: DataSize)
+  }

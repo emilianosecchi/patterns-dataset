@@ -1,0 +1,610 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_flyway_Flyway100AutoConfigurationTests["Flyway100AutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~defaultFlyway()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration["FlywayAutoConfiguration"] {
+    +flywayDefaultDdlModeProvider(flyways: ObjectProvider<Flyway>) FlywaySchemaManagementProvider
+    +stringOrNumberMigrationVersionConverter() StringOrNumberToMigrationVersionConverter
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_Extension["FlywayAutoConfiguration.Extension"] {
+    -extension : SingletonSupplier<E>
+    ~Extension(configuration: FluentConfiguration, type: Class<E>, name: String)
+    ~via(action: BiConsumer<E, T>) Consumer<T>
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayAutoConfigurationRuntimeHints["FlywayAutoConfiguration.FlywayAutoConfigurationRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration["FlywayAutoConfiguration.FlywayConfiguration"] {
+    -properties : FlywayProperties
+    ~FlywayConfiguration(properties: FlywayProperties)
+    -applyConnectionDetails(connectionDetails: FlywayConnectionDetails, builder: DataSourceBuilder<?>)
+    -configureCallbacks(configuration: FluentConfiguration, callbacks: List<Callback>)
+    -configureDataSource(configuration: FluentConfiguration, flywayDataSource: DataSource, dataSource: DataSource, connectionDetails: FlywayConnectionDetails)
+    -configureExecuteInTransaction(configuration: FluentConfiguration, properties: FlywayProperties, map: PropertyMapper)
+    -configureJavaMigrations(flyway: FluentConfiguration, migrations: List<JavaMigration>)
+    -configureProperties(configuration: FluentConfiguration, properties: FlywayProperties)
+    ~flyway(connectionDetails: FlywayConnectionDetails, resourceLoader: ResourceLoader, dataSource: ObjectProvider<DataSource>, flywayDataSource: ObjectProvider<DataSource>, fluentConfigurationCustomizers: ObjectProvider<FlywayConfigurationCustomizer>, javaMigrations: ObjectProvider<JavaMigration>, callbacks: ObjectProvider<Callback>, resourceProviderCustomizer: ResourceProviderCustomizer) Flyway
+    ~flywayConnectionDetails() PropertiesFlywayConnectionDetails
+    +flywayInitializer(flyway: Flyway, migrationStrategy: ObjectProvider<FlywayMigrationStrategy>) FlywayMigrationInitializer
+    -getMigrationDataSource(flywayDataSource: DataSource, dataSource: DataSource, connectionDetails: FlywayConnectionDetails) DataSource
+    ~resourceProviderCustomizer() ResourceProviderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration_OracleConfiguration["FlywayAutoConfiguration.FlywayConfiguration.OracleConfiguration"] {
+    ~oracleFlywayConfigurationCustomizer(properties: FlywayProperties) OracleFlywayConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration_PostgresqlConfiguration["FlywayAutoConfiguration.FlywayConfiguration.PostgresqlConfiguration"] {
+    ~postgresqlFlywayConfigurationCustomizer(properties: FlywayProperties) PostgresqlFlywayConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration_SqlServerConfiguration["FlywayAutoConfiguration.FlywayConfiguration.SqlServerConfiguration"] {
+    ~sqlServerFlywayConfigurationCustomizer(properties: FlywayProperties) SqlServerFlywayConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayDataSourceCondition["FlywayAutoConfiguration.FlywayDataSourceCondition"] {
+    ~FlywayDataSourceCondition()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayDataSourceCondition_DataSourceBeanCondition["FlywayAutoConfiguration.FlywayDataSourceCondition.DataSourceBeanCondition"]
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayDataSourceCondition_FlywayUrlCondition["FlywayAutoConfiguration.FlywayDataSourceCondition.FlywayUrlCondition"]
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayDataSourceCondition_JdbcConnectionDetailsCondition["FlywayAutoConfiguration.FlywayDataSourceCondition.JdbcConnectionDetailsCondition"]
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_LocationResolver["FlywayAutoConfiguration.LocationResolver"] {
+    -VENDOR_PLACEHOLDER : String
+    -dataSource : DataSource
+    ~LocationResolver(dataSource: DataSource)
+    -getDatabaseDriver() DatabaseDriver
+    -replaceVendorLocations(locations: List<String>, databaseDriver: DatabaseDriver) List<String>
+    ~resolveLocations(locations: List<String>) List<String>
+    -usesVendorLocation(locations: Collection<String>) boolean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_OracleFlywayConfigurationCustomizer["FlywayAutoConfiguration.OracleFlywayConfigurationCustomizer"] {
+    -properties : FlywayProperties
+    ~OracleFlywayConfigurationCustomizer(properties: FlywayProperties)
+    +customize(configuration: FluentConfiguration)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PostgresqlFlywayConfigurationCustomizer["FlywayAutoConfiguration.PostgresqlFlywayConfigurationCustomizer"] {
+    -properties : FlywayProperties
+    ~PostgresqlFlywayConfigurationCustomizer(properties: FlywayProperties)
+    +customize(configuration: FluentConfiguration)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PropertiesFlywayConnectionDetails["FlywayAutoConfiguration.PropertiesFlywayConnectionDetails"] {
+    -properties : FlywayProperties
+    ~PropertiesFlywayConnectionDetails(properties: FlywayProperties)
+    +getDriverClassName() String
+    +getJdbcUrl() String
+    +getPassword() String
+    +getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_SqlServerFlywayConfigurationCustomizer["FlywayAutoConfiguration.SqlServerFlywayConfigurationCustomizer"] {
+    -properties : FlywayProperties
+    ~SqlServerFlywayConfigurationCustomizer(properties: FlywayProperties)
+    +customize(configuration: FluentConfiguration)
+    -setKerberosLoginFile(configuration: SQLServerConfigurationExtension, file: String)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_StringOrNumberToMigrationVersionConverter["FlywayAutoConfiguration.StringOrNumberToMigrationVersionConverter"] {
+    -CONVERTIBLE_TYPES : Set<ConvertiblePair>
+    +convert(source: Object, sourceType: TypeDescriptor, targetType: TypeDescriptor) Object
+    +getConvertibleTypes() Set<ConvertiblePair>
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests["FlywayAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~backsOffWithFlywayUrlAndNoSpringJdbc()
+    ~backsOffWithNoDataSourceBeanAndNoFlywayUrl()
+    ~batchIsCorrectlyMapped()
+    ~callbackAndMigrationBeansAreAppliedToConfigurationBeforeCustomizersAreCalled()
+    ~callbacksAreConfiguredAndOrderedByName()
+    ~changeLogDoesNotExist()
+    ~configurationCustomizersAreConfiguredAndOrdered()
+    -configureJpaProperties() Map<String, ?>
+    ~containsResourceProviderCustomizer()
+    ~createDataSourceDoesNotFallbackToEmbeddedProperties()
+    ~createDataSourceWithUrl()
+    ~createDataSourceWithUser()
+    ~createDataSourceWithUserAndCustomEmbeddedProperties()
+    ~createDataSourceWithUserAndFallbackToEmbeddedProperties()
+    ~createsDataSourceWithNoDataSourceBeanAndFlywayUrl()
+    ~customFlywayClassLoader()
+    ~customFlywayMigrationInitializer()
+    ~customFlywayMigrationInitializerWithJdbc()
+    ~customFlywayMigrationInitializerWithJpa()
+    ~customFlywayMigrationStrategy()
+    ~customFlywayWithJdbc()
+    ~customFlywayWithJpa()
+    ~defaultFlyway()
+    ~detectEncodingCorrectlyMapped()
+    ~dryRunOutputIsCorrectlyMapped()
+    ~errorOverridesIsCorrectlyMapped()
+    ~failOnMissingLocationsAllExistWithImplicitClasspathPrefix()
+    ~failOnMissingLocationsAllMissing()
+    ~failOnMissingLocationsDoesNotFailWhenAllExist()
+    ~failOnMissingLocationsFilesystemPrefixDoesNotFailWhenAllExist(migration: String)
+    ~flywayConnectionDetailsAreUsedOverFlywayProperties()
+    ~flywayDataSource()
+    ~flywayDataSourceIsUsedWhenFlywayConnectionDetailsIsAvailable()
+    ~flywayDataSourceIsUsedWhenJdbcConnectionDetailsIsAvailable()
+    ~flywayDataSourceWithoutDataSourceAutoConfiguration()
+    ~flywayJavaMigrations()
+    ~flywayMultipleDataSources()
+    ~flywayPropertiesAreUsedOverJdbcConnectionDetails()
+    ~ignoreMigrationPatternsCorrectlyMapped()
+    ~ignoreMigrationPatternsUsesDefaultValuesWhenNotSet()
+    ~ignoreMigrationPatternsWhenEmpty()
+    ~initSqlsWithDataSource()
+    ~initSqlsWithFlywayUrl()
+    ~jdbcPropertiesAreCorrectlyMapped()
+    ~jpaAndMultipleDataSourcesApplyDdl()
+    ~jpaApplyDdl()
+    ~kerberosConfigFileIsCorrectlyMapped()
+    ~loggers()
+    ~oracleExtensionIsNotLoadedByDefault()
+    ~oracleKerberosCacheFileIsCorrectlyMapped()
+    ~oracleKerberosCacheFileIsCorrectlyMappedWithDeprecatedProperty()
+    ~oracleSqlplusIsCorrectlyMapped()
+    ~oracleSqlplusIsCorrectlyMappedWithDeprecatedProperty()
+    ~oracleSqlplusWarnIsCorrectlyMapped()
+    ~oracleSqlplusWarnIsCorrectlyMappedWithDeprecatedProperty()
+    ~oracleWallerLocationIsCorrectlyMapped()
+    ~oracleWallerLocationIsCorrectlyMappedWithDeprecatedProperty()
+    ~outputQueryResultsIsCorrectlyMapped()
+    ~overrideBaselineVersionNumber()
+    ~overrideBaselineVersionString()
+    ~overrideDataSourceAndDriverClassName()
+    ~overrideLocations()
+    ~overrideLocationsList()
+    ~overrideLoggers()
+    ~overrideSchemas()
+    ~postgresqlExtensionIsNotLoadedByDefault()
+    ~postgresqlTransactionalLockIsCorrectlyMapped()
+    ~schemaManagementProviderDetectsDataSource()
+    ~scriptPlaceholderPrefixIsCorrectlyMapped()
+    ~scriptPlaceholderSuffixIsCorrectlyMapped()
+    ~shouldRegisterResourceHints()
+    ~shouldUseMainDataSourceWhenThereIsNoFlywaySpecificConfiguration()
+    ~skipExecutingMigrationsIsCorrectlyMapped()
+    ~sqlServerExtensionIsNotLoadedByDefault()
+    ~sqlServerKerberosLoginFileIsCorrectlyMapped()
+    ~sqlServerKerberosLoginFileIsCorrectlyMappedWithDeprecatedProperty()
+    ~streamIsCorrectlyMapped()
+    ~useOneLocationWithVendorDirectory()
+    ~useVendorDirectory()
+    -validateFlywayTeamsPropertyOnly(propertyName: String) ContextConsumer<AssertableApplicationContext>
+    ~whenCustomFlywayIsDefinedThenJooqDslContextDependsOnIt()
+    ~whenCustomMigrationInitializerIsDefinedThenJooqDslContextDependsOnIt()
+    ~whenFlywayIsAutoConfiguredThenJooqDslContextDependsOnFlywayBeans()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_AbstractUserH2DataSourceConfiguration["FlywayAutoConfigurationTests.AbstractUserH2DataSourceConfiguration"] {
+    <<abstract>>
+    ~dataSource(properties: DataSourceProperties) EmbeddedDatabase
+    #getDatabaseName(properties: DataSourceProperties) String
+    -insertUser(database: EmbeddedDatabase)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CallbackConfiguration["FlywayAutoConfigurationTests.CallbackConfiguration"] {
+    ~callbackOne() Callback
+    ~callbackTwo() Callback
+    -mockCallback(name: String) Callback
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_City["FlywayAutoConfigurationTests.City"] {
+    -country : String
+    -id : Long
+    -map : String
+    -name : String
+    -serialVersionUID : long
+    -state : String
+    #City()
+    ~City(name: String, state: String, country: String, map: String)
+    +getCountry() String
+    +getMap() String
+    +getName() String
+    +getState() String
+    +toString() String
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_ConfigurationCustomizerConfiguration["FlywayAutoConfigurationTests.ConfigurationCustomizerConfiguration"] {
+    ~customizerOne() FlywayConfigurationCustomizer
+    ~customizerTwo() FlywayConfigurationCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomBackedH2DataSourceConfiguration["FlywayAutoConfigurationTests.CustomBackedH2DataSourceConfiguration"] {
+    -name : String
+    #getDatabaseName(properties: DataSourceProperties) String
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomClassLoader["FlywayAutoConfigurationTests.CustomClassLoader"] {
+    -CustomClassLoader(parent: ClassLoader)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlyway["FlywayAutoConfigurationTests.CustomFlyway"] {
+    ~customFlyway() Flyway
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayMigrationInitializer["FlywayAutoConfigurationTests.CustomFlywayMigrationInitializer"] {
+    ~flywayMigrationInitializer(flyway: Flyway) FlywayMigrationInitializer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayMigrationInitializerWithJdbcConfiguration["FlywayAutoConfigurationTests.CustomFlywayMigrationInitializerWithJdbcConfiguration"] {
+    -dataSource : DataSource
+    #CustomFlywayMigrationInitializerWithJdbcConfiguration(dataSource: DataSource)
+    +customFlywayMigrationInitializer(flyway: Flyway) FlywayMigrationInitializer
+    +jdbcOperations() JdbcOperations
+    +namedParameterJdbcOperations() NamedParameterJdbcOperations
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayMigrationInitializerWithJpaConfiguration["FlywayAutoConfigurationTests.CustomFlywayMigrationInitializerWithJpaConfiguration"] {
+    ~customFlywayMigrationInitializer(flyway: Flyway) FlywayMigrationInitializer
+    ~entityManagerFactoryBean(dataSource: DataSource) LocalContainerEntityManagerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayWithJdbcConfiguration["FlywayAutoConfigurationTests.CustomFlywayWithJdbcConfiguration"] {
+    -dataSource : DataSource
+    #CustomFlywayWithJdbcConfiguration(dataSource: DataSource)
+    ~customFlyway() Flyway
+    ~jdbcOperations() JdbcOperations
+    ~namedParameterJdbcOperations() NamedParameterJdbcOperations
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomFlywayWithJpaConfiguration["FlywayAutoConfigurationTests.CustomFlywayWithJpaConfiguration"] {
+    -dataSource : DataSource
+    #CustomFlywayWithJpaConfiguration(dataSource: DataSource)
+    ~customFlyway() Flyway
+    ~entityManagerFactoryBean() LocalContainerEntityManagerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_FlywayConnectionDetailsConfiguration["FlywayAutoConfigurationTests.FlywayConnectionDetailsConfiguration"] {
+    ~flywayConnectionDetails() FlywayConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_FlywayDataSourceConfiguration["FlywayAutoConfigurationTests.FlywayDataSourceConfiguration"] {
+    ~flywayDataSource() DataSource
+    ~normalDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_FlywayJavaMigrationsConfiguration["FlywayAutoConfigurationTests.FlywayJavaMigrationsConfiguration"] {
+    ~migration1() TestMigration
+    ~migration2() TestMigration
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_FlywayMultipleDataSourcesConfiguration["FlywayAutoConfigurationTests.FlywayMultipleDataSourcesConfiguration"] {
+    ~firstDataSource() DataSource
+    ~flywayDataSource() DataSource
+    ~secondDataSource() DataSource
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_JdbcConnectionDetailsConfiguration["FlywayAutoConfigurationTests.JdbcConnectionDetailsConfiguration"] {
+    ~jdbcConnectionDetails() JdbcConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_JooqConfiguration["FlywayAutoConfigurationTests.JooqConfiguration"] {
+    ~dslContext() DSLContext
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_JpaWithMultipleDataSourcesConfiguration["FlywayAutoConfigurationTests.JpaWithMultipleDataSourcesConfiguration"] {
+    ~flywayDataSource() DataSource
+    ~flywayEntityManagerFactory(builder: EntityManagerFactoryBuilder, flywayDataSource: DataSource) LocalContainerEntityManagerFactoryBean
+    ~normalDataSource() DataSource
+    ~normalEntityManagerFactory(builder: EntityManagerFactoryBuilder, normalDataSource: DataSource) LocalContainerEntityManagerFactoryBean
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_MockFlywayMigrationStrategy["FlywayAutoConfigurationTests.MockFlywayMigrationStrategy"] {
+    -called : boolean
+    ~assertCalled()
+    +migrate(flyway: Flyway)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_PropertiesBackedH2DataSourceConfiguration["FlywayAutoConfigurationTests.PropertiesBackedH2DataSourceConfiguration"] {
+    #getDatabaseName(properties: DataSourceProperties) String
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_ResourceLoaderConfiguration["FlywayAutoConfigurationTests.ResourceLoaderConfiguration"] {
+    ~customClassLoader() ResourceLoader
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_TestMigration["FlywayAutoConfigurationTests.TestMigration"] {
+    -description : String
+    -version : MigrationVersion
+    -TestMigration(version: String, description: String)
+    +canExecuteInTransaction() boolean
+    +getChecksum() Integer
+    +getDescription() String
+    +getVersion() MigrationVersion
+    +migrate(context: org.flywaydb.core.api.migration.Context)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayConfigurationCustomizer["FlywayConfigurationCustomizer"] {
+    <<interface>>
+    ~customize(configuration: FluentConfiguration)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayConnectionDetails["FlywayConnectionDetails"] {
+    <<interface>>
+    ~getDriverClassName() String
+    ~getJdbcUrl() String
+    ~getPassword() String
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationInitializer["FlywayMigrationInitializer"] {
+    -flyway : Flyway
+    -migrationStrategy : FlywayMigrationStrategy
+    -order : int
+    +FlywayMigrationInitializer(flyway: Flyway)
+    +FlywayMigrationInitializer(flyway: Flyway, migrationStrategy: FlywayMigrationStrategy)
+    +afterPropertiesSet()
+    +getOrder() int
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationInitializerDatabaseInitializerDetector["FlywayMigrationInitializerDatabaseInitializerDetector"] {
+    #getDatabaseInitializerBeanTypes() Set<Class<?>>
+    +getOrder() int
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy["FlywayMigrationStrategy"] {
+    <<interface>>
+    ~migrate(flyway: Flyway)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayProperties["FlywayProperties"] {
+    -baselineDescription : String
+    -baselineOnMigrate : boolean
+    -baselineVersion : String
+    -batch : Boolean
+    -cleanDisabled : boolean
+    -cleanOnValidationError : boolean
+    -communityDbSupportEnabled : Boolean
+    -connectRetries : int
+    -connectRetriesInterval : Duration
+    -createSchemas : boolean
+    -defaultSchema : String
+    -detectEncoding : Boolean
+    -driverClassName : String
+    -dryRunOutput : File
+    -enabled : boolean
+    -encoding : Charset
+    -errorOverrides : String[]
+    -executeInTransaction : boolean
+    -failOnMissingLocations : boolean
+    -group : boolean
+    -ignoreMigrationPatterns : List<String>
+    -initSqls : List<String>
+    -installedBy : String
+    -jdbcProperties : Map<String, String>
+    -kerberosConfigFile : String
+    -locations : List<String>
+    -lockRetryCount : int
+    -loggers : String[]
+    -mixed : boolean
+    -oracle : Oracle
+    -outOfOrder : boolean
+    -outputQueryResults : Boolean
+    -password : String
+    -placeholderPrefix : String
+    -placeholderReplacement : boolean
+    -placeholderSeparator : String
+    -placeholderSuffix : String
+    -placeholders : Map<String, String>
+    -postgresql : Postgresql
+    -repeatableSqlMigrationPrefix : String
+    -schemas : List<String>
+    -scriptPlaceholderPrefix : String
+    -scriptPlaceholderSuffix : String
+    -skipDefaultCallbacks : boolean
+    -skipDefaultResolvers : boolean
+    -skipExecutingMigrations : Boolean
+    -sqlMigrationPrefix : String
+    -sqlMigrationSeparator : String
+    -sqlMigrationSuffixes : List<String>
+    -sqlserver : Sqlserver
+    -stream : Boolean
+    -table : String
+    -tablespace : String
+    -target : String
+    -url : String
+    -user : String
+    -validateMigrationNaming : boolean
+    -validateOnMigrate : boolean
+    +getBaselineDescription() String
+    +getBaselineVersion() String
+    +getBatch() Boolean
+    +getCommunityDbSupportEnabled() Boolean
+    +getConnectRetries() int
+    +getConnectRetriesInterval() Duration
+    +getDefaultSchema() String
+    +getDetectEncoding() Boolean
+    +getDriverClassName() String
+    +getDryRunOutput() File
+    +getEncoding() Charset
+    +getErrorOverrides() String[]
+    +getIgnoreMigrationPatterns() List<String>
+    +getInitSqls() List<String>
+    +getInstalledBy() String
+    +getJdbcProperties() Map<String, String>
+    +getKerberosConfigFile() String
+    +getLocations() List<String>
+    +getLockRetryCount() int
+    +getLoggers() String[]
+    +getOracle() Oracle
+    +getOracleKerberosCacheFile() String
+    +getOracleSqlplus() Boolean
+    +getOracleSqlplusWarn() Boolean
+    +getOracleWalletLocation() String
+    +getOutputQueryResults() Boolean
+    +getPassword() String
+    +getPlaceholderPrefix() String
+    +getPlaceholderSeparator() String
+    +getPlaceholderSuffix() String
+    +getPlaceholders() Map<String, String>
+    +getPostgresql() Postgresql
+    +getRepeatableSqlMigrationPrefix() String
+    +getSchemas() List<String>
+    +getScriptPlaceholderPrefix() String
+    +getScriptPlaceholderSuffix() String
+    +getSkipExecutingMigrations() Boolean
+    +getSqlMigrationPrefix() String
+    +getSqlMigrationSeparator() String
+    +getSqlMigrationSuffixes() List<String>
+    +getSqlServerKerberosLoginFile() String
+    +getSqlserver() Sqlserver
+    +getStream() Boolean
+    +getTable() String
+    +getTablespace() String
+    +getTarget() String
+    +getUrl() String
+    +getUser() String
+    +isBaselineOnMigrate() boolean
+    +isCleanDisabled() boolean
+    +isCleanOnValidationError() boolean
+    +isCreateSchemas() boolean
+    +isEnabled() boolean
+    +isExecuteInTransaction() boolean
+    +isFailOnMissingLocations() boolean
+    +isGroup() boolean
+    +isMixed() boolean
+    +isOutOfOrder() boolean
+    +isPlaceholderReplacement() boolean
+    +isSkipDefaultCallbacks() boolean
+    +isSkipDefaultResolvers() boolean
+    +isValidateMigrationNaming() boolean
+    +isValidateOnMigrate() boolean
+    +setBaselineDescription(baselineDescription: String)
+    +setBaselineOnMigrate(baselineOnMigrate: boolean)
+    +setBaselineVersion(baselineVersion: String)
+    +setBatch(batch: Boolean)
+    +setCleanDisabled(cleanDisabled: boolean)
+    +setCleanOnValidationError(cleanOnValidationError: boolean)
+    +setCommunityDbSupportEnabled(communityDbSupportEnabled: Boolean)
+    +setConnectRetries(connectRetries: int)
+    +setConnectRetriesInterval(connectRetriesInterval: Duration)
+    +setCreateSchemas(createSchemas: boolean)
+    +setDefaultSchema(defaultSchema: String)
+    +setDetectEncoding(detectEncoding: Boolean)
+    +setDriverClassName(driverClassName: String)
+    +setDryRunOutput(dryRunOutput: File)
+    +setEnabled(enabled: boolean)
+    +setEncoding(encoding: Charset)
+    +setErrorOverrides(errorOverrides: String[])
+    +setExecuteInTransaction(executeInTransaction: boolean)
+    +setFailOnMissingLocations(failOnMissingLocations: boolean)
+    +setGroup(group: boolean)
+    +setIgnoreMigrationPatterns(ignoreMigrationPatterns: List<String>)
+    +setInitSqls(initSqls: List<String>)
+    +setInstalledBy(installedBy: String)
+    +setJdbcProperties(jdbcProperties: Map<String, String>)
+    +setKerberosConfigFile(kerberosConfigFile: String)
+    +setLocations(locations: List<String>)
+    +setLockRetryCount(lockRetryCount: Integer)
+    +setLoggers(loggers: String[])
+    +setMixed(mixed: boolean)
+    +setOracleKerberosCacheFile(oracleKerberosCacheFile: String)
+    +setOracleSqlplus(oracleSqlplus: Boolean)
+    +setOracleSqlplusWarn(oracleSqlplusWarn: Boolean)
+    +setOracleWalletLocation(oracleWalletLocation: String)
+    +setOutOfOrder(outOfOrder: boolean)
+    +setOutputQueryResults(outputQueryResults: Boolean)
+    +setPassword(password: String)
+    +setPlaceholderPrefix(placeholderPrefix: String)
+    +setPlaceholderReplacement(placeholderReplacement: boolean)
+    +setPlaceholderSeparator(placeholderSeparator: String)
+    +setPlaceholderSuffix(placeholderSuffix: String)
+    +setPlaceholders(placeholders: Map<String, String>)
+    +setRepeatableSqlMigrationPrefix(repeatableSqlMigrationPrefix: String)
+    +setSchemas(schemas: List<String>)
+    +setScriptPlaceholderPrefix(scriptPlaceholderPrefix: String)
+    +setScriptPlaceholderSuffix(scriptPlaceholderSuffix: String)
+    +setSkipDefaultCallbacks(skipDefaultCallbacks: boolean)
+    +setSkipDefaultResolvers(skipDefaultResolvers: boolean)
+    +setSkipExecutingMigrations(skipExecutingMigrations: Boolean)
+    +setSqlMigrationPrefix(sqlMigrationPrefix: String)
+    +setSqlMigrationSeparator(sqlMigrationSeparator: String)
+    +setSqlMigrationSuffixes(sqlMigrationSuffixes: List<String>)
+    +setSqlServerKerberosLoginFile(sqlServerKerberosLoginFile: String)
+    +setStream(stream: Boolean)
+    +setTable(table: String)
+    +setTablespace(tablespace: String)
+    +setTarget(target: String)
+    +setUrl(url: String)
+    +setUser(user: String)
+    +setValidateMigrationNaming(validateMigrationNaming: boolean)
+    +setValidateOnMigrate(validateOnMigrate: boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Oracle["FlywayProperties.Oracle"] {
+    -kerberosCacheFile : String
+    -sqlplus : Boolean
+    -sqlplusWarn : Boolean
+    -walletLocation : String
+    +getKerberosCacheFile() String
+    +getSqlplus() Boolean
+    +getSqlplusWarn() Boolean
+    +getWalletLocation() String
+    +setKerberosCacheFile(kerberosCacheFile: String)
+    +setSqlplus(sqlplus: Boolean)
+    +setSqlplusWarn(sqlplusWarn: Boolean)
+    +setWalletLocation(walletLocation: String)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Postgresql["FlywayProperties.Postgresql"] {
+    -transactionalLock : Boolean
+    +getTransactionalLock() Boolean
+    +setTransactionalLock(transactionalLock: Boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Sqlserver["FlywayProperties.Sqlserver"] {
+    -kerberosLoginFile : String
+    +getKerberosLoginFile() String
+    +setKerberosLoginFile(kerberosLoginFile: String)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywayPropertiesTests["FlywayPropertiesTests"] {
+    -aliasProperty(index: Map<String, PropertyDescriptor>, originalName: String, alias: String)
+    ~defaultValuesAreConsistent()
+    ~expectedPropertiesAreManaged()
+    -ignoreProperties(index: Map<String, ?>)
+    -indexProperties(beanWrapper: BeanWrapper) Map<String, PropertyDescriptor>
+    ~loggersIsOverriddenToSlf4j()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_FlywaySchemaManagementProvider["FlywaySchemaManagementProvider"] {
+    -flywayInstances : Iterable<Flyway>
+    ~FlywaySchemaManagementProvider(flywayInstances: Iterable<Flyway>)
+    +getSchemaManagement(dataSource: DataSource) SchemaManagement
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProvider["NativeImageResourceProvider"] {
+    -classLoader : ClassLoader
+    -encoding : Charset
+    -failOnMissingLocations : boolean
+    -initialized : boolean
+    -locatedResources : List<LocatedResource>
+    -locations : Collection<Location>
+    -lock : Lock
+    -scanner : Scanner<?>
+    ~NativeImageResourceProvider(scanner: Scanner<?>, classLoader: ClassLoader, locations: Collection<Location>, encoding: Charset, failOnMissingLocations: boolean)
+    -asClassPathResource(locatedResource: LocatedResource) ClassPathResource
+    -ensureInitialized()
+    +getResource(name: String) LoadableResource
+    +getResources(prefix: String, suffixes: String[]) Collection<LoadableResource>
+    -getResources(resolver: PathMatchingResourcePatternResolver, location: Location, root: Resource) Resource[]
+    -initialize()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProvider_LocatedResource["NativeImageResourceProvider.LocatedResource"] {
+    -location : Location
+    -resource : Resource
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProviderCustomizer["NativeImageResourceProviderCustomizer"] {
+    +customize(configuration: FluentConfiguration)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProviderCustomizerTests["NativeImageResourceProviderCustomizerTests"] {
+    -customizer : NativeImageResourceProviderCustomizer
+    ~nativeImageResourceProviderShouldFindMigrations()
+    ~shouldBackOffOnCustomResourceProvider()
+    ~shouldInstallNativeImageResourceProvider()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizer["ResourceProviderCustomizer"] {
+    ~customize(configuration: FluentConfiguration)
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessor["ResourceProviderCustomizerBeanRegistrationAotProcessor"] {
+    +processAheadOfTime(registeredBean: RegisteredBean) BeanRegistrationAotContribution
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessor_AotContribution["ResourceProviderCustomizerBeanRegistrationAotProcessor.AotContribution"] {
+    -registeredBean : RegisteredBean
+    #AotContribution(delegate: BeanRegistrationCodeFragments, registeredBean: RegisteredBean)
+    +generateInstanceSupplierCode(generationContext: GenerationContext, beanRegistrationCode: BeanRegistrationCode, allowDirectSupplierShortcut: boolean) CodeBlock
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessorTests["ResourceProviderCustomizerBeanRegistrationAotProcessorTests"] {
+    -beanFactory : DefaultListableBeanFactory
+    -processor : ResourceProviderCustomizerBeanRegistrationAotProcessor
+    ~beanRegistrationAotProcessorIsRegistered()
+    -compile(context: GenericApplicationContext, freshContext: Consumer<GenericApplicationContext>)
+    -createContext() GenericApplicationContext
+    ~shouldIgnoreNonResourceProviderCustomizerBeans()
+    ~shouldReplaceResourceProviderCustomizer()
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessorTests_ResourceProviderCustomizerConfiguration["ResourceProviderCustomizerBeanRegistrationAotProcessorTests.ResourceProviderCustomizerConfiguration"] {
+    ~resourceProviderCustomizer() ResourceProviderCustomizer
+  }
+  class java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessorTests_TestTarget["ResourceProviderCustomizerBeanRegistrationAotProcessorTests.TestTarget"]
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_FlywayConfiguration --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_OracleFlywayConfigurationCustomizer --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_OracleFlywayConfigurationCustomizer ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayConfigurationCustomizer
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PostgresqlFlywayConfigurationCustomizer --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PostgresqlFlywayConfigurationCustomizer ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayConfigurationCustomizer
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PropertiesFlywayConnectionDetails --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_PropertiesFlywayConnectionDetails ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayConnectionDetails
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_SqlServerFlywayConfigurationCustomizer --> java_org_springframework_boot_autoconfigure_flyway_FlywayProperties : properties
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfiguration_SqlServerFlywayConfigurationCustomizer ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayConfigurationCustomizer
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_CustomBackedH2DataSourceConfiguration --|> java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_AbstractUserH2DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_MockFlywayMigrationStrategy ..|> java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy
+  java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_PropertiesBackedH2DataSourceConfiguration --|> java_org_springframework_boot_autoconfigure_flyway_FlywayAutoConfigurationTests_AbstractUserH2DataSourceConfiguration
+  java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationInitializer --> java_org_springframework_boot_autoconfigure_flyway_FlywayMigrationStrategy : migrationStrategy
+  java_org_springframework_boot_autoconfigure_flyway_FlywayProperties --* java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Oracle : oracle
+  java_org_springframework_boot_autoconfigure_flyway_FlywayProperties --* java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Postgresql : postgresql
+  java_org_springframework_boot_autoconfigure_flyway_FlywayProperties --* java_org_springframework_boot_autoconfigure_flyway_FlywayProperties_Sqlserver : sqlserver
+  java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProvider --> java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProvider_LocatedResource : locatedResources
+  java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProviderCustomizer --|> java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizer
+  java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProviderCustomizerTests --* java_org_springframework_boot_autoconfigure_flyway_NativeImageResourceProviderCustomizer : customizer
+  java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessorTests --* java_org_springframework_boot_autoconfigure_flyway_ResourceProviderCustomizerBeanRegistrationAotProcessor : processor

@@ -1,0 +1,65 @@
+classDiagram
+  class java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProvider["DefaultRepositoryTagsProvider"] {
+    -EXCEPTION_NONE : Tag
+    -and(tags: Tags, instance: T, key: String, value: Function<T, String>) Tags
+    -and(tags: Tags, instance: T, key: String, value: Function<T, String>, fallback: Tag) Tags
+    -getExceptionName(error: Throwable) String
+    -getSimpleClassName(type: Class<?>) String
+    +repositoryTags(invocation: RepositoryMethodInvocation) Iterable<Tag>
+  }
+  class java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProviderTests["DefaultRepositoryTagsProviderTests"] {
+    -provider : DefaultRepositoryTagsProvider
+    -createInvocation() RepositoryMethodInvocation
+    -createInvocation(error: Throwable) RepositoryMethodInvocation
+    ~repositoryTagsIncludesException()
+    ~repositoryTagsIncludesMethod()
+    ~repositoryTagsIncludesRepository()
+    ~repositoryTagsIncludesState()
+    ~repositoryTagsWhenNoExceptionIncludesExceptionTagWithNone()
+  }
+  class java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProviderTests_Example["DefaultRepositoryTagsProviderTests.Example"]
+  class java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProviderTests_ExampleRepository["DefaultRepositoryTagsProviderTests.ExampleRepository"] {
+    <<interface>>
+    ~findById(id: long) Example
+  }
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListener["MetricsRepositoryMethodInvocationListener"] {
+    -autoTimer : AutoTimer
+    -metricName : String
+    -registrySupplier : SingletonSupplier<MeterRegistry>
+    -tagsProvider : RepositoryTagsProvider
+    +MetricsRepositoryMethodInvocationListener(registrySupplier: Supplier<MeterRegistry>, tagsProvider: RepositoryTagsProvider, metricName: String, autoTimer: AutoTimer)
+    +afterInvocation(invocation: RepositoryMethodInvocation)
+  }
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests["MetricsRepositoryMethodInvocationListenerTests"] {
+    -REQUEST_METRICS_NAME : String
+    -listener : MetricsRepositoryMethodInvocationListener
+    -registry : SimpleMeterRegistry
+    ~afterInvocationWhenAutoTimedRecordsMetrics()
+    ~afterInvocationWhenNoTimerAnnotationsAndNoAutoTimerDoesNothing()
+    ~afterInvocationWhenTimedClassRecordsMetrics()
+    ~afterInvocationWhenTimedMethodRecordsMetrics()
+    -assertMetricsContainsTag(tagKey: String, tagValue: String)
+    -createInvocation(repositoryInterface: Class<?>) RepositoryMethodInvocation
+    ~setup()
+  }
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests_Example["MetricsRepositoryMethodInvocationListenerTests.Example"]
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests_NoAnnotationsRepository["MetricsRepositoryMethodInvocationListenerTests.NoAnnotationsRepository"] {
+    <<interface>>
+    ~findById(id: long) Example
+  }
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests_TimedClassRepository["MetricsRepositoryMethodInvocationListenerTests.TimedClassRepository"] {
+    <<interface>>
+    ~findById(id: long) Example
+  }
+  class java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests_TimedMethodRepository["MetricsRepositoryMethodInvocationListenerTests.TimedMethodRepository"] {
+    <<interface>>
+    ~findById(id: long) Example
+  }
+  class java_org_springframework_boot_actuate_metrics_data_RepositoryTagsProvider["RepositoryTagsProvider"] {
+    <<interface>>
+    ~repositoryTags(invocation: RepositoryMethodInvocation) Iterable<Tag>
+  }
+  java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProvider ..|> java_org_springframework_boot_actuate_metrics_data_RepositoryTagsProvider
+  java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProviderTests --* java_org_springframework_boot_actuate_metrics_data_DefaultRepositoryTagsProvider : provider
+  java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListener --> java_org_springframework_boot_actuate_metrics_data_RepositoryTagsProvider : tagsProvider
+  java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListenerTests --> java_org_springframework_boot_actuate_metrics_data_MetricsRepositoryMethodInvocationListener : listener

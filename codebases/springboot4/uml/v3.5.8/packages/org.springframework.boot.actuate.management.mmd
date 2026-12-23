@@ -1,0 +1,104 @@
+classDiagram
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint["HeapDumpWebEndpoint"] {
+    -heapDumper : HeapDumper
+    -lock : Lock
+    -timeout : long
+    +HeapDumpWebEndpoint()
+    #HeapDumpWebEndpoint(timeout: long)
+    #createHeapDumper() HeapDumper
+    -dumpHeap(live: Boolean) Resource
+    +heapDump(live: Boolean) WebEndpointResponse<Resource>
+    -isRunningOnOpenJ9() boolean
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HeapDumper["HeapDumpWebEndpoint.HeapDumper"] {
+    <<interface>>
+    ~dumpHeap(live: Boolean) File
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HeapDumperUnavailableException["HeapDumpWebEndpoint.HeapDumperUnavailableException"] {
+    +HeapDumperUnavailableException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HotSpotDiagnosticMXBeanHeapDumper["HeapDumpWebEndpoint.HotSpotDiagnosticMXBeanHeapDumper"] {
+    -diagnosticMXBean : Object
+    -dumpHeapMethod : Method
+    #HotSpotDiagnosticMXBeanHeapDumper()
+    -createTempFile() File
+    +dumpHeap(live: Boolean) File
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_OpenJ9DiagnosticsMXBeanHeapDumper["HeapDumpWebEndpoint.OpenJ9DiagnosticsMXBeanHeapDumper"] {
+    -diagnosticMXBean : Object
+    -dumpHeapMethod : Method
+    -OpenJ9DiagnosticsMXBeanHeapDumper()
+    +dumpHeap(live: Boolean) File
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_TemporaryFileSystemResource["HeapDumpWebEndpoint.TemporaryFileSystemResource"] {
+    -logger : Log
+    -TemporaryFileSystemResource(file: File)
+    -closeThenDeleteFile(closeable: Closeable)
+    -deleteFile()
+    +getInputStream() InputStream
+    +isFile() boolean
+    +readableChannel() ReadableByteChannel
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpointTests["HeapDumpWebEndpointTests"] {
+    ~parallelRequestProducesTooManyRequestsResponse()
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests["HeapDumpWebEndpointWebIntegrationTests"] {
+    -endpoint : TestHeapDumpWebEndpoint
+    -assertHeapDumpFileIsDeleted()
+    ~configureEndpoint(context: ApplicationContext)
+    ~getRequestShouldReturnHeapDumpInResponseBody(client: WebTestClient)
+    ~invokeWhenNotAvailableShouldReturnServiceUnavailableStatus(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests_TestConfiguration["HeapDumpWebEndpointWebIntegrationTests.TestConfiguration"] {
+    ~endpoint() HeapDumpWebEndpoint
+  }
+  class java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests_TestHeapDumpWebEndpoint["HeapDumpWebEndpointWebIntegrationTests.TestHeapDumpWebEndpoint"] {
+    -available : boolean
+    -file : File
+    -heapDump : String
+    ~TestHeapDumpWebEndpoint()
+    #createHeapDumper() HeapDumper
+    ~reset()
+    ~setAvailable(available: boolean)
+  }
+  class java_org_springframework_boot_actuate_management_PlainTextThreadDumpFormatter["PlainTextThreadDumpFormatter"] {
+    -format(lockInfo: LockInfo) String
+    ~format(threads: ThreadInfo[]) String
+    -lockedMonitorsForDepth(lockedMonitors: MonitorInfo[], depth: int) List<MonitorInfo>
+    -writeLockedOwnableSynchronizers(writer: PrintWriter, info: ThreadInfo)
+    -writeMonitors(writer: PrintWriter, lockedMonitorsAtCurrentDepth: List<MonitorInfo>)
+    -writePreamble(writer: PrintWriter)
+    -writeStackTrace(writer: PrintWriter, info: ThreadInfo, lockedMonitors: MonitorInfo[])
+    -writeStackTraceElement(writer: PrintWriter, element: StackTraceElement, info: ThreadInfo, lockedMonitors: List<MonitorInfo>, firstElement: boolean)
+    -writeThread(writer: PrintWriter, info: ThreadInfo)
+  }
+  class java_org_springframework_boot_actuate_management_ThreadDumpEndpoint["ThreadDumpEndpoint"] {
+    -plainTextFormatter : PlainTextThreadDumpFormatter
+    -getFormattedThreadDump(formatter: Function<ThreadInfo[], T>) T
+    +textThreadDump() String
+    +threadDump() ThreadDumpDescriptor
+  }
+  class java_org_springframework_boot_actuate_management_ThreadDumpEndpoint_ThreadDumpDescriptor["ThreadDumpEndpoint.ThreadDumpDescriptor"] {
+    -threads : List<ThreadInfo>
+    -ThreadDumpDescriptor(threads: ThreadInfo[])
+    +getThreads() List<ThreadInfo>
+  }
+  class java_org_springframework_boot_actuate_management_ThreadDumpEndpointTests["ThreadDumpEndpointTests"] {
+    -awaitState(thread: Thread, state: State)
+    ~dumpThreads()
+    ~dumpThreadsAsText()
+    -hexIdentityHashCode(object: Object) String
+  }
+  class java_org_springframework_boot_actuate_management_ThreadDumpEndpointWebIntegrationTests["ThreadDumpEndpointWebIntegrationTests"] {
+    ~getRequestWithJsonAcceptHeaderShouldProduceJsonThreadDumpResponse(client: WebTestClient)
+    ~getRequestWithTextPlainAcceptHeaderShouldProduceTextPlainResponse(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_management_ThreadDumpEndpointWebIntegrationTests_TestConfiguration["ThreadDumpEndpointWebIntegrationTests.TestConfiguration"] {
+    +endpoint() ThreadDumpEndpoint
+  }
+  java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint --> java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HeapDumper : heapDumper
+  java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HotSpotDiagnosticMXBeanHeapDumper ..|> java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HeapDumper
+  java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_OpenJ9DiagnosticsMXBeanHeapDumper ..|> java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint_HeapDumper
+  java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests --> java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests_TestHeapDumpWebEndpoint : endpoint
+  java_org_springframework_boot_actuate_management_HeapDumpWebEndpointWebIntegrationTests_TestHeapDumpWebEndpoint --|> java_org_springframework_boot_actuate_management_HeapDumpWebEndpoint
+  java_org_springframework_boot_actuate_management_ThreadDumpEndpoint --* java_org_springframework_boot_actuate_management_PlainTextThreadDumpFormatter : plainTextFormatter

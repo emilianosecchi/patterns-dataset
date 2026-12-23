@@ -1,0 +1,99 @@
+classDiagram
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfiguration["LdapAutoConfiguration"] {
+    +ldapContextSource(connectionDetails: LdapConnectionDetails, properties: LdapProperties, dirContextAuthenticationStrategy: ObjectProvider<DirContextAuthenticationStrategy>) LdapContextSource
+    +ldapTemplate(properties: LdapProperties, contextSource: ContextSource, objectDirectoryMapper: ObjectDirectoryMapper) LdapTemplate
+    +objectDirectoryMapper() ObjectDirectoryMapper
+    ~propertiesLdapConnectionDetails(properties: LdapProperties, environment: Environment) PropertiesLdapConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfigurationTests["LdapAutoConfigurationTests"] {
+    -contextRunner : ApplicationContextRunner
+    ~contextSourceWithCustomNonUniqueDirContextAuthenticationStrategy()
+    ~contextSourceWithCustomUniqueDirContextAuthenticationStrategy()
+    ~contextSourceWithDefaultUrl()
+    ~contextSourceWithExtraCustomization()
+    ~contextSourceWithNoCustomization()
+    ~contextSourceWithReferral()
+    ~contextSourceWithSeveralUrls()
+    ~contextSourceWithSingleUrl()
+    ~contextSourceWithUserDoesNotEnableAnonymousReadOnly()
+    ~contextSourceWithUserProvidedPooledContextSource()
+    ~definesPropertiesBasedConnectionDetailsByDefault()
+    ~objectDirectoryMapperExists()
+    ~templateCanBeConfiguredWithCustomObjectDirectoryMapper()
+    ~templateConfigurationCanBeCustomized()
+    ~templateExists()
+    ~usesCustomConnectionDetailsWhenDefined()
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfigurationTests_AnotherCustomDirContextAuthenticationStrategy["LdapAutoConfigurationTests.AnotherCustomDirContextAuthenticationStrategy"] {
+    ~anotherCustomDirContextAuthenticationStrategy() DirContextAuthenticationStrategy
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfigurationTests_ConnectionDetailsConfiguration["LdapAutoConfigurationTests.ConnectionDetailsConfiguration"] {
+    ~ldapConnectionDetails() LdapConnectionDetails
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfigurationTests_CustomDirContextAuthenticationStrategy["LdapAutoConfigurationTests.CustomDirContextAuthenticationStrategy"] {
+    ~customDirContextAuthenticationStrategy() DirContextAuthenticationStrategy
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapAutoConfigurationTests_PooledContextSourceConfig["LdapAutoConfigurationTests.PooledContextSourceConfig"] {
+    ~pooledContextSource(ldapContextSource: LdapContextSource) PooledContextSource
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapConnectionDetails["LdapConnectionDetails"] {
+    <<interface>>
+    ~getBase() String
+    ~getPassword() String
+    ~getUrls() String[]
+    ~getUsername() String
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapProperties["LdapProperties"] {
+    -DEFAULT_PORT : int
+    -anonymousReadOnly : Boolean
+    -base : String
+    -baseEnvironment : Map<String, String>
+    -password : String
+    -referral : Referral
+    -template : Template
+    -urls : String[]
+    -username : String
+    -determinePort(environment: Environment) int
+    +determineUrls(environment: Environment) String[]
+    +getAnonymousReadOnly() Boolean
+    +getBase() String
+    +getBaseEnvironment() Map<String, String>
+    +getPassword() String
+    +getReferral() Referral
+    +getTemplate() Template
+    +getUrls() String[]
+    +getUsername() String
+    +setAnonymousReadOnly(anonymousReadOnly: Boolean)
+    +setBase(base: String)
+    +setPassword(password: String)
+    +setReferral(referral: Referral)
+    +setUrls(urls: String[])
+    +setUsername(username: String)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapProperties_Referral["LdapProperties.Referral"]
+  class java_org_springframework_boot_autoconfigure_ldap_LdapProperties_Template["LdapProperties.Template"] {
+    -ignoreNameNotFoundException : boolean
+    -ignorePartialResultException : boolean
+    -ignoreSizeLimitExceededException : boolean
+    +isIgnoreNameNotFoundException() boolean
+    +isIgnorePartialResultException() boolean
+    +isIgnoreSizeLimitExceededException() boolean
+    +setIgnoreNameNotFoundException(ignoreNameNotFoundException: boolean)
+    +setIgnorePartialResultException(ignorePartialResultException: boolean)
+    +setIgnoreSizeLimitExceededException(ignoreSizeLimitExceededException: Boolean)
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_LdapPropertiesTests["LdapPropertiesTests"] {
+    ~ldapTemplatePropertiesUseConsistentLdapTemplateDefaultValues()
+  }
+  class java_org_springframework_boot_autoconfigure_ldap_PropertiesLdapConnectionDetails["PropertiesLdapConnectionDetails"] {
+    -environment : Environment
+    -properties : LdapProperties
+    ~PropertiesLdapConnectionDetails(properties: LdapProperties, environment: Environment)
+    +getBase() String
+    +getPassword() String
+    +getUrls() String[]
+    +getUsername() String
+  }
+  java_org_springframework_boot_autoconfigure_ldap_LdapProperties --> java_org_springframework_boot_autoconfigure_ldap_LdapProperties_Referral : referral
+  java_org_springframework_boot_autoconfigure_ldap_PropertiesLdapConnectionDetails --> java_org_springframework_boot_autoconfigure_ldap_LdapProperties : properties
+  java_org_springframework_boot_autoconfigure_ldap_PropertiesLdapConnectionDetails ..|> java_org_springframework_boot_autoconfigure_ldap_LdapConnectionDetails

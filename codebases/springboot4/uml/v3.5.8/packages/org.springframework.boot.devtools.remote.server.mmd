@@ -1,0 +1,115 @@
+classDiagram
+  class java_org_springframework_boot_devtools_remote_server_AccessManager["AccessManager"] {
+    <<interface>>
+    ~PERMIT_ALL : AccessManager
+    ~isAllowed(request: ServerHttpRequest) boolean
+  }
+  class java_org_springframework_boot_devtools_remote_server_Dispatcher["Dispatcher"] {
+    -accessManager : AccessManager
+    -mappers : List<HandlerMapper>
+    +Dispatcher(accessManager: AccessManager, mappers: Collection<HandlerMapper>)
+    -handle(handler: Handler, request: ServerHttpRequest, response: ServerHttpResponse)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse) boolean
+  }
+  class java_org_springframework_boot_devtools_remote_server_DispatcherFilter["DispatcherFilter"] {
+    -dispatcher : Dispatcher
+    +DispatcherFilter(dispatcher: Dispatcher)
+    +destroy()
+    -doFilter(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain)
+    +doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain)
+    +init(filterConfig: FilterConfig)
+  }
+  class java_org_springframework_boot_devtools_remote_server_DispatcherFilterTests["DispatcherFilterTests"] {
+    -chain : FilterChain
+    -dispatcher : Dispatcher
+    -filter : DispatcherFilter
+    ~dispatcherMustNotBeNull()
+    ~handledByDispatcher()
+    ~ignoredByDispatcher()
+    ~ignoresNotServletRequests()
+    ~setup()
+  }
+  class java_org_springframework_boot_devtools_remote_server_DispatcherTests["DispatcherTests"] {
+    -accessManager : AccessManager
+    -response : MockHttpServletResponse
+    -serverRequest : ServerHttpRequest
+    -serverResponse : ServerHttpResponse
+    ~accessManagerAllowRequest()
+    ~accessManagerMustNotBeNull()
+    ~accessManagerVetoRequest()
+    ~mappersMustNotBeNull()
+    ~ordersMappers()
+  }
+  class java_org_springframework_boot_devtools_remote_server_Handler["Handler"] {
+    <<interface>>
+    ~handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_remote_server_HandlerMapper["HandlerMapper"] {
+    <<interface>>
+    ~getHandler(request: ServerHttpRequest) Handler
+  }
+  class java_org_springframework_boot_devtools_remote_server_HttpHeaderAccessManager["HttpHeaderAccessManager"] {
+    -expectedSecret : String
+    -headerName : String
+    +HttpHeaderAccessManager(headerName: String, expectedSecret: String)
+    +isAllowed(request: ServerHttpRequest) boolean
+  }
+  class java_org_springframework_boot_devtools_remote_server_HttpHeaderAccessManagerTests["HttpHeaderAccessManagerTests"] {
+    -HEADER : String
+    -SECRET : String
+    -manager : HttpHeaderAccessManager
+    -request : MockHttpServletRequest
+    -serverRequest : ServerHttpRequest
+    ~allowsMatching()
+    ~disallowsNoSecret()
+    ~disallowsWrongHeader()
+    ~disallowsWrongSecret()
+    ~expectedSecretMustNotBeEmpty()
+    ~expectedSecretMustNotBeNull()
+    ~headerNameMustNotBeEmpty()
+    ~headerNameMustNotBeNull()
+    ~setup()
+  }
+  class java_org_springframework_boot_devtools_remote_server_HttpStatusHandler["HttpStatusHandler"] {
+    -status : HttpStatus
+    +HttpStatusHandler()
+    +HttpStatusHandler(status: HttpStatus)
+    +handle(request: ServerHttpRequest, response: ServerHttpResponse)
+  }
+  class java_org_springframework_boot_devtools_remote_server_HttpStatusHandlerTests["HttpStatusHandlerTests"] {
+    -request : ServerHttpRequest
+    -response : ServerHttpResponse
+    -servletRequest : MockHttpServletRequest
+    -servletResponse : MockHttpServletResponse
+    ~respondsOk()
+    ~respondsWithStatus()
+    ~setup()
+    ~statusMustNotBeNull()
+  }
+  class java_org_springframework_boot_devtools_remote_server_UrlHandlerMapper["UrlHandlerMapper"] {
+    -handler : Handler
+    -requestUri : String
+    +UrlHandlerMapper(url: String, handler: Handler)
+    +getHandler(request: ServerHttpRequest) Handler
+  }
+  class java_org_springframework_boot_devtools_remote_server_UrlHandlerMapperTests["UrlHandlerMapperTests"] {
+    -handler : Handler
+    ~handlesMatchedUrl()
+    ~ignoresDifferentUrl()
+    ~requestUriMustNotBeEmpty()
+    ~requestUriMustNotBeNull()
+    ~requestUrlMustStartWithSlash()
+  }
+  java_org_springframework_boot_devtools_remote_server_AccessManager --> java_org_springframework_boot_devtools_remote_server_AccessManager : PERMIT_ALL
+  java_org_springframework_boot_devtools_remote_server_Dispatcher --> java_org_springframework_boot_devtools_remote_server_AccessManager : accessManager
+  java_org_springframework_boot_devtools_remote_server_Dispatcher --> java_org_springframework_boot_devtools_remote_server_HandlerMapper : mappers
+  java_org_springframework_boot_devtools_remote_server_DispatcherFilter --> java_org_springframework_boot_devtools_remote_server_Dispatcher : dispatcher
+  java_org_springframework_boot_devtools_remote_server_DispatcherFilterTests --> java_org_springframework_boot_devtools_remote_server_Dispatcher : dispatcher
+  java_org_springframework_boot_devtools_remote_server_DispatcherFilterTests --> java_org_springframework_boot_devtools_remote_server_DispatcherFilter : filter
+  java_org_springframework_boot_devtools_remote_server_DispatcherTests --> java_org_springframework_boot_devtools_remote_server_AccessManager : accessManager
+  java_org_springframework_boot_devtools_remote_server_HttpHeaderAccessManager ..|> java_org_springframework_boot_devtools_remote_server_AccessManager
+  java_org_springframework_boot_devtools_remote_server_HttpHeaderAccessManagerTests --> java_org_springframework_boot_devtools_remote_server_HttpHeaderAccessManager : manager
+  java_org_springframework_boot_devtools_remote_server_HttpStatusHandler ..|> java_org_springframework_boot_devtools_remote_server_Handler
+  java_org_springframework_boot_devtools_remote_server_UrlHandlerMapper --> java_org_springframework_boot_devtools_remote_server_Handler : handler
+  java_org_springframework_boot_devtools_remote_server_UrlHandlerMapper ..|> java_org_springframework_boot_devtools_remote_server_HandlerMapper
+  java_org_springframework_boot_devtools_remote_server_UrlHandlerMapperTests --> java_org_springframework_boot_devtools_remote_server_Handler : handler

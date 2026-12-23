@@ -1,0 +1,1706 @@
+classDiagram
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListener["AnsiOutputApplicationListener"] {
+    +getOrder() int
+    +onApplicationEvent(event: ApplicationEnvironmentPreparedEvent)
+  }
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListenerTests["AnsiOutputApplicationListenerTests"] {
+    -context : ConfigurableApplicationContext
+    ~cleanUp()
+    ~disabled()
+    ~disabledViaApplicationProperties()
+    ~enabled()
+    ~resetAnsi()
+  }
+  class java_org_springframework_boot_context_config_AnsiOutputApplicationListenerTests_Config["AnsiOutputApplicationListenerTests.Config"]
+  class java_org_springframework_boot_context_config_ConfigData["ConfigData"] {
+    +EMPTY : ConfigData
+    -propertySourceOptions : PropertySourceOptions
+    -propertySources : List<PropertySource<?>>
+    +ConfigData(propertySources: Collection<? extends PropertySource<?>>)
+    +ConfigData(propertySources: Collection<? extends PropertySource<?>>, propertySourceOptions: PropertySourceOptions)
+    +getOptions(propertySource: PropertySource<?>) Options
+    +getPropertySources() List<PropertySource<?>>
+  }
+  class java_org_springframework_boot_context_config_ConfigData_AlwaysPropertySourceOptions["ConfigData.AlwaysPropertySourceOptions"] {
+    -options : Options
+    ~AlwaysPropertySourceOptions(options: Options)
+    +get(propertySource: PropertySource<?>) Options
+  }
+  class java_org_springframework_boot_context_config_ConfigData_Option["ConfigData.Option"]
+  class java_org_springframework_boot_context_config_ConfigData_Options["ConfigData.Options"] {
+    +NONE : Options
+    -options : Set<Option>
+    -Options(options: Set<Option>)
+    ~asSet() Set<Option>
+    +contains(option: Option) boolean
+    -copy(processor: Consumer<EnumSet<Option>>) Options
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +of() Options
+    +toString() String
+    +with(option: Option) Options
+    +without(option: Option) Options
+  }
+  class java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions["ConfigData.PropertySourceOptions"] {
+    <<interface>>
+    ~ALWAYS_NONE : PropertySourceOptions
+    ~always() PropertySourceOptions
+    ~always(options: Options) PropertySourceOptions
+    ~get(propertySource: PropertySource<?>) Options
+  }
+  class java_org_springframework_boot_context_config_ConfigDataActivationContext["ConfigDataActivationContext"] {
+    -cloudPlatform : CloudPlatform
+    -profiles : Profiles
+    ~ConfigDataActivationContext(cloudPlatform: CloudPlatform, profiles: Profiles)
+    ~ConfigDataActivationContext(environment: Environment, binder: Binder)
+    -deduceCloudPlatform(environment: Environment, binder: Binder) CloudPlatform
+    ~getCloudPlatform() CloudPlatform
+    ~getProfiles() Profiles
+    +toString() String
+    ~withProfiles(profiles: Profiles) ConfigDataActivationContext
+  }
+  class java_org_springframework_boot_context_config_ConfigDataActivationContextTests["ConfigDataActivationContextTests"] {
+    -createKubernetesEnvironment() MockEnvironment
+    ~getCloudPlatformWhenCloudPropertyHasBeenContributedDuringInitialLoadDeducesCloudPlatform()
+    ~getCloudPlatformWhenCloudPropertyInEnvironmentDeducesCloudPlatform()
+    ~getCloudPlatformWhenCloudPropertyNotPresentDeducesCloudPlatform()
+    ~getProfilesWhenWithProfilesReturnsProfiles()
+    ~getProfilesWhenWithoutProfilesReturnsNull()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironment["ConfigDataEnvironment"] {
+    ~ADDITIONAL_LOCATION_PROPERTY : String
+    -ALLOW_INACTIVE_BINDING : BinderOption[]
+    -CONFIG_DATA_LOCATION_ARRAY : Bindable<ConfigDataLocation[]>
+    ~DEFAULT_SEARCH_LOCATIONS : ConfigDataLocation[]
+    -DENY_INACTIVE_BINDING : BinderOption[]
+    -EMPTY_LOCATIONS : ConfigDataLocation[]
+    ~IMPORT_PROPERTY : String
+    ~LOCATION_PROPERTY : String
+    ~ON_NOT_FOUND_PROPERTY : String
+    -STRING_LIST : Bindable<List<String>>
+    -additionalProfiles : Collection<String>
+    -bootstrapContext : ConfigurableBootstrapContext
+    -contributors : ConfigDataEnvironmentContributors
+    -environment : ConfigurableEnvironment
+    -environmentUpdateListener : ConfigDataEnvironmentUpdateListener
+    -loaders : ConfigDataLoaders
+    -logFactory : DeferredLogFactory
+    -logger : Log
+    -notFoundAction : ConfigDataNotFoundAction
+    -resolvers : ConfigDataLocationResolvers
+    ~ConfigDataEnvironment(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, additionalProfiles: Collection<String>, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    -addInitialImportContributors(initialContributors: List<ConfigDataEnvironmentContributor>, locations: ConfigDataLocation[])
+    -applyContributor(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext, propertySources: MutablePropertySources)
+    -applyToEnvironment(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext, loadedLocations: Set<ConfigDataLocation>, optionalLocations: Set<ConfigDataLocation>)
+    -bindLocations(binder: Binder, propertyName: String, other: ConfigDataLocation[]) ConfigDataLocation[]
+    -checkForInvalidProperties(contributors: ConfigDataEnvironmentContributors)
+    -checkMandatoryLocations(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext, loadedLocations: Set<ConfigDataLocation>, optionalLocations: Set<ConfigDataLocation>)
+    -createActivationContext(initialBinder: Binder) ConfigDataActivationContext
+    #createConfigDataLocationResolvers(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, binder: Binder, resourceLoader: ResourceLoader) ConfigDataLocationResolvers
+    -createContributors(binder: Binder) ConfigDataEnvironmentContributors
+    #createContributors(contributors: List<ConfigDataEnvironmentContributor>) ConfigDataEnvironmentContributors
+    -createInitialImportContributor(location: ConfigDataLocation) ConfigDataEnvironmentContributor
+    ~getContributors() ConfigDataEnvironmentContributors
+    -getIncludedProfiles(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext) Collection<? extends String>
+    -getInitialImportContributors(binder: Binder) List<ConfigDataEnvironmentContributor>
+    -getMandatoryImports(contributor: ConfigDataEnvironmentContributor) Set<ConfigDataLocation>
+    ~processAndApply()
+    -processInitial(contributors: ConfigDataEnvironmentContributors, importer: ConfigDataImporter) ConfigDataEnvironmentContributors
+    -processWithProfiles(contributors: ConfigDataEnvironmentContributors, importer: ConfigDataImporter, activationContext: ConfigDataActivationContext) ConfigDataEnvironmentContributors
+    -processWithoutProfiles(contributors: ConfigDataEnvironmentContributors, importer: ConfigDataImporter, activationContext: ConfigDataActivationContext) ConfigDataEnvironmentContributors
+    -registerBootstrapBinder(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext)
+    -withProfiles(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext) ConfigDataActivationContext
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor["ConfigDataEnvironmentContributor"] {
+    -EMPTY_LOCATION_OPTIONS : ConfigData.Options
+    -children : Map<ImportPhase, List<ConfigDataEnvironmentContributor>>
+    -configDataOptions : ConfigData.Options
+    -configurationPropertySource : ConfigurationPropertySource
+    -conversionService : ConversionService
+    -fromProfileSpecificImport : boolean
+    -kind : Kind
+    -location : ConfigDataLocation
+    -properties : ConfigDataProperties
+    -propertySource : PropertySource<?>
+    -resource : ConfigDataResource
+    ~ConfigDataEnvironmentContributor(kind: Kind, location: ConfigDataLocation, resource: ConfigDataResource, fromProfileSpecificImport: boolean, propertySource: PropertySource<?>, configurationPropertySource: ConfigurationPropertySource, properties: ConfigDataProperties, configDataOptions: ConfigData.Options, children: Map<ImportPhase, List<ConfigDataEnvironmentContributor>>, conversionService: ConversionService)
+    -asConfigurationPropertySource(propertySource: PropertySource<?>) ConfigurationPropertySource
+    -buildToString(prefix: String, builder: StringBuilder)
+    ~getChildren(importPhase: ImportPhase) List<ConfigDataEnvironmentContributor>
+    ~getConfigurationPropertySource() ConfigurationPropertySource
+    ~getImports() List<ConfigDataLocation>
+    ~getKind() Kind
+    ~getLocation() ConfigDataLocation
+    ~getPropertySource() PropertySource<?>
+    ~getResource() ConfigDataResource
+    -hasAnyProfileSpecificChildren(contributors: List<ConfigDataEnvironmentContributor>) boolean
+    ~hasConfigDataOption(option: ConfigData.Option) boolean
+    ~hasUnprocessedImports(importPhase: ImportPhase) boolean
+    ~isActive(activationContext: ConfigDataActivationContext) boolean
+    ~isFromProfileSpecificImport() boolean
+    +iterator() Iterator<ConfigDataEnvironmentContributor>
+    -moveProfileSpecific(children: Map<ImportPhase, List<ConfigDataEnvironmentContributor>>)
+    -moveProfileSpecificChildren(contributor: ConfigDataEnvironmentContributor, removed: List<ConfigDataEnvironmentContributor>) ConfigDataEnvironmentContributor
+    ~of(contributors: List<ConfigDataEnvironmentContributor>, conversionService: ConversionService) ConfigDataEnvironmentContributor
+    ~ofEmptyLocation(location: ConfigDataLocation, profileSpecific: boolean, conversionService: ConversionService) ConfigDataEnvironmentContributor
+    ~ofExisting(propertySource: PropertySource<?>, conversionService: ConversionService) ConfigDataEnvironmentContributor
+    ~ofInitialImport(initialImport: ConfigDataLocation, conversionService: ConversionService) ConfigDataEnvironmentContributor
+    ~ofUnboundImport(location: ConfigDataLocation, resource: ConfigDataResource, profileSpecific: boolean, configData: ConfigData, propertySourceIndex: int, conversionService: ConversionService, environmentUpdateListener: ConfigDataEnvironmentUpdateListener) ConfigDataEnvironmentContributor
+    ~stream() Stream<ConfigDataEnvironmentContributor>
+    +toString() String
+    ~withBoundProperties(contributors: Iterable<ConfigDataEnvironmentContributor>, activationContext: ConfigDataActivationContext) ConfigDataEnvironmentContributor
+    ~withChildren(importPhase: ImportPhase, children: List<ConfigDataEnvironmentContributor>) ConfigDataEnvironmentContributor
+    ~withReplacement(existing: ConfigDataEnvironmentContributor, replacement: ConfigDataEnvironmentContributor) ConfigDataEnvironmentContributor
+    ~withoutConfigDataOption(option: ConfigData.Option) ConfigDataEnvironmentContributor
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ContributorIterator["ConfigDataEnvironmentContributor.ContributorIterator"] {
+    -children : Iterator<ConfigDataEnvironmentContributor>
+    -current : Iterator<ConfigDataEnvironmentContributor>
+    -next : ConfigDataEnvironmentContributor
+    -phase : ImportPhase
+    -ContributorIterator()
+    -fetchIfNecessary() ConfigDataEnvironmentContributor
+    +hasNext() boolean
+    +next() ConfigDataEnvironmentContributor
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ImportPhase["ConfigDataEnvironmentContributor.ImportPhase"] {
+    ~get(activationContext: ConfigDataActivationContext) ImportPhase
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_Kind["ConfigDataEnvironmentContributor.Kind"]
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolver["ConfigDataEnvironmentContributorPlaceholdersResolver"] {
+    -activationContext : ConfigDataActivationContext
+    -activeContributor : ConfigDataEnvironmentContributor
+    -contributors : Iterable<ConfigDataEnvironmentContributor>
+    -conversionService : ConversionService
+    -failOnResolveFromInactiveContributor : boolean
+    -helper : PropertyPlaceholderHelper
+    ~ConfigDataEnvironmentContributorPlaceholdersResolver(contributors: Iterable<ConfigDataEnvironmentContributor>, activationContext: ConfigDataActivationContext, activeContributor: ConfigDataEnvironmentContributor, failOnResolveFromInactiveContributor: boolean, conversionService: ConversionService)
+    -convertValueIfNecessary(value: Object) String
+    -isActive(contributor: ConfigDataEnvironmentContributor) boolean
+    -resolvePlaceholder(placeholder: String) String
+    +resolvePlaceholders(value: Object) Object
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolverTests["ConfigDataEnvironmentContributorPlaceholdersResolverTests"] {
+    -conversionService : ConversionService
+    -propertyNameAndOriginOf(propertyName: String, origin: String) Consumer<InactiveConfigDataAccessException>
+    ~resolvePlaceholderWhenFoundInInactiveAndIgnoringReturnsResolved()
+    ~resolvePlaceholdersWhenFoundInInactiveThrowsException()
+    ~resolvePlaceholdersWhenFoundReturnsFirstMatch()
+    ~resolvePlaceholdersWhenNotFoundReturnsOriginal()
+    ~resolvePlaceholdersWhenNotStringReturnsResolved()
+    ~shouldUseConversionService()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolverTests_CustomValue["ConfigDataEnvironmentContributorPlaceholdersResolverTests.CustomValue"]
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolverTests_TestConfigDataEnvironmentContributor["ConfigDataEnvironmentContributorPlaceholdersResolverTests.TestConfigDataEnvironmentContributor"] {
+    -active : boolean
+    #TestConfigDataEnvironmentContributor(propertySource: PropertySource<?>, active: boolean, conversionService: ConversionService)
+    ~isActive(activationContext: ConfigDataActivationContext) boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolverTests_TestPropertySource["ConfigDataEnvironmentContributorPlaceholdersResolverTests.TestPropertySource"] {
+    ~TestPropertySource(name: String, key: String, value: String)
+    ~TestPropertySource(name: String, source: Map<String, Object>)
+    +getOrigin(key: String) Origin
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorTests["ConfigDataEnvironmentContributorTests"] {
+    -TEST_LOCATION : ConfigDataLocation
+    -activationContext : ConfigDataActivationContext
+    -conversionService : ConversionService
+    -asLocationsList(iterator: Iterator<ConfigDataEnvironmentContributor>) List<String>
+    ~bindCreatesImportedContributor()
+    ~bindWhenConfigDataHasIgnoreImportsOptionsCreatesImportedContributorWithoutImports()
+    -createBoundContributor(location: String) ConfigDataEnvironmentContributor
+    -createBoundContributor(resource: ConfigDataResource, configData: ConfigData, propertySourceIndex: int) ConfigDataEnvironmentContributor
+    ~getChildrenWhenHasChildrenReturnsChildren()
+    ~getChildrenWhenHasNoChildrenReturnsEmptyList()
+    ~getConfigurationPropertySourceReturnsAdaptedPropertySource()
+    ~getImportsIgnoresEmptyElements()
+    ~getImportsReturnsImports()
+    ~getImportsWhenPropertiesIsNullReturnsEmptyList()
+    ~getKindReturnsKind()
+    -getLocationName(contributor: ConfigDataEnvironmentContributor) String
+    ~getLocationReturnsLocation()
+    ~getPropertySourceReturnsPropertySource()
+    ~hasUnprocessedImportsWhenHasChildrenForPhaseReturnsFalse()
+    ~hasUnprocessedImportsWhenHasNoChildrenForPhaseReturnsTrue()
+    ~hasUnprocessedImportsWhenNoImportsReturnsFalse()
+    ~isActiveWhenPropertiesIsActiveReturnsTrue()
+    ~isActiveWhenPropertiesIsNotActiveReturnsFalse()
+    ~isActiveWhenPropertiesIsNullReturnsTrue()
+    ~iteratorWhenSingleContributorReturnsSingletonIterator()
+    ~iteratorWhenTypicalStructureReturnsCorrectlyOrderedIterator()
+    ~ofCreatesRootContributor()
+    ~ofExistingCreatesExistingContributor()
+    ~ofInitialImportCreatedInitialImportContributor()
+    ~ofUnboundImportCreatesImportedContributor()
+    ~streamReturnsStream()
+    ~withBoundPropertiesWhenIgnoringImportsAndNothingBound()
+    ~withChildrenAfterProfileActivationMovesProfileSpecificChildren()
+    ~withChildrenReturnsNewInstanceWithChildren()
+    ~withReplacementReplacesChild()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorTests_TestResource["ConfigDataEnvironmentContributorTests.TestResource"] {
+    -location : String
+    ~TestResource(location: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors["ConfigDataEnvironmentContributors"] {
+    -NO_CONTRIBUTOR_FILTER : Predicate<ConfigDataEnvironmentContributor>
+    -bootstrapContext : ConfigurableBootstrapContext
+    -conversionService : ConversionService
+    -environmentUpdateListener : ConfigDataEnvironmentUpdateListener
+    -logger : Log
+    -root : ConfigDataEnvironmentContributor
+    ~ConfigDataEnvironmentContributors(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, contributors: List<ConfigDataEnvironmentContributor>, conversionService: ConversionService, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    -ConfigDataEnvironmentContributors(logger: Log, bootstrapContext: ConfigurableBootstrapContext, root: ConfigDataEnvironmentContributor, conversionService: ConversionService, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    -asBinderOptionsSet() Set<BinderOption>
+    -asContributors(imported: Map<ConfigDataResolutionResult, ConfigData>) List<ConfigDataEnvironmentContributor>
+    ~getBinder(activationContext: ConfigDataActivationContext) Binder
+    ~getBinder(activationContext: ConfigDataActivationContext, filter: Predicate<ConfigDataEnvironmentContributor>) Binder
+    -getBinder(activationContext: ConfigDataActivationContext, filter: Predicate<ConfigDataEnvironmentContributor>, options: Set<BinderOption>) Binder
+    -getBinderSources(filter: Predicate<ConfigDataEnvironmentContributor>) Iterator<ConfigurationPropertySource>
+    #getBootstrapContext() ConfigurableBootstrapContext
+    -getImportedMessage(results: Set<ConfigDataResolutionResult>) CharSequence
+    -getNextToProcess(contributors: ConfigDataEnvironmentContributors, activationContext: ConfigDataActivationContext, importPhase: ImportPhase) ConfigDataEnvironmentContributor
+    ~getRoot() ConfigDataEnvironmentContributor
+    -hasConfigurationPropertySource(contributor: ConfigDataEnvironmentContributor) boolean
+    -isActiveWithUnprocessedImports(activationContext: ConfigDataActivationContext, importPhase: ImportPhase, contributor: ConfigDataEnvironmentContributor) boolean
+    +iterator() Iterator<ConfigDataEnvironmentContributor>
+    ~withProcessedImports(importer: ConfigDataImporter, activationContext: ConfigDataActivationContext) ConfigDataEnvironmentContributors
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_BinderOption["ConfigDataEnvironmentContributors.BinderOption"]
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorConfigDataLocationResolverContext["ConfigDataEnvironmentContributors.ContributorConfigDataLocationResolverContext"] {
+    -activationContext : ConfigDataActivationContext
+    -binder : Binder
+    -contributor : ConfigDataEnvironmentContributor
+    -contributors : ConfigDataEnvironmentContributors
+    ~ContributorConfigDataLocationResolverContext(contributors: ConfigDataEnvironmentContributors, contributor: ConfigDataEnvironmentContributor, activationContext: ConfigDataActivationContext)
+    +getBinder() Binder
+    +getBootstrapContext() ConfigurableBootstrapContext
+    +getParent() ConfigDataResource
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorDataLoaderContext["ConfigDataEnvironmentContributors.ContributorDataLoaderContext"] {
+    -contributors : ConfigDataEnvironmentContributors
+    ~ContributorDataLoaderContext(contributors: ConfigDataEnvironmentContributors)
+    +getBootstrapContext() ConfigurableBootstrapContext
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_InactiveSourceChecker["ConfigDataEnvironmentContributors.InactiveSourceChecker"] {
+    -activationContext : ConfigDataActivationContext
+    ~InactiveSourceChecker(activationContext: ConfigDataActivationContext)
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests["ConfigDataEnvironmentContributorsTests"] {
+    -LOCATION_1 : ConfigDataLocation
+    -LOCATION_2 : ConfigDataLocation
+    -activationContext : ConfigDataActivationContext
+    -bootstrapContext : DefaultBootstrapContext
+    -conversionService : ConversionService
+    -importer : ConfigDataImporter
+    -logFactory : DeferredLogFactory
+    -createBoundImportContributor(configData: ConfigData, propertySourceIndex: int) ConfigDataEnvironmentContributor
+    ~createCreatesWithInitialContributors()
+    ~getBinderProvidesBinder()
+    ~getBinderWhenFailOnBindToInactiveSourceWithFirstInactiveThrowsException()
+    ~getBinderWhenFailOnBindToInactiveSourceWithLastInactiveThrowsException()
+    ~getBinderWhenFailOnBindToInactiveSourceWithResolveToInactiveThrowsException()
+    ~getBinderWhenHasInactiveIgnoresInactive()
+    ~getBinderWhenHasMultipleSourcesPicksFirst()
+    ~getBinderWhenHasPlaceholderAndInactiveResolvesPlaceholderOnlyFromActive()
+    ~getBinderWhenHasPlaceholderResolvesPlaceholder()
+    ~setup()
+    ~withProcessedImportsProvidesLoaderContextWithAccessToBootstrapRegistry()
+    ~withProcessedImportsProvidesLocationResolverContextWithAccessToBinder()
+    ~withProcessedImportsProvidesLocationResolverContextWithAccessToBootstrapRegistry()
+    ~withProcessedImportsProvidesLocationResolverContextWithAccessToParent()
+    ~withProcessedImportsResolvesAndLoads()
+    ~withProcessedImportsResolvesAndLoadsChainedImports()
+    ~withProcessedImportsWhenHasNoUnprocessedImportsReturnsSameInstance()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests_TestConfigDataResource["ConfigDataEnvironmentContributorsTests.TestConfigDataResource"] {
+    -value : String
+    ~TestConfigDataResource(value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessor["ConfigDataEnvironmentPostProcessor"] {
+    +ON_LOCATION_NOT_FOUND_PROPERTY : String
+    +ORDER : int
+    -bootstrapContext : ConfigurableBootstrapContext
+    -environmentUpdateListener : ConfigDataEnvironmentUpdateListener
+    -logFactory : DeferredLogFactory
+    -logger : Log
+    +ConfigDataEnvironmentPostProcessor(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext)
+    -ConfigDataEnvironmentPostProcessor(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    +applyTo(environment: ConfigurableEnvironment)
+    +applyTo(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, bootstrapContext: ConfigurableBootstrapContext)
+    +applyTo(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, bootstrapContext: ConfigurableBootstrapContext, additionalProfiles: Collection<String>)
+    +applyTo(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, bootstrapContext: ConfigurableBootstrapContext, additionalProfiles: Collection<String>, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    ~getConfigDataEnvironment(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, additionalProfiles: Collection<String>) ConfigDataEnvironment
+    +getOrder() int
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+    ~postProcessEnvironment(environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, additionalProfiles: Collection<String>)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorBootstrapContextIntegrationTests["ConfigDataEnvironmentPostProcessorBootstrapContextIntegrationTests"] {
+    -application : SpringApplication
+    ~bootstrapsApplicationContext()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorBootstrapContextIntegrationTests_Config["ConfigDataEnvironmentPostProcessorBootstrapContextIntegrationTests.Config"]
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests["ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests"] {
+    -application : SpringApplication
+    +temp : File
+    ~setup()
+    ~testWithProfile()
+    ~testWithoutProfile()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_Loader["ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests.Loader"] {
+    +load(context: ConfigDataLoaderContext, resource: Resource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_LocationResolver["ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests.LocationResolver"] {
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<Resource>
+    +resolveProfileSpecific(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<Resource>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_Resource["ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests.Resource"] {
+    -profiles : Profiles
+    ~Resource(profiles: Profiles)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests["ConfigDataEnvironmentPostProcessorIntegrationTests"] {
+    -application : SpringApplication
+    +temp : File
+    ~clearProperties()
+    ~invalidProfileActivePropertyThrowsException()
+    ~invalidProfileIncludePropertyThrowsException()
+    ~loadWhenCustomDefaultProfileAndActiveFromPreviousSourceDoesNotActivateDefault()
+    ~loadWhenHasConfigLocationAsFile()
+    ~loadWhenHasRelativeConfigLocationUsesFileLocation()
+    ~loadWhenHasWhitespaceTrims()
+    ~loadWhenProfileInMultiDocumentFilesLoadsExpectedProperties()
+    -matchingPropertySource(sourceName: String) Condition<ConfigurableEnvironment>
+    ~runLoadsApplicationPropertiesOnClasspath()
+    ~runLoadsApplicationYamlOnClasspath()
+    ~runLoadsFileWithCustomName()
+    ~runWhenActiveProfilesCanBeConfiguredUsingPlaceholdersResolvedAgainstTheEnvironmentLoadsExpectedProperties()
+    ~runWhenActiveProfilesDoesNotLoadDefault()
+    ~runWhenAdditionalLocationAndLocationLoadsWithAdditionalTakingPrecedenceOverConfigured()
+    ~runWhenConfigLocationHasMandatoryDirectoryThatDoesntExistThrowsException()
+    ~runWhenConfigLocationHasNonOptionalEmptyFileDirectoryDoesNotThrowException()
+    ~runWhenConfigLocationHasNonOptionalEmptyFileDoesNotThrowException()
+    ~runWhenConfigLocationHasNonOptionalMissingClasspathDirectoryThrowsLocationNotFoundException()
+    ~runWhenConfigLocationHasNonOptionalMissingFileDirectoryThrowsResourceNotFoundException()
+    ~runWhenConfigLocationHasOptionalMissingDirectoryContinuesToLoad()
+    ~runWhenConfigLocationHasUnknownFileExtensionFailsFast()
+    ~runWhenCustomDefaultProfileSameAsActiveFromFileActivatesProfile()
+    ~runWhenCustomDefaultPropertySourceLoadsWithoutReplacingCustomSource()
+    ~runWhenDuplicateProfileSetProgrammaticallyAndViaPropertyLoadsWithProfiles()
+    ~runWhenHasActiveProfileConfigurationInMultiDocumentFileLoadsInExpectedOrder()
+    ~runWhenHasActiveProfilesFromDefaultPropertiesAndFileLoadsWithActiveProfilesFromFileTakingPrecedence()
+    ~runWhenHasActiveProfilesFromMultipleAdditionalLocationsWithOneSwitchedOffLoadsExpectedProperties()
+    ~runWhenHasActiveProfilesFromMultipleLocationsActivatesProfileFromOneLocation()
+    ~runWhenHasAdditionalLocationLoadsWithAdditionalTakingPrecedenceOverDefaultLocation()
+    ~runWhenHasAndProfileExpressionLoadsExpectedProperties()
+    ~runWhenHasCommandLinePropertiesLoadsWithCommandLineTakingPrecedence()
+    ~runWhenHasComplexProfileExpressionsLoadsExpectedProperties()
+    ~runWhenHasCustomDefaultProfileLoadsDefaultProfileFile()
+    ~runWhenHasCustomSpringConfigLocationLoadsAllFromSpecifiedLocation()
+    ~runWhenHasDefaultPropertiesIncludesDefaultPropertiesLast()
+    ~runWhenHasDefaultPropertiesWithConfigNameLoadsExpectedProperties()
+    ~runWhenHasFilesInRootAndConfigWithProfiles()
+    ~runWhenHasIncludedProfilesActivatesProfiles()
+    ~runWhenHasIncludedProfilesWithListSyntaxWithProfileSpecificDocumentThrowsException()
+    ~runWhenHasIncludedProfilesWithPlaceholderActivatesProfiles()
+    ~runWhenHasIncludedProfilesWithProfileSpecificDocumentThrowsException()
+    ~runWhenHasLocalFileLoadsWithLocalFileTakingPrecedenceOverClasspath()
+    ~runWhenHasNegatedProfilesLoadsExpectedProperties()
+    ~runWhenHasNegatedProfilesWithProfileActiveLoadsExpectedProperties()
+    ~runWhenHasNonOptionalImportAndIgnoreNotFoundPropertyDoesNotThrowException()
+    ~runWhenHasNonOptionalImportThrowsException()
+    ~runWhenHasProfileSpecificFileWithActiveOnProfileProperty()
+    ~runWhenHasProfileSpecificImportWithCustomImportResolvesProfileSpecific()
+    ~runWhenHasProfileSpecificImportWithImportImportsSecondProfileSpecificFile()
+    ~runWhenHasPropertyInEarlierDocumentLoads()
+    ~runWhenHasPropertyInEarlierProfileDocumentThrowsException()
+    ~runWhenHasPropertyInProfileDocumentThrowsException()
+    ~runWhenHasSystemPropertyLoadsWithSystemPropertyTakingPrecedence()
+    ~runWhenHasWildcardLocationLoadsFromAllMatchingLocations()
+    ~runWhenHasYamlWithCommaSeparatedMultipleProfilesLoadsExpectedProperties()
+    ~runWhenHasYamlWithListProfilesLoadsExpectedProperties()
+    ~runWhenImportFromEarlierDocumentUsesPlaceholder()
+    ~runWhenImportUsesPlaceholder()
+    ~runWhenImportWithProfileVariantAndDirectProfileImportOrdersPropertySourcesCorrectly()
+    ~runWhenImportWithProfileVariantOrdersPropertySourcesCorrectly()
+    ~runWhenImportingIncludesParentOrigin()
+    ~runWhenMandatoryWildcardDirectoryHasEmptyDirectoryDoesNotThrowException()
+    ~runWhenMandatoryWildcardDirectoryHasNoSubdirectoriesThrows()
+    ~runWhenMandatoryWildcardFileDoesNotExistThrowsException()
+    ~runWhenMultipleActiveProfilesWithMultiDocumentFilesLoadsInOrderOfDocument()
+    ~runWhenMultipleAdditionalLocationsLoadsWithLastWinning()
+    ~runWhenMultipleCustomNamesLoadsEachName()
+    ~runWhenNoActiveProfilesLoadsDefaultProfileFile()
+    ~runWhenOneCustomOptionalLocationDoesNotExistLoadsOthers()
+    ~runWhenOptionalWildcardDirectoryDoesNotExistDoesNotThrowException()
+    ~runWhenOptionalWildcardDirectoryHasNoSubdirectoriesDoesNotThrow()
+    ~runWhenOptionalWildcardFileDoesNotExistDoesNotThrowException()
+    ~runWhenProfileActivatedViaSystemEnvironmentVariableWithPrefix()
+    ~runWhenProfileExpressionsDoNotMatchLoadsExpectedProperties()
+    ~runWhenProfilePropertiesUsedInPlaceholdersLoadsWithResolvedPlaceholders()
+    ~runWhenProfileSpecificMandatoryLocationDoesNotExistShouldFailWhenProfileActive()
+    ~runWhenProfileSpecificMandatoryLocationDoesNotExistShouldNotFail()
+    ~runWhenProfilesActivatedViaBracketNotationSetsProfiles()
+    ~runWhenProfilesPresentBeforeConfigFileProcessingAugmentsProfileActivatedByConfigFile()
+    ~runWhenProgrammaticallySetProfilesLoadsWithSetProfilesTakePrecedenceOverDefaultProfile()
+    ~runWhenPropertiesAndYamlShouldPreferProperties()
+    ~runWhenPropertiesFromCustomPropertySourceLoaderShouldLoadFromCustomSource()
+    ~runWhenResolvedIsOptionalDoesNotThrowException()
+    ~runWhenTwoProfilesSetProgrammaticallyLoadsWithPreservedProfileOrder()
+    ~runWhenUsingCustomResourceLoader()
+    ~runWhenUsingInvalidPropertyThrowsException()
+    ~setup()
+    ~unvalidatedProfileProperties()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_Config["ConfigDataEnvironmentPostProcessorIntegrationTests.Config"]
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_Loader["ConfigDataEnvironmentPostProcessorIntegrationTests.Loader"] {
+    +load(context: ConfigDataLoaderContext, resource: TestConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_LocationResolver["ConfigDataEnvironmentPostProcessorIntegrationTests.LocationResolver"] {
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<TestConfigDataResource>
+    +resolveProfileSpecific(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: org.springframework.boot.context.config.Profiles) List<TestConfigDataResource>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_TestConfigDataResource["ConfigDataEnvironmentPostProcessorIntegrationTests.TestConfigDataResource"] {
+    -location : ConfigDataLocation
+    -profileSpecific : boolean
+    ~TestConfigDataResource(location: ConfigDataLocation, profileSpecific: boolean)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    ~isProfileSpecific() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorTests["ConfigDataEnvironmentPostProcessorTests"] {
+    -application : SpringApplication
+    -configDataEnvironment : ConfigDataEnvironment
+    -environment : TestApplicationEnvironment
+    -postProcessor : ConfigDataEnvironmentPostProcessor
+    ~applyToAppliesPostProcessing()
+    ~applyToCanOverrideConfigDataOptions()
+    -hasDevProfile(resource: ConfigDataResource) boolean
+    ~postProcessEnvironmentWhenCustomLoaderUsesSpecifiedLoaderInstance()
+    ~postProcessEnvironmentWhenHasAdditionalProfilesOnSpringApplicationUsesAdditionalProfiles()
+    ~postProcessEnvironmentWhenNoActiveProfiles()
+    ~postProcessEnvironmentWhenNoLoaderCreatesDefaultLoaderInstance()
+    -setupMocksAndSpies()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentTests["ConfigDataEnvironmentTests"] {
+    -additionalProfiles : Collection<String>
+    -bootstrapContext : DefaultBootstrapContext
+    -conversionService : ConversionService
+    -environment : MockApplicationEnvironment
+    -logFactory : DeferredLogFactory
+    -resourceLoader : ResourceLoader
+    ~configDataLoadersAreLoadedUsingClassLoaderFromResourceLoader()
+    ~createCreatesContributorsBasedOnExistingSources()
+    ~createCreatesInitialImportContributorsInCorrectOrder()
+    ~createExposesEnvironmentBinderToConfigDataLocationResolvers()
+    ~createWhenHasDefaultPropertySourceMovesItToLastContributor()
+    -getConfigLocation(info: TestInfo) String
+    ~processAndApplyAddsImportedSourceToEnvironment()
+    ~processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributors(info: TestInfo)
+    ~processAndApplyDoesNotSetProfilesFromIgnoreProfilesContributorsWhenNoProfilesActive(info: TestInfo)
+    ~processAndApplyIncludesProfilesFromSpringProfilesInclude(property: String, info: TestInfo)
+    ~processAndApplyMovesDefaultPropertySourceToLast(info: TestInfo)
+    ~processAndApplyOnlyAddsActiveContributors()
+    ~processAndApplySetsActiveProfiles()
+    ~processAndApplySetsActiveProfilesAndProfileGroups()
+    ~processAndApplySetsDefaultProfiles(info: TestInfo)
+    ~processAndApplyWhenHasInvalidPropertyThrowsException()
+    ~processAndApplyWhenHasListenerCallsOnPropertySourceAdded(info: TestInfo)
+    ~processAndApplyWhenHasListenerCallsOnSetProfiles(info: TestInfo)
+    ~processAndApplyWhenHasProfileIncludeInProfileSpecificDocumentThrowsException(property: String, info: TestInfo)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentTests_SeparateClassLoaderConfigDataLoader["ConfigDataEnvironmentTests.SeparateClassLoaderConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentTests_TestConfigDataEnvironment["ConfigDataEnvironmentTests.TestConfigDataEnvironment"] {
+    -configDataLocationResolversBinder : Binder
+    ~TestConfigDataEnvironment(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, environment: ConfigurableEnvironment, resourceLoader: ResourceLoader, additionalProfiles: Collection<String>, environmentUpdateListener: ConfigDataEnvironmentUpdateListener)
+    #createConfigDataLocationResolvers(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, binder: Binder, resourceLoader: ResourceLoader) ConfigDataLocationResolvers
+    ~getConfigDataLocationResolversBinder() Binder
+  }
+  class java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener["ConfigDataEnvironmentUpdateListener"] {
+    <<interface>>
+    ~NONE : ConfigDataEnvironmentUpdateListener
+    ~onConfigDataOptions(configData: ConfigData, propertySource: PropertySource<?>, options: Options) ConfigData.Options
+    ~onPropertySourceAdded(propertySource: PropertySource<?>, location: ConfigDataLocation, resource: ConfigDataResource)
+    ~onSetProfiles(profiles: Profiles)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataException["ConfigDataException"] {
+    <<abstract>>
+    #ConfigDataException(message: String, cause: Throwable)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataImporter["ConfigDataImporter"] {
+    -loaded : Set<ConfigDataResource>
+    -loadedLocations : Set<ConfigDataLocation>
+    -loaders : ConfigDataLoaders
+    -logger : Log
+    -notFoundAction : ConfigDataNotFoundAction
+    -optionalLocations : Set<ConfigDataLocation>
+    -resolvers : ConfigDataLocationResolvers
+    ~ConfigDataImporter(logFactory: DeferredLogFactory, notFoundAction: ConfigDataNotFoundAction, resolvers: ConfigDataLocationResolvers, loaders: ConfigDataLoaders)
+    ~getLoadedLocations() Set<ConfigDataLocation>
+    -getNotFoundAction(location: ConfigDataLocation, resource: ConfigDataResource) ConfigDataNotFoundAction
+    ~getOptionalLocations() Set<ConfigDataLocation>
+    -handle(ex: ConfigDataNotFoundException, location: ConfigDataLocation, resource: ConfigDataResource)
+    -load(loaderContext: ConfigDataLoaderContext, candidates: List<ConfigDataResolutionResult>) Map<ConfigDataResolutionResult, ConfigData>
+    -resolve(locationResolverContext: ConfigDataLocationResolverContext, profiles: Profiles, location: ConfigDataLocation) List<ConfigDataResolutionResult>
+    -resolve(locationResolverContext: ConfigDataLocationResolverContext, profiles: Profiles, locations: List<ConfigDataLocation>) List<ConfigDataResolutionResult>
+    ~resolveAndLoad(activationContext: ConfigDataActivationContext, locationResolverContext: ConfigDataLocationResolverContext, loaderContext: ConfigDataLoaderContext, locations: List<ConfigDataLocation>) Map<ConfigDataResolutionResult, ConfigData>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataImporterTests["ConfigDataImporterTests"] {
+    -activationContext : ConfigDataActivationContext
+    -binder : Binder
+    -loaderContext : ConfigDataLoaderContext
+    -loaders : ConfigDataLoaders
+    -locationResolverContext : ConfigDataLocationResolverContext
+    -logFactory : DeferredLogFactory
+    -profiles : Profiles
+    -resolvers : ConfigDataLocationResolvers
+    ~loadImportsResolvesAndLoadsLocations()
+    ~loadImportsWhenAlreadyImportedLocationSkipsLoad()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataImporterTests_TestResource["ConfigDataImporterTests.TestResource"] {
+    -name : String
+    ~TestResource(name: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoader["ConfigDataLoader"] {
+    <<interface>>
+    ~isLoadable(context: ConfigDataLoaderContext, resource: R) boolean
+    ~load(context: ConfigDataLoaderContext, resource: R) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoaderContext["ConfigDataLoaderContext"] {
+    <<interface>>
+    ~getBootstrapContext() ConfigurableBootstrapContext
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoaderTests["ConfigDataLoaderTests"] {
+    -context : ConfigDataLoaderContext
+    -loader : TestConfigDataLoader
+    ~isLoadableAlwaysReturnsTrue()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoaderTests_TestConfigDataLoader["ConfigDataLoaderTests.TestConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: TestConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoaderTests_TestConfigDataResource["ConfigDataLoaderTests.TestConfigDataResource"]
+  class java_org_springframework_boot_context_config_ConfigDataLoaders["ConfigDataLoaders"] {
+    -loaders : List<ConfigDataLoader>
+    -logger : Log
+    -resourceTypes : List<Class<?>>
+    ~ConfigDataLoaders(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, springFactoriesLoader: SpringFactoriesLoader)
+    -getLoader(context: ConfigDataLoaderContext, resource: R) ConfigDataLoader<R>
+    -getResourceType(loader: ConfigDataLoader<?>) Class<?>
+    -getResourceTypes(loaders: List<ConfigDataLoader>) List<Class<?>>
+    ~load(context: ConfigDataLoaderContext, resource: R) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests["ConfigDataLoadersTests"] {
+    -bootstrapContext : DefaultBootstrapContext
+    -context : ConfigDataLoaderContext
+    -logFactory : DeferredLogFactory
+    -tempDir : File
+    -containsValidDeferredLogFactoryConfigDataLoader(list: List<?>)
+    -createConfigData(loader: ConfigDataLoader<?>, resource: ConfigDataResource) ConfigData
+    ~createWhenLoaderHasBootstrapParametersInjectsBootstrapContext()
+    ~createWhenLoaderHasDeferredLogFactoryParameterInjectsDeferredLogFactory()
+    ~createWhenLoaderHasLogParameterThrowsException()
+    -getLoader(loaded: ConfigData) ConfigDataLoader<?>
+    ~loadWhenGenericTypeDoesNotMatchSkipsLoader()
+    ~loadWhenMultipleLoadersSupportLocationThrowsException()
+    ~loadWhenNoLoaderSupportsLocationThrowsException()
+    ~loadWhenSingleLoaderSupportsLocationReturnsLoadedConfigData()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_AnotherConfigDataLoader["ConfigDataLoadersTests.AnotherConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_BootstrappingConfigDataLoader["ConfigDataLoadersTests.BootstrappingConfigDataLoader"] {
+    ~BootstrappingConfigDataLoader(configurableBootstrapContext: ConfigurableBootstrapContext, bootstrapRegistry: BootstrapRegistry, bootstrapContext: BootstrapContext)
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_DeferredLogFactoryConfigDataLoader["ConfigDataLoadersTests.DeferredLogFactoryConfigDataLoader"] {
+    -logFactory : DeferredLogFactory
+    ~DeferredLogFactoryConfigDataLoader(logFactory: DeferredLogFactory)
+    ~getLogFactory() DeferredLogFactory
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_LogConfigDataLoader["ConfigDataLoadersTests.LogConfigDataLoader"] {
+    ~logger : Log
+    ~LogConfigDataLoader(logger: Log)
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_NonLoadableConfigDataLoader["ConfigDataLoadersTests.NonLoadableConfigDataLoader"] {
+    +isLoadable(context: ConfigDataLoaderContext, resource: ConfigDataResource) boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_OtherConfigDataLoader["ConfigDataLoadersTests.OtherConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, location: OtherConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_OtherConfigDataResource["ConfigDataLoadersTests.OtherConfigDataResource"]
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_SpecificConfigDataLoader["ConfigDataLoadersTests.SpecificConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, location: TestConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_TestConfigDataLoader["ConfigDataLoadersTests.TestConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: ConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLoadersTests_TestConfigDataResource["ConfigDataLoadersTests.TestConfigDataResource"] {
+    -value : String
+    ~TestConfigDataResource(value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocation["ConfigDataLocation"] {
+    +OPTIONAL_PREFIX : String
+    -optional : boolean
+    -origin : Origin
+    -value : String
+    -ConfigDataLocation(optional: boolean, value: String, origin: Origin)
+    +equals(obj: Object) boolean
+    +getNonPrefixedValue(prefix: String) String
+    +getOrigin() Origin
+    +getValue() String
+    +hasPrefix(prefix: String) boolean
+    +hashCode() int
+    +isOptional() boolean
+    +of(location: String) ConfigDataLocation
+    +split() ConfigDataLocation[]
+    +split(delimiter: String) ConfigDataLocation[]
+    +toString() String
+    ~withOrigin(origin: Origin) ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationBindHandler["ConfigDataLocationBindHandler"] {
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+    -withOrigin(context: BindContext, result: ConfigDataLocation) ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationBindHandlerTests["ConfigDataLocationBindHandlerTests"] {
+    -ARRAY : Bindable<ConfigDataLocation[]>
+    -VALUE_OBJECT : Bindable<ValueObject>
+    -handler : ConfigDataLocationBindHandler
+    ~bindToArrayFromCommaStringPropertyIgnoresEmptyElements()
+    ~bindToArrayFromCommaStringPropertySetsOrigin()
+    ~bindToArrayFromIndexedPropertiesSetsOrigin()
+    ~bindToValueObjectFromCommaStringPropertyIgnoresEmptyElements()
+    ~bindToValueObjectFromCommaStringPropertySetsOrigin()
+    ~bindToValueObjectFromIndexedPropertiesSetsOrigin()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationBindHandlerTests_ValueObject["ConfigDataLocationBindHandlerTests.ValueObject"] {
+    -locations : List<ConfigDataLocation>
+    ~ValueObject(locations: List<ConfigDataLocation>)
+    ~getLocation(index: int) ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationNotFoundException["ConfigDataLocationNotFoundException"] {
+    -location : ConfigDataLocation
+    +ConfigDataLocationNotFoundException(location: ConfigDataLocation)
+    +ConfigDataLocationNotFoundException(location: ConfigDataLocation, cause: Throwable)
+    +ConfigDataLocationNotFoundException(location: ConfigDataLocation, message: String, cause: Throwable)
+    +getLocation() ConfigDataLocation
+    -getMessage(location: ConfigDataLocation) String
+    +getOrigin() Origin
+    +getReferenceDescription() String
+    -getReferenceDescription(location: ConfigDataLocation) String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationNotFoundExceptionTests["ConfigDataLocationNotFoundExceptionTests"] {
+    -exception : ConfigDataLocationNotFoundException
+    -location : ConfigDataLocation
+    -origin : Origin
+    ~createWhenLocationIsNullThrowsException()
+    ~getLocationReturnsLocation()
+    ~getMessageReturnsMessage()
+    ~getOriginReturnsLocationOrigin()
+    ~getReferenceDescriptionReturnsLocationString()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolver["ConfigDataLocationResolver"] {
+    <<interface>>
+    ~isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    ~resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<R>
+    ~resolveProfileSpecific(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<R>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolverContext["ConfigDataLocationResolverContext"] {
+    <<interface>>
+    ~getBinder() Binder
+    ~getBootstrapContext() ConfigurableBootstrapContext
+    ~getParent() ConfigDataResource
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolverTests["ConfigDataLocationResolverTests"] {
+    -context : ConfigDataLocationResolverContext
+    -resolver : ConfigDataLocationResolver<?>
+    ~resolveProfileSpecificReturnsEmptyList()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolverTests_TestConfigDataLocationResolver["ConfigDataLocationResolverTests.TestConfigDataLocationResolver"] {
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<ConfigDataResource>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolvers["ConfigDataLocationResolvers"] {
+    -resolvers : List<ConfigDataLocationResolver<?>>
+    ~ConfigDataLocationResolvers(logFactory: DeferredLogFactory, bootstrapContext: ConfigurableBootstrapContext, binder: Binder, resourceLoader: ResourceLoader, springFactoriesLoader: SpringFactoriesLoader)
+    ~getResolvers() List<ConfigDataLocationResolver<?>>
+    -merge(list1: List<T>, list2: List<T>) List<T>
+    -nonNullList(list: List<? extends T>) List<T>
+    -reorder(resolvers: List<ConfigDataLocationResolver>) List<ConfigDataLocationResolver<?>>
+    ~resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<ConfigDataResolutionResult>
+    -resolve(location: ConfigDataLocation, profileSpecific: boolean, resolveAction: Supplier<List<? extends ConfigDataResource>>) List<ConfigDataResolutionResult>
+    -resolve(resolver: ConfigDataLocationResolver<?>, context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<ConfigDataResolutionResult>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests["ConfigDataLocationResolversTests"] {
+    -binder : Binder
+    -bootstrapContext : DefaultBootstrapContext
+    -context : ConfigDataLocationResolverContext
+    -logFactory : DeferredLogFactory
+    -profiles : Profiles
+    -tempDir : File
+    ~createOrdersResolvers()
+    ~createWhenInjectingBinderCreatesResolver()
+    ~createWhenInjectingDeferredLogFactoryCreatesResolver()
+    ~createWhenNotInjectingBinderCreatesResolver()
+    ~createWhenResolverHasBootstrapParametersInjectsBootstrapContext()
+    ~resolveResolvesUsingFirstSupportedResolver()
+    ~resolveWhenNoResolverThrowsException()
+    ~resolveWhenOptional()
+    ~resolveWhenProfileMergesResolvedLocations()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_HighestTestResolver["ConfigDataLocationResolversTests.HighestTestResolver"]
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_LowestTestResolver["ConfigDataLocationResolversTests.LowestTestResolver"]
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_OptionalResourceTestResolver["ConfigDataLocationResolversTests.OptionalResourceTestResolver"] {
+    ~OptionalResourceTestResolver()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestBootstrappingResolver["ConfigDataLocationResolversTests.TestBootstrappingResolver"] {
+    ~TestBootstrappingResolver(configurableBootstrapContext: ConfigurableBootstrapContext, bootstrapRegistry: BootstrapRegistry, bootstrapContext: BootstrapContext)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestBoundResolver["ConfigDataLocationResolversTests.TestBoundResolver"] {
+    -binder : Binder
+    ~TestBoundResolver(binder: Binder)
+    ~getBinder() Binder
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestConfigDataResource["ConfigDataLocationResolversTests.TestConfigDataResource"] {
+    -location : ConfigDataLocation
+    -profileSpecific : boolean
+    -resolver : TestResolver
+    ~TestConfigDataResource(optional: boolean, resolver: TestResolver, location: ConfigDataLocation, profileSpecific: boolean)
+    ~getLocation() ConfigDataLocation
+    ~getResolver() TestResolver
+    ~isProfileSpecific() boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestLogResolver["ConfigDataLocationResolversTests.TestLogResolver"] {
+    -deferredLogFactory : DeferredLogFactory
+    ~TestLogResolver(deferredLogFactory: DeferredLogFactory)
+    ~getDeferredLogFactory() DeferredLogFactory
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver["ConfigDataLocationResolversTests.TestResolver"] {
+    -optionalResource : boolean
+    ~TestResolver()
+    -TestResolver(optionalResource: boolean)
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<TestConfigDataResource>
+    +resolveProfileSpecific(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<TestConfigDataResource>
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationRuntimeHints["ConfigDataLocationRuntimeHints"] {
+    -logger : Log
+    #getExtensions(classLoader: ClassLoader) List<String>
+    #getFileNames(classLoader: ClassLoader) List<String>
+    #getLocations(classLoader: ClassLoader) List<String>
+    #getSpringFactoriesLoader(classLoader: ClassLoader) SpringFactoriesLoader
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationRuntimeHintsTests["ConfigDataLocationRuntimeHintsTests"] {
+    -includes() Consumer<ResourcePatternHints>
+    ~registerWithCustomExtension()
+    ~registerWithCustomLocation()
+    ~registerWithCustomName()
+    ~registerWithDefaultSettings()
+    ~registerWithUnknownLocationDoesNotAddHint()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationRuntimeHintsTests_TestConfigDataLocationRuntimeHints["ConfigDataLocationRuntimeHintsTests.TestConfigDataLocationRuntimeHints"] {
+    -springFactoriesLoader : MockSpringFactoriesLoader
+    ~TestConfigDataLocationRuntimeHints()
+    ~TestConfigDataLocationRuntimeHints(springFactoriesLoader: MockSpringFactoriesLoader)
+    #getSpringFactoriesLoader(classLoader: ClassLoader) SpringFactoriesLoader
+    -springFactoriesLoader() MockSpringFactoriesLoader
+  }
+  class java_org_springframework_boot_context_config_ConfigDataLocationTests["ConfigDataLocationTests"] {
+    ~equalsAndHashCode()
+    ~getNonPrefixedValueWhenNotPrefixedReturnsOriginalValue()
+    ~getNonPrefixedValueWhenPrefixedReturnsNonPrefixed()
+    ~getOriginWhenNoOriginReturnsNull()
+    ~getOriginWhenWithOriginReturnsOrigin()
+    ~getValueWhenNotPrefixedWithOptionalReturnsValue()
+    ~getValueWhenPrefixedWithOptionalReturnsValueWithoutPrefix()
+    ~hasPrefixWhenNotPrefixedReturnsFalse()
+    ~hasPrefixWhenPrefixedReturnsTrue()
+    ~isOptionalWhenNotPrefixedWithOptionalReturnsFalse()
+    ~isOptionalWhenPrefixedWithOptionalReturnsTrue()
+    ~ofReturnsLocation()
+    ~ofWhenEmptyOptionalValueReturnsNull()
+    ~ofWhenEmptyValueReturnsNull()
+    ~ofWhenNullValueReturnsNull()
+    ~splitOnCharReturnsElements()
+    ~splitWhenHasOriginReturnsElementsWithOriginSet()
+    ~splitWhenNoSemiColonReturnsSingleElement()
+    ~splitWhenSemiColonReturnsElements()
+    ~toStringReturnsOriginalString()
+    ~withOriginSetsOrigin()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundAction["ConfigDataNotFoundAction"] {
+    ~handle(logger: Log, ex: ConfigDataNotFoundException)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundException["ConfigDataNotFoundException"] {
+    <<abstract>>
+    ~ConfigDataNotFoundException(message: String, cause: Throwable)
+    +getReferenceDescription() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzer["ConfigDataNotFoundFailureAnalyzer"] {
+    #analyze(rootFailure: Throwable, cause: ConfigDataNotFoundException) FailureAnalysis
+    -getLocation(cause: ConfigDataNotFoundException) ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzerTests["ConfigDataNotFoundFailureAnalyzerTests"] {
+    -analyzer : ConfigDataNotFoundFailureAnalyzer
+    ~analyzeWhenConfigDataLocationNotFoundException()
+    ~analyzeWhenConfigDataLocationWithOriginNotFoundException()
+    ~analyzeWhenConfigDataResourceNotFoundException()
+    ~analyzeWhenConfigDataResourceWithLocationNotFoundException()
+    ~analyzeWhenOptionalConfigDataLocationNotFoundException()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzerTests_TestConfigDataResource["ConfigDataNotFoundFailureAnalyzerTests.TestConfigDataResource"] {
+    -string : String
+    ~TestConfigDataResource(string: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzerTests_TestOrigin["ConfigDataNotFoundFailureAnalyzerTests.TestOrigin"] {
+    -string : String
+    ~TestOrigin(string: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataProperties["ConfigDataProperties"] {
+    -BINDABLE_PROPERTIES : Bindable<ConfigDataProperties>
+    -NAME : ConfigurationPropertyName
+    -activate : Activate
+    -imports : List<ConfigDataLocation>
+    ~ConfigDataProperties(imports: List<ConfigDataLocation>, activate: Activate)
+    ~get(binder: Binder) ConfigDataProperties
+    ~getImports() List<ConfigDataLocation>
+    ~isActive(activationContext: ConfigDataActivationContext) boolean
+    ~withoutImports() ConfigDataProperties
+  }
+  class java_org_springframework_boot_context_config_ConfigDataProperties_Activate["ConfigDataProperties.Activate"] {
+    -onCloudPlatform : CloudPlatform
+    -onProfile : String[]
+    ~Activate(onCloudPlatform: CloudPlatform, onProfile: String[])
+    ~isActive(activationContext: ConfigDataActivationContext) boolean
+    -isActive(cloudPlatform: CloudPlatform) boolean
+    -isActive(profiles: Profiles) boolean
+    -matchesActiveProfiles(activeProfiles: Predicate<String>) boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataPropertiesRuntimeHints["ConfigDataPropertiesRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_context_config_ConfigDataPropertiesRuntimeHintsTests["ConfigDataPropertiesRuntimeHintsTests"] {
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataPropertiesTests["ConfigDataPropertiesTests"] {
+    -NO_IMPORTS : List<ConfigDataLocation>
+    -NULL_CLOUD_PLATFORM : CloudPlatform
+    -NULL_PROFILES : Profiles
+    -createTestProfiles() Profiles
+    ~getImportOriginWhenBracketListReturnsOrigin()
+    ~getImportOriginWhenCommaListReturnsOrigin()
+    ~getImportsReturnsImports()
+    ~getImportsWhenImportsAreNullReturnsEmptyList()
+    ~isActiveAgainstBoundData()
+    ~isActiveAgainstBoundDataWhenCloudPlatformDoesntMatch()
+    ~isActiveAgainstBoundDataWhenProfilesDontMatch()
+    ~isActiveAgainstBoundDataWhenProfilesMatchCommaSeparatedList()
+    ~isActiveWhenActivateIsNull()
+    ~isActiveWhenNoneCloudPlatformAgainstNullCloudPlatform()
+    ~isActiveWhenNullCloudPlatformAgainstNullCloudPlatform()
+    ~isActiveWhenNullCloudPlatformAgainstSpecificCloudPlatform()
+    ~isActiveWhenNullProfilesAgainstNullProfiles()
+    ~isActiveWhenNullProfilesAgainstSpecificProfiles()
+    ~isActiveWhenProfileExpressionAgainstSpecificProfiles()
+    ~isActiveWhenSpecificCloudPlatformAgainstDifferentSpecificCloudPlatform()
+    ~isActiveWhenSpecificCloudPlatformAgainstMatchingSpecificCloudPlatform()
+    ~isActiveWhenSpecificCloudPlatformAgainstNullCloudPlatform()
+    ~isActiveWhenSpecificProfilesAgainstMatchingSpecificProfiles()
+    ~isActiveWhenSpecificProfilesAgainstMissingSpecificProfiles()
+    ~isActiveWhenSpecificProfilesAgainstNullProfiles()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataResolutionResult["ConfigDataResolutionResult"] {
+    -location : ConfigDataLocation
+    -profileSpecific : boolean
+    -resource : ConfigDataResource
+    ~ConfigDataResolutionResult(location: ConfigDataLocation, resource: ConfigDataResource, profileSpecific: boolean)
+    ~getLocation() ConfigDataLocation
+    ~getResource() ConfigDataResource
+    ~isProfileSpecific() boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataResource["ConfigDataResource"] {
+    <<abstract>>
+    -optional : boolean
+    +ConfigDataResource()
+    #ConfigDataResource(optional: boolean)
+    ~isOptional() boolean
+  }
+  class java_org_springframework_boot_context_config_ConfigDataResourceNotFoundException["ConfigDataResourceNotFoundException"] {
+    -location : ConfigDataLocation
+    -resource : ConfigDataResource
+    +ConfigDataResourceNotFoundException(resource: ConfigDataResource)
+    +ConfigDataResourceNotFoundException(resource: ConfigDataResource, cause: Throwable)
+    -ConfigDataResourceNotFoundException(resource: ConfigDataResource, location: ConfigDataLocation, cause: Throwable)
+    +getLocation() ConfigDataLocation
+    -getMessage(resource: ConfigDataResource, location: ConfigDataLocation) String
+    +getOrigin() Origin
+    +getReferenceDescription() String
+    -getReferenceDescription(resource: ConfigDataResource, location: ConfigDataLocation) String
+    +getResource() ConfigDataResource
+    +throwIfDoesNotExist(resource: ConfigDataResource, fileToCheck: File)
+    +throwIfDoesNotExist(resource: ConfigDataResource, pathToCheck: Path)
+    +throwIfDoesNotExist(resource: ConfigDataResource, resourceToCheck: Resource)
+    -throwIfNot(resource: ConfigDataResource, check: boolean)
+    ~withLocation(location: ConfigDataLocation) ConfigDataResourceNotFoundException
+  }
+  class java_org_springframework_boot_context_config_ConfigDataResourceNotFoundExceptionTests["ConfigDataResourceNotFoundExceptionTests"] {
+    -cause : Throwable
+    -exists : File
+    -location : ConfigDataLocation
+    -missing : File
+    -resource : ConfigDataResource
+    ~temp : File
+    ~createWhenResourceIsNullThrowsException()
+    ~createWithResourceAndCauseCreatesInstance()
+    ~createWithResourceCreatesInstance()
+    ~getLocationWhenHasLocationReturnsLocation()
+    ~getLocationWhenHasNoLocationReturnsNull()
+    ~getReferenceDescriptionWhenHasLocationReturnsDescription()
+    ~getReferenceDescriptionWhenHasNoLocationReturnsDescription()
+    ~getResourceReturnsResource()
+    ~setup()
+    ~throwIfDoesNotExistWhenFileDoesNotExistThrowsException()
+    ~throwIfDoesNotExistWhenFileExistsDoesNothing()
+    ~throwIfDoesNotExistWhenPathDoesNotExistThrowsException()
+    ~throwIfDoesNotExistWhenPathExistsDoesNothing()
+    ~throwIfDoesNotExistWhenResourceDoesNotExistThrowsException()
+    ~throwIfDoesNotExistWhenResourceExistsDoesNothing()
+    ~withLocationReturnsNewInstanceWithLocation()
+  }
+  class java_org_springframework_boot_context_config_ConfigDataResourceNotFoundExceptionTests_TestConfigDataResource["ConfigDataResourceNotFoundExceptionTests.TestConfigDataResource"] {
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigDataTests["ConfigDataTests"] {
+    ~createWhenOptionsIsNullThrowsException()
+    ~createWhenPropertySourcesIsNullThrowsException()
+    ~getOptionsReturnsOptionsFromPropertySourceOptions()
+    ~getOptionsWhenOptionsSetAtConstructionAlwaysReturnsSameOptions()
+    ~getOptionsWhenPropertySourceOptionsReturnsNullReturnsNone()
+    ~getPropertySourcesReturnsCopyOfSources()
+    ~optionsNoneReturnsEmptyOptions()
+    ~optionsOfCreatesOptions()
+    ~optionsOfUsesCopyOfOptions()
+    ~optionsWithReturnsNewOptions()
+    ~optionsWithoutReturnsNewOptions()
+    ~propertySourceOptionsAlwaysReturnsSameOptionsEachTime()
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataLoader["ConfigTreeConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: ConfigTreeConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataLoaderTests["ConfigTreeConfigDataLoaderTests"] {
+    ~directory : Path
+    -loader : ConfigTreeConfigDataLoader
+    -loaderContext : ConfigDataLoaderContext
+    ~loadReturnsConfigDataWithPropertySource()
+    ~loadWhenPathDoesNotExistThrowsException()
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolver["ConfigTreeConfigDataLocationResolver"] {
+    -PREFIX : String
+    -resourceLoader : LocationResourceLoader
+    +ConfigTreeConfigDataLocationResolver(resourceLoader: ResourceLoader)
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<ConfigTreeConfigDataResource>
+    -resolve(location: String) List<ConfigTreeConfigDataResource>
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolverTests["ConfigTreeConfigDataLocationResolverTests"] {
+    -context : ConfigDataLocationResolverContext
+    -resolver : ConfigTreeConfigDataLocationResolver
+    ~temp : File
+    ~isResolvableWhenPrefixDoesNotMatchReturnsFalse()
+    ~isResolvableWhenPrefixMatchesReturnsTrue()
+    ~resolveReturnsConfigVolumeMountLocation()
+    ~resolveWildcardPattern()
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataResource["ConfigTreeConfigDataResource"] {
+    -path : Path
+    ~ConfigTreeConfigDataResource(path: Path)
+    ~ConfigTreeConfigDataResource(path: String)
+    +equals(obj: Object) boolean
+    ~getPath() Path
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_ConfigTreeConfigDataResourceTests["ConfigTreeConfigDataResourceTests"] {
+    ~constructorWhenPathIsNullThrowsException()
+    ~constructorWhenPathStringIsNullThrowsException()
+    ~equalsWhenPathIsDifferentReturnsFalse()
+    ~equalsWhenPathIsTheSameReturnsTrue()
+    ~toStringReturnsDescriptiveString()
+  }
+  class java_org_springframework_boot_context_config_FileExtensionHint["FileExtensionHint"] {
+    -NONE : FileExtensionHint
+    -PATTERN : Pattern
+    -matcher : Matcher
+    -FileExtensionHint(matcher: Matcher)
+    ~from(value: String) FileExtensionHint
+    ~isPresent() boolean
+    ~orElse(extension: String) String
+    ~removeFrom(value: String) String
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_FileExtensionHintTests["FileExtensionHintTests"] {
+    ~isPresentWhenHasHint()
+    ~isPresentWhenHasNoHint()
+    ~orElseWhenHasHint()
+    ~orElseWhenHasNoHint()
+    ~removeFromWhenHasHint()
+    ~removeFromWhenHasNoHint()
+    ~toStringWhenHasHintReturnsDotExtension()
+    ~toStringWhenHasNoHintReturnsEmpty()
+  }
+  class java_org_springframework_boot_context_config_InactiveConfigDataAccessException["InactiveConfigDataAccessException"] {
+    -location : ConfigDataResource
+    -origin : Origin
+    -propertyName : String
+    -propertySource : PropertySource<?>
+    ~InactiveConfigDataAccessException(propertySource: PropertySource<?>, location: ConfigDataResource, propertyName: String, origin: Origin)
+    +getLocation() ConfigDataResource
+    -getMessage(propertySource: PropertySource<?>, location: ConfigDataResource, propertyName: String, origin: Origin) String
+    +getOrigin() Origin
+    +getPropertyName() String
+    +getPropertySource() PropertySource<?>
+    ~throwIfPropertyFound(contributor: ConfigDataEnvironmentContributor, name: ConfigurationPropertyName)
+  }
+  class java_org_springframework_boot_context_config_InactiveConfigDataAccessExceptionTests["InactiveConfigDataAccessExceptionTests"] {
+    -origin : Origin
+    -propertyName : String
+    -propertySource : MockPropertySource
+    -resource : ConfigDataResource
+    ~createHasCorrectMessage()
+    ~createWhenNoLocationHasCorrectMessage()
+    ~createWhenNoOriginHasCorrectMessage()
+    ~getLocationReturnsLocation()
+    ~getOriginReturnsOrigin()
+    ~getPropertyNameReturnsPropertyName()
+    ~getPropertySourceReturnsPropertySource()
+    ~throwIfPropertyFoundWhenPropertyFoundThrowsException()
+    ~throwIfPropertyFoundWhenPropertyNotFoundDoesNothing()
+    ~throwIfPropertyFoundWhenSourceIsNullDoesNothing()
+  }
+  class java_org_springframework_boot_context_config_InactiveConfigDataAccessExceptionTests_TestConfigDataResource["InactiveConfigDataAccessExceptionTests.TestConfigDataResource"] {
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_InvalidConfigDataPropertyException["InvalidConfigDataPropertyException"] {
+    -ERRORS : Map<ConfigurationPropertyName, ConfigurationPropertyName>
+    -PROFILE_SPECIFIC_ERRORS : Set<ConfigurationPropertyName>
+    -location : ConfigDataResource
+    -property : ConfigurationProperty
+    -replacement : ConfigurationPropertyName
+    ~InvalidConfigDataPropertyException(property: ConfigurationProperty, profileSpecific: boolean, replacement: ConfigurationPropertyName, location: ConfigDataResource)
+    +getLocation() ConfigDataResource
+    -getMessage(property: ConfigurationProperty, profileSpecific: boolean, replacement: ConfigurationPropertyName, location: ConfigDataResource) String
+    +getProperty() ConfigurationProperty
+    +getReplacement() ConfigurationPropertyName
+    ~throwIfPropertyFound(contributor: ConfigDataEnvironmentContributor)
+  }
+  class java_org_springframework_boot_context_config_InvalidConfigDataPropertyExceptionTests["InvalidConfigDataPropertyExceptionTests"] {
+    -conversionService : ConversionService
+    -invalid : ConfigurationPropertyName
+    -property : ConfigurationProperty
+    -replacement : ConfigurationPropertyName
+    -resource : ConfigDataResource
+    ~createHasCorrectMessage()
+    -createInvalidProfileSpecificPropertyContributor(name: String) ConfigDataEnvironmentContributor
+    ~createWhenNoLocationHasCorrectMessage()
+    ~createWhenNoOriginHasCorrectMessage()
+    ~createWhenNoReplacementHasCorrectMessage()
+    ~createWhenProfileSpecificHasCorrectMessage()
+    ~getLocationReturnsLocation()
+    ~getPropertyReturnsProperty()
+    ~getReplacementReturnsReplacement()
+    ~throwOrWarnWhenHasInvalidPropertyThrowsException()
+    ~throwOrWarnWhenHasNoInvalidPropertyDoesNothing()
+    ~throwOrWarnWhenWhenHasInvalidProfileSpecificPropertyOnIgnoringProfilesContributorDoesNotThrowException()
+    ~throwOrWarnWhenWhenHasInvalidProfileSpecificPropertyThrowsException()
+    -throwOrWarnWhenWhenHasInvalidProfileSpecificPropertyThrowsException(name: String)
+  }
+  class java_org_springframework_boot_context_config_InvalidConfigDataPropertyExceptionTests_TestConfigDataResource["InvalidConfigDataPropertyExceptionTests.TestConfigDataResource"] {
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_LocationResourceLoader["LocationResourceLoader"] {
+    -EMPTY_RESOURCES : Resource[]
+    -FILE_NAME_COMPARATOR : Comparator<File>
+    -FILE_PATH_COMPARATOR : Comparator<File>
+    -resourceLoader : ResourceLoader
+    ~LocationResourceLoader(resourceLoader: ResourceLoader)
+    -getFile(patternLocation: String, resource: Resource) File
+    ~getResource(location: String) Resource
+    ~getResources(location: String, type: ResourceType) Resource[]
+    ~isPattern(location: String) boolean
+    -isVisibleDirectory(file: File) boolean
+    -validateNonPattern(location: String)
+    -validatePattern(location: String, type: ResourceType)
+  }
+  class java_org_springframework_boot_context_config_LocationResourceLoader_ResourceType["LocationResourceLoader.ResourceType"]
+  class java_org_springframework_boot_context_config_LocationResourceLoaderTests["LocationResourceLoaderTests"] {
+    -loader : LocationResourceLoader
+    ~temp : File
+    -createTree()
+    ~getDirectoryResourceReturnsResources()
+    ~getFileResourceReturnsResources()
+    ~getResourceReturnsResource()
+    ~getResourceWhenNonCleanPathReturnsResource()
+    ~getResourceWhenNotUrlReturnsResource()
+    ~getResourceWhenPatternThrowsException()
+    ~getResourcesWhenHasHiddenDirectoriesFiltersResults()
+    ~getResourcesWhenLocationContainsMultipleWildcardsThrowsException()
+    ~getResourcesWhenLocationStartsWithClasspathWildcardThrowsException()
+    ~getResourcesWhenNotPatternThrowsException()
+    ~getResourcesWhenPatternDoesNotEndWithAsteriskSlashThrowsException()
+    ~isPatternWhenHasAsteriskReturnsTrue()
+    ~isPatternWhenNoAsteriskReturnsFalse()
+  }
+  class java_org_springframework_boot_context_config_Profiles["Profiles"] {
+    ~INCLUDE_PROFILES : ConfigurationPropertyName
+    +INCLUDE_PROFILES_PROPERTY_NAME : String
+    -STRING_SET : Bindable<Set<String>>
+    -STRING_STRINGS_MAP : Bindable<MultiValueMap<String, String>>
+    -activeProfiles : List<String>
+    -defaultProfiles : List<String>
+    -groups : MultiValueMap<String, String>
+    ~Profiles(environment: Environment, binder: Binder, additionalProfiles: Collection<String>)
+    -asReversedList(list: List<String>) List<String>
+    -asUniqueItemList(profiles: Collection<String>) List<String>
+    -asUniqueItemList(profiles: Collection<String>, additional: Collection<String>) List<String>
+    -expandProfiles(profiles: List<String>) List<String>
+    +getAccepted() List<String>
+    -getActivatedProfiles(environment: Environment, binder: Binder, validator: ProfilesValidator, additionalProfiles: Collection<String>) List<String>
+    +getActive() List<String>
+    +getDefault() List<String>
+    -getDefaultProfiles(environment: Environment, binder: Binder, validator: ProfilesValidator) List<String>
+    -getProfiles(environment: Environment, binder: Binder, validator: ProfilesValidator, type: Type) Collection<String>
+    -hasProgrammaticallySetProfiles(type: Type, environmentPropertyValue: String, environmentPropertyProfiles: Set<String>, environmentProfiles: Set<String>) boolean
+    +isAccepted(profile: String) boolean
+    +iterator() Iterator<String>
+    -merge(environmentProfiles: Set<String>, bound: Set<String>) Set<String>
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_Profiles_Type["Profiles.Type"] {
+    -defaultValue : Set<String>
+    -getter : Function<Environment, String[]>
+    -mergeWithEnvironmentProfiles : boolean
+    -name : String
+    ~Type(name: String, getter: Function<Environment, String[]>, mergeWithEnvironmentProfiles: boolean, defaultValue: Set<String>)
+    ~get(environment: Environment) String[]
+    ~getDefaultValue() Set<String>
+    ~getName() String
+    ~isMergeWithEnvironmentProfiles() boolean
+  }
+  class java_org_springframework_boot_context_config_ProfilesTests["ProfilesTests"] {
+    -assertInvalidName(name: String, value: String)
+    -assertValidName(name: String, value: String)
+    ~complexRecursiveReferenceInProfileGroupIgnoresDuplicates()
+    ~getAcceptedWhenNoActiveAndDefaultWithGroups()
+    ~getAcceptedWithProfileGroups()
+    ~getActiveWhenEnvironmentProfilesAndBinderProperty()
+    ~getActiveWhenEnvironmentProfilesAndBinderPropertyShouldReturnEnvironmentProperty()
+    ~getActiveWhenEnvironmentProfilesAndEnvironmentProperty()
+    ~getActiveWhenEnvironmentProfilesInBindNotationAndEnvironmentPropertyReturnsEnvironmentProfiles()
+    ~getActiveWhenHasAdditionalIncludesAdditional()
+    ~getActiveWhenHasDuplicatesReturnsUniqueElements()
+    ~getActiveWhenNoEnvironmentProfilesAndBinderProperty()
+    ~getActiveWhenNoEnvironmentProfilesAndEnvironmentProperty()
+    ~getActiveWhenNoEnvironmentProfilesAndEnvironmentPropertyInBindNotation()
+    ~getActiveWhenNoEnvironmentProfilesAndNoPropertyReturnsEmptyArray()
+    ~getActiveWithProfileGroups()
+    ~getDefaultWhenDefaultEnvironmentProfileAndBinderProperty()
+    ~getDefaultWhenEnvironmentProfilesAndBinderProperty()
+    ~getDefaultWhenEnvironmentProfilesAndEnvironmentProperty()
+    ~getDefaultWhenEnvironmentProfilesInBindNotationAndEnvironmentPropertyReturnsBoth()
+    ~getDefaultWhenHasDuplicatesReturnsUniqueElements()
+    ~getDefaultWhenNoEnvironmentProfilesAndBinderProperty()
+    ~getDefaultWhenNoEnvironmentProfilesAndEnvironmentProperty()
+    ~getDefaultWhenNoEnvironmentProfilesAndEnvironmentPropertyInBindNotation()
+    ~getDefaultWhenNoEnvironmentProfilesAndNoPropertyReturnsEmptyArray()
+    ~getDefaultWithProfileGroups()
+    ~invalidNameInActive()
+    ~invalidNameInEnvironment()
+    ~invalidNamesAreNotPermitted()
+    ~invalidNamesWhenValidationDisabledArePermitted()
+    ~isAcceptedWhenNoActiveAndDefaultWithGroupsContainsProfileReturnsTrue()
+    ~isAcceptedWithGroupsReturnsTrue()
+    ~isActiveWhenActiveContainsProfileReturnsTrue()
+    ~isActiveWhenActiveDoesNotContainProfileReturnsFalse()
+    ~isActiveWhenNoActiveAndDefaultContainsProfileReturnsTrue()
+    ~isActiveWhenNoActiveAndDefaultDoesNotContainProfileReturnsFalse()
+    ~iteratorIteratesAllActiveProfiles()
+    ~iteratorIteratesAllDefaultProfilesWhenNoActive()
+    ~iteratorWithProfileGroups()
+    ~iteratorWithProfileGroupsAndNoActive()
+    ~iteratorWithProfileGroupsForDefault()
+    ~multipleRecursiveReferenceInProfileGroupIgnoresDuplicates()
+    ~simpleRecursiveReferenceInProfileGroupIgnoresDuplicates()
+    ~validNamesArePermitted()
+  }
+  class java_org_springframework_boot_context_config_ProfilesValidator["ProfilesValidator"] {
+    -ALLOWED_CHARS : String
+    -validate : boolean
+    -ProfilesValidator(validate: boolean)
+    ~get(binder: Binder) ProfilesValidator
+    +onSuccess(name: ConfigurationPropertyName, target: Bindable<?>, context: BindContext, result: Object) Object
+    -validate(value: Object)
+    ~validate(value: Object, wrappedExceptionMessage: Supplier<String>)
+  }
+  class java_org_springframework_boot_context_config_ProfilesValidatorTests["ProfilesValidatorTests"] {
+    -STRING : Bindable<String>
+    -STRING_LIST : Bindable<List<String>>
+    -STRING_STRING_MAP : Bindable<Map<String, String>>
+    -assertInvalid(map: Map<String, String>, target: Bindable<T>)
+    -assertInvalid(value: String)
+    -assertValid(value: String)
+    -bind(map: Map<?, ?>)
+    -bind(map: Map<?, ?>, target: Bindable<T>)
+    ~validateWhenInvalidBoundCollectionFromIndexedThrowsException()
+    ~validateWhenInvalidBoundCollectionThrowsException()
+    ~validateWhenInvalidBoundMapFromIndexedThrowsException()
+    ~validateWhenInvalidBoundStringThrowsException()
+    ~validateWhenInvalidStartCharacterThrowsUsefulExceptionMessage()
+    ~validateWhenInvalidThrowsException()
+    ~validateWhenInvalidThrowsUsefulExceptionMessage()
+    ~validateWhenValid()
+    ~validateWithWrappedExceptionMessageWhenInvalidThrowsException()
+    ~validateWithWrappedExceptionMessageWhenValid()
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataLoader["StandardConfigDataLoader"] {
+    -NON_PROFILE_SPECIFIC : PropertySourceOptions
+    -PROFILE_SPECIFIC : PropertySourceOptions
+    +load(context: ConfigDataLoaderContext, resource: StandardConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataLoaderTests["StandardConfigDataLoaderTests"] {
+    -loader : StandardConfigDataLoader
+    -loaderContext : ConfigDataLoaderContext
+    ~loadWhenLocationResultsInMultiplePropertySourcesAddsAllToConfigData()
+    ~loadWhenPropertySourceIsEmptyAddsNothingToConfigData()
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataLocationResolver["StandardConfigDataLocationResolver"] {
+    ~CONFIG_NAME_PROPERTY : String
+    ~DEFAULT_CONFIG_NAMES : String[]
+    -NO_PROFILE : String
+    -PREFIX : String
+    -URL_PREFIX : Pattern
+    -configNames : String[]
+    -logger : Log
+    -propertySourceLoaders : List<PropertySourceLoader>
+    -resourceLoader : LocationResourceLoader
+    +StandardConfigDataLocationResolver(logFactory: DeferredLogFactory, binder: Binder, resourceLoader: ResourceLoader)
+    -createConfigResourceLocation(reference: StandardConfigDataReference, resource: Resource) StandardConfigDataResource
+    -getConfigNames(binder: Binder) String[]
+    -getLoadableFileExtension(loader: PropertySourceLoader, file: String) String
+    +getOrder() int
+    -getProfileSpecificReferences(context: ConfigDataLocationResolverContext, configDataLocations: ConfigDataLocation[], profiles: Profiles) Set<StandardConfigDataReference>
+    -getReferences(configDataLocation: ConfigDataLocation, resourceLocation: String, profile: String) Set<StandardConfigDataReference>
+    -getReferences(context: ConfigDataLocationResolverContext, configDataLocation: ConfigDataLocation) Set<StandardConfigDataReference>
+    -getReferences(context: ConfigDataLocationResolverContext, configDataLocations: ConfigDataLocation[]) Set<StandardConfigDataReference>
+    -getReferencesForConfigName(name: String, configDataLocation: ConfigDataLocation, directory: String, profile: String) Deque<StandardConfigDataReference>
+    -getReferencesForDirectory(configDataLocation: ConfigDataLocation, directory: String, profile: String) Set<StandardConfigDataReference>
+    -getReferencesForFile(configDataLocation: ConfigDataLocation, file: String, profile: String) Set<StandardConfigDataReference>
+    -getResourceLocation(context: ConfigDataLocationResolverContext, configDataLocation: ConfigDataLocation) String
+    -isDirectory(resourceLocation: String) boolean
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    -logSkippingResource(reference: StandardConfigDataReference)
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<StandardConfigDataResource>
+    -resolve(reference: StandardConfigDataReference) List<StandardConfigDataResource>
+    -resolve(references: Set<StandardConfigDataReference>) List<StandardConfigDataResource>
+    -resolveEmptyDirectories(reference: StandardConfigDataReference) Set<StandardConfigDataResource>
+    -resolveEmptyDirectories(references: Set<StandardConfigDataReference>) Collection<StandardConfigDataResource>
+    -resolveNonPattern(reference: StandardConfigDataReference) List<StandardConfigDataResource>
+    -resolveNonPatternEmptyDirectories(reference: StandardConfigDataReference) Set<StandardConfigDataResource>
+    -resolvePattern(reference: StandardConfigDataReference) List<StandardConfigDataResource>
+    -resolvePatternEmptyDirectories(reference: StandardConfigDataReference) Set<StandardConfigDataResource>
+    +resolveProfileSpecific(context: ConfigDataLocationResolverContext, location: ConfigDataLocation, profiles: Profiles) List<StandardConfigDataResource>
+    -validateConfigName(name: String)
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataLocationResolverTests["StandardConfigDataLocationResolverTests"] {
+    -context : ConfigDataLocationResolverContext
+    -environment : MockEnvironment
+    -environmentBinder : Binder
+    -resolver : StandardConfigDataLocationResolver
+    -resourceLoader : ResourceLoader
+    ~createWhenConfigNameHasWildcardThrowsException()
+    -filePath() String
+    -filePath(path: Path) String
+    ~isResolvableAlwaysReturnsTrue()
+    ~resolveProfileSpecificReturnsProfileSpecificFiles()
+    ~resolveProfileSpecificWhenLocationIsFileReturnsEmptyList()
+    ~resolveWhenLocationHasMultipleWildcardsThrowsException()
+    ~resolveWhenLocationHasUnknownPrefixAndNoMatchingLoaderThrowsException()
+    ~resolveWhenLocationIsDirectoryResolvesAllMatchingFilesInDirectory()
+    ~resolveWhenLocationIsFileAndNoMatchingLoaderThrowsException()
+    ~resolveWhenLocationIsFileResolvesFile()
+    ~resolveWhenLocationIsRelativeAndDirectoryResolves()
+    ~resolveWhenLocationIsRelativeAndFileResolves()
+    ~resolveWhenLocationIsRelativeAndNoMatchingLoaderThrowsException()
+    ~resolveWhenLocationIsWildcardDirectoriesRestrictsToOneLevelDeep(resourcesRoot: Path)
+    ~resolveWhenLocationIsWildcardDirectoriesSortsAlphabeticallyBasedOnFixedPath(resourcesRoot: Path)
+    ~resolveWhenLocationIsWildcardFilesLoadsAllFilesThatMatch(resourcesRoot: Path)
+    ~resolveWhenLocationUsesOptionalExtensionSyntaxResolves()
+    ~resolveWhenLocationWildcardIsNotBeforeLastSlashThrowsException()
+    ~resolveWhenLocationWildcardIsSpecifiedForClasspathLocationThrowsException()
+    ~resolveWhenOptionalAndExtensionIsUnknownShouldNotFail()
+    ~resolveWhenOptionalAndLoaderIsUnknownAndExtensionIsUnknownShouldNotFail()
+    ~resolveWhenOptionalAndLoaderIsUnknownShouldNotFail()
+    ~setup()
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataReference["StandardConfigDataReference"] {
+    -configDataLocation : ConfigDataLocation
+    -directory : String
+    -profile : String
+    -propertySourceLoader : PropertySourceLoader
+    -resourceLocation : String
+    ~StandardConfigDataReference(configDataLocation: ConfigDataLocation, directory: String, root: String, profile: String, extension: String, propertySourceLoader: PropertySourceLoader)
+    +equals(obj: Object) boolean
+    ~getConfigDataLocation() ConfigDataLocation
+    ~getDirectory() String
+    ~getProfile() String
+    ~getPropertySourceLoader() PropertySourceLoader
+    ~getResourceLocation() String
+    +hashCode() int
+    ~isMandatoryDirectory() boolean
+    ~isSkippable() boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataResource["StandardConfigDataResource"] {
+    -emptyDirectory : boolean
+    -reference : StandardConfigDataReference
+    -resource : Resource
+    ~StandardConfigDataResource(reference: StandardConfigDataReference, resource: Resource)
+    ~StandardConfigDataResource(reference: StandardConfigDataReference, resource: Resource, emptyDirectory: boolean)
+    +equals(obj: Object) boolean
+    +getProfile() String
+    ~getReference() StandardConfigDataReference
+    +getResource() Resource
+    -getUnderlyingFile(resource: Resource) File
+    +hashCode() int
+    ~isEmptyDirectory() boolean
+    -isSameFile(ours: File, other: File) boolean
+    -isSameUnderlyingResource(ours: Resource, other: Resource) boolean
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_StandardConfigDataResourceTests["StandardConfigDataResourceTests"] {
+    ~reference : StandardConfigDataReference
+    -resource : Resource
+    ~createWhenReferenceIsNullThrowsException()
+    ~createWhenResourceIsNullThrowsException()
+    ~equalsAndHashCodeWhenSameUnderlyingResource(path: Path)
+    ~equalsWhenResourceIsDifferentReturnsFalse()
+    ~equalsWhenResourceIsTheSameReturnsTrue()
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoader["SystemEnvironmentConfigDataLoader"] {
+    +load(context: ConfigDataLoaderContext, resource: SystemEnvironmentConfigDataResource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoaderTests["SystemEnvironmentConfigDataLoaderTests"] {
+    -context : ConfigDataLoaderContext
+    -environment : Map<String, String>
+    -loader : SystemEnvironmentConfigDataLoader
+    -createResource(variableName: String) SystemEnvironmentConfigDataResource
+    ~loadLoadsConfigData()
+    ~loadWhenNoContentThrowsException()
+    ~setUp()
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolver["SystemEnvironmentConfigDataLocationResolver"] {
+    -DEFAULT_EXTENSION : String
+    -PREFIX : String
+    -environment : Function<String, String>
+    -loaders : List<PropertySourceLoader>
+    ~SystemEnvironmentConfigDataLocationResolver()
+    ~SystemEnvironmentConfigDataLocationResolver(loaders: List<PropertySourceLoader>, environment: Function<String, String>)
+    -getLoader(extension: String) PropertySourceLoader
+    -hasEnvVariable(variableName: String) boolean
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<SystemEnvironmentConfigDataResource>
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolverTests["SystemEnvironmentConfigDataLocationResolverTests"] {
+    -context : ConfigDataLocationResolverContext
+    -environment : Map<String, String>
+    -resolver : SystemEnvironmentConfigDataLocationResolver
+    ~isResolvable()
+    ~resolveResolves()
+    ~resolveWhenHasNoVariableThrowsException()
+    ~resolveWhenHasPropertiesExtensionHintResolves()
+    ~resolveWhenHasUnknownExtensionHintThrowsException()
+    ~resolveWhenHasYamlExtensionHintResolves()
+    ~resolveWhenOptionalAndHasNoVariableResolvesEmpty()
+    ~resolveWhenOptionalAndHasVariableResolves()
+    ~setUp()
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataResource["SystemEnvironmentConfigDataResource"] {
+    -environment : Function<String, String>
+    -loader : PropertySourceLoader
+    -variableName : String
+    ~SystemEnvironmentConfigDataResource(variableName: String, loader: PropertySourceLoader, environment: Function<String, String>)
+    -asResource(content: String) ByteArrayResource
+    +equals(obj: Object) boolean
+    ~getLoader() PropertySourceLoader
+    ~getVariableName() String
+    +hashCode() int
+    ~load() List<PropertySource<?>>
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_SystemEnvironmentConfigDataResourceTests["SystemEnvironmentConfigDataResourceTests"] {
+    -environment : Map<String, String>
+    -propertiesLoader : PropertiesPropertySourceLoader
+    -yamlLoader : YamlPropertySourceLoader
+    -createResource(variableName: String) SystemEnvironmentConfigDataResource
+    -createResource(variableName: String, propertySourceLoader: PropertySourceLoader) SystemEnvironmentConfigDataResource
+    ~equalsAndHashcode()
+    ~loadLoadsPropertySources()
+    ~loadWhenNoContentReturnsNull()
+    ~toStringReturnsString()
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap["TestConfigDataBootstrap"]
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap_Loader["TestConfigDataBootstrap.Loader"] {
+    +load(context: ConfigDataLoaderContext, location: Resource) ConfigData
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap_LoaderHelper["TestConfigDataBootstrap.LoaderHelper"] {
+    -binder : Supplier<Binder>
+    -location : Resource
+    ~LoaderHelper(location: Resource, binder: Supplier<Binder>)
+    ~getBound() String
+    ~getLocation() Resource
+    ~getProfileBound() String
+    +onApplicationEvent(event: BootstrapContextClosedEvent)
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap_LocationResolver["TestConfigDataBootstrap.LocationResolver"] {
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<Resource>
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap_ResolverHelper["TestConfigDataBootstrap.ResolverHelper"] {
+    -location : ConfigDataLocation
+    ~ResolverHelper(location: ConfigDataLocation)
+    ~getLocation() ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataBootstrap_Resource["TestConfigDataBootstrap.Resource"] {
+    -resolverHelper : ResolverHelper
+    ~Resource(resolverHelper: ResolverHelper)
+    ~getResolverHelper() ResolverHelper
+    +toString() String
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener["TestConfigDataEnvironmentUpdateListener"] {
+    -addedPropertySources : List<AddedPropertySource>
+    -profiles : Profiles
+    ~getAddedPropertySources() List<AddedPropertySource>
+    ~getProfiles() Profiles
+    +onPropertySourceAdded(propertySource: PropertySource<?>, location: ConfigDataLocation, resource: ConfigDataResource)
+    +onSetProfiles(profiles: Profiles)
+  }
+  class java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener_AddedPropertySource["TestConfigDataEnvironmentUpdateListener.AddedPropertySource"] {
+    -location : ConfigDataLocation
+    -propertySource : PropertySource<?>
+    -resource : ConfigDataResource
+    ~AddedPropertySource(propertySource: PropertySource<?>, location: ConfigDataLocation, resource: ConfigDataResource)
+    ~getLocation() ConfigDataLocation
+    ~getPropertySource() PropertySource<?>
+    ~getResource() ConfigDataResource
+  }
+  class java_org_springframework_boot_context_config_TestPropertySourceLoader1["TestPropertySourceLoader1"] {
+    +getFileExtensions() String[]
+    +load(name: String, resource: Resource) List<PropertySource<?>>
+  }
+  class java_org_springframework_boot_context_config_TestPropertySourceLoader2["TestPropertySourceLoader2"] {
+    +getFileExtensions() String[]
+    +load(name: String, resource: Resource) List<PropertySource<?>>
+  }
+  class java_org_springframework_boot_context_config_UnsupportedConfigDataLocationException["UnsupportedConfigDataLocationException"] {
+    -location : ConfigDataLocation
+    ~UnsupportedConfigDataLocationException(location: ConfigDataLocation)
+    +getLocation() ConfigDataLocation
+  }
+  class java_org_springframework_boot_context_config_UnsupportedConfigDataLocationExceptionTests["UnsupportedConfigDataLocationExceptionTests"] {
+    ~createSetsMessage()
+    ~getLocationReturnsLocation()
+  }
+  java_org_springframework_boot_context_config_ConfigData --> java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions : propertySourceOptions
+  java_org_springframework_boot_context_config_ConfigData --* java_org_springframework_boot_context_config_ConfigData : EMPTY
+  java_org_springframework_boot_context_config_ConfigData_AlwaysPropertySourceOptions ..|> java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions
+  java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions --> java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions : ALWAYS_NONE
+  java_org_springframework_boot_context_config_ConfigDataActivationContext --> java_org_springframework_boot_context_config_Profiles : profiles
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors : contributors
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_BinderOption : ALLOW_INACTIVE_BINDING
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_BinderOption : DENY_INACTIVE_BINDING
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener : environmentUpdateListener
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataLoaders : loaders
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataLocation : CONFIG_DATA_LOCATION_ARRAY
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataLocation : DEFAULT_SEARCH_LOCATIONS
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataLocation : EMPTY_LOCATIONS
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataLocationResolvers : resolvers
+  java_org_springframework_boot_context_config_ConfigDataEnvironment --> java_org_springframework_boot_context_config_ConfigDataNotFoundAction : notFoundAction
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigData_Options : EMPTY_LOCATION_OPTIONS
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigData_Options : configDataOptions
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : children
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ImportPhase : children
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigDataProperties : properties
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ContributorIterator --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : children
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ContributorIterator --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : current
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ContributorIterator --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : next
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ContributorIterator --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor_ImportPhase : phase
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolver --> java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolver --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : activeContributor
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolver --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : contributors
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorPlaceholdersResolverTests_TestConfigDataEnvironmentContributor --|> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorTests --> java_org_springframework_boot_context_config_ConfigDataLocation : TEST_LOCATION
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorTests --* java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorTests_TestResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : NO_CONTRIBUTOR_FILTER
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : root
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors --> java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener : environmentUpdateListener
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorConfigDataLocationResolverContext --> java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorConfigDataLocationResolverContext --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributor : contributor
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorConfigDataLocationResolverContext --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors : contributors
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorConfigDataLocationResolverContext ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorDataLoaderContext --> java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors : contributors
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_ContributorDataLoaderContext ..|> java_org_springframework_boot_context_config_ConfigDataLoaderContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributors_InactiveSourceChecker --> java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests --> java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests --> java_org_springframework_boot_context_config_ConfigDataImporter : importer
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests --> java_org_springframework_boot_context_config_ConfigDataLocation : LOCATION_1
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests --> java_org_springframework_boot_context_config_ConfigDataLocation : LOCATION_2
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentContributorsTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessor --> java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener : environmentUpdateListener
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_Loader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_LocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_Resource --> java_org_springframework_boot_context_config_Profiles : profiles
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorImportCombinedWithProfileSpecificIntegrationTests_Resource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_Loader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_LocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_TestConfigDataResource --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorIntegrationTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorTests --> java_org_springframework_boot_context_config_ConfigDataEnvironment : configDataEnvironment
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessorTests --> java_org_springframework_boot_context_config_ConfigDataEnvironmentPostProcessor : postProcessor
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentTests_SeparateClassLoaderConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentTests_TestConfigDataEnvironment --|> java_org_springframework_boot_context_config_ConfigDataEnvironment
+  java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener --* java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener : NONE
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataLoaders : loaders
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataLocation : loadedLocations
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataLocation : optionalLocations
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataLocationResolvers : resolvers
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataNotFoundAction : notFoundAction
+  java_org_springframework_boot_context_config_ConfigDataImporter --> java_org_springframework_boot_context_config_ConfigDataResource : loaded
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_ConfigDataActivationContext : activationContext
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : loaderContext
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_ConfigDataLoaders : loaders
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : locationResolverContext
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolvers : resolvers
+  java_org_springframework_boot_context_config_ConfigDataImporterTests --> java_org_springframework_boot_context_config_Profiles : profiles
+  java_org_springframework_boot_context_config_ConfigDataImporterTests_TestResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataLoaderTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : context
+  java_org_springframework_boot_context_config_ConfigDataLoaderTests_TestConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoaderTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataLoaders --> java_org_springframework_boot_context_config_ConfigDataLoader : loaders
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : context
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_AnotherConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_BootstrappingConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_DeferredLogFactoryConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_LogConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_OtherConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_OtherConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_SpecificConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_TestConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigDataLoadersTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataLocationBindHandlerTests --> java_org_springframework_boot_context_config_ConfigDataLocation : ARRAY
+  java_org_springframework_boot_context_config_ConfigDataLocationBindHandlerTests --* java_org_springframework_boot_context_config_ConfigDataLocationBindHandler : handler
+  java_org_springframework_boot_context_config_ConfigDataLocationBindHandlerTests_ValueObject --> java_org_springframework_boot_context_config_ConfigDataLocation : locations
+  java_org_springframework_boot_context_config_ConfigDataLocationNotFoundException --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataLocationNotFoundException --|> java_org_springframework_boot_context_config_ConfigDataNotFoundException
+  java_org_springframework_boot_context_config_ConfigDataLocationNotFoundExceptionTests --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataLocationNotFoundExceptionTests --* java_org_springframework_boot_context_config_ConfigDataLocationNotFoundException : exception
+  java_org_springframework_boot_context_config_ConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolver : resolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : context
+  java_org_springframework_boot_context_config_ConfigDataLocationResolverTests_TestConfigDataLocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolvers --> java_org_springframework_boot_context_config_ConfigDataLocationResolver : resolvers
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : context
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests --> java_org_springframework_boot_context_config_Profiles : profiles
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_HighestTestResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_LowestTestResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_OptionalResourceTestResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestBootstrappingResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestBoundResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestConfigDataResource --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestConfigDataResource --> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver : resolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestLogResolver --|> java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationResolversTests_TestResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_ConfigDataLocationRuntimeHintsTests_TestConfigDataLocationRuntimeHints --|> java_org_springframework_boot_context_config_ConfigDataLocationRuntimeHints
+  java_org_springframework_boot_context_config_ConfigDataNotFoundException --|> java_org_springframework_boot_context_config_ConfigDataException
+  java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzerTests --* java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzer : analyzer
+  java_org_springframework_boot_context_config_ConfigDataNotFoundFailureAnalyzerTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigDataProperties --> java_org_springframework_boot_context_config_ConfigDataLocation : imports
+  java_org_springframework_boot_context_config_ConfigDataProperties --> java_org_springframework_boot_context_config_ConfigDataProperties : BINDABLE_PROPERTIES
+  java_org_springframework_boot_context_config_ConfigDataProperties --> java_org_springframework_boot_context_config_ConfigDataProperties_Activate : activate
+  java_org_springframework_boot_context_config_ConfigDataPropertiesTests --> java_org_springframework_boot_context_config_ConfigDataLocation : NO_IMPORTS
+  java_org_springframework_boot_context_config_ConfigDataPropertiesTests --> java_org_springframework_boot_context_config_Profiles : NULL_PROFILES
+  java_org_springframework_boot_context_config_ConfigDataResolutionResult --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataResolutionResult --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundException --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundException --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundException --|> java_org_springframework_boot_context_config_ConfigDataNotFoundException
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundExceptionTests --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundExceptionTests --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_ConfigDataResourceNotFoundExceptionTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLoaderTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : loaderContext
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLoaderTests --* java_org_springframework_boot_context_config_ConfigTreeConfigDataLoader : loader
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolver --> java_org_springframework_boot_context_config_LocationResourceLoader : resourceLoader
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : context
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolverTests --* java_org_springframework_boot_context_config_ConfigTreeConfigDataLocationResolver : resolver
+  java_org_springframework_boot_context_config_ConfigTreeConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_FileExtensionHint --* java_org_springframework_boot_context_config_FileExtensionHint : NONE
+  java_org_springframework_boot_context_config_InactiveConfigDataAccessException --> java_org_springframework_boot_context_config_ConfigDataResource : location
+  java_org_springframework_boot_context_config_InactiveConfigDataAccessException --|> java_org_springframework_boot_context_config_ConfigDataException
+  java_org_springframework_boot_context_config_InactiveConfigDataAccessExceptionTests --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_InactiveConfigDataAccessExceptionTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_InvalidConfigDataPropertyException --> java_org_springframework_boot_context_config_ConfigDataResource : location
+  java_org_springframework_boot_context_config_InvalidConfigDataPropertyException --|> java_org_springframework_boot_context_config_ConfigDataException
+  java_org_springframework_boot_context_config_InvalidConfigDataPropertyExceptionTests --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_InvalidConfigDataPropertyExceptionTests_TestConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_LocationResourceLoaderTests --* java_org_springframework_boot_context_config_LocationResourceLoader : loader
+  java_org_springframework_boot_context_config_StandardConfigDataLoader --> java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions : NON_PROFILE_SPECIFIC
+  java_org_springframework_boot_context_config_StandardConfigDataLoader --> java_org_springframework_boot_context_config_ConfigData_PropertySourceOptions : PROFILE_SPECIFIC
+  java_org_springframework_boot_context_config_StandardConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_StandardConfigDataLoaderTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : loaderContext
+  java_org_springframework_boot_context_config_StandardConfigDataLoaderTests --* java_org_springframework_boot_context_config_StandardConfigDataLoader : loader
+  java_org_springframework_boot_context_config_StandardConfigDataLocationResolver --> java_org_springframework_boot_context_config_LocationResourceLoader : resourceLoader
+  java_org_springframework_boot_context_config_StandardConfigDataLocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_StandardConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : context
+  java_org_springframework_boot_context_config_StandardConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_StandardConfigDataLocationResolver : resolver
+  java_org_springframework_boot_context_config_StandardConfigDataReference --> java_org_springframework_boot_context_config_ConfigDataLocation : configDataLocation
+  java_org_springframework_boot_context_config_StandardConfigDataResource --> java_org_springframework_boot_context_config_StandardConfigDataReference : reference
+  java_org_springframework_boot_context_config_StandardConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_StandardConfigDataResourceTests --> java_org_springframework_boot_context_config_StandardConfigDataReference : reference
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoaderTests --> java_org_springframework_boot_context_config_ConfigDataLoaderContext : context
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoaderTests --> java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLoader : loader
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_ConfigDataLocationResolverContext : context
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolverTests --> java_org_springframework_boot_context_config_SystemEnvironmentConfigDataLocationResolver : resolver
+  java_org_springframework_boot_context_config_SystemEnvironmentConfigDataResource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_TestConfigDataBootstrap_Loader ..|> java_org_springframework_boot_context_config_ConfigDataLoader
+  java_org_springframework_boot_context_config_TestConfigDataBootstrap_LocationResolver ..|> java_org_springframework_boot_context_config_ConfigDataLocationResolver
+  java_org_springframework_boot_context_config_TestConfigDataBootstrap_ResolverHelper --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_TestConfigDataBootstrap_Resource --> java_org_springframework_boot_context_config_TestConfigDataBootstrap_ResolverHelper : resolverHelper
+  java_org_springframework_boot_context_config_TestConfigDataBootstrap_Resource --|> java_org_springframework_boot_context_config_ConfigDataResource
+  java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener --> java_org_springframework_boot_context_config_Profiles : profiles
+  java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener --> java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener_AddedPropertySource : addedPropertySources
+  java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener ..|> java_org_springframework_boot_context_config_ConfigDataEnvironmentUpdateListener
+  java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener_AddedPropertySource --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_TestConfigDataEnvironmentUpdateListener_AddedPropertySource --> java_org_springframework_boot_context_config_ConfigDataResource : resource
+  java_org_springframework_boot_context_config_UnsupportedConfigDataLocationException --> java_org_springframework_boot_context_config_ConfigDataLocation : location
+  java_org_springframework_boot_context_config_UnsupportedConfigDataLocationException --|> java_org_springframework_boot_context_config_ConfigDataException

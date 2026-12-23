@@ -1,0 +1,88 @@
+classDiagram
+  class java_org_springframework_boot_actuate_session_ReactiveSessionsEndpoint["ReactiveSessionsEndpoint"] {
+    -indexedSessionRepository : ReactiveFindByIndexNameSessionRepository<? extends Session>
+    -sessionRepository : ReactiveSessionRepository<? extends Session>
+    +ReactiveSessionsEndpoint(sessionRepository: ReactiveSessionRepository<? extends Session>, indexedSessionRepository: ReactiveFindByIndexNameSessionRepository<? extends Session>)
+    +deleteSession(sessionId: String) Mono<Void>
+    +getSession(sessionId: String) Mono<SessionDescriptor>
+    +sessionsForUsername(username: String) Mono<SessionsDescriptor>
+  }
+  class java_org_springframework_boot_actuate_session_ReactiveSessionsEndpointTests["ReactiveSessionsEndpointTests"] {
+    -endpoint : ReactiveSessionsEndpoint
+    -indexedSessionRepository : ReactiveFindByIndexNameSessionRepository<Session>
+    -session : Session
+    -sessionRepository : ReactiveSessionRepository<Session>
+    ~deleteSession()
+    ~getSession()
+    ~getSessionWithIdNotFound()
+    ~sessionsForUsername()
+    ~sessionsForUsernameWhenNoIndexedRepository()
+  }
+  class java_org_springframework_boot_actuate_session_ReactiveSessionsEndpointWebIntegrationTests["ReactiveSessionsEndpointWebIntegrationTests"] {
+    -indexedSessionRepository : ReactiveFindByIndexNameSessionRepository<Session>
+    -session : Session
+    -sessionRepository : ReactiveSessionRepository<Session>
+    ~deleteSession(client: WebTestClient)
+    ~sessionForIdFound(client: WebTestClient)
+    ~sessionForIdNotFound(client: WebTestClient)
+    ~sessionsForUsernameFound(client: WebTestClient)
+    ~sessionsForUsernameNoResults(client: WebTestClient)
+    ~sessionsForUsernameWithoutUsernameParam(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_session_ReactiveSessionsEndpointWebIntegrationTests_TestConfiguration["ReactiveSessionsEndpointWebIntegrationTests.TestConfiguration"] {
+    ~sessionsEndpoint() ReactiveSessionsEndpoint
+  }
+  class java_org_springframework_boot_actuate_session_SessionsDescriptor["SessionsDescriptor"] {
+    -sessions : List<SessionDescriptor>
+    +SessionsDescriptor(sessions: Map<String, ? extends Session>)
+    +getSessions() List<SessionDescriptor>
+  }
+  class java_org_springframework_boot_actuate_session_SessionsDescriptor_SessionDescriptor["SessionsDescriptor.SessionDescriptor"] {
+    -attributeNames : Set<String>
+    -creationTime : Instant
+    -expired : boolean
+    -id : String
+    -lastAccessedTime : Instant
+    -maxInactiveInterval : long
+    ~SessionDescriptor(session: Session)
+    +getAttributeNames() Set<String>
+    +getCreationTime() Instant
+    +getId() String
+    +getLastAccessedTime() Instant
+    +getMaxInactiveInterval() long
+    +isExpired() boolean
+  }
+  class java_org_springframework_boot_actuate_session_SessionsEndpoint["SessionsEndpoint"] {
+    -indexedSessionRepository : FindByIndexNameSessionRepository<? extends Session>
+    -sessionRepository : SessionRepository<? extends Session>
+    +SessionsEndpoint(sessionRepository: SessionRepository<? extends Session>, indexedSessionRepository: FindByIndexNameSessionRepository<? extends Session>)
+    +deleteSession(sessionId: String)
+    +getSession(sessionId: String) SessionDescriptor
+    +sessionsForUsername(username: String) SessionsDescriptor
+  }
+  class java_org_springframework_boot_actuate_session_SessionsEndpointTests["SessionsEndpointTests"] {
+    -endpoint : SessionsEndpoint
+    -indexedSessionRepository : FindByIndexNameSessionRepository<Session>
+    -session : Session
+    -sessionRepository : SessionRepository<Session>
+    ~deleteSession()
+    ~getSession()
+    ~getSessionWithIdNotFound()
+    ~sessionsForUsername()
+    ~sessionsForUsernameWhenNoIndexedRepository()
+  }
+  class java_org_springframework_boot_actuate_session_SessionsEndpointWebIntegrationTests["SessionsEndpointWebIntegrationTests"] {
+    -repository : FindByIndexNameSessionRepository<Session>
+    -session : Session
+    ~deleteSession(client: WebTestClient)
+    ~sessionForIdNotFound(client: WebTestClient)
+    ~sessionsForUsernameFound(client: WebTestClient)
+    ~sessionsForUsernameNoResults(client: WebTestClient)
+    ~sessionsForUsernameWithoutUsernameParam(client: WebTestClient)
+  }
+  class java_org_springframework_boot_actuate_session_SessionsEndpointWebIntegrationTests_TestConfiguration["SessionsEndpointWebIntegrationTests.TestConfiguration"] {
+    ~sessionsEndpoint() SessionsEndpoint
+  }
+  java_org_springframework_boot_actuate_session_ReactiveSessionsEndpointTests --* java_org_springframework_boot_actuate_session_ReactiveSessionsEndpoint : endpoint
+  java_org_springframework_boot_actuate_session_SessionsDescriptor --> java_org_springframework_boot_actuate_session_SessionsDescriptor_SessionDescriptor : sessions
+  java_org_springframework_boot_actuate_session_SessionsEndpointTests --* java_org_springframework_boot_actuate_session_SessionsEndpoint : endpoint

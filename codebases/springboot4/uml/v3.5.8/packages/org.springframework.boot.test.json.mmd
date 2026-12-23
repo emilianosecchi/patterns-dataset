@@ -1,0 +1,713 @@
+classDiagram
+  class java_org_springframework_boot_test_json_AbstractJsonMarshalTester["AbstractJsonMarshalTester"] {
+    <<abstract>>
+    -resourceLoadClass : Class<?>
+    -type : ResolvableType
+    #AbstractJsonMarshalTester()
+    +AbstractJsonMarshalTester(resourceLoadClass: Class<?>, type: ResolvableType)
+    -closeQuietly(closeable: Closeable)
+    #getJsonContent(json: String) JsonContent<T>
+    #getResourceLoadClass() Class<?>
+    #getType() ResolvableType
+    #initialize(resourceLoadClass: Class<?>, type: ResolvableType)
+    +parse(jsonBytes: byte[]) ObjectContent<T>
+    +parse(jsonString: String) ObjectContent<T>
+    +parseObject(jsonBytes: byte[]) T
+    +parseObject(jsonString: String) T
+    +read(file: File) ObjectContent<T>
+    +read(inputStream: InputStream) ObjectContent<T>
+    +read(reader: Reader) ObjectContent<T>
+    +read(resource: Resource) ObjectContent<T>
+    +read(resourcePath: String) ObjectContent<T>
+    +readObject(file: File) T
+    +readObject(inputStream: InputStream) T
+    #readObject(inputStream: InputStream, type: ResolvableType) T
+    +readObject(reader: Reader) T
+    #readObject(reader: Reader, type: ResolvableType) T
+    +readObject(resource: Resource) T
+    +readObject(resourcePath: String) T
+    -verify()
+    +write(value: T) JsonContent<T>
+    #writeObject(value: T, type: ResolvableType) String
+  }
+  class java_org_springframework_boot_test_json_AbstractJsonMarshalTester_FieldInitializer["AbstractJsonMarshalTester.FieldInitializer"] {
+    <<abstract>>
+    -testerClass : Class<?>
+    #FieldInitializer(testerClass: Class<? extends AbstractJsonMarshalTester>)
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType, marshaller: M) AbstractJsonMarshalTester<Object>
+    #doWithField(field: Field, test: Object, marshaller: ObjectFactory<M>)
+    +initFields(testInstance: Object, marshaller: M)
+    +initFields(testInstance: Object, marshaller: ObjectFactory<M>)
+    -setupField(field: Field, test: Object, marshaller: ObjectFactory<M>)
+  }
+  class java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests["AbstractJsonMarshalTesterTests"] {
+    <<abstract>>
+    -ARRAY_JSON : String
+    -JSON : String
+    -MAP_JSON : String
+    -OBJECT : ExampleObject
+    -TYPE : ResolvableType
+    #createExampleObject(name: String, age: int) ExampleObject
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType) AbstractJsonMarshalTester<Object>
+    #createTester(type: ResolvableType) AbstractJsonMarshalTester<Object>
+    ~createWhenResourceLoadClassIsNullShouldThrowException()
+    ~createWhenTypeIsNullShouldThrowException()
+    ~parseArrayShouldReturnContent()
+    ~parseBytesShouldReturnObject()
+    ~parseListShouldReturnContent()
+    ~parseMapShouldReturnContent()
+    ~parseStringShouldReturnObject()
+    ~readFileShouldReturnObject(temp: Path)
+    ~readInputStreamShouldReturnObject()
+    ~readReaderShouldReturnObject()
+    ~readResourcePathShouldReturnObject()
+    ~readResourceShouldReturnObject()
+    ~writeArrayShouldReturnJsonContent()
+    ~writeListShouldReturnJsonContent()
+    ~writeMapShouldReturnJsonContent()
+    ~writeShouldReturnJsonContent()
+  }
+  class java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests_ResolvableTypes["AbstractJsonMarshalTesterTests.ResolvableTypes"] {
+    +arrayOfExampleObject : ExampleObject[]
+    +listOfExampleObject : List<ExampleObject>
+    +mapOfExampleObject : Map<String, ExampleObject>
+    ~get(name: String) ResolvableType
+  }
+  class java_org_springframework_boot_test_json_BasicJsonTester["BasicJsonTester"] {
+    -loader : JsonLoader
+    #BasicJsonTester()
+    +BasicJsonTester(resourceLoadClass: Class<?>)
+    +BasicJsonTester(resourceLoadClass: Class<?>, charset: Charset)
+    +from(path: String, resourceLoadClass: Class<?>) JsonContent<Object>
+    +from(source: CharSequence) JsonContent<Object>
+    +from(source: File) JsonContent<Object>
+    +from(source: InputStream) JsonContent<Object>
+    +from(source: Resource) JsonContent<Object>
+    +from(source: byte[]) JsonContent<Object>
+    -getJsonContent(json: String) JsonContent<Object>
+    #initialize(resourceLoadClass: Class<?>)
+    #initialize(resourceLoadClass: Class<?>, charset: Charset)
+    -verify()
+  }
+  class java_org_springframework_boot_test_json_BasicJsonTesterTests["BasicJsonTesterTests"] {
+    -JSON : String
+    -json : BasicJsonTester
+    ~createWhenResourceLoadClassIsNullShouldThrowException()
+    ~fromByteArrayShouldReturnJsonContent()
+    ~fromFileShouldReturnJsonContent(temp: Path)
+    ~fromInputStreamShouldReturnJsonContent()
+    ~fromJsonStringShouldReturnJsonContent()
+    ~fromResourceShouldReturnJsonContent()
+    ~fromResourceStringShouldReturnJsonContent()
+    ~fromResourceStringWithClassShouldReturnJsonContent()
+  }
+  class java_org_springframework_boot_test_json_DuplicateJsonObjectContextCustomizerFactory["DuplicateJsonObjectContextCustomizerFactory"] {
+    +createContextCustomizer(testClass: Class<?>, configAttributes: List<ContextConfigurationAttributes>) ContextCustomizer
+  }
+  class java_org_springframework_boot_test_json_DuplicateJsonObjectContextCustomizerFactory_DuplicateJsonObjectContextCustomizer["DuplicateJsonObjectContextCustomizerFactory.DuplicateJsonObjectContextCustomizer"] {
+    -logger : Log
+    +customizeContext(context: ConfigurableApplicationContext, mergedConfig: MergedContextConfiguration)
+    +equals(obj: Object) boolean
+    -findJsonObjects() List<URL>
+    +hashCode() int
+    -logDuplicateJsonObjectsWarning(jsonObjects: List<URL>)
+  }
+  class java_org_springframework_boot_test_json_DuplicateJsonObjectContextCustomizerFactoryTests["DuplicateJsonObjectContextCustomizerFactoryTests"] {
+    -output : CapturedOutput
+    ~setup(output: CapturedOutput)
+    ~warningForMultipleVersions()
+  }
+  class java_org_springframework_boot_test_json_ExampleObject["ExampleObject"] {
+    -age : int
+    -name : String
+    +equals(obj: Object) boolean
+    +getAge() int
+    +getName() String
+    +hashCode() int
+    +setAge(age: int)
+    +setName(name: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_test_json_ExampleObjectWithView["ExampleObjectWithView"] {
+    -age : int
+    -name : String
+    +equals(obj: Object) boolean
+    +getAge() int
+    +getName() String
+    +hashCode() int
+    +setAge(age: int)
+    +setName(name: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_test_json_ExampleObjectWithView_TestView["ExampleObjectWithView.TestView"]
+  class java_org_springframework_boot_test_json_GsonTester["GsonTester"] {
+    -gson : Gson
+    #GsonTester(gson: Gson)
+    +GsonTester(resourceLoadClass: Class<?>, type: ResolvableType, gson: Gson)
+    +initFields(testInstance: Object, gson: Gson)
+    +initFields(testInstance: Object, gson: ObjectFactory<Gson>)
+    #readObject(reader: Reader, type: ResolvableType) T
+    #writeObject(value: T, type: ResolvableType) String
+  }
+  class java_org_springframework_boot_test_json_GsonTester_GsonFieldInitializer["GsonTester.GsonFieldInitializer"] {
+    #GsonFieldInitializer()
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType, marshaller: Gson) AbstractJsonMarshalTester<Object>
+  }
+  class java_org_springframework_boot_test_json_GsonTesterIntegrationTests["GsonTesterIntegrationTests"] {
+    -JSON : String
+    -gson : Gson
+    -listJson : GsonTester<List<ExampleObject>>
+    -mapJson : GsonTester<Map<String, Integer>>
+    -simpleJson : GsonTester<ExampleObject>
+    -stringJson : GsonTester<String>
+    ~setup()
+    ~stringLiteral()
+    ~typicalListTest()
+    ~typicalMapTest()
+    ~typicalTest()
+  }
+  class java_org_springframework_boot_test_json_GsonTesterTests["GsonTesterTests"] {
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType) AbstractJsonMarshalTester<Object>
+    ~initFieldsShouldSetNullFields()
+    ~initFieldsWhenMarshallerIsNullShouldThrowException()
+    ~initFieldsWhenTestIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsBaseClass["GsonTesterTests.InitFieldsBaseClass"] {
+    <<abstract>>
+    +base : GsonTester<ExampleObject>
+    +baseSet : GsonTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsTestClass["GsonTesterTests.InitFieldsTestClass"] {
+    +test : GsonTester<List<ExampleObject>>
+    +testSet : GsonTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_JacksonTester["JacksonTester"] {
+    -objectMapper : ObjectMapper
+    -view : Class<?>
+    #JacksonTester(objectMapper: ObjectMapper)
+    +JacksonTester(resourceLoadClass: Class<?>, type: ResolvableType, objectMapper: ObjectMapper)
+    +JacksonTester(resourceLoadClass: Class<?>, type: ResolvableType, objectMapper: ObjectMapper, view: Class<?>)
+    +forView(view: Class<?>) JacksonTester<T>
+    #getJsonContent(json: String) JsonContent<T>
+    -getObjectReader(type: ResolvableType) ObjectReader
+    -getObjectWriter(type: ResolvableType) ObjectWriter
+    -getType(type: ResolvableType) JavaType
+    +initFields(testInstance: Object, objectMapper: ObjectMapper)
+    +initFields(testInstance: Object, objectMapperFactory: ObjectFactory<ObjectMapper>)
+    #readObject(inputStream: InputStream, type: ResolvableType) T
+    #readObject(reader: Reader, type: ResolvableType) T
+    #writeObject(value: T, type: ResolvableType) String
+  }
+  class java_org_springframework_boot_test_json_JacksonTester_JacksonFieldInitializer["JacksonTester.JacksonFieldInitializer"] {
+    #JacksonFieldInitializer()
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType, marshaller: ObjectMapper) AbstractJsonMarshalTester<Object>
+  }
+  class java_org_springframework_boot_test_json_JacksonTesterIntegrationTests["JacksonTesterIntegrationTests"] {
+    -JSON : String
+    -jsonWithView : JacksonTester<ExampleObjectWithView>
+    -listJson : JacksonTester<List<ExampleObject>>
+    -mapJson : JacksonTester<Map<String, Integer>>
+    -simpleJson : JacksonTester<ExampleObject>
+    -stringJson : JacksonTester<String>
+    ~parseSpecialCharactersTest()
+    ~readWithReaderAndView()
+    ~readWithResourceAndView()
+    ~stringLiteral()
+    ~typicalListTest()
+    ~typicalMapTest()
+    ~typicalTest()
+    ~writeWithView()
+  }
+  class java_org_springframework_boot_test_json_JacksonTesterTests["JacksonTesterTests"] {
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType) AbstractJsonMarshalTester<Object>
+    ~initFieldsShouldSetNullFields()
+    ~initFieldsWhenMarshallerIsNullShouldThrowException()
+    ~initFieldsWhenTestIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsBaseClass["JacksonTesterTests.InitFieldsBaseClass"] {
+    <<abstract>>
+    +base : JacksonTester<ExampleObject>
+    +baseSet : JacksonTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsTestClass["JacksonTesterTests.InitFieldsTestClass"] {
+    +test : JacksonTester<List<ExampleObject>>
+    +testSet : JacksonTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_JsonContent["JsonContent"] {
+    -configuration : Configuration
+    -json : String
+    -resourceLoadClass : Class<?>
+    -type : ResolvableType
+    +JsonContent(resourceLoadClass: Class<?>, type: ResolvableType, json: String)
+    ~JsonContent(resourceLoadClass: Class<?>, type: ResolvableType, json: String, configuration: Configuration)
+    +assertThat() JsonContentAssert
+    +getJson() String
+    +toString() String
+  }
+  class java_org_springframework_boot_test_json_JsonContentAssert["JsonContentAssert"] {
+    -configuration : Configuration
+    -loader : JsonLoader
+    +JsonContentAssert(resourceLoadClass: Class<?>, charset: Charset, json: CharSequence)
+    ~JsonContentAssert(resourceLoadClass: Class<?>, charset: Charset, json: CharSequence, configuration: Configuration)
+    +JsonContentAssert(resourceLoadClass: Class<?>, json: CharSequence)
+    -assertNotFailed(result: JSONCompareResult) JsonContentAssert
+    -assertNotPassed(result: JSONCompareResult) JsonContentAssert
+    -compare(expectedJson: CharSequence, comparator: JSONComparator) JSONCompareResult
+    -compare(expectedJson: CharSequence, compareMode: JSONCompareMode) JSONCompareResult
+    -compareForNull(expectedJson: CharSequence) JSONCompareResult
+    +doesNotHaveEmptyJsonPathValue(expression: CharSequence) JsonContentAssert
+    +doesNotHaveJsonPath(expression: CharSequence) JsonContentAssert
+    +doesNotHaveJsonPathValue(expression: CharSequence) JsonContentAssert
+    +extractingJsonPathArrayValue(expression: CharSequence) ListAssert<E>
+    +extractingJsonPathBooleanValue(expression: CharSequence) AbstractBooleanAssert<?>
+    +extractingJsonPathMapValue(expression: CharSequence) MapAssert<K, V>
+    +extractingJsonPathNumberValue(expression: CharSequence) AbstractObjectAssert<?, Number>
+    +extractingJsonPathStringValue(expression: CharSequence) AbstractCharSequenceAssert<?, String>
+    +extractingJsonPathValue(expression: CharSequence) AbstractObjectAssert<?, Object>
+    -extractingJsonPathValue(expression: CharSequence, args: Object[], type: Class<T>, expectedDescription: String) T
+    +hasEmptyJsonPathValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPath(expression: CharSequence) JsonContentAssert
+    +hasJsonPathArrayValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPathBooleanValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPathMapValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPathNumberValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPathStringValue(expression: CharSequence) JsonContentAssert
+    +hasJsonPathValue(expression: CharSequence) JsonContentAssert
+    +isEqualTo(expected: Object) JsonContentAssert
+    +isEqualToJson(expected: CharSequence) JsonContentAssert
+    +isEqualToJson(expected: CharSequence, comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(expected: CharSequence, compareMode: JSONCompareMode) JsonContentAssert
+    +isEqualToJson(expected: File) JsonContentAssert
+    +isEqualToJson(expected: File, comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(expected: File, compareMode: JSONCompareMode) JsonContentAssert
+    +isEqualToJson(expected: InputStream) JsonContentAssert
+    +isEqualToJson(expected: InputStream, comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(expected: InputStream, compareMode: JSONCompareMode) JsonContentAssert
+    +isEqualToJson(expected: Resource) JsonContentAssert
+    +isEqualToJson(expected: Resource, comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(expected: Resource, compareMode: JSONCompareMode) JsonContentAssert
+    +isEqualToJson(expected: byte[]) JsonContentAssert
+    +isEqualToJson(expected: byte[], comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(expected: byte[], compareMode: JSONCompareMode) JsonContentAssert
+    +isEqualToJson(path: String, resourceLoadClass: Class<?>) JsonContentAssert
+    +isEqualToJson(path: String, resourceLoadClass: Class<?>, comparator: JSONComparator) JsonContentAssert
+    +isEqualToJson(path: String, resourceLoadClass: Class<?>, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualTo(expected: Object) JsonContentAssert
+    +isNotEqualToJson(expected: CharSequence) JsonContentAssert
+    +isNotEqualToJson(expected: CharSequence, comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(expected: CharSequence, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualToJson(expected: File) JsonContentAssert
+    +isNotEqualToJson(expected: File, comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(expected: File, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualToJson(expected: InputStream) JsonContentAssert
+    +isNotEqualToJson(expected: InputStream, comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(expected: InputStream, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualToJson(expected: Resource) JsonContentAssert
+    +isNotEqualToJson(expected: Resource, comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(expected: Resource, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualToJson(expected: byte[]) JsonContentAssert
+    +isNotEqualToJson(expected: byte[], comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(expected: byte[], compareMode: JSONCompareMode) JsonContentAssert
+    +isNotEqualToJson(path: String, resourceLoadClass: Class<?>) JsonContentAssert
+    +isNotEqualToJson(path: String, resourceLoadClass: Class<?>, comparator: JSONComparator) JsonContentAssert
+    +isNotEqualToJson(path: String, resourceLoadClass: Class<?>, compareMode: JSONCompareMode) JsonContentAssert
+    +isNotStrictlyEqualToJson(expected: CharSequence) JsonContentAssert
+    +isNotStrictlyEqualToJson(expected: File) JsonContentAssert
+    +isNotStrictlyEqualToJson(expected: InputStream) JsonContentAssert
+    +isNotStrictlyEqualToJson(expected: Resource) JsonContentAssert
+    +isNotStrictlyEqualToJson(expected: byte[]) JsonContentAssert
+    +isNotStrictlyEqualToJson(path: String, resourceLoadClass: Class<?>) JsonContentAssert
+    +isStrictlyEqualToJson(expected: CharSequence) JsonContentAssert
+    +isStrictlyEqualToJson(expected: File) JsonContentAssert
+    +isStrictlyEqualToJson(expected: InputStream) JsonContentAssert
+    +isStrictlyEqualToJson(expected: Resource) JsonContentAssert
+    +isStrictlyEqualToJson(expected: byte[]) JsonContentAssert
+    +isStrictlyEqualToJson(path: String, resourceLoadClass: Class<?>) JsonContentAssert
+  }
+  class java_org_springframework_boot_test_json_JsonContentAssert_JsonPathValue["JsonContentAssert.JsonPathValue"] {
+    -expression : String
+    -jsonPath : JsonPath
+    ~JsonPathValue(expression: CharSequence)
+    ~assertDoesNotHaveEmptyValue()
+    ~assertDoesNotHavePath()
+    ~assertDoesNotHaveValue()
+    ~assertHasEmptyValue()
+    ~assertHasPath()
+    ~assertHasValue(type: Class<?>, expectedDescription: String)
+    -failWithNoValueMessage()
+    -getExpectedValueMessage(expectedDescription: String) String
+    ~getValue(required: boolean) Object
+    -isDefinite() boolean
+    -isEmpty() boolean
+    -isIndefiniteAndEmpty() boolean
+    -read() Object
+  }
+  class java_org_springframework_boot_test_json_JsonContentAssertTests["JsonContentAssertTests"] {
+    -COMPARATOR : JSONComparator
+    -DIFFERENT : String
+    -LENIENT_SAME : String
+    -NULLS : String
+    -SIMPSONS : String
+    -SOURCE : String
+    -TYPES : String
+    -temp : File
+    +tempDir : Path
+    -createFile(content: String) File
+    -createInputStream(content: String) InputStream
+    -createResource(content: String) Resource
+    ~doesNotHaveEmptyJsonPathValueForAnEmptyMap()
+    ~doesNotHaveEmptyJsonPathValueForAnEmptyString()
+    ~doesNotHaveEmptyJsonPathValueForArray()
+    ~doesNotHaveEmptyJsonPathValueForBoolean()
+    ~doesNotHaveEmptyJsonPathValueForForAnEmptyArray()
+    ~doesNotHaveEmptyJsonPathValueForIndefinitePathWithEmptyResults()
+    ~doesNotHaveEmptyJsonPathValueForIndefinitePathWithResults()
+    ~doesNotHaveEmptyJsonPathValueForMap()
+    ~doesNotHaveEmptyJsonPathValueForNumber()
+    ~doesNotHaveEmptyJsonPathValueForString()
+    ~doesNotHaveJsonPathForMissing()
+    ~doesNotHaveJsonPathForNull()
+    ~doesNotHaveJsonPathForPresent()
+    ~doesNotHaveJsonPathValue()
+    ~doesNotHaveJsonPathValueForAnEmptyArray()
+    ~doesNotHaveJsonPathValueForAnEmptyMap()
+    ~doesNotHaveJsonPathValueForIndefinitePathWithEmptyResults()
+    ~doesNotHaveJsonPathValueForIndefinitePathWithResults()
+    ~doesNotHaveJsonPathValueForNull()
+    ~extractingJsonPathArrayValue()
+    ~extractingJsonPathArrayValueForEmpty()
+    ~extractingJsonPathArrayValueForMissing()
+    ~extractingJsonPathArrayValueForWrongType()
+    ~extractingJsonPathBooleanValue()
+    ~extractingJsonPathBooleanValueForMissing()
+    ~extractingJsonPathBooleanValueForWrongType()
+    ~extractingJsonPathMapValue()
+    ~extractingJsonPathMapValueForEmpty()
+    ~extractingJsonPathMapValueForMissing()
+    ~extractingJsonPathMapValueForWrongType()
+    ~extractingJsonPathNumberValue()
+    ~extractingJsonPathNumberValueForMissing()
+    ~extractingJsonPathNumberValueForWrongType()
+    ~extractingJsonPathStringValue()
+    ~extractingJsonPathStringValueForEmptyString()
+    ~extractingJsonPathStringValueForMissing()
+    ~extractingJsonPathStringValueForWrongType()
+    ~extractingJsonPathValue()
+    ~extractingJsonPathValueForMissing()
+    -forJson(json: String) AssertProvider<JsonContentAssert>
+    ~hasEmptyJsonPathValueForAnEmptyArray()
+    ~hasEmptyJsonPathValueForAnEmptyMap()
+    ~hasEmptyJsonPathValueForAnEmptyString()
+    ~hasEmptyJsonPathValueForIndefinitePathWithEmptyResults()
+    ~hasEmptyJsonPathValueForIndefinitePathWithResults()
+    ~hasEmptyJsonPathValueForWhitespace()
+    ~hasJsonPathArrayValue()
+    ~hasJsonPathArrayValueForAnEmptyArray()
+    ~hasJsonPathArrayValueForNonArray()
+    ~hasJsonPathBooleanValue()
+    ~hasJsonPathBooleanValueForNonBoolean()
+    ~hasJsonPathForNotPresent()
+    ~hasJsonPathForPresentAndNotNull()
+    ~hasJsonPathForPresentAndNull()
+    ~hasJsonPathMapValue()
+    ~hasJsonPathMapValueForAnEmptyMap()
+    ~hasJsonPathMapValueForNonMap()
+    ~hasJsonPathNumberValue()
+    ~hasJsonPathNumberValueForNonNumber()
+    ~hasJsonPathStringValue()
+    ~hasJsonPathStringValueForAnEmptyString()
+    ~hasJsonPathStringValueForNonString()
+    ~hasJsonPathValue()
+    ~hasJsonPathValueForANullValue()
+    ~hasJsonPathValueForAnEmptyArray()
+    ~hasJsonPathValueForAnEmptyMap()
+    ~hasJsonPathValueForIndefinitePathWithEmptyResults()
+    ~hasJsonPathValueForIndefinitePathWithResults()
+    ~hasJsonPathValueForMissingValue()
+    ~isEqualToJsonWhenBytesAreMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenBytesAreMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenBytesAreMatchingShouldPass()
+    ~isEqualToJsonWhenBytesAreNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenBytesAreNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenBytesAreNotMatchingShouldFail()
+    ~isEqualToJsonWhenFileIsMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenFileIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenFileIsMatchingShouldPass()
+    ~isEqualToJsonWhenFileIsNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenFileIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenFileIsNotMatchingShouldFail()
+    ~isEqualToJsonWhenInputStreamIsMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenInputStreamIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenInputStreamIsMatchingShouldPass()
+    ~isEqualToJsonWhenInputStreamIsNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenInputStreamIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenInputStreamIsNotMatchingShouldFail()
+    ~isEqualToJsonWhenNullActualShouldFail()
+    ~isEqualToJsonWhenResourceIsMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenResourceIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenResourceIsMatchingShouldPass()
+    ~isEqualToJsonWhenResourceIsNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenResourceIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenResourceIsNotMatchingShouldFail()
+    ~isEqualToJsonWhenResourcePathAndClassAreMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenResourcePathAndClassAreNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenResourcePathAndClassIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenResourcePathAndClassIsMatchingShouldPass()
+    ~isEqualToJsonWhenResourcePathAndClassIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenResourcePathAndClassIsNotMatchingShouldFail()
+    ~isEqualToJsonWhenResourcePathIsMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenResourcePathIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenResourcePathIsMatchingShouldPass()
+    ~isEqualToJsonWhenResourcePathIsNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenResourcePathIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenResourcePathIsNotMatchingShouldFail()
+    ~isEqualToJsonWhenStringIsMatchingAndComparatorShouldPass()
+    ~isEqualToJsonWhenStringIsMatchingAndLenientShouldPass()
+    ~isEqualToJsonWhenStringIsMatchingShouldPass()
+    ~isEqualToJsonWhenStringIsNotMatchingAndComparatorShouldFail()
+    ~isEqualToJsonWhenStringIsNotMatchingAndLenientShouldFail()
+    ~isEqualToJsonWhenStringIsNotMatchingShouldFail()
+    ~isEqualToWhenBytesAreMatchingShouldPass()
+    ~isEqualToWhenBytesAreNotMatchingShouldFail()
+    ~isEqualToWhenFileIsMatchingShouldPass()
+    ~isEqualToWhenFileIsNotMatchingShouldFail()
+    ~isEqualToWhenInputStreamIsMatchingShouldPass()
+    ~isEqualToWhenInputStreamIsNotMatchingShouldFail()
+    ~isEqualToWhenNullActualShouldFail()
+    ~isEqualToWhenResourceIsMatchingShouldPass()
+    ~isEqualToWhenResourceIsNotMatchingShouldFail()
+    ~isEqualToWhenResourcePathIsMatchingShouldPass()
+    ~isEqualToWhenResourcePathIsNotMatchingShouldFail()
+    ~isEqualToWhenStringIsMatchingShouldPass()
+    ~isEqualToWhenStringIsNotMatchingShouldFail()
+    ~isNotEqualToJsonWhenBytesAreMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenBytesAreMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenBytesAreMatchingShouldFail()
+    ~isNotEqualToJsonWhenBytesAreNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenBytesAreNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenBytesAreNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenFileIsMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenFileIsMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenFileIsMatchingShouldFail()
+    ~isNotEqualToJsonWhenFileIsNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenFileIsNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenFileIsNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenInputStreamIsMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenInputStreamIsMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenInputStreamIsMatchingShouldFail()
+    ~isNotEqualToJsonWhenInputStreamIsNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenInputStreamIsNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenInputStreamIsNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenNullActualShouldPass()
+    ~isNotEqualToJsonWhenResourceIsMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenResourceIsMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenResourceIsMatchingShouldFail()
+    ~isNotEqualToJsonWhenResourceIsNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenResourceIsNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenResourceIsNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreMatchingShouldFail()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenResourcePathAndClassAreNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenResourcePathIsMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenResourcePathIsMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenResourcePathIsMatchingShouldFail()
+    ~isNotEqualToJsonWhenResourcePathIsNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenResourcePathIsNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenResourcePathIsNotMatchingShouldPass()
+    ~isNotEqualToJsonWhenStringIsMatchingAndComparatorShouldFail()
+    ~isNotEqualToJsonWhenStringIsMatchingAndLenientShouldFail()
+    ~isNotEqualToJsonWhenStringIsMatchingShouldFail()
+    ~isNotEqualToJsonWhenStringIsNotMatchingAndComparatorShouldPass()
+    ~isNotEqualToJsonWhenStringIsNotMatchingAndLenientShouldPass()
+    ~isNotEqualToJsonWhenStringIsNotMatchingShouldPass()
+    ~isNotEqualToWhenBytesAreMatchingShouldFail()
+    ~isNotEqualToWhenBytesAreNotMatchingShouldPass()
+    ~isNotEqualToWhenFileIsMatchingShouldFail()
+    ~isNotEqualToWhenFileIsNotMatchingShouldPass()
+    ~isNotEqualToWhenInputStreamIsMatchingShouldFail()
+    ~isNotEqualToWhenInputStreamIsNotMatchingShouldPass()
+    ~isNotEqualToWhenNullActualShouldPass()
+    ~isNotEqualToWhenResourceIsMatchingShouldFail()
+    ~isNotEqualToWhenResourceIsNotMatchingShouldPass()
+    ~isNotEqualToWhenResourcePathIsMatchingShouldFail()
+    ~isNotEqualToWhenResourcePathIsNotMatchingShouldPass()
+    ~isNotEqualToWhenStringIsMatchingShouldFail()
+    ~isNotEqualToWhenStringIsNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenBytesAreMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenBytesAreNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenFileIsMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenFileIsNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenInputStreamIsMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenInputStreamIsNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenResourceIsMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenResourceIsNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenResourcePathAndClassAreMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenResourcePathAndClassAreNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenResourcePathIsMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenResourcePathIsNotMatchingShouldPass()
+    ~isNotStrictlyEqualToJsonWhenStringIsMatchingShouldFail()
+    ~isNotStrictlyEqualToJsonWhenStringIsNotMatchingShouldPass()
+    ~isNullWhenActualIsNullShouldPass()
+    ~isStrictlyEqualToJsonWhenBytesAreMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenBytesAreNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenFileIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenFileIsNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenInputStreamIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenInputStreamIsNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenResourceIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenResourceIsNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenResourcePathAndClassIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenResourcePathAndClassIsNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenResourcePathIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenResourcePathIsNotMatchingShouldFail()
+    ~isStrictlyEqualToJsonWhenStringIsMatchingShouldPass()
+    ~isStrictlyEqualToJsonWhenStringIsNotMatchingShouldFail()
+    -loadJson(path: String) String
+    ~setup()
+  }
+  class java_org_springframework_boot_test_json_JsonContentTests["JsonContentTests"] {
+    -JSON : String
+    -TYPE : ResolvableType
+    ~assertThatShouldReturnJsonContentAssert()
+    ~createWhenConfigurationIsNullShouldThrowException()
+    ~createWhenJsonIsNullShouldThrowException()
+    ~createWhenResourceLoadClassIsNullShouldThrowException()
+    ~createWhenTypeIsNullShouldCreateContent()
+    ~getJsonShouldReturnJson()
+    ~toStringWhenHasNoTypeShouldReturnString()
+    ~toStringWhenHasTypeShouldReturnString()
+  }
+  class java_org_springframework_boot_test_json_JsonLoader["JsonLoader"] {
+    -charset : Charset
+    -resourceLoadClass : Class<?>
+    ~JsonLoader(resourceLoadClass: Class<?>, charset: Charset)
+    ~getJson(path: String, resourceLoadClass: Class<?>) String
+    ~getJson(source: CharSequence) String
+    ~getJson(source: File) String
+    ~getJson(source: InputStream) String
+    ~getJson(source: Resource) String
+    ~getJson(source: byte[]) String
+    ~getResourceLoadClass() Class<?>
+  }
+  class java_org_springframework_boot_test_json_JsonbTester["JsonbTester"] {
+    -jsonb : Jsonb
+    #JsonbTester(jsonb: Jsonb)
+    +JsonbTester(resourceLoadClass: Class<?>, type: ResolvableType, jsonb: Jsonb)
+    +initFields(testInstance: Object, jsonb: Jsonb)
+    +initFields(testInstance: Object, jsonb: ObjectFactory<Jsonb>)
+    #readObject(reader: Reader, type: ResolvableType) T
+    #writeObject(value: T, type: ResolvableType) String
+  }
+  class java_org_springframework_boot_test_json_JsonbTester_JsonbFieldInitializer["JsonbTester.JsonbFieldInitializer"] {
+    #JsonbFieldInitializer()
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType, marshaller: Jsonb) AbstractJsonMarshalTester<Object>
+  }
+  class java_org_springframework_boot_test_json_JsonbTesterTests["JsonbTesterTests"] {
+    #createTester(resourceLoadClass: Class<?>, type: ResolvableType) AbstractJsonMarshalTester<Object>
+    ~initFieldsShouldSetNullFields()
+    ~initFieldsWhenMarshallerIsNullShouldThrowException()
+    ~initFieldsWhenTestIsNullShouldThrowException()
+  }
+  class java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsBaseClass["JsonbTesterTests.InitFieldsBaseClass"] {
+    <<abstract>>
+    +base : JsonbTester<ExampleObject>
+    +baseSet : JsonbTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsTestClass["JsonbTesterTests.InitFieldsTestClass"] {
+    +test : JsonbTester<List<ExampleObject>>
+    +testSet : JsonbTester<ExampleObject>
+  }
+  class java_org_springframework_boot_test_json_ObjectContent["ObjectContent"] {
+    -object : T
+    -type : ResolvableType
+    +ObjectContent(type: ResolvableType, object: T)
+    +assertThat() ObjectContentAssert<T>
+    +getObject() T
+    +toString() String
+  }
+  class java_org_springframework_boot_test_json_ObjectContentAssert["ObjectContentAssert"] {
+    #ObjectContentAssert(actual: A)
+    +asArray() AbstractObjectArrayAssert<?, Object>
+    +asMap() AbstractMapAssert<?, ?, Object, Object>
+  }
+  class java_org_springframework_boot_test_json_ObjectContentAssertTests["ObjectContentAssertTests"] {
+    -DIFFERENT : ExampleObject
+    -SOURCE : ExampleObject
+    ~asArrayForArrayShouldReturnObjectArrayAssert()
+    ~asArrayForNonArrayShouldFail()
+    ~asMapForMapShouldReturnMapAssert()
+    ~asMapForNonMapShouldFail()
+    -forObject(source: Object) AssertProvider<ObjectContentAssert<Object>>
+    ~isEqualToWhenObjectsAreDifferentShouldFail()
+    ~isEqualToWhenObjectsAreEqualShouldPass()
+  }
+  class java_org_springframework_boot_test_json_ObjectContentTests["ObjectContentTests"] {
+    -OBJECT : ExampleObject
+    -TYPE : ResolvableType
+    ~assertThatShouldReturnObjectContentAssert()
+    ~createWhenObjectIsNullShouldThrowException()
+    ~createWhenTypeIsNullShouldCreateContent()
+    ~getObjectShouldReturnObject()
+    ~toStringWhenHasNoTypeShouldReturnString()
+    ~toStringWhenHasTypeShouldReturnString()
+  }
+  java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests --> java_org_springframework_boot_test_json_ExampleObject : OBJECT
+  java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests_ResolvableTypes --> java_org_springframework_boot_test_json_ExampleObject : arrayOfExampleObject
+  java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests_ResolvableTypes --> java_org_springframework_boot_test_json_ExampleObject : listOfExampleObject
+  java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests_ResolvableTypes --> java_org_springframework_boot_test_json_ExampleObject : mapOfExampleObject
+  java_org_springframework_boot_test_json_BasicJsonTester --> java_org_springframework_boot_test_json_JsonLoader : loader
+  java_org_springframework_boot_test_json_BasicJsonTesterTests --* java_org_springframework_boot_test_json_BasicJsonTester : json
+  java_org_springframework_boot_test_json_GsonTester --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester
+  java_org_springframework_boot_test_json_GsonTester_GsonFieldInitializer --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester_FieldInitializer
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_ExampleObject : listJson
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_ExampleObject : simpleJson
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_GsonTester : listJson
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_GsonTester : mapJson
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_GsonTester : simpleJson
+  java_org_springframework_boot_test_json_GsonTesterIntegrationTests --> java_org_springframework_boot_test_json_GsonTester : stringJson
+  java_org_springframework_boot_test_json_GsonTesterTests --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : base
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : baseSet
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_GsonTester : base
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsBaseClass --* java_org_springframework_boot_test_json_GsonTester : baseSet
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : test
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : testSet
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_GsonTester : test
+  java_org_springframework_boot_test_json_GsonTesterTests_InitFieldsTestClass --* java_org_springframework_boot_test_json_GsonTester : testSet
+  java_org_springframework_boot_test_json_JacksonTester --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester
+  java_org_springframework_boot_test_json_JacksonTester_JacksonFieldInitializer --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester_FieldInitializer
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_ExampleObject : listJson
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_ExampleObject : simpleJson
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_ExampleObjectWithView : jsonWithView
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_JacksonTester : jsonWithView
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_JacksonTester : listJson
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_JacksonTester : mapJson
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_JacksonTester : simpleJson
+  java_org_springframework_boot_test_json_JacksonTesterIntegrationTests --> java_org_springframework_boot_test_json_JacksonTester : stringJson
+  java_org_springframework_boot_test_json_JacksonTesterTests --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : base
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : baseSet
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_JacksonTester : base
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsBaseClass --* java_org_springframework_boot_test_json_JacksonTester : baseSet
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : test
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : testSet
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_JacksonTester : test
+  java_org_springframework_boot_test_json_JacksonTesterTests_InitFieldsTestClass --* java_org_springframework_boot_test_json_JacksonTester : testSet
+  java_org_springframework_boot_test_json_JsonContentAssert --> java_org_springframework_boot_test_json_JsonLoader : loader
+  java_org_springframework_boot_test_json_JsonbTester --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester
+  java_org_springframework_boot_test_json_JsonbTester_JsonbFieldInitializer --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTester_FieldInitializer
+  java_org_springframework_boot_test_json_JsonbTesterTests --|> java_org_springframework_boot_test_json_AbstractJsonMarshalTesterTests
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : base
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_ExampleObject : baseSet
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsBaseClass --> java_org_springframework_boot_test_json_JsonbTester : base
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsBaseClass --* java_org_springframework_boot_test_json_JsonbTester : baseSet
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : test
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_ExampleObject : testSet
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsTestClass --> java_org_springframework_boot_test_json_JsonbTester : test
+  java_org_springframework_boot_test_json_JsonbTesterTests_InitFieldsTestClass --* java_org_springframework_boot_test_json_JsonbTester : testSet
+  java_org_springframework_boot_test_json_ObjectContentAssertTests --> java_org_springframework_boot_test_json_ExampleObject : DIFFERENT
+  java_org_springframework_boot_test_json_ObjectContentAssertTests --* java_org_springframework_boot_test_json_ExampleObject : SOURCE
+  java_org_springframework_boot_test_json_ObjectContentTests --* java_org_springframework_boot_test_json_ExampleObject : OBJECT

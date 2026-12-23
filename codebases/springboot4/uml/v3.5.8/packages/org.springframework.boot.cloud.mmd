@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_springframework_boot_cloud_CloudFoundryVcapEnvironmentPostProcessor["CloudFoundryVcapEnvironmentPostProcessor"] {
+    -logger : Log
+    -order : int
+    +CloudFoundryVcapEnvironmentPostProcessor(logFactory: DeferredLogFactory)
+    -addWithPrefix(properties: Properties, other: Properties, prefix: String)
+    -extractPropertiesFromApplication(properties: Properties, map: Map<String, Object>)
+    -extractPropertiesFromServices(properties: Properties, map: Map<String, Object>)
+    -flatten(properties: Properties, input: Map<String, Object>, path: String)
+    +getOrder() int
+    -getPropertiesFromApplication(environment: Environment, parser: JsonParser) Properties
+    -getPropertiesFromServices(environment: Environment, parser: JsonParser) Properties
+    -getPropertyName(path: String, key: String) String
+    +postProcessEnvironment(environment: ConfigurableEnvironment, application: SpringApplication)
+    +setOrder(order: int)
+  }
+  class java_org_springframework_boot_cloud_CloudPlatform["CloudPlatform"] {
+    -PROPERTY_NAME : String
+    +getActive(environment: Environment) CloudPlatform
+    +isActive(environment: Environment) boolean
+    +isDetected(environment: Environment) boolean
+    +isEnforced(binder: Binder) boolean
+    +isEnforced(environment: Environment) boolean
+    -isEnforced(platform: String) boolean
+    +isUsingForwardHeaders() boolean
+  }
+  class java_org_springframework_boot_cloud_CloudPlatformTests["CloudPlatformTests"] {
+    ~getActiveWhenEnvironmentIsNullShouldReturnNull()
+    ~getActiveWhenHasAllAzureEnvVariablesShouldReturnAzureAppService()
+    ~getActiveWhenHasDynoShouldReturnHeroku()
+    ~getActiveWhenHasEnforcedCloudPlatform()
+    ~getActiveWhenHasHcLandscapeShouldReturnSap()
+    ~getActiveWhenHasKubernetesServiceHostAndNoKubernetesServicePortShouldNotReturnKubernetes()
+    ~getActiveWhenHasKubernetesServiceHostAndPortShouldReturnKubernetes()
+    ~getActiveWhenHasKubernetesServicePortAndNoKubernetesServiceHostShouldNotReturnKubernetes()
+    ~getActiveWhenHasMissingWebsiteInstanceIdShouldNotReturnAzureAppService()
+    ~getActiveWhenHasMissingWebsiteResourceGroupShouldNotReturnAzureAppService()
+    ~getActiveWhenHasMissingWebsiteSiteNameShouldNotReturnAzureAppService()
+    ~getActiveWhenHasMissingWebsiteSkuShouldNotReturnAzureAppService()
+    ~getActiveWhenHasNomadAllocIdShouldReturnNomad()
+    ~getActiveWhenHasServiceHostAndNoServicePortShouldNotReturnKubernetes()
+    ~getActiveWhenHasServiceHostAndServicePortShouldReturnKubernetes()
+    ~getActiveWhenHasVcapApplicationShouldReturnCloudFoundry()
+    ~getActiveWhenHasVcapServicesShouldReturnCloudFoundry()
+    ~getActiveWhenNotInCloudShouldReturnNull()
+    -getEnvironmentWithEnvVariables(environmentVariables: Map<String, Object>) Environment
+    ~isActiveWhenNoCloudPlatformIsEnforcedAndHasKubernetesServiceHostAndKubernetesServicePort()
+    ~isEnforcedWhenBinderPropertyDoesNotMatchReturnsFalse()
+    ~isEnforcedWhenBinderPropertyIsMissingReturnsFalse()
+    ~isEnforcedWhenBinderPropertyMatchesReturnsTrue()
+    ~isEnforcedWhenEnvironmentPropertyDoesNotMatchReturnsFalse()
+    ~isEnforcedWhenEnvironmentPropertyIsMissingReturnsFalse()
+    ~isEnforcedWhenEnvironmentPropertyMatchesReturnsTrue()
+  }

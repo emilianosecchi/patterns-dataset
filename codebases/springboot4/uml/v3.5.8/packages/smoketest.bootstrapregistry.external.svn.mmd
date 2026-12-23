@@ -1,0 +1,41 @@
+classDiagram
+  class java_smoketest_bootstrapregistry_external_svn_SubversionBootstrap["SubversionBootstrap"] {
+    -SubversionBootstrap()
+    -createSubversionClient(bootstrapContext: BootstrapContext, clientFactory: Function<SubversionServerCertificate, SubversionClient>) SubversionClient
+    +withCustomClient(clientFactory: Function<SubversionServerCertificate, SubversionClient>) BootstrapRegistryInitializer
+  }
+  class java_smoketest_bootstrapregistry_external_svn_SubversionClient["SubversionClient"] {
+    -serverCertificate : SubversionServerCertificate
+    +SubversionClient(serverCertificate: SubversionServerCertificate)
+    +load(location: String) String
+  }
+  class java_smoketest_bootstrapregistry_external_svn_SubversionConfigDataLoader["SubversionConfigDataLoader"] {
+    -closeListener : ApplicationListener<BootstrapContextClosedEvent>
+    ~SubversionConfigDataLoader(bootstrapRegistry: BootstrapRegistry)
+    -createSubversionClient(bootstrapContext: BootstrapContext) SubversionClient
+    +load(context: ConfigDataLoaderContext, resource: SubversionConfigDataResource) ConfigData
+    -onBootstrapContextClosed(event: BootstrapContextClosedEvent)
+  }
+  class java_smoketest_bootstrapregistry_external_svn_SubversionConfigDataLocationResolver["SubversionConfigDataLocationResolver"] {
+    -PREFIX : String
+    +isResolvable(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) boolean
+    +resolve(context: ConfigDataLocationResolverContext, location: ConfigDataLocation) List<SubversionConfigDataResource>
+  }
+  class java_smoketest_bootstrapregistry_external_svn_SubversionConfigDataResource["SubversionConfigDataResource"] {
+    -location : String
+    -serverCertificate : SubversionServerCertificate
+    ~SubversionConfigDataResource(location: String, serverCertificate: String)
+    +equals(obj: Object) boolean
+    ~getLocation() String
+    ~getServerCertificate() SubversionServerCertificate
+    +hashCode() int
+    +toString() String
+  }
+  class java_smoketest_bootstrapregistry_external_svn_SubversionServerCertificate["SubversionServerCertificate"] {
+    -data : String
+    ~SubversionServerCertificate(data: String)
+    +of(data: String) SubversionServerCertificate
+    +toString() String
+  }
+  java_smoketest_bootstrapregistry_external_svn_SubversionClient --> java_smoketest_bootstrapregistry_external_svn_SubversionServerCertificate : serverCertificate
+  java_smoketest_bootstrapregistry_external_svn_SubversionConfigDataResource --> java_smoketest_bootstrapregistry_external_svn_SubversionServerCertificate : serverCertificate

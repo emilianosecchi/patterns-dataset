@@ -1,0 +1,128 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_AccessLevel["AccessLevel"] {
+    +REQUEST_ATTRIBUTE : String
+    -ids : List<String>
+    ~AccessLevel()
+    +isAccessAllowed(id: String) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_AccessLevelTests["AccessLevelTests"] {
+    ~accessToAnyOtherEndpointShouldBeRestricted()
+    ~accessToDiscoveryEndpointShouldNotBeRestricted()
+    ~accessToHealthEndpointShouldNotBeRestricted()
+    ~accessToInfoEndpointShouldNotBeRestricted()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryAuthorizationException["CloudFoundryAuthorizationException"] {
+    -reason : Reason
+    +CloudFoundryAuthorizationException(reason: Reason, message: String)
+    +CloudFoundryAuthorizationException(reason: Reason, message: String, cause: Throwable)
+    +getReason() Reason
+    +getStatusCode() HttpStatus
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryAuthorizationException_Reason["CloudFoundryAuthorizationException.Reason"] {
+    -status : HttpStatus
+    ~Reason(status: HttpStatus)
+    +getStatus() HttpStatus
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryAuthorizationExceptionTests["CloudFoundryAuthorizationExceptionTests"] {
+    -createException(reason: Reason) CloudFoundryAuthorizationException
+    ~statusCodeForAccessDeniedReasonShouldBe403()
+    ~statusCodeForInvalidAudienceReasonShouldBe401()
+    ~statusCodeForInvalidIssuerReasonShouldBe401()
+    ~statusCodeForInvalidSignatureReasonShouldBe401()
+    ~statusCodeForInvalidTokenReasonShouldBe401()
+    ~statusCodeForMissingAuthorizationReasonShouldBe401()
+    ~statusCodeForServiceUnavailableReasonShouldBe503()
+    ~statusCodeForTokenExpiredReasonShouldBe401()
+    ~statusCodeForUnsupportedSignatureAlgorithmReasonShouldBe401()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryEndpointExposureOutcomeContributor["CloudFoundryEndpointExposureOutcomeContributor"] {
+    -PROPERTY : String
+    -filter : IncludeExcludeEndpointFilter<?>
+    ~CloudFoundryEndpointExposureOutcomeContributor(environment: Environment)
+    +getExposureOutcome(endpointId: EndpointId, exposures: Set<EndpointExposure>, message: Builder) ConditionOutcome
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryEndpointFilter["CloudFoundryEndpointFilter"] {
+    #CloudFoundryEndpointFilter()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryEndpointFilterTests["CloudFoundryEndpointFilterTests"] {
+    -filter : CloudFoundryEndpointFilter
+    ~matchIfDiscovererCloudFoundryShouldReturnFalse()
+    ~matchIfDiscovererNotCloudFoundryShouldReturnFalse()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscoverer["CloudFoundryWebEndpointDiscoverer"] {
+    +CloudFoundryWebEndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, endpointMediaTypes: EndpointMediaTypes, endpointPathMappers: List<PathMapper>, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<ExposableWebEndpoint>>)
+    +CloudFoundryWebEndpointDiscoverer(applicationContext: ApplicationContext, parameterValueMapper: ParameterValueMapper, endpointMediaTypes: EndpointMediaTypes, endpointPathMappers: List<PathMapper>, invokerAdvisors: Collection<OperationInvokerAdvisor>, endpointFilters: Collection<EndpointFilter<ExposableWebEndpoint>>, operationFilters: Collection<OperationFilter<WebOperation>>)
+    -isCloudFoundryHealthEndpointExtension(extensionBeanType: Class<?>) boolean
+    #isExtensionTypeExposed(extensionBeanType: Class<?>) boolean
+    -isHealthEndpointExtension(extensionBeanType: Class<?>) boolean
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscoverer_CloudFoundryWebEndpointDiscovererRuntimeHints["CloudFoundryWebEndpointDiscoverer.CloudFoundryWebEndpointDiscovererRuntimeHints"] {
+    +registerHints(hints: RuntimeHints, classLoader: ClassLoader)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests["CloudFoundryWebEndpointDiscovererTests"] {
+    -findMainReadOperation(endpoint: ExposableWebEndpoint) WebOperation
+    ~getEndpointsShouldAddCloudFoundryHealthExtension()
+    -load(configuration: Class<?>, consumer: Consumer<CloudFoundryWebEndpointDiscoverer>)
+    -load(timeToLive: Function<EndpointId, Long>, endpointPathMapper: PathMapper, configuration: Class<?>, consumer: Consumer<CloudFoundryWebEndpointDiscoverer>)
+    ~shouldRegisterHints()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests_HealthEndpointWebExtension["CloudFoundryWebEndpointDiscovererTests.HealthEndpointWebExtension"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests_TestConfiguration["CloudFoundryWebEndpointDiscovererTests.TestConfiguration"] {
+    ~healthEndpoint() HealthEndpoint
+    ~healthEndpointWebExtension() HealthEndpointWebExtension
+    ~testEndpoint() TestEndpoint
+    ~testEndpointWebExtension() TestEndpointWebExtension
+    ~testHealthEndpointCloudFoundryExtension() TestHealthEndpointCloudFoundryExtension
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests_TestEndpoint["CloudFoundryWebEndpointDiscovererTests.TestEndpoint"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests_TestEndpointWebExtension["CloudFoundryWebEndpointDiscovererTests.TestEndpointWebExtension"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryWebEndpointDiscovererTests_TestHealthEndpointCloudFoundryExtension["CloudFoundryWebEndpointDiscovererTests.TestHealthEndpointCloudFoundryExtension"] {
+    ~getAll() Object
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_SecurityResponse["SecurityResponse"] {
+    -message : String
+    -status : HttpStatus
+    +SecurityResponse(status: HttpStatus)
+    +SecurityResponse(status: HttpStatus, message: String)
+    +getMessage() String
+    +getStatus() HttpStatus
+    +success() SecurityResponse
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_Token["Token"] {
+    -claims : Map<String, Object>
+    -encoded : String
+    -header : Map<String, Object>
+    -signature : String
+    +Token(encoded: String)
+    +getContent() byte[]
+    +getExpiry() long
+    +getIssuer() String
+    +getKeyId() String
+    -getRequired(map: Map<String, Object>, key: String, type: Class<T>) T
+    +getScope() List<String>
+    +getSignature() byte[]
+    +getSignatureAlgorithm() String
+    -parseJson(base64: String) Map<String, Object>
+    +toString() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_TokenTests["TokenTests"] {
+    -createToken(header: String, claims: String) Token
+    ~emptyJwtSignatureShouldThrowException()
+    ~getExpiryWhenExpIsNullShouldThrowException()
+    ~getIssuerWhenIssIsNullShouldThrowException()
+    ~getKidWhenKidIsNullShouldThrowException()
+    ~getSignatureAlgorithmWhenAlgIsNullShouldThrowException()
+    ~invalidJwtClaimsShouldThrowException()
+    ~invalidJwtHeaderShouldThrowException()
+    ~invalidJwtShouldThrowException()
+    -reasonRequirement(reason: Reason) Consumer<CloudFoundryAuthorizationException>
+    ~validJwt()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryAuthorizationException --> java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryAuthorizationException_Reason : reason
+  java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryEndpointFilterTests --* java_org_springframework_boot_actuate_autoconfigure_cloudfoundry_CloudFoundryEndpointFilter : filter

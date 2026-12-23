@@ -1,0 +1,592 @@
+classDiagram
+  class java_org_springframework_boot_logging_AbstractLoggingSystem["AbstractLoggingSystem"] {
+    <<abstract>>
+    #CONFIGURATION_COMPARATOR : Comparator<LoggerConfiguration>
+    -classLoader : ClassLoader
+    +AbstractLoggingSystem(classLoader: ClassLoader)
+    #applySystemProperties(environment: Environment, logFile: LogFile)
+    +beforeInitialize()
+    -findConfig(locations: String[]) String
+    #getClassLoader() ClassLoader
+    #getDefaultLogCorrelationPattern() String
+    #getDefaultValueResolver(environment: Environment) Function<String, String>
+    #getPackagedConfigFile(fileName: String) String
+    #getSelfInitializationConfig() String
+    #getSpringConfigLocations() String[]
+    #getSpringInitializationConfig() String
+    #getStandardConfigLocations() String[]
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    -initializeWithConventions(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    -initializeWithSpecificConfig(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    #loadConfiguration(initializationContext: LoggingInitializationContext, location: String, logFile: LogFile)
+    #loadDefaults(initializationContext: LoggingInitializationContext, logFile: LogFile)
+    #reinitialize(initializationContext: LoggingInitializationContext)
+  }
+  class java_org_springframework_boot_logging_AbstractLoggingSystem_LogLevels["AbstractLoggingSystem.LogLevels"] {
+    -nativeToSystem : Map<T, LogLevel>
+    -systemToNative : Map<LogLevel, T>
+    +LogLevels()
+    +convertNativeToSystem(level: T) LogLevel
+    +convertSystemToNative(level: LogLevel) T
+    +getSupported() Set<LogLevel>
+    +map(system: LogLevel, nativeLevel: T)
+  }
+  class java_org_springframework_boot_logging_AbstractLoggingSystemTests["AbstractLoggingSystemTests"] {
+    <<abstract>>
+    -JAVA_IO_TMPDIR : String
+    -originalTempDirectory : String
+    ~clear()
+    ~configureTempDir(temp: Path)
+    #getLineWithText(file: File, outputSearch: CharSequence) String
+    #getLineWithText(output: CharSequence, outputSearch: CharSequence) String
+    #getLogFile(file: String, path: String) LogFile
+    #getLogFile(file: String, path: String, applyToSystemProperties: boolean) LogFile
+    #getSpringConfigLocations(system: AbstractLoggingSystem) String[]
+    ~reinstateTempDir()
+    #tmpDir() String
+  }
+  class java_org_springframework_boot_logging_CorrelationIdFormatter["CorrelationIdFormatter"] {
+    +DEFAULT : CorrelationIdFormatter
+    -blank : String
+    -parts : List<Part>
+    -CorrelationIdFormatter(parts: List<Part>)
+    +format(resolver: UnaryOperator<String>) String
+    +formatTo(resolver: UnaryOperator<String>, appendable: Appendable)
+    +of(spec: Collection<String>) CorrelationIdFormatter
+    +of(spec: String) CorrelationIdFormatter
+    +of(spec: String[]) CorrelationIdFormatter
+    +toString() String
+  }
+  class java_org_springframework_boot_logging_CorrelationIdFormatter_Part["CorrelationIdFormatter.Part"] {
+    -length : int
+    -name : String
+    -pattern : Pattern
+    ~blank() String
+    ~of(part: String) Part
+    ~resolve(resolver: UnaryOperator<String>) String
+    +toString() String
+  }
+  class java_org_springframework_boot_logging_CorrelationIdFormatterTests["CorrelationIdFormatterTests"] {
+    ~formatToWithDefaultSpec()
+    ~formatWhenPartsAreLong()
+    ~formatWhenPartsAreShort()
+    ~formatWithCustomSpec()
+    ~formatWithDefaultSpecWhenHasBothParts()
+    ~formatWithDefaultSpecWhenHasNoParts()
+    ~formatWithDefaultSpecWhenHasOnlyFirstPart()
+    ~formatWithDefaultSpecWhenHasOnlySecondPart()
+    ~ofWhenSpecIsEmpty()
+    ~ofWhenSpecIsMalformed()
+    ~toStringReturnsSpec()
+  }
+  class java_org_springframework_boot_logging_DeferredLog["DeferredLog"] {
+    -destination : Log
+    -destinationSupplier : Supplier<Log>
+    -lines : Lines
+    +DeferredLog()
+    ~DeferredLog(destination: Supplier<Log>, lines: Lines)
+    +debug(message: Object)
+    +debug(message: Object, t: Throwable)
+    +error(message: Object)
+    +error(message: Object, t: Throwable)
+    +fatal(message: Object)
+    +fatal(message: Object, t: Throwable)
+    +info(message: Object)
+    +info(message: Object, t: Throwable)
+    +isDebugEnabled() boolean
+    +isErrorEnabled() boolean
+    +isFatalEnabled() boolean
+    +isInfoEnabled() boolean
+    +isTraceEnabled() boolean
+    +isWarnEnabled() boolean
+    -log(level: LogLevel, message: Object, t: Throwable)
+    +replay(source: Log, destination: Class<?>) Log
+    +replay(source: Log, destination: Log) Log
+    +replayTo(destination: Class<?>)
+    +replayTo(destination: Log)
+    ~switchOver()
+    +switchTo(destination: Class<?>)
+    +switchTo(destination: Log)
+    +trace(message: Object)
+    +trace(message: Object, t: Throwable)
+    +warn(message: Object)
+    +warn(message: Object, t: Throwable)
+  }
+  class java_org_springframework_boot_logging_DeferredLog_Line["DeferredLog.Line"] {
+    -destinationSupplier : Supplier<Log>
+    -level : LogLevel
+    -message : Object
+    -throwable : Throwable
+    ~Line(destinationSupplier: Supplier<Log>, level: LogLevel, message: Object, throwable: Throwable)
+    ~getDestination() Log
+    ~getLevel() LogLevel
+    ~getMessage() Object
+    ~getThrowable() Throwable
+  }
+  class java_org_springframework_boot_logging_DeferredLog_Lines["DeferredLog.Lines"] {
+    -lines : List<Line>
+    ~add(destinationSupplier: Supplier<Log>, level: LogLevel, message: Object, throwable: Throwable)
+    ~clear()
+    +iterator() Iterator<Line>
+  }
+  class java_org_springframework_boot_logging_DeferredLogFactory["DeferredLogFactory"] {
+    <<interface>>
+    ~getLog(destination: Class<?>) Log
+    ~getLog(destination: Log) Log
+    ~getLog(destination: Supplier<Log>) Log
+  }
+  class java_org_springframework_boot_logging_DeferredLogFactoryTests["DeferredLogFactoryTests"] {
+    -factory : DeferredLogFactory
+    -log : Log
+    ~getLogFromClassCreatesLogSupplier()
+    ~getLogFromDestinationCreatesLogSupplier()
+  }
+  class java_org_springframework_boot_logging_DeferredLogTests["DeferredLogTests"] {
+    -deferredLog : DeferredLog
+    -log : Log
+    -message : Object
+    -throwable : Throwable
+    ~clearsOnReplayTo()
+    ~debug()
+    ~debugWithThrowable()
+    ~error()
+    ~errorWithThrowable()
+    ~fatal()
+    ~fatalWithThrowable()
+    ~info()
+    ~infoWithThrowable()
+    ~isDebugEnabled()
+    ~isErrorEnabled()
+    ~isFatalEnabled()
+    ~isInfoEnabled()
+    ~isTraceEnabled()
+    ~isWarnEnabled()
+    ~switchTo()
+    ~trace()
+    ~traceWithThrowable()
+    ~warn()
+    ~warnWithThrowable()
+  }
+  class java_org_springframework_boot_logging_DeferredLogs["DeferredLogs"] {
+    -lines : Lines
+    -loggers : List<DeferredLog>
+    +getLog(destination: Class<?>) Log
+    +getLog(destination: Log) Log
+    +getLog(destination: Supplier<Log>) Log
+    +switchOverAll()
+  }
+  class java_org_springframework_boot_logging_DeferredLogsTests["DeferredLogsTests"] {
+    ~switchOverAllSwitchesLoggersWithOrderedOutput()
+  }
+  class java_org_springframework_boot_logging_DelegatingLoggingSystemFactory["DelegatingLoggingSystemFactory"] {
+    -delegates : Function<ClassLoader, List<LoggingSystemFactory>>
+    ~DelegatingLoggingSystemFactory(delegates: Function<ClassLoader, List<LoggingSystemFactory>>)
+    +getLoggingSystem(classLoader: ClassLoader) LoggingSystem
+  }
+  class java_org_springframework_boot_logging_DelegatingLoggingSystemFactoryTests["DelegatingLoggingSystemFactoryTests"] {
+    -classLoader : ClassLoader
+    ~getLoggingSystemReturnsFirstNonNullLoggingSystem()
+    ~getLoggingSystemWhenDelegatesFunctionIsNullReturnsNull()
+    ~getLoggingSystemWhenDelegatesFunctionReturnsNullReturnsNull()
+  }
+  class java_org_springframework_boot_logging_LogFile["LogFile"] {
+    +FILE_NAME_PROPERTY : String
+    +FILE_PATH_PROPERTY : String
+    -file : String
+    -path : String
+    ~LogFile(file: String)
+    ~LogFile(file: String, path: String)
+    +applyTo(properties: Properties)
+    +applyToSystemProperties()
+    +get(propertyResolver: PropertyResolver) LogFile
+    -put(properties: Properties, property: LoggingSystemProperty, value: String)
+    +toString() String
+  }
+  class java_org_springframework_boot_logging_LogFileTests["LogFileTests"] {
+    -getPropertyResolver(properties: Map<String, Object>) PropertyResolver
+    ~loggingFile()
+    ~loggingFileAndPath()
+    ~loggingPath()
+    ~noProperties()
+    -testLoggingFile(resolver: PropertyResolver)
+    -testLoggingFileAndPath(resolver: PropertyResolver)
+    -testLoggingPath(resolver: PropertyResolver)
+  }
+  class java_org_springframework_boot_logging_LogLevel["LogLevel"] {
+    -logMethod : LogMethod
+    ~LogLevel(logMethod: LogMethod)
+    +log(logger: Log, message: Object)
+    +log(logger: Log, message: Object, cause: Throwable)
+  }
+  class java_org_springframework_boot_logging_LogLevel_LogMethod["LogLevel.LogMethod"] {
+    <<interface>>
+    ~log(logger: Log, message: Object, cause: Throwable)
+  }
+  class java_org_springframework_boot_logging_LogLevelTests["LogLevelTests"] {
+    -exception : Exception
+    -logger : Log
+    ~logWhenDebugLogsAtDebug()
+    ~logWhenErrorLogsAtError()
+    ~logWhenFatalLogsAtFatal()
+    ~logWhenInfoLogsAtInfo()
+    ~logWhenOffDoesNotLog()
+    ~logWhenTraceLogsAtTrace()
+    ~logWhenWarnLogsAtWarn()
+  }
+  class java_org_springframework_boot_logging_LogbackAndLog4J2ExcludedLoggingSystemTests["LogbackAndLog4J2ExcludedLoggingSystemTests"] {
+    ~whenLogbackAndLog4J2AreNotPresentJULIsTheLoggingSystem()
+  }
+  class java_org_springframework_boot_logging_LoggerConfiguration["LoggerConfiguration"] {
+    -inheritedLevelConfiguration : LevelConfiguration
+    -levelConfiguration : LevelConfiguration
+    -name : String
+    +LoggerConfiguration(name: String, configuredLevel: LogLevel, effectiveLevel: LogLevel)
+    +LoggerConfiguration(name: String, levelConfiguration: LevelConfiguration, inheritedLevelConfiguration: LevelConfiguration)
+    +equals(obj: Object) boolean
+    +getConfiguredLevel() LogLevel
+    +getEffectiveLevel() LogLevel
+    +getLevelConfiguration() LevelConfiguration
+    +getLevelConfiguration(scope: ConfigurationScope) LevelConfiguration
+    +getName() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_springframework_boot_logging_LoggerConfiguration_ConfigurationScope["LoggerConfiguration.ConfigurationScope"]
+  class java_org_springframework_boot_logging_LoggerConfiguration_LevelConfiguration["LoggerConfiguration.LevelConfiguration"] {
+    -logLevel : LogLevel
+    -name : String
+    -LevelConfiguration(name: String, logLevel: LogLevel)
+    +equals(obj: Object) boolean
+    +getLevel() LogLevel
+    +getName() String
+    +hashCode() int
+    +isCustom() boolean
+    +of(logLevel: LogLevel) LevelConfiguration
+    +ofCustom(name: String) LevelConfiguration
+    +toString() String
+  }
+  class java_org_springframework_boot_logging_LoggerConfigurationComparator["LoggerConfigurationComparator"] {
+    -rootLoggerName : String
+    ~LoggerConfigurationComparator(rootLoggerName: String)
+    +compare(o1: LoggerConfiguration, o2: LoggerConfiguration) int
+  }
+  class java_org_springframework_boot_logging_LoggerConfigurationComparatorTests["LoggerConfigurationComparatorTests"] {
+    -comparator : LoggerConfigurationComparator
+    ~lexicalEqual()
+    ~lexicalFirst()
+    ~lexicalSecond()
+    ~rootLoggerFirst()
+    ~rootLoggerFirstEmpty()
+    ~rootLoggerSecond()
+    ~rootLoggerSecondEmpty()
+  }
+  class java_org_springframework_boot_logging_LoggerConfigurationTests["LoggerConfigurationTests"] {
+    ~createWithLevelConfigurationWhenInheritedLevelConfigurationIsNullThrowsException()
+    ~createWithLevelConfigurationWhenNameIsNullThrowsException()
+    ~createWithLogLevelWhenEffectiveLevelIsNullThrowsException()
+    ~createWithLogLevelWhenNameIsNullThrowsException()
+    ~getConfiguredLevelWhenConfiguredReturnsLevel()
+    ~getConfiguredLevelWhenNotConfiguredReturnsNull()
+    ~getEffectiveLevelReturnsEffectiveLevel()
+    ~getLevelConfigurationWithDirectScopeWhenConfiguredReturnsConfiguration()
+    ~getLevelConfigurationWithDirectScopeWhenNotConfiguredReturnsNull()
+    ~getLevelConfigurationWithInheritedScopeReturnsConfiguration()
+    ~getNameReturnsName()
+  }
+  class java_org_springframework_boot_logging_LoggerConfigurationTests_LevelConfigurationTests["LoggerConfigurationTests.LevelConfigurationTests"] {
+    ~getLevelReturnsLevel()
+    ~getLevelWhenCustomThrowsException()
+    ~getNameWhenCustomReturnsName()
+    ~getNameWhenFromLogLevelReturnsName()
+    ~isCustomWhenCustomReturnsTrue()
+    ~isCustomWhenNotCustomReturnsFalse()
+    ~ofCreatesConfiguration()
+    ~ofCustomCreatesConfiguration()
+    ~ofCustomWhenNameIsEmptyThrowsException()
+    ~ofCustomWhenNameIsNullThrowsException()
+    ~ofWhenLogLevelIsNullThrowsException()
+  }
+  class java_org_springframework_boot_logging_LoggerGroup["LoggerGroup"] {
+    -configuredLevel : LogLevel
+    -members : List<String>
+    -name : String
+    ~LoggerGroup(name: String, members: List<String>)
+    +configureLogLevel(level: LogLevel, configurer: BiConsumer<String, LogLevel>)
+    +getConfiguredLevel() LogLevel
+    +getMembers() List<String>
+    +getName() String
+    +hasMembers() boolean
+  }
+  class java_org_springframework_boot_logging_LoggerGroups["LoggerGroups"] {
+    -groups : Map<String, LoggerGroup>
+    +LoggerGroups()
+    +LoggerGroups(namesAndMembers: Map<String, List<String>>)
+    +get(name: String) LoggerGroup
+    +iterator() Iterator<LoggerGroup>
+    -put(loggerGroup: LoggerGroup)
+    -put(name: String, members: List<String>)
+    +putAll(namesAndMembers: Map<String, List<String>>)
+  }
+  class java_org_springframework_boot_logging_LoggerGroupsTests["LoggerGroupsTests"] {
+    -createLoggerGroups() LoggerGroups
+    ~iteratorShouldReturnLoggerGroups()
+    ~putAllShouldAddLoggerGroups()
+  }
+  class java_org_springframework_boot_logging_LoggingInitializationContext["LoggingInitializationContext"] {
+    -environment : ConfigurableEnvironment
+    +LoggingInitializationContext(environment: ConfigurableEnvironment)
+    +getEnvironment() Environment
+  }
+  class java_org_springframework_boot_logging_LoggingSystem["LoggingSystem"] {
+    <<abstract>>
+    +EXPECT_CORRELATION_ID_PROPERTY : String
+    +NONE : String
+    +ROOT_LOGGER_NAME : String
+    -SYSTEM_FACTORY : LoggingSystemFactory
+    +SYSTEM_PROPERTY : String
+    +beforeInitialize()
+    +cleanUp()
+    +get(classLoader: ClassLoader) LoggingSystem
+    -get(classLoader: ClassLoader, loggingSystemClassName: String) LoggingSystem
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +getShutdownHandler() Runnable
+    +getSupportedLogLevels() Set<LogLevel>
+    +getSystemProperties(environment: ConfigurableEnvironment) LoggingSystemProperties
+    +initialize(initializationContext: LoggingInitializationContext, configLocation: String, logFile: LogFile)
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_logging_LoggingSystem_NoOpLoggingSystem["LoggingSystem.NoOpLoggingSystem"] {
+    +beforeInitialize()
+    +getLoggerConfiguration(loggerName: String) LoggerConfiguration
+    +getLoggerConfigurations() List<LoggerConfiguration>
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_logging_LoggingSystemFactory["LoggingSystemFactory"] {
+    <<interface>>
+    ~fromSpringFactories() LoggingSystemFactory
+    ~getLoggingSystem(classLoader: ClassLoader) LoggingSystem
+  }
+  class java_org_springframework_boot_logging_LoggingSystemProperties["LoggingSystemProperties"] {
+    -defaultValueResolver : Function<String, String>
+    -environment : Environment
+    -setter : BiConsumer<String, String>
+    -systemPropertySetter : BiConsumer<String, String>
+    +LoggingSystemProperties(environment: Environment)
+    +LoggingSystemProperties(environment: Environment, defaultValueResolver: Function<String, String>, setter: BiConsumer<String, String>)
+    +LoggingSystemProperties(environment: Environment, setter: BiConsumer<String, String>)
+    +apply()
+    +apply(logFile: LogFile)
+    #apply(logFile: LogFile, resolver: PropertyResolver)
+    #getConsole() Console
+    #getDefaultCharset() Charset
+    #getDefaultConsoleCharset() Charset
+    #getDefaultFileCharset() Charset
+    -getPropertyResolver() PropertyResolver
+    #setSystemProperty(name: String, value: String)
+    -setSystemProperty(property: LoggingSystemProperty, resolver: PropertyResolver)
+    -setSystemProperty(property: LoggingSystemProperty, resolver: PropertyResolver, defaultValue: String)
+    -setSystemProperty(property: LoggingSystemProperty, resolver: PropertyResolver, defaultValue: String, mapper: Function<String, String>)
+    -setSystemProperty(property: LoggingSystemProperty, resolver: PropertyResolver, mapper: Function<String, String>)
+    -setSystemProperty(property: LoggingSystemProperty, value: String)
+    -thresholdMapper(input: String) String
+  }
+  class java_org_springframework_boot_logging_LoggingSystemPropertiesTests["LoggingSystemPropertiesTests"] {
+    -systemPropertyNames : Set<Object>
+    ~applicationGroupWhenApplicationGroupLoggingDisabled()
+    ~applicationGroupWhenHasApplicationGroup()
+    ~applicationGroupWhenHasNoApplicationGroup()
+    ~captureSystemPropertyNames()
+    ~consoleCharsetIsSet()
+    ~consoleCharsetWhenNoPropertyUsesCharsetDefault()
+    ~consoleCharsetWhenNoPropertyUsesSystemConsoleCharsetWhenAvailable()
+    ~consoleLogPatternCanReferencePid()
+    ~consoleLogPatternIsSet()
+    ~correlationPatternIsSet()
+    ~defaultValueResolverIsUsed()
+    -environment(key: String, value: Object) Environment
+    ~fileCharsetIsSet()
+    ~fileCharsetWhenNoPropertyUsesUtf8()
+    ~fileLogPatternCanReferencePid()
+    ~fileLogPatternIsSet()
+    -getSystemProperty(property: LoggingSystemProperty) String
+    ~legacyLoggedApplicationNameWhenHasApplicationName()
+    ~loggedApplicationNameWhenApplicationNameLoggingDisabled()
+    ~loggedApplicationNameWhenHasApplicationName()
+    ~loggedApplicationNameWhenHasNoApplicationName()
+    ~pidIsSet()
+    ~restoreSystemProperties()
+    ~shouldSetConsoleStructuredLogging()
+    ~shouldSetFileStructuredLogging()
+    ~shouldSupportFalseConsoleThreshold()
+    ~shouldSupportFalseFileThreshold()
+  }
+  class java_org_springframework_boot_logging_LoggingSystemProperty["LoggingSystemProperty"] {
+    -applicationPropertyName : String
+    -environmentVariableName : String
+    -includePropertyName : String
+    ~LoggingSystemProperty(environmentVariableName: String)
+    ~LoggingSystemProperty(environmentVariableName: String, applicationPropertyName: String)
+    ~LoggingSystemProperty(environmentVariableName: String, applicationPropertyName: String, includePropertyName: String)
+    +getApplicationPropertyName() String
+    +getEnvironmentVariableName() String
+    ~getIncludePropertyName() String
+  }
+  class java_org_springframework_boot_logging_LoggingSystemTests["LoggingSystemTests"] {
+    ~clearSystemProperty()
+    ~getLoggerConfigurationIsUnsupported()
+    ~julIsUsedInTheAbsenceOfLogbackAndLog4j2()
+    ~listLoggerConfigurationsIsUnsupported()
+    ~log4j2IsUsedInTheAbsenceOfLogback()
+    ~logbackIsTheDefaultLoggingSystem()
+    ~loggingSystemCanBeDisabled()
+  }
+  class java_org_springframework_boot_logging_LoggingSystemTests_StubLoggingSystem["LoggingSystemTests.StubLoggingSystem"] {
+    +beforeInitialize()
+    +setLogLevel(loggerName: String, level: LogLevel)
+  }
+  class java_org_springframework_boot_logging_StackTracePrinter["StackTracePrinter"] {
+    <<interface>>
+    ~printStackTrace(throwable: Throwable, out: Appendable)
+    ~printStackTraceToString(throwable: Throwable) String
+  }
+  class java_org_springframework_boot_logging_StandardStackTracePrinter["StandardStackTracePrinter"] {
+    -DEFAULT_FRAME_HASHER : ToIntFunction<StackTraceElement>
+    -DEFAULT_LINE_SEPARATOR : String
+    -UNLIMITED : int
+    -filter : Predicate<Throwable>
+    -formatter : Function<Throwable, String>
+    -frameFilter : BiPredicate<Integer, StackTraceElement>
+    -frameFormatter : Function<StackTraceElement, String>
+    -frameHasher : ToIntFunction<StackTraceElement>
+    -lineSeparator : String
+    -maximumLength : int
+    -options : EnumSet<Option>
+    -StandardStackTracePrinter(options: EnumSet<Option>, maximumLength: int, lineSeparator: String, filter: Predicate<Throwable>, frameFilter: BiPredicate<Integer, StackTraceElement>, formatter: Function<Throwable, String>, frameFormatter: Function<StackTraceElement, String>, frameHasher: ToIntFunction<StackTraceElement>)
+    -hasOption(option: Option) boolean
+    -printFrames(print: Print, stackTrace: StackTrace, enclosing: StackTrace)
+    -printFullStackTrace(seen: Set<Throwable>, print: Print, stackTrace: StackTrace, enclosing: StackTrace)
+    -printSingleStackTrace(seen: Set<Throwable>, print: Print, stackTrace: StackTrace, enclosing: StackTrace)
+    +printStackTrace(throwable: Throwable, out: Appendable)
+    +rootFirst() StandardStackTracePrinter
+    +rootLast() StandardStackTracePrinter
+    +withCommonFrames() StandardStackTracePrinter
+    +withFilter(predicate: Predicate<Throwable>) StandardStackTracePrinter
+    +withFormatter(formatter: Function<Throwable, String>) StandardStackTracePrinter
+    +withFrameFilter(predicate: BiPredicate<Integer, StackTraceElement>) StandardStackTracePrinter
+    +withFrameFormatter(frameFormatter: Function<StackTraceElement, String>) StandardStackTracePrinter
+    +withHashes() StandardStackTracePrinter
+    +withHashes(frameHasher: ToIntFunction<StackTraceElement>) StandardStackTracePrinter
+    +withHashes(hashes: boolean) StandardStackTracePrinter
+    +withLineSeparator(lineSeparator: String) StandardStackTracePrinter
+    +withMaximumLength(maximumLength: int) StandardStackTracePrinter
+    +withMaximumThrowableDepth(maximumThrowableDepth: int) StandardStackTracePrinter
+    -withOption(option: Option) StandardStackTracePrinter
+    +withoutSuppressed() StandardStackTracePrinter
+  }
+  class java_org_springframework_boot_logging_StandardStackTracePrinter_Option["StandardStackTracePrinter.Option"]
+  class java_org_springframework_boot_logging_StandardStackTracePrinter_Output["StandardStackTracePrinter.Output"] {
+    -ELLIPSIS : String
+    -out : Appendable
+    -remaining : int
+    ~Output(out: Appendable)
+    ~println(indent: String, string: String)
+  }
+  class java_org_springframework_boot_logging_StandardStackTracePrinter_Print["StandardStackTracePrinter.Print"] {
+    -caption : String
+    -indent : String
+    -output : Output
+    ~at(frame: String)
+    ~circularReference(hashPrefix: String, throwable: String)
+    ~omittedCommonFrames(commonFrameCount: int)
+    ~omittedFilteredFrames(filteredFrameCount: int)
+    ~thrown(hashPrefix: String, throwable: String)
+    -withCaption(test: boolean, extraIndent: String, caption: String) Print
+    ~withCausedByCaption(causedBy: StackTrace) Print
+    +withSuppressedCaption() Print
+    ~withWrappedByCaption(wrappedBy: StackTrace) Print
+  }
+  class java_org_springframework_boot_logging_StandardStackTracePrinter_StackTrace["StandardStackTracePrinter.StackTrace"] {
+    -cause : StackTrace
+    -frames : StackTraceElement[]
+    -hash : Integer
+    -hashPrefix : String
+    -suppressed : StackTrace[]
+    -throwable : Throwable
+    -StackTrace(throwable: Throwable)
+    ~cause() StackTrace
+    ~commonFramesCount(other: StackTrace) int
+    ~frames() StackTraceElement[]
+    -hash(seen: HashSet<Throwable>, frameHasher: ToIntFunction<StackTraceElement>) int
+    ~hashPrefix(frameHasher: ToIntFunction<StackTraceElement>) String
+    ~suppressed() StackTrace[]
+    ~throwable() Throwable
+  }
+  class java_org_springframework_boot_logging_StandardStackTracePrinterTests["StandardStackTracePrinterTests"] {
+    -assertThatCleanedStackTraceMatches(printer: StandardStackTracePrinter, throwable: Throwable, expected: String)
+    ~rootFirstPrintsStackTrace()
+    ~rootLastPrintsStackTrace()
+    ~rootLastPrintsStackTraceThatMatchesJvm()
+    -standardStackTrace() String
+    ~withCommonFramesWhenRootFirstPrintsAllFrames()
+    ~withCommonFramesWhenRootLastPrintsAllFrames()
+    ~withFilterWhenFilterDoesNotMatch()
+    ~withFilterWhenFilterMatches()
+    ~withFilterWhenPredicateIsNullThrowsException()
+    ~withFormatterFormatsThrowable()
+    ~withFormatterWhenFormatterIsNullThrowsException()
+    ~withFrameFilter()
+    ~withFrameFormatterFormatsFrame()
+    ~withFrameFormatterWhenFormatterIsNullThrowsException()
+    ~withHashesFunctionPrintsStackTraceWithHashes()
+    ~withHashesPrintsStackTraceWithHashes()
+    ~withLineSeparatorUsesLineSeparator()
+    ~withMaximumLengthTruncatesOutput()
+    ~withMaximumLengthWhenNegativeThrowsException()
+    ~withMaximumThrowableDepthAndCommonFramesFiltersElements()
+    ~withMaximumThrowableDepthFiltersElements()
+    ~withMaximumThrowableDepthWhenNegativeThrowsException()
+    ~withMultipleFiltersMustAllMatch()
+    ~withoutSuppressedHidesSuppressed()
+  }
+  class java_org_springframework_boot_logging_TestException["TestException"] {
+    -LINE_NUMBER_PATTERN : Pattern
+    -TestException()
+    -actualCreateException(cause: Throwable) Exception
+    +create() Exception
+    -createCause(root: Throwable) Throwable
+    -createException(cause: Throwable) Exception
+    -createTestException() Exception
+    +withoutLineNumbers(stackTrace: String) String
+  }
+  class java_org_springframework_boot_logging_TestException_CreatorThread["TestException.CreatorThread"] {
+    ~exception : Exception
+    +run()
+  }
+  java_org_springframework_boot_logging_AbstractLoggingSystem --> java_org_springframework_boot_logging_LoggerConfiguration : CONFIGURATION_COMPARATOR
+  java_org_springframework_boot_logging_AbstractLoggingSystem --|> java_org_springframework_boot_logging_LoggingSystem
+  java_org_springframework_boot_logging_AbstractLoggingSystem_LogLevels --> java_org_springframework_boot_logging_LogLevel : nativeToSystem
+  java_org_springframework_boot_logging_AbstractLoggingSystem_LogLevels --> java_org_springframework_boot_logging_LogLevel : systemToNative
+  java_org_springframework_boot_logging_CorrelationIdFormatter --> java_org_springframework_boot_logging_CorrelationIdFormatter : DEFAULT
+  java_org_springframework_boot_logging_CorrelationIdFormatter --> java_org_springframework_boot_logging_CorrelationIdFormatter_Part : parts
+  java_org_springframework_boot_logging_DeferredLog --> java_org_springframework_boot_logging_DeferredLog_Lines : lines
+  java_org_springframework_boot_logging_DeferredLog_Line --> java_org_springframework_boot_logging_LogLevel : level
+  java_org_springframework_boot_logging_DeferredLog_Lines --> java_org_springframework_boot_logging_DeferredLog_Line : lines
+  java_org_springframework_boot_logging_DeferredLogFactoryTests --> java_org_springframework_boot_logging_DeferredLogFactory : factory
+  java_org_springframework_boot_logging_DeferredLogTests --* java_org_springframework_boot_logging_DeferredLog : deferredLog
+  java_org_springframework_boot_logging_DeferredLogs --> java_org_springframework_boot_logging_DeferredLog : loggers
+  java_org_springframework_boot_logging_DeferredLogs --* java_org_springframework_boot_logging_DeferredLog_Lines : lines
+  java_org_springframework_boot_logging_DeferredLogs ..|> java_org_springframework_boot_logging_DeferredLogFactory
+  java_org_springframework_boot_logging_DelegatingLoggingSystemFactory --> java_org_springframework_boot_logging_LoggingSystemFactory : delegates
+  java_org_springframework_boot_logging_DelegatingLoggingSystemFactory ..|> java_org_springframework_boot_logging_LoggingSystemFactory
+  java_org_springframework_boot_logging_LogLevel --> java_org_springframework_boot_logging_LogLevel_LogMethod : logMethod
+  java_org_springframework_boot_logging_LoggerConfiguration --> java_org_springframework_boot_logging_LoggerConfiguration_LevelConfiguration : inheritedLevelConfiguration
+  java_org_springframework_boot_logging_LoggerConfiguration --> java_org_springframework_boot_logging_LoggerConfiguration_LevelConfiguration : levelConfiguration
+  java_org_springframework_boot_logging_LoggerConfiguration_LevelConfiguration --> java_org_springframework_boot_logging_LogLevel : logLevel
+  java_org_springframework_boot_logging_LoggerConfigurationComparatorTests --* java_org_springframework_boot_logging_LoggerConfigurationComparator : comparator
+  java_org_springframework_boot_logging_LoggerGroup --> java_org_springframework_boot_logging_LogLevel : configuredLevel
+  java_org_springframework_boot_logging_LoggerGroups --> java_org_springframework_boot_logging_LoggerGroup : groups
+  java_org_springframework_boot_logging_LoggingSystem --> java_org_springframework_boot_logging_LoggingSystemFactory : SYSTEM_FACTORY
+  java_org_springframework_boot_logging_LoggingSystem_NoOpLoggingSystem --|> java_org_springframework_boot_logging_LoggingSystem
+  java_org_springframework_boot_logging_LoggingSystemTests_StubLoggingSystem --|> java_org_springframework_boot_logging_LoggingSystem
+  java_org_springframework_boot_logging_StandardStackTracePrinter ..|> java_org_springframework_boot_logging_StackTracePrinter

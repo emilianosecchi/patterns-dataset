@@ -1,0 +1,85 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryAutoConfiguration["OpenTelemetryAutoConfiguration"] {
+    ~openTelemetry(tracerProvider: ObjectProvider<SdkTracerProvider>, propagators: ObjectProvider<ContextPropagators>, loggerProvider: ObjectProvider<SdkLoggerProvider>, meterProvider: ObjectProvider<SdkMeterProvider>) OpenTelemetrySdk
+    ~openTelemetryResource(environment: Environment, properties: OpenTelemetryProperties) Resource
+    -toResource(environment: Environment, properties: OpenTelemetryProperties) Resource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryAutoConfigurationTests["OpenTelemetryAutoConfigurationTests"] {
+    -runner : ApplicationContextRunner
+    ~backsOffOnUserSuppliedBeans()
+    ~isRegisteredInAutoConfigurationImports()
+    ~shouldApplyResourceAttributesFromProperties()
+    ~shouldApplyServiceNamespaceIfApplicationGroupIsSet()
+    ~shouldApplySpringApplicationGroupToResource()
+    ~shouldApplySpringApplicationNameToResource()
+    ~shouldBackOffIfOpenTelemetryIsNotOnClasspath()
+    ~shouldFallbackToDefaultApplicationNameIfSpringApplicationNameIsNotSet()
+    ~shouldNotApplyServiceNamespaceIfApplicationGroupIsNotSet()
+    ~shouldNotApplySpringApplicationGroupIfNotSet()
+    ~shouldProvideBeans()
+    ~shouldRegisterContextPropagatorsIfAvailable()
+    ~shouldRegisterSdkLoggerProviderIfAvailable()
+    ~shouldRegisterSdkMeterProviderIfAvailable()
+    ~shouldRegisterSdkTracerProviderIfAvailable()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryAutoConfigurationTests_UserConfiguration["OpenTelemetryAutoConfigurationTests.UserConfiguration"] {
+    ~customOpenTelemetry() OpenTelemetry
+    ~customResource() Resource
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryProperties["OpenTelemetryProperties"] {
+    -resourceAttributes : Map<String, String>
+    +getResourceAttributes() Map<String, String>
+    +setResourceAttributes(resourceAttributes: Map<String, String>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryPropertiesTests["OpenTelemetryPropertiesTests"] {
+    -runner : ApplicationContextRunner
+    ~shouldNotDependOnOpenTelemetrySdk()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryPropertiesTests_TestConfiguration["OpenTelemetryPropertiesTests.TestConfiguration"]
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryResourceAttributes["OpenTelemetryResourceAttributes"] {
+    -DEFAULT_SERVICE_NAME : String
+    -environment : Environment
+    -getEnv : Function<String, String>
+    -resourceAttributes : Map<String, String>
+    +OpenTelemetryResourceAttributes(environment: Environment, resourceAttributes: Map<String, String>)
+    ~OpenTelemetryResourceAttributes(environment: Environment, resourceAttributes: Map<String, String>, getEnv: Function<String, String>)
+    +applyTo(consumer: BiConsumer<String, String>)
+    -decode(value: String) String
+    -decodeHex(bytes: byte[], index: int) int
+    -getApplicationGroup() String
+    -getApplicationName() String
+    -getEnv(name: String) String
+    -getResourceAttributesFromEnv() Map<String, String>
+    -getServiceNamespace() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_opentelemetry_OpenTelemetryResourceAttributesTests["OpenTelemetryResourceAttributesTests"] {
+    -environment : MockEnvironment
+    -environmentVariables : Map<String, String>
+    -resourceAttributes : Map<String, String>
+    -getAttributes() Map<String, String>
+    ~illegalArgumentExceptionShouldBeThrownWhenDecodingIllegalHexCharPercentEncodedValue()
+    ~illegalArgumentExceptionShouldBeThrownWhenDecodingInvalidPercentEncodedValue()
+    ~invalidResourceAttributesShouldBeIgnored()
+    ~otelResourceAttributeValuesShouldBePercentDecoded()
+    ~otelResourceAttributeValuesShouldBePercentDecodedWhenMultiByteSequences()
+    ~otelResourceAttributeValuesShouldBePercentDecodedWhenStringContainsNonAscii()
+    ~otelResourceAttributes()
+    ~otelResourceAttributesShouldTakePrecedenceOverSpringApplicationGroupName()
+    ~otelResourceAttributesShouldTakePrecedenceOverSpringApplicationGroupNameForServiceNamespace()
+    ~otelResourceAttributesShouldTakePrecedenceOverSpringApplicationName()
+    ~otelServiceNameShouldTakePrecedenceOverOtelResourceAttributes()
+    ~otelServiceNameShouldTakePrecedenceOverSpringApplicationName()
+    ~otelServiceNameWhenEmptyShouldTakePrecedenceOverOtelResourceAttributes()
+    ~replacementCharShouldBeUsedWhenDecodingNonUtf8Character()
+    ~resourceAttributesShouldBeMergedWithEnvironmentVariablesAndTakePrecedence()
+    ~resourceAttributesShouldTakePrecedenceOverApplicationGroupNameForPopulatingServiceNamespace()
+    ~resourceAttributesShouldTakePrecedenceOverSpringApplicationGroupName()
+    ~resourceAttributesShouldTakePrecedenceOverSpringApplicationName()
+    ~serviceNamespaceShouldNotBePresentByDefault()
+    ~shouldNotSetServiceNamespaceIfServiceGroupIsNotSet()
+    ~shouldUseServiceGroupForServiceNamespaceIfServiceGroupIsSet()
+    ~springApplicationGroupNameShouldBeUsedAsDefaultServiceGroup()
+    ~springApplicationNameShouldBeUsedAsDefaultServiceName()
+    ~systemGetEnvShouldBeUsedAsDefaultEnvFunction()
+    ~unknownServiceShouldBeUsedAsDefaultServiceName()
+  }

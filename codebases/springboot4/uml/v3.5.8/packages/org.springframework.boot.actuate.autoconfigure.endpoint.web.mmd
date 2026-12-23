@@ -1,0 +1,133 @@
+classDiagram
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_CorsEndpointProperties["CorsEndpointProperties"] {
+    -allowCredentials : Boolean
+    -allowedHeaders : List<String>
+    -allowedMethods : List<String>
+    -allowedOriginPatterns : List<String>
+    -allowedOrigins : List<String>
+    -exposedHeaders : List<String>
+    -maxAge : Duration
+    +getAllowCredentials() Boolean
+    +getAllowedHeaders() List<String>
+    +getAllowedMethods() List<String>
+    +getAllowedOriginPatterns() List<String>
+    +getAllowedOrigins() List<String>
+    +getExposedHeaders() List<String>
+    +getMaxAge() Duration
+    +setAllowCredentials(allowCredentials: Boolean)
+    +setAllowedHeaders(allowedHeaders: List<String>)
+    +setAllowedMethods(allowedMethods: List<String>)
+    +setAllowedOriginPatterns(allowedOriginPatterns: List<String>)
+    +setAllowedOrigins(allowedOrigins: List<String>)
+    +setExposedHeaders(exposedHeaders: List<String>)
+    +setMaxAge(maxAge: Duration)
+    +toCorsConfiguration() CorsConfiguration
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_MappingWebEndpointPathMapper["MappingWebEndpointPathMapper"] {
+    -pathMapping : Map<EndpointId, String>
+    ~MappingWebEndpointPathMapper(pathMapping: Map<String, String>)
+    +getRootPath(endpointId: EndpointId) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_MappingWebEndpointPathMapperTests["MappingWebEndpointPathMapperTests"] {
+    ~defaultConfiguration()
+    ~mixedCaseDefaultConfiguration()
+    ~mixedCaseUserConfiguration()
+    ~userConfiguration()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_ServletEndpointManagementContextConfiguration["ServletEndpointManagementContextConfiguration"] {
+    +servletExposeExcludePropertyEndpointFilter(properties: WebEndpointProperties) IncludeExcludeEndpointFilter<org.springframework.boot.actuate.endpoint.web.ExposableServletEndpoint>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_ServletEndpointManagementContextConfiguration_JerseyServletEndpointManagementContextConfiguration["ServletEndpointManagementContextConfiguration.JerseyServletEndpointManagementContextConfiguration"] {
+    +servletEndpointRegistrar(properties: WebEndpointProperties, servletEndpointsSupplier: org.springframework.boot.actuate.endpoint.web.annotation.ServletEndpointsSupplier, jerseyApplicationPath: JerseyApplicationPath, endpointAccessResolver: EndpointAccessResolver) org.springframework.boot.actuate.endpoint.web.ServletEndpointRegistrar
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_ServletEndpointManagementContextConfiguration_WebMvcServletEndpointManagementContextConfiguration["ServletEndpointManagementContextConfiguration.WebMvcServletEndpointManagementContextConfiguration"] {
+    +servletEndpointRegistrar(properties: WebEndpointProperties, servletEndpointsSupplier: org.springframework.boot.actuate.endpoint.web.annotation.ServletEndpointsSupplier, dispatcherServletPath: DispatcherServletPath, endpointAccessResolver: EndpointAccessResolver) org.springframework.boot.actuate.endpoint.web.ServletEndpointRegistrar
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_ServletEndpointManagementContextConfigurationTests["ServletEndpointManagementContextConfigurationTests"] {
+    -contextRunner : WebApplicationContextRunner
+    ~contextShouldContainServletEndpointRegistrar()
+    ~contextWhenJerseyShouldContainServletEndpointRegistrar()
+    ~contextWhenNoServletBasedShouldNotContainServletEndpointRegistrar()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_ServletEndpointManagementContextConfigurationTests_TestConfig["ServletEndpointManagementContextConfigurationTests.TestConfig"] {
+    ~dispatcherServletPath() DispatcherServletPath
+    ~endpointAccessResolver() EndpointAccessResolver
+    ~jerseyApplicationPath() JerseyApplicationPath
+    ~servletEndpointsSupplier() ServletEndpointsSupplier
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfiguration["WebEndpointAutoConfiguration"] {
+    -applicationContext : ApplicationContext
+    -properties : WebEndpointProperties
+    +WebEndpointAutoConfiguration(applicationContext: ApplicationContext, properties: WebEndpointProperties)
+    -assertHasNoRootPaths(endpoints: PathMappedEndpoints)
+    +controllerEndpointDiscoverer(endpointPathMappers: ObjectProvider<PathMapper>, filters: ObjectProvider<Collection<EndpointFilter<org.springframework.boot.actuate.endpoint.web.annotation.ExposableControllerEndpoint>>>) org.springframework.boot.actuate.endpoint.web.annotation.ControllerEndpointDiscoverer
+    +controllerExposeExcludePropertyEndpointFilter() IncludeExcludeEndpointFilter<org.springframework.boot.actuate.endpoint.web.annotation.ExposableControllerEndpoint>
+    +endpointMediaTypes() EndpointMediaTypes
+    -isMappedToRootPath(endpoint: PathMappedEndpoint) boolean
+    +pathMappedEndpoints(endpointSuppliers: Collection<EndpointsSupplier<?>>) PathMappedEndpoints
+    ~webAccessPropertiesOperationFilter(endpointAccessResolver: EndpointAccessResolver) OperationFilter<WebOperation>
+    +webEndpointDiscoverer(parameterValueMapper: ParameterValueMapper, endpointMediaTypes: EndpointMediaTypes, endpointPathMappers: ObjectProvider<PathMapper>, additionalPathsMappers: ObjectProvider<AdditionalPathsMapper>, invokerAdvisors: ObjectProvider<OperationInvokerAdvisor>, endpointFilters: ObjectProvider<EndpointFilter<ExposableWebEndpoint>>, operationFilters: ObjectProvider<OperationFilter<WebOperation>>) WebEndpointDiscoverer
+    +webEndpointPathMapper() PathMapper
+    +webExposeExcludePropertyEndpointFilter() IncludeExcludeEndpointFilter<ExposableWebEndpoint>
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfiguration_WebEndpointServletConfiguration["WebEndpointAutoConfiguration.WebEndpointServletConfiguration"] {
+    ~servletEndpointDiscoverer(applicationContext: ApplicationContext, endpointPathMappers: ObjectProvider<PathMapper>, filters: ObjectProvider<EndpointFilter<org.springframework.boot.actuate.endpoint.web.ExposableServletEndpoint>>) org.springframework.boot.actuate.endpoint.web.annotation.ServletEndpointDiscoverer
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfigurationTests["WebEndpointAutoConfigurationTests"] {
+    -CONFIGURATIONS : AutoConfigurations
+    -V2_JSON : String
+    -V3_JSON : String
+    -contextRunner : WebApplicationContextRunner
+    ~contextShouldConfigureServletEndpointDiscoverer()
+    ~contextWhenNotServletShouldNotConfigureServletEndpointDiscoverer()
+    ~webApplicationConfiguresEndpointDiscoverer()
+    ~webApplicationConfiguresEndpointMediaTypes()
+    ~webApplicationConfiguresExposeExcludePropertyEndpointFilter()
+    ~webApplicationConfiguresPathMapper()
+    ~webApplicationSupportCustomPathMatcher()
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfigurationTests_TestAnotherOneEndpoint["WebEndpointAutoConfigurationTests.TestAnotherOneEndpoint"] {
+    ~read() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfigurationTests_TestOneEndpoint["WebEndpointAutoConfigurationTests.TestOneEndpoint"] {
+    ~read() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfigurationTests_TestPathMatcher["WebEndpointAutoConfigurationTests.TestPathMatcher"] {
+    +getRootPath(endpointId: EndpointId) String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfigurationTests_TestTwoEndpoint["WebEndpointAutoConfigurationTests.TestTwoEndpoint"] {
+    ~read() String
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties["WebEndpointProperties"] {
+    -basePath : String
+    -discovery : Discovery
+    -exposure : Exposure
+    -pathMapping : Map<String, String>
+    -cleanBasePath(basePath: String) String
+    +getBasePath() String
+    +getDiscovery() Discovery
+    +getExposure() Exposure
+    +getPathMapping() Map<String, String>
+    +setBasePath(basePath: String)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties_Discovery["WebEndpointProperties.Discovery"] {
+    -enabled : boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties_Exposure["WebEndpointProperties.Exposure"] {
+    -exclude : Set<String>
+    -include : Set<String>
+    +getExclude() Set<String>
+    +getInclude() Set<String>
+    +setExclude(exclude: Set<String>)
+    +setInclude(include: Set<String>)
+  }
+  class java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointPropertiesTests["WebEndpointPropertiesTests"] {
+    ~basePathCanBeEmpty()
+    ~basePathMustStartWithSlash()
+    ~basePathShouldBeCleaned()
+    ~defaultBasePathShouldBeApplication()
+  }
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointAutoConfiguration --> java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties : properties
+  java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties --* java_org_springframework_boot_actuate_autoconfigure_endpoint_web_WebEndpointProperties_Discovery : discovery
