@@ -1,0 +1,216 @@
+classDiagram
+  class java_org_junit_platform_launcher_core_DefaultDiscoveryRequest["DefaultDiscoveryRequest"] {
+    -configurationParameters : LauncherConfigurationParameters
+    -discoveryFilters : List<DiscoveryFilter<?>>
+    -engineFilters : List<EngineFilter>
+    -postDiscoveryFilters : List<PostDiscoveryFilter>
+    -selectors : List<DiscoverySelector>
+    ~DefaultDiscoveryRequest(selectors: List<DiscoverySelector>, engineFilters: List<EngineFilter>, discoveryFilters: List<DiscoveryFilter<?>>, postDiscoveryFilters: List<PostDiscoveryFilter>, configurationParameters: LauncherConfigurationParameters)
+    +getConfigurationParameters() ConfigurationParameters
+    +getEngineFilters() List<EngineFilter>
+    +getFiltersByType(filterType: Class<T>) List<T>
+    +getPostDiscoveryFilters() List<PostDiscoveryFilter>
+    +getSelectorsByType(selectorType: Class<T>) List<T>
+  }
+  class java_org_junit_platform_launcher_core_DefaultLauncher["DefaultLauncher"] {
+    -listenerRegistry : TestExecutionListenerRegistry
+    -logger : Logger
+    -testEngines : Iterable<TestEngine>
+    ~DefaultLauncher(testEngines: Iterable<TestEngine>)
+    -buildListenerRegistryForExecution() TestExecutionListenerRegistry
+    +discover(discoveryRequest: LauncherDiscoveryRequest) TestPlan
+    -discoverEngineRoot(testEngine: TestEngine, discoveryRequest: LauncherDiscoveryRequest) Optional<TestDescriptor>
+    -discoverRoot(discoveryRequest: LauncherDiscoveryRequest, phase: String) Root
+    +execute(discoveryRequest: LauncherDiscoveryRequest)
+    -execute(root: Root, configurationParameters: ConfigurationParameters)
+    -execute(testEngine: TestEngine, executionRequest: ExecutionRequest)
+    ~getTestExecutionListenerRegistry() TestExecutionListenerRegistry
+    -handleThrowable(testEngine: TestEngine, phase: String, throwable: Throwable)
+    +registerTestExecutionListeners()
+    -validateUniqueIds(testEngines: Iterable<TestEngine>) Iterable<TestEngine>
+  }
+  class java_org_junit_platform_launcher_core_DefaultLauncherTests["DefaultLauncherTests"] {
+    -BAR : String
+    -FOO : String
+    -noOp : Runnable
+    ~constructLauncherWithMultipleTestEnginesWithDuplicateIds()
+    ~constructLauncherWithoutAnyEngines()
+    ~discoverEmptyTestPlanWithEngineWithoutAnyTests()
+    ~discoverTestPlanForEngineThatReturnsNullForItsRootDescriptor()
+    ~discoverTestPlanForEngineThatThrowsAnErrorInDiscoverPhase()
+    ~discoverTestPlanForEngineThatThrowsRuntimeExceptionInDiscoverPhase()
+    ~discoverTestPlanForMultipleEngines()
+    ~discoverTestPlanForSingleEngine()
+    ~launcherAppliesPostDiscoveryFilters()
+    ~launcherWillExecuteAllEnginesExplicitlyIncludedViaSingleEngineFilter()
+    ~launcherWillExecuteEnginesHonoringBothIncludeAndExcludeEngineFilters()
+    ~launcherWillNotExecuteEnginesExplicitlyExcludedByAnEngineFilter()
+    ~launcherWillNotExecuteEnginesExplicitlyIncludedViaMultipleCompetingEngineFilters()
+    ~launcherWillNotExecuteEnginesIfNotIncludedByAnEngineFilter()
+    ~prunesTestDescriptorsAfterApplyingPostDiscoveryFilters()
+    ~registerTestExecutionListenersWithArrayContainingNullElements()
+    ~registerTestExecutionListenersWithEmptyArray()
+    ~registerTestExecutionListenersWithNullArray()
+    ~reportsDynamicTestDescriptorsCorrectly()
+    ~withAdditionalListener()
+    ~withConfigurationParameters_launcherPassesPopulatedConfigurationParametersIntoTheExecutionRequest()
+    ~withoutConfigurationParameters_LookupFallsBackToSystemProperty()
+    ~withoutConfigurationParameters_launcherPassesEmptyConfigurationParametersIntoTheExecutionRequest()
+  }
+  class java_org_junit_platform_launcher_core_ExecutionListenerAdapter["ExecutionListenerAdapter"] {
+    -testExecutionListener : TestExecutionListener
+    -testPlan : TestPlan
+    ~ExecutionListenerAdapter(testPlan: TestPlan, testExecutionListener: TestExecutionListener)
+    +dynamicTestRegistered(testDescriptor: TestDescriptor)
+    +executionFinished(testDescriptor: TestDescriptor, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testDescriptor: TestDescriptor, reason: String)
+    +executionStarted(testDescriptor: TestDescriptor)
+    -getTestIdentifier(testDescriptor: TestDescriptor) TestIdentifier
+    +reportingEntryPublished(testDescriptor: TestDescriptor, entry: ReportEntry)
+  }
+  class java_org_junit_platform_launcher_core_ExecutionListenerAdapterTests["ExecutionListenerAdapterTests"] {
+    -getSampleMethodTestDescriptor() TestDescriptor
+    ~nothing()
+    ~testReportingEntryPublished()
+  }
+  class java_org_junit_platform_launcher_core_ExecutionListenerAdapterTests_MockTestExecutionListener["ExecutionListenerAdapterTests.MockTestExecutionListener"] {
+    +entry : ReportEntry
+    +testIdentifier : TestIdentifier
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+  }
+  class java_org_junit_platform_launcher_core_LauncherConfigurationParameters["LauncherConfigurationParameters"] {
+    -configParamsFromFile : Properties
+    -explicitConfigParams : Map<String, String>
+    -logger : Logger
+    ~LauncherConfigurationParameters(configParams: Map<String, String>)
+    ~LauncherConfigurationParameters(configParams: Map<String, String>, configFileName: String)
+    -fromClasspathResource(configFileName: String) Properties
+    +get(key: String) Optional<String>
+    +getBoolean(key: String) Optional<Boolean>
+    -getProperty(key: String) String
+    +size() int
+    +toString() String
+  }
+  class java_org_junit_platform_launcher_core_LauncherConfigurationParametersTests["LauncherConfigurationParametersTests"] {
+    -CONFIG_FILE : String
+    -CONFIG_FILE_NAME : String
+    -CONFIG_PARAM : String
+    -KEY : String
+    -SYSTEM_PROPERTY : String
+    ~configFile()
+    ~constructorPreconditions()
+    ~explicitConfigParam()
+    ~explicitConfigParamOverridesConfigFile()
+    ~explicitConfigParamOverridesSystemProperty()
+    -fromMap(map: Map<String, String>) LauncherConfigurationParameters
+    -fromMap(map: Map<String, String>, configFileName: String) LauncherConfigurationParameters
+    ~getPreconditions()
+    ~noConfigParams()
+    ~reset()
+    ~systemProperty()
+    ~systemPropertyOverridesConfigFile()
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilder["LauncherDiscoveryRequestBuilder"] {
+    -configurationParameters : Map<String, String>
+    -discoveryFilters : List<DiscoveryFilter<?>>
+    -engineFilters : List<EngineFilter>
+    -postDiscoveryFilters : List<PostDiscoveryFilter>
+    -selectors : List<DiscoverySelector>
+    +build() LauncherDiscoveryRequest
+    +configurationParameter(key: String, value: String) LauncherDiscoveryRequestBuilder
+    +configurationParameters(configurationParameters: Map<String, String>) LauncherDiscoveryRequestBuilder
+    +filters() LauncherDiscoveryRequestBuilder
+    +request() LauncherDiscoveryRequestBuilder
+    +selectors() LauncherDiscoveryRequestBuilder
+    +selectors(selectors: List<? extends DiscoverySelector>) LauncherDiscoveryRequestBuilder
+    -storeFilter(filter: Filter<?>)
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilderTests["LauncherDiscoveryRequestBuilderTests"] {
+    -fullyQualifiedMethod() Method
+    -fullyQualifiedMethodName() String
+    ~myTest()
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilderTests_DiscoveryConfigurationParameterTests["LauncherDiscoveryRequestBuilderTests.DiscoveryConfigurationParameterTests"] {
+    ~configurationParameterAddedByMap_isStoredInDiscoveryRequest()
+    ~configurationParameterAddedDirectlyTwice_overridesPreviousValueInDiscoveryRequest()
+    ~configurationParameterAddedDirectly_isStoredInDiscoveryRequest()
+    ~multipleConfigurationParametersAddedByMap_areStoredInDiscoveryRequest()
+    ~multipleConfigurationParametersAddedDirectly_areStoredInDiscoveryRequest()
+    ~withoutConfigurationParametersSet_NoConfigurationParametersAreStoredInDiscoveryRequest()
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilderTests_DiscoveryFilterTests["LauncherDiscoveryRequestBuilderTests.DiscoveryFilterTests"] {
+    ~discoveryFiltersAreStoredInDiscoveryRequest()
+    ~engineFiltersAreStoredInDiscoveryRequest()
+    ~exceptionForIllegalFilterClass()
+    ~postDiscoveryFiltersAreStoredInDiscoveryRequest()
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilderTests_DiscoverySelectionTests["LauncherDiscoveryRequestBuilderTests.DiscoverySelectionTests"] {
+    ~classesAreStoredInDiscoveryRequest()
+    ~methodsByClassAreStoredInDiscoveryRequest()
+    ~methodsByFullyQualifiedNameAreStoredInDiscoveryRequest()
+    ~methodsByNameAreStoredInDiscoveryRequest()
+    ~packagesAreStoredInDiscoveryRequest()
+    ~uniqueIdsAreStoredInDiscoveryRequest()
+  }
+  class java_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilderTests_SampleTestClass["LauncherDiscoveryRequestBuilderTests.SampleTestClass"] {
+    ~test()
+  }
+  class java_org_junit_platform_launcher_core_LauncherFactory["LauncherFactory"] {
+    -LauncherFactory()
+    +create() Launcher
+  }
+  class java_org_junit_platform_launcher_core_LauncherFactoryForTestingPurposesOnly["LauncherFactoryForTestingPurposesOnly"] {
+    +createLauncher() DefaultLauncher
+  }
+  class java_org_junit_platform_launcher_core_LauncherFactoryTests["LauncherFactoryTests"] {
+    ~create()
+    -createLauncherDiscoveryRequestForBothStandardEngineExampleClasses() LauncherDiscoveryRequest
+    ~noopTestExecutionListenerIsLoadedViaServiceApi()
+  }
+  class java_org_junit_platform_launcher_core_LauncherFactoryTests_JUnit4Example["LauncherFactoryTests.JUnit4Example"] {
+    +testJ4()
+  }
+  class java_org_junit_platform_launcher_core_LauncherFactoryTests_JUnit5Example["LauncherFactoryTests.JUnit5Example"] {
+    ~testJ5()
+  }
+  class java_org_junit_platform_launcher_core_Root["Root"] {
+    -testEngineDescriptors : Map<TestEngine, TestDescriptor>
+    -acceptInAllTestEngines(visitor: TestDescriptor.Visitor)
+    ~add(engine: TestEngine, testDescriptor: TestDescriptor)
+    ~applyPostDiscoveryFilters(discoveryRequest: LauncherDiscoveryRequest)
+    ~getEngineDescriptors() Collection<TestDescriptor>
+    ~getTestDescriptorFor(testEngine: TestEngine) TestDescriptor
+    ~getTestEngines() Iterable<TestEngine>
+    -isExcluded(descriptor: TestDescriptor, postDiscoveryFilter: Filter<TestDescriptor>) boolean
+    ~prune()
+  }
+  class java_org_junit_platform_launcher_core_ServiceLoaderTestEngineRegistry["ServiceLoaderTestEngineRegistry"] {
+    -logger : Logger
+    -computeAttributes(engine: TestEngine) List<String>
+    -createDiscoveredTestEnginesMessage(testEngines: Iterable<TestEngine>) String
+    +loadTestEngines() Iterable<TestEngine>
+  }
+  class java_org_junit_platform_launcher_core_ServiceLoaderTestExecutionListenerRegistry["ServiceLoaderTestExecutionListenerRegistry"] {
+    -logger : Logger
+    ~loadListeners() Iterable<TestExecutionListener>
+  }
+  class java_org_junit_platform_launcher_core_TestExecutionListenerRegistry["TestExecutionListenerRegistry"] {
+    -testExecutionListeners : List<TestExecutionListener>
+    ~TestExecutionListenerRegistry()
+    ~TestExecutionListenerRegistry(source: TestExecutionListenerRegistry)
+    ~getCompositeTestExecutionListener() TestExecutionListener
+    ~getTestExecutionListeners() List<TestExecutionListener>
+    -notifyTestExecutionListeners(consumer: Consumer<TestExecutionListener>)
+    ~registerListeners()
+  }
+  class java_org_junit_platform_launcher_core_TestExecutionListenerRegistry_CompositeTestExecutionListener["TestExecutionListenerRegistry.CompositeTestExecutionListener"] {
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  java_org_junit_platform_launcher_core_DefaultDiscoveryRequest --> java_org_junit_platform_launcher_core_LauncherConfigurationParameters : configurationParameters
+  java_org_junit_platform_launcher_core_DefaultLauncher --* java_org_junit_platform_launcher_core_TestExecutionListenerRegistry : listenerRegistry

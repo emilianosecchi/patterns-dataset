@@ -1,0 +1,849 @@
+classDiagram
+  class java_org_junit_platform_commons_util_AnnotationUtils["AnnotationUtils"] {
+    -annotationCache : Map<AnnotationCacheKey, Annotation>
+    -AnnotationUtils()
+    +findAnnotatedMethods(clazz: Class<?>, annotationType: Class<? extends Annotation>, traversalMode: HierarchyTraversalMode) List<Method>
+    +findAnnotation(element: AnnotatedElement, annotationType: Class<A>) Optional<A>
+    -findAnnotation(element: AnnotatedElement, annotationType: Class<A>, visited: Set<Annotation>) Optional<A>
+    +findAnnotation(element: Optional<? extends AnnotatedElement>, annotationType: Class<A>) Optional<A>
+    -findMetaAnnotation(annotationType: Class<A>, candidates: Annotation[], key: AnnotationCacheKey, visited: Set<Annotation>) Optional<A>
+    +findPublicAnnotatedFields(clazz: Class<?>, fieldType: Class<?>, annotationType: Class<? extends Annotation>) List<Field>
+    -findRepeatableAnnotations(candidates: Annotation[], annotationType: Class<A>, containerType: Class<? extends Annotation>, inherited: boolean, found: Set<A>, visited: Set<Annotation>)
+    +findRepeatableAnnotations(element: AnnotatedElement, annotationType: Class<A>) List<A>
+    -findRepeatableAnnotations(element: AnnotatedElement, annotationType: Class<A>, containerType: Class<? extends Annotation>, inherited: boolean, found: Set<A>, visited: Set<Annotation>)
+    +getDefaultValue(annotation: Annotation, attributeName: String, attributeType: Class<T>) Optional<T>
+    +isAnnotated(element: AnnotatedElement, annotationType: Class<? extends Annotation>) boolean
+    +isAnnotated(element: Optional<? extends AnnotatedElement>, annotationType: Class<? extends Annotation>) boolean
+    -isInJavaLangAnnotationPackage(annotationType: Class<? extends Annotation>) boolean
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtils_AnnotationCacheKey["AnnotationUtils.AnnotationCacheKey"] {
+    -annotationType : Class<? extends Annotation>
+    -element : AnnotatedElement
+    ~AnnotationCacheKey(element: AnnotatedElement, annotationType: Class<? extends Annotation>)
+    +equals(obj: Object) boolean
+    +hashCode() int
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests["AnnotationUtilsTests"] {
+    +directlyAnnotatedField : String
+    +metaAnnotatedField : Integer
+    -privateDirectlyAnnotatedField : Boolean
+    -asNames(fields: List<Field>) List<String>
+    -assertExtensionsFound(clazz: Class<?>)
+    -assertTagsFound(clazz: Class<?>)
+    ~findAnnotatedMethodsForAnnotationOnMethodsInClassHierarchyUsingHierarchyUpMode()
+    ~findAnnotatedMethodsForAnnotationOnMethodsInClassUsingHierarchyDownMode()
+    ~findAnnotatedMethodsForAnnotationThatIsNotPresent()
+    ~findAnnotatedMethodsForAnnotationUsedInClassAndSuperClassHierarchyDown()
+    ~findAnnotatedMethodsForAnnotationUsedInInterface()
+    ~findAnnotatedMethodsForNullAnnotationType()
+    ~findAnnotatedMethodsForNullClass()
+    ~findAnnotationDirectlyPresentOnClass()
+    ~findAnnotationDirectlyPresentOnImplementedInterface()
+    ~findAnnotationDirectlyPresentOnMethod()
+    ~findAnnotationForEmptyOptional()
+    ~findAnnotationForNullAnnotatedElement()
+    ~findAnnotationForNullOptional()
+    ~findAnnotationIndirectlyMetaPresentOnClass()
+    ~findAnnotationIndirectlyPresentOnClass()
+    ~findAnnotationIndirectlyPresentOnOptionalClass()
+    ~findAnnotationMetaPresentOnClass()
+    ~findAnnotationMetaPresentOnImplementedInterface()
+    ~findAnnotationMetaPresentOnMethod()
+    ~findAnnotationMetaPresentOnOptionalMethod()
+    ~findAnnotationOnClassWithoutAnnotation()
+    ~findInheritedRepeatableAnnotationsWithContainerAnnotationOnSuperclass()
+    ~findInheritedRepeatableAnnotationsWithMultipleAnnotationsOnSuperclass()
+    ~findInheritedRepeatableAnnotationsWithMultipleComposedAnnotations()
+    ~findInheritedRepeatableAnnotationsWithMultipleComposedAnnotationsOnSuperclass()
+    ~findInheritedRepeatableAnnotationsWithMultipleComposedAnnotationsOnSuperclassAndLocalContainerAndComposed()
+    ~findInheritedRepeatableAnnotationsWithSingleAnnotationOnSuperclass()
+    ~findInheritedRepeatableAnnotationsWithSingleComposedAnnotation()
+    ~findInheritedRepeatableAnnotationsWithSingleComposedAnnotationOnSuperclass()
+    ~findPublicAnnotatedFieldsForDirectlyAnnotatedField()
+    ~findPublicAnnotatedFieldsForDirectlyAnnotatedFieldInInterface()
+    ~findPublicAnnotatedFieldsForDirectlyAnnotatedFieldOfWrongFieldType()
+    ~findPublicAnnotatedFieldsForDirectlyAnnotatedFieldsInClassAndInterface()
+    ~findPublicAnnotatedFieldsForMetaAnnotatedField()
+    ~findPublicAnnotatedFieldsForNullAnnotationType()
+    ~findPublicAnnotatedFieldsForNullClass()
+    ~findPublicAnnotatedFieldsForNullFieldType()
+    ~findPublicAnnotatedFieldsForPrivateField()
+    ~findRepeatableAnnotationsForNullAnnotatedElement()
+    ~findRepeatableAnnotationsWithComposedTagBeforeContainer()
+    ~findRepeatableAnnotationsWithContainer()
+    ~findRepeatableAnnotationsWithLocalComposedTagAndComposedTagOnImplementedInterface()
+    ~findRepeatableAnnotationsWithMultipleComposedTags()
+    ~findRepeatableAnnotationsWithMultipleTags()
+    ~findRepeatableAnnotationsWithSingleComposedTag()
+    ~findRepeatableAnnotationsWithSingleComposedTagOnImplementedInterface()
+    ~findRepeatableAnnotationsWithSingleTag()
+    ~getDefaultValueForAttributeWithDefault()
+    ~getDefaultValueForEmptyAttributeName()
+    ~getDefaultValueForNonMatchingAttributeType()
+    ~getDefaultValueForNullAnnotation()
+    ~getDefaultValueForNullAttributeName()
+    ~getDefaultValueForNullAttributeType()
+    ~isAnnotatedForClassWithoutAnnotation()
+    ~isAnnotatedWhenDirectlyPresentOnClass()
+    ~isAnnotatedWhenDirectlyPresentOnMethod()
+    ~isAnnotatedWhenIndirectlyPresentOnClass()
+    ~isAnnotatedWhenMetaPresentOnClass()
+    ~isAnnotatedWhenMetaPresentOnMethod()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_Annotation1Class["AnnotationUtilsTests.Annotation1Class"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_Annotation2Class["AnnotationUtilsTests.Annotation2Class"] {
+    ~method()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_AnnotationWithDefaultValueClass["AnnotationUtilsTests.AnnotationWithDefaultValueClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ClassWithAnnotatedFieldsFromInterface["AnnotationUtilsTests.ClassWithAnnotatedFieldsFromInterface"] {
+    +bar : String
+    +notAString : boolean
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ClassWithAnnotatedMethods["AnnotationUtilsTests.ClassWithAnnotatedMethods"] {
+    ~method1()
+    ~method2()
+    ~method3()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ComposedAnnotationClass["AnnotationUtilsTests.ComposedAnnotationClass"] {
+    ~method()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ComposedTestingTrait["AnnotationUtilsTests.ComposedTestingTrait"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ComposedTestingTraitClass["AnnotationUtilsTests.ComposedTestingTraitClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerAfterComposedTaggedClass["AnnotationUtilsTests.ContainerAfterComposedTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerExtensionClass["AnnotationUtilsTests.ContainerExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerPlusSubMultiComposedExtensionClass["AnnotationUtilsTests.ContainerPlusSubMultiComposedExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerTaggedClass["AnnotationUtilsTests.ContainerTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_FastAndSmokyTaggedClass["AnnotationUtilsTests.FastAndSmokyTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedAnnotationClass["AnnotationUtilsTests.InheritedAnnotationClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedComposedAnnotationClass["AnnotationUtilsTests.InheritedComposedAnnotationClass"] {
+    ~method()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedComposedAnnotationSubClass["AnnotationUtilsTests.InheritedComposedAnnotationSubClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_InterfaceWithAnnotatedDefaultMethod["AnnotationUtilsTests.InterfaceWithAnnotatedDefaultMethod"] {
+    <<interface>>
+    ~interfaceMethod()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_InterfaceWithAnnotatedFields["AnnotationUtilsTests.InterfaceWithAnnotatedFields"] {
+    <<interface>>
+    ~foo : String
+    ~wrongType : boolean
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_LocalTagOnTaggedInterfaceClass["AnnotationUtilsTests.LocalTagOnTaggedInterfaceClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiComposedExtensionClass["AnnotationUtilsTests.MultiComposedExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiComposedTaggedClass["AnnotationUtilsTests.MultiComposedTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiExtensionClass["AnnotationUtilsTests.MultiExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiTaggedClass["AnnotationUtilsTests.MultiTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleComposedExtensionClass["AnnotationUtilsTests.SingleComposedExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleComposedTaggedClass["AnnotationUtilsTests.SingleComposedTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleExtensionClass["AnnotationUtilsTests.SingleExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleTaggedClass["AnnotationUtilsTests.SingleTaggedClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubContainerExtensionClass["AnnotationUtilsTests.SubContainerExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubInheritedAnnotationClass["AnnotationUtilsTests.SubInheritedAnnotationClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubMultiComposedExtensionClass["AnnotationUtilsTests.SubMultiComposedExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubMultiExtensionClass["AnnotationUtilsTests.SubMultiExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubSingleComposedExtensionClass["AnnotationUtilsTests.SubSingleComposedExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SubSingleExtensionClass["AnnotationUtilsTests.SubSingleExtensionClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_SuperClassWithAnnotatedMethod["AnnotationUtilsTests.SuperClassWithAnnotatedMethod"] {
+    ~superMethod()
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_TaggedInterface["AnnotationUtilsTests.TaggedInterface"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_TaggedInterfaceClass["AnnotationUtilsTests.TaggedInterfaceClass"]
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_TestingTrait["AnnotationUtilsTests.TestingTrait"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_AnnotationUtilsTests_TestingTraitClass["AnnotationUtilsTests.TestingTraitClass"]
+  class java_org_junit_platform_commons_util_BlacklistedExceptions["BlacklistedExceptions"] {
+    -blacklist : List<Class<? extends Throwable>>
+    -BlacklistedExceptions()
+    +rethrowIfBlacklisted(exception: Throwable)
+  }
+  class java_org_junit_platform_commons_util_ClassFileVisitor["ClassFileVisitor"] {
+    ~CLASS_FILE_SUFFIX : String
+    -MODULE_INFO_FILE_NAME : String
+    -PACKAGE_INFO_FILE_NAME : String
+    -classFileConsumer : Consumer<Path>
+    -logger : Logger
+    ~ClassFileVisitor(classFileConsumer: Consumer<Path>)
+    -isClassFile(file: Path) boolean
+    -isNotModuleInfo(path: Path) boolean
+    -isNotPackageInfo(path: Path) boolean
+    +postVisitDirectory(dir: Path, ex: IOException) FileVisitResult
+    +visitFile(file: Path, attributes: BasicFileAttributes) FileVisitResult
+    +visitFileFailed(file: Path, ex: IOException) FileVisitResult
+  }
+  class java_org_junit_platform_commons_util_ClassLoaderUtils["ClassLoaderUtils"] {
+    -ClassLoaderUtils()
+    +getDefaultClassLoader() ClassLoader
+    +getLocation(object: Object) Optional<URL>
+  }
+  class java_org_junit_platform_commons_util_ClassLoaderUtilsTests["ClassLoaderUtilsTests"] {
+    ~getLocationFromNullFails()
+    ~getLocationFromVariousObjectsArePresent()
+  }
+  class java_org_junit_platform_commons_util_ClassUtils["ClassUtils"] {
+    -ClassUtils()
+    +nullSafeToString() String
+    +nullSafeToString(mapper: Function<? super Class<?>, ? extends String>) String
+  }
+  class java_org_junit_platform_commons_util_ClassUtilsTests["ClassUtilsTests"] {
+    ~nullSafeToStringWithCustomMapper()
+    ~nullSafeToStringWithDefaultMapper()
+  }
+  class java_org_junit_platform_commons_util_ClasspathScanner["ClasspathScanner"] {
+    -CLASSPATH_RESOURCE_PATH_SEPARATOR : char
+    -MALFORMED_CLASS_NAME_ERROR_MESSAGE : String
+    -PACKAGE_SEPARATOR_CHAR : char
+    -PACKAGE_SEPARATOR_STRING : String
+    -classLoaderSupplier : Supplier<ClassLoader>
+    -loadClass : BiFunction<String, ClassLoader, Optional<Class<?>>>
+    -logger : Logger
+    ~ClasspathScanner(classLoaderSupplier: Supplier<ClassLoader>, loadClass: BiFunction<String, ClassLoader, Optional<Class<?>>>)
+    -determineFullyQualifiedClassName(baseDir: Path, basePackageName: String, classFile: Path) String
+    -determineSimpleClassName(classFile: Path) String
+    -determineSubpackageName(baseDir: Path, classFile: Path) String
+    -findClassesForPath(baseDir: Path, basePackageName: String, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    -findClassesForUri(baseUri: URI, basePackageName: String, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    -findClassesForUris(baseUris: List<URI>, basePackageName: String, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    -getClassLoader() ClassLoader
+    -getRootUrisForPackage(basePackageName: String) List<URI>
+    -handleInternalError(classFile: Path, fullyQualifiedClassName: String, ex: InternalError)
+    -handleThrowable(classFile: Path, throwable: Throwable)
+    -logGenericFileProcessingException(classFile: Path, throwable: Throwable)
+    -logMalformedClassName(classFile: Path, fullyQualifiedClassName: String, ex: InternalError)
+    -packagePath(packageName: String) String
+    -processClassFileSafely(baseDir: Path, basePackageName: String, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>, classFile: Path, classConsumer: Consumer<Class<?>>)
+    ~scanForClassesInClasspathRoot(root: URI, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    ~scanForClassesInPackage(basePackageName: String, classFilter: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+  }
+  class java_org_junit_platform_commons_util_ClasspathScannerTests["ClasspathScannerTests"] {
+    -classpathScanner : ClasspathScanner
+    -loadedClasses : List<Class<?>>
+    -trackingClassLoader : BiFunction<String, ClassLoader, Optional<Class<?>>>
+    -assertClassesScannedWhenExceptionIsThrown(filter: Predicate<Class<?>>)
+    ~doesNotLoopInfinitelyWithCircularSymlinks(tempDir: Path)
+    ~findAllClassesInClasspathRoot()
+    ~findAllClassesInClasspathRootForNonExistingRoot()
+    ~findAllClassesInClasspathRootForNullClassFilter()
+    ~findAllClassesInClasspathRootForNullRoot()
+    ~findAllClassesInClasspathRootWithFilter()
+    ~findAllClassesInDefaultPackageInClasspathRoot()
+    ~findAllClassesInPackageWithinJarFile()
+    -getTestClasspathRoot() URI
+    -inDefaultPackage(clazz: Class<?>) boolean
+    ~onlyLoadsClassesInClasspathRootThatAreIncludedByTheClassNameFilter()
+    ~scanForClassesInClasspathRootWhenGenericRuntimeExceptionOccurs()
+    ~scanForClassesInClasspathRootWhenMalformedClassnameInternalErrorOccurs()
+    ~scanForClassesInClasspathRootWhenMalformedClassnameInternalErrorOccursWithNullDetailedMessage()
+    ~scanForClassesInClasspathRootWhenOtherInternalErrorOccurs()
+    ~scanForClassesInClasspathRootWhenOutOfMemoryErrorOccurs()
+    ~scanForClassesInClasspathRootWithinJarFile()
+    -scanForClassesInClasspathRootWithinJarFile(resourceName: String)
+    ~scanForClassesInClasspathRootWithinJarWithSpacesInPath()
+    ~scanForClassesInDefaultPackage()
+    ~scanForClassesInPackage()
+    ~scanForClassesInPackageForNullBasePackage()
+    ~scanForClassesInPackageForNullClassFilter()
+    ~scanForClassesInPackageForWhitespaceBasePackage()
+    ~scanForClassesInPackageOnlyLoadsClassesThatAreIncludedByTheClassNameFilter()
+    ~scanForClassesInPackageWhenIOExceptionOccurs()
+    ~scanForClassesInPackageWithFilter()
+  }
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_ClassForGenericRuntimeExceptionSimulation["ClasspathScannerTests.ClassForGenericRuntimeExceptionSimulation"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_ClassForMalformedClassNameSimulation["ClasspathScannerTests.ClassForMalformedClassNameSimulation"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_ClassForOtherInternalErrorSimulation["ClasspathScannerTests.ClassForOtherInternalErrorSimulation"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_ClassForOutOfMemoryErrorSimulation["ClasspathScannerTests.ClassForOutOfMemoryErrorSimulation"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_MemberClassToBeFound["ClasspathScannerTests.MemberClassToBeFound"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_NestedClassToBeFound["ClasspathScannerTests.NestedClassToBeFound"]
+  class java_org_junit_platform_commons_util_ClasspathScannerTests_ThrowingClassLoader["ClasspathScannerTests.ThrowingClassLoader"] {
+    +getResources(name: String) Enumeration<URL>
+  }
+  class java_org_junit_platform_commons_util_CloseablePath["CloseablePath"] {
+    -FILE_URI_SCHEME : String
+    -JAR_FILE_EXTENSION : String
+    -JAR_URI_SCHEME : String
+    -JAR_URI_SEPARATOR : String
+    -NULL_CLOSEABLE : Closeable
+    -delegate : Closeable
+    -path : Path
+    -CloseablePath(path: Path, delegate: Closeable)
+    +close()
+    ~create(uri: URI) CloseablePath
+    -createForJarFileSystem(jarUri: URI, pathProvider: Function<FileSystem, Path>) CloseablePath
+    +getPath() Path
+  }
+  class java_org_junit_platform_commons_util_CollectionUtils["CollectionUtils"] {
+    -CollectionUtils()
+    +getOnlyElement(collection: Collection<T>) T
+    +toStream(object: Object) Stream<?>
+    +toUnmodifiableList() Collector<T, ?, List<T>>
+  }
+  class java_org_junit_platform_commons_util_CollectionUtilsTests["CollectionUtilsTests"] {
+    ~getOnlyElementWithEmptyCollection()
+    ~getOnlyElementWithMultiElementCollection()
+    ~getOnlyElementWithNullCollection()
+    ~getOnlyElementWithSingleElementCollection()
+    ~toStreamWithArray()
+    ~toStreamWithCollection()
+    ~toStreamWithDoubleStream()
+    ~toStreamWithExistingStream()
+    ~toStreamWithIntStream()
+    ~toStreamWithIterable()
+    ~toStreamWithIterator()
+    ~toStreamWithLongStream()
+    ~toStreamWithNull()
+    -toStreamWithPrimitiveArray(primitiveArray: Object)
+    ~toStreamWithPrimitiveArrays() Stream<DynamicTest>
+    ~toStreamWithUnsupportedObjectType()
+    ~toUnmodifiableListThrowsOnMutation()
+  }
+  class java_org_junit_platform_commons_util_ExceptionUtils["ExceptionUtils"] {
+    -ExceptionUtils()
+    +readStackTrace(throwable: Throwable) String
+    -throwAs(t: Throwable)
+    +throwAsUncheckedException(t: Throwable) RuntimeException
+  }
+  class java_org_junit_platform_commons_util_ExceptionUtilsTests["ExceptionUtilsTests"] {
+    ~readStackTraceForLocalJUnitException()
+    ~readStackTraceForNullThrowable()
+    ~throwAsUncheckedExceptionWithCheckedException()
+    ~throwAsUncheckedExceptionWithNullException()
+    ~throwAsUncheckedExceptionWithUncheckedException()
+  }
+  class java_org_junit_platform_commons_util_FunctionUtils["FunctionUtils"] {
+    -FunctionUtils()
+    +where(function: Function<T, V>, predicate: Predicate<? super V>) Predicate<T>
+  }
+  class java_org_junit_platform_commons_util_FunctionUtilsTests["FunctionUtilsTests"] {
+    ~whereWithChecksPredicateAgainstResultOfFunction()
+    ~whereWithNullFunction()
+    ~whereWithNullPredicate()
+  }
+  class java_org_junit_platform_commons_util_PackageUtils["PackageUtils"] {
+    ~DEFAULT_PACKAGE_NAME : String
+    -DOT_PATTERN : Pattern
+    -PackageUtils()
+    +assertPackageNameIsValid(packageName: String)
+    +getAttribute(type: Class<?>, function: Function<Package, String>) Optional<String>
+    +getAttribute(type: Class<?>, name: String) Optional<String>
+  }
+  class java_org_junit_platform_commons_util_PackageUtilsTests["PackageUtilsTests"] {
+    ~assertPackageNameIsValidForInvalidPackageNames()
+    ~assertPackageNameIsValidForNullPackageName()
+    ~assertPackageNameIsValidForValidPackageNames()
+    ~assertPackageNameIsValidForWhitespacePackageName()
+    ~attributesFromValueWrapperClassArePresent() List<DynamicTest>
+    ~getAttributeFromDefaultPackageMemberIsEmpty()
+    ~getAttributeWithEmptyName()
+    ~getAttributeWithFunctionReturningNullIsEmpty()
+    ~getAttributeWithNullFunction()
+    ~getAttributeWithNullName()
+    ~getAttributeWithNullType()
+    ~getAttributeWithNullTypeAndName()
+    -isPresent(function: Function<Package, String>) Executable
+  }
+  class java_org_junit_platform_commons_util_PreconditionViolationException["PreconditionViolationException"] {
+    -serialVersionUID : long
+    +PreconditionViolationException(message: String)
+    +PreconditionViolationException(message: String, cause: Throwable)
+  }
+  class java_org_junit_platform_commons_util_Preconditions["Preconditions"] {
+    -Preconditions()
+    +condition(predicate: boolean, message: String)
+    +condition(predicate: boolean, messageSupplier: Supplier<String>)
+    +containsNoNullElements(array: T[], message: String) T[]
+    +containsNoNullElements(array: T[], messageSupplier: Supplier<String>) T[]
+    +containsNoNullElements(collection: T, message: String) T
+    +containsNoNullElements(collection: T, messageSupplier: Supplier<String>) T
+    +notBlank(str: String, message: String) String
+    +notBlank(str: String, messageSupplier: Supplier<String>) String
+    +notEmpty(array: T[], message: String) T[]
+    +notEmpty(array: T[], messageSupplier: Supplier<String>) T[]
+    +notEmpty(collection: T, message: String) T
+    +notEmpty(collection: T, messageSupplier: Supplier<String>) T
+    +notNull(object: T, message: String) T
+    +notNull(object: T, messageSupplier: Supplier<String>) T
+  }
+  class java_org_junit_platform_commons_util_PreconditionsTests["PreconditionsTests"] {
+    ~conditionPassesForTruePredicate()
+    ~conditionPassesForTruePredicateWithMessageSupplier()
+    ~conditionThrowsForFalsePredicate()
+    ~conditionThrowsForFalsePredicateWithMessageSupplier()
+    ~containsNoNullElementsPassesForArrayContainingNonNullElements()
+    ~containsNoNullElementsPassesForArrayThatIsNullOrEmpty()
+    ~containsNoNullElementsPassesForCollectionContainingNonNullElements()
+    ~containsNoNullElementsPassesForCollectionThatIsNullOrEmpty()
+    ~containsNoNullElementsThrowsForArrayContainingNullElements()
+    ~containsNoNullElementsThrowsForCollectionContainingNullElements()
+    ~notBlankPassesForNonBlankString()
+    ~notBlankThrowsForBlankString()
+    ~notBlankThrowsForBlankStringWithMessageSupplier()
+    ~notBlankThrowsForEmptyString()
+    ~notBlankThrowsForEmptyStringWithMessageSupplier()
+    ~notBlankThrowsForNullString()
+    ~notBlankThrowsForNullStringWithMessageSupplier()
+    ~notEmptyPassesForArrayWithNullElements()
+    ~notEmptyPassesForCollectionWithNullElements()
+    ~notEmptyPassesForNonEmptyArray()
+    ~notEmptyPassesForNonEmptyCollection()
+    ~notEmptyThrowsForEmptyArray()
+    ~notEmptyThrowsForEmptyCollection()
+    ~notEmptyThrowsForNullArray()
+    ~notEmptyThrowsForNullCollection()
+    ~notNullPassesForNonNullObject()
+    ~notNullThrowsForNullObject()
+    ~notNullThrowsForNullObjectAndMessageSupplier()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtils["ReflectionUtils"] {
+    -EMPTY_CLASS_ARRAY : Class<?>[]
+    -FULLY_QUALIFIED_METHOD_NAME_PATTERN : Pattern
+    -SOURCE_CODE_SYNTAX_ARRAY_PATTERN : Pattern
+    -VM_INTERNAL_OBJECT_ARRAY_PATTERN : Pattern
+    -VM_INTERNAL_PRIMITIVE_ARRAY_PATTERN : Pattern
+    -classNameToTypeMap : Map<String, Class<?>>
+    -classpathScanner : ClasspathScanner
+    -primitiveToWrapperMap : Map<Class<?>, Class<?>>
+    -ReflectionUtils()
+    -defaultMethodSorter(method1: Method, method2: Method) int
+    +findAllClassesInClasspathRoot(root: URI, classTester: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    +findAllClassesInPackage(basePackageName: String, classTester: Predicate<Class<?>>, classNameFilter: Predicate<String>) List<Class<?>>
+    -findAllMethodsInHierarchy(clazz: Class<?>, traversalMode: HierarchyTraversalMode) List<Method>
+    +findMethod(clazz: Class<?>, methodName: String) Optional<Method>
+    +findMethod(clazz: Class<?>, methodName: String, parameterTypeNames: String) Optional<Method>
+    -findMethod(clazz: Class<?>, predicate: Predicate<Method>) Optional<Method>
+    +findMethods(clazz: Class<?>, predicate: Predicate<Method>) List<Method>
+    +findMethods(clazz: Class<?>, predicate: Predicate<Method>, traversalMode: HierarchyTraversalMode) List<Method>
+    -findNestedClasses(clazz: Class<?>, candidates: Set<Class<?>>)
+    +findNestedClasses(clazz: Class<?>, predicate: Predicate<Class<?>>) List<Class<?>>
+    +getAllAssignmentCompatibleClasses(clazz: Class<?>) Set<Class<?>>
+    -getAllAssignmentCompatibleClasses(clazz: Class<?>, result: Set<Class<?>>)
+    +getAllClasspathRootDirectories() Set<Path>
+    +getDeclaredConstructor(clazz: Class<T>) Constructor<T>
+    -getDeclaredMethods(clazz: Class<?>, traversalMode: HierarchyTraversalMode) List<Method>
+    -getDefaultMethods(clazz: Class<?>) List<Method>
+    +getFullyQualifiedMethodName(clazz: Class<?>, methodName: String) String
+    -getInterfaceMethods(clazz: Class<?>, traversalMode: HierarchyTraversalMode) List<Method>
+    ~getMethod(clazz: Class<?>, methodName: String) Optional<Method>
+    -getMethods(clazz: Class<?>) List<Method>
+    -getOuterInstance(inner: Object) Optional<Object>
+    +getOutermostInstance(inner: Object, requiredType: Class<?>) Optional<Object>
+    -getSuperclassMethods(clazz: Class<?>, traversalMode: HierarchyTraversalMode) List<Method>
+    -getUnderlyingCause(t: Throwable) Throwable
+    +getWrapperType(type: Class<?>) Class<?>
+    -hasCompatibleSignature(candidate: Method, methodName: String, parameterTypes: Class<?>[]) boolean
+    +invokeMethod(method: Method, target: Object) Object
+    +isAbstract(clazz: Class<?>) boolean
+    +isAbstract(member: Member) boolean
+    +isArray(obj: Object) boolean
+    +isAssignableTo(obj: Object, type: Class<?>) boolean
+    ~isGeneric(method: Method) boolean
+    -isGeneric(type: Type) boolean
+    +isInnerClass(clazz: Class<?>) boolean
+    +isMethodPresent(clazz: Class<?>, predicate: Predicate<Method>) boolean
+    -isMethodShadowedBy(upper: Method, lower: Method) boolean
+    -isMethodShadowedByLocalMethods(method: Method, localMethods: List<Method>) boolean
+    +isPrivate(clazz: Class<?>) boolean
+    +isPrivate(member: Member) boolean
+    +isPublic(clazz: Class<?>) boolean
+    +isPublic(member: Member) boolean
+    +isStatic(clazz: Class<?>) boolean
+    +isStatic(member: Member) boolean
+    -loadArrayType(classLoader: ClassLoader, componentTypeName: String, dimensions: int) Optional<Class<?>>
+    +loadClass(name: String) Optional<Class<?>>
+    +loadClass(name: String, classLoader: ClassLoader) Optional<Class<?>>
+    +loadMethod(fullyQualifiedMethodName: String) Optional<Method>
+    -loadRequiredParameterType(clazz: Class<?>, methodName: String, typeName: String) Class<?>
+    +makeAccessible(object: T) T
+    +newInstance(clazz: Class<T>) T
+    +newInstance(constructor: Constructor<T>) T
+    +readFieldValue(clazz: Class<T>, fieldName: String, instance: T) Optional<Object>
+    -resolveParameterTypes(clazz: Class<?>, methodName: String, parameterTypeNames: String) Class<?>[]
+    +returnsVoid(method: Method) boolean
+    -toSortedMutableList(methods: Method[]) List<Method>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtils_HierarchyTraversalMode["ReflectionUtils.HierarchyTraversalMode"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests["ReflectionUtilsTests"] {
+    -isFooMethod : Predicate<Method>
+    -methodContains1 : Predicate<Method>
+    -methodContains2 : Predicate<Method>
+    -methodContains4 : Predicate<Method>
+    -methodContains5 : Predicate<Method>
+    -assertFindMethodByParameterNames(methodName: String, parameterType: Class<?>)
+    -assertFqmn(fqmn: String)
+    -assertOneFooMethodIn(clazz: Class<?>)
+    -createDirectories()
+    ~findMethodByParameterNamesWithMultidimensionalObjectArrayParameter()
+    ~findMethodByParameterNamesWithMultidimensionalPrimitiveArrayParameter()
+    ~findMethodByParameterNamesWithObjectArrayParameter()
+    ~findMethodByParameterNamesWithParameterizedMapParameter()
+    ~findMethodByParameterNamesWithPrimitiveArrayParameter()
+    ~findMethodByParameterNamesWithTwoDimensionalPrimitiveArrayParameter()
+    ~findMethodByParameterTypes()
+    ~findMethodByParameterTypesInGenericInterface()
+    ~findMethodByParameterTypesInGenericInterfaceViaParameterizedSubclass()
+    ~findMethodByParameterTypesPreconditions()
+    ~findMethodByParameterTypesWithOverloadedMethodNextToGenericDefaultMethod()
+    ~findMethodsDoesNotReturnOverriddenDefaultMethods()
+    ~findMethodsIgnoresBridgeMethods()
+    ~findMethodsIgnoresSyntheticMethods()
+    ~findMethodsInArrays()
+    ~findMethodsInInterface()
+    ~findMethodsInObject()
+    ~findMethodsInPrimitive()
+    ~findMethodsInVoid()
+    ~findMethodsPreconditions()
+    ~findMethodsReturnsAllOverloadedMethodsThatAreNotShadowed()
+    ~findMethodsUsingHierarchyDownMode()
+    ~findMethodsUsingHierarchyUpMode()
+    ~findMethodsWithShadowingUsingHierarchyDownMode()
+    ~findMethodsWithShadowingUsingHierarchyUpMode()
+    ~findMethodsWithStaticHidingUsingHierarchyDownMode()
+    ~findMethodsWithStaticHidingUsingHierarchyUpMode()
+    ~findNestedClasses()
+    ~findNestedClassesPreconditions()
+    -fqmn(clazz: Class<?>, methodName: String) String
+    -fqmnWithParamNames(clazz: Class<?>, methodName: String) String
+    ~getAllAssignmentCompatibleClasses()
+    ~getAllAssignmentCompatibleClassesWithNullClass()
+    ~getAllClasspathRootDirectories(tempDirectory: Path)
+    ~getDeclaredConstructor()
+    ~getDeclaredConstructorPreconditions()
+    ~getDefaultClassLoaderWithExplicitContextClassLoader()
+    ~getDefaultClassLoaderWithNullContextClassLoader()
+    ~getMethod()
+    ~getMethodPreconditions()
+    ~getOutermostInstance()
+    ~getOutermostInstancePreconditions()
+    ~invokeMethodPreconditions()
+    ~invokePrivateMethod()
+    ~invokePrivateStaticMethod()
+    ~invokePublicMethod()
+    ~invokePublicStaticMethod()
+    ~isAbstract()
+    ~isAssignableTo()
+    ~isAssignableToForNullClass()
+    ~isAssignableToForNullObject()
+    ~isAssignableToForNullObjectAndPrimitive()
+    ~isGeneric()
+    ~isMethodPresent()
+    ~isMethodPresentPreconditions()
+    ~isPublic()
+    ~isStatic()
+    ~loadClass()
+    ~loadClassForMultidimensionalObjectArray()
+    ~loadClassForMultidimensionalObjectArrayUsingSourceCodeSyntax()
+    ~loadClassForMultidimensionalPrimitiveArray()
+    ~loadClassForMultidimensionalPrimitiveArrayUsingSourceCodeSyntax()
+    ~loadClassForObjectArray()
+    ~loadClassForObjectArrayUsingSourceCodeSyntax()
+    ~loadClassForPrimitive()
+    ~loadClassForPrimitiveArray()
+    ~loadClassForPrimitiveArrayUsingSourceCodeSyntax()
+    ~loadClassForTwoDimensionalPrimitiveArray()
+    ~loadClassForTwoDimensionaldimensionalPrimitiveArrayUsingSourceCodeSyntax()
+    ~loadClassPreconditions()
+    ~loadClassTrimsClassName()
+    ~loadClassWhenClassNotFoundException()
+    ~loadMethod()
+    ~loadMethodFromSuperclassOrInterface()
+    ~loadMethodPreconditions()
+    ~loadMethodWithInvalidFormatForFullyQualifiedMethodName()
+    ~loadMethodWithMultidimensionalObjectArrayParameter()
+    ~loadMethodWithMultidimensionalObjectArrayParameterUsingSourceCodeSyntax()
+    ~loadMethodWithMultidimensionalPrimitiveArrayParameter()
+    ~loadMethodWithMultidimensionalPrimitiveArrayParameterUsingSourceCodeSyntax()
+    ~loadMethodWithObjectArrayParameters()
+    ~loadMethodWithObjectArrayParametersUsingSourceCodeSyntax()
+    ~loadMethodWithObjectParameters()
+    ~loadMethodWithObjectParametersUsingSourceCodeSyntax()
+    ~loadMethodWithPrimitiveArrayParameters()
+    ~loadMethodWithPrimitiveArrayParametersUsingSourceCodeSyntax()
+    ~loadMethodWithPrimitiveParameters()
+    ~loadMethodWithPrimitiveParametersUsingSourceCodeSyntax()
+    ~loadMethodWithTwoDimensionalObjectArrayParameter()
+    ~loadMethodWithTwoDimensionalObjectArrayParameterUsingSourceCodeSyntax()
+    ~loadMethodWithTwoDimensionalPrimitiveArrayParameter()
+    ~loadMethodWithTwoDimensionalPrimitiveArrayParameterUsingSourceCodeSyntax()
+    ~methodWithMultidimensionalObjectArray(data: Double[][][][][])
+    ~methodWithMultidimensionalPrimitiveArray(grid: int[][][][][])
+    ~methodWithObjectArray(info: String[])
+    ~methodWithParameterizedMap(map: Map<String, String>)
+    ~methodWithPrimitiveArray(nums: int[])
+    ~methodWithTwoDimensionalObjectArray(info: String[][])
+    ~methodWithTwoDimensionalPrimitiveArray(grid: int[][])
+    ~newInstance()
+    ~readFieldValueOfExistingField()
+    ~readFieldValueOfMissingField()
+    ~returnsVoid()
+    -signaturesOf(methods: List<Method>) List<String>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_A["ReflectionUtilsTests.A"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_AbstractClass["ReflectionUtilsTests.AbstractClass"] {
+    <<abstract>>
+    ~abstractMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_B["ReflectionUtilsTests.B"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_C["ReflectionUtilsTests.C"] {
+    ~C()
+    ~C(a: String, b: String)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ChildClass["ReflectionUtilsTests.ChildClass"] {
+    +method4()
+    +otherMethod3()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassExtendingClassWithNestedClasses["ReflectionUtilsTests.ClassExtendingClassWithNestedClasses"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithNestedClasses["ReflectionUtilsTests.ClassWithNestedClasses"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithNestedClasses_Nested1["ReflectionUtilsTests.ClassWithNestedClasses.Nested1"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithNestedClasses_Nested2["ReflectionUtilsTests.ClassWithNestedClasses.Nested2"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithNestedClasses_Nested3["ReflectionUtilsTests.ClassWithNestedClasses.Nested3"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithOneCustomConstructor["ReflectionUtilsTests.ClassWithOneCustomConstructor"] {
+    ~ClassWithOneCustomConstructor(str: String)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithSyntheticMethod["ReflectionUtilsTests.ClassWithSyntheticMethod"] {
+    ~synthetic : Comparable<Number>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithTwoConstructors["ReflectionUtilsTests.ClassWithTwoConstructors"] {
+    ~ClassWithTwoConstructors()
+    ~ClassWithTwoConstructors(str: String)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithVoidAndNonVoidMethods["ReflectionUtilsTests.ClassWithVoidAndNonVoidMethods"] {
+    ~methodReturningObject() String
+    ~methodReturningPrimitive() int
+    ~methodReturningVoidReference() Void
+    ~voidMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_Exploder["ReflectionUtilsTests.Exploder"] {
+    ~Exploder()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_FirstClass["ReflectionUtilsTests.FirstClass"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_FirstClass_SecondClass["ReflectionUtilsTests.FirstClass.SecondClass"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_FirstClass_SecondClass_ThirdClass["ReflectionUtilsTests.FirstClass.SecondClass.ThirdClass"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_Generic["ReflectionUtilsTests.Generic"] {
+    <<interface>>
+    ~foo() X
+    ~foo(i: int) T
+    ~foo(t: T) int
+    ~foo(x: X, y: Y) Y
+    ~foo(zees: Z[][]) Z
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_GrandparentClass["ReflectionUtilsTests.GrandparentClass"] {
+    +method1()
+    +otherMethod1()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_GrandparentInterface["ReflectionUtilsTests.GrandparentInterface"] {
+    <<interface>>
+    ~method2()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_Interface45["ReflectionUtilsTests.Interface45"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_Interface45_Nested5["ReflectionUtilsTests.Interface45.Nested5"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceA["ReflectionUtilsTests.InterfaceA"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceB["ReflectionUtilsTests.InterfaceB"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceC["ReflectionUtilsTests.InterfaceC"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceD["ReflectionUtilsTests.InterfaceD"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithDefaultMethod["ReflectionUtilsTests.InterfaceWithDefaultMethod"] {
+    <<interface>>
+    ~foo()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithDefaultMethodImpl["ReflectionUtilsTests.InterfaceWithDefaultMethodImpl"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithGenericDefaultMethod["ReflectionUtilsTests.InterfaceWithGenericDefaultMethod"] {
+    <<interface>>
+    ~foo(number: N)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithGenericDefaultMethodImpl["ReflectionUtilsTests.InterfaceWithGenericDefaultMethodImpl"] {
+    ~foo(number: Double)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithNestedClass["ReflectionUtilsTests.InterfaceWithNestedClass"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithNestedClass_Nested4["ReflectionUtilsTests.InterfaceWithNestedClass.Nested4"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithOneDeclaredMethod["ReflectionUtilsTests.InterfaceWithOneDeclaredMethod"] {
+    <<interface>>
+    ~foo()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithOverriddenGenericDefaultMethodImpl["ReflectionUtilsTests.InterfaceWithOverriddenGenericDefaultMethodImpl"] {
+    ~foo(number: Double)
+    +foo(number: Long)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithStaticMethod["ReflectionUtilsTests.InterfaceWithStaticMethod"] {
+    <<interface>>
+    ~foo()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithStaticMethodImpl["ReflectionUtilsTests.InterfaceWithStaticMethodImpl"]
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_InvocationTracker["ReflectionUtilsTests.InvocationTracker"] {
+    ~privateMethodInvoked : boolean
+    ~privateStaticMethodInvoked : boolean
+    ~publicMethodInvoked : boolean
+    ~publicStaticMethodInvoked : boolean
+    -privateMethod()
+    -privateStaticMethod()
+    +publicMethod()
+    +publicStaticMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingChild["ReflectionUtilsTests.MethodShadowingChild"] {
+    +method1(string: String)
+    +method4(flag: boolean)
+    +method5(i: Long)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingInterface["ReflectionUtilsTests.MethodShadowingInterface"] {
+    <<interface>>
+    ~method1(string: String)
+    ~method2(i: int, j: int)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingParent["ReflectionUtilsTests.MethodShadowingParent"] {
+    +method1(string: String)
+    +method2(i: int, j: int, k: int)
+    +method4(flag: boolean)
+    +method5(string: String)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_MyClass["ReflectionUtilsTests.MyClass"] {
+    ~value : int
+    ~MyClass(value: int)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_ParentClass["ReflectionUtilsTests.ParentClass"] {
+    +method3()
+    +otherMethod2()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_PrivateClass["ReflectionUtilsTests.PrivateClass"] {
+    -privateMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_PublicChildClass["ReflectionUtilsTests.PublicChildClass"] {
+    +otherMethod1()
+    +otherMethod2()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_PublicClass["ReflectionUtilsTests.PublicClass"] {
+    +method(b: boolean, c: char)
+    +method(characters: char[], nums: int[])
+    +method(str: String, num: Integer)
+    +method(strings: String[], nums: Integer[])
+    +publicMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticClass["ReflectionUtilsTests.StaticClass"] {
+    ~staticMethod()
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingChild["ReflectionUtilsTests.StaticMethodHidingChild"] {
+    ~method1(string: String)
+    ~method4(flag: boolean)
+    ~method5(i: Long)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingInterface["ReflectionUtilsTests.StaticMethodHidingInterface"] {
+    <<interface>>
+    ~method1(string: String)
+    ~method2(i: int, j: int)
+  }
+  class java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingParent["ReflectionUtilsTests.StaticMethodHidingParent"] {
+    ~method1(string: String)
+    ~method2(i: int, j: int, k: int)
+    ~method4(flag: boolean)
+    ~method5(string: String)
+  }
+  class java_org_junit_platform_commons_util_SerializationUtils["SerializationUtils"] {
+    -deserialize(bytes: byte[]) Object
+    -serialize(object: Object) byte[]
+    +serializeAndDeserialize(object: T) T
+  }
+  class java_org_junit_platform_commons_util_StringUtils["StringUtils"] {
+    -StringUtils()
+    +containsIsoControlCharacter(str: String) boolean
+    +containsWhitespace(str: String) boolean
+    +doesNotContainIsoControlCharacter(str: String) boolean
+    +doesNotContainWhitespace(str: String) boolean
+    +isBlank(str: String) boolean
+    +isNotBlank(str: String) boolean
+    +nullSafeToString(obj: Object) String
+  }
+  class java_org_junit_platform_commons_util_StringUtilsTests["StringUtilsTests"] {
+    ~blankness()
+    ~controlCharacters()
+    ~nullSafeToStringChecks()
+    -shouldContainIsoControlCharacter(str: String)
+    -shouldContainWhitespace(str: String)
+    -shouldNotContainIsoControlCharacter(str: String)
+    -shouldNotContainWhitespace(str: String)
+    ~whitespace()
+  }
+  class java_org_junit_platform_commons_util_ToStringBuilder["ToStringBuilder"] {
+    -type : Class<?>
+    -values : List<String>
+    +ToStringBuilder(obj: Object)
+    +ToStringBuilder(type: Class<?>)
+    +append(name: String, value: Object) ToStringBuilder
+    +toString() String
+    -toString(obj: Object) String
+  }
+  class java_org_junit_platform_commons_util_ToStringBuilderTests["ToStringBuilderTests"] {
+    ~appendWithIllegalName()
+    ~withByteArrayField()
+    ~withCharArrayField()
+    ~withDemoImplementation()
+    ~withIntArrayField()
+    ~withIntegerArrayField()
+    ~withMapField()
+    ~withNullClass()
+    ~withNullField()
+    ~withNullObject()
+    ~withOneField()
+    ~withPrimitiveBooleanArrayField()
+    ~withPrimitiveDoubleArrayField()
+    ~withPrimitiveFloatArrayField()
+    ~withPrimitiveLongArrayField()
+    ~withShortArrayField()
+    ~withTwoFields()
+    ~withZeroFields()
+  }
+  class java_org_junit_platform_commons_util_ToStringBuilderTests_RoleModel["ToStringBuilderTests.RoleModel"] {
+    ~age : int
+    ~name : String
+    ~RoleModel()
+    ~RoleModel(name: String, age: int)
+    +toString() String
+  }
+  java_org_junit_platform_commons_util_AnnotationUtils --> java_org_junit_platform_commons_util_AnnotationUtils_AnnotationCacheKey : annotationCache
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_ClassWithAnnotatedFieldsFromInterface ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_InterfaceWithAnnotatedFields
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_ClassWithAnnotatedMethods ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_InterfaceWithAnnotatedDefaultMethod
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_ClassWithAnnotatedMethods --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_SuperClassWithAnnotatedMethod
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_ComposedTestingTraitClass ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_ComposedTestingTrait
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerPlusSubMultiComposedExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiComposedExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedComposedAnnotationSubClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedComposedAnnotationClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_LocalTagOnTaggedInterfaceClass ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_TaggedInterface
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubContainerExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_ContainerExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubInheritedAnnotationClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_InheritedAnnotationClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubMultiComposedExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiComposedExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubMultiExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_MultiExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubSingleComposedExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleComposedExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_SubSingleExtensionClass --|> java_org_junit_platform_commons_util_AnnotationUtilsTests_SingleExtensionClass
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_TaggedInterfaceClass ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_TaggedInterface
+  java_org_junit_platform_commons_util_AnnotationUtilsTests_TestingTraitClass ..|> java_org_junit_platform_commons_util_AnnotationUtilsTests_TestingTrait
+  java_org_junit_platform_commons_util_ClasspathScannerTests --* java_org_junit_platform_commons_util_ClasspathScanner : classpathScanner
+  java_org_junit_platform_commons_util_ReflectionUtils --* java_org_junit_platform_commons_util_ClasspathScanner : classpathScanner
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_A ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceA
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_A ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceD
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_B ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceC
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_ChildClass --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_ParentClass
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassExtendingClassWithNestedClasses ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_Interface45
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassExtendingClassWithNestedClasses --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_ClassWithNestedClasses
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceC --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceA
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceC --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceB
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithDefaultMethodImpl ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithDefaultMethod
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithGenericDefaultMethodImpl ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithGenericDefaultMethod
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithOverriddenGenericDefaultMethodImpl ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithGenericDefaultMethod
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithStaticMethodImpl ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_InterfaceWithStaticMethod
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingChild --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingParent
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingParent ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_MethodShadowingInterface
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_ParentClass ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_GrandparentInterface
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_ParentClass --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_GrandparentClass
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_PublicChildClass --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_ParentClass
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingChild --|> java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingParent
+  java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingParent ..|> java_org_junit_platform_commons_util_ReflectionUtilsTests_StaticMethodHidingInterface

@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_junit_api_tools_AbstractApiReportWriter["AbstractApiReportWriter"] {
+    <<abstract>>
+    -apiReport : ApiReport
+    ~AbstractApiReportWriter(apiReport: ApiReport)
+    #code(element: String) String
+    #getKind(type: Class<?>) String
+    #h1(header: String) String
+    #h2(header: String) String
+    #paragraph(element: String) String
+    +printDeclarationInfo(out: PrintWriter, statuses: EnumSet<Status>)
+    #printDeclarationSection(status: Status, types: List<Class<?>>, out: PrintWriter)
+    #printDeclarationSectionHeader(status: Status, types: List<Class<?>>, out: PrintWriter)
+    #printDeclarationTableFooter(out: PrintWriter)
+    #printDeclarationTableHeader(out: PrintWriter)
+    #printDeclarationTableRow(type: Class<?>, out: PrintWriter)
+    +printReportHeader(out: PrintWriter)
+  }
+  class java_org_junit_api_tools_ApiReport["ApiReport"] {
+    -declarationsMap : Map<Status, List<Class<?>>>
+    -types : List<Class<?>>
+    ~ApiReport(types: List<Class<?>>, declarationsMap: Map<Status, List<Class<?>>>)
+    ~getDeclarationsMap() Map<Status, List<Class<?>>>
+    ~getTypes() List<Class<?>>
+  }
+  class java_org_junit_api_tools_ApiReportGenerator["ApiReportGenerator"] {
+    ~generateReport() ApiReport
+    +main()
+  }
+  class java_org_junit_api_tools_ApiReportWriter["ApiReportWriter"] {
+    <<interface>>
+    ~printDeclarationInfo(out: PrintWriter, statuses: EnumSet<Status>)
+    ~printReportHeader(out: PrintWriter)
+  }
+  class java_org_junit_api_tools_AsciidocApiReportWriter["AsciidocApiReportWriter"] {
+    -ASCIIDOC_FORMAT : String
+    ~AsciidocApiReportWriter(apiReport: ApiReport)
+    #code(element: String) String
+    #h1(header: String) String
+    #h2(header: String) String
+    #printDeclarationTableFooter(out: PrintWriter)
+    #printDeclarationTableHeader(out: PrintWriter)
+    #printDeclarationTableRow(type: Class<?>, out: PrintWriter)
+  }
+  class java_org_junit_api_tools_HtmlApiReportWriter["HtmlApiReportWriter"] {
+    -HTML_HEADER_FORMAT : String
+    -HTML_ROW_FORMAT : String
+    ~HtmlApiReportWriter(apiReport: ApiReport)
+    #code(element: String) String
+    #h1(header: String) String
+    #h2(header: String) String
+    #paragraph(element: String) String
+    #printDeclarationTableFooter(out: PrintWriter)
+    #printDeclarationTableHeader(out: PrintWriter)
+    #printDeclarationTableRow(type: Class<?>, out: PrintWriter)
+  }
+  class java_org_junit_api_tools_MarkdownApiReportWriter["MarkdownApiReportWriter"] {
+    -MARKDOWN_FORMAT : String
+    ~MarkdownApiReportWriter(apiReport: ApiReport)
+    #code(element: String) String
+    -dashes(length: int) String
+    #h1(header: String) String
+    #h2(header: String) String
+    #printDeclarationTableFooter(out: PrintWriter)
+    #printDeclarationTableHeader(out: PrintWriter)
+    #printDeclarationTableRow(type: Class<?>, out: PrintWriter)
+  }
+  java_org_junit_api_tools_AbstractApiReportWriter --> java_org_junit_api_tools_ApiReport : apiReport
+  java_org_junit_api_tools_AbstractApiReportWriter ..|> java_org_junit_api_tools_ApiReportWriter
+  java_org_junit_api_tools_AsciidocApiReportWriter --|> java_org_junit_api_tools_AbstractApiReportWriter
+  java_org_junit_api_tools_HtmlApiReportWriter --|> java_org_junit_api_tools_AbstractApiReportWriter
+  java_org_junit_api_tools_MarkdownApiReportWriter --|> java_org_junit_api_tools_AbstractApiReportWriter

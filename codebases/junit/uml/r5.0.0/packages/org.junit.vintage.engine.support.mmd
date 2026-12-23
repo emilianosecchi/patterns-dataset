@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_junit_vintage_engine_support_UniqueIdReader["UniqueIdReader"] {
+    -fieldName : String
+    -logger : Logger
+    +UniqueIdReader(logger: Logger)
+    ~UniqueIdReader(logger: Logger, fieldName: String)
+    +apply(description: Description) Serializable
+  }
+  class java_org_junit_vintage_engine_support_UniqueIdReaderTests["UniqueIdReaderTests"] {
+    ~readsUniqueId()
+    ~returnsDisplayNameWhenUniqueIdCannotBeRead()
+  }
+  class java_org_junit_vintage_engine_support_UniqueIdStringifier["UniqueIdStringifier"] {
+    ~CHARSET : Charset
+    +apply(uniqueId: Serializable) String
+    -encodeBase64(bytes: byte[]) String
+    -serialize(uniqueId: Serializable) byte[]
+  }
+  class java_org_junit_vintage_engine_support_UniqueIdStringifierTests["UniqueIdStringifierTests"] {
+    -decodeBase64(value: String) byte[]
+    -deserialize(bytes: byte[]) Object
+    ~returnsReadableStringForKnownTypes()
+    ~serializesUnknownTypes()
+    ~usesToStringWhenSerializationFails()
+  }
+  class java_org_junit_vintage_engine_support_UniqueIdStringifierTests_ClassWithErroneousSerialization["UniqueIdStringifierTests.ClassWithErroneousSerialization"] {
+    -serialVersionUID : long
+    +toString() String
+    ~writeReplace() Object
+  }
+  class java_org_junit_vintage_engine_support_UniqueIdStringifierTests_MyCustomId["UniqueIdStringifierTests.MyCustomId"] {
+    -serialVersionUID : long
+    -value : int
+    ~MyCustomId(value: int)
+    ~getValue() int
+  }

@@ -1,0 +1,141 @@
+classDiagram
+  class java_org_junit_vintage_engine_JUnit4ParameterizedTests["JUnit4ParameterizedTests"] {
+    -callCounts : Map<TestExecutionResult.Status, Integer>
+    -executeTests(selector: DiscoverySelector)
+    ~selectingOneTestFromParameterizedClassRunsWithAllValues()
+    ~selectingWholeParameterizedClassRunsTestsWithAllValues()
+  }
+  class java_org_junit_vintage_engine_JUnit4ParameterizedTests_StatusTrackingListener["JUnit4ParameterizedTests.StatusTrackingListener"] {
+    +executionFinished(identifier: TestIdentifier, result: TestExecutionResult)
+  }
+  class java_org_junit_vintage_engine_RecordCollectingLogger["RecordCollectingLogger"] {
+    -logRecords : List<LogRecord>
+    +config(messageSupplier: Supplier<String>)
+    +config(throwable: Throwable, messageSupplier: Supplier<String>)
+    +debug(messageSupplier: Supplier<String>)
+    +debug(throwable: Throwable, messageSupplier: Supplier<String>)
+    +error(messageSupplier: Supplier<String>)
+    +error(throwable: Throwable, messageSupplier: Supplier<String>)
+    +getLogRecords() List<LogRecord>
+    +info(messageSupplier: Supplier<String>)
+    +info(throwable: Throwable, messageSupplier: Supplier<String>)
+    +trace(messageSupplier: Supplier<String>)
+    +trace(throwable: Throwable, messageSupplier: Supplier<String>)
+    +warn(messageSupplier: Supplier<String>)
+    +warn(throwable: Throwable, messageSupplier: Supplier<String>)
+  }
+  class java_org_junit_vintage_engine_VintageTestEngine["VintageTestEngine"] {
+    -logger : Logger
+    +discover(discoveryRequest: EngineDiscoveryRequest, uniqueId: UniqueId) TestDescriptor
+    +execute(request: ExecutionRequest)
+    -executeAllChildren(runnerExecutor: RunnerExecutor, engineTestDescriptor: TestDescriptor)
+    +getArtifactId() Optional<String>
+    +getGroupId() Optional<String>
+    +getId() String
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineBasicTests["VintageTestEngineBasicTests"] {
+    -vintage : VintageTestEngine
+    ~artifactId()
+    ~groupId()
+    ~id()
+    ~version()
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineDiscoveryTests["VintageTestEngineDiscoveryTests"] {
+    ~engine : VintageTestEngine
+    -assertClassSource(expectedClass: Class<?>, testDescriptor: TestDescriptor)
+    -assertContainerTestDescriptor(containerDescriptor: TestDescriptor, suiteClass: Class<?>, testClass: Class<?>)
+    -assertInitializationError(testDescriptor: TestDescriptor, failingClass: Class<?>, testClass: Class<?>)
+    -assertMethodSource(expectedMethod: Method, testDescriptor: TestDescriptor)
+    -assertRunnerTestDescriptor(runnerDescriptor: TestDescriptor, testClass: Class<?>)
+    -assertTestMethodDescriptor(testMethodDescriptor: TestDescriptor, testClass: Class<?>, methodName: String, uniqueContainerId: UniqueId)
+    -assertYieldsNoDescriptors(request: LauncherDiscoveryRequest)
+    -assertYieldsNoDescriptors(testClass: Class<?>)
+    -discoverTests(discoveryRequest: LauncherDiscoveryRequest) TestDescriptor
+    -discoveryRequestForClass(testClass: Class<?>) LauncherDiscoveryRequest
+    ~doesNotResolveClassRunWithJUnitPlatform()
+    ~doesNotResolveMethodOfClassNotAcceptedByClassNameFilter()
+    ~doesNotResolveMissingUniqueIdSelectorForSingleClass()
+    ~doesNotResolvePlainOldJavaClassesWithoutAnyTest()
+    -findChildByDisplayName(runnerDescriptor: TestDescriptor, displayName: String) TestDescriptor
+    -getClasspathRoot(testClass: Class<?>) Path
+    ~ignoresMoreFineGrainedSelectorsWhenClassIsSelectedAsWell()
+    ~ignoresRedundantSelector()
+    ~resolvesApplyingClassNameFilters()
+    ~resolvesCategoriesIntoTags()
+    ~resolvesClassForMethodSelectorForClassWithNonFilterableRunner()
+    ~resolvesClassesWithInheritedMethods()
+    ~resolvesClasspathSelector()
+    ~resolvesClasspathSelectorForJarFile()
+    ~resolvesCombinationOfMethodAndUniqueIdSelector()
+    ~resolvesIgnoredJUnit4TestClass()
+    ~resolvesJUnit3SuiteWithSingleTestCaseWithSingleTestWhichFails()
+    ~resolvesJUnit3TestCase()
+    ~resolvesJUnit4SuiteWithPlainJUnit4TestCaseWithSingleTestWhichIsIgnored()
+    ~resolvesJUnit4TestCaseWithOverloadedMethod()
+    ~resolvesJUnit4TestClassWithCustomRunner()
+    ~resolvesMethodSelectorForSingleMethod()
+    ~resolvesMethodSelectorForTwoMethodsOfSameClass()
+    ~resolvesMultipleUniqueIdSelectorsForMethodsOfSameClass()
+    ~resolvesPackageSelectorForJUnit3SamplesPackage()
+    ~resolvesPackageSelectorForJUnit4SamplesPackage()
+    ~resolvesSimpleJUnit4TestClass()
+    ~resolvesTestSourceForParameterizedTests()
+    ~resolvesUniqueIdSelectorForSingleClass()
+    ~resolvesUniqueIdSelectorForSingleMethod()
+    ~resolvesUniqueIdSelectorOfSingleClassWithinSuite()
+    ~resolvesUniqueIdSelectorOfSingleMethodWithinSuite()
+    ~usesCustomUniqueIdsWhenPresent()
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineExecutionTests["VintageTestEngineExecutionTests"] {
+    -execute(testClass: Class<?>) List<ExecutionEvent>
+    ~executesEnclosedJUnit4TestCase()
+    ~executesIgnoredJUnit4TestCase()
+    ~executesJUnit4SuiteOfSuiteWithIgnoredJUnit4TestCase()
+    ~executesJUnit4SuiteOfSuiteWithJUnit4TestCaseWithAssumptionFailureInBeforeClass()
+    ~executesJUnit4SuiteOfSuiteWithJUnit4TestCaseWithErrorInBeforeClass()
+    ~executesJUnit4SuiteWithExceptionThrowingRunner()
+    ~executesJUnit4SuiteWithJUnit3SuiteWithSingleTestCase()
+    ~executesJUnit4SuiteWithJUnit4TestCaseWithErrorInBeforeClass()
+    ~executesJUnit4SuiteWithPlainJUnit4TestCaseWithSingleTestWhichIsIgnored()
+    ~executesJUnit4TestCaseWithErrorCollectorStoringMultipleFailures()
+    ~executesJUnit4TestCaseWithErrorInAfterClass()
+    ~executesJUnit4TestCaseWithErrorInBeforeClass()
+    ~executesJUnit4TestCaseWithExceptionThrowingRunner()
+    ~executesJUnit4TestCaseWithOverloadedMethod()
+    ~executesJUnit4TestCaseWithRunnerWithCustomUniqueIds()
+    ~executesMalformedJUnit4TestCase()
+    ~executesParameterizedTestCase()
+    ~executesPlainJUnit4TestCaseWithFiveTests()
+    ~executesPlainJUnit4TestCaseWithSingleTestWhichFails()
+    ~executesPlainJUnit4TestCaseWithTwoTests()
+    ~ignoreEventsForUnknownDescriptionsByMisbehavingChildlessRunner()
+    ~reportsDynamicTestsForUnknownDescriptions()
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineExecutionTests_DynamicSuiteRunner["VintageTestEngineExecutionTests.DynamicSuiteRunner"] {
+    -testClass : Class<?>
+    +DynamicSuiteRunner(testClass: Class<?>)
+    +getDescription() Description
+    +run(notifier: RunNotifier)
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineExecutionTests_DynamicTestClass["VintageTestEngineExecutionTests.DynamicTestClass"]
+  class java_org_junit_vintage_engine_VintageTestEngineExecutionTests_MisbehavingChildTestClass["VintageTestEngineExecutionTests.MisbehavingChildTestClass"]
+  class java_org_junit_vintage_engine_VintageTestEngineExecutionTests_MisbehavingChildlessRunner["VintageTestEngineExecutionTests.MisbehavingChildlessRunner"] {
+    -testClass : Class<?>
+    +MisbehavingChildlessRunner(testClass: Class<?>)
+    +getDescription() Description
+    +run(notifier: RunNotifier)
+  }
+  class java_org_junit_vintage_engine_VintageTestEngineTestSuite["VintageTestEngineTestSuite"]
+  class java_org_junit_vintage_engine_VintageUniqueIdBuilder["VintageUniqueIdBuilder"] {
+    +engineId() UniqueId
+    -methodValue(testClass: Class<?>, methodName: String) String
+    +uniqueIdForClass(clazz: Class<?>) UniqueId
+    +uniqueIdForClass(fullyQualifiedClassName: String) UniqueId
+    +uniqueIdForClasses(clazz: Class<?>) UniqueId
+    +uniqueIdForErrorInClass(clazz: Class<?>, failingClass: Class<?>) UniqueId
+    +uniqueIdForMethod(containerId: UniqueId, testClass: Class<?>, methodName: String) UniqueId
+    +uniqueIdForMethod(testClass: Class<?>, methodName: String) UniqueId
+    +uniqueIdForMethod(testClass: Class<?>, methodName: String, index: String) UniqueId
+  }
+  java_org_junit_vintage_engine_VintageTestEngineBasicTests --* java_org_junit_vintage_engine_VintageTestEngine : vintage
+  java_org_junit_vintage_engine_VintageTestEngineDiscoveryTests --* java_org_junit_vintage_engine_VintageTestEngine : engine

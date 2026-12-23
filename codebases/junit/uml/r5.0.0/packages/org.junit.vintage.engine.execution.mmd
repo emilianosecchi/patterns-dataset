@@ -1,0 +1,70 @@
+classDiagram
+  class java_org_junit_vintage_engine_execution_RunListenerAdapter["RunListenerAdapter"] {
+    -listener : EngineExecutionListener
+    -testRun : TestRun
+    -uniqueIdExtractor : Function<Description, String>
+    ~RunListenerAdapter(testRun: TestRun, logger: Logger, listener: EngineExecutionListener)
+    -canFinish(testDescriptor: TestDescriptor) boolean
+    -canStart(testDescriptor: TestDescriptor) boolean
+    -determineReasonForIgnoredTest(description: Description) String
+    -dynamicTestRegistered(testDescriptor: TestDescriptor)
+    -findParent(description: Description) TestDescriptor
+    -fireExecutionFinished(testDescriptor: TestDescriptor)
+    -fireExecutionFinishedIncludingAncestorsWithoutPendingChildren(parent: Optional<TestDescriptor>)
+    -fireExecutionSkipped(testDescriptor: TestDescriptor, reason: String)
+    -fireExecutionStarted(testDescriptor: TestDescriptor)
+    -fireExecutionStartedIncludingUnstartedAncestors(parent: Optional<TestDescriptor>)
+    -fireMissingContainerEvents(testDescriptor: TestDescriptor)
+    -handleFailure(failure: Failure, resultCreator: Function<Throwable, TestExecutionResult>)
+    -handleFailure(failure: Failure, resultCreator: Function<Throwable, TestExecutionResult>, testDescriptor: TestDescriptor)
+    -lookupOrRegisterTestDescriptor(description: Description) TestDescriptor
+    -registerDynamicTestDescriptor(description: Description) VintageTestDescriptor
+    +testAssumptionFailure(failure: Failure)
+    +testFailure(failure: Failure)
+    +testFinished(description: Description)
+    -testFinished(descriptor: TestDescriptor)
+    +testIgnored(description: Description)
+    -testIgnored(testDescriptor: TestDescriptor, reason: String)
+    +testRunFinished(result: Result)
+    +testRunStarted(description: Description)
+    +testStarted(description: Description)
+    -testStarted(testDescriptor: TestDescriptor)
+  }
+  class java_org_junit_vintage_engine_execution_RunnerExecutor["RunnerExecutor"] {
+    -engineExecutionListener : EngineExecutionListener
+    -logger : Logger
+    +RunnerExecutor(engineExecutionListener: EngineExecutionListener, logger: Logger)
+    +execute(runnerTestDescriptor: RunnerTestDescriptor)
+    -reportUnexpectedFailure(testRun: TestRun, runnerTestDescriptor: RunnerTestDescriptor, result: TestExecutionResult)
+  }
+  class java_org_junit_vintage_engine_execution_TestRun["TestRun"] {
+    -descriptionToDescriptors : Map<Description, List<VintageTestDescriptor>>
+    -executionResults : Map<TestDescriptor, List<TestExecutionResult>>
+    -finishedDescriptors : Set<TestDescriptor>
+    -runnerDescendants : Set<TestDescriptor>
+    -runnerTestDescriptor : RunnerTestDescriptor
+    -skippedDescriptors : Set<TestDescriptor>
+    -startedDescriptors : Set<TestDescriptor>
+    ~TestRun(runnerTestDescriptor: RunnerTestDescriptor)
+    ~areAllFinishedOrSkipped(testDescriptors: Set<? extends TestDescriptor>) boolean
+    ~getRunnerTestDescriptor() RunnerTestDescriptor
+    ~getStoredResultOrSuccessful(testDescriptor: TestDescriptor) TestExecutionResult
+    ~isDescendantOfRunnerTestDescriptor(testDescriptor: TestDescriptor) boolean
+    ~isFinished(testDescriptor: TestDescriptor) boolean
+    ~isFinishedOrSkipped(testDescriptor: TestDescriptor) boolean
+    ~isNotFinished(testDescriptor: TestDescriptor) boolean
+    ~isNotSkipped(testDescriptor: TestDescriptor) boolean
+    ~isNotStarted(testDescriptor: TestDescriptor) boolean
+    ~isSkipped(testDescriptor: TestDescriptor) boolean
+    ~lookupTestDescriptor(description: Description) Optional<VintageTestDescriptor>
+    ~markFinished(testDescriptor: TestDescriptor)
+    ~markSkipped(testDescriptor: TestDescriptor)
+    ~markStarted(testDescriptor: TestDescriptor)
+    ~registerDynamicTest(testDescriptor: VintageTestDescriptor)
+    ~storeResult(testDescriptor: TestDescriptor, result: TestExecutionResult)
+  }
+  class java_org_junit_vintage_engine_execution_TestRunTests["TestRunTests"] {
+    ~registersDynamicTestDescriptors()
+    ~returnsEmptyOptionalForUnknownDescriptions()
+  }
+  java_org_junit_vintage_engine_execution_RunListenerAdapter --> java_org_junit_vintage_engine_execution_TestRun : testRun

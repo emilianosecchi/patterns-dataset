@@ -1,0 +1,162 @@
+classDiagram
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProvider["JUnitPlatformProvider"] {
+    ~CONFIGURATION_PARAMETERS : String
+    ~EXCEPTION_MESSAGE_BOTH_NOT_ALLOWED : String
+    ~EXCLUDE_GROUPS : String
+    ~EXCLUDE_TAGS : String
+    ~INCLUDE_GROUPS : String
+    ~INCLUDE_TAGS : String
+    ~configurationParameters : Map<String, String>
+    ~includeAndExcludeFilters : Filter<?>[]
+    -launcher : Launcher
+    -parameters : ProviderParameters
+    +JUnitPlatformProvider(parameters: ProviderParameters)
+    ~JUnitPlatformProvider(parameters: ProviderParameters, launcher: Launcher)
+    -getConfigurationParameters() Map<String, String>
+    -getGroupsOrTags(groups: Optional<List<String>>, tags: Optional<List<String>>) Optional<List<String>>
+    -getIncludeAndExcludeFilters() Filter<?>[]
+    -getPropertiesList(key: String) Optional<List<String>>
+    +getSuites() Iterable<Class<?>>
+    +invoke(forkTestSet: Object) RunResult
+    -invokeAllTests(testsToRun: TestsToRun) RunResult
+    -invokeSingleClass(testClass: Class<?>, runListener: RunListener)
+    -scanClasspath() TestsToRun
+  }
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests["JUnitPlatformProviderTests"] {
+    ~allDiscoveredTestsAreInvokedForNullArgument()
+    ~allGivenTestsToRunAreInvoked()
+    ~bothExcludedGroupsAndExcludeTagsThrowsException()
+    ~bothGroupsAndIncludeTagsThrowsException()
+    ~bothIncludeAndExcludeAreAllowed()
+    ~defaultConfigurationParametersAreEmpty()
+    ~getSuitesReturnsScannedClasses()
+    ~invokeThrowsForWrongForkTestSet()
+    -newTestsToRun() TestsToRun
+    ~noFiltersAreCreatedIfNoPropertiesAreDeclared()
+    ~onlyExcludeTagsIsDeclared()
+    ~onlyGroupsIsDeclared()
+    ~parsesConfigurationParameters()
+    -providerParametersMock() ProviderParameters
+    ~singleTestClassIsInvoked()
+    ~usesClassNamesForXmlReport()
+    -verifyPreconditionViolationException(properties: Map<String, String>)
+  }
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_AbstractTestClass["JUnitPlatformProviderTests.AbstractTestClass"] {
+    ~test()
+  }
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_Sub1Tests["JUnitPlatformProviderTests.Sub1Tests"]
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_Sub2Tests["JUnitPlatformProviderTests.Sub2Tests"]
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_TestClass1["JUnitPlatformProviderTests.TestClass1"] {
+    ~test1()
+    ~test2()
+    ~test3()
+    ~test4()
+    ~verifyExecutionSummary(summary: TestExecutionSummary)
+  }
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_TestClass2["JUnitPlatformProviderTests.TestClass2"] {
+    ~test1()
+    ~test2()
+    ~test3()
+    ~verifyExecutionSummary(summary: TestExecutionSummary)
+  }
+  class java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_TestPlanSummaryListener["JUnitPlatformProviderTests.TestPlanSummaryListener"] {
+    ~summaries : List<TestExecutionSummary>
+    +testPlanExecutionFinished(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_surefire_provider_RunListenerAdapter["RunListenerAdapter"] {
+    -runListener : RunListener
+    -testPlan : Optional<TestPlan>
+    +RunListenerAdapter(runListener: RunListener)
+    -createReportEntry(testIdentifier: TestIdentifier, throwable: Optional<Throwable>) SimpleReportEntry
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    -getClassName(testIdentifier: TestIdentifier) Optional<String>
+    -getMethodName(testIdentifier: TestIdentifier) Optional<String>
+    -reportFailedTest(testIdentifier: TestIdentifier, throwable: Optional<Throwable>)
+    -sourceLegacyReportingName(testIdentifier: TestIdentifier) String
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_surefire_provider_RunListenerAdapterTests["RunListenerAdapterTests"] {
+    -MY_TEST_METHOD_NAME : String
+    -adapter : RunListenerAdapter
+    -listener : RunListener
+    ~displayNamesIgnoredInReport()
+    -identifiersAsParentOnTestPlan(plan: TestPlan, parent: TestDescriptor, child: TestDescriptor) TestIdentifier
+    -newClassDescriptor() TestDescriptor
+    -newClassIdentifier() TestIdentifier
+    -newEngineDescriptor() EngineDescriptor
+    -newEngineIdentifier() TestIdentifier
+    -newId() UniqueId
+    -newMethodDescriptor() TestDescriptor
+    -newMethodIdentifier() TestIdentifier
+    -newSourcelessIdentifierWithParent(testPlan: TestPlan, parentDisplay: String) TestIdentifier
+    ~notNotifiedWhenClassExecutionStarted()
+    ~notNotifiedWhenClassExecutionSucceeded()
+    ~notNotifiedWhenEngineExecutionStarted()
+    ~notifiedWhenClassExecutionAborted()
+    ~notifiedWhenEngineExecutionSkipped()
+    ~notifiedWhenMethodExecutionAborted()
+    ~notifiedWhenMethodExecutionFailedWithANonAssertionError()
+    ~notifiedWhenMethodExecutionFailedWithAnAssertionError()
+    ~notifiedWhenMethodExecutionSkipped()
+    ~notifiedWhenMethodExecutionSucceeded()
+    ~notifiedWithCorrectNamesWhenClassExecutionFailed()
+    ~notifiedWithCorrectNamesWhenClassExecutionSkipped()
+    ~notifiedWithCorrectNamesWhenMethodExecutionStarted()
+    ~notifiedWithParentDisplayNameWhenTestClassUnknown()
+    +setUp()
+  }
+  class java_org_junit_platform_surefire_provider_RunListenerAdapterTests_MyTestClass["RunListenerAdapterTests.MyTestClass"] {
+    ~myNamedTestMethod()
+    ~myTestMethod()
+  }
+  class java_org_junit_platform_surefire_provider_SurefireProviderTestSuite["SurefireProviderTestSuite"]
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilter["TestPlanScannerFilter"] {
+    -includeAndExcludeFilters : Filter<?>[]
+    -launcher : Launcher
+    ~TestPlanScannerFilter(launcher: Launcher, includeAndExcludeFilters: Filter<?>[])
+    +accept(testClass: Class) boolean
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests["TestPlanScannerFilterTests"] {
+    ~classWithDeeplyNestedTestClassIsAccepted()
+    ~classWithNestedTestClassIsAccepted()
+    ~classWithNestedTestFactoryIsAccepted()
+    ~classWithNoTestMethodsIsNotAccepted()
+    ~classWithTestFactoryIsAccepted()
+    ~classWithTestMethodsIsAccepted()
+    ~emptyClassIsNotAccepted()
+    -newFilter() TestPlanScannerFilter
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithDeeplyNestedTestClass["TestPlanScannerFilterTests.ClassWithDeeplyNestedTestClass"]
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithDeeplyNestedTestClass_Level1["TestPlanScannerFilterTests.ClassWithDeeplyNestedTestClass.Level1"]
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithDeeplyNestedTestClass_Level1_Level2["TestPlanScannerFilterTests.ClassWithDeeplyNestedTestClass.Level1.Level2"]
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithDeeplyNestedTestClass_Level1_Level2_TestClass["TestPlanScannerFilterTests.ClassWithDeeplyNestedTestClass.Level1.Level2.TestClass"] {
+    ~test1()
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithMethods["TestPlanScannerFilterTests.ClassWithMethods"] {
+    ~method1()
+    ~method2()
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithNestedTestClass["TestPlanScannerFilterTests.ClassWithNestedTestClass"] {
+    ~method()
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithNestedTestClass_TestClass["TestPlanScannerFilterTests.ClassWithNestedTestClass.TestClass"] {
+    ~test1()
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithNestedTestFactory["TestPlanScannerFilterTests.ClassWithNestedTestFactory"]
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithNestedTestFactory_TestClass["TestPlanScannerFilterTests.ClassWithNestedTestFactory.TestClass"] {
+    ~tests() List<DynamicTest>
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithTestFactory["TestPlanScannerFilterTests.ClassWithTestFactory"] {
+    ~tests() Stream<DynamicTest>
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_ClassWithTestMethods["TestPlanScannerFilterTests.ClassWithTestMethods"] {
+    ~test1()
+    +test2()
+  }
+  class java_org_junit_platform_surefire_provider_TestPlanScannerFilterTests_EmptyClass["TestPlanScannerFilterTests.EmptyClass"]
+  java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_Sub1Tests --|> java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_AbstractTestClass
+  java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_Sub2Tests --|> java_org_junit_platform_surefire_provider_JUnitPlatformProviderTests_AbstractTestClass
+  java_org_junit_platform_surefire_provider_RunListenerAdapterTests --> java_org_junit_platform_surefire_provider_RunListenerAdapter : adapter

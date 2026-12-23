@@ -1,0 +1,168 @@
+classDiagram
+  class java_org_junit_platform_engine_support_hierarchical_DemoEngineExecutionContext["DemoEngineExecutionContext"]
+  class java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalContainerDescriptor["DemoHierarchicalContainerDescriptor"] {
+    -beforeBlock : Runnable
+    -skipped : boolean
+    -skippedReason : String
+    ~DemoHierarchicalContainerDescriptor(uniqueId: UniqueId, displayName: String, executeBlock: Runnable)
+    +DemoHierarchicalContainerDescriptor(uniqueId: UniqueId, displayName: String, source: TestSource, beforeBlock: Runnable)
+    +before(context: DemoEngineExecutionContext) DemoEngineExecutionContext
+    +getType() Type
+    +markSkipped(reason: String)
+    +mayRegisterTests() boolean
+    +shouldBeSkipped(context: DemoEngineExecutionContext) SkipResult
+  }
+  class java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalEngineDescriptor["DemoHierarchicalEngineDescriptor"] {
+    -beforeAllBehavior : Runnable
+    -skipped : boolean
+    -skippedReason : String
+    +DemoHierarchicalEngineDescriptor(uniqueId: UniqueId)
+    +before(context: DemoEngineExecutionContext) DemoEngineExecutionContext
+    +markSkipped(reason: String)
+    +setBeforeAllBehavior(beforeAllBehavior: Runnable)
+    +shouldBeSkipped(context: DemoEngineExecutionContext) SkipResult
+  }
+  class java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalTestDescriptor["DemoHierarchicalTestDescriptor"] {
+    -executeBlock : Runnable
+    -skipped : boolean
+    -skippedReason : String
+    ~DemoHierarchicalTestDescriptor(uniqueId: UniqueId, displayName: String, executeBlock: Runnable)
+    +DemoHierarchicalTestDescriptor(uniqueId: UniqueId, displayName: String, source: TestSource, executeBlock: Runnable)
+    +execute(context: DemoEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) DemoEngineExecutionContext
+    +getType() Type
+    +markSkipped(reason: String)
+    +shouldBeSkipped(context: DemoEngineExecutionContext) SkipResult
+  }
+  class java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalTestEngine["DemoHierarchicalTestEngine"] {
+    -engineDescriptor : DemoHierarchicalEngineDescriptor
+    -engineId : String
+    +DemoHierarchicalTestEngine()
+    +DemoHierarchicalTestEngine(engineId: String)
+    +addContainer(uniqueName: String, beforeBlock: Runnable) DemoHierarchicalContainerDescriptor
+    +addContainer(uniqueName: String, displayName: String, source: TestSource) DemoHierarchicalContainerDescriptor
+    +addContainer(uniqueName: String, displayName: String, source: TestSource, beforeBlock: Runnable) DemoHierarchicalContainerDescriptor
+    +addTest(testMethod: Method, executeBlock: Runnable) DemoHierarchicalTestDescriptor
+    +addTest(uniqueName: String, displayName: String, executeBlock: Runnable) DemoHierarchicalTestDescriptor
+    +addTest(uniqueName: String, executeBlock: Runnable) DemoHierarchicalTestDescriptor
+    #createExecutionContext(request: ExecutionRequest) DemoEngineExecutionContext
+    +discover(discoveryRequest: EngineDiscoveryRequest, uniqueId: UniqueId) TestDescriptor
+    +getEngineDescriptor() DemoHierarchicalEngineDescriptor
+    +getId() String
+  }
+  class java_org_junit_platform_engine_support_hierarchical_EngineExecutionContext["EngineExecutionContext"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_engine_support_hierarchical_ExecutionTracker["ExecutionTracker"] {
+    -executedUniqueIds : Set<UniqueId>
+    ~markExecuted(testDescriptor: TestDescriptor)
+    ~wasAlreadyExecuted(testDescriptor: TestDescriptor) boolean
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestEngine["HierarchicalTestEngine"] {
+    <<abstract>>
+    #createExecutionContext(request: ExecutionRequest) C
+    +execute(request: ExecutionRequest)
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutor["HierarchicalTestExecutor"] {
+    -listener : EngineExecutionListener
+    -noOpNode : Node
+    -rootContext : C
+    -rootTestDescriptor : TestDescriptor
+    -singleTestExecutor : SingleTestExecutor
+    ~HierarchicalTestExecutor(request: ExecutionRequest, rootContext: C)
+    -asNode(testDescriptor: TestDescriptor) Node<C>
+    ~execute()
+    -execute(testDescriptor: TestDescriptor, parentContext: C, tracker: ExecutionTracker)
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests["HierarchicalTestExecutorTests"] {
+    ~executor : HierarchicalTestExecutor<MyEngineExecutionContext>
+    ~listener : EngineExecutionListener
+    ~root : MyContainer
+    ~rootContext : MyEngineExecutionContext
+    ~abortInContainerBeforeAll()
+    ~abortInLeafExecute()
+    ~emptyRootDescriptor()
+    ~exceptionInContainerAfterAll()
+    ~exceptionInContainerBeforeAll()
+    ~exceptionInLeafExecute()
+    ~exceptionInShouldBeSkipped()
+    ~executesDynamicTestDescriptors()
+    ~executesDynamicTestDescriptorsUsingContainerAndTestType()
+    ~init()
+    ~outOfMemoryErrorInLeafExecution()
+    ~outOfMemoryErrorInShouldBeSkipped()
+    -registerAndExecute(dynamicChild: TestDescriptor) Answer<Object>
+    ~rootDescriptorWithOneChildContainer()
+    ~rootDescriptorWithOneChildLeaf()
+    ~skippingAContainer()
+    ~skippingALeaf()
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyContainer["HierarchicalTestExecutorTests.MyContainer"] {
+    ~MyContainer(uniqueId: UniqueId)
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyContainerAndTest["HierarchicalTestExecutorTests.MyContainerAndTest"] {
+    ~MyContainerAndTest(uniqueId: UniqueId)
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyEngineExecutionContext["HierarchicalTestExecutorTests.MyEngineExecutionContext"]
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyExecutor["HierarchicalTestExecutorTests.MyExecutor"] {
+    ~MyExecutor(request: ExecutionRequest, rootContext: MyEngineExecutionContext)
+  }
+  class java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyLeaf["HierarchicalTestExecutorTests.MyLeaf"] {
+    ~MyLeaf(uniqueId: UniqueId)
+    +execute(context: MyEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) MyEngineExecutionContext
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_hierarchical_Node["Node"] {
+    <<interface>>
+    ~after(context: C)
+    ~before(context: C) C
+    ~execute(context: C, dynamicTestExecutor: DynamicTestExecutor) C
+    ~prepare(context: C) C
+    ~shouldBeSkipped(context: C) SkipResult
+  }
+  class java_org_junit_platform_engine_support_hierarchical_Node_DynamicTestExecutor["Node.DynamicTestExecutor"] {
+    <<interface>>
+    ~execute(testDescriptor: TestDescriptor)
+  }
+  class java_org_junit_platform_engine_support_hierarchical_Node_SkipResult["Node.SkipResult"] {
+    -alwaysExecuteSkipResult : SkipResult
+    -reason : Optional<String>
+    -skipped : boolean
+    -SkipResult(skipped: boolean, reason: String)
+    +doNotSkip() SkipResult
+    +getReason() Optional<String>
+    +isSkipped() boolean
+    +skip(reason: String) SkipResult
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_hierarchical_SingleTestExecutor["SingleTestExecutor"] {
+    +executeSafely(executable: Executable) TestExecutionResult
+  }
+  class java_org_junit_platform_engine_support_hierarchical_SingleTestExecutor_Executable["SingleTestExecutor.Executable"] {
+    <<interface>>
+    ~execute()
+  }
+  class java_org_junit_platform_engine_support_hierarchical_SingleTestExecutorTests["SingleTestExecutorTests"] {
+    ~executeSafelyAborted()
+    ~executeSafelyFailed()
+    ~executeSafelySuccessful()
+  }
+  java_org_junit_platform_engine_support_hierarchical_DemoEngineExecutionContext ..|> java_org_junit_platform_engine_support_hierarchical_EngineExecutionContext
+  java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalContainerDescriptor ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalEngineDescriptor ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalTestDescriptor ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalTestEngine --> java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalEngineDescriptor : engineDescriptor
+  java_org_junit_platform_engine_support_hierarchical_DemoHierarchicalTestEngine --|> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestEngine
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutor --* java_org_junit_platform_engine_support_hierarchical_Node : noOpNode
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutor --* java_org_junit_platform_engine_support_hierarchical_SingleTestExecutor : singleTestExecutor
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests --> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutor : executor
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests --> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyContainer : root
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests --> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyEngineExecutionContext : executor
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests --> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyEngineExecutionContext : rootContext
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyContainer ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyContainerAndTest ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyEngineExecutionContext ..|> java_org_junit_platform_engine_support_hierarchical_EngineExecutionContext
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyExecutor --|> java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutor
+  java_org_junit_platform_engine_support_hierarchical_HierarchicalTestExecutorTests_MyLeaf ..|> java_org_junit_platform_engine_support_hierarchical_Node
+  java_org_junit_platform_engine_support_hierarchical_Node_SkipResult --* java_org_junit_platform_engine_support_hierarchical_Node_SkipResult : alwaysExecuteSkipResult

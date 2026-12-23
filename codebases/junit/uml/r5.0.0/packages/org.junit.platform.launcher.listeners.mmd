@@ -1,0 +1,106 @@
+classDiagram
+  class java_org_junit_platform_launcher_listeners_LoggingListener["LoggingListener"] {
+    -logger : BiConsumer<Throwable, Supplier<String>>
+    -LoggingListener(logger: BiConsumer<Throwable, Supplier<String>>)
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    +forBiConsumer(logger: BiConsumer<Throwable, Supplier<String>>) LoggingListener
+    +forJavaUtilLogging() LoggingListener
+    +forJavaUtilLogging(logLevel: Level) LoggingListener
+    -log(message: String)
+    -logWithThrowable(message: String, t: Throwable)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary["MutableTestExecutionSummary"] {
+    -DOUBLE_TAB : String
+    -TAB : String
+    ~containersAborted : AtomicLong
+    ~containersFailed : AtomicLong
+    ~containersFound : AtomicLong
+    ~containersSkipped : AtomicLong
+    ~containersStarted : AtomicLong
+    ~containersSucceeded : AtomicLong
+    -failures : List<Failure>
+    -testPlan : TestPlan
+    ~testsAborted : AtomicLong
+    ~testsFailed : AtomicLong
+    ~testsFound : AtomicLong
+    ~testsSkipped : AtomicLong
+    ~testsStarted : AtomicLong
+    ~testsSucceeded : AtomicLong
+    ~timeFinished : long
+    -timeStarted : long
+    ~MutableTestExecutionSummary(testPlan: TestPlan)
+    ~addFailure(testIdentifier: TestIdentifier, throwable: Throwable)
+    -collectTestDescription(optionalIdentifier: Optional<TestIdentifier>, descriptionParts: List<String>)
+    -describeTest(testIdentifier: TestIdentifier) String
+    +getContainersAbortedCount() long
+    +getContainersFailedCount() long
+    +getContainersFoundCount() long
+    +getContainersSkippedCount() long
+    +getContainersStartedCount() long
+    +getContainersSucceededCount() long
+    +getFailures() List<Failure>
+    +getTestsAbortedCount() long
+    +getTestsFailedCount() long
+    +getTestsFoundCount() long
+    +getTestsSkippedCount() long
+    +getTestsStartedCount() long
+    +getTestsSucceededCount() long
+    +getTimeFinished() long
+    +getTimeStarted() long
+    +getTotalFailureCount() long
+    +printFailuresTo(writer: PrintWriter)
+    +printTo(writer: PrintWriter)
+  }
+  class java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary_DefaultFailure["MutableTestExecutionSummary.DefaultFailure"] {
+    -exception : Throwable
+    -testIdentifier : TestIdentifier
+    ~DefaultFailure(testIdentifier: TestIdentifier, exception: Throwable)
+    +getException() Throwable
+    +getTestIdentifier() TestIdentifier
+  }
+  class java_org_junit_platform_launcher_listeners_SummaryGeneratingListener["SummaryGeneratingListener"] {
+    -summary : MutableTestExecutionSummary
+    -testPlan : TestPlan
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    +getSummary() TestExecutionSummary
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_launcher_listeners_TestExecutionSummary["TestExecutionSummary"] {
+    <<interface>>
+    ~getContainersAbortedCount() long
+    ~getContainersFailedCount() long
+    ~getContainersFoundCount() long
+    ~getContainersSkippedCount() long
+    ~getContainersStartedCount() long
+    ~getContainersSucceededCount() long
+    ~getFailures() List<Failure>
+    ~getTestsAbortedCount() long
+    ~getTestsFailedCount() long
+    ~getTestsFoundCount() long
+    ~getTestsSkippedCount() long
+    ~getTestsStartedCount() long
+    ~getTestsSucceededCount() long
+    ~getTimeFinished() long
+    ~getTimeStarted() long
+    ~getTotalFailureCount() long
+    ~printFailuresTo(writer: PrintWriter)
+    ~printTo(writer: PrintWriter)
+  }
+  class java_org_junit_platform_launcher_listeners_TestExecutionSummary_Failure["TestExecutionSummary.Failure"] {
+    <<interface>>
+    ~getException() Throwable
+    ~getTestIdentifier() TestIdentifier
+  }
+  java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary --> java_org_junit_platform_launcher_listeners_TestExecutionSummary_Failure : failures
+  java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary ..|> java_org_junit_platform_launcher_listeners_TestExecutionSummary
+  java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary_DefaultFailure ..|> java_org_junit_platform_launcher_listeners_TestExecutionSummary_Failure
+  java_org_junit_platform_launcher_listeners_SummaryGeneratingListener --> java_org_junit_platform_launcher_listeners_MutableTestExecutionSummary : summary

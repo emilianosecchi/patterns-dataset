@@ -1,0 +1,208 @@
+classDiagram
+  class java_org_junit_jupiter_engine_discovery_AbstractMethodResolver["AbstractMethodResolver"] {
+    <<abstract>>
+    -methodFinder : MethodFinder
+    -methodPredicate : Predicate<Method>
+    -segmentType : String
+    ~AbstractMethodResolver(segmentType: String, methodPredicate: Predicate<Method>)
+    -createTestDescriptor(parent: TestDescriptor, method: Method) TestDescriptor
+    #createTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, method: Method) TestDescriptor
+    -createUniqueId(method: Method, parent: TestDescriptor) UniqueId
+    -findMethod(segment: UniqueId.Segment, parent: ClassTestDescriptor) Optional<Method>
+    -isRelevantMethod(candidate: Method) boolean
+    +resolveElement(element: AnnotatedElement, parent: TestDescriptor) Set<TestDescriptor>
+    +resolveUniqueId(segment: UniqueId.Segment, parent: TestDescriptor) Optional<TestDescriptor>
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoverySelectorResolver["DiscoverySelectorResolver"] {
+    -isScannableTestClass : IsScannableTestClass
+    -createJavaElementsResolver(engineDescriptor: TestDescriptor) JavaElementsResolver
+    -pruneTree(rootDescriptor: TestDescriptor)
+    +resolveSelectors(request: EngineDiscoveryRequest, engineDescriptor: TestDescriptor)
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoverySelectorResolverTests["DiscoverySelectorResolverTests"] {
+    -engineDescriptor : JupiterEngineDescriptor
+    -resolver : DiscoverySelectorResolver
+    -assertMethodDoesNotMatchPattern(selector: UniqueIdSelector)
+    ~classResolutionByUniqueId()
+    ~classResolutionOfStaticNestedClass()
+    ~classpathResolution()
+    ~classpathResolutionForJarFiles()
+    -descriptorByUniqueId(uniqueId: UniqueId) TestDescriptor
+    ~doubleNestedTestResolutionFromClass()
+    ~duplicateClassSelectorOnlyResolvesOnce()
+    ~methodOfInnerClassByUniqueId()
+    ~methodResolution()
+    ~methodResolutionByUniqueId()
+    ~methodResolutionByUniqueIdFromInheritedClass()
+    ~methodResolutionByUniqueIdWithBogusParameters()
+    ~methodResolutionByUniqueIdWithMissingMethodName()
+    ~methodResolutionByUniqueIdWithMissingParameters()
+    ~methodResolutionByUniqueIdWithParams()
+    ~methodResolutionFromInheritedMethod()
+    ~methodResolutionInDoubleNestedTestClass()
+    ~nestedTestResolutionFromBaseClass()
+    ~nestedTestResolutionFromNestedTestClass()
+    ~nestedTestResolutionFromUniqueId()
+    ~nestedTestResolutionFromUniqueIdToMethod()
+    ~packageResolutionUsingDefaultPackage()
+    ~packageResolutionUsingExplicitBasePackage()
+    ~resolvingDynamicTestByUniqueIdResolvesOnlyUpToParentTestFactory()
+    ~resolvingSelectorOfNonTestMethodResolvesNothing()
+    ~resolvingTestTemplateInvocationByUniqueIdResolvesOnlyUpToParentTestTemplate()
+    ~resolvingUniqueIdOfNonTestMethodResolvesNothing()
+    ~resolvingUniqueIdWithUnknownSegmentTypeResolvesNothing()
+    ~resolvingUniqueIdWithWrongParamsResolvesNothing()
+    ~singleClassResolution()
+    ~staticNestedClassResolutionByUniqueId()
+    ~testFactoryMethodResolutionByUniqueId()
+    ~testTemplateMethodResolutionByUniqueId()
+    ~twoClassesResolution()
+    ~twoMethodResolutionsByUniqueId()
+    -uniqueIds() List<UniqueId>
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoveryTests["DiscoveryTests"] {
+    ~discoverCompositeSpec()
+    ~discoverMethodByMethodReference()
+    ~discoverMethodByUniqueId()
+    ~discoverMethodByUniqueIdForOverloadedMethod()
+    ~discoverMethodByUniqueIdForOverloadedMethodVariantThatAcceptsArguments()
+    ~discoverMultipleMethodsOfSameClass()
+    ~discoverTestClass()
+    ~discoverTestTemplateMethodByMethodSelector()
+    ~discoverTestTemplateMethodByUniqueId()
+    ~doNotDiscoverAbstractTestClass()
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoveryTests_AbstractTestCase["DiscoveryTests.AbstractTestCase"] {
+    <<abstract>>
+    ~abstractTest()
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoveryTests_LocalTestCase["DiscoveryTests.LocalTestCase"] {
+    ~customTestAnnotation()
+    ~test1()
+    ~test2()
+    ~test3()
+    ~test4()
+    ~test4(testInfo: TestInfo)
+  }
+  class java_org_junit_jupiter_engine_discovery_DiscoveryTests_TestTemplateClass["DiscoveryTests.TestTemplateClass"] {
+    ~testTemplate()
+  }
+  class java_org_junit_jupiter_engine_discovery_ElementResolver["ElementResolver"] {
+    <<interface>>
+    ~resolveElement(element: AnnotatedElement, parent: TestDescriptor) Set<TestDescriptor>
+    ~resolveUniqueId(segment: UniqueId.Segment, parent: TestDescriptor) Optional<TestDescriptor>
+  }
+  class java_org_junit_jupiter_engine_discovery_HerTestClass["HerTestClass"] {
+    ~test7(param: String)
+  }
+  class java_org_junit_jupiter_engine_discovery_JavaElementsResolver["JavaElementsResolver"] {
+    -engineDescriptor : TestDescriptor
+    -isInnerClass : IsInnerClass
+    -logger : Logger
+    -resolvers : Set<ElementResolver>
+    ~JavaElementsResolver(engineDescriptor: TestDescriptor, resolvers: Set<ElementResolver>)
+    -findTestDescriptorByUniqueId(uniqueId: UniqueId) Optional<TestDescriptor>
+    -logMultipleTestDescriptorsForSingleElement(element: AnnotatedElement, descriptors: Set<TestDescriptor>)
+    -resolve(element: AnnotatedElement, parent: TestDescriptor) Set<TestDescriptor>
+    -resolveChildren(descriptor: TestDescriptor)
+    ~resolveClass(testClass: Class<?>)
+    -resolveContainedMethods(containerDescriptor: TestDescriptor, testClass: Class<?>)
+    -resolveContainedNestedClasses(containerDescriptor: TestDescriptor, clazz: Class<?>)
+    -resolveContainerWithChildren(containerClass: Class<?>, potentialParents: Set<TestDescriptor>) Set<TestDescriptor>
+    -resolveContainerWithParents(testClass: Class<?>) Set<TestDescriptor>
+    -resolveForAllParents(element: AnnotatedElement, potentialParents: Set<TestDescriptor>) Set<TestDescriptor>
+    ~resolveMethod(testClass: Class<?>, testMethod: Method)
+    -resolveUniqueId(parent: TestDescriptor, remainingSegments: List<Segment>) int
+    ~resolveUniqueId(uniqueId: UniqueId)
+    -tryToResolveWithResolver(element: AnnotatedElement, parent: TestDescriptor, resolver: ElementResolver) Set<TestDescriptor>
+  }
+  class java_org_junit_jupiter_engine_discovery_JupiterUniqueIdBuilder["JupiterUniqueIdBuilder"] {
+    +engineId() UniqueId
+    +uniqueIdForClass(clazz: Class<?>) UniqueId
+    +uniqueIdForMethod(clazz: Class<?>, methodPart: String) UniqueId
+    +uniqueIdForTestFactoryMethod(clazz: Class<?>, methodPart: String) UniqueId
+    +uniqueIdForTestTemplateMethod(clazz: Class<?>, methodPart: String) UniqueId
+    +uniqueIdForTopLevelClass(className: String) UniqueId
+  }
+  class java_org_junit_jupiter_engine_discovery_MethodFinder["MethodFinder"] {
+    -METHOD_PATTERN : Pattern
+    ~findMethod(methodSpecPart: String, clazz: Class<?>) Optional<Method>
+  }
+  class java_org_junit_jupiter_engine_discovery_MyTestClass["MyTestClass"] {
+    ~dynamicTest() Stream<DynamicTest>
+    ~notATest()
+    ~test1()
+    ~test2()
+  }
+  class java_org_junit_jupiter_engine_discovery_NestedTestsResolver["NestedTestsResolver"] {
+    ~SEGMENT_TYPE : String
+    -isNestedTestClass : IsNestedTestClass
+    #getClassName(parent: TestDescriptor, segmentValue: String) String
+    #getSegmentType() String
+    #getSegmentValue(testClass: Class<?>) String
+    #isPotentialCandidate(element: Class<?>) boolean
+    #requiredParentType() Class<? extends TestDescriptor>
+    #resolveClass(testClass: Class<?>, uniqueId: UniqueId) TestDescriptor
+  }
+  class java_org_junit_jupiter_engine_discovery_OtherTestClass["OtherTestClass"]
+  class java_org_junit_jupiter_engine_discovery_OtherTestClass_NestedTestClass["OtherTestClass.NestedTestClass"] {
+    ~test5()
+    ~test6()
+  }
+  class java_org_junit_jupiter_engine_discovery_TestCaseWithNesting["TestCaseWithNesting"] {
+    ~testA()
+  }
+  class java_org_junit_jupiter_engine_discovery_TestCaseWithNesting_NestedTestCase["TestCaseWithNesting.NestedTestCase"] {
+    ~testB()
+  }
+  class java_org_junit_jupiter_engine_discovery_TestCaseWithNesting_NestedTestCase_DoubleNestedTestCase["TestCaseWithNesting.NestedTestCase.DoubleNestedTestCase"] {
+    ~testC()
+  }
+  class java_org_junit_jupiter_engine_discovery_TestClassWithTemplate["TestClassWithTemplate"] {
+    ~testTemplate()
+  }
+  class java_org_junit_jupiter_engine_discovery_TestContainerResolver["TestContainerResolver"] {
+    ~SEGMENT_TYPE : String
+    -isPotentialTestContainer : IsPotentialTestContainer
+    #createUniqueId(testClass: Class<?>, parent: TestDescriptor) UniqueId
+    #getClassName(parent: TestDescriptor, segmentValue: String) String
+    #getSegmentType() String
+    #getSegmentValue(testClass: Class<?>) String
+    #isPotentialCandidate(element: Class<?>) boolean
+    #requiredParentType() Class<? extends TestDescriptor>
+    #resolveClass(testClass: Class<?>, uniqueId: UniqueId) TestDescriptor
+    +resolveElement(element: AnnotatedElement, parent: TestDescriptor) Set<TestDescriptor>
+    +resolveUniqueId(segment: UniqueId.Segment, parent: TestDescriptor) Optional<TestDescriptor>
+  }
+  class java_org_junit_jupiter_engine_discovery_TestFactoryMethodResolver["TestFactoryMethodResolver"] {
+    ~SEGMENT_TYPE : String
+    -isTestFactoryMethod : Predicate<Method>
+    ~TestFactoryMethodResolver()
+    #createTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, method: Method) TestDescriptor
+  }
+  class java_org_junit_jupiter_engine_discovery_TestMethodResolver["TestMethodResolver"] {
+    ~SEGMENT_TYPE : String
+    -isTestMethod : Predicate<Method>
+    ~TestMethodResolver()
+    #createTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, method: Method) TestDescriptor
+  }
+  class java_org_junit_jupiter_engine_discovery_TestTemplateMethodResolver["TestTemplateMethodResolver"] {
+    ~SEGMENT_TYPE : String
+    -isTestTemplateMethod : Predicate<Method>
+    ~TestTemplateMethodResolver()
+    #createTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, method: Method) TestDescriptor
+  }
+  class java_org_junit_jupiter_engine_discovery_YourTestClass["YourTestClass"] {
+    ~test3()
+    ~test4()
+  }
+  java_org_junit_jupiter_engine_discovery_AbstractMethodResolver --* java_org_junit_jupiter_engine_discovery_MethodFinder : methodFinder
+  java_org_junit_jupiter_engine_discovery_AbstractMethodResolver ..|> java_org_junit_jupiter_engine_discovery_ElementResolver
+  java_org_junit_jupiter_engine_discovery_DiscoverySelectorResolverTests --* java_org_junit_jupiter_engine_discovery_DiscoverySelectorResolver : resolver
+  java_org_junit_jupiter_engine_discovery_HerTestClass --|> java_org_junit_jupiter_engine_discovery_MyTestClass
+  java_org_junit_jupiter_engine_discovery_JavaElementsResolver --> java_org_junit_jupiter_engine_discovery_ElementResolver : resolvers
+  java_org_junit_jupiter_engine_discovery_NestedTestsResolver --|> java_org_junit_jupiter_engine_discovery_TestContainerResolver
+  java_org_junit_jupiter_engine_discovery_TestContainerResolver ..|> java_org_junit_jupiter_engine_discovery_ElementResolver
+  java_org_junit_jupiter_engine_discovery_TestFactoryMethodResolver --|> java_org_junit_jupiter_engine_discovery_AbstractMethodResolver
+  java_org_junit_jupiter_engine_discovery_TestMethodResolver --|> java_org_junit_jupiter_engine_discovery_AbstractMethodResolver
+  java_org_junit_jupiter_engine_discovery_TestTemplateMethodResolver --|> java_org_junit_jupiter_engine_discovery_AbstractMethodResolver

@@ -1,0 +1,181 @@
+classDiagram
+  class java_org_junit_vintage_engine_discovery_ClassSelectorResolver["ClassSelectorResolver"] {
+    +resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_ClasspathRootSelectorResolver["ClasspathRootSelectorResolver"] {
+    -classNamePredicate : Predicate<String>
+    ~ClasspathRootSelectorResolver(classNamePredicate: Predicate<String>)
+    +resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_DefensiveAllDefaultPossibilitiesBuilder["DefensiveAllDefaultPossibilitiesBuilder"] {
+    -annotatedBuilder : AnnotatedBuilder
+    -defensiveJUnit4Builder : DefensiveJUnit4Builder
+    -logger : Logger
+    ~DefensiveAllDefaultPossibilitiesBuilder()
+    #annotatedBuilder() AnnotatedBuilder
+    #junit4Builder() JUnit4Builder
+  }
+  class java_org_junit_vintage_engine_discovery_DefensiveAllDefaultPossibilitiesBuilder_DefensiveAnnotatedBuilder["DefensiveAllDefaultPossibilitiesBuilder.DefensiveAnnotatedBuilder"] {
+    ~DefensiveAnnotatedBuilder(suiteBuilder: RunnerBuilder)
+    +buildRunner(runnerClass: Class<? extends Runner>, testClass: Class<?>) Runner
+  }
+  class java_org_junit_vintage_engine_discovery_DefensiveAllDefaultPossibilitiesBuilder_DefensiveJUnit4Builder["DefensiveAllDefaultPossibilitiesBuilder.DefensiveJUnit4Builder"] {
+    -isPotentialJUnit4TestMethod : Predicate<Method>
+    -containsTestMethods(testClass: Class<?>) boolean
+    +runnerForClass(testClass: Class<?>) Runner
+  }
+  class java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver["DiscoverySelectorResolver"] {
+    <<interface>>
+    ~resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClass["IsPotentialJUnit4TestClass"] {
+    +test(candidate: Class<?>) boolean
+  }
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests["IsPotentialJUnit4TestClassTests"] {
+    -isPotentialJUnit4TestClass : IsPotentialJUnit4TestClass
+    ~abstractClass()
+    ~anonymousClass()
+    ~nonPublicClass()
+    ~publicInnerClass()
+    ~staticMemberClass()
+  }
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests_Bar["IsPotentialJUnit4TestClassTests.Bar"]
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests_Baz["IsPotentialJUnit4TestClassTests.Baz"] {
+    <<abstract>>
+  }
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests_Foo["IsPotentialJUnit4TestClassTests.Foo"]
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests_FooBaz["IsPotentialJUnit4TestClassTests.FooBaz"]
+  class java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestMethod["IsPotentialJUnit4TestMethod"] {
+    +test(method: Method) boolean
+  }
+  class java_org_junit_vintage_engine_discovery_MethodSelectorResolver["MethodSelectorResolver"] {
+    -matchMethodDescription(desiredDescription: Description) Filter
+    +resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+    -resolve(selector: MethodSelector, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_OrFilter["OrFilter"] {
+    -filters : Collection<? extends Filter>
+    ~OrFilter(filters: Collection<? extends Filter>)
+    +describe() String
+    +shouldRun(description: Description) boolean
+  }
+  class java_org_junit_vintage_engine_discovery_OrFilterTests["OrFilterTests"] {
+    ~evaluatesMultipleFilters()
+    ~evaluatesSingleFilter()
+    ~exceptionWithoutAnyFilters()
+    -mockFilter(description: String, result: boolean) Filter
+  }
+  class java_org_junit_vintage_engine_discovery_PackageNameSelectorResolver["PackageNameSelectorResolver"] {
+    -classNamePredicate : Predicate<String>
+    ~PackageNameSelectorResolver(classNamePredicate: Predicate<String>)
+    +resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_RunnerTestDescriptorAwareFilter["RunnerTestDescriptorAwareFilter"] {
+    <<abstract>>
+    ~adapter(filter: Filter) RunnerTestDescriptorAwareFilter
+    ~initialize(runnerTestDescriptor: RunnerTestDescriptor)
+  }
+  class java_org_junit_vintage_engine_discovery_TestClassCollector["TestClassCollector"] {
+    -completeTestClasses : Set<Class<?>>
+    -filteredTestClasses : Map<Class<?>, List<RunnerTestDescriptorAwareFilter>>
+    ~addCompletely(testClass: Class<?>)
+    ~addFiltered(testClass: Class<?>, filter: RunnerTestDescriptorAwareFilter)
+    -completeRequests() Stream<TestClassRequest>
+    -filteredRequests() Stream<TestClassRequest>
+    ~toRequests() Stream<TestClassRequest>
+  }
+  class java_org_junit_vintage_engine_discovery_TestClassRequest["TestClassRequest"] {
+    -filters : List<RunnerTestDescriptorAwareFilter>
+    -testClass : Class<?>
+    ~TestClassRequest(testClass: Class<?>)
+    ~TestClassRequest(testClass: Class<?>, filters: List<RunnerTestDescriptorAwareFilter>)
+    ~getFilters() List<RunnerTestDescriptorAwareFilter>
+    ~getTestClass() Class<?>
+  }
+  class java_org_junit_vintage_engine_discovery_TestClassRequestResolver["TestClassRequestResolver"] {
+    -RUNNER_BUILDER : RunnerBuilder
+    -logger : Logger
+    -uniqueIdReader : UniqueIdReader
+    -uniqueIdStringifier : UniqueIdStringifier
+    ~TestClassRequestResolver(logger: Logger)
+    -addChildrenRecursively(parent: VintageTestDescriptor)
+    -createCompleteRunnerTestDescriptor(testClass: Class<?>, runner: Runner, engineId: UniqueId) RunnerTestDescriptor
+    -createOrFilter(filters: List<RunnerTestDescriptorAwareFilter>, runnerTestDescriptor: RunnerTestDescriptor) Filter
+    ~createRunnerTestDescriptor(request: TestClassRequest, engineId: UniqueId) RunnerTestDescriptor
+    -determineRunnerTestDescriptor(testClass: Class<?>, runner: Runner, filters: List<RunnerTestDescriptorAwareFilter>, engineId: UniqueId) RunnerTestDescriptor
+    -determineUniqueIdGenerator(uniqueId: String, childrenWithSameUniqueId: List<Description>) IntFunction<String>
+  }
+  class java_org_junit_vintage_engine_discovery_TestClassRequestResolverTests["TestClassRequestResolverTests"] {
+    ~doesNotLogAnythingForFilterableRunner()
+    ~doesNotLogAnythingForNonFilterableRunnerIfNoFiltersAreToBeApplied()
+    ~logsWarningOnNonFilterableRunner()
+    -resolve(request: TestClassRequest) List<LogRecord>
+  }
+  class java_org_junit_vintage_engine_discovery_UniqueIdFilter["UniqueIdFilter"] {
+    -descendants : Set<Description>
+    -path : Deque<Description>
+    -uniqueId : UniqueId
+    ~UniqueIdFilter(uniqueId: UniqueId)
+    +describe() String
+    -determineDescendants(identifiedTestDescriptor: Optional<? extends TestDescriptor>) Set<Description>
+    -determinePath(runnerTestDescriptor: RunnerTestDescriptor, identifiedTestDescriptor: Optional<? extends TestDescriptor>) Deque<Description>
+    ~initialize(runnerTestDescriptor: RunnerTestDescriptor)
+    +shouldRun(description: Description) boolean
+  }
+  class java_org_junit_vintage_engine_discovery_UniqueIdSelectorResolver["UniqueIdSelectorResolver"] {
+    -logger : Logger
+    ~UniqueIdSelectorResolver(logger: Logger)
+    -determineTestClassName(uniqueId: UniqueId) Optional<String>
+    -isForVintageEngine(uniqueId: UniqueId) boolean
+    -isNotEngineId(uniqueId: UniqueId) boolean
+    -loadTestClass(className: String, uniqueId: UniqueId) Optional<Class<?>>
+    +resolve(request: EngineDiscoveryRequest, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+    -resolveIntoFilteredTestClass(uniqueId: UniqueId, classFilter: Predicate<Class<?>>, collector: TestClassCollector)
+  }
+  class java_org_junit_vintage_engine_discovery_UniqueIdSelectorResolverTests["UniqueIdSelectorResolverTests"] {
+    -allClassesPredicate : Predicate<Class<?>>
+    -collector : TestClassCollector
+    -logger : RecordCollectingLogger
+    -assertLoggedWarning(expectedMessage: String)
+    -assertNoRequests()
+    ~ignoresUniqueIdsOfOtherEngines()
+    ~logsWarningForEngineUniqueId()
+    ~logsWarningOnUnexpectedTestDescriptor()
+    ~logsWarningOnUnloadableTestClass()
+    -requestWithSelector(selector: UniqueIdSelector) EngineDiscoveryRequest
+  }
+  class java_org_junit_vintage_engine_discovery_VintageDiscoverer["VintageDiscoverer"] {
+    -isPotentialJUnit4TestClass : IsPotentialJUnit4TestClass
+    -logger : Logger
+    -resolver : TestClassRequestResolver
+    +VintageDiscoverer(logger: Logger)
+    -collectTestClasses(discoveryRequest: EngineDiscoveryRequest) TestClassCollector
+    -createTestClassPredicate(discoveryRequest: EngineDiscoveryRequest) Predicate<Class<?>>
+    +discover(discoveryRequest: EngineDiscoveryRequest, uniqueId: UniqueId) TestDescriptor
+    -getAllDiscoverySelectorResolvers(request: EngineDiscoveryRequest) List<DiscoverySelectorResolver>
+  }
+  class java_org_junit_vintage_engine_discovery_VintageDiscovererTests["VintageDiscovererTests"] {
+    -doesNotResolve(testClass: Class<?>)
+    ~doesNotResolveAbstractJUnit3Classes()
+    ~doesNotResolveAbstractJUnit4Classes()
+    ~logsWarningWhenFilterExcludesClass()
+  }
+  class java_org_junit_vintage_engine_discovery_VintageDiscovererTests_Bar["VintageDiscovererTests.Bar"] {
+    +test()
+  }
+  class java_org_junit_vintage_engine_discovery_VintageDiscovererTests_Foo["VintageDiscovererTests.Foo"] {
+    +test()
+  }
+  java_org_junit_vintage_engine_discovery_ClassSelectorResolver ..|> java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver
+  java_org_junit_vintage_engine_discovery_ClasspathRootSelectorResolver ..|> java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver
+  java_org_junit_vintage_engine_discovery_DefensiveAllDefaultPossibilitiesBuilder --> java_org_junit_vintage_engine_discovery_DefensiveAllDefaultPossibilitiesBuilder_DefensiveJUnit4Builder : defensiveJUnit4Builder
+  java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClassTests --* java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClass : isPotentialJUnit4TestClass
+  java_org_junit_vintage_engine_discovery_MethodSelectorResolver ..|> java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver
+  java_org_junit_vintage_engine_discovery_PackageNameSelectorResolver ..|> java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver
+  java_org_junit_vintage_engine_discovery_TestClassCollector --> java_org_junit_vintage_engine_discovery_RunnerTestDescriptorAwareFilter : filteredTestClasses
+  java_org_junit_vintage_engine_discovery_TestClassRequest --> java_org_junit_vintage_engine_discovery_RunnerTestDescriptorAwareFilter : filters
+  java_org_junit_vintage_engine_discovery_UniqueIdFilter --|> java_org_junit_vintage_engine_discovery_RunnerTestDescriptorAwareFilter
+  java_org_junit_vintage_engine_discovery_UniqueIdSelectorResolver ..|> java_org_junit_vintage_engine_discovery_DiscoverySelectorResolver
+  java_org_junit_vintage_engine_discovery_UniqueIdSelectorResolverTests --* java_org_junit_vintage_engine_discovery_TestClassCollector : collector
+  java_org_junit_vintage_engine_discovery_VintageDiscoverer --> java_org_junit_vintage_engine_discovery_TestClassRequestResolver : resolver
+  java_org_junit_vintage_engine_discovery_VintageDiscoverer --* java_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestClass : isPotentialJUnit4TestClass

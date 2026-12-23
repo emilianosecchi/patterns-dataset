@@ -1,0 +1,150 @@
+classDiagram
+  class java_org_junit_platform_launcher_DiscoveryFilterStub["DiscoveryFilterStub"] {
+    +DiscoveryFilterStub(function: Function<T, FilterResult>, toString: Supplier<String>)
+    +DiscoveryFilterStub(toString: String)
+  }
+  class java_org_junit_platform_launcher_EngineFilter["EngineFilter"] {
+    -engineIds : List<String>
+    -type : Type
+    -EngineFilter(engineIds: List<String>, type: Type)
+    +apply(testEngine: TestEngine) FilterResult
+    +excludeEngines() EngineFilter
+    +excludeEngines(engineIds: List<String>) EngineFilter
+    +includeEngines() EngineFilter
+    +includeEngines(engineIds: List<String>) EngineFilter
+    +toString() String
+    -validateAndTrim(engineIds: List<String>) List<String>
+  }
+  class java_org_junit_platform_launcher_EngineFilter_Type["EngineFilter.Type"] {
+    -verb : String
+    -Type(verb: String)
+  }
+  class java_org_junit_platform_launcher_FilterStub["FilterStub"] {
+    -function : Function<T, FilterResult>
+    -toString : Supplier<String>
+    +FilterStub(function: Function<T, FilterResult>, toString: Supplier<String>)
+    +FilterStub(toString: String)
+    +apply(object: T) FilterResult
+    +toString() String
+  }
+  class java_org_junit_platform_launcher_Launcher["Launcher"] {
+    <<interface>>
+    ~discover(launcherDiscoveryRequest: LauncherDiscoveryRequest) TestPlan
+    ~execute(launcherDiscoveryRequest: LauncherDiscoveryRequest)
+    ~registerTestExecutionListeners()
+  }
+  class java_org_junit_platform_launcher_LauncherDiscoveryRequest["LauncherDiscoveryRequest"] {
+    <<interface>>
+    ~getEngineFilters() List<EngineFilter>
+    ~getPostDiscoveryFilters() List<PostDiscoveryFilter>
+  }
+  class java_org_junit_platform_launcher_PostDiscoveryFilter["PostDiscoveryFilter"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_launcher_PostDiscoveryFilterStub["PostDiscoveryFilterStub"] {
+    +PostDiscoveryFilterStub(function: Function<TestDescriptor, FilterResult>, toString: Supplier<String>)
+    +PostDiscoveryFilterStub(toString: String)
+  }
+  class java_org_junit_platform_launcher_TagFilter["TagFilter"] {
+    -TagFilter()
+    +excludeTags() PostDiscoveryFilter
+    +excludeTags(tags: List<String>) PostDiscoveryFilter
+    +includeTags() PostDiscoveryFilter
+    +includeTags(tags: List<String>) PostDiscoveryFilter
+    -toTestTags(tags: List<String>) List<TestTag>
+  }
+  class java_org_junit_platform_launcher_TagFilterTests["TagFilterTests"] {
+    -classWithBothTags : TestDescriptor
+    -classWithDifferentTags : TestDescriptor
+    -classWithNoTags : TestDescriptor
+    -classWithTag1 : TestDescriptor
+    -classWithTag1AndSurroundingWhitespace : TestDescriptor
+    -classWithTag2 : TestDescriptor
+    -assertSyntaxViolationForExcludes(tag: String)
+    -assertSyntaxViolationForIncludes(tag: String)
+    -classTestDescriptor(uniqueId: String, testClass: Class<?>) TestDescriptor
+    ~excludeMultipleTags()
+    ~excludeSingleTag()
+    -excludeSingleTag(filter: PostDiscoveryFilter)
+    ~excludeSingleTagAndWhitespace()
+    ~excludeTagsWithInvalidSyntax()
+    ~includeMultipleTags()
+    ~includeSingleTag()
+    -includeSingleTag(filter: PostDiscoveryFilter)
+    ~includeSingleTagAndWhitespace()
+    ~includeTagsWithInvalidSyntax()
+  }
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithBothTags["TagFilterTests.ClassWithBothTags"]
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithDifferentTags["TagFilterTests.ClassWithDifferentTags"]
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithNoTags["TagFilterTests.ClassWithNoTags"]
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithTag1["TagFilterTests.ClassWithTag1"]
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithTag1AndSurroundingWhitespace["TagFilterTests.ClassWithTag1AndSurroundingWhitespace"]
+  class java_org_junit_platform_launcher_TagFilterTests_ClassWithTag2["TagFilterTests.ClassWithTag2"]
+  class java_org_junit_platform_launcher_TestExecutionListener["TestExecutionListener"] {
+    <<interface>>
+    ~dynamicTestRegistered(testIdentifier: TestIdentifier)
+    ~executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    ~executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    ~executionStarted(testIdentifier: TestIdentifier)
+    ~reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    ~testPlanExecutionFinished(testPlan: TestPlan)
+    ~testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_launcher_TestIdentifier["TestIdentifier"] {
+    -displayName : String
+    -legacyReportingName : String
+    -parentId : String
+    -serialVersionUID : long
+    -source : TestSource
+    -tags : Set<TestTag>
+    -type : Type
+    -uniqueId : String
+    ~TestIdentifier(uniqueId: String, displayName: String, source: TestSource, tags: Set<TestTag>, type: Type, parentId: String, legacyReportingName: String)
+    +equals(obj: Object) boolean
+    +from(testDescriptor: TestDescriptor) TestIdentifier
+    +getDisplayName() String
+    +getLegacyReportingName() String
+    +getParentId() Optional<String>
+    +getSource() Optional<TestSource>
+    +getTags() Set<TestTag>
+    +getType() Type
+    +getUniqueId() String
+    +hashCode() int
+    +isContainer() boolean
+    +isTest() boolean
+    +toString() String
+  }
+  class java_org_junit_platform_launcher_TestIdentifierTests["TestIdentifierTests"] {
+    ~inheritsIdAndNamesFromDescriptor()
+    ~inheritsTypeFromDescriptor()
+    ~serialization()
+  }
+  class java_org_junit_platform_launcher_TestPlan["TestPlan"] {
+    -allIdentifiers : Map<String, TestIdentifier>
+    -children : Map<String, Set<TestIdentifier>>
+    -containsTests : boolean
+    -roots : Set<TestIdentifier>
+    -TestPlan(containsTests: boolean)
+    +add(testIdentifier: TestIdentifier)
+    +containsTests() boolean
+    +countTestIdentifiers(predicate: Predicate<? super TestIdentifier>) long
+    +from(engineDescriptors: Collection<TestDescriptor>) TestPlan
+    +getChildren(parent: TestIdentifier) Set<TestIdentifier>
+    +getChildren(parentId: String) Set<TestIdentifier>
+    +getDescendants(parent: TestIdentifier) Set<TestIdentifier>
+    +getParent(child: TestIdentifier) Optional<TestIdentifier>
+    +getRoots() Set<TestIdentifier>
+    +getTestIdentifier(uniqueId: String) TestIdentifier
+  }
+  class java_org_junit_platform_launcher_TestPlanTests["TestPlanTests"] {
+    -engineDescriptor : EngineDescriptor
+    ~containsTestsForContainersThatMayRegisterTests()
+    ~containsTestsForTests()
+    ~doesNotContainTestsForEmptyContainers()
+  }
+  java_org_junit_platform_launcher_DiscoveryFilterStub --|> java_org_junit_platform_launcher_FilterStub
+  java_org_junit_platform_launcher_PostDiscoveryFilterStub ..|> java_org_junit_platform_launcher_PostDiscoveryFilter
+  java_org_junit_platform_launcher_PostDiscoveryFilterStub --|> java_org_junit_platform_launcher_FilterStub
+  java_org_junit_platform_launcher_TestPlan --> java_org_junit_platform_launcher_TestIdentifier : allIdentifiers
+  java_org_junit_platform_launcher_TestPlan --> java_org_junit_platform_launcher_TestIdentifier : children
+  java_org_junit_platform_launcher_TestPlan --> java_org_junit_platform_launcher_TestIdentifier : roots

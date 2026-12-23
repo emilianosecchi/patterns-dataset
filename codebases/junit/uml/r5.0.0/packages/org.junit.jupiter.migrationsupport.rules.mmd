@@ -1,0 +1,176 @@
+classDiagram
+  class java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleAdapterTests["AbstractTestRuleAdapterTests"] {
+    ~constructionWithAssignableArgumentsIsSuccessful()
+    ~constructionWithUnassignableArgumentsFails()
+    ~exceptionsDuringMethodLookupAreWrappedAndThrown()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleAdapterTests_SimpleRuleAnnotatedMember["AbstractTestRuleAdapterTests.SimpleRuleAnnotatedMember"] {
+    -testRule : TestRule
+    ~SimpleRuleAnnotatedMember(testRule: TestRule)
+    +getTestRule() TestRule
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleAdapterTests_TestableTestRuleAdapter["AbstractTestRuleAdapterTests.TestableTestRuleAdapter"] {
+    ~TestableTestRuleAdapter(annotatedMember: TestRuleAnnotatedMember, adapteeClass: Class<? extends TestRule>)
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleSupport["AbstractTestRuleSupport"] {
+    <<abstract>>
+    -adapterGenerator : Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>
+    -ruleType : Class<? extends TestRule>
+    ~AbstractTestRuleSupport(adapterGenerator: Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>, ruleType: Class<? extends TestRule>)
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    #findRuleAnnotatedMembers(testInstance: Object) List<T>
+    #getRuleType() Class<? extends TestRule>
+    +handleTestExecutionException(context: ExtensionContext, throwable: Throwable)
+    -invokeAppropriateMethodOnRuleAnnotatedMembers(context: ExtensionContext, methodCaller: Consumer<GenericBeforeAndAfterAdvice>)
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_EnableRuleMigrationSupportWithBothRuleTypesTests["EnableRuleMigrationSupportWithBothRuleTypesTests"] {
+    -afterOfRule1WasExecuted : boolean
+    -afterOfRule2WasExecuted : boolean
+    -beforeOfRule2WasExecuted : boolean
+    -resource2 : ExternalResource
+    +verifier1 : Verifier
+    ~afterMethodsOfBothRulesWereExecuted()
+    ~beforeMethodOfBothRule2WasExecuted()
+    +getResource2() ExternalResource
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExpectedExceptionSupport["ExpectedExceptionSupport"] {
+    -EXCEPTION_WAS_HANDLED : String
+    -adapterGenerator : Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>
+    -fieldSupport : TestRuleFieldSupport
+    -methodSupport : TestRuleMethodSupport
+    +afterEach(context: ExtensionContext)
+    -getStore(context: ExtensionContext) Store
+    +handleTestExecutionException(context: ExtensionContext, throwable: Throwable)
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExpectedExceptionSupportTests["ExpectedExceptionSupportTests"] {
+    -executeTestsForClass(testClass: Class<?>) ExecutionEventRecorder
+    ~expectedExceptionIsProcessedCorrectly()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExpectedExceptionSupportTests_ExpectedExceptionTestCase["ExpectedExceptionSupportTests.ExpectedExceptionTestCase"] {
+    +thrown : ExpectedException
+    ~correctExceptionExpectedThrown()
+    ~exceptionExpectedButNotThrown()
+    ~noExceptionExpectedButThrown()
+    ~wrongExceptionExpected()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupport["ExternalResourceSupport"] {
+    -adapterGenerator : Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>
+    -fieldSupport : TestRuleFieldSupport
+    -methodSupport : TestRuleMethodSupport
+    +afterEach(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportForMixedMethodAndFieldRulesTests["ExternalResourceSupportForMixedMethodAndFieldRulesTests"] {
+    -afterEvents : List<String>
+    -beforeEvents : List<String>
+    +fieldRule : ExternalResource
+    ~afterMethodsOfBothRulesWereExecuted()
+    ~beforeMethodsOfBothRulesWereExecuted()
+    ~clear()
+    ~getResource2() ExternalResource
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportForMultipleFieldRulesTests["ExternalResourceSupportForMultipleFieldRulesTests"] {
+    -afterOfRule1WasExecuted : boolean
+    -afterOfRule2WasExecuted : boolean
+    -beforeOfRule1WasExecuted : boolean
+    -beforeOfRule2WasExecuted : boolean
+    +resource1 : ExternalResource
+    +resource2 : ExternalResource
+    ~afterMethodsOfBothRulesWereExecuted()
+    ~beforeMethodsOfBothRulesWereExecuted()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportForMultipleMethodRulesTests["ExternalResourceSupportForMultipleMethodRulesTests"] {
+    -afterOfRule1WasExecuted : boolean
+    -afterOfRule2WasExecuted : boolean
+    -beforeOfRule1WasExecuted : boolean
+    -beforeOfRule2WasExecuted : boolean
+    -resource1 : ExternalResource
+    -resource2 : ExternalResource
+    ~afterMethodsOfBothRulesWereExecuted()
+    ~beforeMethodsOfBothRulesWereExecuted()
+    +getResource1() ExternalResource
+    +getResource2() ExternalResource
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportForTemporaryFolderFieldTests["ExternalResourceSupportForTemporaryFolderFieldTests"] {
+    -file : File
+    +folder : TemporaryFolder
+    ~checkTemporaryFolder()
+    ~setup()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportWithInheritanceTests["ExternalResourceSupportWithInheritanceTests"]
+  class java_org_junit_jupiter_migrationsupport_rules_ExternalResourceWithoutAdapterTests["ExternalResourceWithoutAdapterTests"] {
+    +folder : TemporaryFolder
+    ~checkTemporaryFolder()
+    ~setup()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_FailAfterAllHelper["FailAfterAllHelper"] {
+    ~fail()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_LauncherBasedEnableRuleMigrationSupportTests["LauncherBasedEnableRuleMigrationSupportTests"] {
+    -engine : JupiterTestEngine
+    -discoverTests(request: LauncherDiscoveryRequest) TestDescriptor
+    ~enableRuleMigrationSupportAnnotationWorksForBothRuleTypes()
+    -executeTests(request: LauncherDiscoveryRequest) ExecutionEventRecorder
+    -executeTestsForClass(testClass: Class<?>) ExecutionEventRecorder
+    ~verifierSupportForErrorCollectorFieldFailsTheTest()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_LauncherBasedEnableRuleMigrationSupportTests_EnableRuleMigrationSupportWithBothRuleTypesTestCase["LauncherBasedEnableRuleMigrationSupportTests.EnableRuleMigrationSupportWithBothRuleTypesTestCase"] {
+    ~afterOfRule1WasExecuted : boolean
+    ~afterOfRule2WasExecuted : boolean
+    ~beforeOfRule2WasExecuted : boolean
+    -resource2 : ExternalResource
+    +verifier1 : Verifier
+    ~beforeMethodOfBothRule2WasExecuted()
+    +getResource2() ExternalResource
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_LauncherBasedEnableRuleMigrationSupportTests_VerifierSupportForErrorCollectorTestCase["LauncherBasedEnableRuleMigrationSupportTests.VerifierSupportForErrorCollectorTestCase"] {
+    +collector : ErrorCollector
+    ~survivedBothErrors : boolean
+    ~addingTwoThrowablesToErrorCollectorFailsLate()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_TestRuleFieldSupport["TestRuleFieldSupport"] {
+    ~TestRuleFieldSupport(adapterGenerator: Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>, ruleType: Class<? extends TestRule>)
+    #findRuleAnnotatedMembers(testInstance: Object) List<Field>
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_TestRuleMethodSupport["TestRuleMethodSupport"] {
+    ~TestRuleMethodSupport(adapterGenerator: Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>, ruleType: Class<? extends TestRule>)
+    #findRuleAnnotatedMembers(testInstance: Object) List<Method>
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_VerifierSupport["VerifierSupport"] {
+    -adapterGenerator : Function<TestRuleAnnotatedMember, AbstractTestRuleAdapter>
+    -fieldSupport : TestRuleFieldSupport
+    -methodSupport : TestRuleMethodSupport
+    +afterEach(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_VerifierSupportForMixedMethodAndFieldRulesTests["VerifierSupportForMixedMethodAndFieldRulesTests"] {
+    -afterOfRule1WasExecuted : boolean
+    -afterOfRule2WasExecuted : boolean
+    +verifier1 : Verifier
+    -verifier2 : Verifier
+    ~afterMethodsOfBothRulesWereExecuted()
+    +getVerifier2() Verifier
+    ~testNothing()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_WrongExtendWithForVerifierFieldTests["WrongExtendWithForVerifierFieldTests"] {
+    -afterOfRule1WasExecuted : boolean
+    +verifier1 : Verifier
+    ~afterMethodOfRuleWasNotExecuted()
+    ~testNothing()
+  }
+  class java_org_junit_jupiter_migrationsupport_rules_WrongExtendWithForVerifierMethodTests["WrongExtendWithForVerifierMethodTests"] {
+    -afterOfRule1WasExecuted : boolean
+    -verifier1 : Verifier
+    ~afterMethodsOfBothRulesWereExecuted()
+    +getVerifier1() Verifier
+    ~testNothing()
+  }
+  java_org_junit_jupiter_migrationsupport_rules_ExpectedExceptionSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleFieldSupport : fieldSupport
+  java_org_junit_jupiter_migrationsupport_rules_ExpectedExceptionSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleMethodSupport : methodSupport
+  java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleFieldSupport : fieldSupport
+  java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleMethodSupport : methodSupport
+  java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportWithInheritanceTests --|> java_org_junit_jupiter_migrationsupport_rules_ExternalResourceSupportForMixedMethodAndFieldRulesTests
+  java_org_junit_jupiter_migrationsupport_rules_TestRuleFieldSupport --|> java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleSupport
+  java_org_junit_jupiter_migrationsupport_rules_TestRuleMethodSupport --|> java_org_junit_jupiter_migrationsupport_rules_AbstractTestRuleSupport
+  java_org_junit_jupiter_migrationsupport_rules_VerifierSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleFieldSupport : fieldSupport
+  java_org_junit_jupiter_migrationsupport_rules_VerifierSupport --* java_org_junit_jupiter_migrationsupport_rules_TestRuleMethodSupport : methodSupport

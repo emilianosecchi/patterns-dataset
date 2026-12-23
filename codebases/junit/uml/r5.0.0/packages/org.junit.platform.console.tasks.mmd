@@ -1,0 +1,335 @@
+classDiagram
+  class java_org_junit_platform_console_tasks_Color["Color"] {
+    ~ABORTED : Color
+    ~CONTAINER : Color
+    ~DYNAMIC : Color
+    ~FAILED : Color
+    ~REPORTED : Color
+    ~SKIPPED : Color
+    ~SUCCESSFUL : Color
+    ~TEST : Color
+    -ansiString : String
+    ~Color(ansiCode: int)
+    +toString() String
+    ~valueOf(result: TestExecutionResult) Color
+    ~valueOf(testIdentifier: TestIdentifier) Color
+  }
+  class java_org_junit_platform_console_tasks_ConsoleTestExecutor["ConsoleTestExecutor"] {
+    -launcherSupplier : Supplier<Launcher>
+    -options : CommandLineOptions
+    +ConsoleTestExecutor(options: CommandLineOptions)
+    ~ConsoleTestExecutor(options: CommandLineOptions, launcherSupplier: Supplier<Launcher>)
+    -createCustomClassLoader() Optional<ClassLoader>
+    -createDetailsPrintingListener(out: PrintWriter) Optional<TestExecutionListener>
+    -createXmlWritingListener(out: PrintWriter) Optional<TestExecutionListener>
+    +execute(out: PrintWriter) TestExecutionSummary
+    -executeTests(out: PrintWriter) TestExecutionSummary
+    -printSummary(summary: TestExecutionSummary, out: PrintWriter)
+    -registerListeners(out: PrintWriter, launcher: Launcher) SummaryGeneratingListener
+    -toURL(path: Path) URL
+  }
+  class java_org_junit_platform_console_tasks_ConsoleTestExecutorTests["ConsoleTestExecutorTests"] {
+    -FAILING_BLOCK : Runnable
+    -SUCCEEDING_TEST : Runnable
+    -dummyTestEngine : DemoHierarchicalTestEngine
+    -options : CommandLineOptions
+    -stringWriter : StringWriter
+    -dummyWriter() PrintWriter
+    ~hasStatusCode0ForSucceedingTest()
+    ~hasStatusCode1ForFailingContainer()
+    ~hasStatusCode1ForFailingTest()
+    ~printsDetailsIfTheyAreNotHidden()
+    ~printsFailuresEvenIfDetailsAreHidden()
+    ~printsNoDetailsIfTheyAreHidden()
+    ~printsSummary()
+    ~usesCustomClassLoaderIfAdditionalClassPathEntriesArePresent()
+    ~usesSameClassLoaderIfNoAdditionalClassPathEntriesArePresent()
+  }
+  class java_org_junit_platform_console_tasks_CustomContextClassLoaderExecutor["CustomContextClassLoaderExecutor"] {
+    -customClassLoader : Optional<ClassLoader>
+    ~CustomContextClassLoaderExecutor(customClassLoader: Optional<ClassLoader>)
+    ~invoke(callable: Callable<T>) T
+    -replaceThreadContextClassLoaderAndInvoke(customClassLoader: ClassLoader, callable: Callable<T>) T
+  }
+  class java_org_junit_platform_console_tasks_CustomContextClassLoaderExecutorTests["CustomContextClassLoaderExecutorTests"] {
+    ~invokeWithCustomClassLoaderSetsCustomAndResetsToOriginal()
+    ~invokeWithoutCustomClassLoaderDoesNotSetClassLoader()
+  }
+  class java_org_junit_platform_console_tasks_DiscoveryRequestCreator["DiscoveryRequestCreator"] {
+    -addFilters(requestBuilder: LauncherDiscoveryRequestBuilder, options: CommandLineOptions)
+    -createClasspathRootSelectors(options: CommandLineOptions) List<ClasspathRootSelector>
+    -createDiscoverySelectors(options: CommandLineOptions) List<? extends DiscoverySelector>
+    -createExplicitDiscoverySelectors(options: CommandLineOptions) List<DiscoverySelector>
+    -determineClasspathRoots(options: CommandLineOptions) Set<Path>
+    ~toDiscoveryRequest(options: CommandLineOptions) LauncherDiscoveryRequest
+  }
+  class java_org_junit_platform_console_tasks_DiscoveryRequestCreatorTests["DiscoveryRequestCreatorTests"] {
+    -options : CommandLineOptions
+    -convert() LauncherDiscoveryRequest
+    ~convertsClassSelectors()
+    ~convertsClasspathResourceSelectors()
+    ~convertsConfigurationParameters()
+    ~convertsDefaultIncludeClassNamePatternOption()
+    ~convertsDirectorySelectors()
+    ~convertsEngineOptions()
+    ~convertsExcludeClassNamePatternOption()
+    ~convertsExplicitIncludeClassNamePatternOption()
+    ~convertsFileSelectors()
+    ~convertsMethodSelectors()
+    ~convertsPackageOptions()
+    ~convertsPackageSelectors()
+    ~convertsScanClasspathOptionWithAdditionalClasspathEntries()
+    ~convertsScanClasspathOptionWithExplicitRootDirectories()
+    ~convertsScanClasspathOptionWithoutExplicitRootDirectories()
+    ~convertsTagOptions()
+    ~convertsUriSelectors()
+    ~doesNotSupportScanClasspathAndExplicitSelectors()
+    -mapOf() Map<K, V>
+  }
+  class java_org_junit_platform_console_tasks_FlatPrintingListener["FlatPrintingListener"] {
+    ~INDENTATION : String
+    -LINE_START_PATTERN : Pattern
+    -disableAnsiColors : boolean
+    -out : PrintWriter
+    ~FlatPrintingListener(out: PrintWriter, disableAnsiColors: boolean)
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    -indented(message: String) String
+    -println(color: Color, format: String)
+    -println(color: Color, message: String)
+    -printlnException(color: Color, throwable: Throwable)
+    -printlnMessage(color: Color, message: String, detail: String)
+    -printlnTestDescriptor(color: Color, message: String, testIdentifier: TestIdentifier)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_console_tasks_FlatPrintingListenerTests["FlatPrintingListenerTests"] {
+    -EOL : String
+    ~executionFinishedWithFailure()
+    ~executionSkipped()
+    -lines(stringWriter: StringWriter) String[]
+    -listener(stringWriter: StringWriter) FlatPrintingListener
+    -newTestIdentifier() TestIdentifier
+    ~reportingEntryPublished()
+  }
+  class java_org_junit_platform_console_tasks_IncrementingClock["IncrementingClock"] {
+    -counter : int
+    -duration : Duration
+    -zone : ZoneId
+    +IncrementingClock(start: int, duration: Duration)
+    +IncrementingClock(start: int, duration: Duration, zone: ZoneId)
+    +getZone() ZoneId
+    +instant() Instant
+    +withZone(zone: ZoneId) Clock
+  }
+  class java_org_junit_platform_console_tasks_TreeNode["TreeNode"] {
+    -caption : String
+    ~children : List<TreeNode>
+    -creation : long
+    ~duration : long
+    -identifier : TestIdentifier
+    -reason : String
+    ~reports : List<ReportEntry>
+    -result : TestExecutionResult
+    ~visible : boolean
+    ~TreeNode(caption: String)
+    ~TreeNode(identifier: TestIdentifier)
+    ~TreeNode(identifier: TestIdentifier, reason: String)
+    ~addChild(node: TreeNode) TreeNode
+    ~addReportEntry(reportEntry: ReportEntry) TreeNode
+    +caption() String
+    ~identifier() Optional<TestIdentifier>
+    ~reason() Optional<String>
+    ~result() Optional<TestExecutionResult>
+    ~setResult(result: TestExecutionResult) TreeNode
+  }
+  class java_org_junit_platform_console_tasks_TreePrinter["TreePrinter"] {
+    -disableAnsiColors : boolean
+    -out : PrintWriter
+    -theme : Theme
+    ~TreePrinter(out: PrintWriter, theme: Theme, disableAnsiColors: boolean)
+    -color(color: Color, text: String) String
+    -colorCaption(node: TreeNode) String
+    ~print(node: TreeNode)
+    -print(node: TreeNode, indent: String, continuous: boolean)
+    -printMessage(color: Color, indent: String, message: String)
+    -printReportEntry(indent: String, mapEntry: Map.Entry<String, String>)
+    -printReportEntry(indent: String, reportEntry: ReportEntry)
+    -printThrowable(indent: String, result: TestExecutionResult)
+    -printVisible(node: TreeNode, indent: String, continuous: boolean)
+  }
+  class java_org_junit_platform_console_tasks_TreePrinterTests["TreePrinterTests"] {
+    -charset : Charset
+    -out : PrintWriter
+    -stream : ByteArrayOutputStream
+    -actual() List<String>
+    -createEngineId(uniqueId: String, displayName: String) TestIdentifier
+    ~emptyEngines()
+    ~emptyTree()
+    ~printNodeHandlesNullMessageThrowableGracefully()
+  }
+  class java_org_junit_platform_console_tasks_TreePrintingListener["TreePrintingListener"] {
+    -stack : Deque<TreeNode>
+    -treePrinter : TreePrinter
+    ~TreePrintingListener(out: PrintWriter, disableAnsiColors: boolean, theme: Theme)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+  }
+  class java_org_junit_platform_console_tasks_VerboseTreePrintingListener["VerboseTreePrintingListener"] {
+    -disableAnsiColors : boolean
+    -executionStartedMillis : long
+    -frames : Deque<Long>
+    -out : PrintWriter
+    -theme : Theme
+    -verticals : String[]
+    ~VerboseTreePrintingListener(out: PrintWriter, disableAnsiColors: boolean, maxContainerNestingLevel: int, theme: Theme)
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    -printDetail(color: Color, detail: String, format: String)
+    -printDetails(testIdentifier: TestIdentifier)
+    -printVerticals(tile: String)
+    -printf(color: Color, message: String)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+    -verticals() String
+    -verticals(index: int) String
+  }
+  class java_org_junit_platform_console_tasks_XmlReportAssertions["XmlReportAssertions"] {
+    -schemaValidator : Validator
+    ~ensureValidAccordingToJenkinsSchema(content: String) String
+    -getSchemaValidator() Validator
+  }
+  class java_org_junit_platform_console_tasks_XmlReportData["XmlReportData"] {
+    -MILLIS_PER_SECOND : int
+    -clock : Clock
+    -endInstants : Map<TestIdentifier, Instant>
+    -finishedTests : Map<TestIdentifier, TestExecutionResult>
+    -reportEntries : Map<TestIdentifier, List<ReportEntry>>
+    -skippedTests : Map<TestIdentifier, String>
+    -startInstants : Map<TestIdentifier, Instant>
+    -testPlan : TestPlan
+    ~XmlReportData(testPlan: TestPlan, clock: Clock)
+    ~addReportEntry(testIdentifier: TestIdentifier, entry: ReportEntry)
+    -findAncestor(testIdentifier: Optional<TestIdentifier>, predicate: Predicate<TestIdentifier>) Optional<TestIdentifier>
+    -findSkippedAncestor(testIdentifier: TestIdentifier) Optional<TestIdentifier>
+    ~getClock() Clock
+    ~getDurationInSeconds(testIdentifier: TestIdentifier) double
+    ~getReportEntries(testIdentifier: TestIdentifier) List<ReportEntry>
+    ~getResult(testIdentifier: TestIdentifier) Optional<TestExecutionResult>
+    ~getSkipReason(testIdentifier: TestIdentifier) String
+    ~getTestPlan() TestPlan
+    ~isFailure(throwable: Optional<Throwable>) boolean
+    ~markFinished(testIdentifier: TestIdentifier, result: TestExecutionResult)
+    ~markSkipped(testIdentifier: TestIdentifier, reason: String)
+    ~markStarted(testIdentifier: TestIdentifier)
+    ~wasSkipped(testIdentifier: TestIdentifier) boolean
+  }
+  class java_org_junit_platform_console_tasks_XmlReportDataTests["XmlReportDataTests"] {
+    ~resultOfTestIdentifierWithoutAnyReportedEventsIsEmpty()
+    ~resultOfTestIdentifierWithoutReportedEventsIsEmptyWhenAncestorWasSuccessful()
+    ~resultOfTestIdentifierWithoutReportedEventsIsFailureOfAncestor()
+  }
+  class java_org_junit_platform_console_tasks_XmlReportWriter["XmlReportWriter"] {
+    -reportData : XmlReportData
+    ~XmlReportWriter(reportData: XmlReportData)
+    -buildReportEntryDescription(reportEntry: ReportEntry, entryNumber: int) String
+    -getClassName(testIdentifier: TestIdentifier) String
+    -getCurrentDateTime() LocalDateTime
+    -getHostname() Optional<String>
+    -getName(testIdentifier: TestIdentifier) String
+    -getTime(testIdentifier: TestIdentifier, numberFormat: NumberFormat) String
+    -newLine(xmlWriter: XMLStreamWriter)
+    -writeErrorOrFailureElement(throwable: Optional<Throwable>, writer: XMLStreamWriter)
+    -writeFailureAttributesAndContent(throwable: Throwable, writer: XMLStreamWriter)
+    -writeNonStandardAttributesToSystemOutElement(testIdentifier: TestIdentifier, writer: XMLStreamWriter)
+    -writeReportEntriesToSystemOutElement(testIdentifier: TestIdentifier, writer: XMLStreamWriter)
+    -writeSkippedElement(reason: String, writer: XMLStreamWriter)
+    -writeSkippedOrErrorOrFailureElement(testIdentifier: TestIdentifier, writer: XMLStreamWriter)
+    -writeSuiteAttributes(testIdentifier: TestIdentifier, tests: List<TestIdentifier>, numberFormat: NumberFormat, writer: XMLStreamWriter)
+    -writeSystemProperties(writer: XMLStreamWriter)
+    -writeTestCounts(tests: List<TestIdentifier>, writer: XMLStreamWriter)
+    -writeTestcase(testIdentifier: TestIdentifier, numberFormat: NumberFormat, writer: XMLStreamWriter)
+    -writeTestsuite(testIdentifier: TestIdentifier, tests: List<TestIdentifier>, writer: XMLStreamWriter)
+    ~writeXmlReport(testIdentifier: TestIdentifier, out: Writer)
+    -writeXmlReport(testIdentifier: TestIdentifier, tests: List<TestIdentifier>, out: Writer)
+  }
+  class java_org_junit_platform_console_tasks_XmlReportWriter_TestCounts["XmlReportWriter.TestCounts"] {
+    -errors : long
+    -failures : long
+    -skipped : long
+    -total : long
+    +TestCounts(total: long)
+    ~from(reportData: XmlReportData, tests: List<TestIdentifier>) TestCounts
+    +getErrors() long
+    +getFailures() long
+    +getSkipped() long
+    +getTotal() long
+  }
+  class java_org_junit_platform_console_tasks_XmlReportWriterTests["XmlReportWriterTests"] {
+    ~omitsMessageAttributeForFailedTestWithThrowableWithoutMessage()
+    ~writesEmptyErrorElementForFailedTestWithoutCause()
+    ~writesEmptySkippedElementForSkippedTestWithoutReason()
+    ~writesReportEntry()
+    ~writesTestsuiteElementsWithoutTestcaseElementsWithoutAnyTests()
+  }
+  class java_org_junit_platform_console_tasks_XmlReportsWritingListener["XmlReportsWritingListener"] {
+    -clock : Clock
+    -out : PrintWriter
+    -reportData : XmlReportData
+    -reportsDir : Path
+    ~XmlReportsWritingListener(reportsDir: Path, out: PrintWriter)
+    -XmlReportsWritingListener(reportsDir: Path, out: PrintWriter, clock: Clock)
+    ~XmlReportsWritingListener(reportsDir: String, out: PrintWriter, clock: Clock)
+    +executionFinished(testIdentifier: TestIdentifier, result: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    -isRoot(testIdentifier: TestIdentifier) boolean
+    -printException(message: String, exception: Exception)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    +testPlanExecutionFinished(testPlan: TestPlan)
+    +testPlanExecutionStarted(testPlan: TestPlan)
+    -writeXmlReportInCaseOfRoot(testIdentifier: TestIdentifier)
+    -writeXmlReportSafely(testIdentifier: TestIdentifier, rootName: String)
+  }
+  class java_org_junit_platform_console_tasks_XmlReportsWritingListenerTests["XmlReportsWritingListenerTests"] {
+    -executeTests(engine: TestEngine, tempDirectory: Path)
+    -executeTests(engine: TestEngine, tempDirectory: Path, clock: Clock)
+    ~measuresTimesInSeconds(tempDirectory: Path)
+    ~printsExceptionWhenReportCouldNotBeWritten(tempDirectory: Path)
+    ~printsExceptionWhenReportsDirCannotBeCreated(tempDirectory: Path)
+    -readValidXmlFile(xmlFile: Path) String
+    ~testWithImmeasurableTimeIsOutputCorrectly(tempDirectory: Path)
+    ~writesFileForFailingContainer(tempDirectory: Path)
+    ~writesFileForSingleAbortedTest(tempDirectory: Path)
+    ~writesFileForSingleErroneousTest(tempDirectory: Path)
+    ~writesFileForSingleFailingTest(tempDirectory: Path)
+    ~writesFileForSingleSkippedTest(tempDirectory: Path)
+    ~writesFileForSingleSucceedingTest(tempDirectory: Path)
+    ~writesFileForSkippedContainer(tempDirectory: Path)
+    ~writesHostNameAndTimestamp(tempDirectory: Path)
+    ~writesReportEntriesToSystemOutElement(tempDirectory: Path, testReporter: TestReporter)
+    ~writesSystemProperties(tempDirectory: Path)
+  }
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : ABORTED
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : CONTAINER
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : DYNAMIC
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : FAILED
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : REPORTED
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : SKIPPED
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : SUCCESSFUL
+  java_org_junit_platform_console_tasks_Color --> java_org_junit_platform_console_tasks_Color : TEST
+  java_org_junit_platform_console_tasks_TreeNode --> java_org_junit_platform_console_tasks_TreeNode : children
+  java_org_junit_platform_console_tasks_TreePrintingListener --> java_org_junit_platform_console_tasks_TreeNode : stack
+  java_org_junit_platform_console_tasks_TreePrintingListener --> java_org_junit_platform_console_tasks_TreePrinter : treePrinter
+  java_org_junit_platform_console_tasks_XmlReportWriter --> java_org_junit_platform_console_tasks_XmlReportData : reportData
+  java_org_junit_platform_console_tasks_XmlReportsWritingListener --> java_org_junit_platform_console_tasks_XmlReportData : reportData

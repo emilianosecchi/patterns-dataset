@@ -1,0 +1,290 @@
+classDiagram
+  class java_org_junit_platform_engine_CompositeFilter["CompositeFilter"] {
+    -ALWAYS_INCLUDED_FILTER : Filter
+    -ALWAYS_INCLUDED_RESULT : FilterResult
+    -INCLUDED_BY_ALL_FILTERS : FilterResult
+    -filters : Collection<Filter<T>>
+    ~CompositeFilter(filters: Collection<? extends Filter<T>>)
+    ~alwaysIncluded() Filter<T>
+    +apply(element: T) FilterResult
+    +toPredicate() Predicate<T>
+    +toString() String
+  }
+  class java_org_junit_platform_engine_ConfigurationParameters["ConfigurationParameters"] {
+    <<interface>>
+    ~CONFIG_FILE_NAME : String
+    ~get(key: String) Optional<String>
+    ~getBoolean(key: String) Optional<Boolean>
+    ~size() int
+  }
+  class java_org_junit_platform_engine_DiscoveryFilter["DiscoveryFilter"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_engine_DiscoverySelector["DiscoverySelector"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_engine_EngineDiscoveryRequest["EngineDiscoveryRequest"] {
+    <<interface>>
+    ~getConfigurationParameters() ConfigurationParameters
+    ~getFiltersByType(filterType: Class<T>) List<T>
+    ~getSelectorsByType(selectorType: Class<T>) List<T>
+  }
+  class java_org_junit_platform_engine_EngineExecutionListener["EngineExecutionListener"] {
+    <<interface>>
+    ~dynamicTestRegistered(testDescriptor: TestDescriptor)
+    ~executionFinished(testDescriptor: TestDescriptor, testExecutionResult: TestExecutionResult)
+    ~executionSkipped(testDescriptor: TestDescriptor, reason: String)
+    ~executionStarted(testDescriptor: TestDescriptor)
+    ~reportingEntryPublished(testDescriptor: TestDescriptor, entry: ReportEntry)
+  }
+  class java_org_junit_platform_engine_ExecutionRequest["ExecutionRequest"] {
+    -configurationParameters : ConfigurationParameters
+    -engineExecutionListener : EngineExecutionListener
+    -rootTestDescriptor : TestDescriptor
+    +ExecutionRequest(rootTestDescriptor: TestDescriptor, engineExecutionListener: EngineExecutionListener, configurationParameters: ConfigurationParameters)
+    +getConfigurationParameters() ConfigurationParameters
+    +getEngineExecutionListener() EngineExecutionListener
+    +getRootTestDescriptor() TestDescriptor
+  }
+  class java_org_junit_platform_engine_Filter["Filter"] {
+    <<interface>>
+    ~adaptFilter(adaptee: Filter<V>, converter: Function<T, V>) Filter<T>
+    ~apply(object: T) FilterResult
+    ~composeFilters() Filter<T>
+    ~composeFilters(filters: Collection<? extends Filter<T>>) Filter<T>
+    ~toPredicate() Predicate<T>
+  }
+  class java_org_junit_platform_engine_FilterCompositionTests["FilterCompositionTests"] {
+    ~aFilterComposedOfMultipleFiltersHasReadableDescription()
+    ~composingMultipleFiltersIsAConjunctionOfFilters()
+    ~composingNoFiltersCreatesFilterThatIncludesEverything()
+    ~composingSingleFilterWillReturnTheOriginalOne()
+  }
+  class java_org_junit_platform_engine_FilterResult["FilterResult"] {
+    -included : boolean
+    -reason : Optional<String>
+    -FilterResult(included: boolean, reason: String)
+    +excluded() boolean
+    +excluded(reason: String) FilterResult
+    +getReason() Optional<String>
+    +included() boolean
+    +included(reason: String) FilterResult
+    +includedIf(included: boolean) FilterResult
+    +includedIf(included: boolean, inclusionReasonSupplier: Supplier<String>, exclusionReasonSupplier: Supplier<String>) FilterResult
+    +toString() String
+  }
+  class java_org_junit_platform_engine_TestDescriptor["TestDescriptor"] {
+    <<interface>>
+    ~accept(visitor: Visitor)
+    ~addChild(descriptor: TestDescriptor)
+    ~containsTests(testDescriptor: TestDescriptor) boolean
+    ~findByUniqueId(uniqueId: UniqueId) Optional<? extends TestDescriptor>
+    ~getChildren() Set<? extends TestDescriptor>
+    ~getDescendants() Set<? extends TestDescriptor>
+    ~getDisplayName() String
+    ~getLegacyReportingName() String
+    ~getParent() Optional<TestDescriptor>
+    ~getSource() Optional<TestSource>
+    ~getTags() Set<TestTag>
+    ~getType() Type
+    ~getUniqueId() UniqueId
+    ~isContainer() boolean
+    ~isRoot() boolean
+    ~isTest() boolean
+    ~mayRegisterTests() boolean
+    ~prune()
+    ~removeChild(descriptor: TestDescriptor)
+    ~removeFromHierarchy()
+    ~setParent(parent: TestDescriptor)
+  }
+  class java_org_junit_platform_engine_TestDescriptor_Type["TestDescriptor.Type"] {
+    +isContainer() boolean
+    +isTest() boolean
+  }
+  class java_org_junit_platform_engine_TestDescriptor_Visitor["TestDescriptor.Visitor"] {
+    <<interface>>
+    ~visit(descriptor: TestDescriptor)
+  }
+  class java_org_junit_platform_engine_TestDescriptorTests["TestDescriptorTests"] {
+    ~isRootWithParent()
+    ~isRootWithoutParent()
+  }
+  class java_org_junit_platform_engine_TestEngine["TestEngine"] {
+    <<interface>>
+    ~discover(discoveryRequest: EngineDiscoveryRequest, uniqueId: UniqueId) TestDescriptor
+    ~execute(request: ExecutionRequest)
+    ~getArtifactId() Optional<String>
+    ~getGroupId() Optional<String>
+    ~getId() String
+    ~getVersion() Optional<String>
+  }
+  class java_org_junit_platform_engine_TestExecutionResult["TestExecutionResult"] {
+    -SUCCESSFUL_RESULT : TestExecutionResult
+    -status : Status
+    -throwable : Throwable
+    -TestExecutionResult(status: Status, throwable: Throwable)
+    +aborted(throwable: Throwable) TestExecutionResult
+    +failed(throwable: Throwable) TestExecutionResult
+    +getStatus() Status
+    +getThrowable() Optional<Throwable>
+    +successful() TestExecutionResult
+    +toString() String
+  }
+  class java_org_junit_platform_engine_TestExecutionResult_Status["TestExecutionResult.Status"]
+  class java_org_junit_platform_engine_TestSource["TestSource"] {
+    <<interface>>
+  }
+  class java_org_junit_platform_engine_TestTag["TestTag"] {
+    +RESERVED_CHARACTERS : Set<String>
+    -name : String
+    -serialVersionUID : long
+    -TestTag(name: String)
+    +create(name: String) TestTag
+    -doesNotContainReservedCharacter(str: String) boolean
+    +equals(obj: Object) boolean
+    +getName() String
+    +hashCode() int
+    +isValid(name: String) boolean
+    +toString() String
+  }
+  class java_org_junit_platform_engine_TestTagTests["TestTagTests"] {
+    -assertSyntaxViolation(tag: String)
+    ~factory()
+    ~factoryPreconditions()
+    -nope(tag: String)
+    ~tagEqualsOtherTagWithSameName()
+    ~toStringPrintsName()
+    ~validSyntax()
+    -yep(tag: String)
+  }
+  class java_org_junit_platform_engine_UniqueId["UniqueId"] {
+    -ENGINE_SEGMENT_TYPE : String
+    -segments : List<Segment>
+    -serialVersionUID : long
+    -uniqueIdFormat : UniqueIdFormat
+    -UniqueId(uniqueIdFormat: UniqueIdFormat, segment: Segment)
+    ~UniqueId(uniqueIdFormat: UniqueIdFormat, segments: List<Segment>)
+    +append(segmentType: String, value: String) UniqueId
+    #clone() Object
+    +equals(o: Object) boolean
+    +forEngine(engineId: String) UniqueId
+    +getEngineId() Optional<String>
+    ~getRoot() Optional<Segment>
+    +getSegments() List<Segment>
+    +hashCode() int
+    +parse(uniqueId: String) UniqueId
+    +root(segmentType: String, value: String) UniqueId
+    +toString() String
+  }
+  class java_org_junit_platform_engine_UniqueId_Segment["UniqueId.Segment"] {
+    -serialVersionUID : long
+    -type : String
+    -value : String
+    ~Segment(type: String, value: String)
+    +equals(o: Object) boolean
+    +getType() String
+    +getValue() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_UniqueIdFormat["UniqueIdFormat"] {
+    -closeSegment : char
+    -defaultFormat : UniqueIdFormat
+    -encodedCharacterMap : Map<Character, String>
+    -openSegment : char
+    -segmentDelimiter : char
+    -segmentPattern : Pattern
+    -serialVersionUID : long
+    -typeValueSeparator : char
+    ~UniqueIdFormat(openSegment: char, typeValueSeparator: char, closeSegment: char, segmentDelimiter: char)
+    -checkAllowed(typeOrValue: String) String
+    -checkDoesNotContain(typeOrValue: String, forbiddenCharacter: char)
+    -createSegment(segmentString: String) Segment
+    -decode(s: String) String
+    -describe(segment: Segment) String
+    -encode(c: char) String
+    -encode(s: String) String
+    ~format(uniqueId: UniqueId) String
+    ~getDefault() UniqueIdFormat
+    ~parse(source: String) UniqueId
+    -quote(c: char) String
+  }
+  class java_org_junit_platform_engine_UniqueIdFormatTests["UniqueIdFormatTests"] {
+    -assertSegment(segment: Segment, expectedType: String, expectedValue: String)
+  }
+  class java_org_junit_platform_engine_UniqueIdFormatTests_Formatting["UniqueIdFormatTests.Formatting"] {
+    -engineId : UniqueId
+    -format : UniqueIdFormat
+    ~engineIdOnly()
+    ~withManySegments()
+    ~withTwoSegments()
+  }
+  class java_org_junit_platform_engine_UniqueIdFormatTests_ParsingTest["UniqueIdFormatTests.ParsingTest"] {
+    <<interface>>
+    ~getEngineUid() String
+    ~getFormat() UniqueIdFormat
+    ~getMethodUid() String
+    ~parseEngineUid()
+    ~parseMalformedUid()
+    ~parseMethodUid()
+  }
+  class java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithCustomFormat["UniqueIdFormatTests.ParsingWithCustomFormat"] {
+    -format : UniqueIdFormat
+    +getEngineUid() String
+    +getFormat() UniqueIdFormat
+    +getMethodUid() String
+  }
+  class java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithDefaultFormat["UniqueIdFormatTests.ParsingWithDefaultFormat"] {
+    -format : UniqueIdFormat
+    +getEngineUid() String
+    +getFormat() UniqueIdFormat
+    +getMethodUid() String
+  }
+  class java_org_junit_platform_engine_UniqueIdTests["UniqueIdTests"] {
+    ~ENGINE_ID : String
+    -assertSegment(segment: Segment, expectedType: String, expectedValue: String)
+  }
+  class java_org_junit_platform_engine_UniqueIdTests_Creation["UniqueIdTests.Creation"] {
+    ~appendingOneSegment()
+    ~appendingSegmentLeavesOriginalUnchanged()
+    ~appendingSeveralSegments()
+    ~retrievingOptionalEngineId()
+    ~rootSegmentCanBeRetrieved()
+    ~uniqueIdCanBeCreatedFromEngineId()
+    ~uniqueIdCanBeCreatedFromTypeAndValue()
+  }
+  class java_org_junit_platform_engine_UniqueIdTests_EqualsContract["UniqueIdTests.EqualsContract"] {
+    ~additionalSegmentMakesItNotEqual()
+    ~differentEnginesAreNotEqual()
+    ~differentOrderOfSegmentsAreNotEqual()
+    ~sameEnginesAreEqual()
+    ~uniqueIdWithSameSegmentsAreEqual()
+  }
+  class java_org_junit_platform_engine_UniqueIdTests_ParsingAndFormatting["UniqueIdTests.ParsingAndFormatting"] {
+    -uniqueIdString : String
+    ~ensureDefaultToStringAndParsingIsIdempotent(expected: String)
+    ~ensureDefaultUniqueIdFormatCanHandleAllCharacters()
+    ~ensureDefaultUniqueIdFormatDecodingEncodesSegmentParts()
+    ~ensureDefaultUniqueIdFormatIsUsedForFormatting()
+    ~ensureDefaultUniqueIdFormatIsUsedForParsing()
+  }
+  java_org_junit_platform_engine_CompositeFilter --> java_org_junit_platform_engine_Filter : filters
+  java_org_junit_platform_engine_CompositeFilter --> java_org_junit_platform_engine_FilterResult : ALWAYS_INCLUDED_RESULT
+  java_org_junit_platform_engine_CompositeFilter --> java_org_junit_platform_engine_FilterResult : INCLUDED_BY_ALL_FILTERS
+  java_org_junit_platform_engine_CompositeFilter --* java_org_junit_platform_engine_Filter : ALWAYS_INCLUDED_FILTER
+  java_org_junit_platform_engine_CompositeFilter ..|> java_org_junit_platform_engine_Filter
+  java_org_junit_platform_engine_DiscoveryFilter --|> java_org_junit_platform_engine_Filter
+  java_org_junit_platform_engine_ExecutionRequest --> java_org_junit_platform_engine_ConfigurationParameters : configurationParameters
+  java_org_junit_platform_engine_ExecutionRequest --> java_org_junit_platform_engine_EngineExecutionListener : engineExecutionListener
+  java_org_junit_platform_engine_ExecutionRequest --> java_org_junit_platform_engine_TestDescriptor : rootTestDescriptor
+  java_org_junit_platform_engine_TestExecutionResult --> java_org_junit_platform_engine_TestExecutionResult_Status : status
+  java_org_junit_platform_engine_TestExecutionResult --* java_org_junit_platform_engine_TestExecutionResult : SUCCESSFUL_RESULT
+  java_org_junit_platform_engine_UniqueId --> java_org_junit_platform_engine_UniqueId_Segment : segments
+  java_org_junit_platform_engine_UniqueId --> java_org_junit_platform_engine_UniqueIdFormat : uniqueIdFormat
+  java_org_junit_platform_engine_UniqueIdFormat --* java_org_junit_platform_engine_UniqueIdFormat : defaultFormat
+  java_org_junit_platform_engine_UniqueIdFormatTests_Formatting --> java_org_junit_platform_engine_UniqueId : engineId
+  java_org_junit_platform_engine_UniqueIdFormatTests_Formatting --> java_org_junit_platform_engine_UniqueIdFormat : format
+  java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithCustomFormat --* java_org_junit_platform_engine_UniqueIdFormat : format
+  java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithCustomFormat ..|> java_org_junit_platform_engine_UniqueIdFormatTests_ParsingTest
+  java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithDefaultFormat --> java_org_junit_platform_engine_UniqueIdFormat : format
+  java_org_junit_platform_engine_UniqueIdFormatTests_ParsingWithDefaultFormat ..|> java_org_junit_platform_engine_UniqueIdFormatTests_ParsingTest

@@ -1,0 +1,161 @@
+classDiagram
+  class java_org_junit_jupiter_api_extension_AfterAllCallback["AfterAllCallback"] {
+    <<interface>>
+    ~afterAll(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_AfterEachCallback["AfterEachCallback"] {
+    <<interface>>
+    ~afterEach(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_AfterTestExecutionCallback["AfterTestExecutionCallback"] {
+    <<interface>>
+    ~afterTestExecution(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_BeforeAllCallback["BeforeAllCallback"] {
+    <<interface>>
+    ~beforeAll(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_BeforeEachCallback["BeforeEachCallback"] {
+    <<interface>>
+    ~beforeEach(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_BeforeTestExecutionCallback["BeforeTestExecutionCallback"] {
+    <<interface>>
+    ~beforeTestExecution(context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_ConditionEvaluationResult["ConditionEvaluationResult"] {
+    -enabled : boolean
+    -reason : Optional<String>
+    -ConditionEvaluationResult(enabled: boolean, reason: String)
+    +disabled(reason: String) ConditionEvaluationResult
+    +enabled(reason: String) ConditionEvaluationResult
+    +getReason() Optional<String>
+    +isDisabled() boolean
+    +toString() String
+  }
+  class java_org_junit_jupiter_api_extension_ExecutionCondition["ExecutionCondition"] {
+    <<interface>>
+    ~evaluateExecutionCondition(context: ExtensionContext) ConditionEvaluationResult
+  }
+  class java_org_junit_jupiter_api_extension_Extension["Extension"] {
+    <<interface>>
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionComposabilityTests["ExtensionComposabilityTests"] {
+    ~ensureJupiterExtensionApisAreComposable()
+    -isExtensionApi(candidate: Class<?>) boolean
+    -methodSignature(method: Method) String
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionConfigurationException["ExtensionConfigurationException"] {
+    -serialVersionUID : long
+    +ExtensionConfigurationException(message: String)
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionContext["ExtensionContext"] {
+    <<interface>>
+    ~getDisplayName() String
+    ~getElement() Optional<AnnotatedElement>
+    ~getExecutionException() Optional<Throwable>
+    ~getParent() Optional<ExtensionContext>
+    ~getRequiredTestClass() Class<?>
+    ~getRequiredTestInstance() Object
+    ~getRequiredTestMethod() Method
+    ~getRoot() ExtensionContext
+    ~getStore(namespace: Namespace) Store
+    ~getTags() Set<String>
+    ~getTestClass() Optional<Class<?>>
+    ~getTestInstance() Optional<Object>
+    ~getTestMethod() Optional<Method>
+    ~getUniqueId() String
+    ~publishReportEntry(key: String, value: String)
+    ~publishReportEntry(map: Map<String, String>)
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionContext_Namespace["ExtensionContext.Namespace"] {
+    +GLOBAL : Namespace
+    -parts : List<?>
+    -Namespace()
+    +create() Namespace
+    +equals(o: Object) boolean
+    +hashCode() int
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionContext_Store["ExtensionContext.Store"] {
+    <<interface>>
+    ~get(key: Object) Object
+    ~get(key: Object, requiredType: Class<V>) V
+    ~getOrComputeIfAbsent(key: K, defaultCreator: Function<K, V>) Object
+    ~getOrComputeIfAbsent(key: K, defaultCreator: Function<K, V>, requiredType: Class<V>) V
+    ~put(key: Object, value: Object)
+    ~remove(key: Object) Object
+    ~remove(key: Object, requiredType: Class<V>) V
+  }
+  class java_org_junit_jupiter_api_extension_ExtensionContextException["ExtensionContextException"] {
+    -serialVersionUID : long
+    +ExtensionContextException(message: String)
+  }
+  class java_org_junit_jupiter_api_extension_KitchenSinkExtension["KitchenSinkExtension"] {
+    +afterAll(context: ExtensionContext)
+    +afterEach(context: ExtensionContext)
+    +afterTestExecution(context: ExtensionContext)
+    +beforeAll(context: ExtensionContext)
+    +beforeEach(context: ExtensionContext)
+    +beforeTestExecution(context: ExtensionContext)
+    +evaluateExecutionCondition(context: ExtensionContext) ConditionEvaluationResult
+    +handleTestExecutionException(context: ExtensionContext, throwable: Throwable)
+    +postProcessTestInstance(testInstance: Object, context: ExtensionContext)
+    +provideTestTemplateInvocationContexts(context: ExtensionContext) Stream<TestTemplateInvocationContext>
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+    +supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_api_extension_ParameterContext["ParameterContext"] {
+    <<interface>>
+    ~getDeclaringExecutable() Executable
+    ~getIndex() int
+    ~getParameter() Parameter
+    ~getTarget() Optional<Object>
+  }
+  class java_org_junit_jupiter_api_extension_ParameterResolutionException["ParameterResolutionException"] {
+    -serialVersionUID : long
+    +ParameterResolutionException(message: String)
+    +ParameterResolutionException(message: String, cause: Throwable)
+  }
+  class java_org_junit_jupiter_api_extension_ParameterResolver["ParameterResolver"] {
+    <<interface>>
+    ~resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    ~supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_api_extension_TestExecutionExceptionHandler["TestExecutionExceptionHandler"] {
+    <<interface>>
+    ~handleTestExecutionException(context: ExtensionContext, throwable: Throwable)
+  }
+  class java_org_junit_jupiter_api_extension_TestInstancePostProcessor["TestInstancePostProcessor"] {
+    <<interface>>
+    ~postProcessTestInstance(testInstance: Object, context: ExtensionContext)
+  }
+  class java_org_junit_jupiter_api_extension_TestTemplateInvocationContext["TestTemplateInvocationContext"] {
+    <<interface>>
+    ~getAdditionalExtensions() List<Extension>
+    ~getDisplayName(invocationIndex: int) String
+  }
+  class java_org_junit_jupiter_api_extension_TestTemplateInvocationContextProvider["TestTemplateInvocationContextProvider"] {
+    <<interface>>
+    ~provideTestTemplateInvocationContexts(context: ExtensionContext) Stream<TestTemplateInvocationContext>
+    ~supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  java_org_junit_jupiter_api_extension_AfterAllCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_AfterEachCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_AfterTestExecutionCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_BeforeAllCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_BeforeEachCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_BeforeTestExecutionCallback --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_ExecutionCondition --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_ExtensionContext_Namespace --> java_org_junit_jupiter_api_extension_ExtensionContext_Namespace : GLOBAL
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_AfterAllCallback
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_AfterEachCallback
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_AfterTestExecutionCallback
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_BeforeEachCallback
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_BeforeTestExecutionCallback
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_ParameterResolver
+  java_org_junit_jupiter_api_extension_KitchenSinkExtension ..|> java_org_junit_jupiter_api_extension_TestExecutionExceptionHandler
+  java_org_junit_jupiter_api_extension_ParameterResolver --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_TestExecutionExceptionHandler --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_TestInstancePostProcessor --|> java_org_junit_jupiter_api_extension_Extension
+  java_org_junit_jupiter_api_extension_TestTemplateInvocationContextProvider --|> java_org_junit_jupiter_api_extension_Extension

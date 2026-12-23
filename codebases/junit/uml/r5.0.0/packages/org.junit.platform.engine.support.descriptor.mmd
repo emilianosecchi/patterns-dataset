@@ -1,0 +1,278 @@
+classDiagram
+  class java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor["AbstractTestDescriptor"] {
+    <<abstract>>
+    #children : Set<TestDescriptor>
+    -displayName : String
+    -parent : TestDescriptor
+    -source : TestSource
+    -uniqueId : UniqueId
+    #AbstractTestDescriptor(uniqueId: UniqueId, displayName: String)
+    #AbstractTestDescriptor(uniqueId: UniqueId, displayName: String, source: TestSource)
+    +addChild(child: TestDescriptor)
+    +equals(other: Object) boolean
+    +findByUniqueId(uniqueId: UniqueId) Optional<? extends TestDescriptor>
+    +getChildren() Set<? extends TestDescriptor>
+    +getDisplayName() String
+    +getParent() Optional<TestDescriptor>
+    +getSource() Optional<TestSource>
+    +getTags() Set<TestTag>
+    +getUniqueId() UniqueId
+    +hashCode() int
+    +removeChild(child: TestDescriptor)
+    +removeFromHierarchy()
+    +setParent(parent: TestDescriptor)
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptorTests["AbstractTestDescriptorTests"] {
+    ~engineDescriptor : EngineDescriptor
+    ~initTree()
+    ~pruneGroup()
+    ~pruneLeaf()
+    ~removeFromHierarchyClearsParentFromAllChildren()
+    ~removeRootFromHierarchyFails()
+    ~setParentToNull()
+    ~setParentToOtherInstance()
+    ~visitAllNodes()
+  }
+  class java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests["AbstractTestSourceTests"] {
+    <<abstract>>
+    #assertEqualsAndHashCode(equal1: T, equal2: T, different: T)
+  }
+  class java_org_junit_platform_engine_support_descriptor_ClassSource["ClassSource"] {
+    -className : String
+    -filePosition : FilePosition
+    -javaClass : Class<?>
+    -serialVersionUID : long
+    -ClassSource(className: String)
+    -ClassSource(className: String, filePosition: FilePosition)
+    -ClassSource(javaClass: Class<?>)
+    -ClassSource(javaClass: Class<?>, filePosition: FilePosition)
+    +equals(o: Object) boolean
+    +from(className: String) ClassSource
+    +from(className: String, filePosition: FilePosition) ClassSource
+    +from(javaClass: Class<?>) ClassSource
+    +from(javaClass: Class<?>, filePosition: FilePosition) ClassSource
+    +getClassName() String
+    +getJavaClass() Class<?>
+    +getPosition() Optional<FilePosition>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_ClasspathResourceSource["ClasspathResourceSource"] {
+    -classpathResourceName : String
+    -filePosition : FilePosition
+    -serialVersionUID : long
+    -ClasspathResourceSource(classpathResourceName: String)
+    -ClasspathResourceSource(classpathResourceName: String, filePosition: FilePosition)
+    +equals(o: Object) boolean
+    +from(classpathResourceName: String) ClasspathResourceSource
+    +from(classpathResourceName: String, filePosition: FilePosition) ClasspathResourceSource
+    +getClasspathResourceName() String
+    +getPosition() Optional<FilePosition>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_ClasspathResourceSourceTests["ClasspathResourceSourceTests"] {
+    -BAR_RESOURCE : String
+    -FOO_RESOURCE : String
+    ~equalsAndHashCode()
+    ~preconditions()
+    ~resourceWithLeadingSlashWithoutPosition()
+    ~resourceWithPosition()
+    ~resourceWithoutPosition()
+  }
+  class java_org_junit_platform_engine_support_descriptor_CompositeTestSource["CompositeTestSource"] {
+    -serialVersionUID : long
+    -sources : List<TestSource>
+    -CompositeTestSource(sources: Collection<? extends TestSource>)
+    +equals(obj: Object) boolean
+    +from(sources: Collection<? extends TestSource>) CompositeTestSource
+    +getSources() List<TestSource>
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_CompositeTestSourceTests["CompositeTestSourceTests"] {
+    ~createCompositeTestSourceFromClassAndFileSources()
+    ~createCompositeTestSourceFromEmptyList()
+    ~createCompositeTestSourceFromNullList()
+    ~equalsAndHashCode()
+  }
+  class java_org_junit_platform_engine_support_descriptor_DemoClassTestDescriptor["DemoClassTestDescriptor"] {
+    -logger : Logger
+    -testClass : Class<?>
+    +DemoClassTestDescriptor(uniqueId: UniqueId, testClass: Class<?>)
+    +getTags() Set<TestTag>
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_descriptor_DemoMethodTestDescriptor["DemoMethodTestDescriptor"] {
+    -logger : Logger
+    -testClass : Class<?>
+    -testMethod : Method
+    +DemoMethodTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, testMethod: Method)
+    +getTags() Set<TestTag>
+    +getTestClass() Class<?>
+    +getTestMethod() Method
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_descriptor_DirectorySource["DirectorySource"] {
+    -directory : File
+    -serialVersionUID : long
+    -DirectorySource(directory: File)
+    +equals(o: Object) boolean
+    +from(directory: File) DirectorySource
+    +getFile() File
+    +getUri() URI
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_EngineDescriptor["EngineDescriptor"] {
+    +EngineDescriptor(uniqueId: UniqueId, displayName: String)
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_descriptor_FilePosition["FilePosition"] {
+    -column : Integer
+    -line : int
+    -serialVersionUID : long
+    -FilePosition(line: int)
+    -FilePosition(line: int, column: int)
+    +equals(o: Object) boolean
+    +from(line: int) FilePosition
+    +from(line: int, column: int) FilePosition
+    +getColumn() Optional<Integer>
+    +getLine() int
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_FilePositionTests["FilePositionTests"] {
+    ~equalsAndHashCode()
+    ~equalsAndHashCodeWithColumnNumberNotCachedByJavaLangIntegerDotValueOf()
+    ~filePositionFromLine()
+    ~filePositionFromLineAndColumn()
+    ~preconditions()
+  }
+  class java_org_junit_platform_engine_support_descriptor_FileSource["FileSource"] {
+    -file : File
+    -filePosition : FilePosition
+    -serialVersionUID : long
+    -FileSource(file: File)
+    -FileSource(file: File, filePosition: FilePosition)
+    +equals(o: Object) boolean
+    +from(file: File) FileSource
+    +from(file: File, filePosition: FilePosition) FileSource
+    +getFile() File
+    +getPosition() Optional<FilePosition>
+    +getUri() URI
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_FileSystemSource["FileSystemSource"] {
+    <<interface>>
+    ~getFile() File
+  }
+  class java_org_junit_platform_engine_support_descriptor_FileSystemSourceTests["FileSystemSourceTests"] {
+    ~directory()
+    ~equalsAndHashCodeForDirectorySource()
+    ~equalsAndHashCodeForFileSource()
+    ~fileWithPosition()
+    ~fileWithoutPosition()
+    ~nullSourceFileOrDirectoryYieldsException()
+  }
+  class java_org_junit_platform_engine_support_descriptor_GenericSourceTests["GenericSourceTests"] {
+    ~classNameSource()
+    ~classNameSourceWithFilePosition()
+    ~classSource()
+    ~classSourceWithFilePosition()
+    ~equalsAndHashCodeForClassSource()
+    ~equalsAndHashCodeForMethodSource(testInfo: TestInfo)
+    ~equalsAndHashCodeForPackageSource()
+    -getMethod(name: String) Method
+    ~method1(text: String)
+    ~method2(text: String)
+    ~methodSource()
+    ~packageSourceFromEmptyPackageName()
+    ~packageSourceFromNullPackageName()
+    ~packageSourceFromNullPackageReference()
+    ~packageSourceFromPackageName()
+    ~packageSourceFromPackageReference()
+  }
+  class java_org_junit_platform_engine_support_descriptor_GroupDescriptor["GroupDescriptor"] {
+    ~GroupDescriptor(uniqueId: UniqueId)
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_descriptor_LeafDescriptor["LeafDescriptor"] {
+    ~LeafDescriptor(uniqueId: UniqueId)
+    +getType() Type
+  }
+  class java_org_junit_platform_engine_support_descriptor_MethodSource["MethodSource"] {
+    -className : String
+    -methodName : String
+    -methodParameterTypes : String
+    -serialVersionUID : long
+    -MethodSource(className: String, methodName: String)
+    -MethodSource(className: String, methodName: String, methodParameterTypes: String)
+    -MethodSource(method: Method)
+    +equals(o: Object) boolean
+    +from(className: String, methodName: String) MethodSource
+    +from(className: String, methodName: String, methodParameterTypes: String) MethodSource
+    +from(method: Method) MethodSource
+    +getClassName() String
+    +getMethodName() String
+    +getMethodParameterTypes() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_MethodSourceTests["MethodSourceTests"] {
+    ~aReflectedMethodsClassNameShouldBeConsistent()
+    ~aReflectedMethodsMethodNameShouldBeConsistent()
+    ~aReflectedMethodsParameterTypesShouldBeConsistent()
+    ~instantiatingWithBlankNamesShouldThrowPreconditionViolationException()
+    ~instantiatingWithEmptyNamesShouldThrowPreconditionViolationException()
+    ~instantiatingWithNullNamesShouldThrowPreconditionViolationException()
+    ~instantiationWithNullMethodShouldThrowPreconditionViolationException()
+    ~twoEqualMethodSourceObjectsShouldHaveEqualHashCodes()
+    ~twoEqualMethodsShouldHaveEqualMethodSourceObjects()
+    ~twoEqualMethodsWithEqualParametersShouldHaveEqualMethodSourceHashCodes()
+    ~twoEqualMethodsWithEqualParametersShouldHaveEqualMethodSourceObjects()
+    ~twoEqualMethodsWithUnequalParametersShouldHaveUnequalMethodSourceHashCodes()
+    ~twoEqualMethodsWithUnequalParametersShouldHaveUnequalMethodSourceObjects()
+    ~twoEqualReflectedMethodsShouldHaveEqualMethodSourceHashCodes()
+    ~twoEqualReflectedMethodsShouldHaveEqualMethodSourceObjects()
+    ~twoUnequalMethodsInTheSameClassShouldHaveUnequalMethodSourceObjects()
+    ~twoUnequalMethodsShouldHaveUnequalMethodSourceObjects()
+    ~twoUnequalMethodsWithEqualParametersShouldHaveUnequalMethodSourceObjects()
+    ~twoUnequalReflectedMethodsShouldNotHaveEqualMethodSourceHashCodes()
+    ~twoUnequalReflectedMethodsShouldNotHaveEqualMethodSourceObjects()
+  }
+  class java_org_junit_platform_engine_support_descriptor_PackageSource["PackageSource"] {
+    -packageName : String
+    -serialVersionUID : long
+    -PackageSource(javaPackage: Package)
+    -PackageSource(packageName: String)
+    +equals(o: Object) boolean
+    +from(javaPackage: Package) PackageSource
+    +from(packageName: String) PackageSource
+    +getPackageName() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_junit_platform_engine_support_descriptor_UriSource["UriSource"] {
+    <<interface>>
+    ~getUri() URI
+  }
+  java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptorTests --> java_org_junit_platform_engine_support_descriptor_EngineDescriptor : engineDescriptor
+  java_org_junit_platform_engine_support_descriptor_ClassSource --> java_org_junit_platform_engine_support_descriptor_FilePosition : filePosition
+  java_org_junit_platform_engine_support_descriptor_ClasspathResourceSource --> java_org_junit_platform_engine_support_descriptor_FilePosition : filePosition
+  java_org_junit_platform_engine_support_descriptor_ClasspathResourceSourceTests --|> java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests
+  java_org_junit_platform_engine_support_descriptor_CompositeTestSourceTests --|> java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests
+  java_org_junit_platform_engine_support_descriptor_DemoClassTestDescriptor --|> java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor
+  java_org_junit_platform_engine_support_descriptor_DemoMethodTestDescriptor --|> java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor
+  java_org_junit_platform_engine_support_descriptor_DirectorySource ..|> java_org_junit_platform_engine_support_descriptor_FileSystemSource
+  java_org_junit_platform_engine_support_descriptor_EngineDescriptor --|> java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor
+  java_org_junit_platform_engine_support_descriptor_FilePositionTests --|> java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests
+  java_org_junit_platform_engine_support_descriptor_FileSource --> java_org_junit_platform_engine_support_descriptor_FilePosition : filePosition
+  java_org_junit_platform_engine_support_descriptor_FileSource ..|> java_org_junit_platform_engine_support_descriptor_FileSystemSource
+  java_org_junit_platform_engine_support_descriptor_FileSystemSource --|> java_org_junit_platform_engine_support_descriptor_UriSource
+  java_org_junit_platform_engine_support_descriptor_FileSystemSourceTests --|> java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests
+  java_org_junit_platform_engine_support_descriptor_GenericSourceTests --|> java_org_junit_platform_engine_support_descriptor_AbstractTestSourceTests
+  java_org_junit_platform_engine_support_descriptor_GroupDescriptor --|> java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor
+  java_org_junit_platform_engine_support_descriptor_LeafDescriptor --|> java_org_junit_platform_engine_support_descriptor_AbstractTestDescriptor

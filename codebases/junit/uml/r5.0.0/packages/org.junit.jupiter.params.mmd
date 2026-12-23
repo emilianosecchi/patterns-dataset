@@ -1,0 +1,99 @@
+classDiagram
+  class java_org_junit_jupiter_params_ParameterizedTestExtension["ParameterizedTestExtension"] {
+    #arguments(provider: ArgumentsProvider, context: ExtensionContext) Stream<? extends Arguments>
+    -createInvocationContext(formatter: ParameterizedTestNameFormatter, arguments: Object[]) TestTemplateInvocationContext
+    -createNameFormatter(templateMethod: Method) ParameterizedTestNameFormatter
+    +provideTestTemplateInvocationContexts(context: ExtensionContext) Stream<TestTemplateInvocationContext>
+    +supportsTestTemplate(context: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests["ParameterizedTestExtensionTests"] {
+    ~parameterizedTestExtension : ParameterizedTestExtension
+    ~streamWasClosed : boolean
+    ~argumentsRethrowsOriginalExceptionFromProviderAsUncheckedException()
+    -getExtensionContextReturningSingleMethod(testCase: Object) ExtensionContext
+    ~streamsReturnedByProvidersAreClosedWhenCallingProvide()
+    ~supportsReturnsFalseForMissingTestMethod()
+    ~supportsReturnsFalseForTestMethodWithoutParameterizedTestAnnotation()
+    ~supportsReturnsTrueForTestMethodWithParameterizedTestAnnotation()
+    ~throwsExceptionWhenParameterizedTestIsNotInvokedAtLeastOnce()
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests_ArgumentsProviderWithCloseHandler["ParameterizedTestExtensionTests.ArgumentsProviderWithCloseHandler"] {
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests_TestCaseWithAnnotatedMethod["ParameterizedTestExtensionTests.TestCaseWithAnnotatedMethod"] {
+    ~method()
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests_TestCaseWithArgumentSourceAnnotatedMethod["ParameterizedTestExtensionTests.TestCaseWithArgumentSourceAnnotatedMethod"] {
+    ~method(parameter: String)
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests_TestCaseWithMethod["ParameterizedTestExtensionTests.TestCaseWithMethod"] {
+    ~method()
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestExtensionTests_TestCaseWithoutMethod["ParameterizedTestExtensionTests.TestCaseWithoutMethod"]
+  class java_org_junit_jupiter_params_ParameterizedTestIntegrationTests["ParameterizedTestIntegrationTests"] {
+    -execute() List<ExecutionEvent>
+    ~executesLifecycleMethods()
+    ~executesWithCustomName()
+    ~executesWithExplicitConverter()
+    ~executesWithSingleArgumentsProviderWithMultipleInvocations()
+    ~executesWithStringSource()
+    ~failsContainerOnEmptyName()
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestIntegrationTests_LifecycleTestCase["ParameterizedTestIntegrationTests.LifecycleTestCase"] {
+    -lifecycleEvents : List<String>
+    -testMethods : Set<String>
+    +LifecycleTestCase(testInfo: TestInfo)
+    ~afterAll(testInfo: TestInfo)
+    ~afterEach(testInfo: TestInfo)
+    ~beforeAll(testInfo: TestInfo)
+    ~beforeEach(testInfo: TestInfo)
+    -performTest(argument: String, testInfo: TestInfo)
+    ~providerMethod() Stream<String>
+    ~test1(argument: String, testInfo: TestInfo)
+    ~test2(argument: String, testInfo: TestInfo)
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestIntegrationTests_StringLengthConverter["ParameterizedTestIntegrationTests.StringLengthConverter"] {
+    +convert(source: Object, context: ParameterContext) Object
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestIntegrationTests_TestCase["ParameterizedTestIntegrationTests.TestCase"] {
+    ~testWithCustomName(argument: String, i: int)
+    ~testWithEmptyName(argument: String)
+    ~testWithExplicitConverter(length: int)
+    ~testWithStringSource(argument: String)
+    ~testWithTwoSingleStringArgumentsProvider(argument: String)
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestIntegrationTests_TwoSingleStringArgumentsProvider["ParameterizedTestIntegrationTests.TwoSingleStringArgumentsProvider"] {
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestInvocationContext["ParameterizedTestInvocationContext"] {
+    -arguments : Object[]
+    -formatter : ParameterizedTestNameFormatter
+    ~ParameterizedTestInvocationContext(formatter: ParameterizedTestNameFormatter, arguments: Object[])
+    +getAdditionalExtensions() List<Extension>
+    +getDisplayName(invocationIndex: int) String
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestNameFormatter["ParameterizedTestNameFormatter"] {
+    -namePattern : String
+    ~ParameterizedTestNameFormatter(namePattern: String)
+    ~format(invocationIndex: int) String
+    -formatSafely(pattern: String, arguments: Object[]) String
+    -makeReadable(arguments: Object[]) Object[]
+    -prepareMessageFormatPattern(invocationIndex: int, arguments: Object[]) String
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestNameFormatterTests["ParameterizedTestNameFormatterTests"] {
+    ~formatDoesNotAlterArgumentsArray()
+    ~formatsCompleteArgumentsList()
+    ~formatsIndividualArguments()
+    ~formatsInvocationIndex()
+    ~formatsInvocationIndexAndCompleteArgumentsListUsingDefaultPattern()
+    ~throwsReadableExceptionForInvalidPattern()
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestParameterResolver["ParameterizedTestParameterResolver"] {
+    -arguments : Object[]
+    ~ParameterizedTestParameterResolver(arguments: Object[])
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_params_ParameterizedTestSuite["ParameterizedTestSuite"]
+  java_org_junit_jupiter_params_ParameterizedTestExtensionTests --* java_org_junit_jupiter_params_ParameterizedTestExtension : parameterizedTestExtension
+  java_org_junit_jupiter_params_ParameterizedTestInvocationContext --> java_org_junit_jupiter_params_ParameterizedTestNameFormatter : formatter

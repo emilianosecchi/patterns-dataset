@@ -1,0 +1,364 @@
+classDiagram
+  class java_org_junit_jupiter_engine_descriptor_AbstractExtensionContext["AbstractExtensionContext"] {
+    <<abstract>>
+    -engineExecutionListener : EngineExecutionListener
+    -parent : ExtensionContext
+    -testDescriptor : T
+    -valuesStore : ExtensionValuesStore
+    ~AbstractExtensionContext(parent: ExtensionContext, engineExecutionListener: EngineExecutionListener, testDescriptor: T)
+    -createStore(parent: ExtensionContext) ExtensionValuesStore
+    +getDisplayName() String
+    +getParent() Optional<ExtensionContext>
+    +getRoot() ExtensionContext
+    +getStore(namespace: Namespace) Store
+    +getTags() Set<String>
+    #getTestDescriptor() T
+    +getUniqueId() String
+    +publishReportEntry(values: Map<String, String>)
+  }
+  class java_org_junit_jupiter_engine_descriptor_ClassExtensionContext["ClassExtensionContext"] {
+    -testInstance : Object
+    -throwableCollector : ThrowableCollector
+    +ClassExtensionContext(parent: ExtensionContext, engineExecutionListener: EngineExecutionListener, testDescriptor: ClassTestDescriptor, throwableCollector: ThrowableCollector)
+    +getElement() Optional<AnnotatedElement>
+    +getExecutionException() Optional<Throwable>
+    +getTestClass() Optional<Class<?>>
+    +getTestInstance() Optional<Object>
+    +getTestMethod() Optional<Method>
+    ~setTestInstance(testInstance: Object)
+  }
+  class java_org_junit_jupiter_engine_descriptor_ClassTestDescriptor["ClassTestDescriptor"] {
+    -afterAllMethods : List<Method>
+    -afterEachMethods : List<Method>
+    -beforeAllMethods : List<Method>
+    -beforeEachMethods : List<Method>
+    -executableInvoker : ExecutableInvoker
+    -testClass : Class<?>
+    #ClassTestDescriptor(uniqueId: UniqueId, defaultDisplayNameGenerator: Function<Class<?>, String>, testClass: Class<?>)
+    +ClassTestDescriptor(uniqueId: UniqueId, testClass: Class<?>)
+    +after(context: JupiterEngineExecutionContext)
+    +before(context: JupiterEngineExecutionContext) JupiterEngineExecutionContext
+    -generateDefaultDisplayName(testClass: Class<?>) String
+    +getLegacyReportingName() String
+    +getTags() Set<TestTag>
+    +getTestClass() Class<?>
+    +getType() Type
+    -instantiateAndPostProcessTestInstance(context: JupiterEngineExecutionContext, extensionContext: ExtensionContext, registry: ExtensionRegistry) Object
+    #instantiateTestClass(parentExecutionContext: JupiterEngineExecutionContext, registry: ExtensionRegistry, extensionContext: ExtensionContext) Object
+    -invokeAfterAllCallbacks(context: JupiterEngineExecutionContext)
+    -invokeAfterAllMethods(context: JupiterEngineExecutionContext)
+    -invokeBeforeAllCallbacks(context: JupiterEngineExecutionContext)
+    -invokeBeforeAllMethods(context: JupiterEngineExecutionContext)
+    -invokeMethodInExtensionContext(method: Method, context: ExtensionContext, registry: ExtensionRegistry)
+    -invokeTestInstancePostProcessors(instance: Object, registry: ExtensionRegistry, context: ExtensionContext)
+    +prepare(context: JupiterEngineExecutionContext) JupiterEngineExecutionContext
+    -registerAfterEachMethodAdapters(registry: ExtensionRegistry)
+    -registerBeforeEachMethodAdapters(registry: ExtensionRegistry)
+    -registerMethodsAsExtensions(methods: List<Method>, registry: ExtensionRegistry, extensionSynthesizer: Function<Method, Extension>)
+    -synthesizeAfterEachMethodAdapter(method: Method) AfterEachMethodAdapter
+    -synthesizeBeforeEachMethodAdapter(method: Method) BeforeEachMethodAdapter
+    -testInstanceProvider(parentExecutionContext: JupiterEngineExecutionContext, registry: ExtensionRegistry, extensionContext: ClassExtensionContext, lifecycle: Lifecycle) TestInstanceProvider
+  }
+  class java_org_junit_jupiter_engine_descriptor_DynamicContainerTestDescriptor["DynamicContainerTestDescriptor"] {
+    -dynamicContainer : DynamicContainer
+    -testSource : TestSource
+    ~DynamicContainerTestDescriptor(uniqueId: UniqueId, dynamicContainer: DynamicContainer, testSource: TestSource)
+    +execute(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) JupiterEngineExecutionContext
+    +getType() Type
+    +shouldBeSkipped(context: JupiterEngineExecutionContext) SkipResult
+    -toDynamicDescriptor(index: int, childNode: DynamicNode) JupiterTestDescriptor
+  }
+  class java_org_junit_jupiter_engine_descriptor_DynamicTestTestDescriptor["DynamicTestTestDescriptor"] {
+    -dynamicTest : DynamicTest
+    ~DynamicTestTestDescriptor(uniqueId: UniqueId, dynamicTest: DynamicTest, source: TestSource)
+    +execute(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) JupiterEngineExecutionContext
+    +getType() Type
+    +shouldBeSkipped(context: JupiterEngineExecutionContext) SkipResult
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterEngineDescriptor["JupiterEngineDescriptor"] {
+    +JupiterEngineDescriptor(uniqueId: UniqueId)
+    +prepare(context: JupiterEngineExecutionContext) JupiterEngineExecutionContext
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterEngineExtensionContext["JupiterEngineExtensionContext"] {
+    +JupiterEngineExtensionContext(engineExecutionListener: EngineExecutionListener, testDescriptor: JupiterEngineDescriptor)
+    +getElement() Optional<AnnotatedElement>
+    +getExecutionException() Optional<Throwable>
+    +getTestClass() Optional<Class<?>>
+    +getTestInstance() Optional<Object>
+    +getTestMethod() Optional<Method>
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptor["JupiterTestDescriptor"] {
+    <<abstract>>
+    -conditionEvaluator : ConditionEvaluator
+    -logger : Logger
+    ~JupiterTestDescriptor(uniqueId: UniqueId, displayName: String, source: TestSource)
+    #determineDisplayName(element: E, defaultDisplayNameGenerator: Function<E, String>) String
+    #executeAndMaskThrowable(executable: Executable)
+    #getTags(element: AnnotatedElement) Set<TestTag>
+    #populateNewExtensionRegistryFromExtendWith(annotatedElement: AnnotatedElement, existingExtensionRegistry: ExtensionRegistry) ExtensionRegistry
+    +shouldBeSkipped(context: JupiterEngineExecutionContext) SkipResult
+    -toSkipResult(evaluationResult: ConditionEvaluationResult) SkipResult
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests["JupiterTestDescriptorTests"] {
+    -uniqueId : UniqueId
+    ~constructFromClass()
+    ~constructFromClassWithInvalidAfterAllDeclaration()
+    ~constructFromClassWithInvalidAfterEachDeclaration()
+    ~constructFromClassWithInvalidBeforeAllDeclaration()
+    ~constructFromClassWithInvalidBeforeEachDeclaration()
+    ~constructFromMethod()
+    ~constructFromMethodWithAnnotations()
+    ~constructFromMethodWithCustomTestAnnotation()
+    ~constructFromMethodWithMultidimensionalObjectArrayParameter()
+    ~constructFromMethodWithMultidimensionalPrimitiveArrayParameter()
+    ~constructFromMethodWithObjectArrayParameter()
+    ~constructFromMethodWithParameters()
+    ~constructFromMethodWithPrimitiveArrayParameter()
+    ~defaultDisplayNamesForTestClasses()
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_NestedTestCase["JupiterTestDescriptorTests.NestedTestCase"]
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_StaticTestCase["JupiterTestDescriptorTests.StaticTestCase"]
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_StaticTestCase_StaticTestCaseLevel2["JupiterTestDescriptorTests.StaticTestCase.StaticTestCaseLevel2"]
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_TestCase["JupiterTestDescriptorTests.TestCase"] {
+    ~customTestAnnotation()
+    ~foo()
+    ~test()
+    ~test(info: String[])
+    ~test(info: String[][][][][])
+    ~test(nums: int[])
+    ~test(nums: int[][][][][])
+    ~test(txt: String, sum: BigDecimal)
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_TestCaseWithInvalidAfterAllMethod["JupiterTestDescriptorTests.TestCaseWithInvalidAfterAllMethod"] {
+    ~afterAll()
+    ~test()
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_TestCaseWithInvalidAfterEachMethod["JupiterTestDescriptorTests.TestCaseWithInvalidAfterEachMethod"] {
+    ~afterEach()
+    ~test()
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_TestCaseWithInvalidBeforeAllMethod["JupiterTestDescriptorTests.TestCaseWithInvalidBeforeAllMethod"] {
+    ~beforeAll()
+    ~test()
+  }
+  class java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptorTests_TestCaseWithInvalidBeforeEachMethod["JupiterTestDescriptorTests.TestCaseWithInvalidBeforeEachMethod"] {
+    ~beforeEach()
+    ~test()
+  }
+  class java_org_junit_jupiter_engine_descriptor_LifecycleMethodUtils["LifecycleMethodUtils"] {
+    -LifecycleMethodUtils()
+    -assertNonStatic(annotationType: Class<? extends Annotation>, method: Method)
+    -assertStatic(annotationType: Class<? extends Annotation>, method: Method)
+    -assertVoid(annotationType: Class<? extends Annotation>, method: Method)
+    ~findAfterAllMethods(testClass: Class<?>, requireStatic: boolean) List<Method>
+    ~findAfterEachMethods(testClass: Class<?>) List<Method>
+    ~findBeforeAllMethods(testClass: Class<?>, requireStatic: boolean) List<Method>
+    ~findBeforeEachMethods(testClass: Class<?>) List<Method>
+    -findMethodsAndAssertNonStatic(testClass: Class<?>, annotationType: Class<? extends Annotation>, traversalMode: HierarchyTraversalMode) List<Method>
+    -findMethodsAndAssertStatic(testClass: Class<?>, requireStatic: boolean, annotationType: Class<? extends Annotation>, traversalMode: HierarchyTraversalMode) List<Method>
+    -findMethodsAndCheckVoidReturnType(testClass: Class<?>, annotationType: Class<? extends Annotation>, traversalMode: HierarchyTraversalMode) List<Method>
+  }
+  class java_org_junit_jupiter_engine_descriptor_LifecycleMethodUtilsTests["LifecycleMethodUtilsTests"] {
+    ~findAfterAllMethodsWithLifeCyclePerClassAndRequiringStatic()
+    ~findAfterAllMethodsWithStandardLifecycleAndRequiringStatic()
+    ~findAfterAllMethodsWithStandardLifecycleAndWithoutRequiringStatic()
+    ~findAfterEachMethodsWithStandardLifecycle()
+    ~findBeforeAllMethodsWithLifeCyclePerClassAndRequiringStatic()
+    ~findBeforeAllMethodsWithStandardLifecycleAndRequiringStatic()
+    ~findBeforeAllMethodsWithStandardLifecycleAndWithoutRequiringStatic()
+    ~findBeforeEachMethodsWithStandardLifecycle()
+    ~findNonVoidAfterAllMethodsWithStandardLifecycle()
+    ~findNonVoidAfterEachMethodsWithStandardLifecycle()
+    ~findNonVoidBeforeAllMethodsWithStandardLifecycle()
+    ~findNonVoidBeforeEachMethodsWithStandardLifecycle()
+    -namesOf(methods: List<Method>) List<String>
+  }
+  class java_org_junit_jupiter_engine_descriptor_MethodBasedTestDescriptor["MethodBasedTestDescriptor"] {
+    <<abstract>>
+    -testClass : Class<?>
+    -testMethod : Method
+    ~MethodBasedTestDescriptor(uniqueId: UniqueId, displayName: String, testClass: Class<?>, testMethod: Method)
+    ~MethodBasedTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, testMethod: Method)
+    -generateDefaultDisplayName(testMethod: Method) String
+    +getLegacyReportingName() String
+    +getTags() Set<TestTag>
+    +getTestClass() Class<?>
+    +getTestMethod() Method
+  }
+  class java_org_junit_jupiter_engine_descriptor_MethodExtensionContext["MethodExtensionContext"] {
+    -testInstance : Object
+    -throwableCollector : ThrowableCollector
+    +MethodExtensionContext(parent: ExtensionContext, engineExecutionListener: EngineExecutionListener, testDescriptor: TestMethodTestDescriptor, testInstance: Object, throwableCollector: ThrowableCollector)
+    +getElement() Optional<AnnotatedElement>
+    +getExecutionException() Optional<Throwable>
+    +getTestClass() Optional<Class<?>>
+    +getTestInstance() Optional<Object>
+    +getTestMethod() Optional<Method>
+  }
+  class java_org_junit_jupiter_engine_descriptor_NestedClassTestDescriptor["NestedClassTestDescriptor"] {
+    -executableInvoker : ExecutableInvoker
+    +NestedClassTestDescriptor(uniqueId: UniqueId, testClass: Class<?>)
+    +getTags() Set<TestTag>
+    #instantiateTestClass(parentExecutionContext: JupiterEngineExecutionContext, registry: ExtensionRegistry, extensionContext: ExtensionContext) Object
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestCaseWithLifecyclePerClass["TestCaseWithLifecyclePerClass"] {
+    ~eight()
+    ~four()
+    ~seven()
+    ~three()
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestCaseWithNonVoidLifecyleMethods["TestCaseWithNonVoidLifecyleMethods"] {
+    ~aa() String
+    ~bb() int
+    ~cc() Double
+    ~dd() String
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestCaseWithStandardLifecycle["TestCaseWithStandardLifecycle"] {
+    ~eleven()
+    ~five()
+    ~nine()
+    ~one()
+    ~six()
+    ~ten()
+    ~twelve()
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder["TestDescriptorBuilder"] {
+    <<abstract>>
+    ~children : List<TestDescriptorBuilder<?>>
+    +build() T
+    ~buildDescriptor() T
+    +classTestDescriptor(uniqueId: String, testClass: Class<?>) ClassTestDescriptorBuilder
+    +engineDescriptor() JupiterEngineDescriptorBuilder
+    +nestedClassTestDescriptor(uniqueId: String, testClass: Class<?>) NestedClassTestDescriptorBuilder
+    +with() TestDescriptorBuilder<?>
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_ClassTestDescriptorBuilder["TestDescriptorBuilder.ClassTestDescriptorBuilder"] {
+    #testClass : Class<?>
+    #uniqueId : String
+    +ClassTestDescriptorBuilder(uniqueId: String, testClass: Class<?>)
+    ~buildDescriptor() ClassTestDescriptor
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_JupiterEngineDescriptorBuilder["TestDescriptorBuilder.JupiterEngineDescriptorBuilder"] {
+    ~buildDescriptor() JupiterEngineDescriptor
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_NestedClassTestDescriptorBuilder["TestDescriptorBuilder.NestedClassTestDescriptorBuilder"] {
+    +NestedClassTestDescriptorBuilder(uniqueId: String, testClass: Class<?>)
+    ~buildDescriptor() NestedClassTestDescriptor
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptor["TestFactoryTestDescriptor"] {
+    +DYNAMIC_CONTAINER_SEGMENT_TYPE : String
+    +DYNAMIC_TEST_SEGMENT_TYPE : String
+    -executableInvoker : ExecutableInvoker
+    +TestFactoryTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, testMethod: Method)
+    ~createDynamicDescriptor(parent: JupiterTestDescriptor, node: DynamicNode, index: int, source: TestSource) JupiterTestDescriptor
+    +getType() Type
+    -invalidReturnTypeException(cause: Throwable) JUnitException
+    #invokeTestMethod(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor)
+    +mayRegisterTests() boolean
+    -toDynamicNodeStream(testFactoryMethodResult: Object) Stream<DynamicNode>
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptorTests["TestFactoryTestDescriptorTests"] {
+    -context : JupiterEngineExecutionContext
+    -descriptor : TestFactoryTestDescriptor
+    -extensionContext : ExtensionContext
+    -isClosed : boolean
+    ~before()
+    -prepareMockForTestInstanceWithCustomStream(stream: Stream<?>)
+    ~streamsFromTestFactoriesShouldBeClosed()
+    ~streamsFromTestFactoriesShouldBeClosedWhenTheyThrow()
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptorTests_CustomStreamTestCase["TestFactoryTestDescriptorTests.CustomStreamTestCase"] {
+    -mockStream : Stream<?>
+    ~CustomStreamTestCase(mockStream: Stream<?>)
+    ~customStream() Stream<?>
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestInstanceLifecycleUtils["TestInstanceLifecycleUtils"] {
+    -logger : Logger
+    -TestInstanceLifecycleUtils()
+    ~getDefaultTestInstanceLifecycle(configParams: ConfigurationParameters) TestInstance.Lifecycle
+    ~getTestInstanceLifecycle(testClass: Class<?>, configParams: ConfigurationParameters) TestInstance.Lifecycle
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestInstanceLifecycleUtilsTests["TestInstanceLifecycleUtilsTests"] {
+    -KEY : String
+    -assertDefaultConfigParam(configValue: String, expected: Lifecycle)
+    ~getDefaultTestInstanceLifecyclePreconditions()
+    ~getDefaultTestInstanceLifecycleWithConfigParamSet()
+    ~getDefaultTestInstanceLifecycleWithNoConfigParamSet()
+    ~getTestInstanceLifecyclePreconditions()
+    ~getTestInstanceLifecycleWithConfigParamSet()
+    ~getTestInstanceLifecycleWithLocalConfigThatOverridesCustomDefaultSetViaConfigParam()
+    ~getTestInstanceLifecycleWithNoConfigParamSet()
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestInstanceLifecycleUtilsTests_TestCase["TestInstanceLifecycleUtilsTests.TestCase"]
+  class java_org_junit_jupiter_engine_descriptor_TestMethodTestDescriptor["TestMethodTestDescriptor"] {
+    -executableInvoker : ExecutableInvoker
+    ~TestMethodTestDescriptor(uniqueId: UniqueId, displayName: String, testClass: Class<?>, testMethod: Method)
+    +TestMethodTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, testMethod: Method)
+    +execute(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) JupiterEngineExecutionContext
+    +getType() Type
+    -invokeAfterEachCallbacks(context: JupiterEngineExecutionContext)
+    -invokeAfterEachMethods(context: JupiterEngineExecutionContext)
+    -invokeAfterTestExecutionCallbacks(context: JupiterEngineExecutionContext)
+    -invokeAllAfterMethodsOrCallbacks(context: JupiterEngineExecutionContext, generator: BiFunction<ExtensionContext, T, Executable>, type: Class<T>)
+    -invokeBeforeEachCallbacks(context: JupiterEngineExecutionContext)
+    -invokeBeforeEachMethods(context: JupiterEngineExecutionContext)
+    -invokeBeforeMethodsOrCallbacksUntilExceptionOccurs(context: JupiterEngineExecutionContext, generator: BiFunction<ExtensionContext, T, Executable>, type: Class<T>)
+    -invokeBeforeTestExecutionCallbacks(context: JupiterEngineExecutionContext)
+    -invokeTestExecutionExceptionHandlers(ex: Throwable, handlers: List<TestExecutionExceptionHandler>, context: ExtensionContext)
+    -invokeTestExecutionExceptionHandlers(registry: ExtensionRegistry, context: ExtensionContext, ex: Throwable)
+    #invokeTestMethod(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor)
+    #populateNewExtensionRegistry(context: JupiterEngineExecutionContext) ExtensionRegistry
+    +prepare(context: JupiterEngineExecutionContext) JupiterEngineExecutionContext
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestTemplateExtensionContext["TestTemplateExtensionContext"] {
+    -testInstance : Object
+    ~TestTemplateExtensionContext(parent: ExtensionContext, engineExecutionListener: EngineExecutionListener, testDescriptor: TestTemplateTestDescriptor, testInstance: Object)
+    +getElement() Optional<AnnotatedElement>
+    +getExecutionException() Optional<Throwable>
+    +getTestClass() Optional<Class<?>>
+    +getTestInstance() Optional<Object>
+    +getTestMethod() Optional<Method>
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestTemplateInvocationTestDescriptor["TestTemplateInvocationTestDescriptor"] {
+    +SEGMENT_TYPE : String
+    -invocationContext : TestTemplateInvocationContext
+    ~TestTemplateInvocationTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, templateMethod: Method, invocationContext: TestTemplateInvocationContext, index: int)
+    +after(context: JupiterEngineExecutionContext)
+    #populateNewExtensionRegistry(context: JupiterEngineExecutionContext) ExtensionRegistry
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestTemplateTestDescriptor["TestTemplateTestDescriptor"] {
+    +TestTemplateTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, templateMethod: Method)
+    -createInvocationTestDescriptor(invocationContext: TestTemplateInvocationContext, index: int) TestDescriptor
+    +execute(context: JupiterEngineExecutionContext, dynamicTestExecutor: DynamicTestExecutor) JupiterEngineExecutionContext
+    -execute(dynamicTestExecutor: DynamicTestExecutor, testDescriptor: TestDescriptor)
+    +getType() Type
+    +mayRegisterTests() boolean
+    +prepare(context: JupiterEngineExecutionContext) JupiterEngineExecutionContext
+    -validateProviders(extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) List<TestTemplateInvocationContextProvider>
+    -validateWasAtLeastInvokedOnce(invocationIndex: int)
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestTemplateTestDescriptorTests["TestTemplateTestDescriptorTests"] {
+    -containerTestDescriptorWithTags(uniqueId: UniqueId, tags: Set<TestTag>) AbstractTestDescriptor
+    ~inheritsTagsFromParent()
+  }
+  class java_org_junit_jupiter_engine_descriptor_TestTemplateTestDescriptorTests_MyTestCase["TestTemplateTestDescriptorTests.MyTestCase"] {
+    ~testTemplate()
+  }
+  java_org_junit_jupiter_engine_descriptor_ClassExtensionContext --|> java_org_junit_jupiter_engine_descriptor_AbstractExtensionContext
+  java_org_junit_jupiter_engine_descriptor_ClassTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_DynamicContainerTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_DynamicTestTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_JupiterEngineExtensionContext --|> java_org_junit_jupiter_engine_descriptor_AbstractExtensionContext
+  java_org_junit_jupiter_engine_descriptor_MethodBasedTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_JupiterTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_MethodExtensionContext --|> java_org_junit_jupiter_engine_descriptor_AbstractExtensionContext
+  java_org_junit_jupiter_engine_descriptor_NestedClassTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_ClassTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder --> java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder : children
+  java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_ClassTestDescriptorBuilder --|> java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder
+  java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_JupiterEngineDescriptorBuilder --|> java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder
+  java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_NestedClassTestDescriptorBuilder --|> java_org_junit_jupiter_engine_descriptor_TestDescriptorBuilder_ClassTestDescriptorBuilder
+  java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_TestMethodTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptorTests --> java_org_junit_jupiter_engine_descriptor_TestFactoryTestDescriptor : descriptor
+  java_org_junit_jupiter_engine_descriptor_TestMethodTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_MethodBasedTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_TestTemplateExtensionContext --|> java_org_junit_jupiter_engine_descriptor_AbstractExtensionContext
+  java_org_junit_jupiter_engine_descriptor_TestTemplateInvocationTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_TestMethodTestDescriptor
+  java_org_junit_jupiter_engine_descriptor_TestTemplateTestDescriptor --|> java_org_junit_jupiter_engine_descriptor_MethodBasedTestDescriptor

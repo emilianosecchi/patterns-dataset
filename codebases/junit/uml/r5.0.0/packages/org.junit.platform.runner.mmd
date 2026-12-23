@@ -1,0 +1,146 @@
+classDiagram
+  class java_org_junit_platform_runner_JUnitPlatform["JUnitPlatform"] {
+    -EMPTY_CLASS_ARRAY : Class<?>[]
+    -EMPTY_STRING_ARRAY : String[]
+    -discoveryRequest : LauncherDiscoveryRequest
+    -launcher : Launcher
+    -testClass : Class<?>
+    -testTree : JUnitPlatformTestTree
+    +JUnitPlatform(testClass: Class<?>)
+    ~JUnitPlatform(testClass: Class<?>, launcher: Launcher)
+    -addExcludeClassNamePatternFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addExcludePackagesFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addExcludedEnginesFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addExcludedTagsFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addFiltersFromAnnotations(requestBuilder: LauncherDiscoveryRequestBuilder, isSuite: boolean)
+    -addIncludeClassNamePatternFilter(requestBuilder: LauncherDiscoveryRequestBuilder, isSuite: boolean)
+    -addIncludePackagesFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addIncludedEnginesFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -addIncludedTagsFilter(requestBuilder: LauncherDiscoveryRequestBuilder)
+    -createDiscoveryRequest() LauncherDiscoveryRequest
+    -createDiscoveryRequestForUniqueIds(testIdentifiers: Set<TestIdentifier>) LauncherDiscoveryRequest
+    +filter(filter: Filter)
+    -generateTestTree() JUnitPlatformTestTree
+    +getDescription() Description
+    -getExcludeClassNamePatterns() String[]
+    -getExcludedEngineIds() String[]
+    -getExcludedPackages() String[]
+    -getExcludedTags() String[]
+    -getIncludeClassNamePatterns(isSuite: boolean) String[]
+    -getIncludedEngineIds() String[]
+    -getIncludedPackages() String[]
+    -getIncludedTags() String[]
+    -getSelectedClasses() Class<?>[]
+    -getSelectedPackageNames() String[]
+    -getSelectorsFromAnnotations() List<DiscoverySelector>
+    -getValueFromAnnotation(annotationClass: Class<A>, extractor: Function<A, V>, defaultValue: V) V
+    +run(notifier: RunNotifier)
+    -transform(sourceElements: T[], transformer: Function<T, DiscoverySelector>) List<DiscoverySelector>
+    -trim(patterns: String[])
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerListener["JUnitPlatformRunnerListener"] {
+    -notifier : RunNotifier
+    -testTree : JUnitPlatformTestTree
+    ~JUnitPlatformRunnerListener(testTree: JUnitPlatformTestTree, notifier: RunNotifier)
+    +dynamicTestRegistered(testIdentifier: TestIdentifier)
+    +executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult)
+    +executionSkipped(testIdentifier: TestIdentifier, reason: String)
+    +executionStarted(testIdentifier: TestIdentifier)
+    -findJUnit4Description(testIdentifier: TestIdentifier) Description
+    -fireTestIgnored(testIdentifier: TestIdentifier)
+    +reportingEntryPublished(testIdentifier: TestIdentifier, entry: ReportEntry)
+    -toFailure(testExecutionResult: TestExecutionResult, description: Description) Failure
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests["JUnitPlatformRunnerTests"] {
+    -instantiateRunnerAndCaptureGeneratedRequest(testClass: Class<?>) LauncherDiscoveryRequest
+    -suiteDescription(uniqueId: String) Description
+    -testDescription(uniqueId: String) Description
+    -testDescriptorWithTag(tag: String) TestDescriptor
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_DemoContainerAndTestTestDescriptor["JUnitPlatformRunnerTests.DemoContainerAndTestTestDescriptor"] {
+    ~DemoContainerAndTestTestDescriptor(uniqueId: UniqueId, displayName: String)
+    +getType() Type
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_DemoContainerTestDescriptor["JUnitPlatformRunnerTests.DemoContainerTestDescriptor"] {
+    ~DemoContainerTestDescriptor(uniqueId: UniqueId, displayName: String)
+    +getType() Type
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_DemoTestTestDescriptor["JUnitPlatformRunnerTests.DemoTestTestDescriptor"] {
+    ~DemoTestTestDescriptor(uniqueId: UniqueId, displayName: String)
+    +getType() Type
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_Descriptions["JUnitPlatformRunnerTests.Descriptions"] {
+    ~descriptionForJavaMethodAndClassSources()
+    ~descriptionForJavaMethodAndClassSourcesUsingTechnicalNames()
+    ~failingTest()
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_Discovery["JUnitPlatformRunnerTests.Discovery"] {
+    ~addsDefaultClassNameFilterToRequestWhenFilterClassNameAnnotationIsNotPresentOnTestClass()
+    ~addsDefaultClassNameFilterToRequestWhenFilterClassNameAnnotationIsNotPresentOnTestSuite()
+    ~addsEngineFiltersToRequestWhenIncludeEnginesOrExcludeEnginesAnnotationsArePresent()
+    ~addsMultipleClassNameFilterToRequestWhenExcludeClassNamePatternsAnnotationIsPresent()
+    ~addsMultipleExplicitClassNameFilterToRequestWhenIncludeClassNamePatternsAnnotationIsPresent()
+    ~addsPackageFiltersToRequestWhenExcludePackageAnnotationIsPresent()
+    ~addsPackageFiltersToRequestWhenIncludePackageAnnotationIsPresent()
+    ~addsSingleClassNameFilterToRequestWhenExcludeClassNamePatternsAnnotationIsPresent()
+    ~addsSingleExplicitClassNameFilterToRequestWhenIncludeClassNamePatternsAnnotationIsPresent()
+    ~addsTagFilterToRequestWhenExcludeTagsAnnotationIsPresent()
+    ~addsTagFilterToRequestWhenIncludeTagsAnnotationIsPresent()
+    ~convertsTestIdentifiersIntoDescriptions()
+    ~doesNotAddClassNameFilterWhenExcludeClassNamePatternsAnnotationIsPresentWithEmptyArguments()
+    ~doesNotAddClassNameFilterWhenIncludeClassNamePatternsAnnotationIsPresentWithEmptyArguments()
+    ~requestsClassSelectorForAnnotatedClassWhenNoAdditionalAnnotationsArePresent()
+    ~requestsClassSelectorsWhenSelectClassesAnnotationIsPresent()
+    ~requestsPackageSelectorsWhenPackagesAnnotationIsPresent()
+    ~trimsArgumentsOfExcludeClassNamePatternsAnnotation()
+    ~trimsArgumentsOfIncludeClassNamePatternsAnnotation()
+    ~usesStandardIncludePatternWhenIncludeClassNamePatternsAnnotationIsPresentWithoutArguments()
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_DynamicTestEngine["JUnitPlatformRunnerTests.DynamicTestEngine"] {
+    +discover(discoveryRequest: EngineDiscoveryRequest, uniqueId: UniqueId) TestDescriptor
+    +execute(request: ExecutionRequest)
+    +getId() String
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_Execution["JUnitPlatformRunnerTests.Execution"] {
+    ~notifiesRunListenerOfTestExecution()
+    ~reportsIgnoredEventsForLeavesWhenContainerIsSkipped()
+    ~supportsDynamicTestRegistration()
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_Filtering["JUnitPlatformRunnerTests.Filtering"] {
+    ~appliesFilter()
+    ~throwsNoTestsRemainExceptionWhenNoTestIdentifierMatchesFilter()
+  }
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_TestClass["JUnitPlatformRunnerTests.TestClass"]
+  class java_org_junit_platform_runner_JUnitPlatformRunnerTests_TestClassWithTechnicalNames["JUnitPlatformRunnerTests.TestClassWithTechnicalNames"]
+  class java_org_junit_platform_runner_JUnitPlatformTestTree["JUnitPlatformTestTree"] {
+    -descriptions : Map<TestIdentifier, Description>
+    -nameExtractor : Function<TestIdentifier, String>
+    -plan : TestPlan
+    -suiteDescription : Description
+    ~JUnitPlatformTestTree(plan: TestPlan, testClass: Class<?>)
+    ~addDynamicDescription(newIdentifier: TestIdentifier, parentId: String)
+    -applyFilterToDescriptions(filter: Filter) Set<TestIdentifier>
+    -buildDescription(identifier: TestIdentifier, parent: Description, testPlan: TestPlan)
+    -buildDescriptionTree(suiteDescription: Description, testPlan: TestPlan)
+    -createJUnit4Description(identifier: TestIdentifier, testPlan: TestPlan) Description
+    -generateSuiteDescription(testPlan: TestPlan, testClass: Class<?>) Description
+    ~getDescription(identifier: TestIdentifier) Description
+    ~getFilteredLeaves(filter: Filter) Set<TestIdentifier>
+    ~getSuiteDescription() Description
+    -getTechnicalName(testIdentifier: TestIdentifier) String
+    ~getTestsInSubtree(ancestor: TestIdentifier) Set<TestIdentifier>
+    -isALeaf(identifiers: Set<TestIdentifier>) Predicate<? super TestIdentifier>
+    -removeNonLeafIdentifiers(identifiers: Set<TestIdentifier>) Set<TestIdentifier>
+    -useTechnicalNames(testClass: Class<?>) boolean
+  }
+  class java_org_junit_platform_runner_LoggingRunListener["LoggingRunListener"] {
+    +testAssumptionFailure(failure: Failure)
+    +testFailure(failure: Failure)
+    +testFinished(description: Description)
+    +testIgnored(description: Description)
+    +testRunFinished(result: Result)
+    +testRunStarted(description: Description)
+    +testStarted(description: Description)
+  }
+  java_org_junit_platform_runner_JUnitPlatform --> java_org_junit_platform_runner_JUnitPlatformTestTree : testTree
+  java_org_junit_platform_runner_JUnitPlatformRunnerListener --> java_org_junit_platform_runner_JUnitPlatformTestTree : testTree

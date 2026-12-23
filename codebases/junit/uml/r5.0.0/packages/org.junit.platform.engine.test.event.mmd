@@ -1,0 +1,92 @@
+classDiagram
+  class java_org_junit_platform_engine_test_event_ExecutionEvent["ExecutionEvent"] {
+    -payload : Object
+    -testDescriptor : TestDescriptor
+    -type : ExecutionEvent.Type
+    -ExecutionEvent(type: ExecutionEvent.Type, testDescriptor: TestDescriptor, payload: Object)
+    +byPayload(payloadClass: Class<T>, predicate: Predicate<? super T>) Predicate<ExecutionEvent>
+    +byTestDescriptor(predicate: Predicate<? super TestDescriptor>) Predicate<ExecutionEvent>
+    +byType(type: ExecutionEvent.Type) Predicate<ExecutionEvent>
+    +dynamicTestRegistered(testDescriptor: TestDescriptor) ExecutionEvent
+    +executionFinished(testDescriptor: TestDescriptor, result: TestExecutionResult) ExecutionEvent
+    +executionSkipped(testDescriptor: TestDescriptor, reason: String) ExecutionEvent
+    +executionStarted(testDescriptor: TestDescriptor) ExecutionEvent
+    +getPayload(payloadClass: Class<T>) Optional<T>
+    +getTestDescriptor() TestDescriptor
+    +getType() ExecutionEvent.Type
+    +reportingEntryPublished(testDescriptor: TestDescriptor, entry: ReportEntry) ExecutionEvent
+    +toString() String
+  }
+  class java_org_junit_platform_engine_test_event_ExecutionEvent_Type["ExecutionEvent.Type"]
+  class java_org_junit_platform_engine_test_event_ExecutionEventConditions["ExecutionEventConditions"] {
+    +abortedWithReason(causeCondition: Condition<? super Throwable>) Condition<ExecutionEvent>
+    +assertRecordedExecutionEventsContainsExactly(executionEvents: List<ExecutionEvent>)
+    +container() Condition<ExecutionEvent>
+    +container(clazz: Class<?>) Condition<ExecutionEvent>
+    +container(condition: Condition<ExecutionEvent>) Condition<ExecutionEvent>
+    +container(uniqueIdSubstring: String) Condition<ExecutionEvent>
+    +displayName(displayName: String) Condition<ExecutionEvent>
+    +dynamicTestRegistered(condition: Condition<ExecutionEvent>) Condition<ExecutionEvent>
+    +dynamicTestRegistered(uniqueIdSubstring: String) Condition<ExecutionEvent>
+    +engine() Condition<ExecutionEvent>
+    +event() Condition<ExecutionEvent>
+    +finished(resultCondition: Condition<TestExecutionResult>) Condition<ExecutionEvent>
+    +finishedSuccessfully() Condition<ExecutionEvent>
+    -finishedWithCause(expectedStatus: Status, causeCondition: Condition<? super Throwable>) Condition<ExecutionEvent>
+    +finishedWithFailure() Condition<ExecutionEvent>
+    +finishedWithFailure(causeCondition: Condition<? super Throwable>) Condition<ExecutionEvent>
+    +reason(expectedReason: String) Condition<ExecutionEvent>
+    +result(condition: Condition<TestExecutionResult>) Condition<ExecutionEvent>
+    +skippedWithReason(expectedReason: String) Condition<ExecutionEvent>
+    +started() Condition<ExecutionEvent>
+    +test() Condition<ExecutionEvent>
+    +test(uniqueIdSubstring: String) Condition<ExecutionEvent>
+    +test(uniqueIdSubstring: String, displayName: String) Condition<ExecutionEvent>
+    +type(expectedType: Type) Condition<ExecutionEvent>
+    +uniqueIdSubstring(uniqueIdSubstring: String) Condition<ExecutionEvent>
+  }
+  class java_org_junit_platform_engine_test_event_ExecutionEventRecorder["ExecutionEventRecorder"] {
+    +executionEvents : List<ExecutionEvent>
+    -addEvent(event: ExecutionEvent)
+    -containerEventsByType(type: Type) Stream<ExecutionEvent>
+    -containerFinishedEvents(status: Status) Stream<ExecutionEvent>
+    +dynamicTestRegistered(testDescriptor: TestDescriptor)
+    +eventStream() Stream<ExecutionEvent>
+    -eventsByTypeAndTestDescriptor(type: Type, predicate: Predicate<? super TestDescriptor>) Stream<ExecutionEvent>
+    +execute(testEngine: TestEngine, discoveryRequest: EngineDiscoveryRequest) List<ExecutionEvent>
+    +executionFinished(testDescriptor: TestDescriptor, result: TestExecutionResult)
+    +executionSkipped(testDescriptor: TestDescriptor, reason: String)
+    +executionStarted(testDescriptor: TestDescriptor)
+    +getContainerFailedCount() long
+    +getContainerFinishedCount() long
+    -getContainerFinishedCount(status: Status) long
+    +getContainerSkippedCount() long
+    +getContainerStartedCount() long
+    +getDynamicTestRegisteredCount() long
+    +getExecutionEvents() List<ExecutionEvent>
+    +getFailedContainerFinishedEvents() List<ExecutionEvent>
+    +getFailedTestFinishedEvents() List<ExecutionEvent>
+    +getReportingEntryPublishedCount() long
+    +getSkippedTestEvents() List<ExecutionEvent>
+    +getSuccessfulTestFinishedEvents() List<ExecutionEvent>
+    +getTestAbortedCount() long
+    +getTestFailedCount() long
+    +getTestFinishedCount() long
+    -getTestFinishedCount(status: Status) long
+    +getTestSkippedCount() long
+    +getTestStartedCount() long
+    +getTestSuccessfulCount() long
+    +reportingEntryPublished(testDescriptor: TestDescriptor, entry: ReportEntry)
+    -testEventsByType(type: Type) Stream<ExecutionEvent>
+    -testFinishedEvents(status: Status) Stream<ExecutionEvent>
+  }
+  class java_org_junit_platform_engine_test_event_TestExecutionResultConditions["TestExecutionResultConditions"] {
+    +cause(condition: Condition<? super Throwable>) Condition<TestExecutionResult>
+    +isA(expectedClass: Class<? extends Throwable>) Condition<Throwable>
+    +message(expectedMessage: String) Condition<Throwable>
+    +message(predicate: Predicate<String>) Condition<Throwable>
+    +status(expectedStatus: Status) Condition<TestExecutionResult>
+    +suppressed(index: int, checked: Condition<Throwable>) Condition<Throwable>
+  }
+  java_org_junit_platform_engine_test_event_ExecutionEvent --> java_org_junit_platform_engine_test_event_ExecutionEvent_Type : type
+  java_org_junit_platform_engine_test_event_ExecutionEventRecorder --> java_org_junit_platform_engine_test_event_ExecutionEvent : executionEvents

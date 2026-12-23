@@ -1,0 +1,162 @@
+classDiagram
+  class java_org_junit_jupiter_params_provider_Arguments["Arguments"] {
+    <<interface>>
+    ~get() Object[]
+    ~of() Arguments
+  }
+  class java_org_junit_jupiter_params_provider_ArgumentsProvider["ArgumentsProvider"] {
+    <<interface>>
+    ~provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_provider_ArgumentsTests["ArgumentsTests"] {
+    ~returnsSameArrayUsedForCreating()
+    ~supportsVarargs()
+  }
+  class java_org_junit_jupiter_params_provider_CsvArgumentsProvider["CsvArgumentsProvider"] {
+    -delimiter : char
+    -lines : String[]
+    +accept(annotation: CsvSource)
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_provider_CsvArgumentsProviderTests["CsvArgumentsProviderTests"] {
+    ~emptyValueIsAnEmptyString()
+    -provideArguments(delimiter: char) Stream<Object[]>
+    ~providesMultipleArguments()
+    ~providesSingleArgument()
+    ~splitsAndTrimsArguments()
+    ~throwsExceptionOnInvalidCsv()
+    ~understandsEscapeCharacters()
+    ~understandsQuotes()
+  }
+  class java_org_junit_jupiter_params_provider_CsvFileArgumentsProvider["CsvFileArgumentsProvider"] {
+    -charset : Charset
+    -inputStreamProvider : BiFunction<Class<?>, String, InputStream>
+    -resources : String[]
+    -settings : CsvParserSettings
+    ~CsvFileArgumentsProvider()
+    ~CsvFileArgumentsProvider(inputStreamProvider: BiFunction<Class<?>, String, InputStream>)
+    +accept(annotation: CsvFileSource)
+    -createCsvParser(inputStream: InputStream) CsvParser
+    -openInputStream(context: ExtensionContext, resource: String) InputStream
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+    -toStream(csvParser: CsvParser) Stream<Arguments>
+  }
+  class java_org_junit_jupiter_params_provider_CsvFileArgumentsProvider_CsvParserIterator["CsvFileArgumentsProvider.CsvParserIterator"] {
+    -csvParser : CsvParser
+    -nextCsvRecord : Object[]
+    ~CsvParserIterator(csvParser: CsvParser)
+    -advance()
+    +hasNext() boolean
+    +next() Arguments
+  }
+  class java_org_junit_jupiter_params_provider_CsvFileArgumentsProviderTests["CsvFileArgumentsProviderTests"] {
+    -annotation(charset: String, lineSeparator: String, delimiter: char) CsvFileSource
+    ~closesInputStream()
+    -provide(provider: CsvFileArgumentsProvider, annotation: CsvFileSource) Stream<Object[]>
+    -provideArguments(content: String, lineSeparator: String, delimiter: char) Stream<Object[]>
+    -provideArguments(inputStream: InputStream, lineSeparator: String, delimiter: char) Stream<Object[]>
+    ~providesArgumentsForCarriageReturnAndSemicolon()
+    ~providesArgumentsForNewlineAndComma()
+    ~readsFromMultipleClasspathResources()
+    ~readsFromSingleClasspathResource()
+    ~throwsExceptionForMissingClasspathResource()
+  }
+  class java_org_junit_jupiter_params_provider_EnumArgumentsProvider["EnumArgumentsProvider"] {
+    -constants : EnumSet<?>
+    +accept(enumSource: EnumSource)
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_provider_EnumArgumentsProviderTests["EnumArgumentsProviderTests"] {
+    ~duplicateConstantNameIsDetected()
+    ~invalidConstantNameIsDetected()
+    ~invalidPatternIsDetected()
+    ~provideAllEnumConstantsWithNamingAll()
+    -provideArguments(enumClass: Class<E>) Stream<Object[]>
+    -provideArguments(enumClass: Class<E>, mode: Mode) Stream<Object[]>
+    ~provideSingleEnumConstant()
+    ~providesAllEnumConstants()
+  }
+  class java_org_junit_jupiter_params_provider_EnumArgumentsProviderTests_EnumWithTwoConstants["EnumArgumentsProviderTests.EnumWithTwoConstants"]
+  class java_org_junit_jupiter_params_provider_EnumSourceTests["EnumSourceTests"] {
+    ~allOf(mapper: Function<EnumWithThreeConstants, String>) Set<String>
+    ~excludeNames()
+    ~includeNamesWithAll()
+    ~includeNamesWithSingleton()
+    ~matchesAll()
+    ~matchesAny()
+    ~set() Set<String>
+  }
+  class java_org_junit_jupiter_params_provider_EnumSourceTests_EnumWithThreeConstants["EnumSourceTests.EnumWithThreeConstants"] {
+    ~singleton() Set<String>
+  }
+  class java_org_junit_jupiter_params_provider_MethodArgumentsProvider["MethodArgumentsProvider"] {
+    -methodNames : String[]
+    +accept(annotation: MethodSource)
+    +provideArguments(context: ExtensionContext) Stream<Arguments>
+    -toArguments(item: Object) Arguments
+  }
+  class java_org_junit_jupiter_params_provider_MethodArgumentsProviderTests["MethodArgumentsProviderTests"] {
+    -array() Object[]
+    -provideArguments() Stream<Object[]>
+    -provideArguments(testClass: Class<?>, allowNonStaticMethod: boolean) Stream<Object[]>
+    ~providesArgumentsFromNonStaticMethodWhenStaticIsNotRequired()
+    ~providesArgumentsUsingArgumentsStream()
+    ~providesArgumentsUsingIterable()
+    ~providesArgumentsUsingIterator()
+    ~providesArgumentsUsingMultipleMethods()
+    ~providesArgumentsUsingObjectArrays()
+    ~providesArgumentsUsingStream()
+    ~throwsExceptionForIllegalReturnType()
+    ~throwsExceptionWhenMethodDoesNotExist()
+    ~throwsExceptionWhenNoTestClassIsAvailable()
+    ~throwsExceptionWhenNonStaticMethodIsReferencedAndStaticIsRequired()
+  }
+  class java_org_junit_jupiter_params_provider_MethodArgumentsProviderTests_NonStaticTestCase["MethodArgumentsProviderTests.NonStaticTestCase"] {
+    ~nonStaticStringStreamProvider() Stream<String>
+  }
+  class java_org_junit_jupiter_params_provider_MethodArgumentsProviderTests_PrimitiveArrays["MethodArgumentsProviderTests.PrimitiveArrays"] {
+    ~providesArgumentsUsingBooleanArray()
+    ~providesArgumentsUsingByteArray()
+    ~providesArgumentsUsingCharArray()
+    ~providesArgumentsUsingDoubleArray()
+    ~providesArgumentsUsingFloatArray()
+    ~providesArgumentsUsingIntArray()
+    ~providesArgumentsUsingLongArray()
+    ~providesArgumentsUsingShortArray()
+  }
+  class java_org_junit_jupiter_params_provider_MethodArgumentsProviderTests_TestCase["MethodArgumentsProviderTests.TestCase"] {
+    ~collectionStreamClosed : AtomicBoolean
+    ~argumentsStreamProvider() Stream<Arguments>
+    ~booleanArrayProvider() boolean[]
+    ~byteArrayProvider() byte[]
+    ~charArrayProvider() char[]
+    ~doubleArrayProvider() double[]
+    ~floatArrayProvider() float[]
+    ~intArrayProvider() int[]
+    ~longArrayProvider() long[]
+    ~objectArrayProvider() Iterable<Object[]>
+    ~providerWithIllegalReturnType() Object
+    ~shortArrayProvider() short[]
+    ~stringIterableProvider() Iterable<String>
+    ~stringIteratorProvider() Iterator<String>
+    ~stringStreamProvider() Stream<String>
+  }
+  class java_org_junit_jupiter_params_provider_ValueArgumentsProvider["ValueArgumentsProvider"] {
+    -arguments : Object[]
+    +accept(source: ValueSource)
+    +provideArguments(context: ExtensionContext) Stream<? extends Arguments>
+  }
+  class java_org_junit_jupiter_params_provider_ValueArgumentsProviderTests["ValueArgumentsProviderTests"] {
+    ~multipleInputsAreNotAllowed()
+    ~onlyEmptyInputsAreNotAllowed()
+    -provideArguments(strings: String[], ints: int[], longs: long[], doubles: double[]) Stream<Object[]>
+    ~providesDoubles()
+    ~providesInts()
+    ~providesLongs()
+    ~providesStrings()
+  }
+  java_org_junit_jupiter_params_provider_CsvArgumentsProvider ..|> java_org_junit_jupiter_params_provider_ArgumentsProvider
+  java_org_junit_jupiter_params_provider_CsvFileArgumentsProvider ..|> java_org_junit_jupiter_params_provider_ArgumentsProvider
+  java_org_junit_jupiter_params_provider_EnumArgumentsProvider ..|> java_org_junit_jupiter_params_provider_ArgumentsProvider
+  java_org_junit_jupiter_params_provider_MethodArgumentsProvider ..|> java_org_junit_jupiter_params_provider_ArgumentsProvider
+  java_org_junit_jupiter_params_provider_ValueArgumentsProvider ..|> java_org_junit_jupiter_params_provider_ArgumentsProvider

@@ -1,0 +1,306 @@
+classDiagram
+  class java_org_junit_jupiter_engine_execution_AfterEachMethodAdapter["AfterEachMethodAdapter"] {
+    <<interface>>
+    ~invokeAfterEachMethod(context: ExtensionContext, registry: ExtensionRegistry)
+  }
+  class java_org_junit_jupiter_engine_execution_BeforeEachMethodAdapter["BeforeEachMethodAdapter"] {
+    <<interface>>
+    ~invokeBeforeEachMethod(context: ExtensionContext, registry: ExtensionRegistry)
+  }
+  class java_org_junit_jupiter_engine_execution_ConditionEvaluationException["ConditionEvaluationException"] {
+    -serialVersionUID : long
+    +ConditionEvaluationException(message: String, cause: Throwable)
+  }
+  class java_org_junit_jupiter_engine_execution_ConditionEvaluator["ConditionEvaluator"] {
+    -ENABLED : ConditionEvaluationResult
+    -alwaysActivated : Predicate<Object>
+    -alwaysDeactivated : Predicate<Object>
+    -logger : Logger
+    -conditionIsActivated(configurationParameters: ConfigurationParameters) Predicate<Object>
+    -convertToRegEx(pattern: String) String
+    -evaluate(condition: ExecutionCondition, context: ExtensionContext) ConditionEvaluationResult
+    +evaluate(extensionRegistry: ExtensionRegistry, configurationParameters: ConfigurationParameters, context: ExtensionContext) ConditionEvaluationResult
+    -evaluationException(conditionType: Class<?>, ex: Exception) ConditionEvaluationException
+    -getDeactivatePatternString(configurationParameters: ConfigurationParameters) String
+    -logResult(conditionType: Class<?>, result: ConditionEvaluationResult)
+  }
+  class java_org_junit_jupiter_engine_execution_DefaultParameterContext["DefaultParameterContext"] {
+    -index : int
+    -parameter : Parameter
+    -target : Optional<Object>
+    ~DefaultParameterContext(parameter: Parameter, index: int, target: Optional<Object>)
+    +getIndex() int
+    +getParameter() Parameter
+    +getTarget() Optional<Object>
+    +toString() String
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvoker["ExecutableInvoker"] {
+    -logger : Logger
+    +invoke(constructor: Constructor<T>, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) T
+    +invoke(constructor: Constructor<T>, outerInstance: Object, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) T
+    +invoke(method: Method, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) Object
+    +invoke(method: Method, target: Object, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) Object
+    -resolveParameter(parameterContext: ParameterContext, executable: Executable, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) Object
+    -resolveParameters(executable: Executable, target: Optional<Object>, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) Object[]
+    -resolveParameters(executable: Executable, target: Optional<Object>, outerInstance: Object, extensionContext: ExtensionContext, extensionRegistry: ExtensionRegistry) Object[]
+    -validateResolvedType(parameter: Parameter, value: Object, executable: Executable, resolver: ParameterResolver)
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests["ExecutableInvokerTests"] {
+    -ENIGMA : String
+    -configParams : ConfigurationParameters
+    -extensionContext : ExtensionContext
+    -extensionRegistry : ExtensionRegistry
+    -instance : MethodSource
+    -method : Method
+    -anyExceptionButParameterResolutionException() IllegalArgumentException
+    -anyTestMethodWithAtLeastOneParameter()
+    ~constructorInjection()
+    ~doNotWrapThrownExceptionIfItIsAlreadyAParameterResolutionException()
+    ~invocationOfMethodsWithPrimitiveTypesIsSupported()
+    -invokeMethod()
+    ~invokingMethodsWithoutParameterDoesNotDependOnExtensions()
+    -newInvoker() ExecutableInvoker
+    ~nullIsAViableArgumentIfAReferenceTypeParameterIsExpected()
+    ~onlyConsiderParameterResolversThatSupportAParticularParameter()
+    ~passContextInformationToParameterResolverMethods()
+    -register()
+    ~reportIfThereAreMultipleParameterResolversThatSupportTheParameter()
+    ~reportIfThereIsNoParameterResolverThatSupportsTheParameter()
+    ~reportThatNullIsNotAViableArgumentIfAPrimitiveTypeIsExpected()
+    ~reportTypeMismatchBetweenParameterAndResolvedParameter()
+    ~resolveArgumentsViaParameterResolver()
+    ~resolveMultipleArguments()
+    -testMethodWith(methodName: String)
+    -testMethodWithASinglePrimitiveIntParameter()
+    -testMethodWithASingleStringParameter()
+    -testMethodWithNoParameters()
+    -thereIsAParameterResolverThatDoesNotSupportThisParameter()
+    -thereIsAParameterResolverThatResolvesTheParameterTo(argument: Object)
+    -throwDuringParameterResolution(parameterResolutionException: RuntimeException)
+    ~wrapAllExceptionsThrownDuringParameterResolutionIntoAParameterResolutionException()
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_ArgumentRecordingParameterResolver["ExecutableInvokerTests.ArgumentRecordingParameterResolver"] {
+    ~resolveArguments : Arguments
+    ~supportsArguments : Arguments
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_ArgumentRecordingParameterResolver_Arguments["ExecutableInvokerTests.ArgumentRecordingParameterResolver.Arguments"] {
+    ~extensionContext : ExtensionContext
+    ~parameterContext : ParameterContext
+    ~Arguments(parameterContext: ParameterContext, extensionContext: ExtensionContext)
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_ConfigurableParameterResolver["ExecutableInvokerTests.ConfigurableParameterResolver"] {
+    -resolve : Function<ParameterContext, Object>
+    -supports : Predicate<ParameterContext>
+    -ConfigurableParameterResolver(supports: Predicate<ParameterContext>, resolve: Function<ParameterContext, Object>)
+    ~onAnyCallThrow(runtimeException: RuntimeException) ParameterResolver
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    ~supportsAndResolvesTo(resolve: Function<ParameterContext, Object>) ParameterResolver
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+    ~withoutSupport() ParameterResolver
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_ConstructorInjectionTestCase["ExecutableInvokerTests.ConstructorInjectionTestCase"] {
+    ~str : String
+    ~ConstructorInjectionTestCase(str: String)
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_ConstructorInjectionTestCase_NestedTestCase["ExecutableInvokerTests.ConstructorInjectionTestCase.NestedTestCase"] {
+    ~num : Number
+    ~NestedTestCase(num: Number)
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_MethodSource["ExecutableInvokerTests.MethodSource"] {
+    <<interface>>
+    ~multipleParameters(first: String, second: Integer, third: Double)
+    ~noParameter()
+    ~primitiveParameterInt(parameter: int)
+    ~singleStringParameter(parameter: String)
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_NumberParameterResolver["ExecutableInvokerTests.NumberParameterResolver"] {
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_engine_execution_ExecutableInvokerTests_StringParameterResolver["ExecutableInvokerTests.StringParameterResolver"] {
+    +resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) Object
+    +supportsParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext) boolean
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionContextTests["ExtensionContextTests"] {
+    ~fromClassTestDescriptor()
+    ~fromJupiterEngineDescriptor()
+    ~fromMethodTestDescriptor()
+    -methodDescriptor() TestMethodTestDescriptor
+    -nestedClassDescriptor() ClassTestDescriptor
+    -outerClassDescriptor(child: TestDescriptor) ClassTestDescriptor
+    ~reportEntriesArePublishedToExecutionContext()
+    ~tagsCanBeRetrievedInExtensionContext()
+    ~usingStore()
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionContextTests_OuterClass["ExtensionContextTests.OuterClass"] {
+    ~aMethod()
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionContextTests_OuterClass_NestedClass["ExtensionContextTests.OuterClass.NestedClass"]
+  class java_org_junit_jupiter_engine_execution_ExtensionStoreConcurrencyTests["ExtensionStoreConcurrencyTests"] {
+    -count : AtomicInteger
+    ~concurrentAccessToDefaultStoreWithoutParentStore()
+    -newValue(key: String) String
+    -reset() Store
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStore["ExtensionValuesStore"] {
+    -parentStore : ExtensionValuesStore
+    -storedValues : ConcurrentMap<CompositeKey, Supplier<Object>>
+    +ExtensionValuesStore(parentStore: ExtensionValuesStore)
+    -castToRequiredType(key: Object, value: Object, requiredType: Class<T>) T
+    ~get(namespace: Namespace, key: Object) Object
+    ~get(namespace: Namespace, key: Object, requiredType: Class<T>) T
+    ~getOrComputeIfAbsent(namespace: Namespace, key: K, defaultCreator: Function<K, V>) Object
+    ~getOrComputeIfAbsent(namespace: Namespace, key: K, defaultCreator: Function<K, V>, requiredType: Class<V>) V
+    -getStoredValue(compositeKey: CompositeKey) Supplier<Object>
+    ~put(namespace: Namespace, key: Object, value: Object)
+    ~remove(namespace: Namespace, key: Object) Object
+    ~remove(namespace: Namespace, key: Object, requiredType: Class<T>) T
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStore_CompositeKey["ExtensionValuesStore.CompositeKey"] {
+    -key : Object
+    -namespace : Namespace
+    -CompositeKey(namespace: Namespace, key: Object)
+    +equals(o: Object) boolean
+    +hashCode() int
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStore_MemoizingSupplier["ExtensionValuesStore.MemoizingSupplier"] {
+    -NO_VALUE_SET : Object
+    -delegate : Supplier<Object>
+    -lock : Lock
+    -value : Object
+    -MemoizingSupplier(delegate: Supplier<Object>)
+    +get() Object
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests["ExtensionValuesStoreTests"] {
+    -grandParentStore : ExtensionValuesStore
+    -key : Object
+    -namespace : Namespace
+    -parentStore : ExtensionValuesStore
+    -store : ExtensionValuesStore
+    -value : Object
+    -createObject(display: String) Object
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests_CompositeNamespaceTests["ExtensionValuesStoreTests.CompositeNamespaceTests"] {
+    ~additionNamespacePartMakesADifferenc()
+    ~namespacesEqualForSamePartsSequence()
+    ~orderOfNamespacePartsDoesMatter()
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests_InheritedValuesTests["ExtensionValuesStoreTests.InheritedValuesTests"] {
+    ~valueFromParentCanBeOverriddenInChild()
+    ~valueFromParentIsVisible()
+  }
+  class java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests_StoringValuesTests["ExtensionValuesStoreTests.StoringValuesTests"] {
+    ~getNullValueWithTypeSafety()
+    ~getOrComputeIfAbsentWithTypeSafety()
+    ~getOrComputeIfAbsentWithTypeSafetyAndInvalidRequiredTypeThrowsException()
+    ~getOrComputeIfAbsentWithTypeSafetyAndPrimitiveValueType()
+    ~getWithTypeSafety()
+    ~getWithTypeSafetyAndInvalidRequiredTypeThrowsException()
+    ~getWithTypeSafetyAndPrimitiveValueType()
+    ~getWithUnknownKeyReturnsNull()
+    ~keyIsOnlyRemovedInGivenNamespace()
+    ~keysCanBeRemoved()
+    ~nullIsAValidValueToPut()
+    ~putAndGetWithSameKey()
+    ~removeNullValueWithTypeSafety()
+    ~removeWithTypeSafety()
+    ~removeWithTypeSafetyAndInvalidRequiredTypeThrowsException()
+    ~removeWithTypeSafetyAndPrimitiveValueType()
+    ~sameKeyWithDifferentNamespaces()
+    ~valueCanBeReplaced()
+    ~valueIsComputedIfAbsent()
+    ~valueIsComputedIfAbsentInDifferentNamespace()
+    ~valueIsNotComputedIfPresentInGrandParent()
+    ~valueIsNotComputedIfPresentInParent()
+    ~valueIsNotComputedIfPresentLocally()
+  }
+  class java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext["JupiterEngineExecutionContext"] {
+    -beforeAllMethodsExecuted : boolean
+    -state : State
+    +JupiterEngineExecutionContext(executionListener: EngineExecutionListener, configurationParameters: ConfigurationParameters)
+    -JupiterEngineExecutionContext(state: State)
+    +beforeAllMethodsExecuted() boolean
+    +beforeAllMethodsExecuted(beforeAllMethodsExecuted: boolean)
+    +extend() Builder
+    +getConfigurationParameters() ConfigurationParameters
+    +getExecutionListener() EngineExecutionListener
+    +getExtensionContext() ExtensionContext
+    +getExtensionRegistry() ExtensionRegistry
+    +getTestInstanceProvider() TestInstanceProvider
+    +getThrowableCollector() ThrowableCollector
+  }
+  class java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_Builder["JupiterEngineExecutionContext.Builder"] {
+    -newState : State
+    -originalState : State
+    -Builder(originalState: State)
+    +build() JupiterEngineExecutionContext
+    -newState() State
+    +withExtensionContext(extensionContext: ExtensionContext) Builder
+    +withExtensionRegistry(extensionRegistry: ExtensionRegistry) Builder
+    +withTestInstanceProvider(testInstanceProvider: TestInstanceProvider) Builder
+    +withThrowableCollector(throwableCollector: ThrowableCollector) Builder
+  }
+  class java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State["JupiterEngineExecutionContext.State"] {
+    ~configurationParameters : ConfigurationParameters
+    ~executionListener : EngineExecutionListener
+    ~extensionContext : ExtensionContext
+    ~extensionRegistry : ExtensionRegistry
+    ~testInstanceProvider : TestInstanceProvider
+    ~throwableCollector : ThrowableCollector
+    ~State(executionListener: EngineExecutionListener, configurationParameters: ConfigurationParameters)
+    +clone() State
+  }
+  class java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContextTests["JupiterEngineExecutionContextTests"] {
+    -configParams : ConfigurationParameters
+    -engineExecutionListener : EngineExecutionListener
+    -originalContext : JupiterEngineExecutionContext
+    ~canOverrideAttributeWhenContextIsExtended()
+    ~executionListenerIsHandedOnWhenContextIsExtended()
+    ~extendWithAllAttributes()
+    ~initOriginalContext()
+  }
+  class java_org_junit_jupiter_engine_execution_NamespaceAwareStore["NamespaceAwareStore"] {
+    -namespace : Namespace
+    -valuesStore : ExtensionValuesStore
+    +NamespaceAwareStore(valuesStore: ExtensionValuesStore, namespace: Namespace)
+    +get(key: Object) Object
+    +get(key: Object, requiredType: Class<T>) T
+    +getOrComputeIfAbsent(key: K, defaultCreator: Function<K, V>) Object
+    +getOrComputeIfAbsent(key: K, defaultCreator: Function<K, V>, requiredType: Class<V>) V
+    +put(key: Object, value: Object)
+    +remove(key: Object) Object
+    +remove(key: Object, requiredType: Class<T>) T
+  }
+  class java_org_junit_jupiter_engine_execution_TestInstanceProvider["TestInstanceProvider"] {
+    <<interface>>
+    ~getTestInstance(childExtensionRegistry: Optional<ExtensionRegistry>) Object
+  }
+  class java_org_junit_jupiter_engine_execution_ThrowableCollector["ThrowableCollector"] {
+    -throwable : Throwable
+    -add(t: Throwable)
+    +assertEmpty()
+    +execute(executable: Executable)
+    +getThrowable() Throwable
+    +isEmpty() boolean
+    +isNotEmpty() boolean
+  }
+  class java_org_junit_jupiter_engine_execution_UniqueIdParsingForArrayParameterIntegrationTests["UniqueIdParsingForArrayParameterIntegrationTests"] {
+    ~executeTestsForPrimitiveArrayMethodInjectionCases()
+  }
+  class java_org_junit_jupiter_engine_execution_UniqueIdParsingForArrayParameterIntegrationTests_PrimitiveArrayMethodInjectionTestCase["UniqueIdParsingForArrayParameterIntegrationTests.PrimitiveArrayMethodInjectionTestCase"] {
+    ~primitiveArray()
+  }
+  java_org_junit_jupiter_engine_execution_ExtensionValuesStore --> java_org_junit_jupiter_engine_execution_ExtensionValuesStore : parentStore
+  java_org_junit_jupiter_engine_execution_ExtensionValuesStore --> java_org_junit_jupiter_engine_execution_ExtensionValuesStore_CompositeKey : storedValues
+  java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests --* java_org_junit_jupiter_engine_execution_ExtensionValuesStore : grandParentStore
+  java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests --* java_org_junit_jupiter_engine_execution_ExtensionValuesStore : parentStore
+  java_org_junit_jupiter_engine_execution_ExtensionValuesStoreTests --* java_org_junit_jupiter_engine_execution_ExtensionValuesStore : store
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext --> java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State : state
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_Builder --> java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State : newState
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_Builder --> java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State : originalState
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State --> java_org_junit_jupiter_engine_execution_TestInstanceProvider : testInstanceProvider
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext_State --> java_org_junit_jupiter_engine_execution_ThrowableCollector : throwableCollector
+  java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContextTests --> java_org_junit_jupiter_engine_execution_JupiterEngineExecutionContext : originalContext
+  java_org_junit_jupiter_engine_execution_NamespaceAwareStore --> java_org_junit_jupiter_engine_execution_ExtensionValuesStore : valuesStore

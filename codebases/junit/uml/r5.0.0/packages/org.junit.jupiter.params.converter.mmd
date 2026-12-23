@@ -1,0 +1,80 @@
+classDiagram
+  class java_org_junit_jupiter_params_converter_ArgumentConversionException["ArgumentConversionException"] {
+    -serialVersionUID : long
+    +ArgumentConversionException(message: String)
+    +ArgumentConversionException(message: String, cause: Throwable)
+  }
+  class java_org_junit_jupiter_params_converter_ArgumentConverter["ArgumentConverter"] {
+    <<interface>>
+    ~convert(source: Object, context: ParameterContext) Object
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverter["DefaultArgumentConverter"] {
+    +INSTANCE : DefaultArgumentConverter
+    -stringToObjectConverters : List<StringToObjectConverter>
+    -DefaultArgumentConverter()
+    #convert(source: Object, targetType: Class<?>) Object
+    -convertToTargetType(source: Object, targetType: Class<?>) Object
+    -toWrapperType(targetType: Class<?>) Class<?>
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToEnumConverter["DefaultArgumentConverter.StringToEnumConverter"] {
+    +canConvert(targetType: Class<?>) boolean
+    +convert(source: String, targetType: Class<?>) Object
+    -valueOf(targetType: Class, source: String) Object
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToJavaTimeConverter["DefaultArgumentConverter.StringToJavaTimeConverter"] {
+    -CONVERTERS : Map<Class<?>, Function<CharSequence, ?>>
+    +canConvert(targetType: Class<?>) boolean
+    +convert(source: String, targetType: Class<?>) Object
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToObjectConverter["DefaultArgumentConverter.StringToObjectConverter"] {
+    <<interface>>
+    ~canConvert(targetType: Class<?>) boolean
+    ~convert(source: String, targetType: Class<?>) Object
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToPrimitiveConverter["DefaultArgumentConverter.StringToPrimitiveConverter"] {
+    -CONVERTERS : Map<Class<?>, Function<String, ?>>
+    +canConvert(targetType: Class<?>) boolean
+    +convert(source: String, targetType: Class<?>) Object
+  }
+  class java_org_junit_jupiter_params_converter_DefaultArgumentConverterTests["DefaultArgumentConverterTests"] {
+    -assertConverts(input: Object, targetClass: Class<?>, expectedOutput: Object)
+    ~convertsStringsToEnumConstants()
+    ~convertsStringsToJavaTimeInstances()
+    ~convertsStringsToPrimitiveTypes()
+    ~isAwareOfNull()
+    ~isAwareOfWrapperTypesForPrimitiveTypes()
+  }
+  class java_org_junit_jupiter_params_converter_JavaTimeArgumentConverter["JavaTimeArgumentConverter"] {
+    -TEMPORAL_QUERIES : Map<Class<?>, TemporalQuery<?>>
+    -pattern : String
+    +accept(annotation: JavaTimeConversionPattern)
+    +convert(input: Object, targetClass: Class<?>) Object
+  }
+  class java_org_junit_jupiter_params_converter_JavaTimeArgumentConverterTests["JavaTimeArgumentConverterTests"] {
+    -convert(input: Object, pattern: String, targetClass: Class<?>) Object
+    ~convertsStringToChronoLocalDate()
+    ~convertsStringToChronoLocalDateTime()
+    ~convertsStringToChronoZonedDateTime()
+    ~convertsStringToLocalDate()
+    ~convertsStringToLocalDateTime()
+    ~convertsStringToLocalTime()
+    ~convertsStringToOffsetDateTime()
+    ~convertsStringToOffsetTime()
+    ~convertsStringToYear()
+    ~convertsStringToYearMonth()
+    ~convertsStringToZonedDateTime()
+    ~throwsExceptionOnInvalidTargetType()
+  }
+  class java_org_junit_jupiter_params_converter_SimpleArgumentConverter["SimpleArgumentConverter"] {
+    <<abstract>>
+    +convert(source: Object, context: ParameterContext) Object
+    #convert(source: Object, targetType: Class<?>) Object
+  }
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter --> java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToObjectConverter : stringToObjectConverters
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter --* java_org_junit_jupiter_params_converter_DefaultArgumentConverter : INSTANCE
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter --|> java_org_junit_jupiter_params_converter_SimpleArgumentConverter
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToEnumConverter ..|> java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToObjectConverter
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToJavaTimeConverter ..|> java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToObjectConverter
+  java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToPrimitiveConverter ..|> java_org_junit_jupiter_params_converter_DefaultArgumentConverter_StringToObjectConverter
+  java_org_junit_jupiter_params_converter_JavaTimeArgumentConverter --|> java_org_junit_jupiter_params_converter_SimpleArgumentConverter
+  java_org_junit_jupiter_params_converter_SimpleArgumentConverter ..|> java_org_junit_jupiter_params_converter_ArgumentConverter

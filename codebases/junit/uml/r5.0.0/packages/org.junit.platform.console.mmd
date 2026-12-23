@@ -1,0 +1,111 @@
+classDiagram
+  class java_org_junit_platform_console_ConsoleDetailsTests["ConsoleDetailsTests"] {
+    ~basic() List<DynamicNode>
+    ~failed() List<DynamicNode>
+    ~reports() List<DynamicNode>
+    -scanContainerClassAndCreateDynamicTests(containerClass: Class<?>) List<DynamicNode>
+    ~skipped() List<DynamicNode>
+  }
+  class java_org_junit_platform_console_ConsoleDetailsTests_Basic["ConsoleDetailsTests.Basic"] {
+    ~changeDisplayName()
+    ~empty()
+  }
+  class java_org_junit_platform_console_ConsoleDetailsTests_Fail["ConsoleDetailsTests.Fail"] {
+    ~failWithMultiLineMessage()
+    ~failWithSingleLineMessage()
+  }
+  class java_org_junit_platform_console_ConsoleDetailsTests_Report["ConsoleDetailsTests.Report"] {
+    ~reportMultiEntriesWithMultiMappings(reporter: TestReporter)
+    ~reportMultiEntriesWithSingleMapping(reporter: TestReporter)
+    ~reportSingleEntryWithSingleMapping(reporter: TestReporter)
+  }
+  class java_org_junit_platform_console_ConsoleDetailsTests_Runner["ConsoleDetailsTests.Runner"] {
+    -args : String[]
+    -dirName : String
+    -outName : String
+    -Runner(dirName: String, outName: String)
+    +execute()
+  }
+  class java_org_junit_platform_console_ConsoleDetailsTests_Skip["ConsoleDetailsTests.Skip"] {
+    ~skipWithMultiLineMessage()
+    ~skipWithSingleLineReason()
+  }
+  class java_org_junit_platform_console_ConsoleLauncher["ConsoleLauncher"] {
+    -charset : Charset
+    -commandLineOptionsParser : CommandLineOptionsParser
+    -errStream : PrintStream
+    -outStream : PrintStream
+    ~ConsoleLauncher(commandLineOptionsParser: CommandLineOptionsParser, out: PrintStream, err: PrintStream)
+    ~ConsoleLauncher(commandLineOptionsParser: CommandLineOptionsParser, out: PrintStream, err: PrintStream, charset: Charset)
+    ~execute() ConsoleLauncherExecutionResult
+    +execute(out: PrintStream, err: PrintStream) ConsoleLauncherExecutionResult
+    -executeTests(options: CommandLineOptions, out: PrintWriter) ConsoleLauncherExecutionResult
+    +main()
+  }
+  class java_org_junit_platform_console_ConsoleLauncherExecutionResult["ConsoleLauncherExecutionResult"] {
+    -FAILED : int
+    -SUCCESS : int
+    -TEST_FAILED : int
+    -exitCode : int
+    -testExecutionSummary : TestExecutionSummary
+    -ConsoleLauncherExecutionResult(exitCode: int)
+    -ConsoleLauncherExecutionResult(testExecutionSummary: TestExecutionSummary)
+    +computeExitCode(summary: TestExecutionSummary) int
+    ~failed() ConsoleLauncherExecutionResult
+    ~forSummary(summary: TestExecutionSummary) ConsoleLauncherExecutionResult
+    +getExitCode() int
+    +getTestExecutionSummary() Optional<TestExecutionSummary>
+    ~success() ConsoleLauncherExecutionResult
+  }
+  class java_org_junit_platform_console_ConsoleLauncherIntegrationTests["ConsoleLauncherIntegrationTests"] {
+    ~executeWithExcludeClassnameOptionExcludesClasses()
+    ~executeWithoutArgumentsFailsAndPrintsHelpInformation()
+    ~executeWithoutExcludeClassnameOptionDoesNotExcludeClasses()
+  }
+  class java_org_junit_platform_console_ConsoleLauncherTests["ConsoleLauncherTests"] {
+    -printSink : PrintStream
+    ~displayHelp()
+    ~executeWithSupportedCommandLineOption()
+    ~executeWithUnknownCommandLineOption()
+  }
+  class java_org_junit_platform_console_ConsoleLauncherWrapper["ConsoleLauncherWrapper"] {
+    -charset : Charset
+    -consoleLauncher : ConsoleLauncher
+    -err : ByteArrayOutputStream
+    -out : ByteArrayOutputStream
+    ~ConsoleLauncherWrapper()
+    -ConsoleLauncherWrapper(charset: Charset)
+    -ConsoleLauncherWrapper(charset: Charset, parser: CommandLineOptionsParser)
+    +execute() ConsoleLauncherWrapperResult
+    +execute(expectedCode: Optional<Integer>) ConsoleLauncherWrapperResult
+    +execute(expectedExitCode: int) ConsoleLauncherWrapperResult
+  }
+  class java_org_junit_platform_console_ConsoleLauncherWrapperResult["ConsoleLauncherWrapperResult"] {
+    ~args : String[]
+    ~charset : Charset
+    ~code : int
+    ~err : String
+    ~out : String
+    -summary : TestExecutionSummary
+    ~ConsoleLauncherWrapperResult(args: String[], charset: Charset, out: String, err: String, result: ConsoleLauncherExecutionResult)
+    -checkTestExecutionSummaryState()
+    +getContainersAbortedCount() long
+    +getContainersFailedCount() long
+    +getContainersFoundCount() long
+    +getContainersSkippedCount() long
+    +getContainersStartedCount() long
+    +getContainersSucceededCount() long
+    +getFailures() List<Failure>
+    +getTestsAbortedCount() long
+    +getTestsFailedCount() long
+    +getTestsFoundCount() long
+    +getTestsSkippedCount() long
+    +getTestsStartedCount() long
+    +getTestsSucceededCount() long
+    +getTimeFinished() long
+    +getTimeStarted() long
+    +getTotalFailureCount() long
+    +printFailuresTo(writer: PrintWriter)
+    +printTo(writer: PrintWriter)
+  }
+  java_org_junit_platform_console_ConsoleLauncherWrapper --> java_org_junit_platform_console_ConsoleLauncher : consoleLauncher

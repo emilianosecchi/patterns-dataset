@@ -1,0 +1,29 @@
+classDiagram
+  class java_org_junit_vintage_engine_descriptor_RunnerRequest["RunnerRequest"] {
+    -runner : Runner
+    ~RunnerRequest(runner: Runner)
+    +getRunner() Runner
+  }
+  class java_org_junit_vintage_engine_descriptor_RunnerTestDescriptor["RunnerTestDescriptor"] {
+    -runner : Runner
+    +RunnerTestDescriptor(uniqueId: UniqueId, testClass: Class<?>, runner: Runner)
+    +toRequest() Request
+  }
+  class java_org_junit_vintage_engine_descriptor_VintageTestDescriptor["VintageTestDescriptor"] {
+    +ENGINE_ID : String
+    +SEGMENT_TYPE_DYNAMIC : String
+    +SEGMENT_TYPE_RUNNER : String
+    +SEGMENT_TYPE_TEST : String
+    -description : Description
+    +VintageTestDescriptor(uniqueId: UniqueId, description: Description)
+    ~VintageTestDescriptor(uniqueId: UniqueId, description: Description, displayName: String, source: TestSource)
+    -addCategoriesAsTags(tags: Set<TestTag>)
+    -addTagsFromParent(tags: Set<TestTag>)
+    -generateDisplayName(description: Description) String
+    +getDescription() Description
+    +getTags() Set<TestTag>
+    +getType() Type
+    -toMethodSource(testClass: Class<?>, methodName: String) MethodSource
+    -toTestSource(description: Description) TestSource
+  }
+  java_org_junit_vintage_engine_descriptor_RunnerTestDescriptor --|> java_org_junit_vintage_engine_descriptor_VintageTestDescriptor
